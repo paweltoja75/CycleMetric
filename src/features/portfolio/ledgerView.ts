@@ -119,6 +119,14 @@ export function mountLedger(el: HTMLElement): void {
         return `<div class="row" style="min-height:52px;border-top:1px solid var(--d)"><span><b>${esc(s.a)}</b> ${fx(s.qty, s.qty < 10 ? 6 : 2)}<br><span class="sm">śr. cena ${s.avg ? usd(s.avg) : '—'} · ${s.buys} kup. / ${s.sells} sprz.</span></span><span style="text-align:right"><b>${p != null ? usd(s.qty * p) : 'brak wyceny'}</b><br><span class="sm ${pnl == null ? '' : pnl >= 0 ? 'ok' : 'er'}">${pnl == null ? '—' : sgn(pnl, 1, '%')}</span></span></div>`;
       })
       .join('')}
+    ${(() => {
+      const b = sums.find((x) => x.a === 'BTC' && x.avg);
+      const rp = getData().onchain?.series['realized-price'];
+      const rpv = rp && rp.length ? rp[rp.length - 1][1] : null;
+      if (!b?.avg || rpv == null) return '';
+      const d = (b.avg / rpv - 1) * 100;
+      return `<div class="row" style="min-height:52px;border-top:1px solid var(--d)"><span>Twoja średnia BTC a cena realizowana<br><span class="sm">${d <= 0 ? 'Kupujesz taniej niż przeciętny posiadacz w sieci.' : 'Twoja średnia jest nad kosztem bazowym sieci.'} Cena realizowana ${usd(rpv)} (BGeometrics).</span></span><b class="${d <= 0 ? 'ok' : ''}">${sgn(d, 0, '%')}</b></div>`;
+    })()}
     <div data-lg-ch style="margin:8px -12px 0"></div>
     ${(() => {
       const sg = todaySuggestion();

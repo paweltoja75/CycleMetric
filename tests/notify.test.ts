@@ -69,3 +69,17 @@ describe('alert dźwigni', () => {
   it('histereza: 60 nie wyłącza gorąca', () => expect(levChange(true, 60)).toBeNull());
   it('powrót poniżej 55 bez powiadomienia', () => expect(levChange(true, 50)).toEqual({ hot: false, note: null }));
 });
+
+import { crossedLevels, lineLevels } from '../src/features/notify/notifyPlan';
+describe('alerty z linii', () => {
+  const dr = [
+    { type: 'hline', pts: [{ p: 90000 }] },
+    { type: 'hline', pair: 'BTC/USD', pts: [{ p: 100000 }] },
+    { type: 'hline', pair: 'ETH/USD', pts: [{ p: 3000 }] },
+    { type: 'trend', pts: [{ p: 95000 }, { p: 96000 }] },
+  ];
+  it('tylko linie poziome BTC/USD', () => expect(lineLevels(dr)).toEqual([90000, 100000]));
+  it('przecięcie w górę', () => expect(crossedLevels(89000, 91000, [90000, 100000])).toEqual([{ level: 90000, up: true }]));
+  it('przecięcie w dół dwóch linii', () => expect(crossedLevels(101000, 89000, [90000, 100000]).length).toBe(2));
+  it('bez ruchu nic', () => expect(crossedLevels(95000, 95000, [90000])).toEqual([]));
+});

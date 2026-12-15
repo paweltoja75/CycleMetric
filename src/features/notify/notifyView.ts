@@ -4,7 +4,7 @@ import { KIND_META, type EventKind } from '../../data/macroSchedule';
 import { allEvents } from '../macro/events';
 import { dcaBand } from '../widgets/widgetSync';
 import { esc } from '../ui';
-import { DCA_ID, DEFAULT_NOTIFY, LEV_ID, MACRO_ID0, ZONE_ID, ZONES, levChange, planDca, planMacro, zoneChange, type NotifySettings, type PlannedNote } from './notifyPlan';
+import { DCA_ID, DEFAULT_NOTIFY, LEV_ID, LINE_ID0, crossedLevels, lineLevels, MACRO_ID0, ZONE_ID, ZONES, levChange, planDca, planMacro, zoneChange, type NotifySettings, type PlannedNote } from './notifyPlan';
 
 /**
  * Powiadomienia lokalne (Capacitor Local Notifications). Planowane na telefonie, bez serwera:
@@ -100,6 +100,28 @@ export async function onLevUpdate(score: number | null): Promise<void> {
   if (ch.note && native() && getNotify().lev && (await allowed(false))) await LocalNotifications.schedule({ notifications: [toNative({ ...ch.note, id: LEV_ID })] });
 }
 
+/** Wołane przy każdym odświeżeniu ceny BTC: czy cena przecięła linię poziomą z Chart Lab. */
+let lastPx: number | null = null;
+let lineSeq = 0;
+export async function onPriceUpdate(price: number): Promise<void> {
+  const prev = lastPx;
+  lastPx = price;
+  if (prev == null || !getNotify().lines) return;
+  let levels: number[] = [];
+  try {
+    levels = lineLevels(JSON.parse(localStorage.getItem('cm_drawings_v1') || '[]'));
+  } catch {
+    return;
+  }
+  const hit = crossedLevels(prev, price, levels);
+  if (!hit.length) return;
+  const fmt = (v: number): string => Math.round(v).toLocaleString('pl-PL') + ' USD';
+  const msg = hit.map((h) => `${h.up ? 'w górę' : 'w dół'} przez ${fmt(h.level)}`).join(', ');
+  window.__CM_TOAST__?.(`BTC przeciął linię: ${msg}`);
+  if (native() && (await allowed(false)))
+    await LocalNotifications.schedule({ notifications: [toNative({ id: LINE_ID0 + (lineSeq++ % 100), title: `BTC ${fmt(price)}`, body: `Cena przecięła Twoją linię z Chart Lab: ${msg}.`, at: Date.now() + 1000 })] });
+}
+
 const DAYS = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];
 
 export function mountNotify(el: HTMLElement): void {
@@ -119,6 +141,7 @@ export function mountNotify(el: HTMLElement): void {
       ${tog('dca', 'Dzień DCA', `Co tydzień: ${DAYS[s.dcaWeekday - 1]}, ${s.dcaHour}:00.`)}
       <div class="pills">${days}</div><div class="pills">${hours}</div>
       ${tog('zone', 'Zmiana strefy ryzyka', `Strefy: ${ZONES.join(', ')}. Sprawdzane przy każdym odświeżeniu danych w aplikacji.`)}
+      ${tog('lines', 'Cena przy Twoich liniach', 'Gdy BTC przetnie linię poziomą narysowaną w Chart Lab na BTC/USD. Sprawdzane przy każdym odświeżeniu ceny, gdy aplikacja jest otwarta.')}
       ${tog('lev', 'Przegrzana dźwignia', 'Gdy napięcie dźwigni z rynku terminowego przekroczy 70/100 (finansowanie, otwarte pozycje, long/short).')}
       <button class="sbtn" data-ntest style="margin-top:8px">Zapisz i zaplanuj</button>
       <p class="sm" data-nst>${esc(status)}</p></div>`;

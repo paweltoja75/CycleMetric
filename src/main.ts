@@ -9,7 +9,7 @@ import {
 } from './core/dataClient';
 import { buildLiveModel, type LiveModel } from './core/liveModel';
 import { syncWidgets } from './features/widgets/widgetSync';
-import { onRiskUpdate } from './features/notify/notifyView';
+import { onPriceUpdate, onRiskUpdate } from './features/notify/notifyView';
 import { initPrivacy } from './features/settings/privacy';
 import { mergeDaily, mergeWeekly } from './core/history';
 import { cachedMacro, loadMacro } from './core/macroData';
@@ -167,6 +167,7 @@ async function boot(): Promise<void> {
       snapshot = { ...snapshot, prices: p.prices, change24hPct: p.change24hPct, fetchedAt: Date.now() };
       const time = new Date().toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' });
       setData({ price: p.prices.BTC });
+      void onPriceUpdate(p.prices.BTC);
       window.__CM_APPLY__?.({ prices: p.prices, chg: p.change24hPct, live: true, src: 'live', time });
     } catch {
       /* zostają ostatnie ceny, status pokazuje czas odczytu */
