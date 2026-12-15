@@ -235,7 +235,7 @@ function snowCalc(){const priced=HOLD.filter(h=>PX[h.t]),val=priced.reduce((s,h)
  const when=m<1200?new Date(new Date().getFullYear(),new Date().getMonth()+m,1):null,realT=when?GOAL.target/Math.pow(1+GOAL.infl/100,m/12):null;
  return{val,cost,pnl,pct,prog,m,when,realT,missing:Math.max(0,GOAL.target-val)}}
 function snowHTML(){const k=snowCalc(),pc=Math.min(100,k.prog*100);
- return `<div class='card'><div class='row'><h2>Kula Śnieżna</h2>${k.pct==null?`<span class='chip'>dodaj cenę zakupu</span>`:`<span class='chip ${k.pnl>=0?'ok':'er'}'>${k.pnl>=0?'Zysk':'Strata'} ${sg(k.pct)}%</span>`}</div>
+ return `<div class='card snowc'><div class='row'><h2>Kula Śnieżna</h2>${k.pct==null?`<span class='chip'>dodaj cenę zakupu</span>`:`<span class='chip ${k.pnl>=0?'ok':'er'}'>${k.pnl>=0?'Zysk':'Strata'} ${sg(k.pct)}%</span>`}</div>
 <div class='grid' style='grid-template-columns:1fr 1fr'><div class='m'><span class='l'>Wartość portfela</span><b style='font-size:20px'>${f0(k.val)}</b><span class='sm'>USD</span></div><div class='m'><span class='l'>Wynik</span><b style='font-size:20px' class='${k.pnl>=0?'ok':'er'}'>${k.pct==null?'—':(k.pnl>=0?'+':'−')+f0(Math.abs(k.pnl))}</b><span class='sm'>USD${k.cost>0?' · koszt '+f0(k.cost):''}</span></div></div>
 ${HOLD.map(h=>{const v=PX[h.t]?h.a*PX[h.t]:null,p=h.c>0&&PX[h.t]?(PX[h.t]/h.c-1)*100:null;return `<div class='src sm'><span><b style='color:var(--t)'>${esc(h.t)}</b> ${h.a.toLocaleString('pl-PL',{maximumFractionDigits:8})}</span><span class='s ${p==null?'':p>=0?'ok':'er'}'>${v==null?'brak wyceny':f0(v)+' USD'}${p==null?'':' · '+sg(p)+'%'}</span></div>`}).join('')}
 <div class='eb' style='margin-top:16px'>Cel nominalny</div>

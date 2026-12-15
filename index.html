@@ -15,7 +15,7 @@
 <header class="top">
  <button class="ib" id="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  <div class="brand"><img class="logo" src="/logo.png" alt=""><div>CycleMetric<small>by SAZ</small></div></div>
- <div style="display:flex"><button class="ib" aria-label="BRIEF"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/></svg><span class="badge">3</span></button>
+ <div style="display:flex"><button class="ib" id="privBtn" aria-label="Tryb prywatny"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="privx" d="M4 4l16 16"/></svg></button><button class="ib" aria-label="BRIEF"><svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7zM14 3v5h5M10 13h6M10 17h6"/></svg><span class="badge">3</span></button>
  <button class="ib" id="gear" aria-label="Ustawienia"><svg class="gear" viewBox="0 0 24 24"><path d="M10.93 4.48 L10.80 1.87 L13.20 1.87 L13.07 4.48 L16.56 5.92 L18.31 3.99 L20.01 5.69 L18.08 7.44 L19.52 10.93 L22.13 10.80 L22.13 13.20 L19.52 13.07 L18.08 16.56 L20.01 18.31 L18.31 20.01 L16.56 18.08 L13.07 19.52 L13.20 22.13 L10.80 22.13 L10.93 19.52 L7.44 18.08 L5.69 20.01 L3.99 18.31 L5.92 16.56 L4.48 13.07 L1.87 13.20 L1.87 10.80 L4.48 10.93 L5.92 7.44 L3.99 5.69 L5.69 3.99 L7.44 5.92Z M15.3 12A3.3 3.3 0 1 0 8.7 12A3.3 3.3 0 1 0 15.3 12Z"/></svg></button></div>
 </header>
 <main id="view"></main>
@@ -31,6 +31,8 @@
  <div class="row"><h2>Ustawienia · Wygląd</h2><button class="ib" id="closeSheet" aria-label="Zamknij"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
  <div class="eb" style="margin-top:8px">Motyw</div>
  <div class="seg" id="themeSeg"><button data-t="system">Systemowy</button><button data-t="light">Jasny</button><button data-t="dark">Ciemny</button></div>
+ <div class="eb">Prywatność</div>
+ <label class="row" style="min-height:48px"><span>Tryb prywatny<br><span class="sm">Rozmywa kwoty portfela, rejestru i DCA, np. do zrzutów ekranu. Szybki przełącznik: oko na górnym pasku.</span></span><input type="checkbox" id="privTog" style="width:22px;height:22px;accent-color:var(--p)"></label>
  <div class="eb">Gęstość widoku</div>
  <div class="seg" id="denSeg"><button data-d="calm">Calm</button><button data-d="standard">Standard</button><button data-d="dense">Dense</button></div>
  <p class="sm">Calm: czysty Start (cena, metryki, ryzyko, DCA, najbliższe wydarzenie). Standard: do tego strach i chciwość, szybki podgląd, średnie, cykl, radar i Kula Śnieżna. Dense: wszystko, 21 kafelków (dźwignia, ETF, zainteresowanie, makro, sieć) i ciaśniejszy układ. Gęstość zmienia tylko ilość szczegółów, nigdy wyniki.</p>

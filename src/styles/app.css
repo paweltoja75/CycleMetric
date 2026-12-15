@@ -91,3 +91,7 @@ svg[style*="width:100%"]{height:auto}
 .ctab td,.ctab th{padding:6px 4px;border-top:1px solid var(--d);vertical-align:top}
 .wh:active{background:var(--d)}
 @media (prefers-reduced-motion:reduce){.flash{transition:none}}
+
+/* Tryb prywatny: kwoty osobiste rozmyte (portfel, rejestr, kwota DCA). */
+[data-priv=on] :is(#pv,#prow,#ptick0,#amt,.snowc b,.snowc .src,.snowc .m .sm,[data-feat=ledger] b,[data-feat=ledger] .row .sm,[data-feat=ledger] details,[data-feat=ledger] input,[data-feat=ledger] canvas){filter:blur(7px);user-select:none}
+.privx{display:none}[data-priv=on] .privx{display:inline}[data-priv=on] #privBtn{color:var(--wa)}
