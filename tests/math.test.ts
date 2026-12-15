@@ -93,3 +93,14 @@ describe('power law (zamrożone wyniki)', () => {
     expect(r.risk).toBeLessThanOrEqual(1);
   });
 });
+
+import { WAVES, average, convergences, waveValue } from '../src/math/cycleWaves';
+describe('fale cykli', () => {
+  it('wartości w zakresie −1..1 i zbieżności po 2026', () => {
+    for (const w of WAVES) for (let t = 1900; t < 2100; t += 7.3) { const v = waveValue(w.turns, t); expect(v).toBeGreaterThanOrEqual(-1.0001); expect(v).toBeLessThanOrEqual(1.0001); }
+    expect(Math.abs(average(WAVES, 2026))).toBeLessThanOrEqual(1);
+    const c = convergences(WAVES, 2026.9);
+    expect(c.highs.length).toBe(3);
+    expect(c.lows.every(([t]) => t > 2026.9)).toBe(true);
+  });
+});

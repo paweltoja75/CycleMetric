@@ -58,6 +58,7 @@ export const STATIC_INDEX: SearchEntry[] = [
   { title: 'Rentowności i krzywa', where: 'Analiza · Macro · Płynność', kw: 'rentowność obligacje 10y 2y krzywa dochodowa odwrócenie spread hy kredyt', nav: M(2, { find: 'Składowe makro' }) },
   { title: 'Korelacja BTC z akcjami', where: 'Analiza · Macro', kw: 'korelacja nasdaq s&p sp500 akcje dolar rentowność', nav: M(3) },
   { title: 'Porównywarka cykli BTC', where: 'Analiza · Macro', kw: 'porównywarka cykli halving dno szczyt 2012 2016 2020 2024 nakładanie cykli', nav: M(4) },
+  { title: 'Fale cykli: hossy i bessy', where: 'Analiza · Macro · Mapa cykli', kw: 'fale cykli hossa bessa nakładanie zbieżność kondratiew benner juglar kitchin saeculum hegemonia modelski 92 wyborczy pl symulacja', nav: M(5, { find: 'Fale cykli' }) },
   { title: 'Mapa cykli', where: 'Analiza · Macro', kw: 'mapa cykli wszystkie cykle', nav: M(5) },
   { title: 'Cykl Bennera', where: 'Analiza · Macro · Mapa cykli', kw: 'benner karta 1875 panika dobre czasy trudne czasy', nav: CY('Benner', 6) },
   { title: 'Fala Kondratiewa', where: 'Analiza · Macro · Mapa cykli', kw: 'kondratiew kondratiev fala długa surowce', nav: CY('Kondratiew', 6) },

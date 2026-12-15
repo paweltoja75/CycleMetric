@@ -8,6 +8,7 @@ import { mountLiquidity } from './macro/liquidityView';
 import { mountCorrelation } from './macro/correlationView';
 import { mountCycles } from './cycles/cycleView';
 import { mountWhere } from './cycles/whereView';
+import { mountWaves } from './cycles/wavesView';
 import { mountToday, mountNextEvent } from './start/todayView';
 import { mountReplay } from './start/replayView';
 import { findAndFlash, mountSearch } from './search/searchView';
@@ -19,6 +20,7 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   correlation: mountCorrelation,
   cycles: mountCycles,
   where: mountWhere,
+  waves: mountWaves,
   today: mountToday,
   'next-event': mountNextEvent,
   replay: mountReplay,

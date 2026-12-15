@@ -29,6 +29,8 @@ export interface MultiChartOptions {
   hlinesR?: Array<{ y: number; color?: string }>;
   view?: [number, number];
   readout?: HTMLElement | null;
+  /** Gdzie pokazać odczyt, gdy kursor nie jest ustawiony (domyślnie ostatnie wartości). */
+  readoutAt?: number;
 }
 
 const MONTHS = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
@@ -271,10 +273,10 @@ export class MultiChart {
     };
 
     // siatka i etykiety osi X
-    c.strokeStyle = grid;
-    c.lineWidth = 1;
     for (const t of this.ticksX()) {
       const x = X(t);
+      c.strokeStyle = grid;
+      c.lineWidth = 1;
       c.beginPath(); c.moveTo(x, 6); c.lineTo(x, 6 + plotH); c.stroke();
       this.label(this.xText(t), x, H - 6, 'center', '#cbd5e1');
     }
@@ -288,7 +290,7 @@ export class MultiChart {
         const vv = r[0] + ((r[1] - r[0]) * i) / 4;
         const v = log ? 10 ** vv : vv;
         const y = Y(axis, v);
-        if (axis === 'R') { c.strokeStyle = grid; c.beginPath(); c.moveTo(this.padL, y); c.lineTo(W - this.padR, y); c.stroke(); }
+        if (axis === 'R') { c.strokeStyle = grid; c.lineWidth = 1; c.beginPath(); c.moveTo(this.padL, y); c.lineTo(W - this.padR, y); c.stroke(); }
         this.label(fmt(v), axis === 'R' ? W - 4 : 4, y + 4, axis === 'R' ? 'right' : 'left', '#e5e7eb');
       }
     }
@@ -296,7 +298,7 @@ export class MultiChart {
       for (const h of list ?? []) {
         const y = Y(axis, h.y);
         if (!Number.isFinite(y)) continue;
-        c.setLineDash([4, 4]); c.strokeStyle = h.color ?? 'rgba(148,163,184,.6)';
+        c.lineWidth = 1; c.setLineDash([4, 4]); c.strokeStyle = h.color ?? 'rgba(148,163,184,.6)';
         c.beginPath(); c.moveTo(this.padL, y); c.lineTo(W - this.padR, y); c.stroke(); c.setLineDash([]);
       }
     }
@@ -304,7 +306,7 @@ export class MultiChart {
     for (const v of this.o.vlines ?? []) {
       if (v.x < this.a || v.x > this.b) continue;
       const x = X(v.x);
-      c.setLineDash([3, 3]); c.strokeStyle = v.color ?? 'rgba(250,204,21,.8)';
+      c.lineWidth = 1; c.setLineDash([3, 3]); c.strokeStyle = v.color ?? 'rgba(250,204,21,.8)';
       c.beginPath(); c.moveTo(x, 6); c.lineTo(x, 6 + plotH); c.stroke(); c.setLineDash([]);
       this.label(v.label, x + 3, 18, 'left', v.color ?? '#facc15');
     }
@@ -330,7 +332,7 @@ export class MultiChart {
     c.setLineDash([]);
     c.restore();
     // kursor
-    const cx = this.cross ?? this.b;
+    const cx = this.cross ?? this.o.readoutAt ?? this.b;
     if (this.cross != null && cx >= this.a && cx <= this.b) {
       c.strokeStyle = 'rgba(226,232,240,.6)';
       c.beginPath(); c.moveTo(X(cx), 6); c.lineTo(X(cx), 6 + plotH); c.stroke();
@@ -349,10 +351,10 @@ export class MultiChart {
     const el = this.o.readout;
     if (!el) return;
     const parts = this.series.map((s) => {
-      const p = this.cross == null ? s.pts[s.pts.length - 1] ?? null : this.nearest(s, x);
+      const p = this.cross == null && this.o.readoutAt == null ? s.pts[s.pts.length - 1] ?? null : this.nearest(s, x);
       const fmt = s.fmt ?? ((s.axis === 'L' ? this.o.fmtL : this.o.fmtR) ?? compactNum);
       return `<span style="white-space:nowrap"><i style="display:inline-block;width:10px;height:3px;border-radius:2px;background:${s.color};vertical-align:middle;margin-right:4px"></i>${s.name}: <b>${p ? fmt(p[1]) : '—'}</b></span>`;
     });
-    el.innerHTML = `<b>${this.cross == null ? 'Ostatnio' : this.xText(x, true)}</b> · ${parts.join(' · ')}`;
+    el.innerHTML = `<b>${this.cross == null ? (this.o.readoutAt == null ? 'Ostatnio' : 'Teraz') : this.xText(x, true)}</b> · ${parts.join(' · ')}`;
   }
 }

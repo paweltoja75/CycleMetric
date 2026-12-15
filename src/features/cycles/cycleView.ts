@@ -57,12 +57,12 @@ export function mountCycles(el: HTMLElement): void {
   let b = build();
   const vl = () => (b.today != null ? [{ x: b.today, label: 'dziś: dzień ' + b.today, color: '#facc15' }] : []);
   const chart = new MultiChart(el.querySelector<HTMLElement>('[data-cy-ch]')!, b.lines, {
-    height: 280, xMode: 'number', logR: true, xLabel: (x) => String(Math.round(x)), fmtR: mult, hlinesR: [{ y: 1 }], vlines: vl(), readout: el.querySelector<HTMLElement>('[data-cy-ro]'),
+    height: 280, xMode: 'number', logR: true, xLabel: (x) => String(Math.round(x)), fmtR: mult, hlinesR: [{ y: 1 }], vlines: vl(), readoutAt: b.today ?? undefined, readout: el.querySelector<HTMLElement>('[data-cy-ro]'),
   });
   const tab = el.querySelector<HTMLElement>('[data-cy-tab]')!;
   const refresh = (keep = true) => {
     b = build();
-    chart.setOptions({ vlines: vl() });
+    chart.setOptions({ vlines: vl(), readoutAt: b.today ?? undefined });
     chart.setSeries(b.lines, keep);
     tab.innerHTML = b.cycles.length ? tableHtml(b.cycles, b.today) : '<p class="sm">Czekam na historię cen.</p>';
   };
