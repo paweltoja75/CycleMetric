@@ -12,11 +12,13 @@
 - Dźwignia z rynku terminowego (finansowanie, otwarte pozycje, long/short) z jawną formułą napięcia.
 - Historia Fear & Greed na tle ceny.
 - Indeks Syntezy liczony z prawdziwych danych cenowych (wcześniej z przykładowych ETF/likwidacji/Trends).
+- Rejestr zakupów Kuli Śnieżnej: wpisy z datą i ceną, średnia cena, wynik zrealizowany i niezrealizowany, wykres wartości i kosztu, eksport CSV, przepisanie do aktywów (pomysł z repozytoriów v1/v2/DRAFT).
+- Cykle czasowe w stylu Loukasa: dzienny, tygodniowy i 4-letni, okna dołków ±10%, translacja, cykle nieudane (szkic z DRAFT, teraz liczony z danych).
 - Usunięte przykładowe liczby z ekranów (Google Trends, „sentyment rynku”, mapa likwidacji, stałe kursy par na Starcie).
 
 ## Najważniejsze (następne wydanie)
 1. **Powiadomienia** (Capacitor Local Notifications): przed CPI/FOMC, zmiana strefy ryzyka, cena przy linii, dzień DCA.
-2. **Prawdziwy rejestr DCA i Kuli Śnieżnej**: wpisy z datą i ceną, średnia cena, PnL, eksport CSV.
+2. **Rejestr DCA powiązany z Dynamic DCA**: przypomnienie o zakupie i podpowiedź kwoty z mnożnika.
 3. **BRIEF**: tagi, filtr po parze, archiwum zamiast kasowania, migawka z BTC/złoto i ryzykiem.
 4. **Tryb prywatny**: ukrycie kwot (gwiazdki) do zrzutów ekranu.
 5. **Dolny panel wskaźnika w Chart Lab** (ryzyko 0–1, mnożnik 200W) zsynchronizowany z wykresem.
@@ -28,7 +30,7 @@
 
 ## Analiza
 9. Pasma regresji logarytmicznej z malejącymi zwrotami (fair value + odchylenia).
-10. Okna Boba Loukasa (cykle 4-letnie z tolerancją ±10%, przesunięcie w lewo/prawo).
+10. Analogi historyczne (1929, 2020, 2022) jako karty wiedzy z DRAFT.
 11. Scenariusze „co jeśli” na 5/10/20 lat dla celu Kuli Śnieżnej.
 12. Dziennik decyzji z oceną po roku.
 

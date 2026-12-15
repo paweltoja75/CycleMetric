@@ -75,3 +75,37 @@ describe('ryzyko w czasie', () => {
     expect(r.find((x) => x.id === 'px-risk')!.bias).toBe('bearish');
   });
 });
+
+import { summarize, toCsv, valueHistory } from '../src/math/ledger';
+import { analyzeCycle } from '../src/math/loukas';
+
+describe('rejestr', () => {
+  it('średni koszt i zysk zrealizowany', () => {
+    const s = summarize([
+      { id: '1', d: '2024-01-01', a: 'BTC', side: 'buy', q: 1, p: 40000 },
+      { id: '2', d: '2024-02-01', a: 'BTC', side: 'buy', q: 1, p: 60000 },
+      { id: '3', d: '2024-03-01', a: 'BTC', side: 'sell', q: 0.5, p: 70000 },
+    ])[0];
+    expect(s.qty).toBeCloseTo(1.5);
+    expect(s.avg).toBeCloseTo(50000);
+    expect(s.realized).toBeCloseTo(10000);
+    expect(s.invested).toBe(100000);
+    expect(toCsv([{ id: '1', d: '2024-01-01', a: 'BTC', side: 'buy', q: 0.5, p: 1 }])).toContain('2024-01-01;BTC;kupno;0,5;1;0;""');
+  });
+  it('historia wartości', () => {
+    const h = valueHistory([{ id: '1', d: '2024-01-02', a: 'BTC', side: 'buy', q: 2, p: 10 }], 'BTC', [[Date.UTC(2024, 0, 1), 9], [Date.UTC(2024, 0, 2), 10], [Date.UTC(2024, 0, 3), 12]]);
+    expect(h).toEqual([[Date.UTC(2024, 0, 2), 20, 20], [Date.UTC(2024, 0, 3), 24, 20]]);
+  });
+});
+
+describe('cykle Loukasa', () => {
+  it('wykrywa dołki co ok. 60 dni', () => {
+    const pts: Point[] = [];
+    const t0 = Date.UTC(2023, 0, 1);
+    for (let i = 0; i < 400; i++) pts.push([t0 + i * DAY, 100 + i * 0.1 + 10 * Math.sin(((i - 15) / 60) * 2 * Math.PI)]);
+    const c = analyzeCycle(pts, t0 + 45 * DAY, 45, 75, t0 + 399 * DAY)!;
+    expect(c).not.toBeNull();
+    expect(c.avgLen).toBeGreaterThan(55);
+    expect(c.avgLen).toBeLessThan(65);
+  });
+});

@@ -18,6 +18,8 @@ import { mountRates } from './macro/ratesView';
 import { mountRiskHistory } from './risk/riskHistoryView';
 import { mountLeverage } from './sentiment/leverageView';
 import { mountFng } from './sentiment/fngView';
+import { mountLedger } from './portfolio/ledgerView';
+import { mountLoukas } from './cycles/loukasView';
 import { findAndFlash, mountSearch } from './search/searchView';
 import type { NavTarget } from './search/searchIndex';
 
@@ -39,6 +41,8 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   riskhist: mountRiskHistory,
   leverage: mountLeverage,
   fng: mountFng,
+  ledger: mountLedger,
+  loukas: mountLoukas,
 };
 
 export function mountFeatures(root: ParentNode = document): void {
