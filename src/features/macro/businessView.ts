@@ -1,0 +1,96 @@
+import { getData } from '../../core/store';
+import { loadPair } from '../../core/pairData';
+import { assetTurn, claimsSignal, clockTrail, curveState, PHASES, sahmSeries, type ClockPoint, type Phase } from '../../math/businessCycle';
+import type { Point } from '../../math/stats';
+import { dateUtc, esc, fx, live, navAttr, sgn } from '../ui';
+
+/**
+ * Zegar cyklu koniunktury (Macro → Gdzie jesteśmy) i kolejność dołków złoto → akcje → BTC (Macro → Korelacje).
+ * Dane: FRED (UNRATE, ICSA, CPIAUCSL, T10Y2Y, SP500), złoto PAXG z Binance, BTC z magazynu aplikacji.
+ */
+
+const QUAD: Array<[Phase, number, number]> = [
+  ['recovery', 1, 0], // prawo-dół: wzrost ↑, inflacja ↓
+  ['overheat', 1, 1],
+  ['stagflation', 0, 1],
+  ['reflation', 0, 0],
+];
+
+function clockSvg(trail: ClockPoint[]): string {
+  const W = 300, H = 220, cx = W / 2, cy = H / 2;
+  const sx = Math.max(1, ...trail.map((p) => Math.abs(p.growth))) * 1.15;
+  const sy = Math.max(0.5, ...trail.map((p) => Math.abs(p.infl))) * 1.15;
+  const X = (g: number): number => cx + (g / sx) * (W / 2 - 8);
+  const Y = (i: number): number => cy - (i / sy) * (H / 2 - 8);
+  const now = trail[trail.length - 1];
+  const quads = QUAD.map(([ph, qx, qy]) => {
+    const x = qx ? cx : 0, y = qy ? 0 : cy;
+    const on = now?.phase === ph;
+    return `<rect x="${x}" y="${y}" width="${cx}" height="${cy}" fill="${on ? 'rgba(56,189,248,.10)' : 'transparent'}"/>
+    <text x="${qx ? W - 6 : 6}" y="${qy ? 14 : H - 6}" text-anchor="${qx ? 'end' : 'start'}" font-size="11" fill="${on ? '#f2f5fa' : '#7d8799'}">${PHASES[ph].name}</text>`;
+  }).join('');
+  const path = trail.map((p, i) => `${i ? 'L' : 'M'}${X(p.growth).toFixed(1)},${Y(p.infl).toFixed(1)}`).join('');
+  const dots = trail.map((p, i) => `<circle cx="${X(p.growth).toFixed(1)}" cy="${Y(p.infl).toFixed(1)}" r="${i === trail.length - 1 ? 6 : 2.5}" fill="${i === trail.length - 1 ? '#38bdf8' : 'rgba(56,189,248,' + (0.25 + (0.5 * i) / trail.length).toFixed(2) + ')'}"/>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;max-width:420px;margin:6px auto;stroke:none" role="img" aria-label="Zegar koniunktury: ${now ? PHASES[now.phase].name : 'brak danych'}">
+  ${quads}<line x1="${cx}" y1="4" x2="${cx}" y2="${H - 4}" stroke="#2a3140"/><line x1="4" y1="${cy}" x2="${W - 4}" y2="${cy}" stroke="#2a3140"/>
+  <text x="${W - 6}" y="${cy - 4}" text-anchor="end" font-size="10" fill="#7d8799">wzrost →</text><text x="${cx + 4}" y="12" font-size="10" fill="#7d8799">↑ inflacja</text>
+  <path d="${path}" fill="none" stroke="rgba(56,189,248,.45)" stroke-width="1.5"/>${dots}</svg>`;
+}
+
+const row = (name: string, val: string, sub: string, nav?: Record<string, unknown>): string =>
+  `<${nav ? 'button ' + navAttr(nav) : 'div'} class="row" style="width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--d);color:inherit;min-height:52px;padding:8px 0"><span>${esc(name)}<br><span class="sm">${sub}</span></span><b style="text-align:right">${val}</b></${nav ? 'button' : 'div'}>`;
+
+export function mountBusinessClock(el: HTMLElement): void {
+  live(el, () => {
+    const M = getData().macro ?? {};
+    const ur = M.UNRATE?.pts ?? [], ic = M.ICSA?.pts ?? [], cpi = M.CPIAUCSL?.pts ?? [], cv = M.T10Y2Y?.pts ?? [];
+    if (!ur.length || !cpi.length) {
+      el.innerHTML = `<div class="card"><h2>Zegar koniunktury</h2><p class="sm">Czekam na dane FRED (bezrobocie, CPI, wnioski o zasiłek).</p></div>`;
+      return;
+    }
+    const trail = clockTrail(ur, ic, cpi, 12);
+    const now = trail[trail.length - 1];
+    const sahm = sahmSeries(ur);
+    const sh = sahm.length ? sahm[sahm.length - 1][1] : null;
+    const cl = claimsSignal(ic);
+    const cs = curveState(cv);
+    const warn = [sh != null && sh >= 0.5, sh != null && sh >= 0.3 && sh < 0.5, cl != null && cl.vsLow > 20, cs?.phase === 'steepening'].filter(Boolean).length;
+    const verdict = sh != null && sh >= 0.5 ? 'Reguła Sahm wyzwolona: historycznie recesja już trwała.' : warn >= 2 ? 'Kilka sygnałów ostrzegawczych naraz. Rynek pracy słabnie.' : warn === 1 ? 'Jeden sygnał ostrzegawczy. Obserwuj rynek pracy.' : 'Brak sygnałów recesji w rynku pracy.';
+    el.innerHTML = `<div class="card"><div class="row"><h2>Zegar koniunktury USA</h2><span class="chip">FRED</span></div>
+    ${now ? `<div class="big" style="margin-top:4px">${PHASES[now.phase].name}</div><p class="sm" style="margin:2px 0 6px">${PHASES[now.phase].text} ${PHASES[now.phase].btc}</p>` : '<p class="sm">Za mało danych na punkt zegara.</p>'}
+    ${trail.length ? clockSvg(trail) : ''}
+    <p class="sm">Kropki to ostatnie 12 miesięcy, duża kropka to teraz. Oś pozioma: kierunek rynku pracy (bezrobocie i wnioski o zasiłek). Oś pionowa: czy inflacja r/r przyspiesza.</p>
+    <div class="sm" style="margin:6px 0;color:var(--t1)"><b>${esc(verdict)}</b></div>
+    ${row('Reguła Sahm', sh == null ? '—' : fx(sh, 2) + ' pp', 'Próg 0,50 pp. Od 1970 r. przekroczenie prawie zawsze oznaczało recesję. W 2024 r. dała pierwszy fałszywy alarm.', { page: 'analiza', an: 'macro', mc: 1 })}
+    ${row('Wnioski o zasiłek (4 tyg.)', cl ? Math.round(cl.avg4 / 1000) + ' tys.' : '—', cl ? `${sgn(cl.vsLow, 0, '%')} nad dołkiem z roku, trend ${cl.trend === 'up' ? 'rosnący' : cl.trend === 'down' ? 'malejący' : 'płaski'}. Ostrzeżenie powyżej +20%.` : 'brak danych')}
+    ${row('Krzywa 10Y–2Y', cs ? sgn(cs.now, 2, ' pp') : '—', cs ? (cs.phase === 'inverted' ? 'Odwrócona. Klasyczny sygnał wyprzedzający.' : cs.phase === 'steepening' ? `Wróciła nad zero po odwróceniu (ostatnio pod kreską ${dateUtc(cs.lastInverted!)}). Recesje zwykle zaczynały się w tej fazie.` : 'Normalna, bez niedawnego odwrócenia.') + ` Dni odwrócenia w 2 latach: ${cs.invertedDays}.` : 'brak danych', { page: 'analiza', an: 'macro', mc: 2 })}
+    <details><summary class="sm">Skąd ten zegar</summary><p class="sm">To uproszczony „zegar inwestycyjny”: cztery fazy z kierunku wzrostu i inflacji. Wzrost liczymy z rynku pracy, bo publikuje się najczęściej (co tydzień i co miesiąc), a PKB jest kwartalny i późny. Reguła Sahm to metoda ekonomistki Claudii Sahm. To opis stanu, nie prognoza.</p></details></div>`;
+  });
+}
+
+let gold: Point[] = [];
+let goldTried = false;
+
+export function mountBottomOrder(el: HTMLElement): void {
+  const draw = (): void => {
+    const D = getData();
+    const spx = D.macro?.SP500?.pts ?? [];
+    const btc = D.closes;
+    const rows: Array<[string, Point[]]> = [['Złoto (PAXG)', gold], ['S&P 500', spx], ['Bitcoin', btc]];
+    const turns = rows.map(([n, s]) => [n, assetTurn(s)] as const);
+    const have = turns.filter((t) => t[1]);
+    const order = [...have].sort((a, b) => a[1]!.low[0] - b[1]!.low[0]).map((t) => t[0]);
+    const nTurned = turns.filter((t) => t[1]?.turned).length;
+    const verdict = have.length < 3 ? 'Ładuję dane złota, S&P 500 i BTC…' : nTurned === 3 ? 'Wszystkie trzy odbiły od dna. Klasyczna sztafeta się zakończyła.' : turns[0][1]?.turned && !turns[2][1]?.turned ? 'Złoto już odbiło, BTC jeszcze nie. W 2018 i 2022 BTC dołkował po złocie i akcjach.' : !turns[0][1]?.turned ? 'Złoto jeszcze nie potwierdziło dna. Sztafeta się nie zaczęła.' : 'Mieszany obraz.';
+    el.innerHTML = `<div class="card"><div class="row"><h2>Kolejność dołków</h2><span class="chip">złoto → akcje → BTC</span></div>
+    <p class="sm" style="margin:4px 0 8px">W bessach 2018 i 2022 płynność wracała najpierw do złota, potem do akcji, a na końcu do BTC. To obserwacja z kilku cykli, nie prawo.</p>
+    ${turns.map(([n, t]) => row(n, t ? (t.turned ? '<span class="chip ok" style="white-space:nowrap">odbiło</span>' : '<span class="chip wa" style="white-space:nowrap">czeka</span>') : '—', t ? `Dołek 2 lat ${dateUtc(t.low[0])} (${t.daysSinceLow} dni temu), cena ${sgn(t.offLow, 0, '%')} nad nim, ${sgn(t.fromHigh, 0, '%')} od szczytu.` : 'brak danych')).join('')}
+    <div class="sm" style="margin-top:8px">${have.length === 3 ? `Kolejność dołków teraz: <b>${order.map(esc).join(' → ')}</b>. ` : ''}<b>${esc(verdict)}</b></div>
+    <p class="sm">„Odbiło” = dołek z 2 lat jest starszy niż 60 dni i cena jest ponad 15% wyżej (albo aktywo rośnie przez całe 2 lata). „Czeka” = brak takiego potwierdzenia.</p></div>`;
+  };
+  if (!goldTried) {
+    goldTried = true;
+    loadPair('XAU/USD', '1d').then((r) => { gold = r.rows.map((k) => [k[0], k[4]] as Point); draw(); }).catch(() => undefined);
+  }
+  live(el, draw);
+}
