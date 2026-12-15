@@ -1,7 +1,9 @@
 // This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
 // If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 // Port do TypeScript wskaźnika „CVDD Bands | Astral Vision” (Pine Script, © AstralVision, MPL-2.0).
-// Zmiana względem oryginału: CVDD pochodzi z API Bitbo zamiast z serii CoinMetrics/Glassnode.
+// Zmiany względem oryginału: realized cap z darmowego CoinMetrics Community (kapitalizacja / MVRV);
+// wolumen Glassnode jest płatny, więc domyślnie CVDD = realized cap / 22 mln (bez odjęcia wolumenu),
+// albo gotowe CVDD z Bitbo, gdy użytkownik poda klucz.
 
 import type { IBar, IndOut, Vals } from './indicators';
 
@@ -31,13 +33,14 @@ export function alignSeries(b: IBar[], pts: Array<{ t: number; v: number }>): Va
   return out;
 }
 
-export function cvddBands(b: IBar[], p: Record<string, number>, pts: Array<{ t: number; v: number }> | undefined, posOverride?: string): IndOut {
+export function cvddBands(b: IBar[], p: Record<string, number>, ext: Record<string, Array<{ t: number; v: number }>> | undefined, posOverride?: string): IndOut {
+  const pts = p.source === 1 ? ext?.cvdd : ext?.rcap?.map((x) => ({ t: x.t, v: x.v / 22_000_000 }));
   const theme = CVDD_THEMES.find((x) => x[0] === p.theme) ?? CVDD_THEMES[0];
   const pos = posOverride ?? theme[2];
   const neg = theme[3];
   if (!pts?.length) {
     const last = b.length - 1;
-    return last < 0 ? { lines: [] } : { lines: [], labels: [{ i: last, y: b[last].c, text: 'CVDD: brak danych. Dodaj klucz Bitbo w ⚙ › Argumenty', color: '#475569' }] };
+    return last < 0 ? { lines: [] } : { lines: [], labels: [{ i: last, y: b[last].c, text: p.source === 1 ? 'CVDD: brak danych. Dodaj klucz Bitbo w ⚙ › Argumenty' : 'CVDD: brak danych (tylko BTC/USD, ładowanie…)', color: '#475569' }] };
   }
   const al = alignSeries(b, pts);
   const valid = (i: number) => al[i] != null && b[i].t > START;

@@ -86,7 +86,7 @@ describe('CVDD Bands (AstralVision)', () => {
     const pts = parseCvdd({ data: [['2016-01-01', '100'], ['2020-01-01', '200'], ['bad', 'x']] });
     expect(pts).toHaveLength(2);
     const b: IBar[] = [{ t: Date.UTC(2021, 0, 1), o: 1, h: 1e9, l: 150, c: 1, v: 1 }];
-    const out = runIndicator({ uid: 'c', id: 'cvdd', params: { glow: 0 } }, b, { barDays: 1, genesis: null, ext: { cvdd: pts } })!;
+    const out = runIndicator({ uid: 'c', id: 'cvdd', params: { glow: 0, source: 1 } }, b, { barDays: 1, genesis: null, ext: { cvdd: pts } })!;
     const mid = out.lines.find((l) => l.name === 'CVDD')!.vals[0]!;
     const bottom = out.lines.find((l) => l.name === 'CVDD dół')!.vals[0]!;
     const top = out.lines.find((l) => l.name === 'CVDD góra')!.vals[0]!;
@@ -97,8 +97,20 @@ describe('CVDD Bands (AstralVision)', () => {
   });
 
   it('bez danych pokazuje etykietę zamiast zmyślonych linii', () => {
-    const out = runIndicator({ uid: 'c', id: 'cvdd', params: {} }, bars, ctx)!;
+    const out = runIndicator({ uid: 'c', id: 'cvdd', params: { source: 1 } }, bars, ctx)!;
     expect(out.lines).toHaveLength(0);
     expect(out.labels?.[0].text).toContain('brak danych');
+  });
+});
+
+describe('CVDD z darmowego realized cap', () => {
+  it('CSV CoinMetrics → realized cap, CVDD = rcap / 22 mln', async () => {
+    const { parseCoinMetricsCsv } = await import('../src/core/cvddData');
+    const csv = 'time,CapMVRVCur,CapMrktCurUSD\n2026-04-06,1.5,1500000000000\n2010-01-01,1,1\n';
+    const pts = parseCoinMetricsCsv(csv);
+    expect(pts).toEqual([{ t: Date.UTC(2026, 3, 6), v: 1e12 }]);
+    const b: IBar[] = [{ t: Date.UTC(2026, 3, 7), o: 1, h: 2, l: 1, c: 1, v: 1 }];
+    const out = runIndicator({ uid: 'c', id: 'cvdd', params: { glow: 0 } }, b, { barDays: 1, genesis: null, ext: { rcap: pts } })!;
+    expect(out.lines.find((l) => l.name === 'CVDD')!.vals[0]).toBeCloseTo(1e12 / 22e6);
   });
 });

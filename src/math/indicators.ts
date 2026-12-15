@@ -495,9 +495,10 @@ export const INDICATORS: IndicatorDef[] = [
       P('shift', 'Przesunięcie dolnego pasma (%)', 120, 50, 300),
       S('theme', 'Motyw', 0, CVDD_THEMES.map(([v, l]) => [v, l] as [number, string])),
       B('glow', 'Poświata linii', true),
+      S('source', 'Źródło CVDD', 0, [[0, 'CoinMetrics: realized cap / 22 mln (darmowe)'], [1, 'Bitbo: gotowe CVDD (klucz API)']]),
     ],
-    info: 'CVDD (Willy Woo) z pasmami AstralVision (MPL-2.0). Historycznie dna cykli BTC wypadały przy linii CVDD, a szczyty przy górnym paśmie. Dane CVDD pobierane z API Bitbo przy użyciu Twojego klucza (plan Pro++), od 08.2011. Tło: czerwone, gdy max świecy ≥ górne pasmo, zielone, gdy min ≤ CVDD.',
-    compute: (b, p, ctx) => cvddBands(b, p, ctx.ext?.cvdd),
+    info: 'CVDD z pasmami AstralVision (MPL-2.0). Historycznie dna cykli BTC wypadały przy linii CVDD, a szczyty przy górnym paśmie. Domyślnie: wzór z kodu (realized cap − wolumen) / 22 mln, z realized cap z darmowego CoinMetrics. Wolumen on-chain (Glassnode) jest płatny, więc nie jest odejmowany; to zawyża linię o kilka procent. Opcjonalnie: gotowe CVDD z Bitbo (klucz). Tło: czerwone, gdy max świecy ≥ górne pasmo, zielone, gdy min ≤ CVDD.',
+    compute: (b, p, ctx) => cvddBands(b, p, ctx.ext),
   },
   // ---------------------------------------------------------------- panele
   {
