@@ -84,3 +84,23 @@ describe('mapa cieplna', () => {
     expect(g[0].cells[2]).toBeCloseTo(-10);
   });
 });
+
+import { goalRows, yearsToPrice } from '../src/math/goals';
+describe('cele', () => {
+  const now = Date.UTC(2026, 11, 15);
+  it('scenariusze rosną z czasem i są uporządkowane', () => {
+    const r = goalRows(1, 0, 0.4, 6, [5, 10], now);
+    expect(r[1].base).toBeGreaterThan(r[0].base);
+    expect(r[0].low).toBeLessThan(r[0].base);
+    expect(r[0].high).toBeGreaterThan(r[0].base);
+  });
+  it('DCA dokłada BTC i kapitał', () => {
+    const r = goalRows(0, 100, 0.4, 6, [5], now)[0];
+    expect(r.invested).toBe(6000);
+    expect(r.qty).toBeGreaterThan(0);
+  });
+  it('lata do celu', () => {
+    expect(yearsToPrice(1, now)).toBeNull();
+    expect(yearsToPrice(1e6, now)!).toBeGreaterThan(1);
+  });
+});

@@ -15,6 +15,7 @@ import { mountEtf, mountOnchain } from './risk/onchainView';
 import { mountBackup } from './settings/backupView';
 import { mountGold } from './macro/goldView';
 import { mountRates } from './macro/ratesView';
+import { mountGoals } from './portfolio/goalsView';
 import { mountRiskHeatmap } from './risk/heatmapView';
 import { mountBottomOrder, mountBusinessClock } from './macro/businessView';
 import { mountRiskHistory } from './risk/riskHistoryView';
@@ -51,6 +52,7 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   bottomorder: mountBottomOrder,
   riskhist: mountRiskHistory,
   heatmap: mountRiskHeatmap,
+  goals: mountGoals,
   leverage: mountLeverage,
   fng: mountFng,
   ledger: mountLedger,
