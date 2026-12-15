@@ -7,6 +7,10 @@ const config: CapacitorConfig = {
   server: {
     androidScheme: 'https',
   },
+  plugins: {
+    // Zapytania przez natywny HTTP: źródła bez nagłówków CORS (np. FRED) działają w aplikacji.
+    CapacitorHttp: { enabled: true },
+  },
 };
 
 export default config;

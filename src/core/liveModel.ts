@@ -9,14 +9,24 @@ import {
   type StructureSnapshot,
 } from '../math/conditionEngine';
 import { buildMarketIntelReadings, FALLBACK_MARKET_INTEL } from '../data/marketIntel';
+import { evaluatePowerLawRisk } from '../math/powerLaw';
 
 /** Model przekazywany do powłoki interfejsu (window.__CM__). */
 export interface LiveModel {
   live: boolean;
   src: 'live' | 'cache' | 'demo';
   time: string;
+  /** Ryzyko Power Law 0..1 (napędza Dynamic DCA) */
   risk: number;
   riskPrev: number | null;
+  /** Ryzyko z modelu cyklu v2 */
+  riskV2: number;
+  plFair: number;
+  plMultiple: number;
+  sma20: number;
+  ema21: number;
+  sma200: number;
+  radar: string[];
   regime: string;
   synth: number;
   phase: number;
@@ -74,7 +84,6 @@ export function buildLiveModel(snap: MarketSnapshot, src: 'live' | 'cache', now 
   const candles = toCandles(snap.weekly, now);
   const sel = selectCandlesForAnalysis(candles, true);
   const risk = evaluateCycleRisk(sel.candles);
-  const prev = sel.candles.length > 1 ? evaluateCycleRisk(sel.candles.slice(0, -1)) : null;
 
   const points = sel.candles.map((c) => ({
     time: c.timestamp,
@@ -96,6 +105,16 @@ export function buildLiveModel(snap: MarketSnapshot, src: 'live' | 'cache', now 
   );
 
   const price = snap.prices.BTC ?? candles[candles.length - 1].close;
+  const plPoints: [number, number][] = sel.candles.map((c) => [c.timestamp + WEEK, c.close]);
+  const pl = evaluatePowerLawRisk([...plPoints, [now, price]]);
+  const plPrev = evaluatePowerLawRisk(plPoints);
+  const radar: string[] = [];
+  const bandLo = Math.min(risk.sma20w, risk.ema21w);
+  const bandHi = Math.max(risk.sma20w, risk.ema21w);
+  if (price > bandHi) radar.push('Cena jest nad pasmem 20W SMA / 21W EMA.');
+  else if (price < bandLo) radar.push('Cena jest pod pasmem 20W SMA / 21W EMA.');
+  else radar.push('Cena testuje pasmo 20W SMA / 21W EMA.');
+  if (bos.lastBosDirection) radar.push(`Ostatnie wybicie struktury (BoS): ${bos.lastBosDirection === 'up' ? 'w górę' : 'w dół'}${structure.fakeOutDetected ? ', możliwe fałszywe' : ''}.`);
   let athIdx = 0;
   candles.forEach((c, i) => {
     if (c.close > candles[athIdx].close) athIdx = i;
@@ -107,8 +126,15 @@ export function buildLiveModel(snap: MarketSnapshot, src: 'live' | 'cache', now 
     live: src === 'live',
     src,
     time: new Date(snap.fetchedAt).toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' }),
-    risk: risk.volatilityAdjustedScore,
-    riskPrev: prev ? prev.volatilityAdjustedScore : null,
+    risk: pl ? pl.risk : risk.volatilityAdjustedScore,
+    riskPrev: plPrev ? plPrev.risk : null,
+    riskV2: risk.volatilityAdjustedScore,
+    plFair: pl ? pl.fair : 0,
+    plMultiple: pl ? pl.multiple : 0,
+    sma20: risk.sma20w,
+    ema21: risk.ema21w,
+    sma200: risk.sma200w,
+    radar,
     regime: REGIME_PL[risk.regimeLabel],
     synth: Math.round(synthesis.synthesisScore),
     phase: Math.round(phase * 100),

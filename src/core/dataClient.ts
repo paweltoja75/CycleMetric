@@ -69,8 +69,22 @@ export async function fetchPrices(): Promise<{ prices: Record<string, number>; c
   return { prices, change24hPct };
 }
 
+/** Cała historia dzienna BTC/USDT z Binance (od sierpnia 2017), w paczkach po 1000 świec. */
+export async function fetchDailyHistory(): Promise<Kline[]> {
+  const out: Kline[] = [];
+  let start = Date.UTC(2017, 7, 17);
+  for (let guard = 0; guard < 10; guard++) {
+    const res = await fetchWithTimeout(`${API}/klines?symbol=BTCUSDT&interval=1d&limit=1000&startTime=${start}`, 10000);
+    const rows = parseKlines(await res.json());
+    out.push(...rows);
+    if (rows.length < 1000) break;
+    start = rows[rows.length - 1][0] + 1;
+  }
+  return out;
+}
+
 export async function fetchMarketSnapshot(): Promise<MarketSnapshot> {
-  const [weekly, daily, p] = await Promise.all([fetchKlines('1w', 500), fetchKlines('1d', 365), fetchPrices()]);
+  const [weekly, daily, p] = await Promise.all([fetchKlines('1w', 1000), fetchDailyHistory(), fetchPrices()]);
   if (weekly.length < 100 || daily.length < 365) throw new Error('Za mało świec');
   return { weekly, daily, prices: p.prices, change24hPct: p.change24hPct, fetchedAt: Date.now() };
 }
@@ -92,4 +106,74 @@ export function saveCachedSnapshot(snap: MarketSnapshot): void {
   } catch {
     /* brak miejsca: działamy bez cache */
   }
+}
+
+// ------------------------------------------------------- źródła dodatkowe
+
+export interface ExtraData {
+  chain?: { height: number; hashrate: number; difficulty: number; fees: number };
+  fng?: { value: number; label: string };
+  dom?: number;
+  etf?: string;
+  fred?: Record<string, { v: number; d: string }>;
+}
+
+const FNG_PL: Record<string, string> = {
+  'Extreme Fear': 'Skrajny strach',
+  Fear: 'Strach',
+  Neutral: 'Neutralnie',
+  Greed: 'Chciwość',
+  'Extreme Greed': 'Skrajna chciwość',
+};
+
+export const FRED_SERIES = ['DGS10', 'T10Y2Y', 'BAMLH0A0HYM2', 'FEDFUNDS', 'M2SL', 'DTWEXBGS'];
+
+async function safe<T>(fn: () => Promise<T>): Promise<T | undefined> {
+  try {
+    return await fn();
+  } catch {
+    return undefined;
+  }
+}
+
+export async function fetchExtras(fredKey: string, etfManual: string): Promise<ExtraData> {
+  const [chain, fng, dom, fred] = await Promise.all([
+    safe(async () => {
+      const [h, hr, fees] = await Promise.all([
+        fetchWithTimeout('https://mempool.space/api/blocks/tip/height').then((r) => r.text()),
+        fetchWithTimeout('https://mempool.space/api/v1/mining/hashrate/3d').then((r) => r.json()),
+        fetchWithTimeout('https://mempool.space/api/v1/fees/recommended').then((r) => r.json()),
+      ]);
+      return {
+        height: Number(h),
+        hashrate: Number(hr.currentHashrate) / 1e18,
+        difficulty: Number(hr.currentDifficulty),
+        fees: Number(fees.halfHourFee),
+      };
+    }),
+    safe(async () => {
+      const j = await fetchWithTimeout('https://api.alternative.me/fng/?limit=1').then((r) => r.json());
+      const d = j.data[0];
+      return { value: Number(d.value), label: FNG_PL[d.value_classification] ?? d.value_classification };
+    }),
+    safe(async () => {
+      const j = await fetchWithTimeout('https://api.coingecko.com/api/v3/global').then((r) => r.json());
+      return Number(j.data.market_cap_percentage.btc);
+    }),
+    fredKey
+      ? safe(async () => {
+          const out: Record<string, { v: number; d: string }> = {};
+          await Promise.all(
+            FRED_SERIES.map(async (id) => {
+              const url = `https://api.stlouisfed.org/fred/series/observations?series_id=${id}&api_key=${encodeURIComponent(fredKey)}&file_type=json&sort_order=desc&limit=10`;
+              const j = await fetchWithTimeout(url).then((r) => r.json());
+              const o = (j.observations as Array<{ date: string; value: string }>).find((x) => x.value !== '.');
+              if (o) out[id] = { v: Number(o.value), d: o.date.split('-').reverse().join('.') };
+            }),
+          );
+          return Object.keys(out).length ? out : undefined;
+        })
+      : Promise.resolve(undefined),
+  ]);
+  return { chain, fng, dom, fred, etf: etfManual || undefined };
 }
