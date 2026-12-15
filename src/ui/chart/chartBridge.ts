@@ -322,7 +322,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
   ${fullscreen ? '' : '<button class="chip cl-full" style="min-height:36px;margin-left:auto">Pełny ekran</button>'}
 </div>
 <div class="sm cl-note" style="padding:4px ${fullscreen ? '8px' : '12px'} 0"></div>
-<div class="cl-host" style="${fullscreen ? 'flex:1;min-height:0' : 'height:460px'};margin-top:6px"></div>
+<div style="position:relative;${fullscreen ? 'flex:1;min-height:0;display:flex;flex-direction:column' : ''}"><div class="cl-host" style="${fullscreen ? 'flex:1;min-height:0' : 'height:460px'};margin-top:6px"></div><button class="cl-markeye" aria-label="Pokaż lub ukryj znaczniki" title="Znaczniki: szczyty, dna, halvingi" style="position:absolute;top:30px;right:68px;width:36px;height:36px;border-radius:18px;border:1px solid var(--b);background:rgba(17,27,43,.85);color:var(--t);display:flex;align-items:center;justify-content:center;padding:0;z-index:2"></button></div>
 <div class="cl-sel" style="display:none;gap:6px;padding:8px;flex-wrap:wrap;justify-content:center"></div>
 <div class="cl-panel" style="display:none;padding:8px 12px;max-height:${fullscreen ? '45vh' : 'none'};overflow:auto"></div>
 <div class="tb8 cl-tools" style="grid-template-columns:repeat(7,1fr)">${btn('data-tool="cursor"', 'cursor', 'Kursor')}${GROUPS.map((g) => btn(`data-grp="${g.id}"`, g.id === 'measure' ? 'measure' : g.id, `${GROUP_LABEL[g.id]} ▾`)).join('')}${btn('data-act="ind"', 'ind', 'Wskaźniki')}${btn('data-act="layers"', 'layers', 'Warstwy')}${btn('data-act="marks"', 'marks', 'Znaczniki')}${btn('data-act="eye"', 'eye', 'Oko ▾')}${btn('data-act="lock"', 'lock', 'Blokada')}${btn('data-act="undo"', 'undo', 'Cofnij')}</div>
@@ -350,6 +350,10 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
     (root.querySelector('[data-log]') as HTMLElement).classList.toggle('on', e.isLog());
     (root.querySelector('[data-act=eye]') as HTMLElement).classList.toggle('on', e.isHidden() || e.isIndicatorsHidden() || panelMode === 'eye');
     (root.querySelector('[data-act=marks]') as HTMLElement).classList.toggle('on', load<boolean>(MARKS_KEY, true));
+    const me = root.querySelector('.cl-markeye') as HTMLElement;
+    const mOn = load<boolean>(MARKS_KEY, true);
+    me.innerHTML = mOn ? ICONS.eye : I('<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/><path d="M4 4l16 16"/>');
+    me.style.opacity = mOn ? '1' : '.7';
     (root.querySelector('[data-act=ind]') as HTMLElement).classList.toggle('on', inds.some((a) => !a.hidden) || panelMode === 'ind');
     (root.querySelector('[data-act=layers]') as HTMLElement).classList.toggle('on', panelMode === 'layers');
     (root.querySelector('[data-mag]') as HTMLElement).classList.toggle('on', e.isMagnet());
@@ -637,6 +641,7 @@ ${list.length ? `<div class="sm" style="margin:10px 0 4px">Zapisane wzory:</div>
     window.__CM_TOAST__?.(on ? 'Wszystkie rysunki zablokowane' : 'Rysunki odblokowane');
     refreshTools();
   };
+  (root.querySelector('.cl-markeye') as HTMLButtonElement).onclick = () => (root.querySelector('[data-act=marks]') as HTMLButtonElement).click();
   (root.querySelector('[data-act=marks]') as HTMLButtonElement).onclick = () => {
     const on = !load<boolean>(MARKS_KEY, true);
     save(MARKS_KEY, on);
