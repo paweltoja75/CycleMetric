@@ -10,12 +10,13 @@ import {
 import { buildLiveModel, type LiveModel } from './core/liveModel';
 import { mergeDaily, mergeWeekly } from './core/history';
 import { cachedMacro, loadMacro } from './core/macroData';
+import { cachedOnchain, loadOnchain } from './core/onchainData';
 import { setData } from './core/store';
 import { initFeatures } from './features';
 import { loadReleaseDates } from './features/macro/events';
 import { getMarkers, mountAsset, mountLab, setMarkers, setSeries, type MarkerEntry } from './ui/chart/chartBridge';
 
-type ShellModel = Partial<LiveModel> & { ext?: ExtraData; fredKey?: string };
+type ShellModel = Partial<LiveModel> & { ext?: ExtraData; fredKey?: string; rpLive?: number; rpDate?: string };
 
 declare global {
   interface Window {
@@ -104,7 +105,7 @@ async function boot(): Promise<void> {
   model.ext = cachedExtras();
   model.fredKey = readLocal('cm_fred_key');
   window.__CM__ = model;
-  setData({ ext: model.ext, macro: cachedMacro() });
+  setData({ ext: model.ext, macro: cachedMacro(), onchain: cachedOnchain() });
   if (base) publishSeries(base, model);
   else setSeries(undefined, undefined);
 
@@ -114,12 +115,29 @@ async function boot(): Promise<void> {
 
   void loadExtras(false);
   void loadMacroData();
+  const applyOnchain = (onchain: Awaited<ReturnType<typeof loadOnchain>>) => {
+    if (!onchain) return;
+    setData({ onchain });
+    const rp = onchain.series['realized-price'];
+    const l = rp?.[rp.length - 1];
+    if (l) window.__CM_APPLY__?.({ rpLive: l[1], rpDate: new Date(l[0]).toLocaleDateString('pl-PL') } as ShellModel, false);
+  };
+  void loadOnchain().then(applyOnchain);
+  void import('@capacitor/app')
+    .then(({ App }) =>
+      App.addListener('backButton', () => {
+        const handled = (window as unknown as { __CM_BACK__?: () => boolean }).__CM_BACK__?.();
+        if (!handled) void App.exitApp();
+      }),
+    )
+    .catch(() => undefined);
   window.__CM_REFRESH__ = () => {
     void loadExtras(true);
     void loadMacroData(true);
   };
   setInterval(() => void loadExtras(false), EXTRA_REFRESH_MS);
   setInterval(() => void loadMacroData(), MACRO_REFRESH_MS);
+  setInterval(() => void loadOnchain().then(applyOnchain), 3 * 3600_000);
 
   if (!first) {
     network

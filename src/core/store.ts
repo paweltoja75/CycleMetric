@@ -4,6 +4,7 @@
  */
 import type { ExtraData, Kline } from './dataClient';
 import type { MacroBundle } from './macroData';
+import type { OnchainBundle } from './onchainData';
 import type { Point } from '../math/stats';
 
 export interface AppData {
@@ -17,6 +18,7 @@ export interface AppData {
   live: boolean;
   ext?: ExtraData;
   macro?: MacroBundle;
+  onchain?: OnchainBundle;
 }
 
 const state: AppData = { daily: [], weekly: [], closes: [], live: false };

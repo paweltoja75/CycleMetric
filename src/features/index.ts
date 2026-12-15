@@ -11,6 +11,8 @@ import { mountWhere } from './cycles/whereView';
 import { mountWaves } from './cycles/wavesView';
 import { mountToday, mountNextEvent } from './start/todayView';
 import { mountReplay } from './start/replayView';
+import { mountEtf, mountOnchain } from './risk/onchainView';
+import { mountBackup } from './settings/backupView';
 import { findAndFlash, mountSearch } from './search/searchView';
 import type { NavTarget } from './search/searchIndex';
 
@@ -24,6 +26,9 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   today: mountToday,
   'next-event': mountNextEvent,
   replay: mountReplay,
+  onchain: mountOnchain,
+  etf: mountEtf,
+  backup: mountBackup,
 };
 
 export function mountFeatures(root: ParentNode = document): void {
