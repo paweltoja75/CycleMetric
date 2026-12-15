@@ -36,3 +36,20 @@ describe('memo changes', () => {
     expect(c[0]).toContain('+10,0%');
   });
 });
+
+import { parseBinanceCsv } from '../src/math/ledger';
+describe('import CSV Binance', () => {
+  it('format Pair/Executed', () => {
+    const r = parseBinanceCsv('Date(UTC),Pair,Side,Price,Executed,Amount,Fee\n2024-03-01 10:00:00,BTCUSDT,BUY,62000,0.00100000BTC,62.00USDT,0.000001BTC\n2024-03-02 10:00:00,ETHBTC,BUY,0.05,1ETH,0.05BTC,0.001ETH\n2024-03-03 11:00:00,BTCFDUSD,SELL,"63,000",0.002BTC,126FDUSD,0.12FDUSD');
+    expect(r.entries.length).toBe(2);
+    expect(r.skipped).toBe(1);
+    expect(r.entries[0]).toMatchObject({ d: '2024-03-01', a: 'BTC', side: 'buy', q: 0.001, p: 62000 });
+    expect(r.entries[0].fee).toBeCloseTo(0.062);
+    expect(r.entries[1]).toMatchObject({ a: 'BTC', side: 'sell', p: 63000, fee: 0.12 });
+  });
+  it('format Market/Type', () => {
+    const r = parseBinanceCsv('Date(UTC),Market,Type,Price,Amount,Total,Fee,Fee Coin\n2023-01-05 08:00:00,SOLUSDT,BUY,11.5,10,115,0.115,USDT');
+    expect(r.entries[0]).toMatchObject({ a: 'SOL', q: 10, p: 11.5, fee: 0.115 });
+  });
+  it('nieznany plik', () => expect(parseBinanceCsv('a,b\n1,2').entries).toEqual([]));
+});

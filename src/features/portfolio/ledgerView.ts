@@ -1,5 +1,5 @@
 import { getData } from '../../core/store';
-import { summarize, toCsv, valueHistory, type LedgerEntry } from '../../math/ledger';
+import { entryKey, parseBinanceCsv, summarize, toCsv, valueHistory, type LedgerEntry } from '../../math/ledger';
 import { dcaStreak, dcaSuggestion, type DcaSuggestion } from '../../math/dcaPlan';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { esc, fx, live, sgn, usd } from '../ui';
@@ -151,8 +151,10 @@ export function mountLedger(el: HTMLElement): void {
       .sort((x, y) => (x.d < y.d ? 1 : -1))
       .map((e) => `<div class="row sm" style="min-height:44px;border-top:1px solid var(--d)"><span>${esc(e.d)} · <b style="color:${e.side === 'buy' ? 'var(--ok,#22c55e)' : 'var(--er,#ef4444)'}">${e.side === 'buy' ? 'kupno' : 'sprzedaż'}</b> ${fx(e.q, 6)} ${esc(e.a)} po ${usd(e.p)}${e.note ? '<br>' + esc(e.note) : ''}</span><button class="ib" data-del="${esc(e.id)}" aria-label="Usuń wpis">✕</button></div>`)
       .join('')}</details>
-    <div class="row" style="gap:8px;margin-top:10px"><button class="sbtn" data-lg="csv">Eksport CSV</button><button class="sbtn" data-lg="sync">Ustaw w aktywach</button></div>
-    <p class="sm">„Ustaw w aktywach” przepisuje ilości i średnie ceny z rejestru do Kuli Śnieżnej. Rejestr jest też w kopii zapasowej JSON.</p>` : ''}</div>`;
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><button class="sbtn" data-lg="csv">Eksport CSV</button><button class="sbtn" data-lg="sync" style="grid-column:1/3">Ustaw w aktywach</button></div>
+    <p class="sm">„Ustaw w aktywach” przepisuje ilości i średnie ceny z rejestru do Kuli Śnieżnej. Rejestr jest też w kopii zapasowej JSON.</p>` : ''}
+    <button class="sbtn" data-lg="imp" style="margin-top:8px">Import CSV z Binance</button><input type="file" accept=".csv,text/csv,text/plain" data-lg="file" hidden>
+    <p class="sm">Binance → Zlecenia → Historia transakcji spot → Eksport. Wczytujemy pary w USDT, USDC i FDUSD. Powtórzone wiersze są pomijane. Plik zostaje na telefonie.</p></div>`;
 
     const btc = valueHistory(list, 'BTC', getData().closes as Array<[number, number]>);
     const chEl = el.querySelector<HTMLElement>('[data-lg-ch]');
@@ -205,6 +207,22 @@ export function mountLedger(el: HTMLElement): void {
     );
     const csv = el.querySelector<HTMLElement>('[data-lg=csv]');
     if (csv) csv.onclick = () => void shareCsv(toCsv(list));
+    const file = el.querySelector<HTMLInputElement>('[data-lg=file]');
+    const imp = el.querySelector<HTMLElement>('[data-lg=imp]');
+    if (imp && file) {
+      imp.onclick = () => file.click();
+      file.onchange = async () => {
+        const f = file.files?.[0];
+        if (!f) return;
+        const { entries, skipped } = parseBinanceCsv(await f.text());
+        const have = new Set(list.map(entryKey));
+        const fresh = entries.filter((e) => !have.has(entryKey(e)));
+        list = [...list, ...fresh];
+        save(list);
+        draw();
+        window.__CM_TOAST__?.(entries.length || skipped ? `Dodano ${fresh.length} transakcji${entries.length - fresh.length ? `, ${entries.length - fresh.length} już było` : ''}${skipped ? `, pominięto ${skipped} (pary bez USD lub inny format)` : ''}.` : 'Nie rozpoznano pliku. Użyj eksportu „Historia transakcji spot” z Binance.');
+      };
+    }
     const sync = el.querySelector<HTMLElement>('[data-lg=sync]');
     if (sync)
       sync.onclick = () => {
