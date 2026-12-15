@@ -92,6 +92,7 @@ export interface IndCtx {
 }
 
 import { CVDD_THEMES, alignSeries, cvddBands } from './cvddBands';
+import { powerLawRiskSeries } from './powerLaw';
 
 const DAY = 86_400_000;
 
@@ -681,6 +682,41 @@ export const INDICATORS: IndicatorDef[] = [
     compute: (b, p, ctx) => {
       const m = sma(b.map((k) => k.c), bars(p.weeks * 7, ctx));
       return { lines: [{ name: '× 200W', color: '', vals: m.map((v, i) => (v == null ? null : b[i].c / v)), width: 1.6 }], hlines: [{ y: 1, color: 'rgba(34,197,94,.6)' }] };
+    },
+  },
+  {
+    id: 'riskpl', name: 'Ryzyko 0–1 (model potęgowy)', kind: 'pane', color: '#38bdf8', needs: 'btc', params: [P('lo', 'Próg akumulacji', 0.2, 0, 0.5, 0.05), P('hi', 'Próg przegrzania', 0.8, 0.5, 1, 0.05)],
+    info: 'To samo ryzyko co na Starcie i w Dynamic DCA: położenie ceny względem trendu potęgowego BTC (0 = najtaniej w historii, 1 = najdrożej). Tylko dla BTC/USD.',
+    compute: (b, p, ctx) => {
+      if (!ctx.genesis || !b.length) return { lines: [] };
+      // Normalizacja z pełnej historii dziennej (jak na Starcie), a nie tylko z widocznych świec.
+      const full = ctx.ext?.btc?.length ? ctx.ext.btc.map((x) => [x.t, x.v] as [number, number]) : b.map((k) => [k.t, k.c] as [number, number]);
+      const lastT = full[full.length - 1][0];
+      const pts = [...full, ...b.filter((k) => k.t > lastT).map((k) => [k.t, k.c] as [number, number])];
+      const r = powerLawRiskSeries(pts);
+      const ref = r.map(([t, v]) => ({ t, v }));
+      const vals = alignSeries(b, ref);
+      return {
+        range: [0, 1],
+        lines: [{ name: 'Ryzyko', color: '', vals, width: 1.8 }],
+        hlines: [{ y: p.lo, color: 'rgba(34,197,94,.7)' }, { y: 0.5, color: 'rgba(148,163,184,.4)' }, { y: p.hi, color: 'rgba(239,68,68,.7)' }],
+      };
+    },
+  },
+  {
+    id: 'mvrvr', name: 'MVRV (cena / cena realizowana)', kind: 'pane', color: '#a78bfa', needs: 'onchain', params: [P('lo', 'Strefa dna', 1, 0.5, 2, 0.05), P('hi', 'Strefa szczytu', 3.5, 2, 6, 0.1)],
+    info: 'Cena podzielona przez cenę realizowaną (średni koszt monet) z darmowego CoinMetrics Community, od 2011 r. Poniżej 1 rynek jest na stracie (historyczne dna), powyżej 3,5 szczyty starszych cykli. Tylko dla BTC/USD.',
+    compute: (b, p, ctx) => {
+      const rp = ctx.ext?.rprice;
+      if (!rp?.length) {
+        const last = b.length - 1;
+        return { lines: [], labels: last >= 0 ? [{ i: last, y: 1, text: 'MVRV: ładowanie danych on-chain…', color: '#475569' }] : [] };
+      }
+      const r = alignSeries(b, rp);
+      return {
+        lines: [{ name: 'MVRV', color: '', vals: r.map((v, i) => (v && v > 0 && b[i].t > Date.UTC(2011, 0, 1) ? b[i].c / v : null)), width: 1.8 }],
+        hlines: [{ y: p.lo, color: 'rgba(34,197,94,.7)' }, { y: p.hi, color: 'rgba(239,68,68,.7)' }],
+      };
     },
   },
   {

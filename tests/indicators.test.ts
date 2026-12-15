@@ -144,3 +144,20 @@ describe('MA ribbon', () => {
     expect(out.lines[3].hidden).toBe(true);
   });
 });
+
+describe('panele ryzyka', () => {
+  it('riskpl w zakresie 0–1 i normalizacja z pełnej historii', () => {
+    const late = bars.map((k) => ({ ...k, t: k.t + 3 * 365 * DAY }));
+    const btc = late.map((k) => ({ t: k.t, v: k.c }));
+    const out = runIndicator({ uid: 'r', id: 'riskpl', params: { lo: 0.2, hi: 0.8 } }, late.slice(-100), { ...ctx, ext: { btc } })!;
+    const v = out.lines[0].vals.filter((x): x is number => x != null);
+    expect(v.length).toBe(100);
+    expect(Math.min(...v)).toBeGreaterThanOrEqual(0);
+    expect(Math.max(...v)).toBeLessThanOrEqual(1);
+  });
+  it('mvrvr = cena / cena realizowana', () => {
+    const rprice = bars.map((k) => ({ t: k.t, v: k.c / 2 }));
+    const out = runIndicator({ uid: 'm', id: 'mvrvr', params: { lo: 1, hi: 3.5 } }, bars, { ...ctx, ext: { rprice } })!;
+    expect(out.lines[0].vals[500]).toBeCloseTo(2, 5);
+  });
+});

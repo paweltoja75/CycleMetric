@@ -1,6 +1,7 @@
 import { GROUPS, TEXT_TOOLS, TOOL_DEFS, toolDef } from './drawTools';
 import { ChartEngine, type Bar, type ChartMarker, type Drawing, type LayerFlags, type ToolId } from './chartEngine';
 import type { Kline } from '../../core/dataClient';
+import { getData } from '../../core/store';
 import { INTERVALS, PAIRS, aggregate, loadInterval, loadPair, monthlyFromDaily, pairDef, quickQuote, refreshEvery, type PairId } from '../../core/pairData';
 import { SYN_EXAMPLES, FRED_ALIASES, loadSynthetic, parseFormula } from '../../core/synthetic';
 import { getCvddKey, loadCvdd, loadOnchain, setCvddKey } from '../../core/cvddData';
@@ -695,7 +696,11 @@ ${list.length ? `<div class="sm" style="margin:10px 0 4px">Zapisane wzory:</div>
   const ensureExt = (force = false): void => {
     const need = inds.filter((a) => !a.hidden && indicatorDef(a.id)?.needs);
     if (!need.length) return;
-    if (need.some((a) => a.id !== 'cvdd' || a.params.source !== 1))
+    if (need.some((a) => indicatorDef(a.id)?.needs === 'btc')) {
+      const btc = getData().closes.map(([t, v]) => ({ t, v }));
+      engines.forEach((x, k) => k.startsWith('lab') && x.setExternal('btc', btc));
+    }
+    if (need.some((a) => indicatorDef(a.id)?.needs !== 'btc' && (a.id !== 'cvdd' || a.params.source !== 1)))
       void loadOnchain().then((r) => {
         cvddMsg = `Dane on-chain: ${r.rcap.length ? `${r.rcap.length} dni, ${r.note}` : r.note}`;
         engines.forEach((x, k) => {
@@ -732,7 +737,7 @@ ${list.length ? `<div class="sm" style="margin:10px 0 4px">Zapisane wzory:</div>
     if (editTab === 'arg') {
       body =
         `<div class="sm" style="margin:6px 0">${esc(def.info)}</div>` +
-        (def.needs
+        (def.needs && def.needs !== 'btc'
           ? `<div class="sm" style="margin:6px 0">${esc(cvddMsg)}</div>` + (def.needs !== 'cvdd' || p.source !== 1 ? '' : `<div style="margin:6px 0;padding:8px;border:1px dashed var(--b);border-radius:8px"><div class="sm" style="margin-bottom:6px">Klucz API Bitbo (zostaje tylko w telefonie)${getCvddKey() ? ': zapisany' : ''}. Dane tylko dla BTC/USD.</div><div style="display:flex;gap:6px"><input type="password" class="cl-cvddkey" placeholder="${getCvddKey() ? '••••••••' : 'Wklej klucz'}" autocomplete="off" style="flex:1;${inputCss}"><button class="chip cl-cvddsave" style="min-height:36px">Zapisz</button></div></div>`)
           : '') +
         def.params
