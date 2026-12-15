@@ -156,3 +156,159 @@ export async function loadPair(id: PairId, interval: Interval): Promise<{ rows: 
     throw e;
   }
 }
+
+// ------------------------------------------------------------- interwały niestandardowe
+
+/** Wszystkie interwały Chart Lab. R… to wykresy zakresowe (range bars). */
+export const INTERVALS: Array<{ id: string; label: string; group: string }> = [
+  ...['1s', '5s', '10s', '15s', '30s', '45s'].map((id) => ({ id, label: id.replace('s', ' s'), group: 'Sekundy' })),
+  ...['1m', '2m', '3m', '5m', '10m', '15m', '30m', '45m'].map((id) => ({ id, label: id.replace('m', ' min'), group: 'Minuty' })),
+  ...['1h', '2h', '3h', '4h'].map((id) => ({ id, label: id.replace('h', ' godz.'), group: 'Godziny' })),
+  { id: '1D', label: '1 dzień', group: 'Dni i dłużej' },
+  { id: '1W', label: '1 tydzień', group: 'Dni i dłużej' },
+  { id: '1M', label: '1 miesiąc', group: 'Dni i dłużej' },
+  { id: '3M', label: '3 miesiące', group: 'Dni i dłużej' },
+  { id: '6M', label: '6 miesięcy', group: 'Dni i dłużej' },
+  { id: '12M', label: '12 miesięcy', group: 'Dni i dłużej' },
+  ...['R1', 'R10', 'R100', 'R1000'].map((id) => ({ id, label: `${id.slice(1)} ${id === 'R1' ? 'zakres' : 'zakresów'}`, group: 'Zakresy (range)' })),
+];
+
+/** Interwał bazowy Binance, mnożnik agregacji i liczba stron (po 1000 świec). */
+export function intervalPlan(tf: string): { base: string; factor: number; pages: number; monthly?: boolean } {
+  const m: Record<string, [string, number]> = {
+    '1s': ['1s', 1], '5s': ['1s', 5], '10s': ['1s', 10], '15s': ['1s', 15], '30s': ['1s', 30], '45s': ['1s', 45],
+    '1m': ['1m', 1], '2m': ['1m', 2], '3m': ['3m', 1], '5m': ['5m', 1], '10m': ['5m', 2], '15m': ['15m', 1], '30m': ['30m', 1], '45m': ['15m', 3],
+    '1h': ['1h', 1], '2h': ['2h', 1], '3h': ['1h', 3], '4h': ['4h', 1],
+    '1D': ['1d', 1], '1W': ['1w', 1], '1M': ['1M', 1], '3M': ['1M', 3], '6M': ['1M', 6], '12M': ['1M', 12],
+    R1: ['1m', 1], R10: ['1m', 1], R100: ['15m', 1], R1000: ['4h', 1],
+  };
+  const [base, factor] = m[tf] ?? ['1d', 1];
+  const pages = tf.startsWith('R') ? 2 : factor === 1 ? 1 : Math.min(6, Math.ceil((factor * 300) / 1000));
+  return { base, factor, pages, monthly: base === '1M' };
+}
+
+/** Jak często odświeżać interwał na żywo (ms); 0 = bez automatycznego odświeżania. */
+export function refreshEvery(tf: string): number {
+  if (tf.endsWith('s')) return 2000;
+  if (tf.endsWith('m') || tf.startsWith('R')) return 10_000;
+  if (tf.endsWith('h')) return 60_000;
+  return 0;
+}
+
+/** Agregacja świec: stały krok (sekundy/minuty/godziny) albo miesiące kalendarzowe. */
+export function aggregate(rows: Kline[], factor: number, monthly = false, baseMs = 0): Kline[] {
+  if (factor <= 1) return rows;
+  const out: Kline[] = [];
+  let key = NaN;
+  let cur: Kline | null = null;
+  for (const k of rows) {
+    const d = new Date(k[0]);
+    const g = monthly ? Math.floor((d.getUTCFullYear() * 12 + d.getUTCMonth()) / factor) : Math.floor(k[0] / (baseMs * factor));
+    if (!cur || g !== key) {
+      if (cur) out.push(cur);
+      key = g;
+      const t0 = monthly ? Date.UTC(Math.floor((g * factor) / 12), (g * factor) % 12, 1) : g * baseMs * factor;
+      cur = [t0, k[1], k[2], k[3], k[4], k[5]];
+    } else {
+      cur[2] = Math.max(cur[2], k[2]);
+      cur[3] = Math.min(cur[3], k[3]);
+      cur[4] = k[4];
+      cur[5] += k[5];
+    }
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+/** Wielkość „ticku” do wykresów zakresowych: 1/10 000 rzędu wielkości ceny (BTC ≈ 1 USD). */
+export const rangeTick = (price: number): number => Math.pow(10, Math.floor(Math.log10(Math.max(price, 1e-12))) - 4);
+
+/**
+ * Wykres zakresowy: nowa świeca zaczyna się, gdy cena przejdzie pełny zakres `size` od otwarcia.
+ * Ścieżka ceny w świecy źródłowej przybliżona jako O → L → H → C (spadkowa) albo O → H → L → C.
+ */
+export function rangeBars(rows: Kline[], size: number, max = 1500): Kline[] {
+  if (!rows.length || !(size > 0)) return [];
+  const out: Kline[] = [];
+  let o = rows[0][1];
+  let h = o;
+  let l = o;
+  let vol = 0;
+  let seq = 0;
+  for (const k of rows) {
+    const path = k[4] >= k[1] ? [k[1], k[3], k[2], k[4]] : [k[1], k[2], k[3], k[4]];
+    vol += k[5];
+    for (const p of path) {
+      for (let guard = 0; guard < 100_000; guard++) {
+        if (p > l + size) {
+          const c = l + size;
+          out.push([k[0] + seq++, o, c, l, c, vol]);
+          vol = 0;
+          o = h = l = c;
+          continue;
+        }
+        if (p < h - size) {
+          const c = h - size;
+          out.push([k[0] + seq++, o, h, c, c, vol]);
+          vol = 0;
+          o = h = l = c;
+          continue;
+        }
+        if (p > h) h = p;
+        if (p < l) l = p;
+        break;
+      }
+    }
+  }
+  out.push([rows[rows.length - 1][0] + seq, o, h, l, rows[rows.length - 1][4], vol]);
+  return out.slice(-max);
+}
+
+const BASE_MS: Record<string, number> = { '1s': 1000, '1m': 60_000, '3m': 180_000, '5m': 300_000, '15m': 900_000, '30m': 1_800_000, '1h': 3_600_000, '2h': 7_200_000, '4h': 14_400_000, '1d': 86_400_000, '1w': 604_800_000 };
+
+async function klinesPaged(symbol: string, base: string, pages: number): Promise<Kline[]> {
+  let end: number | undefined;
+  let all: Kline[] = [];
+  for (let i = 0; i < pages; i++) {
+    const url = `${API}/klines?symbol=${symbol}&interval=${base}&limit=1000${end ? `&endTime=${end}` : ''}`;
+    const res = await fetchWithTimeout(url);
+    const raw = (await res.json()) as unknown[];
+    if (!Array.isArray(raw) || !raw.length) break;
+    const rows = raw.map((r) => {
+      const a = r as unknown[];
+      return [Number(a[0]), Number(a[1]), Number(a[2]), Number(a[3]), Number(a[4]), Number(a[5])] as Kline;
+    });
+    all = [...rows, ...all];
+    end = rows[0][0] - 1;
+    if (rows.length < 1000) break;
+  }
+  return all;
+}
+
+/** Świece pary dla dowolnego interwału (pobranie na żywo, bez trwałego cache dla interwałów śróddziennych). */
+export async function loadInterval(id: PairId, tf: string): Promise<{ rows: Kline[]; at: number; note: string }> {
+  const plan = intervalPlan(tf);
+  if (['1D', '1W', '1M'].includes(tf)) {
+    const r = await loadPair(id, plan.base as Interval);
+    return { rows: r.rows, at: r.at, note: r.cached ? 'z cache' : 'na żywo' };
+  }
+  if (['3M', '6M', '12M'].includes(tf)) {
+    const r = await loadPair(id, '1M');
+    return { rows: aggregate(r.rows, plan.factor, true), at: r.at, note: r.cached ? 'z cache' : 'na żywo' };
+  }
+  const def = pairDef(id);
+  let rows: Kline[];
+  if (typeof def.src === 'string') rows = await klinesPaged(def.src, plan.base, plan.pages);
+  else {
+    const [a, b] = await Promise.all([klinesPaged(def.src[0], plan.base, plan.pages), klinesPaged(def.src[1], plan.base, plan.pages)]);
+    rows = ratioKlines(a, b);
+  }
+  if (def.invert) rows = invertKlines(rows);
+  if (tf.startsWith('R')) {
+    const n = Number(tf.slice(1));
+    const last = rows.length ? rows[rows.length - 1][4] : 0;
+    const tick = rangeTick(last);
+    return { rows: rangeBars(rows, n * tick), at: Date.now(), note: `zakres ${n} × ${tick >= 1 ? tick : tick.toPrecision(1)} = ${(n * tick).toPrecision(3)} · z świec ${plan.base}` };
+  }
+  return { rows: aggregate(rows, plan.factor, false, BASE_MS[plan.base] ?? 1000), at: Date.now(), note: 'na żywo' };
+}

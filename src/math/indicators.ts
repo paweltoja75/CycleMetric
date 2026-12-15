@@ -1,0 +1,463 @@
+/**
+ * Biblioteka wskaźników Chart Lab. Własne implementacje publicznie znanych metod
+ * (bez kopiowania zamkniętego kodu autorów). Każdy wskaźnik ma parametry edytowalne w ustawieniach.
+ */
+
+export interface IBar {
+  t: number;
+  o: number;
+  h: number;
+  l: number;
+  c: number;
+  v: number;
+}
+
+export type Vals = (number | null)[];
+
+export interface IndLine {
+  name: string;
+  color: string;
+  vals: Vals;
+  dash?: number[];
+  width?: number;
+}
+
+export interface IndBand {
+  upper: Vals;
+  lower: Vals;
+  color: string;
+}
+
+export interface IndBox {
+  i0: number;
+  i1: number;
+  top: number;
+  bot: number;
+  color: string;
+}
+
+export interface IndOut {
+  lines: IndLine[];
+  bands?: IndBand[];
+  boxes?: IndBox[];
+  hist?: { vals: Vals; up: string; down: string };
+  hlines?: Array<{ y: number; color: string }>;
+  /** stały zakres panelu (oscylatory) */
+  range?: [number, number];
+  /** segmenty poziome (wsparcia/opory) */
+  segs?: Array<{ i0: number; i1: number; y: number; color: string }>;
+}
+
+export interface ParamDef {
+  key: string;
+  label: string;
+  def: number;
+  min: number;
+  max: number;
+  step: number;
+}
+
+export interface IndicatorDef {
+  id: string;
+  name: string;
+  /** overlay = na wykresie ceny, pane = osobny panel pod wykresem, profile = profil wolumenu */
+  kind: 'overlay' | 'pane' | 'profile';
+  color: string;
+  params: ParamDef[];
+  info: string;
+  compute: (b: IBar[], p: Record<string, number>, ctx: IndCtx) => IndOut;
+}
+
+export interface IndCtx {
+  /** długość świecy w dniach (dla wskaźników liczonych w dniach) */
+  barDays: number;
+  /** czas genezy dla regresji (BTC: 03.01.2009) */
+  genesis: number | null;
+}
+
+const DAY = 86_400_000;
+
+// ------------------------------------------------------------------ narzędzia
+
+export function sma(v: number[], n: number): Vals {
+  const out: Vals = [];
+  let s = 0;
+  for (let i = 0; i < v.length; i++) {
+    s += v[i];
+    if (i >= n) s -= v[i - n];
+    out.push(i >= n - 1 ? s / n : null);
+  }
+  return out;
+}
+
+export function ema(v: number[], n: number): Vals {
+  const k = 2 / (n + 1);
+  let e = v[0];
+  return v.map((x, i) => {
+    e = i === 0 ? x : x * k + e * (1 - k);
+    return i >= n - 1 ? e : null;
+  });
+}
+
+function emaN(v: Vals, n: number): Vals {
+  const k = 2 / (n + 1);
+  let e: number | null = null;
+  let cnt = 0;
+  return v.map((x) => {
+    if (x == null) return null;
+    e = e == null ? x : x * k + e * (1 - k);
+    cnt++;
+    return cnt >= n ? e : null;
+  });
+}
+
+function stdev(v: number[], n: number): Vals {
+  const m = sma(v, n);
+  return v.map((_, i) => {
+    if (i < n - 1 || m[i] == null) return null;
+    let s = 0;
+    for (let j = i - n + 1; j <= i; j++) s += (v[j] - (m[i] as number)) ** 2;
+    return Math.sqrt(s / n);
+  });
+}
+
+export function rsi(c: number[], n: number): Vals {
+  const out: Vals = [null];
+  let up = 0;
+  let dn = 0;
+  for (let i = 1; i < c.length; i++) {
+    const d = c[i] - c[i - 1];
+    const u = Math.max(0, d);
+    const w = Math.max(0, -d);
+    if (i <= n) {
+      up += u / n;
+      dn += w / n;
+      out.push(i === n ? (dn === 0 ? 100 : 100 - 100 / (1 + up / dn)) : null);
+    } else {
+      up = (up * (n - 1) + u) / n;
+      dn = (dn * (n - 1) + w) / n;
+      out.push(dn === 0 ? 100 : 100 - 100 / (1 + up / dn));
+    }
+  }
+  return out;
+}
+
+function atr(b: IBar[], n: number): Vals {
+  const tr = b.map((k, i) => (i === 0 ? k.h - k.l : Math.max(k.h - k.l, Math.abs(k.h - b[i - 1].c), Math.abs(k.l - b[i - 1].c))));
+  return emaN(tr, n);
+}
+
+const bars = (days: number, ctx: IndCtx): number => Math.max(2, Math.round(days / Math.max(ctx.barDays, 1e-9)));
+
+/** Regresja ln(cena) = a + b·ln(x), x = dni od genezy (BTC) albo numer świecy. */
+function logFit(b: IBar[], ctx: IndCtx): { fair: Vals; sd: number } {
+  const xs = b.map((k, i) => (ctx.genesis ? Math.max(1, (k.t - ctx.genesis) / DAY) : i + 10));
+  const lx = xs.map(Math.log);
+  const ly = b.map((k) => Math.log(Math.max(k.c, 1e-12)));
+  const n = b.length;
+  const mx = lx.reduce((s, x) => s + x, 0) / n;
+  const my = ly.reduce((s, y) => s + y, 0) / n;
+  let sxy = 0;
+  let sxx = 0;
+  for (let i = 0; i < n; i++) {
+    sxy += (lx[i] - mx) * (ly[i] - my);
+    sxx += (lx[i] - mx) ** 2;
+  }
+  const slope = sxx ? sxy / sxx : 0;
+  const a = my - slope * mx;
+  const res = ly.map((y, i) => y - (a + slope * lx[i]));
+  const sd = Math.sqrt(res.reduce((s, r) => s + r * r, 0) / Math.max(1, n));
+  return { fair: lx.map((x) => Math.exp(a + slope * x)), sd };
+}
+
+const P = (key: string, label: string, def: number, min: number, max: number, step = 1): ParamDef => ({ key, label, def, min, max, step });
+
+// ------------------------------------------------------------------ katalog
+
+export const INDICATORS: IndicatorDef[] = [
+  {
+    id: 'sma', name: 'Średnia SMA', kind: 'overlay', color: '#38bdf8', params: [P('len', 'Długość (świece)', 200, 2, 1000)],
+    info: 'Prosta średnia z N zamknięć.',
+    compute: (b, p) => ({ lines: [{ name: `SMA ${p.len}`, color: '', vals: sma(b.map((k) => k.c), p.len) }] }),
+  },
+  {
+    id: 'ema', name: 'Średnia EMA', kind: 'overlay', color: '#f59e0b', params: [P('len', 'Długość (świece)', 21, 2, 1000)],
+    info: 'Wykładnicza średnia, szybciej reaguje na ostatnie świece.',
+    compute: (b, p) => ({ lines: [{ name: `EMA ${p.len}`, color: '', vals: ema(b.map((k) => k.c), p.len) }] }),
+  },
+  {
+    id: 'zlema', name: 'Zero Lag EMA (trend)', kind: 'overlay', color: '#22d3ee', params: [P('len', 'Długość', 70, 5, 500)],
+    info: 'EMA z korektą opóźnienia: EMA(2·cena − cena sprzed (N−1)/2 świec). Kolor linii wg kierunku.',
+    compute: (b, p) => {
+      const c = b.map((k) => k.c);
+      const lag = Math.floor((p.len - 1) / 2);
+      const src = c.map((x, i) => 2 * x - c[Math.max(0, i - lag)]);
+      const z = ema(src, p.len);
+      const up: Vals = z.map((v, i) => (v != null && i > 0 && z[i - 1] != null && v >= (z[i - 1] as number) ? v : null));
+      const dn: Vals = z.map((v, i) => (v != null && i > 0 && z[i - 1] != null && v < (z[i - 1] as number) ? v : null));
+      return { lines: [{ name: 'ZLEMA ↑', color: '#22c55e', vals: up, width: 2 }, { name: 'ZLEMA ↓', color: '#ef4444', vals: dn, width: 2 }] };
+    },
+  },
+  {
+    id: 'bb', name: 'Wstęgi Bollingera', kind: 'overlay', color: '#a78bfa', params: [P('len', 'Długość', 20, 5, 400), P('mult', 'Odchylenia', 2, 0.5, 5, 0.1)],
+    info: 'Średnia ± N odchyleń standardowych. Zwężenie wstęg często poprzedza duży ruch.',
+    compute: (b, p) => {
+      const c = b.map((k) => k.c);
+      const m = sma(c, p.len);
+      const s = stdev(c, p.len);
+      const up = m.map((v, i) => (v == null || s[i] == null ? null : v + p.mult * (s[i] as number)));
+      const lo = m.map((v, i) => (v == null || s[i] == null ? null : v - p.mult * (s[i] as number)));
+      return { lines: [{ name: 'BB śr.', color: '', vals: m, dash: [4, 3] }, { name: 'BB góra', color: '', vals: up }, { name: 'BB dół', color: '', vals: lo }], bands: [{ upper: up, lower: lo, color: 'rgba(167,139,250,.08)' }] };
+    },
+  },
+  {
+    id: 'fibbands', name: 'Pasma Fibonacciego', kind: 'overlay', color: '#facc15', params: [P('len', 'Długość', 200, 10, 600), P('atr', 'ATR (świece)', 200, 5, 600)],
+    info: 'Średnia ± ATR × 1,618 / 2,618 / 4,236. Skrajne pasma to strefy przegrzania lub wyprzedania.',
+    compute: (b, p) => {
+      const m = sma(b.map((k) => k.c), p.len);
+      const a = atr(b, p.atr);
+      const lines: IndLine[] = [{ name: 'Fib śr.', color: '', vals: m, dash: [4, 3] }];
+      for (const f of [1.618, 2.618, 4.236]) {
+        lines.push({ name: `+${f}`, color: f === 4.236 ? '#ef4444' : '', vals: m.map((v, i) => (v == null || a[i] == null ? null : v + f * (a[i] as number))), width: 1 });
+        lines.push({ name: `−${f}`, color: f === 4.236 ? '#22c55e' : '', vals: m.map((v, i) => (v == null || a[i] == null ? null : Math.max(1e-9, v - f * (a[i] as number)))), width: 1 });
+      }
+      return { lines };
+    },
+  },
+  {
+    id: 'logreg', name: 'Kanał regresji logarytmicznej', kind: 'overlay', color: '#38bdf8', params: [P('dev', 'Odchylenia', 2, 0.5, 4, 0.1)],
+    info: 'Dopasowanie ln(cena) do ln(czasu od genezy BTC). Środek = wartość godziwa, pasma = ±N odchyleń. Z malejącymi zwrotami wyższe pasma są coraz rzadziej osiągane.',
+    compute: (b, p, ctx) => {
+      if (b.length < 30) return { lines: [] };
+      const { fair, sd } = logFit(b, ctx);
+      const f = (k: number) => fair.map((v) => (v == null ? null : v * Math.exp(k * sd)));
+      return { lines: [{ name: 'Wartość godziwa', color: '', vals: fair, width: 2 }, { name: `+${p.dev}σ`, color: '#ef4444', vals: f(p.dev) }, { name: `+${p.dev / 2}σ`, color: '#f59e0b', vals: f(p.dev / 2), dash: [4, 3] }, { name: `−${p.dev / 2}σ`, color: '#22c55e', vals: f(-p.dev / 2), dash: [4, 3] }, { name: `−${p.dev}σ`, color: '#22c55e', vals: f(-p.dev) }] };
+    },
+  },
+  {
+    id: 'rainbow', name: 'Tęcza (Rainbow)', kind: 'overlay', color: '#ffffff', params: [P('width', 'Szerokość pasma (σ)', 0.5, 0.2, 1.5, 0.05)],
+    info: 'Kolorowe pasma wokół regresji logarytmicznej: od niebieskiego (bardzo tanio) do czerwonego (bańka). Odpowiednik idei „Bitcoin Rainbow Chart”, liczony z dostępnej historii.',
+    compute: (b, p, ctx) => {
+      if (b.length < 30) return { lines: [] };
+      const { fair, sd } = logFit(b, ctx);
+      const cols = ['rgba(59,130,246,.22)', 'rgba(34,211,238,.2)', 'rgba(34,197,94,.2)', 'rgba(132,204,22,.2)', 'rgba(250,204,21,.2)', 'rgba(245,158,11,.22)', 'rgba(249,115,22,.22)', 'rgba(239,68,68,.24)', 'rgba(190,18,60,.26)'];
+      const bands: IndBand[] = cols.map((color, i) => {
+        const k0 = (i - 4.5) * p.width * sd;
+        const k1 = (i - 3.5) * p.width * sd;
+        return { lower: fair.map((v) => (v == null ? null : v * Math.exp(k0))), upper: fair.map((v) => (v == null ? null : v * Math.exp(k1))), color };
+      });
+      return { lines: [], bands };
+    },
+  },
+  {
+    id: 'pi', name: 'Pi Cycle Top', kind: 'overlay', color: '#f472b6', params: [P('short', 'Krótka SMA (dni)', 111, 10, 400), P('long', 'Długa SMA (dni)', 350, 50, 1000), P('mult', 'Mnożnik długiej', 2, 1, 4, 0.1)],
+    info: 'Gdy 111-dniowa SMA przecina od dołu 2× 350-dniową SMA, historycznie wypadały szczyty cykli BTC (2013, 2017, 2021). Najlepiej na interwale 1D.',
+    compute: (b, p, ctx) => {
+      const c = b.map((k) => k.c);
+      const s = sma(c, bars(p.short, ctx));
+      const l = sma(c, bars(p.long, ctx)).map((v) => (v == null ? null : v * p.mult));
+      const boxes: IndBox[] = [];
+      for (let i = 1; i < b.length; i++) {
+        if (s[i] != null && l[i] != null && s[i - 1] != null && l[i - 1] != null && (s[i - 1] as number) < (l[i - 1] as number) && (s[i] as number) >= (l[i] as number)) boxes.push({ i0: i - 0.5, i1: i + 0.5, top: b[i].h * 1.15, bot: b[i].l * 0.85, color: 'rgba(244,114,182,.35)' });
+      }
+      return { lines: [{ name: `SMA ${p.short}D`, color: '#f472b6', vals: s }, { name: `${p.mult}× SMA ${p.long}D`, color: '#22c55e', vals: l }], boxes };
+    },
+  },
+  {
+    id: 'fvg', name: 'Luki wartości (FVG)', kind: 'overlay', color: '#22c55e', params: [P('count', 'Ile ostatnich luk', 15, 1, 60), P('minPct', 'Min. wielkość %', 0.2, 0, 10, 0.05)],
+    info: 'Fair Value Gap: luka między knotem świecy sprzed dwóch świec a bieżącą. Niezamknięte luki rozciągają się w prawo, często działają jak magnes dla ceny.',
+    compute: (b, p) => {
+      const boxes: IndBox[] = [];
+      for (let i = 2; i < b.length; i++) {
+        const a = b[i - 2];
+        const k = b[i];
+        if (k.l > a.h && (k.l / a.h - 1) * 100 >= p.minPct) boxes.push({ i0: i - 2, i1: b.length + 5, top: k.l, bot: a.h, color: 'rgba(34,197,94,.18)' });
+        if (k.h < a.l && (a.l / k.h - 1) * 100 >= p.minPct) boxes.push({ i0: i - 2, i1: b.length + 5, top: a.l, bot: k.h, color: 'rgba(239,68,68,.18)' });
+      }
+      // luka zamknięta: cena wróciła do jej środka
+      for (const x of boxes) {
+        const mid = (x.top + x.bot) / 2;
+        for (let j = Math.ceil(x.i0) + 3; j < b.length; j++) {
+          if (b[j].l <= mid && b[j].h >= mid) {
+            x.i1 = j;
+            break;
+          }
+        }
+      }
+      return { lines: [], boxes: boxes.slice(-p.count) };
+    },
+  },
+  {
+    id: 'sr', name: 'Wsparcia i opory (pivoty)', kind: 'overlay', color: '#94a3b8', params: [P('len', 'Siła pivotu (świece)', 10, 2, 50), P('count', 'Ile poziomów', 8, 1, 30)],
+    info: 'Poziomy z lokalnych szczytów i dołków (pivotów). Linia kończy się, gdy cena ją przebije zamknięciem.',
+    compute: (b, p) => {
+      const n = p.len;
+      const segs: Array<{ i0: number; i1: number; y: number; color: string }> = [];
+      for (let i = n; i < b.length - n; i++) {
+        let hi = true;
+        let lo = true;
+        for (let j = i - n; j <= i + n; j++) {
+          if (b[j].h > b[i].h) hi = false;
+          if (b[j].l < b[i].l) lo = false;
+        }
+        if (hi || lo) {
+          const y = hi ? b[i].h : b[i].l;
+          let end = b.length + 5;
+          for (let j = i + n; j < b.length; j++) {
+            if ((hi && b[j].c > y) || (lo && b[j].c < y)) {
+              end = j;
+              break;
+            }
+          }
+          segs.push({ i0: i, i1: end, y, color: hi ? 'rgba(239,68,68,.8)' : 'rgba(34,197,94,.8)' });
+        }
+      }
+      return { lines: [], segs: segs.slice(-p.count) };
+    },
+  },
+  {
+    id: 'vp', name: 'Profil wolumenu (widoczny zakres)', kind: 'profile', color: '#64748b', params: [P('rows', 'Liczba poziomów', 30, 8, 80)],
+    info: 'Rozkład wolumenu według ceny dla widocznej części wykresu. Najgrubszy poziom (POC) to cena z największym obrotem.',
+    compute: () => ({ lines: [] }),
+  },
+  // ---------------------------------------------------------------- panele
+  {
+    id: 'rsi', name: 'RSI', kind: 'pane', color: '#a78bfa', params: [P('len', 'Długość', 14, 2, 100), P('hi', 'Poziom wykupienia', 70, 50, 95), P('lo', 'Poziom wyprzedania', 30, 5, 50)],
+    info: 'Siła względna 0–100. Powyżej poziomu wykupienia rynek jest rozgrzany, poniżej wyprzedania wychłodzony.',
+    compute: (b, p) => ({ lines: [{ name: `RSI ${p.len}`, color: '', vals: rsi(b.map((k) => k.c), p.len), width: 1.6 }], range: [0, 100], hlines: [{ y: p.hi, color: 'rgba(239,68,68,.5)' }, { y: p.lo, color: 'rgba(34,197,94,.5)' }, { y: 50, color: 'rgba(148,163,184,.3)' }] }),
+  },
+  {
+    id: 'macd', name: 'MACD', kind: 'pane', color: '#38bdf8', params: [P('fast', 'Szybka EMA', 12, 2, 100), P('slow', 'Wolna EMA', 26, 3, 200), P('sig', 'Sygnał', 9, 2, 50), P('log', 'Logarytmiczny (1 = tak)', 0, 0, 1)],
+    info: 'Różnica dwóch średnich wykładniczych i jej sygnał. Wersja logarytmiczna liczy MACD na ln(ceny) w % — porównywalna w całej historii BTC.',
+    compute: (b, p) => {
+      const c = b.map((k) => (p.log ? Math.log(k.c) * 100 : k.c));
+      const f = ema(c, p.fast);
+      const s = ema(c, p.slow);
+      const m: Vals = f.map((v, i) => (v == null || s[i] == null ? null : v - (s[i] as number)));
+      const sig = emaN(m, p.sig);
+      const h: Vals = m.map((v, i) => (v == null || sig[i] == null ? null : v - (sig[i] as number)));
+      return { lines: [{ name: p.log ? 'Log MACD' : 'MACD', color: '', vals: m, width: 1.6 }, { name: 'Sygnał', color: '#f59e0b', vals: sig }], hist: { vals: h, up: 'rgba(34,197,94,.6)', down: 'rgba(239,68,68,.6)' }, hlines: [{ y: 0, color: 'rgba(148,163,184,.4)' }] };
+    },
+  },
+  {
+    id: 'mfi', name: 'MFI (Money Flow Index)', kind: 'pane', color: '#22d3ee', params: [P('len', 'Długość', 14, 2, 100)],
+    info: 'RSI ważony wolumenem. Pokazuje, czy za ruchem stoi napływ pieniędzy. Powyżej 80 przegrzanie, poniżej 20 wyprzedanie.',
+    compute: (b, p) => {
+      const tp = b.map((k) => (k.h + k.l + k.c) / 3);
+      const out: Vals = b.map(() => null);
+      for (let i = p.len; i < b.length; i++) {
+        let pos = 0;
+        let neg = 0;
+        for (let j = i - p.len + 1; j <= i; j++) {
+          const f = tp[j] * b[j].v;
+          if (tp[j] > tp[j - 1]) pos += f;
+          else if (tp[j] < tp[j - 1]) neg += f;
+        }
+        out[i] = neg === 0 ? 100 : 100 - 100 / (1 + pos / neg);
+      }
+      return { lines: [{ name: `MFI ${p.len}`, color: '', vals: out, width: 1.6 }], range: [0, 100], hlines: [{ y: 80, color: 'rgba(239,68,68,.5)' }, { y: 20, color: 'rgba(34,197,94,.5)' }] };
+    },
+  },
+  {
+    id: 'logosc', name: 'Oscylator logarytmiczny BTC', kind: 'pane', color: '#f59e0b', params: [P('smooth', 'Wygładzenie (świece)', 1, 1, 50)],
+    info: 'Odchylenie ln(ceny) od regresji logarytmicznej w jednostkach σ. +2 i więcej = historycznie bańki, −1 i mniej = dna cykli.',
+    compute: (b, p, ctx) => {
+      if (b.length < 30) return { lines: [] };
+      const { fair, sd } = logFit(b, ctx);
+      const z = b.map((k, i) => (fair[i] == null ? 0 : Math.log(k.c / (fair[i] as number)) / (sd || 1)));
+      return { lines: [{ name: 'σ od regresji', color: '', vals: p.smooth > 1 ? sma(z, p.smooth) : z, width: 1.6 }], hlines: [{ y: 2, color: 'rgba(239,68,68,.6)' }, { y: 1, color: 'rgba(245,158,11,.4)' }, { y: 0, color: 'rgba(148,163,184,.4)' }, { y: -1, color: 'rgba(34,197,94,.6)' }] };
+    },
+  },
+  {
+    id: 'mayer', name: 'Mayer Multiple', kind: 'pane', color: '#e879f9', params: [P('days', 'Średnia (dni)', 200, 20, 1000), P('hi', 'Próg przegrzania', 2.4, 1.2, 5, 0.1)],
+    info: 'Cena / 200-dniowa SMA. Poniżej 1 historycznie tanio, powyżej 2,4 przegrzanie.',
+    compute: (b, p, ctx) => {
+      const m = sma(b.map((k) => k.c), bars(p.days, ctx));
+      return { lines: [{ name: 'Mayer', color: '', vals: m.map((v, i) => (v == null ? null : b[i].c / v)), width: 1.6 }], hlines: [{ y: 1, color: 'rgba(34,197,94,.6)' }, { y: p.hi, color: 'rgba(239,68,68,.6)' }] };
+    },
+  },
+  {
+    id: 'sma200wh', name: 'Mnożnik 200W SMA', kind: 'pane', color: '#fb923c', params: [P('weeks', 'Średnia (tygodnie)', 200, 20, 400)],
+    info: 'Cena / 200-tygodniowa SMA. Blisko 1 historycznie dna bessy, powyżej 5–6 szczyty starszych cykli.',
+    compute: (b, p, ctx) => {
+      const m = sma(b.map((k) => k.c), bars(p.weeks * 7, ctx));
+      return { lines: [{ name: '× 200W', color: '', vals: m.map((v, i) => (v == null ? null : b[i].c / v)), width: 1.6 }], hlines: [{ y: 1, color: 'rgba(34,197,94,.6)' }] };
+    },
+  },
+  {
+    id: 'stochrsi', name: 'Stochastyczny RSI', kind: 'pane', color: '#60a5fa', params: [P('len', 'RSI', 14, 2, 100), P('st', 'Stochastyk', 14, 2, 100), P('k', 'Wygładzenie K', 3, 1, 20), P('d', 'Wygładzenie D', 3, 1, 20)],
+    info: 'Stochastyk liczony na RSI: szybciej sygnalizuje skrajności. 80/20 to typowe progi.',
+    compute: (b, p) => {
+      const r = rsi(b.map((k) => k.c), p.len);
+      const st: number[] = r.map((v, i) => {
+        if (v == null || i < p.st) return NaN;
+        let lo = Infinity;
+        let hi = -Infinity;
+        for (let j = i - p.st + 1; j <= i; j++) {
+          const x = r[j];
+          if (x == null) continue;
+          lo = Math.min(lo, x);
+          hi = Math.max(hi, x);
+        }
+        return hi > lo ? ((v - lo) / (hi - lo)) * 100 : 50;
+      });
+      const fin = st.map((x) => (Number.isFinite(x) ? x : 0));
+      const k = sma(fin, p.k).map((v, i) => (Number.isFinite(st[i]) ? v : null));
+      const d = sma(k.map((v) => v ?? 0), p.d).map((v, i) => (k[i] == null ? null : v));
+      return { lines: [{ name: 'K', color: '', vals: k, width: 1.6 }, { name: 'D', color: '#f59e0b', vals: d }], range: [0, 100], hlines: [{ y: 80, color: 'rgba(239,68,68,.5)' }, { y: 20, color: 'rgba(34,197,94,.5)' }] };
+    },
+  },
+];
+
+export const indicatorDef = (id: string): IndicatorDef | undefined => INDICATORS.find((d) => d.id === id);
+
+export interface ActiveIndicator {
+  uid: string;
+  id: string;
+  params: Record<string, number>;
+  color?: string;
+  hidden?: boolean;
+}
+
+export function defaultParams(def: IndicatorDef): Record<string, number> {
+  return Object.fromEntries(def.params.map((p) => [p.key, p.def]));
+}
+
+/** Liczy wskaźnik i uzupełnia puste kolory kolorem wskaźnika. */
+export function runIndicator(a: ActiveIndicator, b: IBar[], ctx: IndCtx): IndOut | null {
+  const def = indicatorDef(a.id);
+  if (!def || !b.length) return null;
+  const p = { ...defaultParams(def), ...a.params };
+  try {
+    const out = def.compute(b, p, ctx);
+    const col = a.color ?? def.color;
+    out.lines.forEach((l) => {
+      if (!l.color) l.color = col;
+    });
+    return out;
+  } catch {
+    return null;
+  }
+}
+
+/** Profil wolumenu dla świec [a, b]. */
+export function volumeProfile(b: IBar[], a: number, z: number, rows: number): { lo: number; step: number; vol: number[]; poc: number } | null {
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (let i = Math.max(0, a); i <= Math.min(b.length - 1, z); i++) {
+    lo = Math.min(lo, b[i].l);
+    hi = Math.max(hi, b[i].h);
+  }
+  if (!Number.isFinite(lo) || hi <= lo) return null;
+  const step = (hi - lo) / rows;
+  const vol = new Array(rows).fill(0);
+  for (let i = Math.max(0, a); i <= Math.min(b.length - 1, z); i++) {
+    const k = b[i];
+    const r0 = Math.max(0, Math.floor((k.l - lo) / step));
+    const r1 = Math.min(rows - 1, Math.floor((k.h - lo) / step));
+    const share = k.v / (r1 - r0 + 1);
+    for (let r = r0; r <= r1; r++) vol[r] += share;
+  }
+  const poc = vol.indexOf(Math.max(...vol));
+  return { lo, step, vol, poc };
+}

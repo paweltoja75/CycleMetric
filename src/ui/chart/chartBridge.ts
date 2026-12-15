@@ -1,6 +1,7 @@
 import { ChartEngine, type Bar, type ChartMarker, type Drawing, type LayerFlags, type ToolId } from './chartEngine';
 import type { Kline } from '../../core/dataClient';
-import { PAIRS, loadPair, monthlyFromDaily, pairDef, quickQuote, type Interval, type PairId } from '../../core/pairData';
+import { INTERVALS, PAIRS, aggregate, loadInterval, loadPair, monthlyFromDaily, pairDef, quickQuote, refreshEvery, type PairId } from '../../core/pairData';
+import { INDICATORS, defaultParams, indicatorDef, type ActiveIndicator, type IndicatorDef, type ParamDef } from '../../math/indicators';
 
 /** Most między powłoką interfejsu (shell.js) a silnikiem wykresu. */
 
@@ -81,7 +82,7 @@ export function getMarkers(): MarkerEntry[] {
 export function setMarkers(list: MarkerEntry[]): void {
   save(MARKERS_KEY, list);
   const active = activeMarkers();
-  engines.forEach((e) => e.setMarkers(active));
+  engines.forEach((e, k) => e.setMarkers(k.startsWith('lab') ? labMarkers() : active));
 }
 
 function activeMarkers(): ChartMarker[] {
@@ -98,17 +99,18 @@ function toKlines(b: Bar[]): Kline[] {
   return b.map((k) => [k.t, k.o, k.h, k.l, k.c, k.v ?? 0]);
 }
 
-/** Świece dla pary i interwału. BTC/USD z pełnej historii (od 2011), reszta z Binance. */
+/** Świece dla pary i interwału. BTC/USD (1D i dłużej) z pełnej historii (od 2011), reszta z Binance. */
 async function barsFor(pair: PairId, tf: string): Promise<{ bars: Bar[]; note: string }> {
-  if (pair === 'BTC/USD') {
+  if (pair === 'BTC/USD' && daily.length) {
     if (tf === '1D') return { bars: daily, note: '' };
-    if (tf === '1M') return { bars: toBars(monthlyFromDaily(toKlines(daily))), note: '' };
-    return { bars: weekly, note: '' };
+    if (tf === '1W') return { bars: weekly, note: '' };
+    const m = monthlyFromDaily(toKlines(daily));
+    if (tf === '1M') return { bars: toBars(m), note: '' };
+    const f = { '3M': 3, '6M': 6, '12M': 12 }[tf];
+    if (f) return { bars: toBars(aggregate(m, f, true)), note: '' };
   }
-  const iv: Interval = tf === '1D' ? '1d' : tf === '1M' ? '1M' : '1w';
-  const r = await loadPair(pair, iv);
-  const age = Math.round((Date.now() - r.at) / 60000);
-  return { bars: toBars(r.rows), note: r.cached ? `z cache, ${age} min temu` : 'na żywo' };
+  const r = await loadInterval(pair, tf);
+  return { bars: toBars(r.rows), note: r.note };
 }
 
 function mount(slot: string, create: () => ChartEngine): ChartEngine {
@@ -208,6 +210,23 @@ export function mountAsset(root: HTMLElement | null, pair: string, readout: HTML
 
 // --------------------------------------------------------------- Chart Lab
 
+const I = (d: string): string =>
+  `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+
+const ICONS: Record<string, string> = {
+  cursor: I('<path d="M5 3l14 8-6 1.5L10 19z"/>'),
+  trend: I('<path d="M4 19L20 5"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="5" r="1.6"/>'),
+  hline: I('<path d="M3 12h18"/><path d="M3 7h3M3 17h3" opacity=".4"/>'),
+  vline: I('<path d="M12 3v18"/><path d="M7 3v3M17 3v3" opacity=".4"/>'),
+  measure: I('<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>'),
+  zone: I('<rect x="4" y="7" width="16" height="10" rx="1.5"/><path d="M4 12h16" opacity=".4"/>'),
+  ind: I('<path d="M3 17l5-6 4 3 4-7 5 5"/><path d="M3 21h18" opacity=".5"/>'),
+  layers: I('<path d="M12 4l9 5-9 5-9-5z"/><path d="M3 14l9 5 9-5"/>'),
+  marks: I('<path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/>'),
+  eye: I('<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/>'),
+  undo: I('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/>'),
+};
+
 const TOOLS: [ToolId, string][] = [
   ['cursor', 'Kursor'],
   ['trend', 'Trend'],
@@ -217,36 +236,65 @@ const TOOLS: [ToolId, string][] = [
   ['zone', 'Strefa'],
 ];
 
+const IND_KEY = 'cm_ind_v1';
+const MARKS_KEY = 'cm_lab_marks';
+const QUICK_TF = ['1D', '1W', '1M'];
+const timers = new Map<string, number>();
+
+function labMarkers(): ChartMarker[] {
+  return load<boolean>(MARKS_KEY, true) ? activeMarkers() : [];
+}
+
+function loadIndicators(): ActiveIndicator[] {
+  const raw = load<ActiveIndicator[]>(IND_KEY, []);
+  return Array.isArray(raw) ? raw.filter((a) => a && typeof a.uid === 'string' && indicatorDef(a.id)) : [];
+}
+
+const tfLabel = (tf: string): string => (tf === '1W' ? '1T' : INTERVALS.find((x) => x.id === tf)?.label ?? tf);
+
+const esc = (s: string): string => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch] as string);
+
 export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?: () => void): void {
   if (!root) return;
   const slot = fullscreen ? 'lab-fs' : 'lab';
   let tf = load<string>(TF_KEY, '1W');
+  if (!INTERVALS.some((x) => x.id === tf)) tf = '1W';
   let pair = load<PairId>(PAIR_KEY, 'BTC/USD');
   if (!allPairs().includes(pair)) pair = 'BTC/USD';
+  let inds = loadIndicators();
+  const btn = (attr: string, icon: string, label: string): string =>
+    `<button ${attr} style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px">${ICONS[icon]}<span>${label}</span></button>`;
   root.innerHTML = `
 <div class="cl-top" style="display:flex;align-items:center;gap:6px;padding:${fullscreen ? '4px 8px' : '0 12px'};flex-wrap:wrap">
   ${fullscreen ? '<button class="ib cl-x" aria-label="Zamknij"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : ''}
   <select class="cl-pair" aria-label="Para" style="min-height:40px;border:1px solid var(--b);border-radius:10px;background:var(--s2,transparent);color:var(--t);padding:0 8px;font-weight:700">${allPairs().map((p) => `<option value="${p}">${pairDef(p).label}</option>`).join('')}</select>
-  <div class="pills" style="padding:0;gap:6px">
-    <button data-tf="1D">1D</button><button data-tf="1W">1T</button><button data-tf="1M">1M</button><button data-log="1">Log</button><button data-mag="1" title="Magnes: przyciąga do O/H/L/C świecy">Magnes</button>
+  <div class="pills" style="padding:0;gap:6px;flex-wrap:wrap;overflow:visible">
+    <button data-tf="1D">1D</button><button data-tf="1W">1T</button><button data-tf="1M">1M</button><button data-act="tf" class="cl-tfbtn" title="Własny interwał">Interwał ▾</button><button data-log="1">Log</button><button data-mag="1" title="Magnes: przyciąga do O/H/L/C świecy">Magnes</button>
   </div>
   ${fullscreen ? '' : '<button class="chip cl-full" style="min-height:36px;margin-left:auto">Pełny ekran</button>'}
 </div>
 <div class="sm cl-note" style="padding:4px ${fullscreen ? '8px' : '12px'} 0"></div>
-<div class="cl-host" style="${fullscreen ? 'flex:1;min-height:0' : 'height:440px'};margin-top:6px"></div>
+<div class="cl-host" style="${fullscreen ? 'flex:1;min-height:0' : 'height:460px'};margin-top:6px"></div>
 <div class="cl-sel" style="display:none;gap:6px;padding:8px;flex-wrap:wrap;justify-content:center"></div>
-<div class="cl-panel" style="display:none;padding:8px 12px"></div>
-<div class="tb8 cl-tools" style="grid-template-columns:repeat(5,1fr)">${TOOLS.map(([id, l]) => `<button data-tool="${id}">${l}</button>`).join('')}<button data-act="layers">Warstwy</button><button data-act="eye">Oko</button><button data-act="undo">Cofnij</button></div>`;
+<div class="cl-panel" style="display:none;padding:8px 12px;max-height:${fullscreen ? '45vh' : 'none'};overflow:auto"></div>
+<div class="tb8 cl-tools" style="grid-template-columns:repeat(6,1fr)">${TOOLS.map(([id, l]) => btn(`data-tool="${id}"`, id, l)).join('')}${btn('data-act="ind"', 'ind', 'Wskaźniki')}${btn('data-act="layers"', 'layers', 'Warstwy')}${btn('data-act="marks"', 'marks', 'Znaczniki')}${btn('data-act="eye"', 'eye', 'Oko')}${btn('data-act="undo"', 'undo', 'Cofnij')}</div>`;
   if (fullscreen) root.style.cssText += ';display:flex;flex-direction:column;height:100%';
   const host = root.querySelector<HTMLElement>('.cl-host') as HTMLElement;
   const selBox = root.querySelector<HTMLElement>('.cl-sel') as HTMLElement;
   const panel = root.querySelector<HTMLElement>('.cl-panel') as HTMLElement;
+  let panelMode = '';
 
   const refreshTools = (): void => {
     root.querySelectorAll<HTMLButtonElement>('[data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === e.getTool()));
     root.querySelectorAll<HTMLButtonElement>('[data-tf]').forEach((b) => b.classList.toggle('on', b.dataset.tf === tf));
+    const tfBtn = root.querySelector('.cl-tfbtn') as HTMLElement;
+    tfBtn.classList.toggle('on', !QUICK_TF.includes(tf) || panelMode === 'tf');
+    tfBtn.textContent = QUICK_TF.includes(tf) ? 'Interwał ▾' : `${tfLabel(tf)} ▾`;
     (root.querySelector('[data-log]') as HTMLElement).classList.toggle('on', e.isLog());
     (root.querySelector('[data-act=eye]') as HTMLElement).classList.toggle('on', e.isHidden());
+    (root.querySelector('[data-act=marks]') as HTMLElement).classList.toggle('on', load<boolean>(MARKS_KEY, true));
+    (root.querySelector('[data-act=ind]') as HTMLElement).classList.toggle('on', inds.some((a) => !a.hidden) || panelMode === 'ind');
+    (root.querySelector('[data-act=layers]') as HTMLElement).classList.toggle('on', panelMode === 'layers');
     (root.querySelector('[data-mag]') as HTMLElement).classList.toggle('on', e.isMagnet());
   };
 
@@ -257,7 +305,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
     }
     const names: Record<string, string> = { trend: 'Linia trendu', hline: 'Linia pozioma', vline: 'Linia pionowa', measure: 'Pomiar', zone: 'Strefa' };
     selBox.style.display = 'flex';
-    selBox.innerHTML = `<span class="sm" style="align-self:center">${names[d.type]}</span>
+    selBox.innerHTML = `<span class="sm" style="align-self:center;max-width:100%">${names[d.type]}${d.locked ? ' · zablokowany' : ' · przeciągnij, aby przesunąć; kropki zmieniają końce'}</span>
 <button class="chip" data-s="lock" style="min-height:40px">${d.locked ? 'Odblokuj' : 'Zablokuj'}</button>
 <button class="chip" data-s="pin" style="min-height:40px">${d.pinned ? 'Tylko ten interwał' : 'Przypnij do wszystkich'}</button>
 <button class="chip" data-s="color" style="min-height:40px">Kolor</button>
@@ -271,6 +319,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
         else if (s === 'pin') e.updateSelected({ pinned: !cur.pinned });
         else if (s === 'color') e.cycleColor();
         else if (s === 'del') e.updateSelected('delete');
+        showSel(e.getSelected());
       };
     });
   };
@@ -284,7 +333,8 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
       magnet: load<boolean>(MAGNET_KEY, true),
       decimals: pair === 'BTC/USD' ? undefined : pairDef(pair).decimals,
       layers: layers(),
-      markers: activeMarkers(),
+      markers: labMarkers(),
+      indicators: inds,
       onSelect: showSel,
       onToolDone: () => refreshTools(),
     }),
@@ -293,21 +343,36 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
   const pairSel = root.querySelector<HTMLSelectElement>('.cl-pair') as HTMLSelectElement;
   pairSel.value = pair;
   let req = 0;
-  const reload = async (): Promise<void> => {
+  const reload = async (live = false): Promise<void> => {
     const my = ++req;
     const def = pairDef(pair);
-    noteEl.textContent = `${def.note} Ładowanie…`;
+    if (!live) noteEl.textContent = `${def.note} Ładowanie…`;
     try {
       const r = await barsFor(pair, tf);
       if (my !== req) return;
-      e.setData(r.bars);
-      noteEl.textContent = `${def.note}${r.note ? ` · ${r.note}` : ''}`;
+      e.setData(r.bars, live);
+      const at = live ? ` · odświeżono ${new Date().toLocaleTimeString('pl-PL')}` : '';
+      noteEl.textContent = `${def.note}${r.note ? ` · ${r.note}` : ''}${at}`;
       if (!r.bars.length) noteEl.textContent = `${def.note} Brak danych dla tego interwału.`;
     } catch {
-      if (my !== req) return;
+      if (my !== req || live) return;
       e.setData([]);
       noteEl.textContent = `${def.note} Nie udało się pobrać danych. Spróbuj później.`;
     }
+  };
+  // odświeżanie na żywo dla interwałów śróddziennych
+  const startTimer = (): void => {
+    clearInterval(timers.get(slot));
+    const every = refreshEvery(tf);
+    if (!every) return;
+    const id = window.setInterval(() => {
+      if (!root.isConnected) {
+        clearInterval(id);
+        return;
+      }
+      if (document.visibilityState === 'visible') void reload(true);
+    }, every);
+    timers.set(slot, id);
   };
   const setTf = (next: string): void => {
     tf = next;
@@ -315,6 +380,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
     e.setTimeframe(tf);
     refreshTools();
     void reload();
+    startTimer();
   };
   pairSel.onchange = () => {
     pair = pairSel.value as PairId;
@@ -346,12 +412,182 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
     e.setHidden(!e.isHidden());
     refreshTools();
   };
+  (root.querySelector('[data-act=marks]') as HTMLButtonElement).onclick = () => {
+    const on = !load<boolean>(MARKS_KEY, true);
+    save(MARKS_KEY, on);
+    engines.forEach((x, k) => k.startsWith('lab') && x.setMarkers(labMarkers()));
+    window.__CM_TOAST__?.(on ? 'Znaczniki widoczne (szczyty, dna, halvingi)' : 'Znaczniki ukryte: czyste świece');
+    refreshTools();
+  };
   (root.querySelector('[data-act=undo]') as HTMLButtonElement).onclick = () => e.undo();
-  (root.querySelector('[data-act=layers]') as HTMLButtonElement).onclick = () => {
-    if (panel.style.display === 'block') {
-      panel.style.display = 'none';
-      return;
+
+  const closePanel = (): void => {
+    panel.style.display = 'none';
+    panelMode = '';
+    refreshTools();
+  };
+  const openPanel = (mode: string, html: string): void => {
+    panelMode = mode;
+    panel.style.display = 'block';
+    panel.innerHTML = html;
+    refreshTools();
+  };
+
+  // ---------------------------------------------------------- interwały
+  const showTf = (): void => {
+    const groups = [...new Set(INTERVALS.map((x) => x.group))];
+    openPanel(
+      'tf',
+      groups
+        .map(
+          (g) =>
+            `<div class="sm" style="margin:6px 0 4px;font-weight:700">${g}</div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px">${INTERVALS.filter((x) => x.group === g)
+              .map((x) => `<button class="chip${x.id === tf ? ' on' : ''}" data-iv="${x.id}" style="min-height:40px;justify-content:center${x.id === tf ? ';border-color:var(--p);color:var(--p)' : ''}">${x.label}</button>`)
+              .join('')}</div>`,
+        )
+        .join('') +
+        `<div class="sm" style="margin-top:8px">Sekundy, minuty i godziny pobierane są na żywo z Binance i odświeżane automatycznie (sekundy co 2 s, minuty co 10 s). Wykres zakresowy rysuje nową świecę dopiero, gdy cena przejdzie zadany zakres (N × najmniejszy krok ceny), niezależnie od czasu.</div>`,
+    );
+    panel.querySelectorAll<HTMLButtonElement>('[data-iv]').forEach((b) => {
+      b.onclick = () => {
+        closePanel();
+        setTf(b.dataset.iv as string);
+      };
+    });
+  };
+  (root.querySelector('[data-act=tf]') as HTMLButtonElement).onclick = () => (panelMode === 'tf' ? closePanel() : showTf());
+
+  // ---------------------------------------------------------- wskaźniki
+  let editUid = '';
+  let query = '';
+  const saveInds = (): void => {
+    save(IND_KEY, inds);
+    engines.forEach((x, k) => k.startsWith('lab') && x.setIndicators(inds));
+  };
+  const showInd = (): void => {
+    const active = inds
+      .map((a) => {
+        const def = indicatorDef(a.id) as IndicatorDef;
+        const p = { ...defaultParams(def), ...a.params };
+        const sum = def.params.map((x) => p[x.key]).join(', ');
+        const color = a.color ?? def.color;
+        const form =
+          editUid === a.uid
+            ? `<div style="padding:8px;border:1px solid var(--b);border-radius:10px;margin:4px 0 8px">
+<div class="sm" style="margin-bottom:6px">${esc(def.info)}</div>
+${def.params
+  .map(
+    (x) =>
+      `<label class="sm" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0">${esc(x.label)}<input type="number" data-pk="${x.key}" value="${p[x.key]}" min="${x.min}" max="${x.max}" step="${x.step}" style="width:96px;min-height:36px;border:1px solid var(--b);border-radius:8px;background:transparent;color:var(--t);padding:0 6px"></label>`,
+  )
+  .join('')}
+<label class="sm" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0">Kolor<input type="color" data-pc="1" value="${color}" style="width:52px;height:32px;border:0;background:transparent"></label>
+<div style="display:flex;gap:6px;margin-top:6px"><button class="chip" data-ok="1" style="min-height:38px">Gotowe</button><button class="chip" data-def="1" style="min-height:38px">Domyślne</button></div></div>`
+            : '';
+        return `<div style="display:flex;align-items:center;gap:6px;margin:4px 0">
+<span style="width:10px;height:10px;border-radius:50%;background:${color};flex:none"></span>
+<span style="flex:1;min-width:0;font-weight:600;font-size:13px;${a.hidden ? 'opacity:.5' : ''}">${esc(def.name)} <span class="sm">(${sum})</span></span>
+<button class="chip" data-vis="${a.uid}" style="min-height:36px">${a.hidden ? 'WYŁ' : 'WŁ'}</button>
+<button class="chip" data-edit="${a.uid}" style="min-height:36px" aria-label="Ustawienia">⚙</button>
+<button class="chip" data-del="${a.uid}" style="min-height:36px;color:var(--er)" aria-label="Usuń">✕</button></div>${form}`;
+      })
+      .join('');
+    const q = query.trim().toLowerCase();
+    const list = INDICATORS.filter((d) => !q || d.name.toLowerCase().includes(q) || d.info.toLowerCase().includes(q));
+    const kind: Record<string, string> = { overlay: 'na wykresie', pane: 'panel pod wykresem', profile: 'na wykresie' };
+    openPanel(
+      'ind',
+      `<div style="font-weight:700;margin-bottom:4px">Aktywne wskaźniki</div>${active || '<div class="sm">Brak. Dodaj z listy poniżej.</div>'}
+<div style="font-weight:700;margin:12px 0 4px">Dodaj wskaźnik</div>
+<input class="cl-indq" placeholder="Szukaj: RSI, MACD, tęcza, Pi…" value="${esc(query)}" style="width:100%;min-height:40px;border:1px solid var(--b);border-radius:10px;background:transparent;color:var(--t);padding:0 10px;box-sizing:border-box">
+<div class="cl-indlist">${list
+        .map(
+          (d) =>
+            `<button class="src" data-add="${d.id}" style="width:100%;text-align:left"><span><b>${esc(d.name)}</b><br><span class="sm">${kind[d.kind]} · ${esc(d.info.split('. ')[0])}</span></span><span class="s ok">+</span></button>`,
+        )
+        .join('')}</div>
+<div class="sm" style="margin-top:8px">Każdy wskaźnik możesz dodać kilka razy z innymi ustawieniami. Swoje wskaźniki z TradingView (Pine Script) wklej w czacie, a przeniosę je tutaj.</div>`,
+    );
+    const qEl = panel.querySelector<HTMLInputElement>('.cl-indq') as HTMLInputElement;
+    qEl.oninput = () => {
+      query = qEl.value;
+      const pos = qEl.selectionStart;
+      showInd();
+      const n = panel.querySelector<HTMLInputElement>('.cl-indq') as HTMLInputElement;
+      n.focus();
+      if (pos != null) n.setSelectionRange(pos, pos);
+    };
+    panel.querySelectorAll<HTMLButtonElement>('[data-add]').forEach((b) => {
+      b.onclick = () => {
+        const def = indicatorDef(b.dataset.add as string) as IndicatorDef;
+        const a: ActiveIndicator = { uid: `${def.id}-${Date.now().toString(36)}`, id: def.id, params: defaultParams(def) };
+        inds = [...inds, a];
+        editUid = '';
+        saveInds();
+        window.__CM_TOAST__?.(`Dodano: ${def.name}`);
+        showInd();
+      };
+    });
+    panel.querySelectorAll<HTMLButtonElement>('[data-vis]').forEach((b) => {
+      b.onclick = () => {
+        inds = inds.map((a) => (a.uid === b.dataset.vis ? { ...a, hidden: !a.hidden } : a));
+        saveInds();
+        showInd();
+      };
+    });
+    panel.querySelectorAll<HTMLButtonElement>('[data-del]').forEach((b) => {
+      b.onclick = () => {
+        inds = inds.filter((a) => a.uid !== b.dataset.del);
+        saveInds();
+        showInd();
+      };
+    });
+    panel.querySelectorAll<HTMLButtonElement>('[data-edit]').forEach((b) => {
+      b.onclick = () => {
+        editUid = editUid === b.dataset.edit ? '' : (b.dataset.edit as string);
+        showInd();
+      };
+    });
+    const cur = inds.find((a) => a.uid === editUid);
+    if (cur) {
+      const def = indicatorDef(cur.id) as IndicatorDef;
+      panel.querySelectorAll<HTMLInputElement>('[data-pk]').forEach((inp) => {
+        inp.onchange = () => {
+          const pd = def.params.find((x) => x.key === inp.dataset.pk) as ParamDef;
+          let v = Number(inp.value.replace(',', '.'));
+          if (!Number.isFinite(v)) v = pd.def;
+          v = Math.min(pd.max, Math.max(pd.min, v));
+          inp.value = String(v);
+          cur.params = { ...cur.params, [pd.key]: v };
+          saveInds();
+        };
+      });
+      const pc = panel.querySelector<HTMLInputElement>('[data-pc]');
+      if (pc)
+        pc.oninput = () => {
+          cur.color = pc.value;
+          saveInds();
+        };
+      const ok = panel.querySelector<HTMLButtonElement>('[data-ok]');
+      if (ok)
+        ok.onclick = () => {
+          editUid = '';
+          showInd();
+        };
+      const df = panel.querySelector<HTMLButtonElement>('[data-def]');
+      if (df)
+        df.onclick = () => {
+          cur.params = defaultParams(def);
+          delete cur.color;
+          saveInds();
+          showInd();
+        };
     }
+  };
+  (root.querySelector('[data-act=ind]') as HTMLButtonElement).onclick = () => (panelMode === 'ind' ? closePanel() : showInd());
+
+  // ------------------------------------------------------------ warstwy
+  const showLayers = (): void => {
     const L = layers();
     const names: [keyof LayerFlags, string][] = [
       ['bmsb', 'Wstęga wsparcia hossy BMSB (zielona)'],
@@ -360,13 +596,14 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
       ['sma50', 'SMA 50 (szara, kreskowana)'],
       ['sma200', 'SMA 200 (fioletowa)'],
     ];
-    panel.style.display = 'block';
-    panel.innerHTML =
+    openPanel(
+      'layers',
       names
         .map(([k, l]) => `<button class="src" style="width:100%" data-l="${k}">${l}<span class="s ${L[k] ? 'ok' : ''}">${L[k] ? 'WŁ' : 'WYŁ'}</span></button>`)
         .join('') +
-      `<div class="sm" style="margin-top:6px">Markery (halvingi, szczyty, wybory) włączasz w Raporty › Markery.</div>
-<button class="sbtn cl-clear" style="margin-top:8px">Usuń wszystkie rysunki (zablokowane zostają)</button>`;
+        `<div class="sm" style="margin-top:6px">Przycisk „Znaczniki” chowa szczyty, dna i halvingi. Listę znaczników edytujesz w Raporty › Markery. Więcej narzędzi analizy znajdziesz pod „Wskaźniki”.</div>
+<button class="sbtn cl-clear" style="margin-top:8px">Usuń wszystkie rysunki (zablokowane zostają)</button>`,
+    );
     panel.querySelectorAll<HTMLButtonElement>('[data-l]').forEach((b) => {
       b.onclick = () => {
         const cur = layers();
@@ -374,8 +611,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
         cur[k] = !cur[k];
         save(LAYERS_KEY, cur);
         engines.forEach((x) => x.setLayers(cur));
-        panel.style.display = 'none';
-        (root.querySelector('[data-act=layers]') as HTMLButtonElement).click();
+        showLayers();
       };
     });
     const clr = panel.querySelector<HTMLButtonElement>('.cl-clear') as HTMLButtonElement;
@@ -386,12 +622,17 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
         return;
       }
       e.clearAll();
-      panel.style.display = 'none';
+      closePanel();
     };
   };
+  (root.querySelector('[data-act=layers]') as HTMLButtonElement).onclick = () => (panelMode === 'layers' ? closePanel() : showLayers());
 
   const close = root.querySelector<HTMLButtonElement>('.cl-x');
-  if (close) close.onclick = () => onClose?.();
+  if (close)
+    close.onclick = () => {
+      clearInterval(timers.get(slot));
+      onClose?.();
+    };
   const full = root.querySelector<HTMLButtonElement>('.cl-full');
   if (full) full.onclick = () => openFullscreen();
   refreshTools();

@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest';
+import { INDICATORS, defaultParams, rsi, runIndicator, sma, volumeProfile, type IBar } from '../src/math/indicators';
+
+const DAY = 86_400_000;
+const bars: IBar[] = Array.from({ length: 900 }, (_, i) => {
+  const c = 100 * Math.exp(i * 0.004) * (1 + 0.1 * Math.sin(i / 20));
+  return { t: Date.UTC(2015, 0, 1) + i * DAY, o: c * 0.99, h: c * 1.02, l: c * 0.97, c, v: 1000 + (i % 50) * 10 };
+});
+const ctx = { barDays: 1, genesis: Date.UTC(2009, 0, 3) };
+
+describe('wskaźniki', () => {
+  it('SMA i RSI dają poprawne wartości brzegowe', () => {
+    expect(sma([1, 2, 3, 4], 2)).toEqual([null, 1.5, 2.5, 3.5]);
+    const up = rsi([1, 2, 3, 4, 5, 6, 7, 8], 3);
+    expect(up[7]).toBe(100);
+  });
+
+  it('każdy wskaźnik liczy się bez błędu i ma długość danych', () => {
+    for (const d of INDICATORS) {
+      const out = runIndicator({ uid: 'x', id: d.id, params: defaultParams(d) }, bars, ctx);
+      expect(out, d.id).not.toBeNull();
+      for (const l of out!.lines) {
+        expect(l.vals.length, d.id).toBe(bars.length);
+        expect(l.color, d.id).toBeTruthy();
+      }
+    }
+  });
+
+  it('RSI mieści się w 0–100, MACD ma histogram', () => {
+    const r = runIndicator({ uid: 'a', id: 'rsi', params: { len: 14 } }, bars, ctx)!;
+    const v = r.lines[0].vals.filter((x): x is number => x != null);
+    expect(Math.min(...v)).toBeGreaterThanOrEqual(0);
+    expect(Math.max(...v)).toBeLessThanOrEqual(100);
+    const m = runIndicator({ uid: 'b', id: 'macd', params: {} }, bars, ctx)!;
+    expect(m.hist?.vals.some((x) => x != null)).toBe(true);
+  });
+
+  it('własne parametry zmieniają wynik', () => {
+    const a = runIndicator({ uid: 'a', id: 'sma', params: { len: 10 } }, bars, ctx)!;
+    const b = runIndicator({ uid: 'b', id: 'sma', params: { len: 50 } }, bars, ctx)!;
+    expect(a.lines[0].vals[100]).not.toBe(b.lines[0].vals[100]);
+    expect(b.lines[0].vals[48]).toBeNull();
+  });
+
+  it('profil wolumenu sumuje cały wolumen', () => {
+    const vp = volumeProfile(bars, 0, 99, 20)!;
+    const total = bars.slice(0, 100).reduce((s, k) => s + k.v, 0);
+    expect(vp.vol.reduce((s, x) => s + x, 0)).toBeCloseTo(total, 3);
+    expect(vp.poc).toBeGreaterThanOrEqual(0);
+  });
+
+  it('FVG znajduje lukę wzrostową', () => {
+    const b: IBar[] = [
+      { t: 0, o: 10, h: 11, l: 9, c: 10.5, v: 1 },
+      { t: 1, o: 10.5, h: 14, l: 10.4, c: 13.8, v: 1 },
+      { t: 2, o: 13.8, h: 15, l: 12, c: 14.5, v: 1 },
+      { t: 3, o: 14.5, h: 15.5, l: 14, c: 15, v: 1 },
+    ];
+    const out = runIndicator({ uid: 'f', id: 'fvg', params: { count: 5, minPct: 0 } }, b, { barDays: 1, genesis: null })!;
+    expect(out.boxes?.[0]).toMatchObject({ bot: 11, top: 12 });
+  });
+});

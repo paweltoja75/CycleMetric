@@ -39,6 +39,8 @@ export interface ChartMarker {
   label: string;
 }
 
+import { type ActiveIndicator, type IndOut, indicatorDef, runIndicator, volumeProfile } from '../../math/indicators';
+
 export interface LayerFlags {
   sma20: boolean;
   ema21: boolean;
@@ -61,9 +63,12 @@ export interface ChartOptions {
   onSelect?: (d: Drawing | null) => void;
   onToolDone?: () => void;
   onRange?: (fromT: number, toT: number) => void;
+  indicators?: ActiveIndicator[];
 }
 
 const STORE_KEY = 'cm_drawings_v1';
+const PANE_H = 92;
+const GENESIS = Date.UTC(2009, 0, 3);
 const AXIS_W = 62;
 const AXIS_H = 24;
 const HANDLE_R = 7;
@@ -151,6 +156,7 @@ export class ChartEngine {
   private W = 300;
   private H = 300;
   private raf = 0;
+  private indOut: Array<{ a: ActiveIndicator; out: IndOut; kind: string; name: string }> = [];
 
   constructor(private host: HTMLElement, private opts: ChartOptions) {
     this.canvas = document.createElement('canvas');
@@ -169,6 +175,7 @@ export class ChartEngine {
     this.bars = bars;
     const c = bars.map((b) => b.c);
     this.series = { sma20: sma(c, 20), ema21: ema(c, 21), sma50: sma(c, 50), sma200: sma(c, 200) };
+    this.computeIndicators();
     if (!keepView) {
       const n = bars.length;
       const show = this.opts.mode === 'line' ? n : Math.min(n, 120);
@@ -193,6 +200,35 @@ export class ChartEngine {
     this.to = this.bars.length - 1 + 0.5;
     this.auto = true;
     this.draw();
+  }
+
+  setIndicators(list: ActiveIndicator[]): void {
+    this.opts.indicators = list;
+    this.computeIndicators();
+    this.draw();
+  }
+
+  private computeIndicators(): void {
+    const pair = this.opts.pair ?? 'BTC/USD';
+    const ctx = { barDays: this.barStep() / 864e5, genesis: pair === 'BTC/USD' && this.barStep() >= 864e5 * 0.9 ? GENESIS : null };
+    this.indOut = [];
+    for (const a of this.opts.indicators ?? []) {
+      if (a.hidden) continue;
+      const def = indicatorDef(a.id);
+      const out = def ? runIndicator(a, this.bars, ctx) : null;
+      if (def && out) this.indOut.push({ a, out, kind: def.kind, name: def.name });
+    }
+  }
+
+  private get panes(): Array<{ a: ActiveIndicator; out: IndOut; kind: string; name: string }> {
+    return this.indOut.filter((k) => k.kind === 'pane');
+  }
+
+  private get paneTotal(): number {
+    const n = this.panes.length;
+    if (!n) return 0;
+    const ph = Math.min(PANE_H, Math.max(56, (this.H - AXIS_H) * 0.22));
+    return Math.min(n * ph, (this.H - AXIS_H) * 0.55);
   }
 
   setTimeframe(tf: string): void {
@@ -336,7 +372,7 @@ export class ChartEngine {
   }
 
   private get plotH(): number {
-    return this.H - AXIS_H;
+    return this.H - AXIS_H - this.paneTotal;
   }
 
   private barStep(): number {
@@ -523,7 +559,8 @@ export class ChartEngine {
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   }
 
-  private region(x: number, y: number): 'plot' | 'price' | 'time' {
+  private region(x: number, y: number): 'plot' | 'price' | 'time' | 'pane' {
+    if (y > this.plotH + AXIS_H) return 'pane';
     if (x > this.plotW) return 'price';
     if (y > this.plotH) return 'time';
     return 'plot';
@@ -579,6 +616,10 @@ export class ChartEngine {
     }
     if (reg === 'time') {
       this.drag = { kind: 'time', x0: x, from0: this.from, to0: this.to };
+      return;
+    }
+    if (reg === 'pane') {
+      this.drag = { kind: 'pan', x0: x, from0: this.from, to0: this.to, y0: y, min0: this.yMin, max0: this.yMax, moved: false };
       return;
     }
 
@@ -659,7 +700,8 @@ export class ChartEngine {
     const { x, y } = this.local(e);
     if (!this.pointers.has(e.pointerId)) {
       if (e.pointerType === 'mouse') {
-        this.cross = this.region(x, y) === 'plot' ? { x, y } : null;
+        const rg = this.region(x, y);
+        this.cross = rg === 'plot' || (rg === 'pane' && x < this.plotW) ? { x, y } : null;
         if (this.pending) {
           const d = this.all.find((k) => k.id === this.pending);
           if (d) d.pts[1] = this.anchorAt(x, y);
@@ -700,7 +742,7 @@ export class ChartEngine {
         this.from = g.from0 - di;
         this.to = g.to0 - di;
         this.clampView();
-        if (!this.auto) {
+        if (!this.auto && g.y0 < this.plotH) {
           const a = this.tr(g.min0);
           const b = this.tr(g.max0);
           const dv = ((y - g.y0) / (this.plotH - 16)) * (b - a);
@@ -842,6 +884,205 @@ export class ChartEngine {
   draw(): void {
     cancelAnimationFrame(this.raf);
     this.raf = requestAnimationFrame(() => this.paint());
+  }
+
+  private pathVals(vals: (number | null)[], a: number, b: number, y: (v: number) => number): void {
+    const c = this.ctx;
+    c.beginPath();
+    let on = false;
+    for (let i = a; i <= b; i++) {
+      const v = vals[i];
+      if (v == null || !Number.isFinite(v)) {
+        on = false;
+        continue;
+      }
+      const px = this.xOf(i);
+      const py = y(v);
+      if (!on) {
+        c.moveTo(px, py);
+        on = true;
+      } else c.lineTo(px, py);
+    }
+  }
+
+  private paintOverlay(o: IndOut, a: number, b: number, y: (v: number) => number): void {
+    const c = this.ctx;
+    for (const band of o.bands ?? []) {
+      const pts: { x: number; u: number; l: number }[] = [];
+      for (let i = a; i <= b; i++) {
+        const u = band.upper[i];
+        const l = band.lower[i];
+        if (u == null || l == null) continue;
+        pts.push({ x: this.xOf(i), u: y(u), l: y(l) });
+      }
+      if (pts.length < 2) continue;
+      c.beginPath();
+      pts.forEach((q, k) => (k ? c.lineTo(q.x, q.u) : c.moveTo(q.x, q.u)));
+      for (let k = pts.length - 1; k >= 0; k--) c.lineTo(pts[k].x, pts[k].l);
+      c.closePath();
+      c.fillStyle = band.color;
+      c.fill();
+    }
+    for (const bx of o.boxes ?? []) {
+      if (bx.i1 < a || bx.i0 > b) continue;
+      const x0 = this.xOf(bx.i0);
+      const x1 = this.xOf(bx.i1);
+      const y0 = y(bx.top);
+      const y1 = y(bx.bot);
+      c.fillStyle = bx.color;
+      c.fillRect(x0, Math.min(y0, y1), Math.max(1, x1 - x0), Math.max(1, Math.abs(y1 - y0)));
+    }
+    for (const sg of o.segs ?? []) {
+      if (sg.i1 < a || sg.i0 > b) continue;
+      const yy = Math.round(y(sg.y)) + 0.5;
+      c.strokeStyle = sg.color;
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.moveTo(this.xOf(sg.i0), yy);
+      c.lineTo(this.xOf(sg.i1), yy);
+      c.stroke();
+    }
+    if (o.hist) {
+      const bw = Math.max(1, (this.plotW / (this.to - this.from)) * 0.6);
+      const y0 = y(0);
+      for (let i = a; i <= b; i++) {
+        const v = o.hist.vals[i];
+        if (v == null) continue;
+        c.fillStyle = v >= 0 ? o.hist.up : o.hist.down;
+        const yv = y(v);
+        c.fillRect(this.xOf(i) - bw / 2, Math.min(y0, yv), bw, Math.max(1, Math.abs(yv - y0)));
+      }
+    }
+    for (const l of o.lines) {
+      this.pathVals(l.vals, a, b, y);
+      c.strokeStyle = l.color;
+      c.lineWidth = l.width ?? 1.3;
+      c.setLineDash(l.dash ?? []);
+      c.stroke();
+      c.setLineDash([]);
+    }
+  }
+
+  private paintProfile(ai: ActiveIndicator, a: number, b: number): void {
+    const rows = ai.params.rows ?? 30;
+    const vp = volumeProfile(this.bars, Math.max(0, Math.ceil(this.from)), Math.min(this.bars.length - 1, Math.floor(this.to)), rows);
+    if (!vp) return;
+    void a;
+    void b;
+    const c = this.ctx;
+    const max = Math.max(...vp.vol) || 1;
+    const wMax = this.plotW * 0.28;
+    for (let r = 0; r < rows; r++) {
+      const yTop = this.yOf(vp.lo + (r + 1) * vp.step);
+      const yBot = this.yOf(vp.lo + r * vp.step);
+      const w = (vp.vol[r] / max) * wMax;
+      c.fillStyle = r === vp.poc ? 'rgba(245,158,11,.45)' : 'rgba(148,163,184,.18)';
+      c.fillRect(this.plotW - w, Math.min(yTop, yBot) + 0.5, w, Math.max(1, Math.abs(yBot - yTop) - 1));
+    }
+    const pocY = this.yOf(vp.lo + (vp.poc + 0.5) * vp.step);
+    c.strokeStyle = 'rgba(245,158,11,.8)';
+    c.setLineDash([4, 3]);
+    c.beginPath();
+    c.moveTo(0, pocY);
+    c.lineTo(this.plotW, pocY);
+    c.stroke();
+    c.setLineDash([]);
+    this.label('POC', 6, pocY - 8, 'left', '#f59e0b', 10);
+  }
+
+  private paintPanes(a: number, b: number, col: Record<string, string>): void {
+    const panes = this.panes;
+    if (!panes.length) return;
+    const c = this.ctx;
+    const top0 = this.plotH + AXIS_H;
+    const h = this.paneTotal / panes.length;
+    const pw = this.plotW;
+    const ci = this.cross ? Math.max(0, Math.min(this.bars.length - 1, Math.round(this.iOf(this.cross.x)))) : this.bars.length - 1;
+    panes.forEach((p, k) => {
+      const y0 = top0 + k * h;
+      const o = p.out;
+      let lo = Infinity;
+      let hi = -Infinity;
+      if (o.range) [lo, hi] = o.range;
+      else {
+        const scan = (v: number | null | undefined) => {
+          if (v == null || !Number.isFinite(v)) return;
+          if (v < lo) lo = v;
+          if (v > hi) hi = v;
+        };
+        for (let i = Math.max(0, a); i <= b; i++) {
+          for (const l of o.lines) scan(l.vals[i]);
+          scan(o.hist?.vals[i]);
+        }
+        if (!Number.isFinite(lo)) {
+          lo = 0;
+          hi = 1;
+        }
+        const pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.1 || 1;
+        lo -= pad;
+        hi += pad;
+      }
+      const yv = (v: number) => y0 + 6 + ((hi - v) / (hi - lo || 1)) * (h - 12);
+      c.fillStyle = col.bg;
+      c.fillRect(0, y0, this.W, h);
+      c.strokeStyle = col.grid;
+      c.lineWidth = 1;
+      c.beginPath();
+      c.moveTo(0, y0 + 0.5);
+      c.lineTo(this.W, y0 + 0.5);
+      c.moveTo(pw + 0.5, y0);
+      c.lineTo(pw + 0.5, y0 + h);
+      c.stroke();
+      c.save();
+      c.beginPath();
+      c.rect(0, y0, pw, h);
+      c.clip();
+      for (const hl of o.hlines ?? []) {
+        if (hl.y < lo || hl.y > hi) continue;
+        c.strokeStyle = hl.color;
+        c.setLineDash([3, 3]);
+        c.beginPath();
+        c.moveTo(0, yv(hl.y));
+        c.lineTo(pw, yv(hl.y));
+        c.stroke();
+        c.setLineDash([]);
+      }
+      this.paintOverlay(o, a, b, yv);
+      if (this.cross) {
+        c.strokeStyle = col.t2;
+        c.setLineDash([3, 3]);
+        c.beginPath();
+        c.moveTo(this.cross.x, y0);
+        c.lineTo(this.cross.x, y0 + h);
+        c.stroke();
+        c.setLineDash([]);
+      }
+      c.restore();
+      // etykieta: nazwa + wartości w miejscu krzyża
+      const parts = o.lines.map((l) => {
+        const v = l.vals[ci];
+        return v == null ? '' : `${l.name} ${this.short(v)}`;
+      });
+      this.label([p.name, ...parts.filter(Boolean)].join('  '), 6, y0 + 10, 'left', '#ffffff', 10);
+      for (const v of [hi - (hi - lo) * 0.1, lo + (hi - lo) * 0.1]) this.label(this.short(v), this.W - 6, yv(v), 'right', col.t2, 10);
+      const last = o.lines[0]?.vals[ci];
+      if (last != null) this.pill(this.short(last), pw + 2, Math.max(y0 + 9, Math.min(y0 + h - 9, yv(last))), o.lines[0].color);
+    });
+  }
+
+  private dateText(t: number): string {
+    const d = new Date(t);
+    const day = d.toLocaleDateString('pl-PL');
+    const step = this.barStep();
+    if (step >= 864e5 * 0.9 && !(this.opts.timeframe ?? '').startsWith('R')) return day;
+    const hm = d.toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit', second: step < 60_000 ? '2-digit' : undefined });
+    return `${day} ${hm}`;
+  }
+
+  private short(v: number): string {
+    const a = Math.abs(v);
+    const d = a >= 1000 ? 0 : a >= 100 ? 1 : a >= 1 ? 2 : 3;
+    return v.toLocaleString('pl-PL', { minimumFractionDigits: d, maximumFractionDigits: d });
   }
 
   private fmt(p: number): string {
@@ -1062,6 +1303,12 @@ export class ChartEngine {
       }
     }
 
+    // wskaźniki na wykresie ceny
+    for (const k of this.indOut) {
+      if (k.kind === 'overlay') this.paintOverlay(k.out, a, b, (v) => this.yOf(v));
+      if (k.kind === 'profile') this.paintProfile(k.a, a, b);
+    }
+
     // rysunki
     if (!this.hidden && this.opts.tools) for (const d of this.visibleDrawings()) this.paintDrawing(d, col);
 
@@ -1072,8 +1319,10 @@ export class ChartEngine {
       c.beginPath();
       c.moveTo(this.cross.x, 0);
       c.lineTo(this.cross.x, ph);
-      c.moveTo(0, this.cross.y);
-      c.lineTo(pw, this.cross.y);
+      if (this.cross.y < ph) {
+        c.moveTo(0, this.cross.y);
+        c.lineTo(pw, this.cross.y);
+      }
       c.stroke();
       c.setLineDash([]);
     }
@@ -1118,19 +1367,22 @@ export class ChartEngine {
       }
     }
 
+    // panele wskaźników pod osią czasu
+    this.paintPanes(a, b, col);
+
     if (this.cross) {
       const i = Math.round(this.iOf(this.cross.x));
       const p = this.pOf(this.cross.y);
-      this.pill(this.fmt(p), pw + 2, this.cross.y, 'rgba(60,70,90,.95)');
+      if (this.cross.y < ph) this.pill(this.fmt(p), pw + 2, this.cross.y, 'rgba(60,70,90,.95)');
       const dt = new Date(this.timeOf(i));
-      this.pill(dt.toLocaleDateString('pl-PL'), this.cross.x, ph + AXIS_H / 2, 'rgba(60,70,90,.95)', 'center');
+      this.pill(this.dateText(dt.getTime()), this.cross.x, ph + AXIS_H / 2, 'rgba(60,70,90,.95)', 'center');
       const k = this.bars[Math.max(0, Math.min(this.bars.length - 1, i))];
       if (k) {
         const ch = ((k.c - k.o) / k.o) * 100;
         const txt =
           this.opts.mode === 'line'
-            ? `${new Date(k.t).toLocaleDateString('pl-PL')}  ${this.fmt(k.c)}`
-            : `${new Date(k.t).toLocaleDateString('pl-PL')}  O ${this.fmt(k.o)}  H ${this.fmt(k.h)}  L ${this.fmt(k.l)}  C ${this.fmt(k.c)}  ${ch >= 0 ? '+' : ''}${ch.toFixed(2).replace('.', ',')}%`;
+            ? `${this.dateText(k.t)}  ${this.fmt(k.c)}`
+            : `${this.dateText(k.t)}  O ${this.fmt(k.o)}  H ${this.fmt(k.h)}  L ${this.fmt(k.l)}  C ${this.fmt(k.c)}  ${ch >= 0 ? '+' : ''}${ch.toFixed(2).replace('.', ',')}%`;
         this.label(txt, 8, 12, 'left', '#ffffff', 11);
       }
     }
@@ -1256,6 +1508,18 @@ export class ChartEngine {
     const t1 = this.timeOf(this.to);
     const spanDays = (t1 - t0) / 864e5;
     const maxLabels = Math.max(2, Math.floor(this.plotW / 70));
+    if (spanDays < 3) {
+      const steps = [1, 5, 10, 15, 30, 60, 120, 180, 360, 720].map((m) => m * 60_000);
+      const span = t1 - t0;
+      const st = steps.find((x) => span / x <= maxLabels) ?? 720 * 60_000;
+      const off = new Date(t0).getTimezoneOffset() * 60_000;
+      for (let t = Math.ceil((t0 - off) / st) * st + off, g = 0; t <= t1 && g < 200; t += st, g++) {
+        const d = new Date(t);
+        const text = d.getHours() === 0 && d.getMinutes() === 0 ? `${d.getDate()} ${MONTHS[d.getMonth()]}` : `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+        out.push({ i: this.indexOf(t), text });
+      }
+      return out;
+    }
     let unit: 'year' | 'month' | 'day';
     let step: number;
     if (spanDays / 365 > maxLabels * 0.8) {

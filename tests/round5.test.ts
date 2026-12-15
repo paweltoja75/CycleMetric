@@ -109,3 +109,24 @@ describe('cykle Loukasa', () => {
     expect(c.avgLen).toBeLessThan(65);
   });
 });
+
+import { aggregate, intervalPlan, rangeBars, rangeTick } from '../src/core/pairData';
+describe('interwały', () => {
+  it('agregacja i plan', () => {
+    const rows: Kline[] = [0, 1, 2, 3, 4, 5].map((i) => [i * 1000, i, i + 1, i - 1, i + 0.5, 1]);
+    const a = aggregate(rows, 5, false, 1000);
+    expect(a).toHaveLength(2);
+    expect(a[0]).toEqual([0, 0, 5, -1, 4.5, 5]);
+    expect(intervalPlan('45m')).toMatchObject({ base: '15m', factor: 3 });
+    expect(intervalPlan('12M').monthly).toBe(true);
+    const m: Kline[] = [];
+    for (let i = 0; i < 24; i++) m.push([Date.UTC(2023, i, 1), i, i, i, i, 1]);
+    expect(aggregate(m, 12, true)).toHaveLength(2);
+  });
+  it('wykres zakresowy', () => {
+    expect(rangeTick(67000)).toBe(1);
+    const r = rangeBars([[0, 100, 131, 100, 130, 1]], 10);
+    expect(r.length).toBeGreaterThanOrEqual(3);
+    for (const k of r.slice(0, -1)) expect(Math.abs(k[2] - k[3])).toBeCloseTo(10);
+  });
+});
