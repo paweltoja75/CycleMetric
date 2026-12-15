@@ -1,3 +1,4 @@
+import { onLevUpdate } from '../notify/notifyView';
 import { fetchWithTimeout } from '../../core/dataClient';
 import { fundingToAnnualPct, leverageTension } from '../../math/leverage';
 import type { Point } from '../../math/stats';
@@ -43,6 +44,21 @@ function cached(): LevData | null {
   }
 }
 
+const avg = (s: Point[], n: number): number | null => {
+  const t = s.slice(-n);
+  return t.length ? t.reduce((a, p) => a + p[1], 0) / t.length : null;
+};
+
+/** Napięcie dźwigni z danych rynku terminowego (te same wejścia co karta). */
+export function levScore(d: LevData): ReturnType<typeof leverageTension> & { f7: number | null; oiNow: number | null; oiCh: number | null; lsNow: number | null } {
+  const f7 = avg(d.funding, 21);
+  const oiNow = d.oi.length ? d.oi[d.oi.length - 1][1] : null;
+  const oi0 = d.oi.length ? d.oi[0][1] : null;
+  const oiCh = oiNow && oi0 ? (oiNow / oi0 - 1) * 100 : null;
+  const lsNow = d.ls.length ? d.ls[d.ls.length - 1][1] : null;
+  return { ...leverageTension({ fundingAnnualPct: f7, oiChange30dPct: oiCh, longShortRatio: lsNow }), f7, oiNow, oiCh, lsNow };
+}
+
 export async function loadLev(): Promise<{ d: LevData; stale: boolean }> {
   const c = cached();
   if (c && Date.now() - c.at < TTL) return { d: c, stale: false };
@@ -53,6 +69,7 @@ export async function loadLev(): Promise<{ d: LevData; stale: boolean }> {
     } catch {
       /* brak miejsca */
     }
+    void onLevUpdate(levScore(d).score);
     return { d, stale: false };
   } catch (e) {
     if (c) return { d: c, stale: true };
@@ -60,10 +77,6 @@ export async function loadLev(): Promise<{ d: LevData; stale: boolean }> {
   }
 }
 
-const avg = (s: Point[], n: number): number | null => {
-  const t = s.slice(-n);
-  return t.length ? t.reduce((a, p) => a + p[1], 0) / t.length : null;
-};
 
 export function mountLeverage(el: HTMLElement): void {
   el.innerHTML = `<div class="card" style="border-color:var(--wa)"><div class="row"><h2>Dźwignia i ryzyko likwidacji</h2><span class="chip" data-lv-st>…</span></div><div data-lv-b><p class="sm">Pobieram dane z rynku terminowego…</p></div></div>`;
@@ -72,16 +85,13 @@ export function mountLeverage(el: HTMLElement): void {
       const st = el.querySelector<HTMLElement>('[data-lv-st]')!;
       const age = Math.round((Date.now() - d.at) / 60000);
       st.textContent = stale ? `z cache, ${age} min` : age < 2 ? 'na żywo' : `${age} min temu`;
-      const f7 = avg(d.funding, 21);
-      const oiNow = d.oi.length ? d.oi[d.oi.length - 1][1] : null;
-      const oi0 = d.oi.length ? d.oi[0][1] : null;
-      const oiCh = oiNow && oi0 ? (oiNow / oi0 - 1) * 100 : null;
-      const lsNow = d.ls.length ? d.ls[d.ls.length - 1][1] : null;
-      const t = leverageTension({ fundingAnnualPct: f7, oiChange30dPct: oiCh, longShortRatio: lsNow });
+      const t = levScore(d);
+      const { f7, oiNow, oiCh, lsNow } = t;
       const sc = t.score;
       const lab = sc == null ? '—' : sc < 30 ? 'niskie' : sc < 60 ? 'umiarkowane' : 'wysokie';
       el.querySelector<HTMLElement>('[data-lv-b]')!.innerHTML = `<div class="row" style="margin-top:8px"><b>Napięcie ${sc ?? '—'}/100</b><b>${esc(lab)}</b></div>
       <div style="height:8px;border-radius:5px;background:var(--d);margin-top:8px"><div style="width:${sc ?? 0}%;height:100%;border-radius:5px;background:var(--wa)"></div></div>
+      <p class="sm" style="margin:8px 0 0;color:var(--t1)"><b>${sc == null ? '' : sc >= 70 ? 'Uwaga: tłok lewarowanych longów. Spadek łatwo wywoła kaskadę likwidacji.' : f7 != null && f7 < 0 ? 'Finansowanie ujemne: shorty płacą longom. Przy spadkach bywało to blisko lokalnych dołków.' : sc < 30 ? 'Dźwignia spokojna. Rynek nie jest przelewarowany.' : 'Dźwignia umiarkowana. Bez skrajności.'}</b></p>
       ${t.parts.map(([n, v, m]) => `<div class="row sm" style="margin-top:4px"><span>${n}</span><span>${fx(v, 0)} / ${m} pkt</span></div>`).join('')}
       <div class="row" style="min-height:48px;border-top:1px solid var(--d);margin-top:8px"><span>Finansowanie (śr. 7 dni)<br><span class="sm">dodatnie = longi płacą shortom</span></span><b>${f7 == null ? '—' : sgn(f7, 1, '% r/r')}</b></div>
       <div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Otwarte pozycje<br><span class="sm">zmiana w 30 dni</span></span><span style="text-align:right"><b>${oiNow == null ? '—' : fx(oiNow, 1) + ' mld USD'}</b><br><span class="sm">${oiCh == null ? '—' : sgn(oiCh, 1, '%')}</span></span></div>

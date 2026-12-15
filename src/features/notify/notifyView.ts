@@ -4,7 +4,7 @@ import { KIND_META, type EventKind } from '../../data/macroSchedule';
 import { allEvents } from '../macro/events';
 import { dcaBand } from '../widgets/widgetSync';
 import { esc } from '../ui';
-import { DCA_ID, DEFAULT_NOTIFY, MACRO_ID0, ZONE_ID, ZONES, planDca, planMacro, zoneChange, type NotifySettings, type PlannedNote } from './notifyPlan';
+import { DCA_ID, DEFAULT_NOTIFY, LEV_ID, MACRO_ID0, ZONE_ID, ZONES, levChange, planDca, planMacro, zoneChange, type NotifySettings, type PlannedNote } from './notifyPlan';
 
 /**
  * Powiadomienia lokalne (Capacitor Local Notifications). Planowane na telefonie, bez serwera:
@@ -90,6 +90,16 @@ export async function onRiskUpdate(risk: number): Promise<void> {
   }
 }
 
+/** Wołane po pobraniu danych z rynku terminowego (napięcie dźwigni 0–100). */
+export async function onLevUpdate(score: number | null): Promise<void> {
+  if (score == null) return;
+  const raw = localStorage.getItem('cm_ntf_lev');
+  const ch = levChange(raw == null ? null : raw === '1', score);
+  if (!ch) return;
+  localStorage.setItem('cm_ntf_lev', ch.hot ? '1' : '0');
+  if (ch.note && native() && getNotify().lev && (await allowed(false))) await LocalNotifications.schedule({ notifications: [toNative({ ...ch.note, id: LEV_ID })] });
+}
+
 const DAYS = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];
 
 export function mountNotify(el: HTMLElement): void {
@@ -109,6 +119,7 @@ export function mountNotify(el: HTMLElement): void {
       ${tog('dca', 'Dzień DCA', `Co tydzień: ${DAYS[s.dcaWeekday - 1]}, ${s.dcaHour}:00.`)}
       <div class="pills">${days}</div><div class="pills">${hours}</div>
       ${tog('zone', 'Zmiana strefy ryzyka', `Strefy: ${ZONES.join(', ')}. Sprawdzane przy każdym odświeżeniu danych w aplikacji.`)}
+      ${tog('lev', 'Przegrzana dźwignia', 'Gdy napięcie dźwigni z rynku terminowego przekroczy 70/100 (finansowanie, otwarte pozycje, long/short).')}
       <button class="sbtn" data-ntest style="margin-top:8px">Zapisz i zaplanuj</button>
       <p class="sm" data-nst>${esc(status)}</p></div>`;
     const save = (p: Partial<NotifySettings>) => { setNotify({ ...getNotify(), ...p }); render(); };

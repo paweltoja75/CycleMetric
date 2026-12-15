@@ -14,6 +14,8 @@ export interface NotifySettings {
   dcaWeekday: number;
   dcaHour: number;
   zone: boolean;
+  /** Alert, gdy napięcie dźwigni wchodzi w strefę przegrzania. */
+  lev: boolean;
 }
 
 export const DEFAULT_NOTIFY: NotifySettings = {
@@ -24,6 +26,7 @@ export const DEFAULT_NOTIFY: NotifySettings = {
   dcaWeekday: 2,
   dcaHour: 9,
   zone: true,
+  lev: true,
 };
 
 export interface PlannedNote {
@@ -37,6 +40,7 @@ export interface PlannedNote {
 export const MACRO_ID0 = 1000;
 export const DCA_ID = 2000;
 export const ZONE_ID = 3000;
+export const LEV_ID = 4000;
 
 export interface EventLite { kind: EventKind; t: number; title: string; short: string }
 
@@ -90,5 +94,21 @@ export function zoneChange(prev: number | null, risk: number): { zone: number; n
       body: `Ryzyko BTC przeszło ze strefy „${ZONES[prev]}” do „${ZONES[z]}” (${risk.toFixed(2).replace('.', ',')}).`,
       at: Date.now() + 2000,
     },
+  };
+}
+
+/**
+ * Dźwignia z histerezą: „gorąco” od 70/100, powrót do normy dopiero poniżej 55.
+ * Powiadomienie tylko przy wejściu w przegrzanie.
+ */
+export function levChange(prevHot: boolean | null, score: number): { hot: boolean; note: PlannedNote | null } | null {
+  const hot = prevHot ? score >= 55 : score >= 70;
+  if (prevHot == null) return { hot, note: null };
+  if (hot === prevHot) return null;
+  return {
+    hot,
+    note: hot
+      ? { id: LEV_ID, title: `Dźwignia przegrzana: ${Math.round(score)}/100`, body: 'Dużo lewarowanych longów na rynku terminowym. Rośnie ryzyko kaskady likwidacji w dół.', at: Date.now() + 2000 }
+      : null,
   };
 }

@@ -67,3 +67,20 @@ describe('kolejność dołków', () => {
     expect(assetTurn(s)!.turned).toBe(false);
   });
 });
+
+import { monthGrid } from '../src/math/heatmap';
+describe('mapa cieplna', () => {
+  const s: Point[] = Array.from({ length: 90 }, (_, i) => [Date.UTC(2024, 0, 1) + i * DAY, i < 31 ? 100 : i < 60 ? 110 : 99]);
+  it('średnia miesięczna', () => {
+    const g = monthGrid(s, 'avg');
+    expect(g[0].year).toBe(2024);
+    expect(g[0].cells[0]).toBe(100);
+    expect(g[0].cells[11]).toBeNull();
+  });
+  it('zwrot miesięczny', () => {
+    const g = monthGrid(s, 'ret');
+    expect(g[0].cells[0]).toBeNull();
+    expect(g[0].cells[1]).toBeCloseTo(10);
+    expect(g[0].cells[2]).toBeCloseTo(-10);
+  });
+});

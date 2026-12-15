@@ -61,3 +61,11 @@ describe('data center', () => {
     expect(lagStatus(now - 9 * 864e5, 5, now)).toBe('stale');
   });
 });
+
+import { levChange } from '../src/features/notify/notifyPlan';
+describe('alert dźwigni', () => {
+  it('pierwszy odczyt bez powiadomienia', () => expect(levChange(null, 80)!.note).toBeNull());
+  it('wejście w przegrzanie powiadamia', () => expect(levChange(false, 72)!.note?.title).toContain('72'));
+  it('histereza: 60 nie wyłącza gorąca', () => expect(levChange(true, 60)).toBeNull());
+  it('powrót poniżej 55 bez powiadomienia', () => expect(levChange(true, 50)).toEqual({ hot: false, note: null }));
+});
