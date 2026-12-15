@@ -1,6 +1,7 @@
 import { ChartEngine, type Bar, type ChartMarker, type Drawing, type LayerFlags, type ToolId } from './chartEngine';
 import type { Kline } from '../../core/dataClient';
 import { INTERVALS, PAIRS, aggregate, loadInterval, loadPair, monthlyFromDaily, pairDef, quickQuote, refreshEvery, type PairId } from '../../core/pairData';
+import { getCvddKey, loadCvdd, setCvddKey } from '../../core/cvddData';
 import { EXTRAS, INDICATORS, VIS_GROUPS, defaultParams, indicatorDef, type ActiveIndicator, type IndicatorDef, type LineStyle, type ParamDef } from '../../math/indicators';
 
 /** Most między powłoką interfejsu (shell.js) a silnikiem wykresu. */
@@ -473,9 +474,19 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
   let editUid = '';
   let editTab = 'arg';
   let query = '';
+  let cvddMsg = '';
+  const ensureExt = (force = false): void => {
+    if (!inds.some((a) => !a.hidden && indicatorDef(a.id)?.needs === 'cvdd')) return;
+    void loadCvdd(force).then((r) => {
+      cvddMsg = r.error ?? `CVDD: ${r.pts.length} dni danych z Bitbo.`;
+      engines.forEach((x, k) => k.startsWith('lab') && x.setExternal('cvdd', r.pts));
+      if (panelMode === 'ind' && editUid) showInd();
+    });
+  };
   const saveInds = (): void => {
     save(IND_KEY, inds);
     engines.forEach((x, k) => k.startsWith('lab') && x.setIndicators(inds));
+    ensureExt();
   };
   const row = (label: string, ctl: string): string =>
     `<label class="sm" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0">${label}${ctl}</label>`;
@@ -492,6 +503,9 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
     if (editTab === 'arg') {
       body =
         `<div class="sm" style="margin:6px 0">${esc(def.info)}</div>` +
+        (def.needs === 'cvdd'
+          ? `<div style="margin:6px 0;padding:8px;border:1px dashed var(--b);border-radius:8px"><div class="sm" style="margin-bottom:6px">Klucz API Bitbo (zostaje tylko w telefonie)${getCvddKey() ? ': zapisany' : ''}. Dane tylko dla BTC/USD.</div><div style="display:flex;gap:6px"><input type="password" class="cl-cvddkey" placeholder="${getCvddKey() ? '••••••••' : 'Wklej klucz'}" autocomplete="off" style="flex:1;${inputCss}"><button class="chip cl-cvddsave" style="min-height:36px">Zapisz</button></div><div class="sm" style="margin-top:6px">${esc(cvddMsg)}</div></div>`
+          : '') +
         def.params
           .map((x) => {
             if (x.type === 'bool') return row(esc(x.label), `<input type="checkbox" data-pk="${x.key}" ${p[x.key] ? 'checked' : ''} style="width:22px;height:22px;flex:none">`);
@@ -619,6 +633,15 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
           if (pd.type === 'select') showInd();
         };
       });
+      const ks = panel.querySelector<HTMLButtonElement>('.cl-cvddsave');
+      if (ks)
+        ks.onclick = () => {
+          const v = (panel.querySelector('.cl-cvddkey') as HTMLInputElement).value;
+          setCvddKey(v);
+          cvddMsg = v.trim() ? 'Pobieranie CVDD…' : 'Klucz usunięty.';
+          showInd();
+          ensureExt(true);
+        };
       const pc = panel.querySelector<HTMLInputElement>('[data-pc]');
       if (pc)
         pc.oninput = () => {
@@ -723,6 +746,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
     };
   const full = root.querySelector<HTMLButtonElement>('.cl-full');
   if (full) full.onclick = () => openFullscreen();
+  ensureExt();
   refreshTools();
 }
 

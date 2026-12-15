@@ -70,6 +70,8 @@ export interface ParamDef {
 }
 
 export interface IndicatorDef {
+  /** wymagane dane zewnętrzne (np. 'cvdd') */
+  needs?: string;
   id: string;
   name: string;
   /** overlay = na wykresie ceny, pane = osobny panel pod wykresem, profile = profil wolumenu */
@@ -85,7 +87,11 @@ export interface IndCtx {
   barDays: number;
   /** czas genezy dla regresji (BTC: 03.01.2009) */
   genesis: number | null;
+  /** zewnętrzne serie danych (np. CVDD z Bitbo) */
+  ext?: Record<string, Array<{ t: number; v: number }>>;
 }
+
+import { CVDD_THEMES, cvddBands } from './cvddBands';
 
 const DAY = 86_400_000;
 
@@ -480,6 +486,18 @@ export const INDICATORS: IndicatorDef[] = [
     ],
     info: 'Twój wskaźnik z TradingView. Kwantyle 1–99% modelu krzywizny ogona Benjamina Cowena: log10(cena) = c + a·x + b·x², x = ln(dni od kotwicy) − Mu. Model 1 dzieli wspólne krzywizny i rysuje pasma, model 2 ma osobne krzywizny dla każdej linii. Fiolet w tle = Banana Zone (cena ≥ Q95), 🚀 = cena ≤ Q10. Działa na każdym interwale, najlepiej BTC/USD 1D lub 1T.',
     compute: (b, p) => sazCowen(b, p),
+  },
+  {
+    id: 'cvdd', name: 'CVDD Bands (AstralVision)', kind: 'overlay', color: '#ff0000', needs: 'cvdd',
+    params: [
+      P('slope', 'Nachylenie rozszerzenia górnego (%)', 100, 10, 300),
+      P('intercept', 'Wyraz wolny rozszerzenia górnego (%)', 100, 10, 300),
+      P('shift', 'Przesunięcie dolnego pasma (%)', 120, 50, 300),
+      S('theme', 'Motyw', 0, CVDD_THEMES.map(([v, l]) => [v, l] as [number, string])),
+      B('glow', 'Poświata linii', true),
+    ],
+    info: 'CVDD (Willy Woo) z pasmami AstralVision (MPL-2.0). Historycznie dna cykli BTC wypadały przy linii CVDD, a szczyty przy górnym paśmie. Dane CVDD pobierane z API Bitbo przy użyciu Twojego klucza (plan Pro++), od 08.2011. Tło: czerwone, gdy max świecy ≥ górne pasmo, zielone, gdy min ≤ CVDD.',
+    compute: (b, p, ctx) => cvddBands(b, p, ctx.ext?.cvdd),
   },
   // ---------------------------------------------------------------- panele
   {

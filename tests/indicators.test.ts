@@ -79,3 +79,26 @@ describe('Saz Cowen (port z Pine)', () => {
     expect(m2.barColors?.length).toBe(bars.length);
   });
 });
+
+describe('CVDD Bands (AstralVision)', () => {
+  it('parsuje odpowiedź Bitbo i liczy pasma jak w Pine', async () => {
+    const { parseCvdd } = await import('../src/core/cvddData');
+    const pts = parseCvdd({ data: [['2016-01-01', '100'], ['2020-01-01', '200'], ['bad', 'x']] });
+    expect(pts).toHaveLength(2);
+    const b: IBar[] = [{ t: Date.UTC(2021, 0, 1), o: 1, h: 1e9, l: 150, c: 1, v: 1 }];
+    const out = runIndicator({ uid: 'c', id: 'cvdd', params: { glow: 0 } }, b, { barDays: 1, genesis: null, ext: { cvdd: pts } })!;
+    const mid = out.lines.find((l) => l.name === 'CVDD')!.vals[0]!;
+    const bottom = out.lines.find((l) => l.name === 'CVDD dół')!.vals[0]!;
+    const top = out.lines.find((l) => l.name === 'CVDD góra')!.vals[0]!;
+    expect(mid).toBe(200);
+    expect(bottom).toBeCloseTo(240);
+    expect(top).toBeCloseTo(200 * Math.pow(10, -8.1775e-13 * b[0].t + 1.965805965), 6);
+    expect(out.bg?.[0]).toBeTruthy();
+  });
+
+  it('bez danych pokazuje etykietę zamiast zmyślonych linii', () => {
+    const out = runIndicator({ uid: 'c', id: 'cvdd', params: {} }, bars, ctx)!;
+    expect(out.lines).toHaveLength(0);
+    expect(out.labels?.[0].text).toContain('brak danych');
+  });
+});

@@ -208,9 +208,19 @@ export class ChartEngine {
     this.draw();
   }
 
-  private indCtx(): { barDays: number; genesis: number | null } {
+  private ext: Record<string, Array<{ t: number; v: number }>> = {};
+
+  /** Zewnętrzna seria dla wskaźników (np. CVDD). */
+  setExternal(key: string, pts: Array<{ t: number; v: number }>): void {
+    this.ext = { ...this.ext, [key]: pts };
+    this.computeIndicators();
+    this.draw();
+  }
+
+  private indCtx(): { barDays: number; genesis: number | null; ext: Record<string, Array<{ t: number; v: number }>> } {
     const pair = this.opts.pair ?? 'BTC/USD';
-    return { barDays: this.barStep() / 864e5, genesis: pair === 'BTC/USD' && this.barStep() >= 864e5 * 0.9 ? GENESIS : null };
+    // dane on-chain dotyczą tylko BTC w dolarach
+    return { barDays: this.barStep() / 864e5, genesis: pair === 'BTC/USD' && this.barStep() >= 864e5 * 0.9 ? GENESIS : null, ext: pair === 'BTC/USD' ? this.ext : {} };
   }
 
   /** Surowy wynik wskaźnika (bez stylu użytkownika) — do zakładki „Styl”. */
