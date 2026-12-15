@@ -39,7 +39,7 @@ export interface ChartMarker {
   label: string;
 }
 
-import { type ActiveIndicator, type IndOut, indicatorDef, runIndicator, volumeProfile } from '../../math/indicators';
+import { type ActiveIndicator, type IndOut, indicatorDef, runIndicator, visGroup, volumeProfile } from '../../math/indicators';
 
 export interface LayerFlags {
   sma20: boolean;
@@ -208,12 +208,22 @@ export class ChartEngine {
     this.draw();
   }
 
-  private computeIndicators(): void {
+  private indCtx(): { barDays: number; genesis: number | null } {
     const pair = this.opts.pair ?? 'BTC/USD';
-    const ctx = { barDays: this.barStep() / 864e5, genesis: pair === 'BTC/USD' && this.barStep() >= 864e5 * 0.9 ? GENESIS : null };
+    return { barDays: this.barStep() / 864e5, genesis: pair === 'BTC/USD' && this.barStep() >= 864e5 * 0.9 ? GENESIS : null };
+  }
+
+  /** Surowy wynik wskaźnika (bez stylu użytkownika) — do zakładki „Styl”. */
+  describeIndicator(a: ActiveIndicator): IndOut | null {
+    return runIndicator({ ...a, style: undefined, off: [] }, this.bars, this.indCtx());
+  }
+
+  private computeIndicators(): void {
+    const ctx = this.indCtx();
+    const grp = visGroup(this.opts.timeframe);
     this.indOut = [];
     for (const a of this.opts.indicators ?? []) {
-      if (a.hidden) continue;
+      if (a.hidden || a.hideOn?.includes(grp)) continue;
       const def = indicatorDef(a.id);
       const out = def ? runIndicator(a, this.bars, ctx) : null;
       if (def && out) this.indOut.push({ a, out, kind: def.kind, name: def.name });
@@ -977,6 +987,7 @@ export class ChartEngine {
       this.label(lb.text, x0 + w / 2, top + 9, 'center', '#ffffff', 10);
     }
     for (const l of o.lines) {
+      if (l.hidden) continue;
       this.pathVals(l.vals, a, Math.min(l.vals.length - 1, bx), y);
       c.strokeStyle = l.color;
       c.lineWidth = l.width ?? 1.3;
@@ -1034,7 +1045,7 @@ export class ChartEngine {
           if (v > hi) hi = v;
         };
         for (let i = Math.max(0, a); i <= b; i++) {
-          for (const l of o.lines) scan(l.vals[i]);
+          for (const l of o.lines) if (!l.hidden) scan(l.vals[i]);
           scan(o.hist?.vals[i]);
         }
         if (!Number.isFinite(lo)) {
@@ -1082,14 +1093,15 @@ export class ChartEngine {
       }
       c.restore();
       // etykieta: nazwa + wartości w miejscu krzyża
-      const parts = o.lines.map((l) => {
+      const shown = o.lines.filter((l) => !l.hidden);
+      const parts = shown.map((l) => {
         const v = l.vals[ci];
         return v == null ? '' : `${l.name} ${this.short(v)}`;
       });
       this.label([p.name, ...parts.filter(Boolean)].join('  '), 6, y0 + 10, 'left', '#ffffff', 10);
       for (const v of [hi - (hi - lo) * 0.1, lo + (hi - lo) * 0.1]) this.label(this.short(v), this.W - 6, yv(v), 'right', col.t2, 10);
-      const last = o.lines[0]?.vals[ci];
-      if (last != null) this.pill(this.short(last), pw + 2, Math.max(y0 + 9, Math.min(y0 + h - 9, yv(last))), o.lines[0].color);
+      const last = shown[0]?.vals[ci];
+      if (last != null) this.pill(this.short(last), pw + 2, Math.max(y0 + 9, Math.min(y0 + h - 9, yv(last))), shown[0].color);
     });
   }
 

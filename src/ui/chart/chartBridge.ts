@@ -1,7 +1,7 @@
 import { ChartEngine, type Bar, type ChartMarker, type Drawing, type LayerFlags, type ToolId } from './chartEngine';
 import type { Kline } from '../../core/dataClient';
 import { INTERVALS, PAIRS, aggregate, loadInterval, loadPair, monthlyFromDaily, pairDef, quickQuote, refreshEvery, type PairId } from '../../core/pairData';
-import { INDICATORS, defaultParams, indicatorDef, type ActiveIndicator, type IndicatorDef, type ParamDef } from '../../math/indicators';
+import { EXTRAS, INDICATORS, VIS_GROUPS, defaultParams, indicatorDef, type ActiveIndicator, type IndicatorDef, type LineStyle, type ParamDef } from '../../math/indicators';
 
 /** Most między powłoką interfejsu (shell.js) a silnikiem wykresu. */
 
@@ -252,6 +252,18 @@ function loadIndicators(): ActiveIndicator[] {
 
 const tfLabel = (tf: string): string => (tf === '1W' ? '1T' : INTERVALS.find((x) => x.id === tf)?.label ?? tf);
 
+/** Kolor CSS (#rgb, #rrggbb, rgb/rgba) na #rrggbb dla pola wyboru koloru. */
+function toHex(c: string): string {
+  if (/^#[0-9a-f]{6}$/i.test(c)) return c;
+  if (/^#[0-9a-f]{3}$/i.test(c)) return '#' + c.slice(1).split('').map((x) => x + x).join('');
+  const m = c.match(/rgba?\(([^)]+)\)/);
+  if (m) {
+    const [r, g, b] = m[1].split(',').map((x) => Math.max(0, Math.min(255, Math.round(Number(x)))));
+    return '#' + [r, g, b].map((x) => x.toString(16).padStart(2, '0')).join('');
+  }
+  return '#94a3b8';
+}
+
 const esc = (s: string): string => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch] as string);
 
 export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?: () => void): void {
@@ -459,10 +471,59 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
 
   // ---------------------------------------------------------- wskaźniki
   let editUid = '';
+  let editTab = 'arg';
   let query = '';
   const saveInds = (): void => {
     save(IND_KEY, inds);
     engines.forEach((x, k) => k.startsWith('lab') && x.setIndicators(inds));
+  };
+  const row = (label: string, ctl: string): string =>
+    `<label class="sm" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0">${label}${ctl}</label>`;
+  const inputCss = 'min-height:36px;border:1px solid var(--b);border-radius:8px;background:var(--s,#111b2b);color:var(--t);padding:0 6px';
+  const settingsForm = (a: ActiveIndicator, def: IndicatorDef, p: Record<string, number>, color: string): string => {
+    const tabs = [
+      ['arg', 'Argumenty'],
+      ['style', 'Styl'],
+      ['vis', 'Widoczność'],
+    ]
+      .map(([k, l]) => `<button class="chip" data-tab="${k}" style="min-height:36px;flex:1;justify-content:center${editTab === k ? ';border-color:var(--p);color:var(--p)' : ''}">${l}</button>`)
+      .join('');
+    let body = '';
+    if (editTab === 'arg') {
+      body =
+        `<div class="sm" style="margin:6px 0">${esc(def.info)}</div>` +
+        def.params
+          .map((x) => {
+            if (x.type === 'bool') return row(esc(x.label), `<input type="checkbox" data-pk="${x.key}" ${p[x.key] ? 'checked' : ''} style="width:22px;height:22px;flex:none">`);
+            if (x.type === 'select')
+              return row(esc(x.label), `<select data-pk="${x.key}" style="${inputCss};max-width:60%">${(x.options ?? []).map(([v, l]) => `<option value="${v}" ${p[x.key] === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`);
+            return row(esc(x.label), `<input type="number" data-pk="${x.key}" value="${p[x.key]}" min="${x.min}" max="${x.max}" step="${x.step}" style="width:96px;${inputCss}">`);
+          })
+          .join('') || '<div class="sm">Ten wskaźnik nie ma argumentów.</div>';
+    } else if (editTab === 'style') {
+      const out = e.describeIndicator(a);
+      const lines = out?.lines ?? [];
+      const st = a.style ?? {};
+      body =
+        row('Kolor główny', `<input type="color" data-pc="1" value="${toHex(color)}" style="width:52px;height:32px;border:0;background:transparent">`) +
+        lines
+          .map((l, i) => {
+            const s1 = st[String(i)] ?? {};
+            const c = toHex(s1.color ?? (l.color || color));
+            const w = s1.width ?? l.width ?? 1.3;
+            return `<div style="display:flex;align-items:center;gap:6px;margin:6px 0"><input type="checkbox" data-lh="${i}" ${s1.hidden ? '' : 'checked'} style="width:22px;height:22px;flex:none"><span class="sm" style="flex:1;min-width:0">${esc(l.name)}</span><input type="color" data-lc="${i}" value="${c}" style="width:44px;height:30px;border:0;background:transparent"><select data-lw="${i}" style="${inputCss}">${[1, 1.5, 2, 3, 4].map((v) => `<option value="${v}" ${Math.abs(v - w) < 0.26 ? 'selected' : ''}>${v} px</option>`).join('')}</select></div>`;
+          })
+          .join('') +
+        EXTRAS.filter(([k]) => out && out[k] && (!Array.isArray(out[k]) || (out[k] as unknown[]).length))
+          .map(([k, l]) => row(l, `<input type="checkbox" data-ex="${String(k)}" ${(a.off ?? []).includes(String(k)) ? '' : 'checked'} style="width:22px;height:22px;flex:none">`))
+          .join('');
+    } else {
+      body =
+        '<div class="sm" style="margin:6px 0">Na jakich interwałach pokazywać ten wskaźnik.</div>' +
+        VIS_GROUPS.map(([k, l]) => row(l, `<input type="checkbox" data-vg="${k}" ${(a.hideOn ?? []).includes(k) ? '' : 'checked'} style="width:22px;height:22px;flex:none">`)).join('');
+    }
+    return `<div style="padding:8px;border:1px solid var(--b);border-radius:10px;margin:4px 0 8px"><div style="display:flex;gap:6px">${tabs}</div>${body}
+<div style="display:flex;gap:6px;margin-top:8px"><button class="chip" data-ok="1" style="min-height:38px">Gotowe</button><button class="chip" data-def="1" style="min-height:38px">Domyślne</button></div></div>`;
   };
   const showInd = (): void => {
     const active = inds
@@ -471,19 +532,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
         const p = { ...defaultParams(def), ...a.params };
         const sum = def.params.map((x) => p[x.key]).join(', ');
         const color = a.color ?? def.color;
-        const form =
-          editUid === a.uid
-            ? `<div style="padding:8px;border:1px solid var(--b);border-radius:10px;margin:4px 0 8px">
-<div class="sm" style="margin-bottom:6px">${esc(def.info)}</div>
-${def.params
-  .map(
-    (x) =>
-      `<label class="sm" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0">${esc(x.label)}<input type="number" data-pk="${x.key}" value="${p[x.key]}" min="${x.min}" max="${x.max}" step="${x.step}" style="width:96px;min-height:36px;border:1px solid var(--b);border-radius:8px;background:transparent;color:var(--t);padding:0 6px"></label>`,
-  )
-  .join('')}
-<label class="sm" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0">Kolor<input type="color" data-pc="1" value="${color}" style="width:52px;height:32px;border:0;background:transparent"></label>
-<div style="display:flex;gap:6px;margin-top:6px"><button class="chip" data-ok="1" style="min-height:38px">Gotowe</button><button class="chip" data-def="1" style="min-height:38px">Domyślne</button></div></div>`
-            : '';
+        const form = editUid === a.uid ? settingsForm(a, def, p, color) : '';
         return `<div style="display:flex;align-items:center;gap:6px;margin:4px 0">
 <span style="width:10px;height:10px;border-radius:50%;background:${color};flex:none"></span>
 <span style="flex:1;min-width:0;font-weight:600;font-size:13px;${a.hidden ? 'opacity:.5' : ''}">${esc(def.name)} <span class="sm">(${sum})</span></span>
@@ -545,21 +594,29 @@ ${def.params
     panel.querySelectorAll<HTMLButtonElement>('[data-edit]').forEach((b) => {
       b.onclick = () => {
         editUid = editUid === b.dataset.edit ? '' : (b.dataset.edit as string);
+        editTab = 'arg';
         showInd();
       };
     });
     const cur = inds.find((a) => a.uid === editUid);
     if (cur) {
       const def = indicatorDef(cur.id) as IndicatorDef;
-      panel.querySelectorAll<HTMLInputElement>('[data-pk]').forEach((inp) => {
+      panel.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((b) => {
+        b.onclick = () => {
+          editTab = b.dataset.tab as string;
+          showInd();
+        };
+      });
+      panel.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-pk]').forEach((inp) => {
         inp.onchange = () => {
           const pd = def.params.find((x) => x.key === inp.dataset.pk) as ParamDef;
-          let v = Number(inp.value.replace(',', '.'));
+          let v = pd.type === 'bool' ? ((inp as HTMLInputElement).checked ? 1 : 0) : Number(inp.value.replace(',', '.'));
           if (!Number.isFinite(v)) v = pd.def;
           v = Math.min(pd.max, Math.max(pd.min, v));
-          inp.value = String(v);
+          if (pd.type !== 'bool') inp.value = String(v);
           cur.params = { ...cur.params, [pd.key]: v };
           saveInds();
+          if (pd.type === 'select') showInd();
         };
       });
       const pc = panel.querySelector<HTMLInputElement>('[data-pc]');
@@ -568,6 +625,33 @@ ${def.params
           cur.color = pc.value;
           saveInds();
         };
+      const setStyle = (i: string, patch: LineStyle): void => {
+        cur.style = { ...(cur.style ?? {}), [i]: { ...(cur.style?.[i] ?? {}), ...patch } };
+        saveInds();
+      };
+      panel.querySelectorAll<HTMLInputElement>('[data-lc]').forEach((inp) => (inp.oninput = () => setStyle(inp.dataset.lc as string, { color: inp.value })));
+      panel.querySelectorAll<HTMLSelectElement>('[data-lw]').forEach((sel) => (sel.onchange = () => setStyle(sel.dataset.lw as string, { width: Number(sel.value) })));
+      panel.querySelectorAll<HTMLInputElement>('[data-lh]').forEach((inp) => (inp.onchange = () => setStyle(inp.dataset.lh as string, { hidden: !inp.checked })));
+      panel.querySelectorAll<HTMLInputElement>('[data-ex]').forEach((inp) => {
+        inp.onchange = () => {
+          const k = inp.dataset.ex as string;
+          const off = new Set(cur.off ?? []);
+          if (inp.checked) off.delete(k);
+          else off.add(k);
+          cur.off = [...off];
+          saveInds();
+        };
+      });
+      panel.querySelectorAll<HTMLInputElement>('[data-vg]').forEach((inp) => {
+        inp.onchange = () => {
+          const k = inp.dataset.vg as string;
+          const h = new Set(cur.hideOn ?? []);
+          if (inp.checked) h.delete(k);
+          else h.add(k);
+          cur.hideOn = [...h];
+          saveInds();
+        };
+      });
       const ok = panel.querySelector<HTMLButtonElement>('[data-ok]');
       if (ok)
         ok.onclick = () => {
@@ -577,8 +661,12 @@ ${def.params
       const df = panel.querySelector<HTMLButtonElement>('[data-def]');
       if (df)
         df.onclick = () => {
-          cur.params = defaultParams(def);
-          delete cur.color;
+          if (editTab === 'arg') cur.params = defaultParams(def);
+          else if (editTab === 'style') {
+            delete cur.color;
+            delete cur.style;
+            delete cur.off;
+          } else delete cur.hideOn;
           saveInds();
           showInd();
         };

@@ -15,6 +15,7 @@ export interface IBar {
 export type Vals = (number | null)[];
 
 export interface IndLine {
+  hidden?: boolean;
   name: string;
   color: string;
   vals: Vals;
@@ -57,6 +58,9 @@ export interface IndOut {
 }
 
 export interface ParamDef {
+  /** num (domyślnie), bool (przełącznik 0/1) albo select (lista opcji) */
+  type?: 'num' | 'bool' | 'select';
+  options?: Array<[number, string]>;
   key: string;
   label: string;
   def: number;
@@ -298,6 +302,17 @@ function sazCowen(b: IBar[], p: Record<string, number>): IndOut {
 }
 
 const P = (key: string, label: string, def: number, min: number, max: number, step = 1): ParamDef => ({ key, label, def, min, max, step });
+const B = (key: string, label: string, def: boolean): ParamDef => ({ key, label, def: def ? 1 : 0, min: 0, max: 1, step: 1, type: 'bool' });
+const S = (key: string, label: string, def: number, options: Array<[number, string]>): ParamDef => ({
+  key,
+  label,
+  def,
+  min: Math.min(...options.map((o) => o[0])),
+  max: Math.max(...options.map((o) => o[0])),
+  step: 1,
+  type: 'select',
+  options,
+});
 
 // ------------------------------------------------------------------ katalog
 
@@ -450,18 +465,18 @@ export const INDICATORS: IndicatorDef[] = [
   {
     id: 'sazcowen', name: 'Saz BTC Asymmetric Tail Curvature (Cowen)', kind: 'overlay', color: '#94a3b8',
     params: [
-      P('model', 'Model: 1 = pasmowy, 2 = statystyczny', 1, 1, 2),
-      P('wicks', 'Linie krachów knotów (model 2): 1 = tak', 1, 0, 1),
+      S('model', 'Model', 1, [[1, 'Model 1: pasmowy (shared bands)'], [2, 'Model 2: statystyczny (individual lines)']]),
+      B('wicks', 'Linie krachów knotów (tylko model 2)', true),
       P('year', 'Kotwica: rok', 2009, 2008, 2012),
       P('month', 'Kotwica: miesiąc', 1, 1, 12),
       P('day', 'Kotwica: dzień', 1, 1, 31),
       P('mu', 'Stała centrująca (Mu)', 7.9914, 5, 10, 0.0001),
-      P('metcalfe', 'Prawo Metcalfe’a (strefa smart money): 1 = tak', 1, 0, 1),
-      P('halvings', 'Linie halvingów: 1 = tak', 1, 0, 1),
-      P('zones', 'Strefy Banana / Accumulation: 1 = tak', 1, 0, 1),
-      P('ribbon', 'Wstęga dynamiki trendu: 1 = tak', 0, 0, 1),
-      P('traffic', 'Sygnalizacja świetlna (kolory świec): 1 = tak', 0, 0, 1),
-      P('forecast', 'Przedłużenie w przyszłość (dni: 0, 180, 365)', 0, 0, 365, 1),
+      B('metcalfe', 'Prawo Metcalfe’a (smart money base)', true),
+      B('halvings', 'Linie i informacje o halvingach', true),
+      B('zones', 'Etykiety stref (Banana / Accumulation)', true),
+      B('ribbon', 'Wstęga dynamiki trendu (bull/bear)', false),
+      B('traffic', 'Sygnalizacja świetlna (kolory świec)', false),
+      S('forecast', 'Przedłużenie linii w przyszłość', 0, [[0, 'Brak'], [180, '6 miesięcy (180 dni)'], [365, '12 miesięcy (365 dni)']]),
     ],
     info: 'Twój wskaźnik z TradingView. Kwantyle 1–99% modelu krzywizny ogona Benjamina Cowena: log10(cena) = c + a·x + b·x², x = ln(dni od kotwicy) − Mu. Model 1 dzieli wspólne krzywizny i rysuje pasma, model 2 ma osobne krzywizny dla każdej linii. Fiolet w tle = Banana Zone (cena ≥ Q95), 🚀 = cena ≤ Q10. Działa na każdym interwale, najlepiej BTC/USD 1D lub 1T.',
     compute: (b, p) => sazCowen(b, p),
@@ -473,7 +488,7 @@ export const INDICATORS: IndicatorDef[] = [
     compute: (b, p) => ({ lines: [{ name: `RSI ${p.len}`, color: '', vals: rsi(b.map((k) => k.c), p.len), width: 1.6 }], range: [0, 100], hlines: [{ y: p.hi, color: 'rgba(239,68,68,.5)' }, { y: p.lo, color: 'rgba(34,197,94,.5)' }, { y: 50, color: 'rgba(148,163,184,.3)' }] }),
   },
   {
-    id: 'macd', name: 'MACD', kind: 'pane', color: '#38bdf8', params: [P('fast', 'Szybka EMA', 12, 2, 100), P('slow', 'Wolna EMA', 26, 3, 200), P('sig', 'Sygnał', 9, 2, 50), P('log', 'Logarytmiczny (1 = tak)', 0, 0, 1)],
+    id: 'macd', name: 'MACD', kind: 'pane', color: '#38bdf8', params: [P('fast', 'Szybka EMA', 12, 2, 100), P('slow', 'Wolna EMA', 26, 3, 200), P('sig', 'Sygnał', 9, 2, 50), B('log', 'Logarytmiczny (Log MACD)', false)],
     info: 'Różnica dwóch średnich wykładniczych i jej sygnał. Wersja logarytmiczna liczy MACD na ln(ceny) w % — porównywalna w całej historii BTC.',
     compute: (b, p) => {
       const c = b.map((k) => (p.log ? Math.log(k.c) * 100 : k.c));
@@ -557,12 +572,58 @@ export const INDICATORS: IndicatorDef[] = [
 
 export const indicatorDef = (id: string): IndicatorDef | undefined => INDICATORS.find((d) => d.id === id);
 
+export interface LineStyle {
+  color?: string;
+  width?: number;
+  hidden?: boolean;
+}
+
+/** Grupy interwałów do zakładki „Widoczność” (jak w TradingView). */
+export const VIS_GROUPS: Array<[string, string]> = [
+  ['sec', 'Sekundy'],
+  ['min', 'Minuty'],
+  ['hour', 'Godziny'],
+  ['day', 'Dni'],
+  ['week', 'Tygodnie'],
+  ['month', 'Miesiące'],
+  ['range', 'Zakresy (range)'],
+];
+
+export function visGroup(tf: string): string {
+  if (tf.startsWith('R')) return 'range';
+  if (tf.endsWith('s')) return 'sec';
+  if (tf.endsWith('m')) return 'min';
+  if (tf.endsWith('h')) return 'hour';
+  if (tf === '1D') return 'day';
+  if (tf === '1W') return 'week';
+  return 'month';
+}
+
+/** Elementy wskaźnika poza liniami, które można ukryć w zakładce „Styl”. */
+export const EXTRAS: Array<[keyof IndOut, string]> = [
+  ['bands', 'Wypełnienia i pasma'],
+  ['boxes', 'Prostokąty (luki, sygnały)'],
+  ['segs', 'Poziomy'],
+  ['hist', 'Histogram'],
+  ['hlines', 'Poziomy odniesienia'],
+  ['bg', 'Kolor tła'],
+  ['barColors', 'Kolory świec'],
+  ['labels', 'Etykiety'],
+  ['vlines', 'Linie pionowe'],
+];
+
 export interface ActiveIndicator {
   uid: string;
   id: string;
   params: Record<string, number>;
   color?: string;
   hidden?: boolean;
+  /** styl linii według jej numeru */
+  style?: Record<string, LineStyle>;
+  /** ukryte elementy (klucze z EXTRAS) */
+  off?: string[];
+  /** grupy interwałów, na których wskaźnik jest ukryty */
+  hideOn?: string[];
 }
 
 export function defaultParams(def: IndicatorDef): Record<string, number> {
@@ -577,9 +638,14 @@ export function runIndicator(a: ActiveIndicator, b: IBar[], ctx: IndCtx): IndOut
   try {
     const out = def.compute(b, p, ctx);
     const col = a.color ?? def.color;
-    out.lines.forEach((l) => {
+    out.lines.forEach((l, i) => {
       if (!l.color) l.color = col;
+      const st = a.style?.[String(i)];
+      if (st?.color) l.color = st.color;
+      if (st?.width) l.width = st.width;
+      if (st?.hidden) l.hidden = true;
     });
+    for (const k of a.off ?? []) delete (out as unknown as Record<string, unknown>)[k];
     return out;
   } catch {
     return null;
