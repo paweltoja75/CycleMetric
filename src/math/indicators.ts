@@ -307,9 +307,53 @@ function sazCowen(b: IBar[], p: Record<string, number>): IndOut {
   return out;
 }
 
+export function rma(v: number[], n: number): Vals {
+  let r = 0;
+  return v.map((x, i) => {
+    if (i < n) {
+      r += x / n;
+      return i === n - 1 ? r : null;
+    }
+    r = (r * (n - 1) + x) / n;
+    return r;
+  });
+}
+
+export function wma(v: number[], n: number): Vals {
+  const den = (n * (n + 1)) / 2;
+  return v.map((_, i) => {
+    if (i < n - 1) return null;
+    let s = 0;
+    for (let k = 0; k < n; k++) s += v[i - k] * (n - k);
+    return s / den;
+  });
+}
+
+export function vwma(v: number[], vol: number[], n: number): Vals {
+  const pv = sma(v.map((x, i) => x * vol[i]), n);
+  const vv = sma(vol, n);
+  return pv.map((x, i) => (x == null || !vv[i] ? null : x / (vv[i] as number)));
+}
+
+const SRC_OPTS: Array<[number, string]> = [[0, 'Zamknięcie'], [1, 'Otwarcie'], [2, 'Maksimum'], [3, 'Minimum'], [4, 'HL2'], [5, 'HLC3'], [6, 'OHLC4']];
+const srcOf = (b: IBar[], id: number): number[] =>
+  b.map([(k: IBar) => k.c, (k: IBar) => k.o, (k: IBar) => k.h, (k: IBar) => k.l, (k: IBar) => (k.h + k.l) / 2, (k: IBar) => (k.h + k.l + k.c) / 3, (k: IBar) => (k.o + k.h + k.l + k.c) / 4][id] ?? ((k: IBar) => k.c));
+const MA_TYPES: Array<[number, string]> = [[0, 'SMA'], [1, 'EMA'], [2, 'SMMA (RMA)'], [3, 'WMA'], [4, 'VWMA']];
+
+function maRibbon(b: IBar[], p: Record<string, number>): IndOut {
+  const cols = ['#f6c309', '#fb9800', '#fb6500', '#f60c0c'];
+  const lines: IndLine[] = [1, 2, 3, 4].map((k, i) => {
+    const src = srcOf(b, p[`src${k}`]);
+    const n = Math.max(1, Math.round(p[`len${k}`]));
+    const t = p[`type${k}`];
+    const vals = t === 1 ? ema(src, n) : t === 2 ? rma(src, n) : t === 3 ? wma(src, n) : t === 4 ? vwma(src, b.map((x) => x.v), n) : sma(src, n);
+    return { name: `MA #${k} ${MA_TYPES[t]?.[1] ?? 'SMA'} ${n}`, color: cols[i], vals, width: 1, hidden: !p[`show${k}`] };
+  });
+  return { lines };
+}
+
 function sazCycle(b: IBar[], p: Record<string, number>, ctx: IndCtx): IndOut {
-  const srcF = [(k: IBar) => k.c, (k: IBar) => k.o, (k: IBar) => k.h, (k: IBar) => k.l, (k: IBar) => (k.h + k.l) / 2, (k: IBar) => (k.h + k.l + k.c) / 3, (k: IBar) => (k.o + k.h + k.l + k.c) / 4][p.src] ?? ((k: IBar) => k.c);
-  const src = b.map(srcF);
+  const src = srcOf(b, p.src);
   const lines: IndLine[] = [
     { name: `BMSB ${p.l20} SMA`, color: '#4caf50', vals: sma(src, p.l20), width: 1, hidden: !p.bmsb },
     { name: `BMSB ${p.l21} EMA`, color: '#2962ff', vals: ema(src, p.l21), width: 1, hidden: !p.bmsb },
@@ -546,7 +590,7 @@ export const INDICATORS: IndicatorDef[] = [
   {
     id: 'sazcycle', name: 'Saz Universal Cycle Overlay + Realized Price', kind: 'overlay', color: '#27e3c0', needs: 'onchain',
     params: [
-      S('src', 'Źródło ceny', 0, [[0, 'Zamknięcie'], [1, 'Otwarcie'], [2, 'Maksimum'], [3, 'Minimum'], [4, 'HL2'], [5, 'HLC3'], [6, 'OHLC4']]),
+      S('src', 'Źródło ceny', 0, SRC_OPTS),
       B('bmsb', 'Pokaż wstęgę BMSB', true),
       P('l20', 'BMSB: długość SMA', 20, 2, 500),
       P('l21', 'BMSB: długość EMA', 21, 2, 500),
@@ -563,6 +607,17 @@ export const INDICATORS: IndicatorDef[] = [
     ],
     info: 'Twój wskaźnik z TradingView: wstęga BMSB, SMA 50–450 w kolorach Cowena oraz realized price z pasmami (LRP = RP × przesunięcie, Extension = LRP × 13^(…)). Realized price = realized cap / podaż z darmowego CoinMetrics Community (od 2010), tylko dla BTC/USD. Kolory i grubości ustawisz w zakładce Styl.',
     compute: (b, p, ctx) => sazCycle(b, p, ctx),
+  },
+  {
+    id: 'maribbon', name: 'Wstęga średnich (MA ribbon)', kind: 'overlay', color: '#f6c309',
+    params: [1, 2, 3, 4].flatMap((k) => [
+      B(`show${k}`, `MA #${k}`, true),
+      S(`type${k}`, `MA #${k}: typ`, 0, MA_TYPES),
+      S(`src${k}`, `MA #${k}: źródło`, 0, SRC_OPTS),
+      P(`len${k}`, `MA #${k}: długość`, [20, 50, 100, 200][k - 1], 1, 2000),
+    ]),
+    info: 'Cztery średnie (SMA, EMA, SMMA/RMA, WMA, VWMA) w odcieniach od żółtego do czerwonego, jak „Moving average ribbon” z TradingView. Każda ma własny typ, źródło i długość.',
+    compute: (b, p) => maRibbon(b, p),
   },
   // ---------------------------------------------------------------- panele
   {

@@ -131,3 +131,16 @@ describe('Saz Universal Cycle Overlay + RP', () => {
     expect(off.lines.find((l) => l.name === '450 SMA')!.hidden).toBe(true);
   });
 });
+
+describe('MA ribbon', () => {
+  it('typy średnich: RMA, WMA, VWMA', async () => {
+    const { rma, wma, vwma } = await import('../src/math/indicators');
+    expect(wma([1, 2, 3], 3)[2]).toBeCloseTo((1 + 4 + 9) / 6);
+    expect(rma([2, 2, 2, 2], 2)).toEqual([null, 2, 2, 2]);
+    expect(vwma([10, 20], [1, 3], 2)[1]).toBeCloseTo(17.5);
+    const out = runIndicator({ uid: 'm', id: 'maribbon', params: { type2: 1, show4: 0 } }, bars, ctx)!;
+    expect(out.lines).toHaveLength(4);
+    expect(out.lines[1].name).toContain('EMA');
+    expect(out.lines[3].hidden).toBe(true);
+  });
+});
