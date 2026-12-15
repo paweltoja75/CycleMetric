@@ -905,24 +905,33 @@ export class ChartEngine {
     }
   }
 
-  private paintOverlay(o: IndOut, a: number, b: number, y: (v: number) => number): void {
+  private paintOverlay(o: IndOut, a: number, b0: number, y: (v: number) => number): void {
     const c = this.ctx;
+    // linie mogą sięgać w przyszłość (prognoza): rysuj do prawej krawędzi widoku
+    const bx = Math.ceil(this.to) + 1;
     for (const band of o.bands ?? []) {
-      const pts: { x: number; u: number; l: number }[] = [];
+      const b = Math.min(Math.max(band.upper.length, band.lower.length) - 1, bx);
+      const runs: { x: number; u: number; l: number }[][] = [[]];
       for (let i = a; i <= b; i++) {
         const u = band.upper[i];
         const l = band.lower[i];
-        if (u == null || l == null) continue;
-        pts.push({ x: this.xOf(i), u: y(u), l: y(l) });
+        if (u == null || l == null) {
+          if (runs[runs.length - 1].length) runs.push([]);
+          continue;
+        }
+        runs[runs.length - 1].push({ x: this.xOf(i), u: y(u), l: y(l) });
       }
-      if (pts.length < 2) continue;
-      c.beginPath();
-      pts.forEach((q, k) => (k ? c.lineTo(q.x, q.u) : c.moveTo(q.x, q.u)));
-      for (let k = pts.length - 1; k >= 0; k--) c.lineTo(pts[k].x, pts[k].l);
-      c.closePath();
       c.fillStyle = band.color;
-      c.fill();
+      for (const pts of runs) {
+        if (pts.length < 2) continue;
+        c.beginPath();
+        pts.forEach((q, k) => (k ? c.lineTo(q.x, q.u) : c.moveTo(q.x, q.u)));
+        for (let k = pts.length - 1; k >= 0; k--) c.lineTo(pts[k].x, pts[k].l);
+        c.closePath();
+        c.fill();
+      }
     }
+    const b = b0;
     for (const bx of o.boxes ?? []) {
       if (bx.i1 < a || bx.i0 > b) continue;
       const x0 = this.xOf(bx.i0);
@@ -953,8 +962,22 @@ export class ChartEngine {
         c.fillRect(this.xOf(i) - bw / 2, Math.min(y0, yv), bw, Math.max(1, Math.abs(yv - y0)));
       }
     }
+    for (const lb of o.labels ?? []) {
+      if (lb.i < a || lb.i > b) continue;
+      const x = this.xOf(lb.i);
+      const yy = y(lb.y);
+      c.font = '700 10px Roboto, system-ui, sans-serif';
+      const w = c.measureText(lb.text).width + 10;
+      const x0 = Math.max(2, Math.min(this.plotW - w - 2, x - w / 2));
+      const top = lb.below ? yy + 8 : yy - 26;
+      c.fillStyle = lb.color;
+      c.beginPath();
+      c.roundRect(x0, top, w, 18, 4);
+      c.fill();
+      this.label(lb.text, x0 + w / 2, top + 9, 'center', '#ffffff', 10);
+    }
     for (const l of o.lines) {
-      this.pathVals(l.vals, a, b, y);
+      this.pathVals(l.vals, a, Math.min(l.vals.length - 1, bx), y);
       c.strokeStyle = l.color;
       c.lineWidth = l.width ?? 1.3;
       c.setLineDash(l.dash ?? []);
@@ -1186,6 +1209,34 @@ export class ChartEngine {
     const b = Math.min(this.bars.length - 1, Math.ceil(this.to) + 1);
     const bw = pw / (this.to - this.from);
 
+    // tła, pionowe linie i kolory świec z wskaźników
+    let barCol: (string | null)[] | null = null;
+    for (const k of this.indOut) {
+      if (k.kind !== 'overlay') continue;
+      const o = k.out;
+      if (o.bg) {
+        for (let i = a; i <= b; i++) {
+          const g = o.bg[i];
+          if (!g) continue;
+          c.fillStyle = g;
+          c.fillRect(this.xOf(i) - bw / 2, 0, bw + 0.5, ph);
+        }
+      }
+      for (const v of o.vlines ?? []) {
+        const x = this.xOf(v.i);
+        if (x < -40 || x > pw + 40) continue;
+        c.strokeStyle = v.color;
+        c.setLineDash([4, 4]);
+        c.beginPath();
+        c.moveTo(x, 0);
+        c.lineTo(x, ph);
+        c.stroke();
+        c.setLineDash([]);
+        this.pill(v.text, x, 34, 'rgba(0,0,0,.75)', 'center');
+      }
+      if (o.barColors) barCol = o.barColors;
+    }
+
     // wolumen
     if (this.opts.mode === 'candles') {
       let vmax = 0;
@@ -1222,7 +1273,7 @@ export class ChartEngine {
       // świece: korpus i obwódka w kolorze świecy
       for (let i = a; i <= b; i++) {
         const k = this.bars[i];
-        const color = k.c >= k.o ? col.up : col.down;
+        const color = barCol?.[i] ?? (k.c >= k.o ? col.up : col.down);
         const x = this.xOf(i);
         c.strokeStyle = color;
         c.fillStyle = color;

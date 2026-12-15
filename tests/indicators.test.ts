@@ -60,3 +60,22 @@ describe('wskaźniki', () => {
     expect(out.boxes?.[0]).toMatchObject({ bot: 11, top: 12 });
   });
 });
+
+describe('Saz Cowen (port z Pine)', () => {
+  it('kwantyle rosną i mediana 2025 jest w rozsądnym zakresie', async () => {
+    const { cowenQuantiles } = await import('../src/math/indicators');
+    const q = cowenQuantiles(Date.UTC(2025, 0, 1), Date.UTC(2009, 0, 1), 7.9914, 1)!;
+    for (let k = 1; k < 7; k++) expect(q[k]).toBeGreaterThan(q[k - 1]);
+    expect(q[3]).toBeGreaterThan(40_000);
+    expect(q[3]).toBeLessThan(120_000);
+  });
+
+  it('prognoza wydłuża linie w przyszłość', () => {
+    const out = runIndicator({ uid: 's', id: 'sazcowen', params: { forecast: 180 } }, bars, ctx)!;
+    expect(out.lines[0].vals.length).toBe(bars.length + 180);
+    expect(out.lines[0].vals[bars.length + 179]).not.toBeNull();
+    const m2 = runIndicator({ uid: 's', id: 'sazcowen', params: { model: 2, traffic: 1 } }, bars, ctx)!;
+    expect(m2.lines.some((l) => l.name === 'Knot COVID')).toBe(true);
+    expect(m2.barColors?.length).toBe(bars.length);
+  });
+});

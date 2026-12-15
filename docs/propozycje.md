@@ -5,7 +5,8 @@
 ## Zrobione
 
 - Chart Lab: własne interwały (1 s – 12 M, wykresy zakresowe 1/10/100/1000) z odświeżaniem na żywo, przycisk „Znaczniki” (czyste świece), panel „Wskaźniki” z ustawieniami (SMA, EMA, Zero Lag, Bollinger, pasma Fibonacciego, kanał regresji log., tęcza, Pi Cycle Top, FVG, wsparcia/opory, profil wolumenu, RSI, MACD/Log MACD, MFI, oscylator log. BTC, Mayer, mnożnik 200W, Stoch RSI), ikony narzędzi.
-- Do zrobienia: port własnych wskaźników Saz z Pine Script (po wklejeniu kodu), Order Blocks, struktura rynku (BOS/CHoCH), CBBI (przybliżenie).
+- Wskaźnik Saz „BTC Asymmetric Tail Curvature (Cowen)” przeniesiony z Pine (model 1/2, Metcalfe, halvingi, Banana/Accumulation, wstęga trendu, sygnalizacja świetlna, prognoza 180/365 dni).
+- Do zrobienia: kolejne wskaźniki Saz z Pine Script (po wklejeniu kodu), Order Blocks, struktura rynku (BOS/CHoCH), CBBI (przybliżenie).
 - Eksport/import JSON z podglądem i kopią awaryjną, przycisk Wstecz Androida.
 - On-chain bez klucza (MVRV Z, NUPL, cena realizowana, Puell) i automatyczne przepływy ETF (BGeometrics).
 - Chart Lab: pary BTC/USD, BTC/złoto, złoto/BTC, złoto/USD, ETH/USD, ETH/BTC, SOL/BTC, LINK/BTC i pary własne z Binance; interwał 1M; linia pionowa; magnes OHLC; wstęga BMSB; rysunki zapisywane per para.

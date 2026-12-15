@@ -46,6 +46,14 @@ export interface IndOut {
   range?: [number, number];
   /** segmenty poziome (wsparcia/opory) */
   segs?: Array<{ i0: number; i1: number; y: number; color: string }>;
+  /** kolor tła kolumny świecy */
+  bg?: (string | null)[];
+  /** nadpisany kolor świecy */
+  barColors?: (string | null)[];
+  /** etykiety na wykresie */
+  labels?: Array<{ i: number; y: number; text: string; color: string; below?: boolean }>;
+  /** pionowe linie z opisem */
+  vlines?: Array<{ i: number; text: string; color: string }>;
 }
 
 export interface ParamDef {
@@ -168,6 +176,125 @@ function logFit(b: IBar[], ctx: IndCtx): { fair: Vals; sd: number } {
   const res = ly.map((y, i) => y - (a + slope * lx[i]));
   const sd = Math.sqrt(res.reduce((s, r) => s + r * r, 0) / Math.max(1, n));
   return { fair: lx.map((x) => Math.exp(a + slope * x)), sd };
+}
+
+/** Indeks (ułamkowy) świecy dla czasu t; poza danymi ekstrapolacja krokiem ostatniej świecy. */
+function idxAt(b: IBar[], t: number): number {
+  const n = b.length;
+  if (!n) return 0;
+  const step = n > 1 ? b[n - 1].t - b[n - 2].t : DAY;
+  if (t >= b[n - 1].t) return n - 1 + (t - b[n - 1].t) / (step || DAY);
+  if (t <= b[0].t) return (t - b[0].t) / (step || DAY);
+  let lo = 0;
+  let hi = n - 1;
+  while (hi - lo > 1) {
+    const m = (lo + hi) >> 1;
+    if (b[m].t <= t) lo = m;
+    else hi = m;
+  }
+  return lo + (t - b[lo].t) / (b[hi].t - b[lo].t || 1);
+}
+
+// Stałe modelu Cowena ze wskaźnika Saz (kwantyle 1/10/25/50/75/95/99%).
+const COWEN_C = [2.837, 2.933, 3.004, 3.214, 3.562, 3.897, 4.028];
+const COWEN_A = [2.578, 2.552, 2.554, 2.482, 2.283, 1.964, 1.904];
+const COWEN_B1 = [-0.0241, -0.0241, -0.0241, -0.1126, -0.3259, -0.3259, -0.3259];
+const COWEN_B2 = [-0.058, -0.026, -0.013, -0.113, -0.301, -0.429, -0.368];
+const Q_NAMES = ['1%', '10%', '25%', '50%', '75%', '95%', '99%'];
+
+/** Kwantyle modelu (posortowane rosnąco) dla czasu t. */
+export function cowenQuantiles(t: number, anchor: number, mu: number, model: 1 | 2): number[] | null {
+  const days = (t - anchor) / DAY;
+  if (days <= 0) return null;
+  const x = Math.log(days) - mu;
+  const bb = model === 1 ? COWEN_B1 : COWEN_B2;
+  return COWEN_C.map((c, k) => c + COWEN_A[k] * x + bb[k] * x * x)
+    .sort((p, q) => p - q)
+    .map((r) => Math.pow(10, r));
+}
+
+function sazCowen(b: IBar[], p: Record<string, number>): IndOut {
+  const n = b.length;
+  const out: IndOut = { lines: [], bands: [], labels: [], vlines: [] };
+  if (n < 2) return out;
+  const anchor = Date.UTC(p.year, p.month - 1, p.day);
+  const model: 1 | 2 = p.model === 2 ? 2 : 1;
+  const step = b[n - 1].t - b[n - 2].t || DAY;
+  const extra = p.forecast > 0 ? Math.ceil((p.forecast * DAY) / step) : 0;
+  const tAt = (i: number): number => (i < n ? b[i].t : b[n - 1].t + (i - n + 1) * step);
+  const q: Vals[] = Q_NAMES.map(() => []);
+  for (let i = 0; i < n + extra; i++) {
+    const v = cowenQuantiles(tAt(i), anchor, p.mu, model);
+    for (let k = 0; k < 7; k++) q[k].push(v ? v[k] : null);
+  }
+  const [q01, q10, q25, q50, q75, q95, q99] = q;
+  const metcalfe = p.metcalfe === 1;
+  if (model === 1) {
+    const cols = ['rgba(59,130,246,.18)', 'rgba(34,197,94,.14)', 'rgba(132,204,22,.09)', 'rgba(250,204,21,.09)', 'rgba(249,115,22,.14)', 'rgba(239,68,68,.18)'];
+    for (let k = 0; k < 6; k++) {
+      if (metcalfe && k !== 1) continue;
+      out.bands!.push({ lower: q[k], upper: q[k + 1], color: metcalfe ? 'rgba(20,184,166,.3)' : cols[k] });
+    }
+    const lc = ['rgba(59,130,246,.75)', 'rgba(34,197,94,.65)', 'rgba(132,204,22,.6)', 'rgba(148,163,184,.65)', 'rgba(250,204,21,.6)', 'rgba(249,115,22,.65)', 'rgba(239,68,68,.75)'];
+    q.forEach((vals, k) => out.lines.push({ name: `Q ${Q_NAMES[k]}`, color: lc[k], vals, width: 1 }));
+  } else {
+    if (metcalfe) out.bands!.push({ lower: q10, upper: q25, color: 'rgba(20,184,166,.3)' });
+    out.lines.push(
+      { name: 'Q 99%', color: '#9f1239', vals: q99, width: 2 },
+      { name: 'Q 95%', color: '#ef4444', vals: q95 },
+      { name: 'Q 75%', color: '#f97316', vals: q75 },
+      { name: 'Q 50%', color: '#14b8a6', vals: q50, width: 2 },
+      { name: 'Q 25%', color: '#84cc16', vals: q25 },
+      { name: 'Q 10%', color: '#22c55e', vals: q10 },
+      { name: 'Q 1%', color: '#22c55e', vals: q01, width: 2 },
+    );
+    if (p.wicks === 1) {
+      out.lines.push({ name: 'Knot COVID', color: 'rgba(59,130,246,.7)', vals: q01.map((v) => (v == null ? null : v * (1 - 0.174))), dash: [5, 4] });
+      out.lines.push({ name: 'Knot FTX', color: 'rgba(168,85,247,.7)', vals: q01.map((v) => (v == null ? null : v * (1 - 0.0735))), dash: [5, 4] });
+    }
+  }
+  const last = n - 1;
+  const lc = b[last].c;
+  const l25 = q25[last];
+  const l10 = q10[last];
+  const crossed = last > 0 && q25[last - 1] != null && b[last - 1].c <= (q25[last - 1] as number) && lc > (l25 ?? Infinity);
+  if (metcalfe && l25 != null && l10 != null && lc <= l25 && lc >= l10 && !crossed) out.labels!.push({ i: last, y: l25, text: '🐳 METCALFE SMART MONEY ZONE', color: '#0d9488' });
+  if (p.halvings === 1) {
+    [['2012-11-28', '1. Halving'], ['2016-07-09', '2. Halving'], ['2020-05-11', '3. Halving'], ['2024-04-20', '4. Halving']].forEach(([d, txt]) => {
+      const t = Date.parse(`${d}T00:00:00Z`);
+      if (t >= b[0].t && t <= b[last].t) out.vlines!.push({ i: idxAt(b, t), text: `${txt} ${d.split('-').reverse().join('.')}`, color: 'rgba(148,163,184,.8)' });
+    });
+  }
+  if (p.zones === 1) {
+    out.bg = b.map((k, i) => (q95[i] != null && k.c >= (q95[i] as number) ? 'rgba(168,85,247,.15)' : null));
+    for (let i = 1; i < n; i++) {
+      const ban = q95[i] != null && b[i].c >= (q95[i] as number);
+      const banPrev = q95[i - 1] != null && b[i - 1].c >= (q95[i - 1] as number);
+      const acc = q10[i] != null && b[i].c <= (q10[i] as number);
+      const accPrev = q10[i - 1] != null && b[i - 1].c <= (q10[i - 1] as number);
+      if (ban && !banPrev) out.labels!.push({ i, y: b[i].h, text: '⚠️ BANANA ZONE', color: '#7e22ce' });
+      if (acc && !accPrev) out.labels!.push({ i, y: b[i].l, text: '🚀 GENERATIONAL BUY', color: '#15803d', below: true });
+    }
+  }
+  if (p.ribbon === 1) {
+    const close: Vals = b.map((k) => k.c);
+    const upU: Vals = [];
+    const upL: Vals = [];
+    const dnU: Vals = [];
+    const dnL: Vals = [];
+    for (let i = 0; i < n; i++) {
+      const m = q50[i];
+      const c = close[i] as number;
+      const isUp = m != null && c > m;
+      upU.push(m != null && isUp ? c : null);
+      upL.push(m != null && isUp ? m : null);
+      dnU.push(m != null && !isUp ? m : null);
+      dnL.push(m != null && !isUp ? c : null);
+    }
+    out.bands!.push({ upper: upU, lower: upL, color: 'rgba(34,197,94,.15)' }, { upper: dnU, lower: dnL, color: 'rgba(239,68,68,.15)' });
+  }
+  if (p.traffic === 1) out.barColors = b.map((k, i) => (q75[i] == null || q25[i] == null ? null : k.c > (q75[i] as number) ? '#ef4444' : k.c < (q25[i] as number) ? '#22c55e' : '#94a3b8'));
+  return out;
 }
 
 const P = (key: string, label: string, def: number, min: number, max: number, step = 1): ParamDef => ({ key, label, def, min, max, step });
@@ -319,6 +446,25 @@ export const INDICATORS: IndicatorDef[] = [
     id: 'vp', name: 'Profil wolumenu (widoczny zakres)', kind: 'profile', color: '#64748b', params: [P('rows', 'Liczba poziomów', 30, 8, 80)],
     info: 'Rozkład wolumenu według ceny dla widocznej części wykresu. Najgrubszy poziom (POC) to cena z największym obrotem.',
     compute: () => ({ lines: [] }),
+  },
+  {
+    id: 'sazcowen', name: 'Saz BTC Asymmetric Tail Curvature (Cowen)', kind: 'overlay', color: '#94a3b8',
+    params: [
+      P('model', 'Model: 1 = pasmowy, 2 = statystyczny', 1, 1, 2),
+      P('wicks', 'Linie krachów knotów (model 2): 1 = tak', 1, 0, 1),
+      P('year', 'Kotwica: rok', 2009, 2008, 2012),
+      P('month', 'Kotwica: miesiąc', 1, 1, 12),
+      P('day', 'Kotwica: dzień', 1, 1, 31),
+      P('mu', 'Stała centrująca (Mu)', 7.9914, 5, 10, 0.0001),
+      P('metcalfe', 'Prawo Metcalfe’a (strefa smart money): 1 = tak', 1, 0, 1),
+      P('halvings', 'Linie halvingów: 1 = tak', 1, 0, 1),
+      P('zones', 'Strefy Banana / Accumulation: 1 = tak', 1, 0, 1),
+      P('ribbon', 'Wstęga dynamiki trendu: 1 = tak', 0, 0, 1),
+      P('traffic', 'Sygnalizacja świetlna (kolory świec): 1 = tak', 0, 0, 1),
+      P('forecast', 'Przedłużenie w przyszłość (dni: 0, 180, 365)', 0, 0, 365, 1),
+    ],
+    info: 'Twój wskaźnik z TradingView. Kwantyle 1–99% modelu krzywizny ogona Benjamina Cowena: log10(cena) = c + a·x + b·x², x = ln(dni od kotwicy) − Mu. Model 1 dzieli wspólne krzywizny i rysuje pasma, model 2 ma osobne krzywizny dla każdej linii. Fiolet w tle = Banana Zone (cena ≥ Q95), 🚀 = cena ≤ Q10. Działa na każdym interwale, najlepiej BTC/USD 1D lub 1T.',
+    compute: (b, p) => sazCowen(b, p),
   },
   // ---------------------------------------------------------------- panele
   {
