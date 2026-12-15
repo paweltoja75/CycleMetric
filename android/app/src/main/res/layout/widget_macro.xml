@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg" android:orientation="vertical" android:padding="14dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="RADAR MAKRO" android:textColor="#F7931A" android:textSize="10sp" android:textStyle="bold" />
+    <TextView android:id="@+id/w_ev1" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" android:textColor="#E8ECF2" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+    <TextView android:id="@+id/w_when1" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#7A8494" android:textSize="11sp" android:maxLines="1" />
+    <TextView android:id="@+id/w_ev2" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:textColor="#E8ECF2" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+    <TextView android:id="@+id/w_when2" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#7A8494" android:textSize="11sp" android:maxLines="1" />
+    <TextView android:id="@+id/w_ev3" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" android:textColor="#E8ECF2" android:textSize="13sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" />
+    <TextView android:id="@+id/w_when3" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#7A8494" android:textSize="11sp" android:maxLines="1" />
+</LinearLayout>

@@ -27,6 +27,30 @@
             android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
         </provider>
+        <receiver android:name=".widgets.PulseWidget" android:exported="false" android:label="CycleMetric · BTC Puls">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/pulse_info" />
+        </receiver>
+        <receiver android:name=".widgets.CompassWidget" android:exported="false" android:label="CycleMetric · Kompas cyklu">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/compass_info" />
+        </receiver>
+        <receiver android:name=".widgets.DcaWidget" android:exported="false" android:label="CycleMetric · DCA dziś">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/dca_info" />
+        </receiver>
+        <receiver android:name=".widgets.MacroWidget" android:exported="false" android:label="CycleMetric · Radar makro">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/macro_info" />
+        </receiver>
     </application>
 
     <!-- Permissions -->

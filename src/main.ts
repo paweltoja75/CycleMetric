@@ -8,6 +8,7 @@ import {
   type MarketSnapshot,
 } from './core/dataClient';
 import { buildLiveModel, type LiveModel } from './core/liveModel';
+import { syncWidgets } from './features/widgets/widgetSync';
 import { mergeDaily, mergeWeekly } from './core/history';
 import { cachedMacro, loadMacro } from './core/macroData';
 import { cachedOnchain, loadOnchain } from './core/onchainData';
@@ -107,6 +108,7 @@ async function boot(): Promise<void> {
   model.ext = cachedExtras();
   model.fredKey = readLocal('cm_fred_key');
   window.__CM__ = model;
+  if (first || cached) setTimeout(() => syncWidgets(model as LiveModel), 1500);
   setData({ ext: model.ext, macro: cachedMacro(), onchain: cachedOnchain() });
   if (base) publishSeries(base, model);
   else setSeries(undefined, undefined);
@@ -147,6 +149,7 @@ async function boot(): Promise<void> {
         const m = buildLiveModel(snap, 'live');
         publishSeries(snap, m);
         window.__CM_APPLY__?.(m, true);
+        syncWidgets(m);
       })
       .catch(() => undefined);
   }

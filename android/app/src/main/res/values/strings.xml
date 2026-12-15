@@ -4,4 +4,8 @@
     <string name="title_activity_main">CycleMetric by SAZ</string>
     <string name="package_name">com.saz.cyclemetric</string>
     <string name="custom_url_scheme">com.saz.cyclemetric</string>
+    <string name="widget_pulse_desc">BTC Puls: cena, zmiana 24h i wykres 7 dni</string>
+    <string name="widget_compass_desc">Kompas cyklu: dzień cyklu, ryzyko, F&amp;G, BMSB, odliczanie do halvingu</string>
+    <string name="widget_dca_desc">Sygnał Dynamic DCA na dziś: kupuj, trzymaj albo sprzedaj</string>
+    <string name="widget_macro_desc">Radar makro: najbliższe Fed, CPI, NFP z odliczaniem</string>
 </resources>
