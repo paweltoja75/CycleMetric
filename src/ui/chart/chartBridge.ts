@@ -1,6 +1,7 @@
 import { ChartEngine, type Bar, type ChartMarker, type Drawing, type LayerFlags, type ToolId } from './chartEngine';
 import type { Kline } from '../../core/dataClient';
 import { INTERVALS, PAIRS, aggregate, loadInterval, loadPair, monthlyFromDaily, pairDef, quickQuote, refreshEvery, type PairId } from '../../core/pairData';
+import { SYN_EXAMPLES, FRED_ALIASES, loadSynthetic, parseFormula } from '../../core/synthetic';
 import { getCvddKey, loadCvdd, loadOnchain, setCvddKey } from '../../core/cvddData';
 import { EXTRAS, INDICATORS, VIS_GROUPS, defaultParams, indicatorDef, type ActiveIndicator, type IndicatorDef, type LineStyle, type ParamDef } from '../../math/indicators';
 
@@ -100,8 +101,22 @@ function toKlines(b: Bar[]): Kline[] {
   return b.map((k) => [k.t, k.o, k.h, k.l, k.c, k.v ?? 0]);
 }
 
+const SYN_KEY = 'cm_syn_list';
+const synList = (): string[] => load<string[]>(SYN_KEY, []).filter((x) => typeof x === 'string');
+
+/** Definicja pary albo wykresu syntetycznego (id zaczyna się od „=”). */
+function defOf(p: string): { label: string; decimals?: number; note: string } {
+  if (p.startsWith('=')) return { label: `ƒ ${p.slice(1)}`, decimals: undefined, note: 'Wykres syntetyczny.' };
+  const d = pairDef(p);
+  return { label: d.label, decimals: p === 'BTC/USD' ? undefined : d.decimals, note: d.note };
+}
+
 /** Świece dla pary i interwału. BTC/USD (1D i dłużej) z pełnej historii (od 2011), reszta z Binance. */
 async function barsFor(pair: PairId, tf: string): Promise<{ bars: Bar[]; note: string }> {
+  if (pair.startsWith('=')) {
+    const r = await loadSynthetic(pair.slice(1), tf, () => toKlines(daily));
+    return { bars: toBars(r.rows), note: r.note };
+  }
   if (pair === 'BTC/USD' && daily.length) {
     if (tf === '1D') return { bars: daily, note: '' };
     if (tf === '1W') return { bars: weekly, note: '' };
@@ -267,20 +282,32 @@ function toHex(c: string): string {
 
 const esc = (s: string): string => s.replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch] as string);
 
+function pairOptions(): string {
+  return (
+    allPairs()
+      .map((p) => `<option value="${p}">${esc(defOf(p).label)}</option>`)
+      .join('') +
+    synList()
+      .map((f) => `<option value="=${esc(f)}">ƒ ${esc(f)}</option>`)
+      .join('') +
+    '<option value="__syn">＋ Wzór (syntetyczny)…</option>'
+  );
+}
+
 export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?: () => void): void {
   if (!root) return;
   const slot = fullscreen ? 'lab-fs' : 'lab';
   let tf = load<string>(TF_KEY, '1W');
   if (!INTERVALS.some((x) => x.id === tf)) tf = '1W';
   let pair = load<PairId>(PAIR_KEY, 'BTC/USD');
-  if (!allPairs().includes(pair)) pair = 'BTC/USD';
+  if (!allPairs().includes(pair) && !synList().includes(pair.slice(1))) pair = 'BTC/USD';
   let inds = loadIndicators();
   const btn = (attr: string, icon: string, label: string): string =>
     `<button ${attr} style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px">${ICONS[icon]}<span>${label}</span></button>`;
   root.innerHTML = `
 <div class="cl-top" style="display:flex;align-items:center;gap:6px;padding:${fullscreen ? '4px 8px' : '0 12px'};flex-wrap:wrap">
   ${fullscreen ? '<button class="ib cl-x" aria-label="Zamknij"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : ''}
-  <select class="cl-pair" aria-label="Para" style="min-height:40px;border:1px solid var(--b);border-radius:10px;background:var(--s2,transparent);color:var(--t);padding:0 8px;font-weight:700">${allPairs().map((p) => `<option value="${p}">${pairDef(p).label}</option>`).join('')}</select>
+  <select class="cl-pair" aria-label="Para" style="min-height:40px;border:1px solid var(--b);border-radius:10px;background:var(--s2,transparent);color:var(--t);padding:0 8px;font-weight:700">${pairOptions()}</select>
   <div class="pills" style="padding:0;gap:6px;flex-wrap:wrap;overflow:visible">
     <button data-tf="1D">1D</button><button data-tf="1W">1T</button><button data-tf="1M">1M</button><button data-act="tf" class="cl-tfbtn" title="Własny interwał">Interwał ▾</button><button data-log="1">Log</button><button data-mag="1" title="Magnes: przyciąga do O/H/L/C świecy">Magnes</button>
   </div>
@@ -344,7 +371,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
       timeframe: tf,
       pair,
       magnet: load<boolean>(MAGNET_KEY, true),
-      decimals: pair === 'BTC/USD' ? undefined : pairDef(pair).decimals,
+      decimals: defOf(pair).decimals,
       layers: layers(),
       markers: labMarkers(),
       indicators: inds,
@@ -358,7 +385,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
   let req = 0;
   const reload = async (live = false): Promise<void> => {
     const my = ++req;
-    const def = pairDef(pair);
+    const def = defOf(pair);
     if (!live) noteEl.textContent = `${def.note} Ładowanie…`;
     try {
       const r = await barsFor(pair, tf);
@@ -367,10 +394,10 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
       const at = live ? ` · odświeżono ${new Date().toLocaleTimeString('pl-PL')}` : '';
       noteEl.textContent = `${def.note}${r.note ? ` · ${r.note}` : ''}${at}`;
       if (!r.bars.length) noteEl.textContent = `${def.note} Brak danych dla tego interwału.`;
-    } catch {
+    } catch (err) {
       if (my !== req || live) return;
       e.setData([]);
-      noteEl.textContent = `${def.note} Nie udało się pobrać danych. Spróbuj później.`;
+      noteEl.textContent = `${def.note} ${err instanceof Error && pair.startsWith('=') ? err.message : 'Nie udało się pobrać danych. Spróbuj później.'}`;
     }
   };
   // odświeżanie na żywo dla interwałów śróddziennych
@@ -395,11 +422,64 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
     void reload();
     startTimer();
   };
-  pairSel.onchange = () => {
-    pair = pairSel.value as PairId;
+  const choosePair = (next: string): void => {
+    pair = next;
     save(PAIR_KEY, pair);
-    e.setPair(pair, pair === 'BTC/USD' ? undefined : pairDef(pair).decimals);
+    pairSel.innerHTML = pairOptions();
+    pairSel.value = pair;
+    e.setPair(pair, defOf(pair).decimals);
     void reload();
+  };
+  pairSel.onchange = () => {
+    if (pairSel.value === '__syn') {
+      pairSel.value = pair;
+      showSyn();
+      return;
+    }
+    choosePair(pairSel.value);
+  };
+
+  // ---------------------------------------------------- wykresy syntetyczne
+  const showSyn = (msg = ''): void => {
+    const list = synList();
+    openPanel(
+      'syn',
+      `<div style="font-weight:700;margin-bottom:6px">Wykres syntetyczny (wzór)</div>
+<div style="display:flex;gap:6px"><input class="cl-synq" placeholder="np. BTCUSD*NDX*WM2NS/(US10Y*DXY)" autocapitalize="characters" autocomplete="off" style="flex:1;min-height:40px;border:1px solid var(--b);border-radius:10px;background:transparent;color:var(--t);padding:0 10px;min-width:0"><button class="chip cl-syngo" style="min-height:40px">Pokaż</button></div>
+<div class="sm" style="margin-top:6px;color:var(--er)">${esc(msg)}</div>
+<div class="sm" style="margin:8px 0 4px">Przykłady:</div><div style="display:flex;flex-wrap:wrap;gap:6px">${SYN_EXAMPLES.map((x) => `<button class="chip" data-synex="${esc(x)}" style="min-height:34px">${esc(x)}</button>`).join('')}</div>
+${list.length ? `<div class="sm" style="margin:10px 0 4px">Zapisane wzory:</div>${list.map((x) => `<div style="display:flex;gap:6px;align-items:center;margin:4px 0"><button class="src" data-synopen="${esc(x)}" style="flex:1;text-align:left">ƒ ${esc(x)}</button><button class="chip" data-syndel="${esc(x)}" style="min-height:36px;color:var(--er)">✕</button></div>`).join('')}` : ''}
+<div class="sm" style="margin-top:10px">Działania: + − * / ^ i nawiasy. Krypto: dowolna para z Binance (BTCUSD, ETHUSD, SOLBTC, BINANCE:XRPUSDT…), XAUUSD/GOLD = PAXG. Makro i indeksy z FRED: ${Object.keys(FRED_ALIASES).join(', ')}, a także dowolna seria jako FRED:KOD. DXY to zastępczo szeroki indeks dolara Fed, a USIRYY to inflacja CPI r/r. TOTAL, TOTAL3, BTC.D i USDT.D nie mają darmowej historii, więc na razie nie działają. Rzadsze dane (tygodniowe, miesięczne) są przenoszone do przodu jak w TradingView. Interwały: 1D, 1T, 1M.</div>`,
+    );
+    const q = panel.querySelector<HTMLInputElement>('.cl-synq') as HTMLInputElement;
+    const go = (): void => {
+      const f = q.value.trim().toUpperCase().replace(/\s+/g, '');
+      if (!f) return;
+      try {
+        parseFormula(f);
+      } catch (err) {
+        showSyn(err instanceof Error ? err.message : 'Błędny wzór.');
+        return;
+      }
+      save(SYN_KEY, [f, ...synList().filter((x) => x !== f)].slice(0, 30));
+      closePanel();
+      if (!['1D', '1W', '1M'].includes(tf)) setTf('1D');
+      choosePair(`=${f}`);
+    };
+    (panel.querySelector('.cl-syngo') as HTMLButtonElement).onclick = go;
+    q.onkeydown = (ev) => {
+      if (ev.key === 'Enter') go();
+    };
+    panel.querySelectorAll<HTMLButtonElement>('[data-synex]').forEach((b) => (b.onclick = () => ((q.value = b.dataset.synex as string), go())));
+    panel.querySelectorAll<HTMLButtonElement>('[data-synopen]').forEach((b) => (b.onclick = () => ((q.value = b.dataset.synopen as string), go())));
+    panel.querySelectorAll<HTMLButtonElement>('[data-syndel]').forEach(
+      (b) =>
+        (b.onclick = () => {
+          save(SYN_KEY, synList().filter((x) => x !== b.dataset.syndel));
+          if (pair === `=${b.dataset.syndel}`) choosePair('BTC/USD');
+          showSyn();
+        }),
+    );
   };
   (root.querySelector('[data-mag]') as HTMLButtonElement).onclick = () => {
     e.setMagnet(!e.isMagnet());
