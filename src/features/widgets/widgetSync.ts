@@ -16,15 +16,8 @@ const DAY = 86_400_000;
 const HALVING_4 = Date.UTC(2024, 3, 20);
 const HALVING_5_EST = Date.UTC(2028, 3, 15);
 
-/** Pasma Dynamic DCA (to samo co w aplikacji): +5…+1 kupno, 0 trzymaj, −1…−5 sprzedaż. */
-export function dcaBand(r: number): number {
-  const e = [0.09, 0.18, 0.27, 0.36, 0.45];
-  for (let i = 0; i < 5; i++) if (r < e[i]) return 5 - i;
-  if (r < 0.55) return 0;
-  const s = [0.64, 0.73, 0.82, 0.91];
-  for (let i = 0; i < 4; i++) if (r < s[i]) return -(i + 1);
-  return -5;
-}
+export { dcaBand } from '../../math/dcaPlan';
+import { dcaBand } from '../../math/dcaPlan';
 
 const num = (k: string, d: number): number => {
   try {

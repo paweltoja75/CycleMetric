@@ -1,5 +1,6 @@
 import { getData } from '../../core/store';
 import { summarize, toCsv, valueHistory, type LedgerEntry } from '../../math/ledger';
+import { dcaStreak, dcaSuggestion, type DcaSuggestion } from '../../math/dcaPlan';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { esc, fx, live, sgn, usd } from '../ui';
 
@@ -66,9 +67,32 @@ async function shareCsv(csv: string): Promise<void> {
   a.click();
 }
 
+const lsNum = (k: string, d: number): number => {
+  try {
+    const v = JSON.parse(localStorage.getItem(k) ?? 'null');
+    return typeof v === 'number' && Number.isFinite(v) ? v : d;
+  } catch {
+    return d;
+  }
+};
+
+function todaySuggestion(): DcaSuggestion | null {
+  const r = getData().risk;
+  const p = price('BTC');
+  if (r == null || p == null) return null;
+  let hold = 0;
+  try {
+    hold = (JSON.parse(localStorage.getItem('cm_hold') ?? '[]') as Array<{ t: string; a: number }>).find((h) => h.t === 'BTC')?.a ?? 0;
+  } catch {
+    /* brak */
+  }
+  return dcaSuggestion(r, p, { base: lsNum('cm_base', 100), sellBase: lsNum('cm_sb', 100), sellPct: lsNum('cm_sp', 0), hold });
+}
+
 export function mountLedger(el: HTMLElement): void {
   let list = load();
   let open = false;
+  let pre: { side: 'buy' | 'sell'; q: string; note: string } | null = null;
   let chart: MultiChart | null = null;
   const draw = (): void => {
     const sums = summarize(list);
@@ -96,15 +120,24 @@ export function mountLedger(el: HTMLElement): void {
       })
       .join('')}
     <div data-lg-ch style="margin:8px -12px 0"></div>
+    ${(() => {
+      const sg = todaySuggestion();
+      const st = dcaStreak(list.filter((e) => e.side === 'buy' && e.a === 'BTC').map((e) => e.d));
+      if (!sg) return '';
+      return `<div style="margin-top:10px;padding:10px;border:1px solid var(--b);border-radius:12px"><div class="row"><b>Dynamic DCA dziś</b><span class="chip ${sg.side === 'buy' ? 'ok' : sg.side === 'sell' ? 'er' : ''}">${esc(sg.label)}</span></div>
+        <div class="sm" style="margin-top:4px">${sg.side === 'hold' ? 'Ryzyko w strefie HOLD: według planu dziś nic nie robisz.' : `${sg.side === 'buy' ? 'Kupno' : 'Sprzedaż'} ok. ${usd(sg.usd)} = ${fx(sg.qty, 6)} BTC po ${usd(price('BTC'))}.`}</div>
+        <div class="sm">Zakupy BTC w 90 dni: <b>${st.recent}</b>${st.sinceLast == null ? '' : ` · ostatni ${st.sinceLast} dni temu`}</div>
+        ${sg.side === 'hold' ? '' : `<button class="sbtn" data-lg="pre" style="margin-top:8px">Wpisz sugestię do formularza</button>`}</div>`;
+    })()}
     <button class="sbtn" data-lg="add" style="margin-top:10px">${open ? 'Zwiń formularz' : '+ Dodaj wpis'}</button>
     ${open ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
       <input class="fld" style="margin:0" type="date" data-f="d" value="${today()}" aria-label="Data">
-      <select class="fld" style="margin:0" data-f="side" aria-label="Typ"><option value="buy">Kupno</option><option value="sell">Sprzedaż</option></select>
+      <select class="fld" style="margin:0" data-f="side" aria-label="Typ"><option value="buy">Kupno</option><option value="sell" ${pre?.side === 'sell' ? 'selected' : ''}>Sprzedaż</option></select>
       <select class="fld" style="margin:0" data-f="a" aria-label="Aktywo">${assets.map((a) => `<option>${esc(a)}</option>`).join('')}</select>
-      <input class="fld" style="margin:0" inputmode="decimal" data-f="q" placeholder="Ilość" aria-label="Ilość">
+      <input class="fld" style="margin:0" inputmode="decimal" data-f="q" placeholder="Ilość" value="${pre ? pre.q : ''}" aria-label="Ilość">
       <input class="fld" style="margin:0" inputmode="decimal" data-f="p" placeholder="Cena USD" value="${price('BTC') ? Math.round(price('BTC') as number) : ''}" aria-label="Cena za sztukę w USD">
       <input class="fld" style="margin:0" inputmode="decimal" data-f="fee" placeholder="Opłata USD" aria-label="Opłata w USD">
-      <input class="fld" style="margin:0;grid-column:1/3" data-f="note" placeholder="Notatka (opcjonalnie)" aria-label="Notatka">
+      <input class="fld" style="margin:0;grid-column:1/3" data-f="note" placeholder="Notatka (opcjonalnie)" value="${pre ? esc(pre.note) : ''}" aria-label="Notatka">
       <button class="sbtn" data-lg="save" style="grid-column:1/3">Zapisz wpis</button></div>` : ''}
     ${list.length ? `<details style="margin-top:10px"><summary>Wszystkie wpisy</summary>${[...list]
       .sort((x, y) => (x.d < y.d ? 1 : -1))
@@ -122,8 +155,18 @@ export function mountLedger(el: HTMLElement): void {
       ], { height: 170, xMode: 'time', fmtR: (v) => usd(v) });
     } else chart = null;
 
+    const preBtn = el.querySelector<HTMLElement>('[data-lg=pre]');
+    if (preBtn)
+      preBtn.onclick = () => {
+        const sg = todaySuggestion();
+        if (!sg || sg.side === 'hold') return;
+        pre = { side: sg.side, q: sg.qty.toFixed(6), note: `Dynamic DCA ${sg.label.toLowerCase()} (ryzyko ${fx(getData().risk, 2)})` };
+        open = true;
+        draw();
+      };
     el.querySelector<HTMLElement>('[data-lg=add]')!.onclick = () => {
       open = !open;
+      if (!open) pre = null;
       draw();
     };
     const sv = el.querySelector<HTMLElement>('[data-lg=save]');
@@ -135,6 +178,7 @@ export function mountLedger(el: HTMLElement): void {
         list = [...list, e];
         save(list);
         open = false;
+        pre = null;
         window.__CM_TOAST__?.('Wpis zapisany');
         draw();
       };

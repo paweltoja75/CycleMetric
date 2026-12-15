@@ -34,3 +34,20 @@ describe('notify plan', () => {
     expect(c.note!.title).toBe('Ryzyko: neutralnie');
   });
 });
+
+import { dcaBand, dcaStreak, dcaSuggestion } from '../src/math/dcaPlan';
+describe('dca plan', () => {
+  it('suggests buy, hold and sell', () => {
+    const s = { base: 100, sellBase: 200, sellPct: 0, hold: 1 };
+    expect(dcaBand(0.05)).toBe(5);
+    expect(dcaSuggestion(0.2, 50000, s)).toMatchObject({ side: 'buy', usd: 300, qty: 0.006 });
+    expect(dcaSuggestion(0.5, 50000, s).side).toBe('hold');
+    expect(dcaSuggestion(0.95, 50000, s)).toMatchObject({ side: 'sell', usd: 1000 });
+    expect(dcaSuggestion(0.95, 50000, { ...s, sellPct: 10 }).qty).toBeCloseTo(0.5, 6);
+  });
+  it('streak', () => {
+    const now = Date.UTC(2026, 11, 15, 12);
+    expect(dcaStreak(['2026-12-10', '2026-01-01'], now)).toEqual({ recent: 1, sinceLast: 5 });
+    expect(dcaStreak([], now).sinceLast).toBeNull();
+  });
+});
