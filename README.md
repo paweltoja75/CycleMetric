@@ -36,3 +36,10 @@ npm run android:sync   # build + kopiowanie do android/
 
 - Żadnych kluczy API ani sekretów w tym publicznym repozytorium.
 - Aplikacja jest narzędziem analitycznym. Nie wydaje poleceń inwestycyjnych i nie składa zleceń.
+
+
+## Struktura i testy
+
+Opis warstw: [docs/architektura.md](docs/architektura.md). Propozycje rozwoju: [docs/propozycje.md](docs/propozycje.md).
+
+`npm test` uruchamia testy jednostkowe (Vitest) obliczeń, harmonogramu makro i wyszukiwarki. CI uruchamia je przed budową APK.

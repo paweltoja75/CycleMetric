@@ -80,3 +80,11 @@ input[type=range]{width:100%;height:48px;accent-color:var(--p)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Wykresy SVG skalują się do szerokości karty (globalna reguła svg ustawia 24px dla ikon). */
 svg[style*="width:100%"]{height:auto}
+
+/* --- moduły (features) --- */
+.flash{outline:2px solid var(--p);outline-offset:2px;transition:outline-color 1.6s}
+.sres{display:flex;flex-direction:column;gap:2px;max-height:50vh;overflow:auto}
+.sres .item small{display:block}
+.ctab td,.ctab th{padding:6px 4px;border-top:1px solid var(--d);vertical-align:top}
+.wh:active{background:var(--d)}
+@media (prefers-reduced-motion:reduce){.flash{transition:none}}

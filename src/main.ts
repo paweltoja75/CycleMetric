@@ -8,6 +8,11 @@ import {
   type MarketSnapshot,
 } from './core/dataClient';
 import { buildLiveModel, type LiveModel } from './core/liveModel';
+import { mergeDaily, mergeWeekly } from './core/history';
+import { cachedMacro, loadMacro } from './core/macroData';
+import { setData } from './core/store';
+import { initFeatures } from './features';
+import { loadReleaseDates } from './features/macro/events';
 import { getMarkers, mountAsset, mountLab, setMarkers, setSeries, type MarkerEntry } from './ui/chart/chartBridge';
 
 type ShellModel = Partial<LiveModel> & { ext?: ExtraData; fredKey?: string };
@@ -28,6 +33,23 @@ declare global {
 
 const FIRST_LOAD_WAIT_MS = 5000;
 const PRICE_REFRESH_MS = 60_000;
+const EXTRA_REFRESH_MS = 5 * 60_000;
+const MACRO_REFRESH_MS = 30 * 60_000;
+
+/** Przekazuje świece do wykresów i do wspólnego magazynu modułów. */
+function publishSeries(snap: MarketSnapshot | null | undefined, model?: ShellModel): void {
+  if (!snap) return;
+  const daily = mergeDaily(snap.early, snap.daily);
+  const weekly = mergeWeekly(snap.early, snap.weekly);
+  setSeries(daily, weekly);
+  setData({ daily, weekly, price: snap.prices?.BTC, live: model?.live ?? false, ...(model?.risk != null ? { risk: model.risk } : {}) });
+}
+
+async function loadMacroData(force = false): Promise<void> {
+  const key = readLocal('cm_fred_key');
+  setData({ macro: await loadMacro(key, force) });
+  void loadReleaseDates(key).then(() => setData({}));
+}
 const EXTRA_KEY = 'cm_extra_cache_v1';
 
 function readLocal(key: string, fallback = ''): string {
@@ -59,6 +81,7 @@ async function loadExtras(full: boolean): Promise<void> {
   } catch {
     /* brak miejsca */
   }
+  setData({ ext });
   window.__CM_APPLY__?.({ ext, fredKey: readLocal('cm_fred_key') }, full);
 }
 
@@ -66,7 +89,7 @@ async function boot(): Promise<void> {
   window.__CM_CHART__ = { asset: mountAsset, lab: (r) => mountLab(r), markers: getMarkers, setMarkers };
 
   const cached = loadCachedSnapshot();
-  const network = fetchMarketSnapshot().then((snap) => {
+  const network = fetchMarketSnapshot(cached?.early).then((snap) => {
     saveCachedSnapshot(snap);
     return snap;
   });
@@ -81,18 +104,29 @@ async function boot(): Promise<void> {
   model.ext = cachedExtras();
   model.fredKey = readLocal('cm_fred_key');
   window.__CM__ = model;
-  setSeries(base?.daily, base?.weekly);
+  setData({ ext: model.ext, macro: cachedMacro() });
+  if (base) publishSeries(base, model);
+  else setSeries(undefined, undefined);
 
   await import('./ui/shell.js');
+  initFeatures();
+  window.__CM_FEAT__?.(document);
 
   void loadExtras(false);
-  window.__CM_REFRESH__ = () => void loadExtras(true);
+  void loadMacroData();
+  window.__CM_REFRESH__ = () => {
+    void loadExtras(true);
+    void loadMacroData(true);
+  };
+  setInterval(() => void loadExtras(false), EXTRA_REFRESH_MS);
+  setInterval(() => void loadMacroData(), MACRO_REFRESH_MS);
 
   if (!first) {
     network
       .then((snap: MarketSnapshot) => {
-        setSeries(snap.daily, snap.weekly);
-        window.__CM_APPLY__?.(buildLiveModel(snap, 'live'), true);
+        const m = buildLiveModel(snap, 'live');
+        publishSeries(snap, m);
+        window.__CM_APPLY__?.(m, true);
       })
       .catch(() => undefined);
   }
@@ -105,6 +139,7 @@ async function boot(): Promise<void> {
       const p = await fetchPrices();
       snapshot = { ...snapshot, prices: p.prices, change24hPct: p.change24hPct, fetchedAt: Date.now() };
       const time = new Date().toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' });
+      setData({ price: p.prices.BTC });
       window.__CM_APPLY__?.({ prices: p.prices, chg: p.change24hPct, live: true, src: 'live', time });
     } catch {
       /* zostają ostatnie ceny, status pokazuje czas odczytu */

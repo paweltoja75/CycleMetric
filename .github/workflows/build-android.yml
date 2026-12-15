@@ -30,6 +30,9 @@ jobs:
       - name: Zainstaluj zależności
         run: npm ci
 
+      - name: Testy jednostkowe (Vitest)
+        run: npm test
+
       - name: Zbuduj aplikację webową (TypeScript + Vite)
         run: npm run build
 

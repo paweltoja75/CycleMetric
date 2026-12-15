@@ -1,0 +1,77 @@
+import { getData } from '../../core/store';
+import { DAY, bennerPosition, detectCycles, lastCompletedStats, monthStats, nextHalvingEta, presidentialPosition, HALVINGS } from '../../math/cycleStats';
+import { netLiquidity } from '../../math/liquidity';
+import { changeOver } from '../../math/stats';
+import { upcoming } from '../macro/events';
+import { bar, countdown, dateStr, dateUtc, esc, fx, live, navAttr, sgn } from '../ui';
+
+const MONTHS = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
+
+interface Clock { title: string; value: string; sub: string; frac?: number; color?: string; nav: Record<string, unknown>; tag: string }
+
+export function clocks(now = Date.now()): Clock[] {
+  const D = getData();
+  const closes = D.closes;
+  const price = D.price ?? (closes.length ? closes[closes.length - 1][1] : NaN);
+  const out: Clock[] = [];
+  const H = HALVINGS[HALVINGS.length - 1].t;
+  const eta = nextHalvingEta(D.ext?.chain?.height, now);
+  const dH = Math.floor((now - H) / DAY);
+  out.push({
+    title: 'Cykl halvingowy', tag: 'obliczone', value: `dzień ${dH}`, frac: (now - H) / (eta - H),
+    sub: `Halving 20.04.2024. Następny ok. ${dateStr(eta)} (${countdown(eta, now)})${D.ext?.chain?.height ? `, brakuje ${(1_050_000 - D.ext.chain.height).toLocaleString('pl-PL')} bloków` : ', szacunek bez wysokości bloku'}.`,
+    nav: { page: 'analiza', an: 'macro', mc: 4 },
+  });
+  const cycles = detectCycles(closes, now);
+  const cur = cycles[cycles.length - 1];
+  const st = lastCompletedStats(cycles);
+  if (cur?.top && Number.isFinite(price)) {
+    const since = Math.floor((now - cur.top.t) / DAY);
+    const lo = Math.min(...st.topToBottom), hi = Math.max(...st.topToBottom);
+    const win = Number.isFinite(lo) ? `Dna poprzednich cykli: ${lo}–${hi} dni po szczycie, czyli okno ${dateStr(cur.top.t + lo * DAY)} – ${dateStr(cur.top.t + hi * DAY)}.` : '';
+    const state = !Number.isFinite(lo) ? '' : since < lo ? ` Do okna dna: ${lo - since} dni.` : since <= hi ? ' Jesteśmy w historycznym oknie dna.' : ' Okno dna z poprzednich cykli minęło.';
+    out.push({
+      title: 'Zegar od szczytu cyklu', tag: 'obliczone', value: `${since} dni`, frac: Number.isFinite(hi) ? since / hi : undefined, color: 'var(--wa)',
+      sub: `Szczyt ${dateUtc(cur.top.t)} przy ${Math.round(cur.top.p).toLocaleString('pl-PL')} USD (zamknięcie dnia), cena teraz ${sgn((price / cur.top.p - 1) * 100, 1, '%')}. ${win}${state} To okno, nie data.`,
+      nav: { page: 'analiza', an: 'macro', mc: 4 },
+    });
+  }
+  const pr = presidentialPosition(now);
+  out.push({
+    title: 'Cykl prezydencki USA', tag: 'kalendarz', value: `rok ${pr.year} z 4`, frac: pr.progress, color: 'var(--t2)',
+    sub: `${['Rok po wyborach', 'Rok wyborów połówkowych (midterm)', 'Rok przedwyborczy', 'Rok wyborczy'][pr.year - 1]}. Następne wybory ${dateUtc(pr.nextElection)} (${countdown(pr.nextElection, now)}).`,
+    nav: { page: 'analiza', an: 'macro', mc: 5, mf: 2 },
+  });
+  const ev = upcoming(4, now);
+  const fomc = upcoming(1, now, ['fomc'])[0];
+  if (fomc) out.push({ title: 'Najbliższa decyzja Fed', tag: 'kalendarz', value: countdown(fomc.t, now), sub: `${dateStr(fomc.t, true)}. ${esc(ev.filter((e) => e.kind !== 'fomc').slice(0, 3).map((e) => `${e.short} ${countdown(e.t, now)}`).join(' · '))}`, nav: { page: 'analiza', an: 'macro', mc: 1 } });
+  const m = D.macro;
+  if (m?.WALCL?.pts.length) {
+    const net = netLiquidity(m.WALCL.pts, m.WTREGEN?.pts ?? [], m.RRPONTSYD?.pts ?? []);
+    const ch = changeOver(net, 91);
+    out.push({ title: 'Płynność netto Fed (13 tyg.)', tag: 'dane FRED', value: ch == null ? '—' : sgn(ch, 0, ' mld USD'), sub: ch == null ? 'Brak danych' : ch > 0 ? 'Płynność rośnie. Historycznie sprzyjało to aktywom ryzykownym, z opóźnieniem.' : 'Płynność maleje. Wiatr w oczy dla aktywów ryzykownych.', nav: { page: 'analiza', an: 'macro', mc: 2 } });
+  }
+  const mon = new Date(now).getUTCMonth();
+  const ms = monthStats(closes, mon);
+  if (ms) out.push({ title: `Sezonowość: ${MONTHS[mon]}`, tag: 'dane BTC', value: `śr. ${sgn(ms.avg, 1, '%')}`, sub: `Mediana ${sgn(ms.median, 1, '%')}, wzrost w ${ms.up} z ${ms.n} lat. Słaba statystycznie, to kontekst.`, nav: { page: 'analiza', an: 'terminal', find: 'Kontekst sezonowy' } });
+  const y = new Date(now).getFullYear();
+  const bn = bennerPosition(y);
+  out.push({ title: 'Cykl Bennera', tag: 'hipoteza', value: String(y), sub: `${bn.now}. Kolejne wg karty: „dobre czasy” ${bn.nextGood}, „trudne czasy” ${bn.nextHard}, panika ${bn.nextPanic}. Karta z 1875 r., nie model.`, nav: { page: 'analiza', an: 'macro', mc: 5, mf: 6, find: 'Benner' } });
+  if (D.risk != null) out.push({ title: 'Ryzyko (Power Law)', tag: 'obliczone', value: fx(D.risk, 2), frac: D.risk, color: D.risk < 0.3 ? 'var(--ok)' : D.risk < 0.6 ? 'var(--wa)' : 'var(--er)', sub: 'Położenie ceny względem długoterminowego trendu potęgowego. 0 = najtaniej w historii, 1 = najdrożej.', nav: { page: 'analiza', an: 'risk', rk: 0 } });
+  return out;
+}
+
+export function mountWhere(el: HTMLElement): void {
+  live(
+    el,
+    () => {
+      const cs = clocks();
+      el.innerHTML = `<div class="card"><div class="row"><h2>Gdzie jesteśmy</h2><span class="chip ok">na żywo</span></div>
+      ${cs.map((c) => `<button class="wh" ${navAttr(c.nav)} style="display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--d);color:inherit;padding:10px 0">
+        <div class="row"><span><b>${esc(c.title)}</b> <span class="chip" style="margin-left:4px">${c.tag}</span></span><b>${esc(c.value)}</b></div>
+        ${c.frac != null ? bar(c.frac, c.color) : ''}<div class="sm">${c.sub}</div></button>`).join('')}
+      <p class="sm">Każdy wiersz prowadzi do szczegółów. Zegary przeliczają się co minutę.</p></div>`;
+    },
+    60_000,
+  );
+}

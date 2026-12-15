@@ -1,0 +1,133 @@
+/**
+ * Dane makro z FRED (Bank Rezerwy Federalnej St. Louis).
+ * Domyślnie bez klucza: publiczny eksport CSV (fredgraph.csv). Jeśli użytkownik wpisał
+ * własny klucz FRED w Centrum danych, używamy też oficjalnego API (np. terminy publikacji).
+ * Każda seria ma lokalny cache, żeby aplikacja startowała od razu i działała offline.
+ */
+import { fetchWithTimeout } from './dataClient';
+import type { Point } from '../math/stats';
+
+export interface SeriesMeta {
+  id: string;
+  name: string;
+  unit: string;
+  freq: 'D' | 'W' | 'M' | 'Q';
+  since: string; // od kiedy pobieramy (RRRR-MM-DD)
+}
+
+export const MACRO_SERIES: SeriesMeta[] = [
+  { id: 'WALCL', name: 'Bilans Fed', unit: 'mln USD', freq: 'W', since: '2015-01-01' },
+  { id: 'WTREGEN', name: 'Konto Skarbu USA (TGA)', unit: 'mld USD', freq: 'W', since: '2015-01-01' },
+  { id: 'RRPONTSYD', name: 'Reverse repo (ON RRP)', unit: 'mld USD', freq: 'D', since: '2015-01-01' },
+  { id: 'M2SL', name: 'Podaż pieniądza M2', unit: 'mld USD', freq: 'M', since: '2010-01-01' },
+  { id: 'DTWEXBGS', name: 'Dolar (szeroki indeks)', unit: 'pkt', freq: 'D', since: '2015-01-01' },
+  { id: 'DGS10', name: 'Rentowność 10Y', unit: '%', freq: 'D', since: '2015-01-01' },
+  { id: 'DGS2', name: 'Rentowność 2Y', unit: '%', freq: 'D', since: '2015-01-01' },
+  { id: 'T10Y2Y', name: 'Krzywa 10Y–2Y', unit: 'pp', freq: 'D', since: '2015-01-01' },
+  { id: 'BAMLH0A0HYM2', name: 'Spread obligacji HY', unit: 'pp', freq: 'D', since: '2015-01-01' },
+  { id: 'DFEDTARU', name: 'Stopa Fed (górna granica)', unit: '%', freq: 'D', since: '2015-01-01' },
+  { id: 'DFEDTARL', name: 'Stopa Fed (dolna granica)', unit: '%', freq: 'D', since: '2015-01-01' },
+  { id: 'SP500', name: 'S&P 500', unit: 'pkt', freq: 'D', since: '2016-01-01' },
+  { id: 'NASDAQCOM', name: 'Nasdaq Composite', unit: 'pkt', freq: 'D', since: '2016-01-01' },
+  { id: 'CPIAUCSL', name: 'CPI', unit: 'indeks', freq: 'M', since: '2018-01-01' },
+  { id: 'CPILFESL', name: 'CPI bazowa', unit: 'indeks', freq: 'M', since: '2018-01-01' },
+  { id: 'PCEPILFE', name: 'PCE bazowa', unit: 'indeks', freq: 'M', since: '2018-01-01' },
+  { id: 'PPIFIS', name: 'PPI (popyt finalny)', unit: 'indeks', freq: 'M', since: '2018-01-01' },
+  { id: 'UNRATE', name: 'Stopa bezrobocia', unit: '%', freq: 'M', since: '2018-01-01' },
+  { id: 'PAYEMS', name: 'Zatrudnienie poza rolnictwem', unit: 'tys.', freq: 'M', since: '2018-01-01' },
+  { id: 'JTSJOL', name: 'Wolne etaty (JOLTS)', unit: 'tys.', freq: 'M', since: '2018-01-01' },
+  { id: 'A191RL1Q225SBEA', name: 'PKB USA (kw/kw, zannualizowany)', unit: '%', freq: 'Q', since: '2018-01-01' },
+  { id: 'ICSA', name: 'Wnioski o zasiłek', unit: 'osób', freq: 'W', since: '2018-01-01' },
+];
+
+export interface SeriesData {
+  pts: Point[];
+  fetchedAt: number;
+  ok: boolean; // false = z cache po nieudanym pobraniu
+}
+
+export type MacroBundle = Record<string, SeriesData>;
+
+const CACHE_PREFIX = 'cm_fred_';
+const MAX_AGE_MS = 3 * 3600_000;
+
+export function parseFredCsv(text: string): Point[] {
+  const out: Point[] = [];
+  const lines = text.trim().split(/\r?\n/);
+  for (let i = 1; i < lines.length; i++) {
+    const [d, v] = lines[i].split(',');
+    if (!d || v == null || v === '.' || v === '') continue;
+    const t = Date.parse(d + 'T00:00:00Z');
+    const n = Number(v);
+    if (Number.isFinite(t) && Number.isFinite(n)) out.push([t, n]);
+  }
+  return out;
+}
+
+function readCache(id: string): SeriesData | null {
+  try {
+    const raw = localStorage.getItem(CACHE_PREFIX + id);
+    return raw ? (JSON.parse(raw) as SeriesData) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeCache(id: string, d: SeriesData): void {
+  try {
+    localStorage.setItem(CACHE_PREFIX + id, JSON.stringify(d));
+  } catch {
+    /* brak miejsca */
+  }
+}
+
+async function fetchSeries(m: SeriesMeta, key: string): Promise<Point[]> {
+  try {
+    const res = await fetchWithTimeout(`https://fred.stlouisfed.org/graph/fredgraph.csv?id=${m.id}&cosd=${m.since}`, 12000);
+    const pts = parseFredCsv(await res.text());
+    if (pts.length) return pts;
+    throw new Error('pusta seria');
+  } catch (e) {
+    if (!key) throw e;
+    const url = `https://api.stlouisfed.org/fred/series/observations?series_id=${m.id}&api_key=${encodeURIComponent(key)}&file_type=json&observation_start=${m.since}`;
+    const j = (await fetchWithTimeout(url, 12000).then((r) => r.json())) as { observations: Array<{ date: string; value: string }> };
+    return j.observations
+      .filter((o) => o.value !== '.')
+      .map((o) => [Date.parse(o.date + 'T00:00:00Z'), Number(o.value)] as Point);
+  }
+}
+
+/** Dane z cache (natychmiast), bez sieci. */
+export function cachedMacro(): MacroBundle {
+  const out: MacroBundle = {};
+  for (const m of MACRO_SERIES) {
+    const c = readCache(m.id);
+    if (c) out[m.id] = { ...c, ok: false };
+  }
+  return out;
+}
+
+/** Pobiera serie starsze niż 3 godziny. Błąd jednej serii nie psuje reszty. */
+export async function loadMacro(key: string, force = false): Promise<MacroBundle> {
+  const out: MacroBundle = {};
+  await Promise.all(
+    MACRO_SERIES.map(async (m) => {
+      const c = readCache(m.id);
+      if (c && !force && Date.now() - c.fetchedAt < MAX_AGE_MS) {
+        out[m.id] = { ...c, ok: true };
+        return;
+      }
+      try {
+        const pts = await fetchSeries(m, key);
+        const d = { pts, fetchedAt: Date.now(), ok: true };
+        writeCache(m.id, d);
+        out[m.id] = d;
+      } catch {
+        if (c) out[m.id] = { ...c, ok: false };
+      }
+    }),
+  );
+  return out;
+}
+
+export const metaOf = (id: string): SeriesMeta | undefined => MACRO_SERIES.find((m) => m.id === id);

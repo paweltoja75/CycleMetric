@@ -1,0 +1,103 @@
+import { getData, subscribe } from '../../core/store';
+import { netLiquidity } from '../../math/liquidity';
+import { changeOver, yoy, type Point } from '../../math/stats';
+import { MultiChart, compactNum, type LineSeries } from '../../ui/chart/multiChart';
+import { bnUsd, dateUtc, esc, freshChip, fx, sgn } from '../ui';
+
+const DAY = 86_400_000;
+const OVERLAYS: Array<[string, string]> = [
+  ['net', 'Płynność netto'],
+  ['m2', 'M2 r/r'],
+  ['dxy', 'Dolar'],
+  ['y10', 'Rentowność 10Y'],
+  ['hy', 'Spread HY'],
+];
+let overlay = 'net';
+
+function pts(id: string): Point[] {
+  return getData().macro?.[id]?.pts ?? [];
+}
+
+function last(p: Point[]): Point | null {
+  return p.length ? p[p.length - 1] : null;
+}
+
+function overlaySeries(): LineSeries | null {
+  const D = getData();
+  const net = netLiquidity(pts('WALCL'), pts('WTREGEN'), pts('RRPONTSYD'));
+  switch (overlay) {
+    case 'net': return net.length ? { name: 'Płynność netto', color: '#38bdf8', axis: 'L', pts: net, fmt: (v) => fx(v / 1000, 2) + ' bln' } : null;
+    case 'm2': { const s = yoy(pts('M2SL')); return s.length ? { name: 'M2 r/r', color: '#38bdf8', axis: 'L', pts: s, fmt: (v) => sgn(v, 1, '%') } : null; }
+    case 'dxy': return pts('DTWEXBGS').length ? { name: 'Dolar', color: '#38bdf8', axis: 'L', pts: pts('DTWEXBGS') } : null;
+    case 'y10': return pts('DGS10').length ? { name: '10Y', color: '#38bdf8', axis: 'L', pts: pts('DGS10'), fmt: (v) => fx(v, 2) + '%' } : null;
+    case 'hy': return pts('BAMLH0A0HYM2').length ? { name: 'Spread HY', color: '#38bdf8', axis: 'L', pts: pts('BAMLH0A0HYM2'), fmt: (v) => fx(v, 2) + ' pp' } : null;
+  }
+  void D;
+  return null;
+}
+
+function series(): LineSeries[] {
+  const out: LineSeries[] = [];
+  const o = overlaySeries();
+  if (o) out.push(o);
+  const btc = getData().closes.filter(([t]) => t >= Date.UTC(2015, 0, 1));
+  if (btc.length) out.push({ name: 'BTC', color: '#f59e0b', axis: 'R', pts: btc, fmt: (v) => Math.round(v).toLocaleString('pl-PL') + ' USD' });
+  return out;
+}
+
+function rowHtml(name: string, val: string, sub: string, id?: string): string {
+  return `<div class="row" style="min-height:48px;gap:8px;border-top:1px solid var(--d)"><span style="flex:1">${esc(name)}<br><span class="sm">${sub}</span></span><b style="text-align:right">${val}</b>${id ? '' : ''}</div>`;
+}
+
+function summaryHtml(): string {
+  const m = getData().macro ?? {};
+  const net = netLiquidity(pts('WALCL'), pts('WTREGEN'), pts('RRPONTSYD'));
+  const n = last(net);
+  const ch = (d: number) => changeOver(net, d);
+  const trend = ch(91);
+  const tTxt = trend == null ? 'brak danych' : trend > 50 ? 'rośnie (sprzyja ryzyku)' : trend < -50 ? 'spada (wiatr w oczy)' : 'płasko';
+  const w = last(pts('WALCL')), g = last(pts('WTREGEN')), r = last(pts('RRPONTSYD'));
+  const m2 = yoy(pts('M2SL')), m2l = last(m2), m2v = last(pts('M2SL'));
+  const dx = last(pts('DTWEXBGS')), y10 = last(pts('DGS10')), y2 = last(pts('DGS2')), cv = last(pts('T10Y2Y')), hy = last(pts('BAMLH0A0HYM2'));
+  const fu = last(pts('DFEDTARU')), fl = last(pts('DFEDTARL'));
+  const chip = freshChip(m.WALCL?.fetchedAt, m.WALCL?.ok, w?.[0], 14);
+  const d = (p: Point | null) => (p ? dateUtc(p[0]) : '—');
+  return `<div class="card"><div class="row"><h2>Płynność netto Fed</h2>${chip}</div>
+  <div class="big" style="margin-top:6px">${n ? bnUsd(n[1]) : '—'}</div>
+  <div class="sm">4 tyg.: <b>${ch(28) == null ? '—' : sgn(ch(28)!, 0, ' mld')}</b> · 13 tyg.: <b>${trend == null ? '—' : sgn(trend, 0, ' mld')}</b> · 52 tyg.: <b>${ch(364) == null ? '—' : sgn(ch(364)!, 0, ' mld')}</b></div>
+  <div class="sm" style="margin-top:4px">Trend kwartalny: <b>${tTxt}</b> · odczyt ${d(n)}</div>
+  ${rowHtml('Bilans Fed (WALCL)', w ? bnUsd(w[1] / 1000) : '—', 'aktywa Fed · ' + d(w) + ' · 4 tyg. ' + (changeOver(pts('WALCL'), 28) == null ? '—' : sgn(changeOver(pts('WALCL'), 28)! / 1000, 0, ' mld')))}
+  ${rowHtml('− Konto Skarbu (TGA)', g ? bnUsd(g[1]) : '—', 'gotówka rządu w Fed, wzrost zabiera płynność · ' + d(g))}
+  ${rowHtml('− Reverse repo (ON RRP)', r ? bnUsd(r[1]) : '—', 'nadwyżka gotówki parkowana w Fed · ' + d(r))}
+  <p class="sm">Płynność netto = bilans Fed − TGA − reverse repo. To przybliżenie płynności w systemie USA. Związek z BTC jest luźny i z opóźnieniem, nie działa liniowo.</p></div>
+  <div class="card"><div class="row"><h2>Składowe makro</h2><span class="chip">FRED</span></div>
+  ${rowHtml('Podaż pieniądza M2 (USA)', m2v ? bnUsd(m2v[1]) : '—', 'r/r ' + (m2l ? sgn(m2l[1], 1, '%') : '—') + ' · ' + d(m2v))}
+  ${rowHtml('Stopa Fed', fl && fu ? `${fx(fl[1], 2)}–${fx(fu[1], 2)}%` : '—', 'zmiana 12 mies. ' + (changeOver(pts('DFEDTARU'), 365) == null ? '—' : sgn(changeOver(pts('DFEDTARU'), 365)!, 2, ' pp')))}
+  ${rowHtml('Rentowność 10Y / 2Y', y10 && y2 ? `${fx(y10[1], 2)}% / ${fx(y2[1], 2)}%` : '—', 'koszt pieniądza · ' + d(y10))}
+  ${rowHtml('Krzywa 10Y–2Y', cv ? sgn(cv[1], 2, ' pp') : '—', cv ? (cv[1] < 0 ? 'odwrócona: historycznie sygnał przedrecesyjny' : 'dodatnia: po długim odwróceniu normalizacja bywała przed recesją') : '—')}
+  ${rowHtml('Dolar (szeroki indeks)', dx ? fx(dx[1], 1) : '—', 'silny dolar zwykle ciąży BTC · 3 mies. ' + (changeOver(pts('DTWEXBGS'), 91) == null ? '—' : sgn(changeOver(pts('DTWEXBGS'), 91)!, 1)))}
+  ${rowHtml('Spread obligacji HY', hy ? fx(hy[1], 2) + ' pp' : '—', 'rosnący spread = stres kredytowy · 3 mies. ' + (changeOver(pts('BAMLH0A0HYM2'), 91) == null ? '—' : sgn(changeOver(pts('BAMLH0A0HYM2'), 91)!, 2, ' pp')))}
+  <p class="sm">Dane z FRED bez klucza, odświeżane co 3 godziny. Większość serii ma 1–7 dni opóźnienia publikacji.</p></div>`;
+}
+
+export function mountLiquidity(el: HTMLElement): void {
+  el.innerHTML = `<div data-liq-sum></div><div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Płynność a cena BTC</h2><span class="chip">pinch-zoom</span></div>
+  <div class="pills" style="padding:0 12px">${OVERLAYS.map(([k, n]) => `<button data-liqo="${k}" class="${k === overlay ? 'on' : ''}">${n}</button>`).join('')}</div>
+  <div data-liq-ch style="padding:0 4px"></div><div class="sm" data-liq-ro style="padding:4px 12px"></div>
+  <p class="sm" style="padding:0 12px">Lewa oś: wybrana seria makro, prawa: BTC (log). Przesuń palcem, dwa palce powiększają, podwójne dotknięcie resetuje widok, dotknięcie pokazuje wartości.</p></div>`;
+  const sum = el.querySelector<HTMLElement>('[data-liq-sum]')!;
+  const host = el.querySelector<HTMLElement>('[data-liq-ch]')!;
+  const chart = new MultiChart(host, series(), { height: 260, xMode: 'time', logR: true, readout: el.querySelector<HTMLElement>('[data-liq-ro]'), fmtR: compactNum, view: [Date.now() - 4 * 365 * DAY, Date.now() + 30 * DAY] });
+  const draw = () => { sum.innerHTML = summaryHtml(); };
+  draw();
+  el.querySelectorAll<HTMLElement>('[data-liqo]').forEach((b) => (b.onclick = () => {
+    overlay = b.dataset.liqo!;
+    el.querySelectorAll('[data-liqo]').forEach((x) => x.classList.toggle('on', x === b));
+    chart.setSeries(series());
+  }));
+  const unsub = subscribe(() => {
+    if (!el.isConnected) return unsub();
+    draw();
+    chart.setSeries(series());
+  });
+}

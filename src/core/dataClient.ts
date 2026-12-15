@@ -2,6 +2,7 @@
  * Realne źródło notowań BTC/USD (spec. V1, sekcja 6): publiczne API Binance,
  * bez klucza, z timeoutem i lokalnym cache (instant-boot).
  */
+import { fetchEarlyDaily } from './history';
 
 /** Świeca używana przez silniki w folderze math. */
 export interface OhlcCandle {
@@ -23,6 +24,8 @@ export interface MarketSnapshot {
   prices: Record<string, number>;
   change24hPct: number;
   fetchedAt: number;
+  /** Dzienna historia sprzed Binance (Bitstamp, 2011–2017), jeśli udało się pobrać. */
+  early?: Kline[];
 }
 
 const API = 'https://api.binance.com/api/v3';
@@ -83,10 +86,13 @@ export async function fetchDailyHistory(): Promise<Kline[]> {
   return out;
 }
 
-export async function fetchMarketSnapshot(): Promise<MarketSnapshot> {
-  const [weekly, daily, p] = await Promise.all([fetchKlines('1w', 1000), fetchDailyHistory(), fetchPrices()]);
+export async function fetchMarketSnapshot(prevEarly?: Kline[]): Promise<MarketSnapshot> {
+  const earlyP = prevEarly?.length
+    ? Promise.resolve(prevEarly)
+    : fetchEarlyDaily(Date.UTC(2017, 7, 17)).catch(() => undefined);
+  const [weekly, daily, p, early] = await Promise.all([fetchKlines('1w', 1000), fetchDailyHistory(), fetchPrices(), earlyP]);
   if (weekly.length < 100 || daily.length < 365) throw new Error('Za mało świec');
-  return { weekly, daily, prices: p.prices, change24hPct: p.change24hPct, fetchedAt: Date.now() };
+  return { weekly, daily, prices: p.prices, change24hPct: p.change24hPct, fetchedAt: Date.now(), early: early?.length ? early : undefined };
 }
 
 export function loadCachedSnapshot(): MarketSnapshot | null {

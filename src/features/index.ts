@@ -1,0 +1,61 @@
+/**
+ * Rejestr modułów (features). Powłoka (shell.js) wstawia w HTML puste miejsca `<div data-feat="…">`,
+ * a ten rejestr montuje w nich moduły po każdym renderze. Dzięki temu logika i dane modułów
+ * żyją w osobnych plikach TypeScript, a nie w jednym wielkim pliku widoku.
+ */
+import { mountCalendar } from './macro/calendarView';
+import { mountLiquidity } from './macro/liquidityView';
+import { mountCorrelation } from './macro/correlationView';
+import { mountCycles } from './cycles/cycleView';
+import { mountWhere } from './cycles/whereView';
+import { mountToday, mountNextEvent } from './start/todayView';
+import { mountReplay } from './start/replayView';
+import { findAndFlash, mountSearch } from './search/searchView';
+import type { NavTarget } from './search/searchIndex';
+
+const REGISTRY: Record<string, (el: HTMLElement) => void> = {
+  calendar: mountCalendar,
+  liquidity: mountLiquidity,
+  correlation: mountCorrelation,
+  cycles: mountCycles,
+  where: mountWhere,
+  today: mountToday,
+  'next-event': mountNextEvent,
+  replay: mountReplay,
+};
+
+export function mountFeatures(root: ParentNode = document): void {
+  root.querySelectorAll<HTMLElement>('[data-feat]').forEach((el) => {
+    if (el.dataset.mounted) return;
+    el.dataset.mounted = '1';
+    try {
+      REGISTRY[el.dataset.feat ?? '']?.(el);
+    } catch (e) {
+      console.error(e);
+      el.innerHTML = '<p class="sm">Ten moduł chwilowo nie działa. Reszta aplikacji działa normalnie.</p>';
+    }
+  });
+}
+
+declare global {
+  interface Window {
+    __CM_FEAT__?: (root: ParentNode) => void;
+    __CM_FIND__?: (text: string) => void;
+  }
+}
+
+export function initFeatures(): void {
+  window.__CM_FEAT__ = mountFeatures;
+  window.__CM_FIND__ = findAndFlash;
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-nav]');
+    if (!b) return;
+    try {
+      window.__CM_NAV__?.(JSON.parse(b.dataset.nav!) as NavTarget);
+    } catch {
+      /* zły adres */
+    }
+  });
+  const drawer = document.getElementById('drawer');
+  if (drawer) mountSearch(drawer);
+}

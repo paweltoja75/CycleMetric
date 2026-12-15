@@ -31,7 +31,17 @@ const DEFAULT_MARKERS: MarkerEntry[] = [
   ['etf', '2024-01-11', 'Start ETF Spot'],
   ['cv', '2020-03-12', 'Krach COVID'],
   ['ftx', '2022-11-08', 'Upadek FTX'],
-].map(([id, d, label]) => ({ id, t: Date.parse(d + 'T00:00:00Z'), label, on: !id.startsWith('e') && id !== 'cv' && id !== 'ftx' }));
+  ['b11', '2011-11-18', 'Dno 2011'],
+  ['t13', '2013-12-04', 'Szczyt 2013'],
+  ['gox', '2014-02-24', 'Upadek Mt. Gox'],
+  ['b15', '2015-01-14', 'Dno 2015'],
+  ['t25', '2025-10-06', 'Szczyt 2025'],
+  ['fut', '2017-12-18', 'Start futures CME'],
+  ['luna', '2022-05-09', 'Upadek Terra/LUNA'],
+  ['qt22', '2022-03-16', 'Fed: start podwyżek 2022'],
+  ['cut24', '2024-09-18', 'Fed: pierwsza obniżka 2024'],
+  ['h5', '2028-04-15', 'Halving 5 (szacunek)'],
+].map(([id, d, label]) => ({ id, t: Date.parse(d + 'T00:00:00Z'), label, on: !id.startsWith('e') && !['cv', 'ftx', 'gox', 'fut', 'luna', 'qt22', 'cut24'].includes(id) }));
 
 let daily: Bar[] = [];
 let weekly: Bar[] = [];

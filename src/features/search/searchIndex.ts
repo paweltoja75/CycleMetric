@@ -1,0 +1,104 @@
+/** Indeks wyszukiwarki: każde miejsce w aplikacji z kluczowymi słowami i adresem nawigacji. */
+
+export interface NavTarget {
+  page: 'start' | 'analiza' | 'raporty' | 'wiecej';
+  an?: 'terminal' | 'chart' | 'risk' | 'macro';
+  rk?: number;
+  mc?: number;
+  mf?: number;
+  rp?: number;
+  find?: string;
+  sheet?: string;
+}
+
+export interface SearchEntry {
+  title: string;
+  where: string;
+  kw: string;
+  nav: NavTarget;
+}
+
+const A = (an: NavTarget['an'], extra: Partial<NavTarget> = {}): NavTarget => ({ page: 'analiza', an, ...extra });
+const M = (mc: number, extra: Partial<NavTarget> = {}): NavTarget => A('macro', { mc, ...extra });
+const CY = (find: string, mf = 0): NavTarget => M(5, { mf, find });
+
+export const STATIC_INDEX: SearchEntry[] = [
+  // Start
+  { title: 'Główne aktywo i wykres ceny', where: 'Start', kw: 'btc bitcoin cena wykres 1m 3m 6m 1r 5l max pinch zoom aktywo para', nav: { page: 'start', find: 'w:asset' } },
+  { title: 'Metryki: ryzyko, synteza, faza cyklu', where: 'Start', kw: 'metryki ryzyko indeks syntezy faza cyklu', nav: { page: 'start', find: 'w:metrics' } },
+  { title: 'Skala ryzyka', where: 'Start', kw: 'skala ryzyka power law strefy', nav: { page: 'start', find: 'w:riskscale' } },
+  { title: 'Dynamic DCA', where: 'Start', kw: 'dca dynamiczne kupowanie mnożnik power law cowen reset ile inwestować sprzedaż', nav: { page: 'start', find: 'w:dca' } },
+  { title: 'Ustawienia Dynamic DCA', where: 'Start · arkusz', kw: 'dca kwota bazowa sprzedaż ustawienia', nav: { page: 'start', sheet: 'dca' } },
+  { title: 'Kluczowe średnie', where: 'Start', kw: 'średnie sma ema 20w 21w 50w 200w 200d mayer', nav: { page: 'start', find: 'w:avgs' } },
+  { title: 'Analiza cyklu', where: 'Start', kw: 'cykl faza rok halving', nav: { page: 'start', find: 'w:cycle' } },
+  { title: 'Dziś w skrócie', where: 'Start', kw: 'dziś skrót podsumowanie synteza wspiera przeczy', nav: { page: 'start', find: 'w:today' } },
+  { title: 'Najbliższe wydarzenie makro', where: 'Start', kw: 'wydarzenie makro fed cpi najbliższe', nav: { page: 'start', find: 'w:macro' } },
+  { title: 'Radar strukturalny', where: 'Start', kw: 'radar sugestie struktura', nav: { page: 'start', find: 'w:radar' } },
+  { title: 'Portfel i aktywa', where: 'Start · arkusz', kw: 'portfel aktywa ilość średnia cena zakupu holdings kula', nav: { page: 'start', sheet: 'hold' } },
+  // Analiza: Terminal
+  { title: 'Terminal: podsumowanie', where: 'Analiza · Terminal', kw: 'terminal wycena cyklu dystans do średnich tempo dca zegar cyklu spadek od ath', nav: A('terminal', { find: 'Podsumowanie' }) },
+  { title: 'Szybki kalkulator', where: 'Analiza · Terminal', kw: 'kalkulator kwota ilość jednostek', nav: A('terminal', { find: 'Szybki kalkulator' }) },
+  { title: 'Poziomy do obserwacji', where: 'Analiza · Terminal', kw: 'poziomy cena realizowana balanced kwantyl golden pocket wsparcie', nav: A('terminal', { find: 'Poziomy do obserwacji' }) },
+  { title: 'Kontekst sezonowy', where: 'Analiza · Terminal', kw: 'sezonowość miesiąc q4 lato', nav: A('terminal', { find: 'Kontekst sezonowy' }) },
+  // Chart Lab
+  { title: 'Chart Lab', where: 'Analiza', kw: 'chart lab wykres świece rysowanie trend linia pozioma pomiar linijka strefa warstwy log pełny ekran tradingview', nav: A('chart') },
+  // Ryzyko
+  { title: 'Wskaźnik ryzyka', where: 'Analiza · Ryzyko', kw: 'ryzyko risk power law cowen', nav: A('risk', { rk: 0 }) },
+  { title: 'Mapa likwidacji', where: 'Analiza · Ryzyko', kw: 'likwidacje dźwignia longs shorts', nav: A('risk', { rk: 0, find: 'Mapa likwidacji' }) },
+  { title: 'Sentyment i Fear & Greed', where: 'Analiza · Sentyment', kw: 'sentyment nastroje fear greed strach chciwość google trends', nav: A('risk', { rk: 1 }) },
+  { title: 'On-chain: sieć BTC', where: 'Analiza · On-chain', kw: 'on-chain onchain hashrate podaż wydobyta cena realizowana mvrv blok opłaty trudność', nav: A('risk', { rk: 2 }) },
+  { title: 'ETF Spot BTC', where: 'Analiza · ETF', kw: 'etf spot przepływy blackrock ibit fidelity', nav: A('risk', { rk: 3 }) },
+  // Makro
+  { title: 'Gdzie jesteśmy (zegary cykli)', where: 'Analiza · Macro', kw: 'gdzie jesteśmy zegar cyklu ile zostało odliczanie halving szczyt dno okno mapa myśli', nav: M(0) },
+  { title: 'Kalendarz makro', where: 'Analiza · Macro', kw: 'kalendarz makro cpi ppi pce nfp zatrudnienie bezrobocie fed fomc pkb gdp jolts publikacje terminy', nav: M(1) },
+  { title: 'Decyzje Fed (FOMC)', where: 'Analiza · Macro · Kalendarz', kw: 'fed fomc stopy procentowe powell decyzja', nav: M(1) },
+  { title: 'Inflacja CPI / PCE / PPI', where: 'Analiza · Macro · Kalendarz', kw: 'inflacja cpi pce ppi ceny', nav: M(1) },
+  { title: 'Płynność netto Fed', where: 'Analiza · Macro', kw: 'płynność liquidity bilans fed walcl tga reverse repo rrp net liquidity', nav: M(2) },
+  { title: 'M2 i dolar', where: 'Analiza · Macro · Płynność', kw: 'm2 podaż pieniądza dolar dxy', nav: M(2, { find: 'Składowe makro' }) },
+  { title: 'Rentowności i krzywa', where: 'Analiza · Macro · Płynność', kw: 'rentowność obligacje 10y 2y krzywa dochodowa odwrócenie spread hy kredyt', nav: M(2, { find: 'Składowe makro' }) },
+  { title: 'Korelacja BTC z akcjami', where: 'Analiza · Macro', kw: 'korelacja nasdaq s&p sp500 akcje dolar rentowność', nav: M(3) },
+  { title: 'Porównywarka cykli BTC', where: 'Analiza · Macro', kw: 'porównywarka cykli halving dno szczyt 2012 2016 2020 2024 nakładanie cykli', nav: M(4) },
+  { title: 'Mapa cykli', where: 'Analiza · Macro', kw: 'mapa cykli wszystkie cykle', nav: M(5) },
+  { title: 'Cykl Bennera', where: 'Analiza · Macro · Mapa cykli', kw: 'benner karta 1875 panika dobre czasy trudne czasy', nav: CY('Benner', 6) },
+  { title: 'Fala Kondratiewa', where: 'Analiza · Macro · Mapa cykli', kw: 'kondratiew kondratiev fala długa surowce', nav: CY('Kondratiew', 6) },
+  { title: 'Cykl Kitchina', where: 'Analiza · Macro · Mapa cykli', kw: 'kitchin zapasy', nav: CY('Kitchin', 3) },
+  { title: 'Cykl Juglara', where: 'Analiza · Macro · Mapa cykli', kw: 'juglar inwestycje biznesowy', nav: CY('Juglar', 3) },
+  { title: 'Cykl Kuznetsa', where: 'Analiza · Macro · Mapa cykli', kw: 'kuznets infrastruktura demografia', nav: CY('Kuznets', 6) },
+  { title: 'Cykl nieruchomości 18-letni', where: 'Analiza · Macro · Mapa cykli', kw: 'nieruchomości 18 lat real estate', nav: CY('Nieruchomo', 6) },
+  { title: 'Cykl prezydencki USA', where: 'Analiza · Macro · Mapa cykli', kw: 'prezydencki wybory midterm usa', nav: CY('Cykl prezydencki', 2) },
+  { title: 'Cykl długu (Dalio)', where: 'Analiza · Macro · Mapa cykli', kw: 'dalio dług imperia big cycle', nav: CY('Dalio', 6) },
+  { title: 'Strauss–Howe (pokoleniowy)', where: 'Analiza · Macro · Mapa cykli', kw: 'strauss howe pokolenia fourth turning', nav: CY('Strauss', 6) },
+  { title: 'Merrill Lynch Investment Clock', where: 'Analiza · Macro · Mapa cykli', kw: 'investment clock merrill zegar inwestycyjny', nav: CY('Merrill', 3) },
+  { title: 'Cykl kredytowy i upadłości', where: 'Analiza · Macro · Mapa cykli', kw: 'kredyt spready upadłości ccc', nav: CY('Kredytowy', 4) },
+  { title: 'Złoto i srebro', where: 'Analiza · Macro · Mapa cykli', kw: 'złoto srebro xau gold', nav: CY('Złoto', 1) },
+  // Raporty
+  { title: 'Notatki (BRIEF)', where: 'Raporty', kw: 'notatki brief dziennik migawka teza', nav: { page: 'raporty', rp: 0 } },
+  { title: 'Markery na wykresie', where: 'Raporty', kw: 'markery halving szczyt dno wybory etf covid ftx zdarzenia', nav: { page: 'raporty', rp: 1 } },
+  { title: 'Szkice', where: 'Raporty', kw: 'szkice scenariusz', nav: { page: 'raporty', rp: 2 } },
+  { title: 'Market Replay', where: 'Raporty', kw: 'market replay historia cofnij czas', nav: { page: 'raporty', rp: 3 } },
+  { title: 'Wiedza', where: 'Raporty', kw: 'wiedza edukacja cowen keynote', nav: { page: 'raporty', rp: 4 } },
+  // Więcej
+  { title: 'Workspace (układ pulpitu)', where: 'Więcej', kw: 'workspace układ pulpitu profil karty', nav: { page: 'wiecej', find: 'Workspace' } },
+  { title: 'Kula Śnieżna i cel', where: 'Więcej', kw: 'kula śnieżna snowball cel symulator zysk strata pnl portfel', nav: { page: 'wiecej', find: 'Kula' } },
+  { title: 'Centrum danych', where: 'Więcej', kw: 'centrum danych źródła fred klucz etf binance mempool status', nav: { page: 'wiecej', sheet: 'info:data' } },
+  { title: 'Kopia zapasowa', where: 'Więcej', kw: 'kopia eksport import json backup', nav: { page: 'wiecej', find: 'Kopia zapasowa' } },
+  { title: 'Ustawienia i motyw', where: 'Ustawienia', kw: 'ustawienia motyw jasny ciemny gęstość wygląd', nav: { page: 'start', sheet: 'set' } },
+];
+
+export const norm = (s: string): string =>
+  s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l');
+
+/** Każde słowo zapytania musi wystąpić (jako fragment) w tytule, miejscu lub słowach kluczowych. */
+export function search(q: string, entries: SearchEntry[], limit = 12): SearchEntry[] {
+  const words = norm(q).split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const scored: Array<[number, SearchEntry]> = [];
+  for (const e of entries) {
+    const t = norm(e.title), all = `${t} ${norm(e.where)} ${norm(e.kw)}`;
+    if (!words.every((w) => all.includes(w))) continue;
+    let score = 0;
+    for (const w of words) { if (t.startsWith(w)) score += 3; else if (t.includes(w)) score += 2; else score += 1; }
+    scored.push([score, e]);
+  }
+  return scored.sort((a, b) => b[0] - a[0]).slice(0, limit).map((x) => x[1]);
+}

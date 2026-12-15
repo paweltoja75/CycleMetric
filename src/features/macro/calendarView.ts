@@ -1,0 +1,58 @@
+import { KIND_META, type EventKind } from '../../data/macroSchedule';
+import { getData } from '../../core/store';
+import { allEvents, forecasts, reading, FC_KEY, type MacroEvent } from './events';
+import { countdown, dateStr, esc, live } from '../ui';
+
+const FILTERS: Array<[string, EventKind[] | null]> = [
+  ['Wszystkie', null],
+  ['Fed', ['fomc']],
+  ['Inflacja', ['cpi', 'ppi', 'pce']],
+  ['Praca', ['nfp', 'jolts']],
+  ['PKB', ['gdp']],
+];
+let filter = 0;
+let showPast = false;
+
+function row(e: MacroEvent, now: number): string {
+  const r = reading(e, getData().macro, now);
+  const fc = forecasts()[e.id] ?? '';
+  const past = e.t <= now;
+  const status = past ? (r.actual ? '<span class="chip ok">Opublikowany</span>' : '<span class="chip wa">Czeka na dane</span>') : '<span class="chip">Oczekiwany</span>';
+  const refTxt = e.ref ? ` · za ${e.ref.replace('-Q', ' Q').replace(/^(\d{4})-(\d{2})$/, '$2.$1')}` : '';
+  return `<div class="ev" data-ev="${e.id}"><div class="row"><b>${esc(e.title)} <span class="sm">USA</span></b>${status}</div>
+  <div class="sm">${dateStr(e.t, true)} (Twój czas)${refTxt} · <b>${countdown(e.t, now)}</b></div>
+  <div class="evg"><span>Poprzedni<b>${esc(r.prev)}</b></span><span>Prognoza<input class="fc" data-fc="${e.id}" value="${esc(fc)}" placeholder="wpisz" aria-label="Twoja prognoza" style="width:100%;background:transparent;border:0;border-bottom:1px dashed var(--t3);color:var(--t2);font-style:italic;font:inherit;font-weight:600;padding:2px 0"></span><span>Odczyt<b>${r.actual ?? '—'}</b></span></div>
+  ${r.extra ? `<div class="sm">${esc(r.extra)}</div>` : ''}</div>`;
+}
+
+export function mountCalendar(el: HTMLElement): void {
+  live(
+    el,
+    () => {
+      if (el.contains(document.activeElement) && (document.activeElement as HTMLElement).dataset.fc) return; // nie przerywaj wpisywania
+      const now = Date.now();
+      const kinds = FILTERS[filter][1];
+      const evs = allEvents().filter((e) => !kinds || kinds.includes(e.kind));
+      const next = evs.filter((e) => e.t > now - 3600_000).slice(0, 8);
+      const past = evs.filter((e) => e.t <= now).slice(-6).reverse();
+      const m = getData().macro;
+      const fresh = m && Object.values(m).some((s) => s.ok);
+      el.innerHTML = `<div class="pills">${FILTERS.map((f, i) => `<button data-calf="${i}" class="${i === filter ? 'on' : ''}">${f[0]}</button>`).join('')}</div>
+      <div class="card"><div class="row"><h2>Najbliższe publikacje</h2><span class="chip ${fresh ? 'ok' : 'wa'}">${fresh ? 'odczyty FRED' : 'odczyty z cache'}</span></div>
+      ${next.map((e) => row(e, now)).join('') || '<p class="sm">Brak zaplanowanych publikacji w harmonogramie. Dodaj klucz FRED w Centrum danych, żeby dociągnąć kolejne terminy.</p>'}
+      <p class="sm">Godziny w Twojej strefie czasowej. Prognoza to Twoja notatka (brak darmowego źródła konsensusu), odczyt to dane z FRED. Terminy: Fed, BLS, BEA (stan 15.12.2026).</p></div>
+      <div class="card"><button class="row" data-calp style="width:100%;background:none;border:0;color:inherit;padding:0;min-height:44px"><h2>Ostatnie odczyty</h2><span class="mut">${showPast ? '▴' : '▾'}</span></button>
+      ${showPast ? past.map((e) => row(e, now)).join('') : ''}</div>
+      <div class="card"><h2>Co to znaczy dla BTC</h2>${Object.values(KIND_META).map((k) => `<details class="rw"><summary><span>${k.title}</span><span class="sm">${k.source}</span></summary><p class="sm">${k.why}</p></details>`).join('')}</div>`;
+      el.querySelectorAll<HTMLElement>('[data-calf]').forEach((b) => (b.onclick = () => { filter = +b.dataset.calf!; el.dispatchEvent(new Event('cm-redraw')); }));
+      const p = el.querySelector<HTMLElement>('[data-calp]');
+      if (p) p.onclick = () => { showPast = !showPast; el.dispatchEvent(new Event('cm-redraw')); };
+      el.querySelectorAll<HTMLInputElement>('[data-fc]').forEach((i) => (i.onchange = () => {
+        const f = forecasts();
+        if (i.value.trim()) f[i.dataset.fc!] = i.value.trim(); else delete f[i.dataset.fc!];
+        localStorage.setItem(FC_KEY, JSON.stringify(f));
+      }));
+    },
+    30_000,
+  );
+}
