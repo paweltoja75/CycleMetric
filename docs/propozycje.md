@@ -8,6 +8,7 @@
 - Wskaźnik Saz „BTC Asymmetric Tail Curvature (Cowen)” przeniesiony z Pine (model 1/2, Metcalfe, halvingi, Banana/Accumulation, wstęga trendu, sygnalizacja świetlna, prognoza 180/365 dni).
 - CVDD Bands (AstralVision, MPL-2.0): domyślnie realized cap / 22 mln z darmowego CoinMetrics Community (od 2011), opcjonalnie gotowe CVDD z Bitbo (klucz użytkownika); ustawienia wskaźników: Argumenty, Styl, Widoczność.
 - Wskaźnik Saz „Universal Cycle Overlay + Realized Price” (BMSB, SMA 50–450, RP/LRP/Extension z CoinMetrics Community).
+- Wykresy syntetyczne (wzory z symboli Binance i FRED) oraz przybornik rysunków w 7 grupach (linie, kanały, Fibonacci, Gann, formacje, Elliott, cykle, pozycje, VWAP, profil wolumenu, pędzel, kształty, tekst), menu Oko i blokada wszystkich rysunków.
 - Do zrobienia: kolejne wskaźniki Saz z Pine Script (po wklejeniu kodu), Order Blocks, struktura rynku (BOS/CHoCH), CBBI (przybliżenie).
 - Eksport/import JSON z podglądem i kopią awaryjną, przycisk Wstecz Androida.
 - On-chain bez klucza (MVRV Z, NUPL, cena realizowana, Puell) i automatyczne przepływy ETF (BGeometrics).

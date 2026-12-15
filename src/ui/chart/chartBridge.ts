@@ -1,3 +1,4 @@
+import { GROUPS, TEXT_TOOLS, TOOL_DEFS, toolDef } from './drawTools';
 import { ChartEngine, type Bar, type ChartMarker, type Drawing, type LayerFlags, type ToolId } from './chartEngine';
 import type { Kline } from '../../core/dataClient';
 import { INTERVALS, PAIRS, aggregate, loadInterval, loadPair, monthlyFromDaily, pairDef, quickQuote, refreshEvery, type PairId } from '../../core/pairData';
@@ -241,16 +242,21 @@ const ICONS: Record<string, string> = {
   marks: I('<path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/>'),
   eye: I('<path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/>'),
   undo: I('<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/>'),
+  lines: I('<path d="M4 19L20 5"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="5" r="1.6"/>'),
+  fib: I('<path d="M3 5h18M3 9.5h18M3 13h18M3 16h18M3 19h18" opacity=".9"/>'),
+  patterns: I('<path d="M3 17l4-9 4 6 4-10 6 12"/>'),
+  forecast: I('<rect x="5" y="4" width="14" height="7" rx="1"/><rect x="5" y="13" width="14" height="7" rx="1" opacity=".5"/>'),
+  shapes: I('<path d="M4 20c4-1 5-6 9-8s6-6 7-8"/><path d="M15 4l5 5"/>'),
+  text: I('<path d="M5 5h14M12 5v15"/>'),
+  lock: I('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>'),
 };
 
-const TOOLS: [ToolId, string][] = [
-  ['cursor', 'Kursor'],
-  ['trend', 'Trend'],
-  ['hline', 'Pozioma'],
-  ['vline', 'Pionowa'],
-  ['measure', 'Pomiar'],
-  ['zone', 'Strefa'],
-];
+const GROUP_LABEL: Record<string, string> = { lines: 'Linie', fib: 'Fib', patterns: 'Formacje', forecast: 'Prognozy', measure: 'Pomiar', shapes: 'Kształty', text: 'Tekst' };
+const GROUP_DEFAULT: Record<string, string> = { lines: 'trend', fib: 'fib', patterns: 'xabcd', forecast: 'long', measure: 'measure', shapes: 'zone', text: 'text' };
+const lastTool = (g: string): string => {
+  const t = load<string>(`cm_lab_last_${g}`, GROUP_DEFAULT[g]);
+  return toolDef(t)?.group === g ? t : GROUP_DEFAULT[g];
+};
 
 const IND_KEY = 'cm_ind_v1';
 const MARKS_KEY = 'cm_lab_marks';
@@ -265,6 +271,8 @@ function loadIndicators(): ActiveIndicator[] {
   const raw = load<ActiveIndicator[]>(IND_KEY, []);
   return Array.isArray(raw) ? raw.filter((a) => a && typeof a.uid === 'string' && indicatorDef(a.id)) : [];
 }
+
+const shortName = (n: string): string => (n.length > 11 ? `${n.slice(0, 10)}…` : n);
 
 const tfLabel = (tf: string): string => (tf === '1W' ? '1T' : INTERVALS.find((x) => x.id === tf)?.label ?? tf);
 
@@ -317,7 +325,8 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
 <div class="cl-host" style="${fullscreen ? 'flex:1;min-height:0' : 'height:460px'};margin-top:6px"></div>
 <div class="cl-sel" style="display:none;gap:6px;padding:8px;flex-wrap:wrap;justify-content:center"></div>
 <div class="cl-panel" style="display:none;padding:8px 12px;max-height:${fullscreen ? '45vh' : 'none'};overflow:auto"></div>
-<div class="tb8 cl-tools" style="grid-template-columns:repeat(6,1fr)">${TOOLS.map(([id, l]) => btn(`data-tool="${id}"`, id, l)).join('')}${btn('data-act="ind"', 'ind', 'Wskaźniki')}${btn('data-act="layers"', 'layers', 'Warstwy')}${btn('data-act="marks"', 'marks', 'Znaczniki')}${btn('data-act="eye"', 'eye', 'Oko')}${btn('data-act="undo"', 'undo', 'Cofnij')}</div>`;
+<div class="tb8 cl-tools" style="grid-template-columns:repeat(7,1fr)">${btn('data-tool="cursor"', 'cursor', 'Kursor')}${GROUPS.map((g) => btn(`data-grp="${g.id}"`, g.id === 'measure' ? 'measure' : g.id, `${GROUP_LABEL[g.id]} ▾`)).join('')}${btn('data-act="ind"', 'ind', 'Wskaźniki')}${btn('data-act="layers"', 'layers', 'Warstwy')}${btn('data-act="marks"', 'marks', 'Znaczniki')}${btn('data-act="eye"', 'eye', 'Oko ▾')}${btn('data-act="lock"', 'lock', 'Blokada')}${btn('data-act="undo"', 'undo', 'Cofnij')}</div>
+<div class="sm" style="padding:0 12px 6px">Narzędzia: dotknij grupę, żeby użyć ostatniego narzędzia; przytrzymaj albo dotknij ponownie, żeby wybrać inne.</div>`;
   if (fullscreen) root.style.cssText += ';display:flex;flex-direction:column;height:100%';
   const host = root.querySelector<HTMLElement>('.cl-host') as HTMLElement;
   const selBox = root.querySelector<HTMLElement>('.cl-sel') as HTMLElement;
@@ -326,29 +335,42 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
 
   const refreshTools = (): void => {
     root.querySelectorAll<HTMLButtonElement>('[data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === e.getTool()));
+    const active = toolDef(e.getTool());
+    root.querySelectorAll<HTMLButtonElement>('[data-grp]').forEach((b) => {
+      const on = active?.group === b.dataset.grp || (panelMode === `grp-${b.dataset.grp}`);
+      b.classList.toggle('on', on);
+      const sp = b.querySelector('span');
+      if (sp) sp.textContent = active && active.group === b.dataset.grp ? `${shortName(active.name)} ▾` : `${GROUP_LABEL[b.dataset.grp as string]} ▾`;
+    });
+    (root.querySelector('[data-act=lock]') as HTMLElement).classList.toggle('on', load<boolean>('cm_lab_lockall', false));
     root.querySelectorAll<HTMLButtonElement>('[data-tf]').forEach((b) => b.classList.toggle('on', b.dataset.tf === tf));
     const tfBtn = root.querySelector('.cl-tfbtn') as HTMLElement;
     tfBtn.classList.toggle('on', !QUICK_TF.includes(tf) || panelMode === 'tf');
     tfBtn.textContent = QUICK_TF.includes(tf) ? 'Interwał ▾' : `${tfLabel(tf)} ▾`;
     (root.querySelector('[data-log]') as HTMLElement).classList.toggle('on', e.isLog());
-    (root.querySelector('[data-act=eye]') as HTMLElement).classList.toggle('on', e.isHidden());
+    (root.querySelector('[data-act=eye]') as HTMLElement).classList.toggle('on', e.isHidden() || e.isIndicatorsHidden() || panelMode === 'eye');
     (root.querySelector('[data-act=marks]') as HTMLElement).classList.toggle('on', load<boolean>(MARKS_KEY, true));
     (root.querySelector('[data-act=ind]') as HTMLElement).classList.toggle('on', inds.some((a) => !a.hidden) || panelMode === 'ind');
     (root.querySelector('[data-act=layers]') as HTMLElement).classList.toggle('on', panelMode === 'layers');
     (root.querySelector('[data-mag]') as HTMLElement).classList.toggle('on', e.isMagnet());
   };
 
+  const askText = (): void => {
+    const cur = e.getSelected();
+    if (!cur) return;
+    const t = window.prompt('Tekst na wykresie', cur.text ?? '');
+    if (t != null) e.updateSelected({ text: t.slice(0, 120) });
+  };
   const showSel = (d: Drawing | null): void => {
     if (!d) {
       selBox.style.display = 'none';
       return;
     }
-    const names: Record<string, string> = { trend: 'Linia trendu', hline: 'Linia pozioma', vline: 'Linia pionowa', measure: 'Pomiar', zone: 'Strefa' };
     selBox.style.display = 'flex';
-    selBox.innerHTML = `<span class="sm" style="align-self:center;max-width:100%">${names[d.type]}${d.locked ? ' · zablokowany' : ' · przeciągnij, aby przesunąć; kropki zmieniają końce'}</span>
+    selBox.innerHTML = `<span class="sm" style="align-self:center;max-width:100%">${esc(toolDef(d.type)?.name ?? d.type)}${d.locked ? ' · zablokowany' : ' · przeciągnij, aby przesunąć; kropki zmieniają końce'}</span>
 <button class="chip" data-s="lock" style="min-height:40px">${d.locked ? 'Odblokuj' : 'Zablokuj'}</button>
 <button class="chip" data-s="pin" style="min-height:40px">${d.pinned ? 'Tylko ten interwał' : 'Przypnij do wszystkich'}</button>
-<button class="chip" data-s="color" style="min-height:40px">Kolor</button>
+<button class="chip" data-s="color" style="min-height:40px">Kolor</button>${TEXT_TOOLS.has(d.type) || d.type === 'arrowup' || d.type === 'arrowdown' || d.type === 'flag' ? '<button class="chip" data-s="text" style="min-height:40px">Tekst</button>' : ''}
 <button class="chip" data-s="del" style="min-height:40px;color:var(--er)">Usuń</button>`;
     selBox.querySelectorAll<HTMLButtonElement>('[data-s]').forEach((b) => {
       b.onclick = () => {
@@ -358,6 +380,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
         if (s === 'lock') e.updateSelected({ locked: !cur.locked });
         else if (s === 'pin') e.updateSelected({ pinned: !cur.pinned });
         else if (s === 'color') e.cycleColor();
+        else if (s === 'text') askText();
         else if (s === 'del') e.updateSelected('delete');
         showSel(e.getSelected());
       };
@@ -377,6 +400,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
       indicators: inds,
       onSelect: showSel,
       onToolDone: () => refreshTools(),
+      onText: () => window.setTimeout(askText, 30),
     }),
   );
   const noteEl = root.querySelector<HTMLElement>('.cl-note') as HTMLElement;
@@ -498,11 +522,119 @@ ${list.length ? `<div class="sm" style="margin:10px 0 4px">Zapisane wzory:</div>
       (b.onclick = () => {
         const t = b.dataset.tool as ToolId;
         e.setTool(e.getTool() === t ? 'cursor' : t);
+        if (panelMode.startsWith('grp-')) closePanel();
         refreshTools();
       }),
   );
-  (root.querySelector('[data-act=eye]') as HTMLButtonElement).onclick = () => {
-    e.setHidden(!e.isHidden());
+
+  // ---------------------------------------------------- grupy narzędzi
+  const pickTool = (id: string): void => {
+    const def = toolDef(id);
+    if (!def) return;
+    save(`cm_lab_last_${def.group}`, id);
+    e.setTool(id);
+    closePanel();
+    refreshTools();
+  };
+  const showGroup = (g: string): void => {
+    const tools = TOOL_DEFS.filter((t) => t.group === g);
+    const sections = [...new Set(tools.map((t) => t.section))];
+    openPanel(
+      `grp-${g}`,
+      sections
+        .map(
+          (sec) =>
+            `<div class="sm" style="margin:8px 0 4px;font-weight:700;text-transform:uppercase;letter-spacing:.04em">${esc(sec)}</div>` +
+            tools
+              .filter((t) => t.section === sec)
+              .map((t) => `<button class="src" data-pick="${t.id}" style="width:100%;text-align:left${e.getTool() === t.id ? ';border-color:var(--p);color:var(--p)' : ''}">${esc(t.name)}<span class="s">${t.points === 0 ? 'rysuj' : t.points === 1 ? '1 pkt' : `${t.points} pkt`}</span></button>`)
+              .join(''),
+        )
+        .join(''),
+    );
+    panel.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => (b.onclick = () => pickTool(b.dataset.pick as string)));
+  };
+  root.querySelectorAll<HTMLButtonElement>('[data-grp]').forEach((b) => {
+    const g = b.dataset.grp as string;
+    let timer = 0;
+    let long = false;
+    b.onpointerdown = () => {
+      long = false;
+      timer = window.setTimeout(() => {
+        long = true;
+        showGroup(g);
+      }, 450);
+    };
+    const cancel = () => clearTimeout(timer);
+    b.onpointerup = cancel;
+    b.onpointerleave = cancel;
+    b.oncontextmenu = (ev) => ev.preventDefault();
+    b.onclick = () => {
+      if (long) return;
+      if (panelMode === `grp-${g}`) {
+        closePanel();
+        return;
+      }
+      const cur = toolDef(e.getTool());
+      if (cur?.group === g) showGroup(g);
+      else {
+        e.setTool(lastTool(g));
+        if (panelMode.startsWith('grp-')) closePanel();
+        refreshTools();
+      }
+    };
+  });
+
+  // ---------------------------------------------------- oko i blokada
+  const showEye = (): void => {
+    const marks = load<boolean>(MARKS_KEY, true);
+    const opts: Array<[string, string, boolean]> = [
+      ['draw', 'Ukryj rysunki', e.isHidden()],
+      ['ind', 'Ukryj wskaźniki', e.isIndicatorsHidden()],
+      ['marks', 'Ukryj znaczniki (szczyty, dna, halvingi)', !marks],
+      ['all', 'Ukryj wszystko', e.isHidden() && e.isIndicatorsHidden() && !marks],
+    ];
+    openPanel(
+      'eye',
+      opts.map(([k, l, on]) => `<button class="src" style="width:100%" data-eye="${k}">${l}<span class="s ${on ? 'ok' : ''}">${on ? 'UKRYTE' : 'WIDOCZNE'}</span></button>`).join('') +
+        `<button class="sbtn cl-clear2" style="margin-top:8px">Usuń wszystkie rysunki (zablokowane zostają)</button>`,
+    );
+    panel.querySelectorAll<HTMLButtonElement>('[data-eye]').forEach((b) => {
+      b.onclick = () => {
+        const k = b.dataset.eye;
+        const setMarks = (on: boolean) => {
+          save(MARKS_KEY, on);
+          engines.forEach((x, key) => key.startsWith('lab') && x.setMarkers(labMarkers()));
+        };
+        if (k === 'draw') e.setHidden(!e.isHidden());
+        else if (k === 'ind') e.setIndicatorsHidden(!e.isIndicatorsHidden());
+        else if (k === 'marks') setMarks(!load<boolean>(MARKS_KEY, true));
+        else {
+          const hideAll = !(e.isHidden() && e.isIndicatorsHidden() && !load<boolean>(MARKS_KEY, true));
+          e.setHidden(hideAll);
+          e.setIndicatorsHidden(hideAll);
+          setMarks(!hideAll);
+        }
+        showEye();
+      };
+    });
+    const clr = panel.querySelector<HTMLButtonElement>('.cl-clear2') as HTMLButtonElement;
+    clr.onclick = () => {
+      if (clr.dataset.sure !== '1') {
+        clr.dataset.sure = '1';
+        clr.textContent = 'Na pewno? Dotknij jeszcze raz';
+        return;
+      }
+      e.clearAll();
+      closePanel();
+    };
+  };
+  (root.querySelector('[data-act=eye]') as HTMLButtonElement).onclick = () => (panelMode === 'eye' ? closePanel() : showEye());
+  (root.querySelector('[data-act=lock]') as HTMLButtonElement).onclick = () => {
+    const on = !load<boolean>('cm_lab_lockall', false);
+    save('cm_lab_lockall', on);
+    e.lockAll(on);
+    window.__CM_TOAST__?.(on ? 'Wszystkie rysunki zablokowane' : 'Rysunki odblokowane');
     refreshTools();
   };
   (root.querySelector('[data-act=marks]') as HTMLButtonElement).onclick = () => {

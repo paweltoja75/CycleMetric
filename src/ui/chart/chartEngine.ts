@@ -14,8 +14,9 @@ export interface Bar {
   v: number;
 }
 
-export type ToolId = 'cursor' | 'trend' | 'hline' | 'vline' | 'measure' | 'zone';
-export type DrawingType = Exclude<ToolId, 'cursor'>;
+/** 'cursor' albo id narzędzia z przybornika (drawTools.ts). */
+export type ToolId = string;
+export type DrawingType = string;
 
 export interface Anchor {
   t: number;
@@ -32,6 +33,8 @@ export interface Drawing {
   locked?: boolean;
   pinned?: boolean;
   color?: string;
+  /** tekst dla narzędzi tekstowych */
+  text?: string;
 }
 
 export interface ChartMarker {
@@ -39,6 +42,7 @@ export interface ChartMarker {
   label: string;
 }
 
+import { hitGeometry, paintTool, toolPoints, TEXT_TOOLS, type View } from './drawTools';
 import { type ActiveIndicator, type IndOut, indicatorDef, runIndicator, visGroup, volumeProfile } from '../../math/indicators';
 
 export interface LayerFlags {
@@ -62,6 +66,8 @@ export interface ChartOptions {
   markers?: ChartMarker[];
   onSelect?: (d: Drawing | null) => void;
   onToolDone?: () => void;
+  /** narzędzie tekstowe zostało postawione: poproś o tekst */
+  onText?: (d: Drawing) => void;
   onRange?: (fromT: number, toT: number) => void;
   indicators?: ActiveIndicator[];
 }
@@ -74,6 +80,7 @@ const AXIS_H = 24;
 const HANDLE_R = 7;
 const HIT = 10;
 const MONTHS = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
+const BASIC = new Set(['trend', 'hline', 'vline', 'zone', 'measure']);
 const COLORS = ['#318ce7', '#e5a33b', '#24c58a', '#e45d68', '#a78bfa', '#f2f5fa'];
 
 type Drag =
@@ -202,6 +209,27 @@ export class ChartEngine {
     this.draw();
   }
 
+  private indHidden = false;
+
+  setIndicatorsHidden(h: boolean): void {
+    this.indHidden = h;
+    this.computeIndicators();
+    this.draw();
+  }
+
+  isIndicatorsHidden(): boolean {
+    return this.indHidden;
+  }
+
+  /** Blokuje albo odblokowuje wszystkie rysunki tej pary i interwału. */
+  lockAll(on: boolean): void {
+    this.snapshot();
+    for (const d of this.visibleDrawings()) d.locked = on;
+    saveDrawings(this.all);
+    this.opts.onSelect?.(this.getSelected());
+    this.draw();
+  }
+
   setIndicators(list: ActiveIndicator[]): void {
     this.opts.indicators = list;
     this.computeIndicators();
@@ -232,6 +260,7 @@ export class ChartEngine {
     const ctx = this.indCtx();
     const grp = visGroup(this.opts.timeframe);
     this.indOut = [];
+    if (this.indHidden) return;
     for (const a of this.opts.indicators ?? []) {
       if (a.hidden || a.hideOn?.includes(grp)) continue;
       const def = indicatorDef(a.id);
@@ -535,7 +564,7 @@ export class ChartEngine {
     if (this.hidden) return null;
     const list = this.visibleDrawings();
     const sel = list.find((d) => d.id === this.selected);
-    if (sel && !sel.locked) {
+    if (sel && !sel.locked && toolPoints(sel.type) !== 0) {
       for (let i = 0; i < sel.pts.length; i++) {
         const q = this.pt(sel.pts[i]);
         const hx = sel.type === 'hline' ? Math.min(Math.max(x, 0), this.plotW) : q.x;
@@ -554,6 +583,7 @@ export class ChartEngine {
   }
 
   private hitBody(d: Drawing, x: number, y: number): boolean {
+    if (!BASIC.has(d.type)) return hitGeometry(this.view(), d, x, y, HIT);
     if (d.type === 'hline') return Math.abs(this.yOf(d.pts[0].p) - y) <= HIT;
     if (d.type === 'vline') return Math.abs(this.pt(d.pts[0]).x - x) <= HIT;
     const a = this.pt(d.pts[0]);
@@ -678,23 +708,24 @@ export class ChartEngine {
     const a = this.anchorAt(x, y);
     if (this.pending) {
       const d = this.all.find((k) => k.id === this.pending);
-      if (d) d.pts[1] = a;
+      if (d) d.pts[d.pts.length - 1] = a;
       this.drag = { kind: 'draw', id: this.pending };
       this.draw();
       return;
     }
     this.snapshot();
     const type = this.tool as DrawingType;
+    const n = toolPoints(type);
     const d: Drawing = {
       id: Math.random().toString(36).slice(2, 10),
       type,
-      pts: type === 'hline' || type === 'vline' ? [a] : [a, { ...a }],
+      pts: n === 1 || n === 0 ? [a] : [a, { ...a }],
       tf: this.opts.timeframe,
       pair: this.opts.pair ?? 'BTC/USD',
-      color: type === 'zone' ? COLORS[0] : type === 'hline' ? COLORS[1] : type === 'trend' ? COLORS[0] : undefined,
+      color: type === 'hline' || type === 'hray' ? COLORS[1] : type === 'measure' ? undefined : COLORS[0],
     };
     this.all.push(d);
-    if (type === 'hline' || type === 'vline') {
+    if (n === 1) {
       this.finishDrawing(d.id);
       return;
     }
@@ -705,9 +736,15 @@ export class ChartEngine {
   private finishDrawing(id: string): void {
     this.pending = null;
     this.tool = 'cursor';
+    const d = this.all.find((k) => k.id === id);
+    if (d && (d.type === 'long' || d.type === 'short') && d.pts.length === 2) {
+      // stop symetrycznie do celu (R:R 1:1), można przesunąć uchwytem
+      d.pts.push({ t: d.pts[0].t, p: d.pts[0].p - (d.pts[1].p - d.pts[0].p) });
+    }
     saveDrawings(this.all);
     this.select(id);
     this.opts.onToolDone?.();
+    if (d && TEXT_TOOLS.has(d.type)) this.opts.onText?.(d);
     this.draw();
   }
 
@@ -724,7 +761,7 @@ export class ChartEngine {
         this.cross = rg === 'plot' || (rg === 'pane' && x < this.plotW) ? { x, y } : null;
         if (this.pending) {
           const d = this.all.find((k) => k.id === this.pending);
-          if (d) d.pts[1] = this.anchorAt(x, y);
+          if (d) d.pts[d.pts.length - 1] = this.anchorAt(x, y);
         }
         this.draw();
       }
@@ -795,7 +832,11 @@ export class ChartEngine {
         break;
       case 'draw': {
         const d = this.all.find((k) => k.id === g.id);
-        if (d && d.pts.length > 1) d.pts[1] = this.anchorAt(x, y);
+        if (!d) break;
+        if (toolPoints(d.type) === 0) {
+          const last = this.pt(d.pts[d.pts.length - 1]);
+          if (Math.hypot(last.x - x, last.y - y) > 3) d.pts.push({ t: this.timeOf(this.iOf(x)), p: this.pOf(y) });
+        } else if (d.pts.length > 1) d.pts[d.pts.length - 1] = this.anchorAt(x, y);
         break;
       }
       case 'move': {
@@ -844,8 +885,16 @@ export class ChartEngine {
     this.drag = null;
 
     if (g?.kind === 'draw') {
-      if (tap && !this.pending) {
-        this.pending = g.id; // drugi punkt drugim dotknięciem
+      const d = this.all.find((k) => k.id === g.id);
+      const n = d ? toolPoints(d.type) : 2;
+      if (!d || n === 0) {
+        if (d && d.pts.length < 2) this.all = this.all.filter((k) => k !== d);
+        else this.finishDrawing(g.id);
+      } else if (tap && !this.pending) {
+        this.pending = g.id; // kolejny punkt kolejnym dotknięciem
+      } else if (d.pts.length < n) {
+        d.pts.push({ ...d.pts[d.pts.length - 1] });
+        this.pending = g.id;
       } else {
         this.finishDrawing(g.id);
       }
@@ -1461,7 +1510,14 @@ export class ChartEngine {
     }
 
     if (this.pending || (this.tool !== 'cursor' && this.opts.tools)) {
-      const hint = this.pending
+      const pd = this.pending ? this.all.find((k) => k.id === this.pending) : null;
+      const hint = pd
+        ? `Dotknij punkt ${pd.pts.length} z ${toolPoints(pd.type)}`
+        : toolPoints(this.tool) === 0
+          ? 'Rysuj palcem'
+          : toolPoints(this.tool) === 1 && !['hline', 'vline'].includes(this.tool)
+            ? 'Dotknij miejsce na wykresie'
+            : this.pending
         ? 'Dotknij drugi punkt'
         : this.tool === 'hline'
           ? 'Dotknij poziom ceny'
@@ -1472,12 +1528,35 @@ export class ChartEngine {
     }
   }
 
+  private view(): View {
+    const col = { up: css('--ok', '#24c58a'), down: css('--er', '#e45d68') };
+    return {
+      ctx: this.ctx,
+      plotW: this.plotW,
+      plotH: this.plotH,
+      bars: this.bars,
+      pt: (a) => this.pt(a),
+      xOfT: (t) => this.xOf(this.indexOf(t)),
+      yOf: (p) => this.yOf(p),
+      pOf: (y) => this.pOf(y),
+      idxOf: (t) => this.indexOf(t),
+      timeOfI: (i) => this.timeOf(i),
+      fmt: (p) => this.fmt(p),
+      pill: (t, x, y, bg, al) => this.pill(t, x, y, bg, al),
+      label: (t, x, y, al, color, size) => this.label(t, x, y, al, color, size),
+      up: col.up,
+      down: col.down,
+    };
+  }
+
   private paintDrawing(d: Drawing, col: Record<string, string>): void {
     const c = this.ctx;
     const sel = d.id === this.selected;
     const color = d.color ?? col.p;
     c.lineWidth = sel ? 2.2 : 1.6;
-    if (d.type === 'vline') {
+    if (!BASIC.has(d.type)) {
+      paintTool(this.view(), d, color, sel);
+    } else if (d.type === 'vline') {
       const x = this.pt(d.pts[0]).x;
       c.strokeStyle = color;
       c.setLineDash([6, 3]);
@@ -1538,7 +1617,7 @@ export class ChartEngine {
         this.pill(txt, (a.x + b.x) / 2, ly, mc, 'center');
       }
     }
-    if (sel) {
+    if (sel && toolPoints(d.type) !== 0) {
       for (const p of d.pts) {
         const q = this.pt(p);
         const hx = d.type === 'hline' ? this.plotW / 2 : q.x;
