@@ -89,3 +89,23 @@ export function changeOver(series: Point[], days: number): number | null {
   const prev = valueAt(series, last[0] - days * DAY);
   return prev == null ? null : last[1] - prev;
 }
+
+/** Iloraz serii a/b: dla każdego punktu a bierze ostatnią znaną wartość b (np. weekend złota/akcji). */
+export function ratioSeries(a: Point[], b: Point[], maxGapDays = 5): Point[] {
+  const out: Point[] = [];
+  let j = 0;
+  for (const [t, v] of a) {
+    while (j + 1 < b.length && b[j + 1][0] <= t) j++;
+    if (!b.length || b[j][0] > t || t - b[j][0] > maxGapDays * DAY || !(b[j][1] > 0)) continue;
+    out.push([t, v / b[j][1]]);
+  }
+  return out;
+}
+
+/** Zmiana procentowa ostatniej wartości względem wartości sprzed `days` dni. */
+export function pctOver(series: Point[], days: number): number | null {
+  if (!series.length) return null;
+  const last = series[series.length - 1];
+  const prev = valueAt(series, last[0] - days * DAY);
+  return prev == null || prev === 0 ? null : (last[1] / prev - 1) * 100;
+}

@@ -25,6 +25,7 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'DGS2', name: 'Rentowność 2Y', unit: '%', freq: 'D', since: '2015-01-01' },
   { id: 'T10Y2Y', name: 'Krzywa 10Y–2Y', unit: 'pp', freq: 'D', since: '2015-01-01' },
   { id: 'BAMLH0A0HYM2', name: 'Spread obligacji HY', unit: 'pp', freq: 'D', since: '2015-01-01' },
+  { id: 'BAMLH0A3HYC', name: 'Spread obligacji CCC i niżej', unit: 'pp', freq: 'D', since: '2015-01-01' },
   { id: 'DFEDTARU', name: 'Stopa Fed (górna granica)', unit: '%', freq: 'D', since: '2015-01-01' },
   { id: 'DFEDTARL', name: 'Stopa Fed (dolna granica)', unit: '%', freq: 'D', since: '2015-01-01' },
   { id: 'SP500', name: 'S&P 500', unit: 'pkt', freq: 'D', since: '2016-01-01' },

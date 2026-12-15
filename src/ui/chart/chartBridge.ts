@@ -1,5 +1,6 @@
 import { ChartEngine, type Bar, type ChartMarker, type Drawing, type LayerFlags, type ToolId } from './chartEngine';
 import type { Kline } from '../../core/dataClient';
+import { PAIRS, loadPair, monthlyFromDaily, pairDef, quickQuote, type Interval, type PairId } from '../../core/pairData';
 
 /** Most między powłoką interfejsu (shell.js) a silnikiem wykresu. */
 
@@ -14,6 +15,8 @@ export interface MarkerEntry {
 const LAYERS_KEY = 'cm_layers_v1';
 const MARKERS_KEY = 'cm_markers_v1';
 const TF_KEY = 'cm_lab_tf';
+const PAIR_KEY = 'cm_lab_pair';
+const MAGNET_KEY = 'cm_lab_magnet';
 const DAY = 864e5;
 
 const DEFAULT_MARKERS: MarkerEntry[] = [
@@ -88,7 +91,24 @@ function activeMarkers(): ChartMarker[] {
 }
 
 function layers(): LayerFlags {
-  return load<LayerFlags>(LAYERS_KEY, { sma20: true, ema21: false, sma50: true, sma200: true });
+  return { bmsb: false, ...load<LayerFlags>(LAYERS_KEY, { sma20: true, ema21: false, sma50: true, sma200: true }) };
+}
+
+function toKlines(b: Bar[]): Kline[] {
+  return b.map((k) => [k.t, k.o, k.h, k.l, k.c, k.v ?? 0]);
+}
+
+/** Świece dla pary i interwału. BTC/USD z pełnej historii (od 2011), reszta z Binance. */
+async function barsFor(pair: PairId, tf: string): Promise<{ bars: Bar[]; note: string }> {
+  if (pair === 'BTC/USD') {
+    if (tf === '1D') return { bars: daily, note: '' };
+    if (tf === '1M') return { bars: toBars(monthlyFromDaily(toKlines(daily))), note: '' };
+    return { bars: weekly, note: '' };
+  }
+  const iv: Interval = tf === '1D' ? '1d' : tf === '1M' ? '1M' : '1w';
+  const r = await loadPair(pair, iv);
+  const age = Math.round((Date.now() - r.at) / 60000);
+  return { bars: toBars(r.rows), note: r.cached ? `z cache, ${age} min temu` : 'na żywo' };
 }
 
 function mount(slot: string, create: () => ChartEngine): ChartEngine {
@@ -105,6 +125,22 @@ export function setSeries(d: Kline[] | null | undefined, w: Kline[] | null | und
 
 // ------------------------------------------------------------------ Start
 
+/** Wszystkie pary: wbudowane + własne dodane przez użytkownika na Starcie. */
+export function allPairs(): string[] {
+  const custom = load<string[]>('cm_pairs', []).filter((p) => typeof p === 'string' && /^[A-Z0-9]{2,10}\/[A-Z0-9]{2,10}$/.test(p));
+  return [...PAIRS.map((p) => p.id), ...custom.filter((c) => !PAIRS.some((p) => p.id === c))];
+}
+
+/** Notowanie pary z cache; gdy brak, pobiera w tle i woła `onReady`. */
+export function pairQuote(pair: string, onReady?: () => void): { v: number; ch: number; dec: number; unit: string } | null {
+  const q = quickQuote(pair);
+  if (!q && onReady)
+    loadPair(pair, '1d')
+      .then(onReady)
+      .catch(() => undefined);
+  return q;
+}
+
 const PERIODS: [string, number][] = [
   ['1M', 30],
   ['3M', 91],
@@ -120,7 +156,7 @@ export function mountAsset(root: HTMLElement | null, pair: string, readout: HTML
     ([l, d]) => `<button data-per="${d}" class="${l === '1R' ? 'on' : ''}">${l}</button>`,
   ).join('')}</div><div class="sm">Przesuń palcem, aby przewijać. Dwa palce: powiększenie. Przytrzymaj: kursor. Oś cen: przeciągnij, aby skalować.</div>`;
   const host = root.querySelector<HTMLElement>('.as-host') as HTMLElement;
-  const bars = pair === 'BTC/USD' ? daily : [];
+  let bars = pair === 'BTC/USD' ? daily : [];
   const e = mount('asset', () =>
     new ChartEngine(host, {
       mode: 'line',
@@ -137,6 +173,18 @@ export function mountAsset(root: HTMLElement | null, pair: string, readout: HTML
     }),
   );
   e.setData(bars);
+  if (pair !== 'BTC/USD') {
+    const def = pairDef(pair);
+    loadPair(pair, '1d')
+      .then((r) => {
+        bars = toBars(r.rows);
+        e.setData(bars);
+        (root.querySelector('.as-per button.on') as HTMLButtonElement | null)?.click();
+      })
+      .catch(() => {
+        if (readout) readout.textContent = `Nie udało się pobrać danych ${def.label}.`;
+      });
+  }
   const apply = (days: number): void => {
     if (!bars.length) return;
     if (days === 0) e.showAll();
@@ -164,6 +212,7 @@ const TOOLS: [ToolId, string][] = [
   ['cursor', 'Kursor'],
   ['trend', 'Trend'],
   ['hline', 'Pozioma'],
+  ['vline', 'Pionowa'],
   ['measure', 'Pomiar'],
   ['zone', 'Strefa'],
 ];
@@ -172,18 +221,22 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
   if (!root) return;
   const slot = fullscreen ? 'lab-fs' : 'lab';
   let tf = load<string>(TF_KEY, '1W');
+  let pair = load<PairId>(PAIR_KEY, 'BTC/USD');
+  if (!allPairs().includes(pair)) pair = 'BTC/USD';
   root.innerHTML = `
 <div class="cl-top" style="display:flex;align-items:center;gap:6px;padding:${fullscreen ? '4px 8px' : '0 12px'};flex-wrap:wrap">
-  ${fullscreen ? '<button class="ib cl-x" aria-label="Zamknij"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><b>BTC/USD</b>' : ''}
+  ${fullscreen ? '<button class="ib cl-x" aria-label="Zamknij"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : ''}
+  <select class="cl-pair" aria-label="Para" style="min-height:40px;border:1px solid var(--b);border-radius:10px;background:var(--s2,transparent);color:var(--t);padding:0 8px;font-weight:700">${allPairs().map((p) => `<option value="${p}">${pairDef(p).label}</option>`).join('')}</select>
   <div class="pills" style="padding:0;gap:6px">
-    <button data-tf="1D">1D</button><button data-tf="1W">1T</button><button data-log="1">Log</button>
+    <button data-tf="1D">1D</button><button data-tf="1W">1T</button><button data-tf="1M">1M</button><button data-log="1">Log</button><button data-mag="1" title="Magnes: przyciąga do O/H/L/C świecy">Magnes</button>
   </div>
   ${fullscreen ? '' : '<button class="chip cl-full" style="min-height:36px;margin-left:auto">Pełny ekran</button>'}
 </div>
+<div class="sm cl-note" style="padding:4px ${fullscreen ? '8px' : '12px'} 0"></div>
 <div class="cl-host" style="${fullscreen ? 'flex:1;min-height:0' : 'height:440px'};margin-top:6px"></div>
 <div class="cl-sel" style="display:none;gap:6px;padding:8px;flex-wrap:wrap;justify-content:center"></div>
 <div class="cl-panel" style="display:none;padding:8px 12px"></div>
-<div class="tb8 cl-tools">${TOOLS.map(([id, l]) => `<button data-tool="${id}">${l}</button>`).join('')}<button data-act="layers">Warstwy</button><button data-act="eye">Oko</button><button data-act="undo">Cofnij</button></div>`;
+<div class="tb8 cl-tools" style="grid-template-columns:repeat(5,1fr)">${TOOLS.map(([id, l]) => `<button data-tool="${id}">${l}</button>`).join('')}<button data-act="layers">Warstwy</button><button data-act="eye">Oko</button><button data-act="undo">Cofnij</button></div>`;
   if (fullscreen) root.style.cssText += ';display:flex;flex-direction:column;height:100%';
   const host = root.querySelector<HTMLElement>('.cl-host') as HTMLElement;
   const selBox = root.querySelector<HTMLElement>('.cl-sel') as HTMLElement;
@@ -194,6 +247,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
     root.querySelectorAll<HTMLButtonElement>('[data-tf]').forEach((b) => b.classList.toggle('on', b.dataset.tf === tf));
     (root.querySelector('[data-log]') as HTMLElement).classList.toggle('on', e.isLog());
     (root.querySelector('[data-act=eye]') as HTMLElement).classList.toggle('on', e.isHidden());
+    (root.querySelector('[data-mag]') as HTMLElement).classList.toggle('on', e.isMagnet());
   };
 
   const showSel = (d: Drawing | null): void => {
@@ -201,7 +255,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
       selBox.style.display = 'none';
       return;
     }
-    const names: Record<string, string> = { trend: 'Linia trendu', hline: 'Linia pozioma', measure: 'Pomiar', zone: 'Strefa' };
+    const names: Record<string, string> = { trend: 'Linia trendu', hline: 'Linia pozioma', vline: 'Linia pionowa', measure: 'Pomiar', zone: 'Strefa' };
     selBox.style.display = 'flex';
     selBox.innerHTML = `<span class="sm" style="align-self:center">${names[d.type]}</span>
 <button class="chip" data-s="lock" style="min-height:40px">${d.locked ? 'Odblokuj' : 'Zablokuj'}</button>
@@ -226,17 +280,51 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
       mode: 'candles',
       tools: true,
       timeframe: tf,
+      pair,
+      magnet: load<boolean>(MAGNET_KEY, true),
+      decimals: pair === 'BTC/USD' ? undefined : pairDef(pair).decimals,
       layers: layers(),
       markers: activeMarkers(),
       onSelect: showSel,
       onToolDone: () => refreshTools(),
     }),
   );
+  const noteEl = root.querySelector<HTMLElement>('.cl-note') as HTMLElement;
+  const pairSel = root.querySelector<HTMLSelectElement>('.cl-pair') as HTMLSelectElement;
+  pairSel.value = pair;
+  let req = 0;
+  const reload = async (): Promise<void> => {
+    const my = ++req;
+    const def = pairDef(pair);
+    noteEl.textContent = `${def.note} Ładowanie…`;
+    try {
+      const r = await barsFor(pair, tf);
+      if (my !== req) return;
+      e.setData(r.bars);
+      noteEl.textContent = `${def.note}${r.note ? ` · ${r.note}` : ''}`;
+      if (!r.bars.length) noteEl.textContent = `${def.note} Brak danych dla tego interwału.`;
+    } catch {
+      if (my !== req) return;
+      e.setData([]);
+      noteEl.textContent = `${def.note} Nie udało się pobrać danych. Spróbuj później.`;
+    }
+  };
   const setTf = (next: string): void => {
     tf = next;
     save(TF_KEY, tf);
     e.setTimeframe(tf);
-    e.setData(tf === '1D' ? daily : weekly);
+    refreshTools();
+    void reload();
+  };
+  pairSel.onchange = () => {
+    pair = pairSel.value as PairId;
+    save(PAIR_KEY, pair);
+    e.setPair(pair, pair === 'BTC/USD' ? undefined : pairDef(pair).decimals);
+    void reload();
+  };
+  (root.querySelector('[data-mag]') as HTMLButtonElement).onclick = () => {
+    e.setMagnet(!e.isMagnet());
+    save(MAGNET_KEY, e.isMagnet());
     refreshTools();
   };
   setTf(tf);
@@ -266,6 +354,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
     }
     const L = layers();
     const names: [keyof LayerFlags, string][] = [
+      ['bmsb', 'Wstęga wsparcia hossy BMSB (zielona)'],
       ['sma20', 'SMA 20 (niebieska)'],
       ['ema21', 'EMA 21 (pomarańczowa)'],
       ['sma50', 'SMA 50 (szara, kreskowana)'],

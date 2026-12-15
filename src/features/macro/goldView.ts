@@ -1,0 +1,120 @@
+import { getData } from '../../core/store';
+import { loadPair } from '../../core/pairData';
+import { pctOver, ratioSeries, type Point } from '../../math/stats';
+import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
+import { DAY, esc, fx, live, sgn } from '../ui';
+
+/**
+ * „Złoty kompas”: BTC, Nasdaq i S&P 500 mierzone w uncjach złota zamiast w dolarach.
+ * Dolar traci siłę nabywczą, a złoto pokazuje realny wzrost lub spadek wyceny.
+ * Złoto: PAXG z Binance (1 token = 1 uncja), akcje: FRED (SP500, NASDAQCOM).
+ */
+
+let gold: Point[] = [];
+let goldAt = 0;
+let goldErr = false;
+let loading: Promise<void> | null = null;
+
+function ensureGold(onDone: () => void): void {
+  if (gold.length || loading) return;
+  loading = loadPair('XAU/USD', '1d')
+    .then((r) => {
+      gold = r.rows.map((k) => [k[0], k[4]] as Point);
+      goldAt = r.at;
+    })
+    .catch(() => {
+      goldErr = true;
+    })
+    .finally(() => {
+      loading = null;
+      onDone();
+    });
+}
+
+interface Row {
+  id: string;
+  name: string;
+  color: string;
+  unit: string;
+  dec: number;
+  series: Point[];
+}
+
+function rows(): Row[] {
+  const D = getData();
+  const btc = D.closes;
+  const spx = D.macro?.SP500?.pts ?? [];
+  const ndx = D.macro?.NASDAQCOM?.pts ?? [];
+  return [
+    { id: 'btc', name: 'BTC / złoto', color: '#f59e0b', unit: 'oz', dec: 2, series: ratioSeries(btc, gold, 2) },
+    { id: 'ndx', name: 'Nasdaq / złoto', color: '#38bdf8', unit: 'oz', dec: 2, series: ratioSeries(ndx, gold, 3) },
+    { id: 'spx', name: 'S&P 500 / złoto', color: '#a78bfa', unit: 'oz', dec: 3, series: ratioSeries(spx, gold, 3) },
+    { id: 'xau', name: 'Złoto w USD', color: '#facc15', unit: 'USD', dec: 0, series: gold },
+  ];
+}
+
+/** Normalizacja do 100 od wspólnej daty startu. */
+function norm(s: Point[], from: number): Point[] {
+  const base = s.find((p) => p[0] >= from);
+  if (!base) return [];
+  return s.filter((p) => p[0] >= from).map((p) => [p[0], (p[1] / base[1]) * 100] as Point);
+}
+
+export function mountGold(el: HTMLElement): void {
+  el.innerHTML = `<div class="card"><div class="row"><h2>Siła względem złota</h2><span class="chip" data-g-src>PAXG · FRED</span></div>
+  <div class="pills" style="padding:6px 0 4px">${[[90, '90 dni'], [365, '1 rok'], [730, '2 lata']].map(([d, l], i) => `<button data-gw="${d}" class="${i === 1 ? 'on' : ''}">${l}</button>`).join('')}</div>
+  <div data-g-list></div>
+  <details style="margin-top:8px"><summary class="sm">Jak czytać</summary><p class="sm">Dzielimy cenę przez cenę uncji złota. Wynik pokazuje, ile uncji kosztuje 1 BTC albo jednostka indeksu. Gdy wszystkie trzy paski są czerwone, wygrywa samo złoto (ucieczka do bezpieczeństwa). Gdy BTC rośnie szybciej niż Nasdaq, kapitał woli ryzyko krypto. Rekordy S&amp;P 500 w dolarach przy spadającym S&amp;P/złoto to „ukryta bessa” realna. Złoto z tokenu PAXG (1 token = 1 uncja), dane od 09.2019, w weekend akcje biorą ostatnie zamknięcie z piątku.</p></details></div>
+  <div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Porównanie w złocie</h2><span class="chip">start = 100</span></div>
+  <div data-g-ch style="padding:0 4px"></div><div class="sm" data-g-ro style="padding:4px 12px"></div></div>`;
+  let win = 365;
+  let viewFor = 0;
+  const list = el.querySelector<HTMLElement>('[data-g-list]')!;
+  const chartEl = el.querySelector<HTMLElement>('[data-g-ch]')!;
+  const chart = new MultiChart(chartEl, [], {
+    height: 240,
+    xMode: 'time',
+    fmtR: (v) => fx(v, 0),
+    hlinesR: [{ y: 100 }],
+    readout: el.querySelector<HTMLElement>('[data-g-ro]'),
+  });
+  const draw = (): void => {
+    ensureGold(() => el.dispatchEvent(new Event('cm-redraw')));
+    const R = rows();
+    if (!gold.length) {
+      list.innerHTML = `<p class="sm">${goldErr ? 'Nie udało się pobrać ceny złota. Spróbuję ponownie przy następnym odświeżeniu.' : 'Pobieram cenę złota…'}</p>`;
+      if (goldErr) goldErr = false;
+      return;
+    }
+    const ch = R.map((r) => pctOver(r.series, win));
+    const maxAbs = Math.max(10, ...ch.map((v) => Math.abs(v ?? 0)));
+    list.innerHTML = R.map((r, i) => {
+      const last = r.series[r.series.length - 1];
+      const v = ch[i];
+      const w = v == null ? 0 : (Math.abs(v) / maxAbs) * 50;
+      const color = v == null ? 'var(--t2)' : v >= 0 ? 'var(--ok,#22c55e)' : 'var(--er,#ef4444)';
+      return `<div style="padding:8px 0;border-top:1px solid var(--d)"><div class="row"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${r.color};margin-right:6px"></i>${esc(r.name)}</span><span><b>${last ? fx(last[1], r.dec) + ' ' + r.unit : '—'}</b> <span class="sm" style="color:${color}">${v == null ? '—' : sgn(v, 1, '%')}</span></span></div>
+      <div style="position:relative;height:8px;background:var(--d);border-radius:4px;margin-top:6px"><div style="position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--t2)"></div><div style="position:absolute;top:0;bottom:0;${v != null && v < 0 ? `right:50%` : `left:50%`};width:${w}%;background:${color};border-radius:4px"></div></div></div>`;
+    }).join('');
+    const from = Date.now() - win * DAY;
+    const lines: LineSeries[] = R.filter((r) => r.id !== 'xau' && r.series.length)
+      .map((r) => ({ name: r.name, color: r.color, axis: 'R' as const, pts: norm(r.series, from), fmt: (v: number) => fx(v, 1) }))
+      .filter((l) => l.pts.length);
+    chart.setSeries(lines);
+    if (viewFor !== win && lines.length) {
+      viewFor = win;
+      chart.setView(from, Date.now() + 5 * DAY);
+    }
+    const age = Math.round((Date.now() - goldAt) / 60000);
+    el.querySelector<HTMLElement>('[data-g-src]')!.textContent = `złoto: ${age < 2 ? 'na żywo' : `${age} min temu`}`;
+  };
+  el.querySelectorAll<HTMLElement>('[data-gw]').forEach(
+    (b) =>
+      (b.onclick = () => {
+        win = +b.dataset.gw!;
+        el.querySelectorAll('[data-gw]').forEach((x) => x.classList.toggle('on', x === b));
+        draw();
+      }),
+  );
+  live(el, draw);
+}

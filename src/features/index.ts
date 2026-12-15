@@ -13,6 +13,11 @@ import { mountToday, mountNextEvent } from './start/todayView';
 import { mountReplay } from './start/replayView';
 import { mountEtf, mountOnchain } from './risk/onchainView';
 import { mountBackup } from './settings/backupView';
+import { mountGold } from './macro/goldView';
+import { mountRates } from './macro/ratesView';
+import { mountRiskHistory } from './risk/riskHistoryView';
+import { mountLeverage } from './sentiment/leverageView';
+import { mountFng } from './sentiment/fngView';
 import { findAndFlash, mountSearch } from './search/searchView';
 import type { NavTarget } from './search/searchIndex';
 
@@ -29,6 +34,11 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   onchain: mountOnchain,
   etf: mountEtf,
   backup: mountBackup,
+  gold: mountGold,
+  rates: mountRates,
+  riskhist: mountRiskHistory,
+  leverage: mountLeverage,
+  fng: mountFng,
 };
 
 export function mountFeatures(root: ParentNode = document): void {

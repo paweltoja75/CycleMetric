@@ -1,0 +1,100 @@
+import { fetchWithTimeout } from '../../core/dataClient';
+import { fundingToAnnualPct, leverageTension } from '../../math/leverage';
+import type { Point } from '../../math/stats';
+import { MultiChart } from '../../ui/chart/multiChart';
+import { esc, fx, sgn } from '../ui';
+
+/**
+ * Dźwignia na rynku terminowym BTC (Binance Futures, publiczne dane bez klucza):
+ * stopa finansowania, otwarte pozycje i stosunek kont long/short.
+ */
+
+const F = 'https://fapi.binance.com';
+const KEY = 'cm_lev_v1';
+const TTL = 15 * 60 * 1000;
+
+interface LevData {
+  at: number;
+  funding: Point[]; // % rocznie
+  oi: Point[]; // mld USD
+  ls: Point[]; // stosunek kont long/short
+}
+
+async function fetchLev(): Promise<LevData> {
+  const [fr, oi, ls] = await Promise.all([
+    fetchWithTimeout(`${F}/fapi/v1/fundingRate?symbol=BTCUSDT&limit=270`).then((r) => r.json() as Promise<Array<{ fundingTime: number; fundingRate: string }>>),
+    fetchWithTimeout(`${F}/futures/data/openInterestHist?symbol=BTCUSDT&period=1d&limit=30`).then((r) => r.json() as Promise<Array<{ timestamp: number; sumOpenInterestValue: string }>>),
+    fetchWithTimeout(`${F}/futures/data/globalLongShortAccountRatio?symbol=BTCUSDT&period=1d&limit=30`).then((r) => r.json() as Promise<Array<{ timestamp: number; longShortRatio: string }>>),
+  ]);
+  return {
+    at: Date.now(),
+    funding: fr.map((x) => [Number(x.fundingTime), fundingToAnnualPct(Number(x.fundingRate))] as Point),
+    oi: oi.map((x) => [Number(x.timestamp), Number(x.sumOpenInterestValue) / 1e9] as Point),
+    ls: ls.map((x) => [Number(x.timestamp), Number(x.longShortRatio)] as Point),
+  };
+}
+
+function cached(): LevData | null {
+  try {
+    const raw = localStorage.getItem(KEY);
+    return raw ? (JSON.parse(raw) as LevData) : null;
+  } catch {
+    return null;
+  }
+}
+
+async function loadLev(): Promise<{ d: LevData; stale: boolean }> {
+  const c = cached();
+  if (c && Date.now() - c.at < TTL) return { d: c, stale: false };
+  try {
+    const d = await fetchLev();
+    try {
+      localStorage.setItem(KEY, JSON.stringify(d));
+    } catch {
+      /* brak miejsca */
+    }
+    return { d, stale: false };
+  } catch (e) {
+    if (c) return { d: c, stale: true };
+    throw e;
+  }
+}
+
+const avg = (s: Point[], n: number): number | null => {
+  const t = s.slice(-n);
+  return t.length ? t.reduce((a, p) => a + p[1], 0) / t.length : null;
+};
+
+export function mountLeverage(el: HTMLElement): void {
+  el.innerHTML = `<div class="card" style="border-color:var(--wa)"><div class="row"><h2>Dźwignia i ryzyko likwidacji</h2><span class="chip" data-lv-st>…</span></div><div data-lv-b><p class="sm">Pobieram dane z rynku terminowego…</p></div></div>`;
+  loadLev()
+    .then(({ d, stale }) => {
+      const st = el.querySelector<HTMLElement>('[data-lv-st]')!;
+      const age = Math.round((Date.now() - d.at) / 60000);
+      st.textContent = stale ? `z cache, ${age} min` : age < 2 ? 'na żywo' : `${age} min temu`;
+      const f7 = avg(d.funding, 21);
+      const oiNow = d.oi.length ? d.oi[d.oi.length - 1][1] : null;
+      const oi0 = d.oi.length ? d.oi[0][1] : null;
+      const oiCh = oiNow && oi0 ? (oiNow / oi0 - 1) * 100 : null;
+      const lsNow = d.ls.length ? d.ls[d.ls.length - 1][1] : null;
+      const t = leverageTension({ fundingAnnualPct: f7, oiChange30dPct: oiCh, longShortRatio: lsNow });
+      const sc = t.score;
+      const lab = sc == null ? '—' : sc < 30 ? 'niskie' : sc < 60 ? 'umiarkowane' : 'wysokie';
+      el.querySelector<HTMLElement>('[data-lv-b]')!.innerHTML = `<div class="row" style="margin-top:8px"><b>Napięcie ${sc ?? '—'}/100</b><b>${esc(lab)}</b></div>
+      <div style="height:8px;border-radius:5px;background:var(--d);margin-top:8px"><div style="width:${sc ?? 0}%;height:100%;border-radius:5px;background:var(--wa)"></div></div>
+      ${t.parts.map(([n, v, m]) => `<div class="row sm" style="margin-top:4px"><span>${n}</span><span>${fx(v, 0)} / ${m} pkt</span></div>`).join('')}
+      <div class="row" style="min-height:48px;border-top:1px solid var(--d);margin-top:8px"><span>Finansowanie (śr. 7 dni)<br><span class="sm">dodatnie = longi płacą shortom</span></span><b>${f7 == null ? '—' : sgn(f7, 1, '% r/r')}</b></div>
+      <div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Otwarte pozycje<br><span class="sm">zmiana w 30 dni</span></span><span style="text-align:right"><b>${oiNow == null ? '—' : fx(oiNow, 1) + ' mld USD'}</b><br><span class="sm">${oiCh == null ? '—' : sgn(oiCh, 1, '%')}</span></span></div>
+      <div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Konta long / short<br><span class="sm">ile kont gra na wzrost na 1 na spadek</span></span><b>${lsNow == null ? '—' : fx(lsNow, 2)}</b></div>
+      <div data-lv-ch style="margin:8px -12px 0"></div>
+      <details><summary class="sm">Jak czytać</summary><p class="sm">Wysokie finansowanie, szybko rosnące otwarte pozycje i przewaga longów oznaczają tłok po jednej stronie. Wtedy spadek łatwo wywołuje kaskadę likwidacji. Ujemne finansowanie przy spadkach często pojawiało się blisko lokalnych dołków. Źródło: Binance Futures (kontrakt BTCUSDT), dane publiczne. To miara pozycjonowania, nie sygnał kupna ani sprzedaży.</p></details>`;
+      new MultiChart(el.querySelector<HTMLElement>('[data-lv-ch]')!, [
+        { name: 'Finansowanie % r/r', color: '#f59e0b', pts: d.funding, axis: 'L', fmt: (v) => sgn(v, 1, '%') },
+        { name: 'OI mld USD', color: '#38bdf8', pts: d.oi, axis: 'R', fmt: (v) => fx(v, 1) },
+      ], { height: 180, xMode: 'time', fmtL: (v) => fx(v, 0) + '%', fmtR: (v) => fx(v, 0), hlinesL: [{ y: 0 }] });
+    })
+    .catch(() => {
+      el.querySelector<HTMLElement>('[data-lv-st]')!.textContent = 'niedostępne';
+      el.querySelector<HTMLElement>('[data-lv-b]')!.innerHTML = '<p class="sm">Nie udało się pobrać danych z rynku terminowego. Spróbuję przy następnym otwarciu.</p>';
+    });
+}

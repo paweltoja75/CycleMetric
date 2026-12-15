@@ -8,7 +8,7 @@ import {
   type MarketRegime,
   type StructureSnapshot,
 } from '../math/conditionEngine';
-import { buildMarketIntelReadings, FALLBACK_MARKET_INTEL } from '../data/marketIntel';
+import { priceReadings } from '../math/realReadings';
 import { evaluatePowerLawRisk } from '../math/powerLaw';
 
 /** Model przekazywany do powłoki interfejsu (window.__CM__). */
@@ -98,16 +98,24 @@ export function buildLiveModel(snap: MarketSnapshot, src: 'live' | 'cache', now 
     ...bos,
     fakeOutDetected: detectFakeOut(points, bos.bosLevel, bos.lastBosDirection),
   };
-  const synthesis = evaluateConditionEngine(
-    mapRiskToRegime(risk.regimeLabel),
-    buildMarketIntelReadings(FALLBACK_MARKET_INTEL),
-    structure,
-  );
 
   const price = snap.prices.BTC ?? candles[candles.length - 1].close;
   const plPoints: [number, number][] = sel.candles.map((c) => [c.timestamp + WEEK, c.close]);
   const pl = evaluatePowerLawRisk([...plPoints, [now, price]]);
   const plPrev = evaluatePowerLawRisk(plPoints);
+  const c4 = sel.candles.length > 4 ? sel.candles[sel.candles.length - 5].close : price;
+  const synthesis = evaluateConditionEngine(
+    mapRiskToRegime(risk.regimeLabel),
+    priceReadings({
+      price,
+      sma20w: risk.sma20w,
+      ema21w: risk.ema21w,
+      sma200w: risk.sma200w,
+      risk: pl ? pl.risk : risk.volatilityAdjustedScore,
+      chg4w: c4 > 0 ? (price / c4 - 1) * 100 : 0,
+    }),
+    structure,
+  );
   const radar: string[] = [];
   const bandLo = Math.min(risk.sma20w, risk.ema21w);
   const bandHi = Math.max(risk.sma20w, risk.ema21w);

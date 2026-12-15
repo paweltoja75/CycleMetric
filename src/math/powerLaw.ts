@@ -41,3 +41,25 @@ export function evaluatePowerLawRisk(points: [number, number][]): PowerLawRisk |
     maxMultiple: Math.pow(10, hi),
   };
 }
+
+/** Początek danych Binance (normalizacja jak w bieżącym wskaźniku ryzyka). */
+export const NORM_FROM = Date.UTC(2017, 7, 14);
+
+/**
+ * Historia ryzyka Power Law 0..1 dla każdego punktu. Zakres (min/max odchylenia) liczony
+ * z danych od `normFrom`, tak jak bieżący wskaźnik, więc ostatni punkt odpowiada wartości na ekranie.
+ */
+export function powerLawRiskSeries(points: [number, number][], normFrom = NORM_FROM): [number, number][] {
+  const valid = points.filter(([t, p]) => Number.isFinite(p) && p > 0 && t > GENESIS_MS);
+  const ref = valid.filter(([t]) => t >= normFrom);
+  if (ref.length < 20) return [];
+  const res = (t: number, p: number) => Math.log10(p / powerLawFair(t));
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (const [t, p] of ref) {
+    const r = res(t, p);
+    if (r < lo) lo = r;
+    if (r > hi) hi = r;
+  }
+  return valid.map(([t, p]) => [t, Math.max(0, Math.min(1, (res(t, p) - lo) / (hi - lo || 1)))]);
+}

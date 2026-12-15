@@ -14,7 +14,7 @@ export interface Bar {
   v: number;
 }
 
-export type ToolId = 'cursor' | 'trend' | 'hline' | 'measure' | 'zone';
+export type ToolId = 'cursor' | 'trend' | 'hline' | 'vline' | 'measure' | 'zone';
 export type DrawingType = Exclude<ToolId, 'cursor'>;
 
 export interface Anchor {
@@ -27,6 +27,8 @@ export interface Drawing {
   type: DrawingType;
   pts: Anchor[];
   tf: string;
+  /** Para, do której należy rysunek (brak = BTC/USD, zgodnie wstecz). */
+  pair?: string;
   locked?: boolean;
   pinned?: boolean;
   color?: string;
@@ -42,12 +44,16 @@ export interface LayerFlags {
   ema21: boolean;
   sma50: boolean;
   sma200: boolean;
+  /** Wstęga wsparcia hossy (BMSB): wypełnienie między SMA 20 a EMA 21. */
+  bmsb?: boolean;
 }
 
 export interface ChartOptions {
   mode: 'candles' | 'line';
   tools: boolean;
   timeframe: string;
+  pair?: string;
+  magnet?: boolean;
   decimals?: number;
   unit?: string;
   layers?: LayerFlags;
@@ -208,6 +214,22 @@ export class ChartEngine {
 
   getTool(): ToolId {
     return this.tool;
+  }
+
+  /** Zmiana pary: rysunki i formatowanie osi należą do pary. */
+  setPair(pair: string, decimals?: number): void {
+    this.opts.pair = pair;
+    this.opts.decimals = decimals;
+    this.pending = null;
+    this.select(null);
+  }
+
+  setMagnet(on: boolean): void {
+    this.opts.magnet = on;
+  }
+
+  isMagnet(): boolean {
+    return !!this.opts.magnet;
   }
 
   setLayers(l: LayerFlags): void {
@@ -415,7 +437,8 @@ export class ChartEngine {
   // -------------------------------------------------------------- rysunki
 
   private visibleDrawings(): Drawing[] {
-    return this.all.filter((d) => d.tf === this.opts.timeframe || d.pinned);
+    const pair = this.opts.pair ?? 'BTC/USD';
+    return this.all.filter((d) => (d.pair ?? 'BTC/USD') === pair && (d.tf === this.opts.timeframe || d.pinned));
   }
 
   private snapshot(): void {
@@ -429,7 +452,23 @@ export class ChartEngine {
   }
 
   private anchorAt(x: number, y: number): Anchor {
-    return { t: this.timeOf(this.iOf(x)), p: this.pOf(y) };
+    const i = this.iOf(x);
+    let p = this.pOf(y);
+    // Magnes: przyciąganie do O/H/L/C najbliższej świecy, gdy palec jest blisko (do 24 px).
+    if (this.opts.magnet && this.opts.tools) {
+      const k = this.bars[Math.max(0, Math.min(this.bars.length - 1, Math.round(i)))];
+      if (k) {
+        let best = 24;
+        for (const v of [k.o, k.h, k.l, k.c]) {
+          const dy = Math.abs(this.yOf(v) - y);
+          if (dy < best) {
+            best = dy;
+            p = v;
+          }
+        }
+      }
+    }
+    return { t: this.timeOf(i), p };
   }
 
   private pt(a: Anchor): { x: number; y: number } {
@@ -444,6 +483,10 @@ export class ChartEngine {
       for (let i = 0; i < sel.pts.length; i++) {
         const q = this.pt(sel.pts[i]);
         const hx = sel.type === 'hline' ? Math.min(Math.max(x, 0), this.plotW) : q.x;
+        if (sel.type === 'vline') {
+          if (Math.abs(q.x - x) <= HANDLE_R + 6) return { d: sel, handle: i };
+          continue;
+        }
         if (Math.hypot(hx - x, q.y - y) <= HANDLE_R + 6) return { d: sel, handle: i };
       }
     }
@@ -456,6 +499,7 @@ export class ChartEngine {
 
   private hitBody(d: Drawing, x: number, y: number): boolean {
     if (d.type === 'hline') return Math.abs(this.yOf(d.pts[0].p) - y) <= HIT;
+    if (d.type === 'vline') return Math.abs(this.pt(d.pts[0]).x - x) <= HIT;
     const a = this.pt(d.pts[0]);
     const b = this.pt(d.pts[1] ?? d.pts[0]);
     if (d.type === 'trend') {
@@ -583,12 +627,13 @@ export class ChartEngine {
     const d: Drawing = {
       id: Math.random().toString(36).slice(2, 10),
       type,
-      pts: type === 'hline' ? [a] : [a, { ...a }],
+      pts: type === 'hline' || type === 'vline' ? [a] : [a, { ...a }],
       tf: this.opts.timeframe,
+      pair: this.opts.pair ?? 'BTC/USD',
       color: type === 'zone' ? COLORS[0] : type === 'hline' ? COLORS[1] : type === 'trend' ? COLORS[0] : undefined,
     };
     this.all.push(d);
-    if (type === 'hline') {
+    if (type === 'hline' || type === 'vline') {
       this.finishDrawing(d.id);
       return;
     }
@@ -705,7 +750,7 @@ export class ChartEngine {
         const d = this.all.find((k) => k.id === g.id);
         if (!d) break;
         const a = this.anchorAt(x, y);
-        d.pts[g.idx] = d.type === 'hline' ? { t: d.pts[0].t, p: a.p } : a;
+        d.pts[g.idx] = d.type === 'hline' ? { t: d.pts[0].t, p: a.p } : d.type === 'vline' ? { t: a.t, p: d.pts[0].p } : a;
         break;
       }
     }
@@ -800,6 +845,7 @@ export class ChartEngine {
   }
 
   private fmt(p: number): string {
+    if (Math.abs(p) < 1e-12) p = 0;
     const d = this.opts.decimals ?? (p >= 1000 ? 0 : p >= 10 ? 2 : 4);
     return p.toLocaleString('pl-PL', { minimumFractionDigits: d, maximumFractionDigits: d });
   }
@@ -962,6 +1008,36 @@ export class ChartEngine {
       ['sma50', col.t2, [5, 3]],
       ['sma200', '#a78bfa', []],
     ];
+    if (L?.bmsb) {
+      // Wstęga wsparcia hossy: obszar między SMA 20 i EMA 21 (Benjamin Cowen).
+      const s1 = this.series.sma20;
+      const s2 = this.series.ema21;
+      const up: { x: number; y: number }[] = [];
+      const dn: { x: number; y: number }[] = [];
+      for (let i = a; i <= b; i++) {
+        const v1 = s1?.[i];
+        const v2 = s2?.[i];
+        if (v1 == null || v2 == null) continue;
+        up.push({ x: this.xOf(i), y: this.yOf(Math.max(v1, v2)) });
+        dn.push({ x: this.xOf(i), y: this.yOf(Math.min(v1, v2)) });
+      }
+      if (up.length > 1) {
+        c.beginPath();
+        up.forEach((q, k) => (k ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)));
+        for (let k = dn.length - 1; k >= 0; k--) c.lineTo(dn[k].x, dn[k].y);
+        c.closePath();
+        c.fillStyle = 'rgba(36,197,138,.22)';
+        c.fill();
+        c.strokeStyle = 'rgba(36,197,138,.8)';
+        c.lineWidth = 1;
+        c.beginPath();
+        up.forEach((q, k) => (k ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)));
+        c.stroke();
+        c.beginPath();
+        dn.forEach((q, k) => (k ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)));
+        c.stroke();
+      }
+    }
     if (L) {
       for (const [key, color, dash] of lines) {
         if (!L[key]) continue;
@@ -1064,6 +1140,8 @@ export class ChartEngine {
         ? 'Dotknij drugi punkt'
         : this.tool === 'hline'
           ? 'Dotknij poziom ceny'
+          : this.tool === 'vline'
+            ? 'Dotknij datę'
           : 'Przeciągnij od punktu do punktu albo dotknij dwa razy';
       this.label(hint, pw / 2, ph - 34, 'center', '#ffffff', 12);
     }
@@ -1074,7 +1152,17 @@ export class ChartEngine {
     const sel = d.id === this.selected;
     const color = d.color ?? col.p;
     c.lineWidth = sel ? 2.2 : 1.6;
-    if (d.type === 'hline') {
+    if (d.type === 'vline') {
+      const x = this.pt(d.pts[0]).x;
+      c.strokeStyle = color;
+      c.setLineDash([6, 3]);
+      c.beginPath();
+      c.moveTo(x, 0);
+      c.lineTo(x, this.plotH);
+      c.stroke();
+      c.setLineDash([]);
+      this.pill(new Date(d.pts[0].t).toLocaleDateString('pl-PL'), x, this.plotH + AXIS_H / 2, color, 'center');
+    } else if (d.type === 'hline') {
       const y = this.yOf(d.pts[0].p);
       c.strokeStyle = color;
       c.setLineDash([6, 3]);
@@ -1129,11 +1217,12 @@ export class ChartEngine {
       for (const p of d.pts) {
         const q = this.pt(p);
         const hx = d.type === 'hline' ? this.plotW / 2 : q.x;
+        const hy = d.type === 'vline' ? this.plotH / 2 : q.y;
         c.fillStyle = d.locked ? col.t2 : '#ffffff';
         c.strokeStyle = color;
         c.lineWidth = 2;
         c.beginPath();
-        c.arc(hx, q.y, HANDLE_R - 2, 0, Math.PI * 2);
+        c.arc(hx, hy, HANDLE_R - 2, 0, Math.PI * 2);
         c.fill();
         c.stroke();
       }

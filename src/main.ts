@@ -14,7 +14,7 @@ import { cachedOnchain, loadOnchain } from './core/onchainData';
 import { setData } from './core/store';
 import { initFeatures } from './features';
 import { loadReleaseDates } from './features/macro/events';
-import { getMarkers, mountAsset, mountLab, setMarkers, setSeries, type MarkerEntry } from './ui/chart/chartBridge';
+import { getMarkers, mountAsset, mountLab, setMarkers, setSeries, type MarkerEntry, allPairs, pairQuote } from './ui/chart/chartBridge';
 
 type ShellModel = Partial<LiveModel> & { ext?: ExtraData; fredKey?: string; rpLive?: number; rpDate?: string };
 
@@ -28,6 +28,8 @@ declare global {
       lab: (root: HTMLElement | null) => void;
       markers: () => MarkerEntry[];
       setMarkers: (list: MarkerEntry[]) => void;
+      pairs: () => string[];
+      quote: (pair: string, onReady?: () => void) => { v: number; ch: number; dec: number; unit: string } | null;
     };
   }
 }
@@ -87,7 +89,7 @@ async function loadExtras(full: boolean): Promise<void> {
 }
 
 async function boot(): Promise<void> {
-  window.__CM_CHART__ = { asset: mountAsset, lab: (r) => mountLab(r), markers: getMarkers, setMarkers };
+  window.__CM_CHART__ = { asset: mountAsset, lab: (r) => mountLab(r), markers: getMarkers, setMarkers, pairs: allPairs, quote: pairQuote };
 
   const cached = loadCachedSnapshot();
   const network = fetchMarketSnapshot(cached?.early).then((snap) => {

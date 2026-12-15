@@ -1,27 +1,37 @@
 # Co dalej: propozycje (inwestor długoterminowy, horyzont 20 lat)
 
+Źródła: Blueprint 2.0, Rozszerzony backlog, UI kit, Master Specification, Checklista, Wytyczne redesignu, Kompletny Blueprint wizualno-techniczny, transkrypcje ITC 2026 i stare repozytoria (v1, v2, DRAFT).
+
+## Zrobione
+- Eksport/import JSON z podglądem i kopią awaryjną, przycisk Wstecz Androida.
+- On-chain bez klucza (MVRV Z, NUPL, cena realizowana, Puell) i automatyczne przepływy ETF (BGeometrics).
+- Chart Lab: pary BTC/USD, BTC/złoto, złoto/BTC, złoto/USD, ETH/USD, ETH/BTC, SOL/BTC, LINK/BTC i pary własne z Binance; interwał 1M; linia pionowa; magnes OHLC; wstęga BMSB; rysunki zapisywane per para.
+- Siła względem złota: BTC, Nasdaq i S&P 500 w uncjach złota (90 dni, rok, 2 lata).
+- Stopy: Fed, 2Y, 10Y, różnica 2Y−Fed; stres kredytowy: spready HY i CCC.
+- Ryzyko w czasie (teraz, 6 mies., rok, 4 lata), cena a średnie (20W, 21W EMA, 50W, 200W, Mayer), historia ryzyka na wykresie.
+- Dźwignia z rynku terminowego (finansowanie, otwarte pozycje, long/short) z jawną formułą napięcia.
+- Historia Fear & Greed na tle ceny.
+- Indeks Syntezy liczony z prawdziwych danych cenowych (wcześniej z przykładowych ETF/likwidacji/Trends).
+- Usunięte przykładowe liczby z ekranów (Google Trends, „sentyment rynku”, mapa likwidacji, stałe kursy par na Starcie).
+
 ## Najważniejsze (następne wydanie)
-1. **Powiadomienia** (Capacitor Local Notifications): przypomnienie przed CPI/FOMC, zmiana strefy ryzyka, cena przy markerze, dzień DCA.
-2. **Prawdziwy rejestr DCA i Kuli Śnieżnej**: wpisy zakupów/sprzedaży z datą i ceną, średnia cena, PnL, eksport CSV. Wynik modelu oddzielony od transakcji.
-3. **Eksport/Import JSON** z walidacją, podglądem i kopią awaryjną (spec. pkt 9).
-4. **Przycisk Wstecz Androida**: zamyka arkusz/panel zamiast wychodzić z aplikacji.
-5. **Market Replay → migawka do BRIEF** i porównanie „wtedy vs dziś”.
+1. **Powiadomienia** (Capacitor Local Notifications): przed CPI/FOMC, zmiana strefy ryzyka, cena przy linii, dzień DCA.
+2. **Prawdziwy rejestr DCA i Kuli Śnieżnej**: wpisy z datą i ceną, średnia cena, PnL, eksport CSV.
+3. **BRIEF**: tagi, filtr po parze, archiwum zamiast kasowania, migawka z BTC/złoto i ryzykiem.
+4. **Tryb prywatny**: ukrycie kwot (gwiazdki) do zrzutów ekranu.
+5. **Dolny panel wskaźnika w Chart Lab** (ryzyko 0–1, mnożnik 200W) zsynchronizowany z wykresem.
 
 ## Dane
-6. On-chain bez klucza: MVRV, cena realizowana, SOPR (np. z publicznych API, do sprawdzenia limitów).
-7. ETF Spot: automatyczne przepływy, jeśli znajdzie się darmowe źródło; dziś wpis ręczny.
-8. Globalna płynność: bilanse EBC, BoJ, PBoC + kursy walut (FRED ma część serii).
-9. Złoto (XAU) i para BTC/XAU z darmowego źródła.
-10. Dominacja BTC w czasie i ETH/BTC, sezon altcoinów.
+6. Dominacja BTC w czasie i bez stablecoinów (CoinGecko ma tylko bieżącą wartość, historia do sprawdzenia).
+7. Globalna płynność: bilanse EBC, BoJ, PBoC + kursy walut.
+8. Górnicy: hashprice, udział opłat, rezerwy (źródło bez klucza do sprawdzenia).
 
 ## Analiza
-11. Chart Lab: interwał 4H i 1M, RSI, Fibonacci, kanał równoległy, etykieta tekstowa, magnes OHLC.
-12. Wskaźnik ryzyka z wagami (cena, struktura, on-chain, sentyment) i historią na wykresie.
-13. Porównywarka cykli: nakładanie cykli prezydenckich/Bennera na wykres BTC, cykl płynności 65 mies.
-14. Scenariusze „co jeśli” na 5/10/20 lat (Power Law, malejące zwroty, inflacja) dla celu Kuli Śnieżnej.
-15. Dziennik decyzji: przy każdej decyzji zapis stanu rynku i powodu, potem ocena po roku.
+9. Pasma regresji logarytmicznej z malejącymi zwrotami (fair value + odchylenia).
+10. Okna Boba Loukasa (cykle 4-letnie z tolerancją ±10%, przesunięcie w lewo/prawo).
+11. Scenariusze „co jeśli” na 5/10/20 lat dla celu Kuli Śnieżnej.
+12. Dziennik decyzji z oceną po roku.
 
 ## Jakość
-16. Przeniesienie reszty `shell.js` do modułów TypeScript i testy ekranów (Playwright).
-17. Tryb offline z jasnym oznaczeniem wieku danych na każdej karcie.
-18. Synchronizacja między urządzeniami (V3) i kopia w chmurze użytkownika.
+13. Przeniesienie reszty `shell.js` do modułów TypeScript i testy ekranów (Playwright) w CI.
+14. Centrum stanu danych: każde źródło z czasem, statusem i przyczyną opóźnienia.
