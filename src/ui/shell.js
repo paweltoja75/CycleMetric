@@ -99,10 +99,10 @@ function info(k){
  ['ETF Spot BTC',X.etf?'Ręcznie · '+X.etf:'Brak darmowego źródła · wpis ręczny','wa'],
  ['Makro · FRED',X.fred?'Aktualne · '+Object.keys(X.fred).length+' serii':LV.fredKey?'Błąd pobierania':'Wymaga klucza FRED','wa']];
  const kKey=load('cm_fred_key',''),etf=load('cm_etf_manual','');
- sheet2('Centrum danych',rows.map(r=>`<div class="src"><span class="dot" style="background:var(--${r[2]})"></span><span>${r[0]}</span><span class="s ${r[2]}">${esc(r[1])}</span></div>`).join('')+
- `<div class="eb" style="margin-top:14px">ETF Spot BTC · przepływ netto (ręcznie)</div><input class="fld" id="etf-in" placeholder="np. +243 mln USD (12.12)" value="${esc(etf)}">
- <div class="eb">Klucz API FRED (makro)</div><input class="fld" id="fred-in" placeholder="darmowy klucz z fred.stlouisfed.org" value="${esc(kKey)}"><button class="sbtn" id="ds-save">Zapisz</button>
- <p class="sm" style="margin-top:10px">Klucz zostaje tylko na telefonie. Każde źródło ma własny status, tekstem, nie tylko kolorem.</p>`);
+ void rows;sheet2('Centrum danych',`<div data-feat="datacenter"></div>`+
+ `<div class="eb" style="margin-top:14px">ETF Spot BTC · przepływ netto (ręcznie, gdy BGeometrics nie działa)</div><input class="fld" id="etf-in" placeholder="np. +243 mln USD (12.12)" value="${esc(etf)}">
+ <div class="eb">Klucz API FRED (opcjonalny: daty publikacji po 2027 r.)</div><input class="fld" id="fred-in" placeholder="darmowy klucz z fred.stlouisfed.org" value="${esc(kKey)}"><button class="sbtn" id="ds-save">Zapisz</button>
+ <p class="sm" style="margin-top:10px">Klucz zostaje tylko na telefonie. Każde źródło ma własny status, tekstem, nie tylko kolorem.</p>`);if(window.__CM_FEAT__)window.__CM_FEAT__($('s2b'));
  $('ds-save').onclick=()=>{save('cm_etf_manual',$('etf-in').value.trim());save('cm_fred_key',$('fred-in').value.trim());toast('Zapisano. Dane odświeżą się przy następnym pobraniu.');window.__CM_REFRESH__&&window.__CM_REFRESH__()};return}
  if(k==='asset')return assetSheet();
 }

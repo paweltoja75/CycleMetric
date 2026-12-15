@@ -51,3 +51,13 @@ describe('dca plan', () => {
     expect(dcaStreak([], now).sinceLast).toBeNull();
   });
 });
+
+import { lagStatus } from '../src/features/settings/dataCenter';
+describe('data center', () => {
+  it('lag status', () => {
+    const now = Date.UTC(2026, 11, 15);
+    expect(lagStatus(undefined, 5, now)).toBe('err');
+    expect(lagStatus(now - 2 * 864e5, 5, now)).toBe('ok');
+    expect(lagStatus(now - 9 * 864e5, 5, now)).toBe('stale');
+  });
+});
