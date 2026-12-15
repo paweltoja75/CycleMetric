@@ -182,6 +182,56 @@ const LEVELS: Level[] = [
   },
 ];
 
+
+/** Krótkie quizy na koniec poziomu: [pytanie, odpowiedzi, indeks poprawnej, wyjaśnienie]. */
+type Q = [string, string[], number, string];
+const QUIZ: Q[][] = [
+  [
+    ['Dlaczego wykres BTC czyta się w skali logarytmicznej?', ['Bo liczą się zmiany procentowe, a cena rosła o rzędy wielkości', 'Bo wygląda spokojniej', 'Bo giełdy podają cenę w logarytmach'], 0, 'Ruch z 100 do 1000 USD i z 10 tys. do 100 tys. to ten sam ×10. Skala log pokazuje je równo.'],
+    ['Co znaczą „malejące zwroty” cykli?', ['Każdy kolejny szczyt był mniejszą wielokrotnością poprzedniego dna', 'Cena BTC spada z roku na rok', 'Halving zmniejsza cenę'], 0, 'Wzrosty od dna do szczytu maleją z cyklu na cykl, choć ceny są wyżej.'],
+    ['Ile w ostatnich cyklach trwała droga od szczytu do dna?', ['Około roku', 'Około 3 miesięcy', 'Około 3 lat'], 0, '2017→2018 i 2021→2022: ok. 12–13 miesięcy. To okno, nie data.'],
+  ],
+  [
+    ['Co robi dynamiczny DCA, gdy ryzyko jest niskie?', ['Kupuje więcej niż zwykle', 'Kupuje mniej niż zwykle', 'Sprzedaje'], 0, 'Kwota rośnie przy niskim ryzyku i maleje przy wysokim, aż do sprzedaży w górnych pasmach.'],
+    ['Z czego składa się wstęga hossy (BMSB)?', ['20-tygodniowa SMA i 21-tygodniowa EMA', '200-tygodniowa SMA', '50-dniowa SMA'], 0, 'W hossie cena zwykle trzyma się nad wstęgą, utrata jej często zaczynała bessę.'],
+    ['Ryzyko 0,90 oznacza…', ['Cenę wysoko względem trendu, historycznie strefę dystrybucji', 'Pewny spadek jutro', 'Dobry moment na kupno z dźwignią'], 0, 'To położenie względem historii, nie zegar. Wysokie ryzyko może trwać tygodniami.'],
+  ],
+  [
+    ['Czym jest cena realizowana?', ['Średnią ceną, po której monety ostatnio się przemieszczały (koszt bazowy sieci)', 'Ceną na Binance', 'Kosztem wydobycia jednego BTC'], 0, 'Cena poniżej realizowanej oznaczała, że przeciętny posiadacz jest na stracie. Tak wyglądały dna bessy.'],
+    ['Bardzo wysoki MVRV Z-score historycznie wypadał…', ['Blisko szczytów cyklu', 'Blisko den cyklu', 'Losowo'], 0, 'Wysoki MVRV Z = cena daleko nad kosztem bazowym. W ostatnich cyklach szczyty były coraz niższe.'],
+  ],
+  [
+    ['W metaforze „przypływ i łódka” przypływ to…', ['Płynność i makro (Fed, dolar, kredyt)', 'Sam wykres BTC', 'Liczba transakcji w sieci'], 0, 'Łódka to BTC. Dobra łódka płynie łatwiej z przypływem niż pod prąd.'],
+    ['Co mówi rentowność 2Y względem stopy Fed?', ['Czego rynek oczekuje od Fed w ciągu roku', 'Ile zarabia Fed', 'Nic, to inny rynek'], 0, '2Y wyraźnie pod stopą Fed = rynek wycenia obniżki. Fed historycznie podążał za 2Y.'],
+    ['Płynność netto Fed liczymy jako…', ['Bilans Fed minus konto Skarbu (TGA) minus reverse repo', 'Podaż M2', 'Stopę Fed minus inflację'], 0, 'To przybliżenie pieniądza faktycznie dostępnego dla rynków.'],
+  ],
+  [
+    ['Co powinna mieć dobra teza inwestycyjna?', ['Warunek unieważnienia i datę przeglądu', 'Pewność 100%', 'Tylko cel ceny'], 0, 'Bez warunku unieważnienia teza nie da się sprawdzić. Dziennik tez w Raportach to wymusza.'],
+    ['Scenariusze z prawdopodobieństwami to…', ['Kilka ścieżek z wagami, aktualizowanymi po nowych danych', 'Jedna prognoza z datą', 'Lista ulubionych monet'], 0, 'Nie trzeba zgadywać jednej przyszłości. Wystarczy wiedzieć, co zmieni wagi.'],
+  ],
+];
+const QKEY = 'cm_acad_quiz';
+function quizState(): Record<string, number> {
+  try {
+    return JSON.parse(localStorage.getItem(QKEY) || '{}') as Record<string, number>;
+  } catch {
+    return {};
+  }
+}
+
+function quizHtml(li: number): string {
+  const qs = QUIZ[li];
+  if (!qs) return '';
+  const st = quizState();
+  const good = qs.filter((q, qi) => st[`${li}.${qi}`] === q[2]).length;
+  return `<details class="rw" style="border-top:1px solid var(--d);padding:6px 0"><summary><span>${good === qs.length ? '<b class="ok">✓</b> ' : ''}Quiz: poziom ${li + 1}</span><span class="sm">${good}/${qs.length}</span></summary>
+  ${qs.map((q, qi) => {
+    const a = st[`${li}.${qi}`];
+    return `<div style="margin:8px 0"><p style="font-size:14px;margin:0 0 6px"><b>${esc(q[0])}</b></p><div style="display:grid;gap:6px">${q[1].map((_, k) => (k + li + qi) % q[1].length).map((oi) => `<button data-quiz="${li}.${qi}.${oi}" style="background:${a === oi ? 'var(--d)' : 'none'};border:1px solid ${a === oi ? (oi === q[2] ? 'var(--ok)' : 'var(--er)') : 'var(--b)'};border-radius:12px;padding:10px 12px;color:inherit;text-align:left;min-height:44px;font-size:14px">${esc(q[1][oi])}</button>`).join('')}</div>
+    ${a != null ? `<p class="sm" style="margin:4px 0 0">${a === q[2] ? '<b class="ok">Dobrze.</b> ' : '<b style="color:var(--er)">Nie tym razem.</b> '}${esc(q[3])}</p>` : ''}</div>`;
+  }).join('')}</details>`;
+}
+
 function done(): Set<string> {
   try {
     return new Set(JSON.parse(localStorage.getItem(KEY) || '[]') as string[]);
@@ -208,11 +258,28 @@ export function academyHtml(): string {
         <p class="sm"><b>Zadanie:</b> ${esc(l.task)}</p>
         <div class="pills" style="padding-bottom:4px">${l.nav ? `<button ${navAttr(l.nav)}>Pokaż w aplikacji</button>` : ''}<button data-acad="${l.id}" class="${ok ? 'on' : ''}">${ok ? 'Zrozumiane ✓' : 'Rozumiem'}</button></div></details>`;
     }).join('');
-    return `<div class="card"><div class="row"><h2>${esc(lv.title)}</h2><span class="chip ${lvDone === lv.lessons.length ? 'ok' : ''}">${lvDone}/${lv.lessons.length}</span></div><div class="sm">${esc(lv.era)}</div>${lessons}${li === LEVELS.length - 1 ? '' : ''}</div>`;
+    return `<div class="card"><div class="row"><h2>${esc(lv.title)}</h2><span class="chip ${lvDone === lv.lessons.length ? 'ok' : ''}">${lvDone}/${lv.lessons.length}</span></div><div class="sm">${esc(lv.era)}</div>${lessons}${quizHtml(li)}</div>`;
   }).join('');
 }
 
 export function bindAcademy(el: HTMLElement, rerender: () => void): void {
+  const keepOpen = (): void => {
+    const open = [...el.querySelectorAll('details[open]')].map((x) => x.querySelector('summary span')?.textContent?.replace('✓ ', ''));
+    rerender();
+    el.querySelectorAll('details').forEach((x) => {
+      const t = x.querySelector('summary span')?.textContent?.replace('✓ ', '');
+      if (open.includes(t)) x.setAttribute('open', '');
+    });
+  };
+  el.querySelectorAll<HTMLButtonElement>('[data-quiz]').forEach((b) => {
+    b.onclick = () => {
+      const [li, qi, oi] = b.dataset.quiz!.split('.').map(Number);
+      const st = quizState();
+      st[`${li}.${qi}`] = oi;
+      localStorage.setItem(QKEY, JSON.stringify(st));
+      keepOpen();
+    };
+  });
   el.querySelectorAll<HTMLButtonElement>('[data-acad]').forEach((b) => {
     b.onclick = () => {
       const d = done();

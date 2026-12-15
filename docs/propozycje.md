@@ -4,6 +4,7 @@
 
 ## Zrobione
 
+- Grudzień 2026, druga runda: powiadomienia (makro, dzień DCA, zmiana strefy ryzyka, przegrzana dźwignia), Dynamic DCA w rejestrze, BRIEF z tagami, archiwum i dziennikiem tez, Scenariusze, tryb prywatności, cykle cywilizacyjne w Mapie cykli (z listą odrzuconych), Memo dnia, panele Ryzyko 0–1 i MVRV w Chart Lab, Centrum stanu danych, zegar koniunktury USA (Sahm, wnioski, krzywa), kolejność dołków złoto → akcje → BTC, mapa cieplna ryzyka i zwrotów, quizy w Akademii.
 - Kompas (Analiza): przypływ i łódka, ryzyko płynności 0–1, ryzyko łączne (cena + MVRV Z + F&G), obserwacja dna i szczytu z potwierdzeniami, obsunięcie na tle cykli, miesiące lat midterm, Akademia (5 poziomów wg ewolucji metody Cowena). Start: skala strachu i chciwości 0–100 i 9 kafelków szybkiego podglądu. Widgety Androida (BTC Puls, Kompas cyklu, DCA dziś, Radar makro).
 - Chart Lab: własne interwały (1 s – 12 M, wykresy zakresowe 1/10/100/1000) z odświeżaniem na żywo, przycisk „Znaczniki” (czyste świece), panel „Wskaźniki” z ustawieniami (SMA, EMA, Zero Lag, Bollinger, pasma Fibonacciego, kanał regresji log., tęcza, Pi Cycle Top, FVG, wsparcia/opory, profil wolumenu, RSI, MACD/Log MACD, MFI, oscylator log. BTC, Mayer, mnożnik 200W, Stoch RSI), ikony narzędzi.
 - Wskaźnik Saz „BTC Asymmetric Tail Curvature (Cowen)” przeniesiony z Pine (model 1/2, Metcalfe, halvingi, Banana/Accumulation, wstęga trendu, sygnalizacja świetlna, prognoza 180/365 dni).
