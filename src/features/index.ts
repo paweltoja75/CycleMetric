@@ -23,6 +23,7 @@ import { mountCompass } from './compass/compassView';
 import { mountFngGauge, mountQuick } from './start/quickView';
 import { mountNotify } from './notify/notifyView';
 import { mountBrief, mountScenarios } from './brief/briefView';
+import { mountLongCycles } from './cycles/longCycles';
 import { mountLoukas } from './cycles/loukasView';
 import { findAndFlash, mountSearch } from './search/searchView';
 import type { NavTarget } from './search/searchIndex';
@@ -52,6 +53,7 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   quick: mountQuick,
   notify: mountNotify,
   brief: mountBrief,
+  longcycles: mountLongCycles,
   scenarios: mountScenarios,
 };
 
