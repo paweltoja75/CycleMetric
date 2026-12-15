@@ -75,71 +75,83 @@ export async function loadCvdd(force = false): Promise<{ pts: CvddPoint[]; error
 
 // ------------------------------------------------- darmowe źródło: CoinMetrics
 
-const CM_CACHE = 'cm_rcap_v1';
+const CM_CACHE = 'cm_rcap_v2';
 const CM_URL =
-  'https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=CapMrktCurUSD,CapMVRVCur&frequency=1d&start_time=2011-08-01&page_size=10000';
+  'https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=CapMrktCurUSD,CapMVRVCur,SplyCur&frequency=1d&start_time=2010-09-01&page_size=10000';
 const CM_CSV = 'https://raw.githubusercontent.com/coinmetrics/data/master/csv/btc.csv';
 
-/** Realized cap = kapitalizacja / MVRV (oba z darmowych danych CoinMetrics Community). */
-export function parseCoinMetrics(json: unknown): CvddPoint[] {
-  const rows = (json as { data?: Array<Record<string, string>> })?.data;
-  if (!Array.isArray(rows)) return [];
-  return rows
-    .map((r) => ({ t: Date.parse(r.time), v: Number(r.CapMrktCurUSD) / Number(r.CapMVRVCur) }))
-    .filter((p) => Number.isFinite(p.t) && Number.isFinite(p.v) && p.v > 0)
-    .sort((a, b) => a.t - b.t);
+export interface OnchainSeries {
+  /** realized cap (USD) = kapitalizacja / MVRV */
+  rcap: CvddPoint[];
+  /** realized price (USD) = realized cap / podaż */
+  rprice: CvddPoint[];
 }
 
-export function parseCoinMetricsCsv(csv: string): CvddPoint[] {
+function build(rows: Array<{ t: number; m: number; mvrv: number; s: number }>): OnchainSeries {
+  const rcap: CvddPoint[] = [];
+  const rprice: CvddPoint[] = [];
+  for (const r of rows.sort((a, b) => a.t - b.t)) {
+    const rc = r.m / r.mvrv;
+    if (!Number.isFinite(r.t) || !Number.isFinite(rc) || rc <= 0) continue;
+    rcap.push({ t: r.t, v: rc });
+    if (Number.isFinite(r.s) && r.s > 0) rprice.push({ t: r.t, v: rc / r.s });
+  }
+  return { rcap, rprice };
+}
+
+export function parseCoinMetrics(json: unknown): OnchainSeries {
+  const rows = (json as { data?: Array<Record<string, string>> })?.data;
+  if (!Array.isArray(rows)) return { rcap: [], rprice: [] };
+  return build(rows.map((r) => ({ t: Date.parse(r.time), m: Number(r.CapMrktCurUSD), mvrv: Number(r.CapMVRVCur), s: Number(r.SplyCur) })));
+}
+
+export function parseCoinMetricsCsv(csv: string): OnchainSeries {
   const lines = csv.trim().split('\n');
   const head = lines[0].split(',');
-  const it = head.indexOf('time');
-  const im = head.indexOf('CapMrktCurUSD');
-  const iv = head.indexOf('CapMVRVCur');
-  if (it < 0 || im < 0 || iv < 0) return [];
-  const out: CvddPoint[] = [];
+  const [it, im, iv, is] = ['time', 'CapMrktCurUSD', 'CapMVRVCur', 'SplyCur'].map((k) => head.indexOf(k));
+  if (it < 0 || im < 0 || iv < 0) return { rcap: [], rprice: [] };
+  const rows = [];
   for (let k = 1; k < lines.length; k++) {
     const c = lines[k].split(',');
     const t = Date.parse(`${c[it]}T00:00:00Z`);
-    const v = Number(c[im]) / Number(c[iv]);
-    if (Number.isFinite(t) && Number.isFinite(v) && v > 0 && t >= Date.UTC(2011, 7, 1)) out.push({ t, v });
+    if (t >= Date.UTC(2010, 8, 1)) rows.push({ t, m: Number(c[im]), mvrv: Number(c[iv]), s: is >= 0 ? Number(c[is]) : NaN });
   }
-  return out;
+  return build(rows);
 }
 
-/** Realized cap BTC od 2011 (CoinMetrics Community API, bez klucza; zapas: ich publiczny CSV na GitHubie). */
-export async function loadRealizedCap(): Promise<{ pts: CvddPoint[]; note: string }> {
+/** Realized cap i realized price BTC od 2010 (CoinMetrics Community API, bez klucza; zapas: ich publiczny CSV). */
+export async function loadOnchain(): Promise<OnchainSeries & { note: string }> {
   try {
     const raw = localStorage.getItem(CM_CACHE);
-    const c = raw ? (JSON.parse(raw) as { pts: CvddPoint[]; at: number; note: string }) : null;
-    if (c && Date.now() - c.at < TTL && c.pts.length) return c;
+    const c = raw ? (JSON.parse(raw) as OnchainSeries & { at: number; note: string }) : null;
+    if (c && Date.now() - c.at < TTL && c.rcap.length) return c;
   } catch {
     /* brak cache */
   }
-  let pts: CvddPoint[] = [];
+  let d: OnchainSeries = { rcap: [], rprice: [] };
   let note = '';
   try {
     const res = await fetch(CM_URL, { headers: { Accept: 'application/json' } });
-    if (res.ok) pts = parseCoinMetrics(await res.json());
+    if (res.ok) d = parseCoinMetrics(await res.json());
     note = 'CoinMetrics Community API';
   } catch {
     /* spróbuj CSV */
   }
-  if (!pts.length) {
+  if (!d.rcap.length) {
     try {
       const res = await fetch(CM_CSV);
-      if (res.ok) pts = parseCoinMetricsCsv(await res.text());
-      note = pts.length ? `CoinMetrics CSV (dane do ${new Date(pts[pts.length - 1].t).toLocaleDateString('pl-PL')})` : '';
+      if (res.ok) d = parseCoinMetricsCsv(await res.text());
+      note = d.rcap.length ? `CoinMetrics CSV (dane do ${new Date(d.rcap[d.rcap.length - 1].t).toLocaleDateString('pl-PL')})` : '';
     } catch {
       /* brak sieci */
     }
   }
-  if (pts.length) {
+  if (d.rcap.length) {
     try {
-      localStorage.setItem(CM_CACHE, JSON.stringify({ pts, at: Date.now(), note }));
+      localStorage.setItem(CM_CACHE, JSON.stringify({ ...d, at: Date.now(), note }));
     } catch {
       /* za dużo danych */
     }
   }
-  return { pts, note: pts.length ? note : 'Nie udało się pobrać realized cap z CoinMetrics.' };
+  return { ...d, note: d.rcap.length ? note : 'Nie udało się pobrać danych z CoinMetrics.' };
 }

@@ -106,11 +106,28 @@ describe('CVDD Bands (AstralVision)', () => {
 describe('CVDD z darmowego realized cap', () => {
   it('CSV CoinMetrics → realized cap, CVDD = rcap / 22 mln', async () => {
     const { parseCoinMetricsCsv } = await import('../src/core/cvddData');
-    const csv = 'time,CapMVRVCur,CapMrktCurUSD\n2026-04-06,1.5,1500000000000\n2010-01-01,1,1\n';
-    const pts = parseCoinMetricsCsv(csv);
+    const csv = 'time,CapMVRVCur,CapMrktCurUSD,SplyCur\n2026-04-06,1.5,1500000000000,20000000\n2010-01-01,1,1,1\n';
+    const d = parseCoinMetricsCsv(csv);
+    const pts = d.rcap;
     expect(pts).toEqual([{ t: Date.UTC(2026, 3, 6), v: 1e12 }]);
+    expect(d.rprice[0].v).toBe(50_000);
     const b: IBar[] = [{ t: Date.UTC(2026, 3, 7), o: 1, h: 2, l: 1, c: 1, v: 1 }];
     const out = runIndicator({ uid: 'c', id: 'cvdd', params: { glow: 0 } }, b, { barDays: 1, genesis: null, ext: { rcap: pts } })!;
     expect(out.lines.find((l) => l.name === 'CVDD')!.vals[0]).toBeCloseTo(1e12 / 22e6);
+  });
+});
+
+describe('Saz Universal Cycle Overlay + RP', () => {
+  it('liczy MA, LRP i Extension jak w Pine', () => {
+    const rp = bars.map((k) => ({ t: k.t, v: 50 }));
+    const out = runIndicator({ uid: 'u', id: 'sazcycle', params: {} }, bars, { ...ctx, ext: { rprice: rp } })!;
+    const i = 500;
+    const get = (n: string) => out.lines.find((l) => l.name === n)!.vals[i]!;
+    expect(get('Realized Price')).toBe(50);
+    expect(get('LRP (przesunięta RP)')).toBe(40);
+    expect(get('Extension RP')).toBeCloseTo(40 * Math.pow(13, -5.7559e-13 * bars[i].t + 1.515617795), 6);
+    expect(out.lines.find((l) => l.name === '200 SMA')!.width).toBe(3);
+    const off = runIndicator({ uid: 'u', id: 'sazcycle', params: { s450: 0 } }, bars, ctx)!;
+    expect(off.lines.find((l) => l.name === '450 SMA')!.hidden).toBe(true);
   });
 });

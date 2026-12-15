@@ -7,6 +7,7 @@
 - Chart Lab: własne interwały (1 s – 12 M, wykresy zakresowe 1/10/100/1000) z odświeżaniem na żywo, przycisk „Znaczniki” (czyste świece), panel „Wskaźniki” z ustawieniami (SMA, EMA, Zero Lag, Bollinger, pasma Fibonacciego, kanał regresji log., tęcza, Pi Cycle Top, FVG, wsparcia/opory, profil wolumenu, RSI, MACD/Log MACD, MFI, oscylator log. BTC, Mayer, mnożnik 200W, Stoch RSI), ikony narzędzi.
 - Wskaźnik Saz „BTC Asymmetric Tail Curvature (Cowen)” przeniesiony z Pine (model 1/2, Metcalfe, halvingi, Banana/Accumulation, wstęga trendu, sygnalizacja świetlna, prognoza 180/365 dni).
 - CVDD Bands (AstralVision, MPL-2.0): domyślnie realized cap / 22 mln z darmowego CoinMetrics Community (od 2011), opcjonalnie gotowe CVDD z Bitbo (klucz użytkownika); ustawienia wskaźników: Argumenty, Styl, Widoczność.
+- Wskaźnik Saz „Universal Cycle Overlay + Realized Price” (BMSB, SMA 50–450, RP/LRP/Extension z CoinMetrics Community).
 - Do zrobienia: kolejne wskaźniki Saz z Pine Script (po wklejeniu kodu), Order Blocks, struktura rynku (BOS/CHoCH), CBBI (przybliżenie).
 - Eksport/import JSON z podglądem i kopią awaryjną, przycisk Wstecz Androida.
 - On-chain bez klucza (MVRV Z, NUPL, cena realizowana, Puell) i automatyczne przepływy ETF (BGeometrics).

@@ -1,7 +1,7 @@
 import { ChartEngine, type Bar, type ChartMarker, type Drawing, type LayerFlags, type ToolId } from './chartEngine';
 import type { Kline } from '../../core/dataClient';
 import { INTERVALS, PAIRS, aggregate, loadInterval, loadPair, monthlyFromDaily, pairDef, quickQuote, refreshEvery, type PairId } from '../../core/pairData';
-import { getCvddKey, loadCvdd, loadRealizedCap, setCvddKey } from '../../core/cvddData';
+import { getCvddKey, loadCvdd, loadOnchain, setCvddKey } from '../../core/cvddData';
 import { EXTRAS, INDICATORS, VIS_GROUPS, defaultParams, indicatorDef, type ActiveIndicator, type IndicatorDef, type LineStyle, type ParamDef } from '../../math/indicators';
 
 /** Most między powłoką interfejsu (shell.js) a silnikiem wykresu. */
@@ -476,15 +476,19 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
   let query = '';
   let cvddMsg = '';
   const ensureExt = (force = false): void => {
-    const need = inds.filter((a) => !a.hidden && indicatorDef(a.id)?.needs === 'cvdd');
+    const need = inds.filter((a) => !a.hidden && indicatorDef(a.id)?.needs);
     if (!need.length) return;
-    if (need.some((a) => a.params.source !== 1))
-      void loadRealizedCap().then((r) => {
-        cvddMsg = `Realized cap: ${r.pts.length ? `${r.pts.length} dni, ${r.note}` : r.note}`;
-        engines.forEach((x, k) => k.startsWith('lab') && x.setExternal('rcap', r.pts));
+    if (need.some((a) => a.id !== 'cvdd' || a.params.source !== 1))
+      void loadOnchain().then((r) => {
+        cvddMsg = `Dane on-chain: ${r.rcap.length ? `${r.rcap.length} dni, ${r.note}` : r.note}`;
+        engines.forEach((x, k) => {
+          if (!k.startsWith('lab')) return;
+          x.setExternal('rcap', r.rcap);
+          x.setExternal('rprice', r.rprice);
+        });
         if (panelMode === 'ind' && editUid) showInd();
       });
-    if (need.some((a) => a.params.source === 1))
+    if (need.some((a) => a.id === 'cvdd' && a.params.source === 1))
       void loadCvdd(force).then((r) => {
         cvddMsg = r.error ?? `CVDD: ${r.pts.length} dni danych z Bitbo.`;
         engines.forEach((x, k) => k.startsWith('lab') && x.setExternal('cvdd', r.pts));
@@ -511,8 +515,8 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
     if (editTab === 'arg') {
       body =
         `<div class="sm" style="margin:6px 0">${esc(def.info)}</div>` +
-        (def.needs === 'cvdd'
-          ? `<div class="sm" style="margin:6px 0">${esc(cvddMsg)}</div>` + (p.source !== 1 ? '' : `<div style="margin:6px 0;padding:8px;border:1px dashed var(--b);border-radius:8px"><div class="sm" style="margin-bottom:6px">Klucz API Bitbo (zostaje tylko w telefonie)${getCvddKey() ? ': zapisany' : ''}. Dane tylko dla BTC/USD.</div><div style="display:flex;gap:6px"><input type="password" class="cl-cvddkey" placeholder="${getCvddKey() ? '••••••••' : 'Wklej klucz'}" autocomplete="off" style="flex:1;${inputCss}"><button class="chip cl-cvddsave" style="min-height:36px">Zapisz</button></div></div>`)
+        (def.needs
+          ? `<div class="sm" style="margin:6px 0">${esc(cvddMsg)}</div>` + (def.needs !== 'cvdd' || p.source !== 1 ? '' : `<div style="margin:6px 0;padding:8px;border:1px dashed var(--b);border-radius:8px"><div class="sm" style="margin-bottom:6px">Klucz API Bitbo (zostaje tylko w telefonie)${getCvddKey() ? ': zapisany' : ''}. Dane tylko dla BTC/USD.</div><div style="display:flex;gap:6px"><input type="password" class="cl-cvddkey" placeholder="${getCvddKey() ? '••••••••' : 'Wklej klucz'}" autocomplete="off" style="flex:1;${inputCss}"><button class="chip cl-cvddsave" style="min-height:36px">Zapisz</button></div></div>`)
           : '') +
         def.params
           .map((x) => {

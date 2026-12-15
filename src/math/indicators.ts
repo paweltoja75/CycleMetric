@@ -91,7 +91,7 @@ export interface IndCtx {
   ext?: Record<string, Array<{ t: number; v: number }>>;
 }
 
-import { CVDD_THEMES, cvddBands } from './cvddBands';
+import { CVDD_THEMES, alignSeries, cvddBands } from './cvddBands';
 
 const DAY = 86_400_000;
 
@@ -307,6 +307,49 @@ function sazCowen(b: IBar[], p: Record<string, number>): IndOut {
   return out;
 }
 
+function sazCycle(b: IBar[], p: Record<string, number>, ctx: IndCtx): IndOut {
+  const srcF = [(k: IBar) => k.c, (k: IBar) => k.o, (k: IBar) => k.h, (k: IBar) => k.l, (k: IBar) => (k.h + k.l) / 2, (k: IBar) => (k.h + k.l + k.c) / 3, (k: IBar) => (k.o + k.h + k.l + k.c) / 4][p.src] ?? ((k: IBar) => k.c);
+  const src = b.map(srcF);
+  const lines: IndLine[] = [
+    { name: `BMSB ${p.l20} SMA`, color: '#4caf50', vals: sma(src, p.l20), width: 1, hidden: !p.bmsb },
+    { name: `BMSB ${p.l21} EMA`, color: '#2962ff', vals: ema(src, p.l21), width: 1, hidden: !p.bmsb },
+  ];
+  const ma: Array<[number, string, number]> = [
+    [50, '#f23645', 2],
+    [100, '#ff9800', 2],
+    [200, '#ffffff', 3],
+    [300, '#9c27b0', 2],
+    [350, '#e040fb', 2],
+    [400, '#089981', 2],
+    [450, '#880e4f', 2],
+  ];
+  for (const [n, col, w] of ma) lines.push({ name: `${p[`l${n}`]} SMA`, color: col, vals: sma(src, p[`l${n}`]), width: w, hidden: !p[`s${n}`] });
+  const out: IndOut = { lines };
+  const rp = ctx.ext?.rprice;
+  if (!rp?.length) {
+    const last = b.length - 1;
+    if (last >= 0) out.labels = [{ i: last, y: b[last].c, text: 'Realized price: ładowanie (tylko BTC/USD)…', color: '#475569' }];
+    return out;
+  }
+  const valid = (i: number) => b[i].t > Date.UTC(2010, 8, 6);
+  const r = alignSeries(b, rp).map((v, i) => (v != null && valid(i) ? v : null));
+  const lrp = r.map((v) => (v == null ? null : (v * p.shift) / 100));
+  const ext = lrp.map((v, i) => (v == null ? null : v * Math.pow(13, -5.7559e-13 * (p.slope / 100) * b[i].t + 1.515617795 * (p.intercept / 100))));
+  const outline = p.outline === 1;
+  lines.push(
+    { name: 'LRP – kontur', color: '#000000', vals: lrp, width: 4, hidden: !(outline && p.lrp) },
+    { name: 'LRP (przesunięta RP)', color: '#4920ff', vals: lrp, width: 2, hidden: !p.lrp },
+    { name: 'Extension – kontur', color: '#000000', vals: ext, width: 4, hidden: !(outline && p.ext) },
+    { name: 'Extension RP', color: '#c727e3', vals: ext, width: 2, hidden: !p.ext },
+    { name: 'RP – kontur', color: '#000000', vals: r, width: 4, hidden: !(outline && p.rp) },
+    { name: 'Realized Price', color: '#27e3c0', vals: r, width: 2, hidden: !p.rp },
+  );
+  out.bg = b.map((k, i) =>
+    p.hlUp && ext[i] != null && k.h >= (ext[i] as number) ? 'rgba(136,14,79,.55)' : p.hlDn && lrp[i] != null && k.l <= (lrp[i] as number) ? 'rgba(45,255,52,.2)' : null,
+  );
+  return out;
+}
+
 const P = (key: string, label: string, def: number, min: number, max: number, step = 1): ParamDef => ({ key, label, def, min, max, step });
 const B = (key: string, label: string, def: boolean): ParamDef => ({ key, label, def: def ? 1 : 0, min: 0, max: 1, step: 1, type: 'bool' });
 const S = (key: string, label: string, def: number, options: Array<[number, string]>): ParamDef => ({
@@ -499,6 +542,27 @@ export const INDICATORS: IndicatorDef[] = [
     ],
     info: 'CVDD z pasmami AstralVision (MPL-2.0). Historycznie dna cykli BTC wypadały przy linii CVDD, a szczyty przy górnym paśmie. Domyślnie: wzór z kodu (realized cap − wolumen) / 22 mln, z realized cap z darmowego CoinMetrics. Wolumen on-chain (Glassnode) jest płatny, więc nie jest odejmowany; to zawyża linię o kilka procent. Opcjonalnie: gotowe CVDD z Bitbo (klucz). Tło: czerwone, gdy max świecy ≥ górne pasmo, zielone, gdy min ≤ CVDD.',
     compute: (b, p, ctx) => cvddBands(b, p, ctx.ext),
+  },
+  {
+    id: 'sazcycle', name: 'Saz Universal Cycle Overlay + Realized Price', kind: 'overlay', color: '#27e3c0', needs: 'onchain',
+    params: [
+      S('src', 'Źródło ceny', 0, [[0, 'Zamknięcie'], [1, 'Otwarcie'], [2, 'Maksimum'], [3, 'Minimum'], [4, 'HL2'], [5, 'HLC3'], [6, 'OHLC4']]),
+      B('bmsb', 'Pokaż wstęgę BMSB', true),
+      P('l20', 'BMSB: długość SMA', 20, 2, 500),
+      P('l21', 'BMSB: długość EMA', 21, 2, 500),
+      ...[50, 100, 200, 300, 350, 400, 450].flatMap((n) => [B(`s${n}`, `Pokaż ${n} SMA`, true), P(`l${n}`, `Długość ${n} SMA`, n, 2, 2000)]),
+      P('slope', 'RP: nachylenie rozszerzenia górnego (%)', 100, 10, 300, 0.1),
+      P('intercept', 'RP: wyraz wolny rozszerzenia górnego (%)', 100, 10, 300, 0.1),
+      P('shift', 'RP: przesunięcie dolne LRP (%)', 80, 10, 200, 0.1),
+      B('lrp', 'Pokaż LRP', true),
+      B('ext', 'Pokaż Extension', true),
+      B('rp', 'Pokaż RP', true),
+      B('outline', 'Kontur (tło) linii RP', true),
+      B('hlUp', 'Podświetlenie góry (max ≥ Extension)', true),
+      B('hlDn', 'Podświetlenie dołu (min ≤ LRP)', true),
+    ],
+    info: 'Twój wskaźnik z TradingView: wstęga BMSB, SMA 50–450 w kolorach Cowena oraz realized price z pasmami (LRP = RP × przesunięcie, Extension = LRP × 13^(…)). Realized price = realized cap / podaż z darmowego CoinMetrics Community (od 2010), tylko dla BTC/USD. Kolory i grubości ustawisz w zakładce Styl.',
+    compute: (b, p, ctx) => sazCycle(b, p, ctx),
   },
   // ---------------------------------------------------------------- panele
   {
