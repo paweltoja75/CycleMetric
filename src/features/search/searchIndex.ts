@@ -75,6 +75,7 @@ export const STATIC_INDEX: SearchEntry[] = [
   { title: 'Kompas: przypływ i łódka', where: 'Analiza · Kompas', kw: 'kompas cowen płynność ryzyko łączne przypływ łódka', nav: { page: 'analiza', an: 'kompas' } },
   { title: 'Obserwacja dna i szczytu', where: 'Analiza · Kompas', kw: 'dno szczyt checklista potwierdzenie 50w', nav: { page: 'analiza', an: 'kompas' } },
   { title: 'Akademia (nauka etapami)', where: 'Analiza · Kompas', kw: 'akademia nauka lekcje cowen', nav: { page: 'analiza', an: 'kompas' } },
+  { title: 'Powiadomienia', where: 'Więcej', kw: 'powiadomienia alert przypomnienie cpi fomc dca strefa', nav: { page: 'wiecej', find: 'Powiadomienia' } },
   // Raporty
   { title: 'Notatki (BRIEF)', where: 'Raporty', kw: 'notatki brief dziennik migawka teza', nav: { page: 'raporty', rp: 0 } },
   { title: 'Markery na wykresie', where: 'Raporty', kw: 'markery halving szczyt dno wybory etf covid ftx zdarzenia', nav: { page: 'raporty', rp: 1 } },

@@ -21,6 +21,7 @@ import { mountFng } from './sentiment/fngView';
 import { mountLedger } from './portfolio/ledgerView';
 import { mountCompass } from './compass/compassView';
 import { mountFngGauge, mountQuick } from './start/quickView';
+import { mountNotify } from './notify/notifyView';
 import { mountLoukas } from './cycles/loukasView';
 import { findAndFlash, mountSearch } from './search/searchView';
 import type { NavTarget } from './search/searchIndex';
@@ -48,6 +49,7 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   compass: mountCompass,
   'fng-gauge': mountFngGauge,
   quick: mountQuick,
+  notify: mountNotify,
 };
 
 export function mountFeatures(root: ParentNode = document): void {

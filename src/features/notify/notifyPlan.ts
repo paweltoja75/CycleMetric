@@ -1,0 +1,94 @@
+/**
+ * Plan powiadomień lokalnych (bez DOM i bez Capacitora, żeby dało się go testować).
+ * Wydarzenia makro: przypomnienie `leadMin` minut przed publikacją. Dzień DCA: co tydzień.
+ * Zmiana strefy ryzyka: sprawdzana przy każdym odświeżeniu danych w aplikacji.
+ */
+import type { EventKind } from '../../data/macroSchedule';
+
+export interface NotifySettings {
+  macro: boolean;
+  kinds: EventKind[];
+  leadMin: number;
+  dca: boolean;
+  /** 1 = niedziela … 7 = sobota (jak w Capacitor LocalNotifications). */
+  dcaWeekday: number;
+  dcaHour: number;
+  zone: boolean;
+}
+
+export const DEFAULT_NOTIFY: NotifySettings = {
+  macro: true,
+  kinds: ['fomc', 'cpi', 'nfp', 'pce'],
+  leadMin: 60,
+  dca: false,
+  dcaWeekday: 2,
+  dcaHour: 9,
+  zone: true,
+};
+
+export interface PlannedNote {
+  id: number;
+  title: string;
+  body: string;
+  at?: number;
+  weekly?: { weekday: number; hour: number; minute: number };
+}
+
+export const MACRO_ID0 = 1000;
+export const DCA_ID = 2000;
+export const ZONE_ID = 3000;
+
+export interface EventLite { kind: EventKind; t: number; title: string; short: string }
+
+export function planMacro(events: EventLite[], s: NotifySettings, now = Date.now(), horizonDays = 45, max = 40): PlannedNote[] {
+  if (!s.macro) return [];
+  const out: PlannedNote[] = [];
+  for (const e of events) {
+    const at = e.t - s.leadMin * 60_000;
+    if (at <= now + 30_000 || e.t > now + horizonDays * 86_400_000 || !s.kinds.includes(e.kind)) continue;
+    const time = new Date(e.t).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+    out.push({
+      id: MACRO_ID0 + out.length,
+      title: `${e.short} za ${s.leadMin >= 60 ? Math.round(s.leadMin / 60) + ' godz.' : s.leadMin + ' min'}`,
+      body: `${e.title} o ${time}. Zmienność BTC często rośnie wokół publikacji.`,
+      at,
+    });
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+export function planDca(s: NotifySettings, base: number, mult: string): PlannedNote[] {
+  if (!s.dca) return [];
+  return [{
+    id: DCA_ID,
+    title: 'Dzień DCA',
+    body: `Sprawdź sugestię Dynamic DCA (kwota bazowa ${base} USD${mult ? `, ostatnio ${mult}` : ''}).`,
+    weekly: { weekday: s.dcaWeekday, hour: s.dcaHour, minute: 0 },
+  }];
+}
+
+/** Strefy ryzyka jak w aplikacji: 0–0,2 / 0,2–0,4 / 0,4–0,6 / 0,6–0,8 / 0,8–1. */
+export const ZONES = ['głęboka akumulacja', 'akumulacja', 'neutralnie', 'podwyższone', 'wysokie'];
+export const zoneOf = (r: number): number => Math.max(0, Math.min(4, Math.floor(r / 0.2)));
+
+/**
+ * Czy wysłać powiadomienie o zmianie strefy. Bufor 0,02 chroni przed skakaniem na granicy.
+ * Zwraca nową strefę do zapamiętania albo null, gdy nic się nie zmieniło.
+ */
+export function zoneChange(prev: number | null, risk: number): { zone: number; note: PlannedNote | null } | null {
+  const z = zoneOf(risk);
+  if (prev == null) return { zone: z, note: null };
+  if (z === prev) return null;
+  const edge = z > prev ? z * 0.2 : (z + 1) * 0.2;
+  if (Math.abs(risk - edge) < 0.02) return null;
+  return {
+    zone: z,
+    note: {
+      id: ZONE_ID,
+      title: `Ryzyko: ${ZONES[z]}`,
+      body: `Ryzyko BTC przeszło ze strefy „${ZONES[prev]}” do „${ZONES[z]}” (${risk.toFixed(2).replace('.', ',')}).`,
+      at: Date.now() + 2000,
+    },
+  };
+}
