@@ -19,6 +19,8 @@ import { mountRiskHistory } from './risk/riskHistoryView';
 import { mountLeverage } from './sentiment/leverageView';
 import { mountFng } from './sentiment/fngView';
 import { mountLedger } from './portfolio/ledgerView';
+import { mountCompass } from './compass/compassView';
+import { mountFngGauge, mountQuick } from './start/quickView';
 import { mountLoukas } from './cycles/loukasView';
 import { findAndFlash, mountSearch } from './search/searchView';
 import type { NavTarget } from './search/searchIndex';
@@ -43,6 +45,9 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   fng: mountFng,
   ledger: mountLedger,
   loukas: mountLoukas,
+  compass: mountCompass,
+  'fng-gauge': mountFngGauge,
+  quick: mountQuick,
 };
 
 export function mountFeatures(root: ParentNode = document): void {

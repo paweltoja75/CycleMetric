@@ -2,7 +2,7 @@
 
 export interface NavTarget {
   page: 'start' | 'analiza' | 'raporty' | 'wiecej';
-  an?: 'terminal' | 'chart' | 'risk' | 'macro';
+  an?: 'terminal' | 'kompas' | 'chart' | 'risk' | 'macro';
   rk?: number;
   mc?: number;
   mf?: number;
@@ -72,6 +72,9 @@ export const STATIC_INDEX: SearchEntry[] = [
   { title: 'Merrill Lynch Investment Clock', where: 'Analiza · Macro · Mapa cykli', kw: 'investment clock merrill zegar inwestycyjny', nav: CY('Merrill', 3) },
   { title: 'Cykl kredytowy i upadłości', where: 'Analiza · Macro · Mapa cykli', kw: 'kredyt spready upadłości ccc', nav: CY('Kredytowy', 4) },
   { title: 'Złoto i srebro', where: 'Analiza · Macro · Mapa cykli', kw: 'złoto srebro xau gold', nav: CY('Złoto', 1) },
+  { title: 'Kompas: przypływ i łódka', where: 'Analiza · Kompas', kw: 'kompas cowen płynność ryzyko łączne przypływ łódka', nav: { page: 'analiza', an: 'kompas' } },
+  { title: 'Obserwacja dna i szczytu', where: 'Analiza · Kompas', kw: 'dno szczyt checklista potwierdzenie 50w', nav: { page: 'analiza', an: 'kompas' } },
+  { title: 'Akademia (nauka etapami)', where: 'Analiza · Kompas', kw: 'akademia nauka lekcje cowen', nav: { page: 'analiza', an: 'kompas' } },
   // Raporty
   { title: 'Notatki (BRIEF)', where: 'Raporty', kw: 'notatki brief dziennik migawka teza', nav: { page: 'raporty', rp: 0 } },
   { title: 'Markery na wykresie', where: 'Raporty', kw: 'markery halving szczyt dno wybory etf covid ftx zdarzenia', nav: { page: 'raporty', rp: 1 } },

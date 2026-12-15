@@ -1,0 +1,264 @@
+import { valueAt, type Point } from './stats';
+
+/**
+ * Kompas: spina ryzyko ceny, on-chain, nastroje i płynność w jeden obraz
+ * (wzorowane na tym, jak pracuje Benjamin Cowen od 2022 r.: „przypływ” makro + „łódka” BTC).
+ * Wszystkie wagi i progi są jawne i liczone z darmowych danych. Formuł Cowena nie znamy,
+ * więc to własne, przejrzyste odpowiedniki, a nie kopie.
+ */
+
+const DAY = 86_400_000;
+
+export const clamp01 = (v: number): number => Math.max(0, Math.min(1, v));
+
+/** Jaka część obserwacji z ostatnich `years` lat była ≤ wartości (0–1). */
+export function percentileRank(series: Point[], value: number, years = 10, now = Date.now()): number | null {
+  const from = now - years * 365.25 * DAY;
+  let n = 0;
+  let le = 0;
+  for (const [t, v] of series) {
+    if (t < from || t > now || !Number.isFinite(v)) continue;
+    n++;
+    if (v <= value) le++;
+  }
+  return n >= 20 ? le / n : null;
+}
+
+/** Zmiana r/r (wartość − wartość sprzed roku) w każdym punkcie. */
+export function yoyDiff(series: Point[]): Point[] {
+  const out: Point[] = [];
+  for (const [t, v] of series) {
+    const prev = valueAt(series, t - 365 * DAY);
+    if (prev == null || series[0][0] > t - 360 * DAY) continue;
+    out.push([t, v - prev]);
+  }
+  return out;
+}
+
+export interface RiskPart {
+  id: string;
+  name: string;
+  /** 0 = sprzyja ryzyku (luźno / tanio), 1 = przeszkadza (ciasno / drogo). */
+  risk: number | null;
+  value: string;
+  note: string;
+}
+
+export interface LiquidityInput {
+  dxy: Point[];
+  net: Point[]; // płynność netto (mld USD)
+  hy: Point[]; // spread HY (pp)
+  y10: Point[]; // rentowność 10Y (%)
+}
+
+const lastPt = (p: Point[]): Point | null => (p.length ? p[p.length - 1] : null);
+const f = (v: number, d = 2) => v.toLocaleString('pl-PL', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+/**
+ * Ryzyko płynności 0–1: wyżej = ciaśniejsze warunki finansowe.
+ * Składniki (każdy jako percentyl z 10 lat): dolar, zmiana r/r płynności netto (odwrócona),
+ * spread obligacji HY, rentowność 10Y. Wynik = średnia dostępnych składników.
+ */
+export function liquidityRisk(inp: LiquidityInput, now = Date.now()): { total: number | null; parts: RiskPart[] } {
+  const parts: RiskPart[] = [];
+  const d = lastPt(inp.dxy);
+  parts.push({
+    id: 'dxy', name: 'Dolar (szeroki indeks)', risk: d ? percentileRank(inp.dxy, d[1], 10, now) : null,
+    value: d ? f(d[1], 1) : '—', note: 'Silny dolar zaciska płynność na świecie.',
+  });
+  const ny = yoyDiff(inp.net);
+  const n = lastPt(ny);
+  const nr = n ? percentileRank(ny, n[1], 10, now) : null;
+  parts.push({
+    id: 'net', name: 'Płynność netto Fed, zmiana r/r', risk: nr == null ? null : 1 - nr,
+    value: n ? (n[1] >= 0 ? '+' : '') + f(n[1], 0) + ' mld' : '—', note: 'Bilans Fed − TGA − reverse repo. Spadek = mniej pieniądza w systemie.',
+  });
+  const h = lastPt(inp.hy);
+  parts.push({
+    id: 'hy', name: 'Spread obligacji HY', risk: h ? percentileRank(inp.hy, h[1], 10, now) : null,
+    value: h ? f(h[1]) + ' pp' : '—', note: 'Wyższy spread = stres kredytowy.',
+  });
+  const y = lastPt(inp.y10);
+  parts.push({
+    id: 'y10', name: 'Rentowność 10Y', risk: y ? percentileRank(inp.y10, y[1], 10, now) : null,
+    value: y ? f(y[1]) + '%' : '—', note: '„Obligacje to grawitacja”: wyższa rentowność ciąży aktywom długiego trwania, jak BTC.',
+  });
+  const ok = parts.map((p) => p.risk).filter((v): v is number => v != null);
+  return { total: ok.length >= 2 ? ok.reduce((a, b) => a + b, 0) / ok.length : null, parts };
+}
+
+/** MVRV Z → 0–1 (−0,5 i niżej = 0, 7 i wyżej = 1). */
+export const mvrvRisk = (z: number): number => clamp01((z + 0.5) / 7.5);
+
+/**
+ * Ryzyko łączne: średnia ryzyka ceny (model w aplikacji), on-chain (MVRV Z) i nastrojów (Fear & Greed).
+ * Brakujący składnik jest pomijany, potrzeba co najmniej dwóch.
+ */
+export function summaryRisk(price?: number | null, mvrvZ?: number | null, fng?: number | null): { total: number | null; parts: RiskPart[] } {
+  const parts: RiskPart[] = [
+    { id: 'price', name: 'Ryzyko ceny', risk: price == null ? null : clamp01(price), value: price == null ? '—' : f(price), note: 'Położenie ceny w modelu potęgowym, czas i zmienność.' },
+    { id: 'chain', name: 'Ryzyko on-chain (MVRV Z)', risk: mvrvZ == null ? null : mvrvRisk(mvrvZ), value: mvrvZ == null ? '—' : f(mvrvZ), note: 'Jak daleko wycena odjechała od średniego kosztu monet.' },
+    { id: 'social', name: 'Ryzyko nastrojów (F&G)', risk: fng == null ? null : clamp01(fng / 100), value: fng == null ? '—' : String(Math.round(fng)), note: 'Strach = niskie ryzyko, chciwość = wysokie.' },
+  ];
+  const ok = parts.map((p) => p.risk).filter((v): v is number => v != null);
+  return { total: ok.length >= 2 ? ok.reduce((a, b) => a + b, 0) / ok.length : null, parts };
+}
+
+/** Ile ostatnich zamkniętych tygodni z rzędu zamknęło się nad SMA z `n` tygodni (ujemne = pod). */
+export function weeklyStreak(weeklyCloses: number[], n = 50): number | null {
+  if (weeklyCloses.length < n + 1) return null;
+  let streak = 0;
+  let sign = 0;
+  for (let i = weeklyCloses.length - 1; i >= n - 1; i--) {
+    let s = 0;
+    for (let j = i - n + 1; j <= i; j++) s += weeklyCloses[j];
+    const above = weeklyCloses[i] > s / n ? 1 : -1;
+    if (sign === 0) sign = above;
+    if (above !== sign) break;
+    streak++;
+  }
+  return streak * sign;
+}
+
+/** Krzywa obsunięcia od szczytu: [dzień od szczytu, % od szczytu]. */
+export function drawdownPath(closes: Point[], topT: number, topP: number, maxDays = 800): Point[] {
+  const out: Point[] = [];
+  for (const [t, p] of closes) {
+    const d = Math.round((t - topT) / DAY);
+    if (d < 0 || d > maxDays) continue;
+    out.push([d, (p / topP - 1) * 100]);
+  }
+  return out;
+}
+
+/** Rok wyborów połówkowych w USA (2014, 2018, 2022, 2026, …). */
+export const isMidterm = (year: number): boolean => year % 4 === 2;
+
+/** Zwroty miesięczne BTC (%) w latach midterm: { rok: [12 wartości | null] }. */
+export function midtermMonths(closes: Point[]): Record<number, Array<number | null>> {
+  const lastOf = new Map<string, number>();
+  for (const [t, p] of closes) {
+    const d = new Date(t);
+    lastOf.set(`${d.getUTCFullYear()}-${d.getUTCMonth()}`, p);
+  }
+  const out: Record<number, Array<number | null>> = {};
+  const years = new Set<number>();
+  for (const k of lastOf.keys()) years.add(Number(k.split('-')[0]));
+  for (const y of years) {
+    if (!isMidterm(y)) continue;
+    out[y] = Array.from({ length: 12 }, (_, m) => {
+      const cur = lastOf.get(`${y}-${m}`);
+      const prev = lastOf.get(m === 0 ? `${y - 1}-11` : `${y}-${m - 1}`);
+      return cur != null && prev != null ? (cur / prev - 1) * 100 : null;
+    });
+  }
+  return out;
+}
+
+export interface CheckItem {
+  label: string;
+  /** true = spełniony, false = nie, null = brak danych. */
+  ok: boolean | null;
+  detail: string;
+}
+
+export interface WatchInput {
+  now: number;
+  price?: number | null;
+  priceRisk?: number | null;
+  mvrvZ?: number | null;
+  nupl?: number | null;
+  realized?: number | null;
+  fng?: number | null;
+  summary?: number | null;
+  liquidity?: number | null;
+  liquidity3mAgo?: number | null;
+  /** dni od szczytu cyklu oraz okno dna z poprzednich cykli */
+  daysFromTop?: number | null;
+  bottomWindow?: [number, number] | null;
+  /** dni od dna cyklu oraz historyczny czas dno → szczyt */
+  daysFromLow?: number | null;
+  lowToTop?: [number, number] | null;
+  streak50w?: number | null;
+  streakBmsb?: number | null;
+}
+
+const yes = (c: boolean | null | undefined): boolean | null => (c == null ? null : c);
+const n2 = (v: number | null | undefined, d = 2) => (v == null ? '—' : f(v, d));
+
+/** Lista obserwacji dna (warunki z procedury Cowena, liczone z danych). */
+export function bottomWatch(i: WatchInput): { items: CheckItem[]; confirm: CheckItem; met: number; known: number } {
+  const d = new Date(i.now);
+  const y = d.getUTCFullYear();
+  const m = d.getUTCMonth();
+  const season = (isMidterm(y) && m >= 8) || (isMidterm(y - 1) && m <= 2);
+  const items: CheckItem[] = [
+    { label: 'Ryzyko łączne poniżej 0,2', ok: i.summary == null ? null : i.summary < 0.2, detail: `teraz ${n2(i.summary)} · co ok. 4 lata reset poniżej 0,2` },
+    { label: 'Ryzyko ceny poniżej 0,3', ok: i.priceRisk == null ? null : i.priceRisk < 0.3, detail: `teraz ${n2(i.priceRisk)}` },
+    { label: 'MVRV Z poniżej 0 (cena pod realizowaną)', ok: i.mvrvZ == null ? null : i.mvrvZ < 0, detail: `MVRV Z ${n2(i.mvrvZ)}${i.realized && i.price ? ` · cena realizowana ${Math.round(i.realized).toLocaleString('pl-PL')} USD` : ''}` },
+    { label: 'NUPL poniżej 0 (więcej monet na stracie)', ok: i.nupl == null ? null : i.nupl < 0, detail: `NUPL ${n2(i.nupl, 3)} · przybliżenie „podaż w stracie > w zysku”` },
+    { label: 'Skrajny strach (F&G poniżej 25)', ok: i.fng == null ? null : i.fng < 25, detail: `F&G ${i.fng == null ? '—' : Math.round(i.fng)}` },
+    {
+      label: 'W historycznym oknie dna od szczytu',
+      ok: i.daysFromTop == null || !i.bottomWindow ? null : i.daysFromTop >= i.bottomWindow[0] - 30 && i.daysFromTop <= i.bottomWindow[1] + 30,
+      detail: i.daysFromTop == null || !i.bottomWindow ? 'brak danych' : `dzień ${i.daysFromTop} od szczytu · poprzednie dna: ${i.bottomWindow[0]}–${i.bottomWindow[1]} dni (±30)`,
+    },
+    { label: 'Pora roku: IV kw. roku midterm albo I kw. po nim', ok: season, detail: 'dna BTC wypadały zwykle w IV kw. lat 2014, 2018, 2022' },
+    {
+      label: 'Płynność się poluzowuje (ryzyko płynności niższe niż 3 mies. temu)',
+      ok: i.liquidity == null || i.liquidity3mAgo == null ? null : i.liquidity < i.liquidity3mAgo - 0.02,
+      detail: `teraz ${n2(i.liquidity)} · 3 mies. temu ${n2(i.liquidity3mAgo)}`,
+    },
+  ];
+  const confirm: CheckItem = {
+    label: 'Potwierdzenie: 2 tygodniowe zamknięcia z rzędu nad 50W SMA',
+    ok: yes(i.streak50w == null ? null : i.streak50w >= 2),
+    detail: i.streak50w == null ? 'brak danych' : i.streak50w > 0 ? `${i.streak50w} tyg. z rzędu nad 50W SMA` : `${-i.streak50w} tyg. z rzędu pod 50W SMA`,
+  };
+  const known = items.filter((x) => x.ok != null).length;
+  return { items, confirm, met: items.filter((x) => x.ok).length, known };
+}
+
+/** Lista obserwacji szczytu. */
+export function topWatch(i: WatchInput): { items: CheckItem[]; confirm: CheckItem; met: number; known: number } {
+  const d = new Date(i.now);
+  const y = d.getUTCFullYear();
+  const m = d.getUTCMonth();
+  const postElection = y % 4 === 1; // 2017, 2021, 2025, 2029
+  const items: CheckItem[] = [
+    { label: 'Ryzyko łączne powyżej 0,8', ok: i.summary == null ? null : i.summary > 0.8, detail: `teraz ${n2(i.summary)}` },
+    { label: 'Ryzyko ceny powyżej 0,8', ok: i.priceRisk == null ? null : i.priceRisk > 0.8, detail: `teraz ${n2(i.priceRisk)}` },
+    { label: 'MVRV Z powyżej 5', ok: i.mvrvZ == null ? null : i.mvrvZ > 5, detail: `MVRV Z ${n2(i.mvrvZ)} · szczyty kolejnych cykli były coraz niższe` },
+    { label: 'NUPL powyżej 0,6 (wiara/euforia)', ok: i.nupl == null ? null : i.nupl > 0.6, detail: `NUPL ${n2(i.nupl, 3)}` },
+    { label: 'Skrajna chciwość (F&G powyżej 80)', ok: i.fng == null ? null : i.fng > 80, detail: `F&G ${i.fng == null ? '—' : Math.round(i.fng)}` },
+    {
+      label: 'Czas od dna jak w poprzednich cyklach',
+      ok: i.daysFromLow == null || !i.lowToTop ? null : i.daysFromLow >= i.lowToTop[0] - 60,
+      detail: i.daysFromLow == null || !i.lowToTop ? 'brak danych' : `dzień ${i.daysFromLow} od dna · poprzednio dno → szczyt: ${i.lowToTop[0]}–${i.lowToTop[1]} dni`,
+    },
+    { label: 'Pora roku: IV kw. roku po wyborach prezydenckich', ok: postElection && m >= 8, detail: 'szczyty: XII 2017, XI 2021, X 2025' },
+    {
+      label: 'Płynność się zacieśnia (ryzyko płynności wyższe niż 3 mies. temu)',
+      ok: i.liquidity == null || i.liquidity3mAgo == null ? null : i.liquidity > i.liquidity3mAgo + 0.02,
+      detail: `teraz ${n2(i.liquidity)} · 3 mies. temu ${n2(i.liquidity3mAgo)}`,
+    },
+  ];
+  const confirm: CheckItem = {
+    label: 'Potwierdzenie: 2 tygodniowe zamknięcia z rzędu pod wstęgą BMSB',
+    ok: i.streakBmsb == null ? null : i.streakBmsb <= -2,
+    detail: i.streakBmsb == null ? 'brak danych' : i.streakBmsb > 0 ? `${i.streakBmsb} tyg. z rzędu nad 20W SMA` : `${-i.streakBmsb} tyg. z rzędu pod 20W SMA`,
+  };
+  const known = items.filter((x) => x.ok != null).length;
+  return { items, confirm, met: items.filter((x) => x.ok).length, known };
+}
+
+/** Werdykt „przypływ i łódka” w czterech ćwiartkach. */
+export function tideBoat(liq: number | null, sum: number | null): { title: string; text: string; cls: string } | null {
+  if (liq == null || sum == null) return null;
+  const tideOk = liq < 0.5;
+  const cheap = sum < 0.5;
+  if (tideOk && cheap) return { title: 'Przypływ sprzyja, BTC tani', text: 'Najlepsza ćwiartka dla regularnego kupowania. Historycznie tu zaczynały się hossy.', cls: 'ok' };
+  if (!tideOk && cheap) return { title: 'Przypływ przeciw, BTC tani', text: 'Akumulacja cierpliwa: kupuj w strefie i małymi krokami, bo ciasne warunki mogą przeciągać dno w czasie.', cls: 'ok' };
+  if (tideOk && !cheap) return { title: 'Przypływ sprzyja, BTC drogi', text: 'Hossa może trwać, ale nagroda za ryzyko maleje. Trzymaj plan sprzedaży w krokach.', cls: 'wa' };
+  return { title: 'Przypływ przeciw, BTC drogi', text: 'Najgorsza ćwiartka: drogo i ciasno. Historycznie czas na realizację zysków i gotówkę.', cls: 'er' };
+}

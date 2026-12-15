@@ -4,6 +4,7 @@
 
 ## Zrobione
 
+- Kompas (Analiza): przypływ i łódka, ryzyko płynności 0–1, ryzyko łączne (cena + MVRV Z + F&G), obserwacja dna i szczytu z potwierdzeniami, obsunięcie na tle cykli, miesiące lat midterm, Akademia (5 poziomów wg ewolucji metody Cowena). Start: skala strachu i chciwości 0–100 i 9 kafelków szybkiego podglądu. Widgety Androida (BTC Puls, Kompas cyklu, DCA dziś, Radar makro).
 - Chart Lab: własne interwały (1 s – 12 M, wykresy zakresowe 1/10/100/1000) z odświeżaniem na żywo, przycisk „Znaczniki” (czyste świece), panel „Wskaźniki” z ustawieniami (SMA, EMA, Zero Lag, Bollinger, pasma Fibonacciego, kanał regresji log., tęcza, Pi Cycle Top, FVG, wsparcia/opory, profil wolumenu, RSI, MACD/Log MACD, MFI, oscylator log. BTC, Mayer, mnożnik 200W, Stoch RSI), ikony narzędzi.
 - Wskaźnik Saz „BTC Asymmetric Tail Curvature (Cowen)” przeniesiony z Pine (model 1/2, Metcalfe, halvingi, Banana/Accumulation, wstęga trendu, sygnalizacja świetlna, prognoza 180/365 dni).
 - CVDD Bands (AstralVision, MPL-2.0): domyślnie realized cap / 22 mln z darmowego CoinMetrics Community (od 2011), opcjonalnie gotowe CVDD z Bitbo (klucz użytkownika); ustawienia wskaźników: Argumenty, Styl, Widoczność.

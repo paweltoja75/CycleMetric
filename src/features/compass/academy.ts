@@ -1,0 +1,233 @@
+import { getData } from '../../core/store';
+import type { Point } from '../../math/stats';
+import { esc, fx, navAttr, sgn } from '../ui';
+
+/**
+ * Akademia: nauka etapami, w kolejności, w jakiej rozwijała się metoda Benjamina Cowena
+ * (cena → ryzyko i proces → on-chain → przypływ makro → scenariusze i dyscyplina).
+ * Każda lekcja ma „teraz w danych”, czyli żywy odczyt, i przycisk do ekranu, na którym to widać.
+ * Teksty są własnym opracowaniem po polsku, nie cytatami.
+ */
+
+interface Lesson {
+  id: string;
+  title: string;
+  text: string;
+  task: string;
+  now?: () => string | null;
+  nav?: Record<string, unknown>;
+}
+
+interface Level {
+  title: string;
+  era: string;
+  lessons: Lesson[];
+}
+
+const KEY = 'cm_acad_v1';
+const lastV = (p: Point[] | undefined): number | null => (p && p.length ? p[p.length - 1][1] : null);
+const chain = (id: string) => getData().onchain?.series[id];
+const macro = (id: string) => getData().macro?.[id]?.pts;
+
+const LEVELS: Level[] = [
+  {
+    title: 'Poziom 1: Cena i czas',
+    era: 'tak zaczynał (2018–2019)',
+    lessons: [
+      {
+        id: 'log', title: 'Skala logarytmiczna i kanał regresji',
+        text: 'BTC rośnie o rzędy wielkości, więc liczą się procenty, nie dolary. Na skali log cena od lat porusza się w kanale regresji: szczyty przy górnej krawędzi, dna przy dolnej.',
+        task: 'Włącz w Chart Lab „Kanał regresji log.” na interwale 1W i znajdź, gdzie wypadły szczyty 2013, 2017 i 2021.',
+        nav: { page: 'analiza', an: 'chart' },
+      },
+      {
+        id: 'dimret', title: 'Malejące zwroty',
+        text: 'Każda hossa dawała mniejszy mnożnik od dna, a każda bessa była płytsza. Rynek dojrzewa i zbliża się do wartości godziwej. To nie musi trwać wiecznie, ale nie warto zakładać, że następny cykl powtórzy dawne x100.',
+        task: 'Porównaj spadki od szczytu w zakładce „Obsunięcie”.',
+        now: () => {
+          const c = getData().closes;
+          if (!c.length) return null;
+          const hi = Math.max(...c.slice(-1200).map((p) => p[1]));
+          return `cena teraz ${sgn((c[c.length - 1][1] / hi - 1) * 100, 1, '%')} od szczytu tego cyklu`;
+        },
+      },
+      {
+        id: 'cycle4', title: 'Cykl czteroletni to mapa emocji',
+        text: 'Halving, szczyt ok. rok–półtora po nim, bessa, dno w IV kw. roku wyborów połówkowych w USA. Narracja zmienia się co cykl (ICO, instytucje, ETF), a rytm zostaje. Kiedyś przestanie działać, ale więcej osób straciło na obstawianiu jego końca niż na jego trwaniu.',
+        task: 'Sprawdź zegary w „Gdzie jesteśmy”.',
+        nav: { page: 'analiza', an: 'macro', mc: 0 },
+      },
+    ],
+  },
+  {
+    title: 'Poziom 2: Ryzyko i proces',
+    era: 'główne narzędzia (2020–2021)',
+    lessons: [
+      {
+        id: 'risk', title: 'Ryzyko 0–1 zamiast przeczucia',
+        text: 'Jedna liczba mówi, czy cena jest tania czy droga względem historii. Nie mówi, co będzie jutro. Służy do ustalenia kwoty, a nie do zgadywania kierunku.',
+        task: 'Zobacz historię ryzyka na wykresie.',
+        now: () => (getData().risk == null ? null : `ryzyko ceny teraz ${fx(getData().risk, 2)}`),
+        nav: { page: 'analiza', an: 'risk', rk: 0 },
+      },
+      {
+        id: 'ddca', title: 'Dynamic DCA',
+        text: 'Kupujesz regularnie, ale kwota zależy od ryzyka: im niżej, tym więcej. Powyżej wybranego progu przestajesz kupować, a jeszcze wyżej sprzedajesz w krokach rosnących liniowo (np. y, 2y, 3y, 4y, 5y, gdzie y = 1/15 pozycji).',
+        task: 'Ustaw w Dynamic DCA swoją kwotę bazową i procent sprzedaży.',
+        nav: { page: 'start', sheet: 'dca' },
+      },
+      {
+        id: 'bmsb', title: 'Wstęga wsparcia hossy (BMSB)',
+        text: '20-tygodniowa SMA i 21-tygodniowa EMA. W hossie cena trzyma się nad nią, a powrót do wstęgi bywa okazją. Dwa tygodnie zamknięcia pod nią po długiej hossie to ostrzeżenie.',
+        task: 'Włącz BMSB w Chart Lab na 1W.',
+        nav: { page: 'analiza', an: 'chart' },
+      },
+    ],
+  },
+  {
+    title: 'Poziom 3: On-chain',
+    era: 'co mówią same monety',
+    lessons: [
+      {
+        id: 'rp', title: 'Cena realizowana: średni koszt rynku',
+        text: 'Średnia cena, po której każda moneta ostatnio się przemieściła. Gdy cena spada pod nią, przeciętny posiadacz jest na stracie. Historycznie to strefa najgłębszych den.',
+        task: 'Zobacz kartę „Cena realizowana”.',
+        now: () => {
+          const rp = lastV(chain('realized-price'));
+          const p = getData().price;
+          return rp && p ? `cena ${sgn((p / rp - 1) * 100, 1, '%')} względem realizowanej (${Math.round(rp).toLocaleString('pl-PL')} USD)` : null;
+        },
+        nav: { page: 'analiza', an: 'risk', rk: 2 },
+      },
+      {
+        id: 'mvrv', title: 'MVRV Z i NUPL',
+        text: 'MVRV Z mówi, jak daleko wycena odjechała od kosztu monet. NUPL mówi, jaka część rynku to papierowy zysk. Poniżej zera oba oznaczały kapitulację, wysoko euforię. Szczyty w kolejnych cyklach były coraz niższe.',
+        task: 'Sprawdź, czy MVRV Z był już w tym cyklu poniżej 0.',
+        now: () => {
+          const z = lastV(chain('mvrv-zscore'));
+          const n = lastV(chain('nupl'));
+          return z == null ? null : `MVRV Z ${fx(z, 2)}${n == null ? '' : ` · NUPL ${fx(n, 3)}`}`;
+        },
+        nav: { page: 'analiza', an: 'risk', rk: 2 },
+      },
+    ],
+  },
+  {
+    title: 'Poziom 4: Przypływ makro',
+    era: 'najważniejsza zmiana (od 2022)',
+    lessons: [
+      {
+        id: 'tide', title: 'Czytaj przypływ, nie łódkę',
+        text: 'Każde aktywo to łódka, a płynność, stopy, technologia i ludzkie emocje to przypływ. Gdy przypływ odpływa, wszystkie łódki osiadają na mieliźnie. BTC jest jednym z najbardziej wrażliwych aktywów na płynność.',
+        task: 'Zobacz werdykt „Przypływ i łódka” w zakładce Kompas.',
+        nav: { page: 'analiza', an: 'kompas' },
+      },
+      {
+        id: 'fed2y', title: 'Fed podąża za rentownością 2Y',
+        text: 'Rynek obligacji 2-letnich zwykle wyprzedza decyzje Fed. Gdy 2Y rośnie, a Fed nie podnosi stóp, pracę wykonuje długi koniec krzywej (10Y), co ciąży aktywom długiego trwania.',
+        task: 'Porównaj stopę Fed i 2Y w „Płynność i stopy”.',
+        now: () => {
+          const y2 = lastV(macro('DGS2'));
+          const fu = lastV(macro('DFEDTARU'));
+          return y2 != null && fu != null ? `2Y ${fx(y2, 2)}% vs górna granica Fed ${fx(fu, 2)}%` : null;
+        },
+        nav: { page: 'analiza', an: 'macro', mc: 2 },
+      },
+      {
+        id: 'netliq', title: 'Płynność netto i dolar',
+        text: 'Bilans Fed minus konto Skarbu minus reverse repo to przybliżenie pieniądza w systemie. BTC wyraźnie przegrywał z akcjami tylko wtedy, gdy warunki były ciasne (2018–2020 i od 2021). Silny dolar zaciska płynność na całym świecie.',
+        task: 'Zobacz ryzyko płynności i jego składniki.',
+        nav: { page: 'analiza', an: 'macro', mc: 2 },
+      },
+      {
+        id: 'order', title: 'Kolejność den: surowce, potem ryzyko',
+        text: 'W poprzednich cyklach (2008, 2018, 2022) złoto i surowce dołkowały przed akcjami i BTC. Liderzy hossy szczytują przed resztą rynku. Patrz na BTC w uncjach złota, nie tylko w dolarach.',
+        task: 'Sprawdź BTC/złoto w Chart Lab i „Siłę względem złota”.',
+        nav: { page: 'analiza', an: 'macro', mc: 3 },
+      },
+    ],
+  },
+  {
+    title: 'Poziom 5: Scenariusze i dyscyplina',
+    era: 'jak pracuje dziś (2026)',
+    lessons: [
+      {
+        id: 'prob', title: 'Prognoza to rozkład, nie liczba',
+        text: 'Zamiast „dno będzie tu” zapisz 2–4 scenariusze z prawdopodobieństwami, np. 65 / 20 / 15%, i aktualizuj je co miesiąc. Nikt nie dostaje medalu za kupienie samego dna.',
+        task: 'Zapisz swoje scenariusze w Notatkach (BRIEF) z datą.',
+        nav: { page: 'raporty', rp: 0 },
+      },
+      {
+        id: 'rules', title: 'Zmieniaj zdanie według reguły',
+        text: 'Można być niedźwiedziem w bessie i bykiem w hossie, ale nie odwrotnie. Z góry zapisz, co musi się stać, żebyś zmienił tezę, np. dwa tygodniowe zamknięcia nad 50W SMA.',
+        task: 'Zobacz potwierdzenia w „Dno i szczyt”.',
+      },
+      {
+        id: 'narr', title: 'Narracje podążają za ceną',
+        text: 'Gdy cena spada, znajdzie się tysiąc powodów. Gdy rośnie, złe wiadomości nikogo nie obchodzą. Ekstrapolacja przekonuje najbardziej na skrajnościach, czyli tam, gdzie rynek zwykle zawraca.',
+        task: 'Porównaj Fear & Greed z ceną w zakładce Sentyment.',
+        now: () => {
+          const f = getData().ext?.fng;
+          return f ? `Fear & Greed ${f.value} (${f.label})` : null;
+        },
+        nav: { page: 'analiza', an: 'risk', rk: 1 },
+      },
+      {
+        id: 'process', title: 'Proces, który utrzymasz pod presją',
+        text: 'Dywersyfikuj wrażliwości (BTC, złoto, akcje, gotówka), a nie liczbę altcoinów, bo dziesięć altów to jedna transakcja. W długim terminie wszystko w kryptowalutach traci do BTC. Prowadź dziennik i po roku oceń swoje tezy.',
+        task: 'Sprawdź skład w Kuli Śnieżnej.',
+        nav: { page: 'raporty' },
+      },
+    ],
+  },
+];
+
+function done(): Set<string> {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(KEY) || '[]') as string[]);
+  } catch {
+    return new Set();
+  }
+}
+
+export function academyHtml(): string {
+  const d = done();
+  const all = LEVELS.flatMap((l) => l.lessons);
+  const n = all.filter((l) => d.has(l.id)).length;
+  const head = `<div class="card"><div class="row"><h2>Akademia</h2><span class="chip">${n} z ${all.length}</span></div>
+    <div style="height:8px;border-radius:5px;background:var(--d);margin:8px 0"><div style="width:${Math.round((n / all.length) * 100)}%;height:100%;border-radius:5px;background:var(--p)"></div></div>
+    <p class="sm">Pięć poziomów w kolejności, w jakiej rozwijała się metoda Benjamina Cowena: od samej ceny do przypływu makro i scenariuszy. Każda lekcja ma odczyt na żywo i zadanie w aplikacji. Odhacz, gdy rozumiesz.</p></div>`;
+  return head + LEVELS.map((lv, li) => {
+    const lvDone = lv.lessons.filter((l) => d.has(l.id)).length;
+    const lessons = lv.lessons.map((l) => {
+      const now = l.now?.() ?? null;
+      const ok = d.has(l.id);
+      return `<details class="rw" style="border-top:1px solid var(--d);padding:6px 0"><summary><span>${ok ? '<b class="ok">✓</b> ' : ''}${esc(l.title)}</span></summary>
+        <p style="font-size:14px;line-height:1.5">${esc(l.text)}</p>
+        ${now ? `<p class="sm"><b>Teraz w danych:</b> ${esc(now)}</p>` : ''}
+        <p class="sm"><b>Zadanie:</b> ${esc(l.task)}</p>
+        <div class="pills" style="padding-bottom:4px">${l.nav ? `<button ${navAttr(l.nav)}>Pokaż w aplikacji</button>` : ''}<button data-acad="${l.id}" class="${ok ? 'on' : ''}">${ok ? 'Zrozumiane ✓' : 'Rozumiem'}</button></div></details>`;
+    }).join('');
+    return `<div class="card"><div class="row"><h2>${esc(lv.title)}</h2><span class="chip ${lvDone === lv.lessons.length ? 'ok' : ''}">${lvDone}/${lv.lessons.length}</span></div><div class="sm">${esc(lv.era)}</div>${lessons}${li === LEVELS.length - 1 ? '' : ''}</div>`;
+  }).join('');
+}
+
+export function bindAcademy(el: HTMLElement, rerender: () => void): void {
+  el.querySelectorAll<HTMLButtonElement>('[data-acad]').forEach((b) => {
+    b.onclick = () => {
+      const d = done();
+      const id = b.dataset.acad!;
+      if (d.has(id)) d.delete(id);
+      else d.add(id);
+      localStorage.setItem(KEY, JSON.stringify([...d]));
+      const open = [...el.querySelectorAll('details[open]')].map((x) => x.querySelector('summary')?.textContent);
+      rerender();
+      el.querySelectorAll('details').forEach((x) => {
+        const t = x.querySelector('summary')?.textContent?.replace('✓ ', '');
+        if (open.some((o) => o?.replace('✓ ', '') === t)) x.setAttribute('open', '');
+      });
+    };
+  });
+}
+
+export const ACADEMY_COUNT = LEVELS.reduce((a, l) => a + l.lessons.length, 0);
