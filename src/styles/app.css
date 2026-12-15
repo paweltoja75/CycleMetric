@@ -77,6 +77,9 @@ input[type=range]{width:100%;height:48px;accent-color:var(--p)}
 .ev{padding:12px 0;border-top:1px solid var(--d)}.card>.ev:first-child{border:0}.evg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;font-size:11px;color:var(--t3)}.evg b{display:block;font-size:15px;color:var(--t)}
 .fld{width:100%;min-height:48px;border:1px solid var(--b);border-radius:12px;background:var(--bg);color:var(--t);padding:0 12px;font:inherit;margin:4px 0 10px}
 .dn{display:none}[data-density=calm] .adv{display:none}[data-density=dense] .dn{display:block}
+/* Poziomy Startu: c = zawsze, s = Standard i Dense, d = tylko Dense. */
+[data-density=calm] [data-lvl=s],[data-density=calm] [data-lvl=d],body:not([data-density=dense]) [data-lvl=d]{display:none}
+[data-density=dense] #view .card{padding:12px;margin-top:8px}[data-density=dense] #view .grid{gap:6px}[data-density=dense] #view .m{padding:9px;border-radius:12px}[data-density=dense] #view .m b{font-size:18px!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* Wykresy SVG skalują się do szerokości karty (globalna reguła svg ustawia 24px dla ikon). */
 svg[style*="width:100%"]{height:auto}

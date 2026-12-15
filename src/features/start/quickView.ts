@@ -2,6 +2,9 @@ import { getData } from '../../core/store';
 import { liquidityRisk, summaryRisk, bottomWatch, topWatch } from '../../math/compass';
 import { HALVINGS, nextHalvingEta, DAY } from '../../math/cycleStats';
 import { liqInput, watchInput } from '../compass/compassView';
+import { loadLev } from '../sentiment/leverageView';
+import { cachedInterest, interestScore, loadInterest } from '../../core/interestData';
+import type { Point } from '../../math/stats';
 import { esc, fx, live, navAttr, sgn } from '../ui';
 
 /**
@@ -29,7 +32,46 @@ export function mountFngGauge(el: HTMLElement): void {
   });
 }
 
-interface Tile { label: string; value: string; tag: string; cls: string; nav: Record<string, unknown> }
+interface Tile { label: string; value: string; tag: string; cls: string; nav: Record<string, unknown>; lvl?: 'd' }
+
+let lev: { funding: Point[]; oi: Point[]; ls: Point[] } | null = null;
+const lastOf = (p: Point[] | undefined): number | null => (p && p.length ? p[p.length - 1][1] : null);
+const mpts = (id: string): Point[] => getData().macro?.[id]?.pts ?? [];
+
+/** Kafelki widoczne tylko w gęstości „Dense”: wszystko o rynku na jednym ekranie. */
+function denseTiles(): Tile[] {
+  const D = getData();
+  const out: Tile[] = [];
+  const risk = { page: 'analiza', an: 'risk', rk: 1 };
+  const mac = { page: 'analiza', an: 'macro', mc: 2 };
+  const wi = cachedInterest();
+  const sc = wi ? interestScore(wi.pts) : null;
+  out.push({ label: 'Zainteresowanie (Wikipedia)', value: sc ? String(sc.score) : '—', tag: sc ? `${sgn(sc.vsYear, 0, '%')} vs rok` : 'brak', cls: sc ? (sc.score > 80 ? 'er' : sc.score < 30 ? 'ok' : '') : '', nav: risk, lvl: 'd' });
+  const fr = lastOf(lev?.funding);
+  out.push({ label: 'Finansowanie', value: fr == null ? '—' : sgn(fr, 1, '%'), tag: 'rocznie, futures', cls: fr == null ? '' : fr > 20 ? 'er' : fr < 0 ? 'ok' : '', nav: risk, lvl: 'd' });
+  const ls = lastOf(lev?.ls);
+  out.push({ label: 'Long/short', value: ls == null ? '—' : fx(ls, 2), tag: 'konta Binance', cls: ls == null ? '' : ls > 2 ? 'wa' : '', nav: risk, lvl: 'd' });
+  const oi = lastOf(lev?.oi);
+  out.push({ label: 'Otwarte pozycje', value: oi == null ? '—' : fx(oi, 1) + ' mld', tag: 'USD, BTC futures', cls: '', nav: risk, lvl: 'd' });
+  const etf = D.onchain?.series['etf-flow-btc'];
+  const e7 = etf && etf.length ? etf.slice(-7).reduce((a, p) => a + p[1], 0) : null;
+  out.push({ label: 'ETF 7 dni', value: e7 == null ? '—' : sgn(e7, 0, ''), tag: 'BTC netto', cls: e7 == null ? '' : e7 >= 0 ? 'ok' : 'er', nav: { page: 'analiza', an: 'risk', rk: 3 }, lvl: 'd' });
+  const c = D.closes;
+  let mayer: number | null = null;
+  if (c.length >= 200 && D.price) mayer = D.price / (c.slice(-200).reduce((a, p) => a + p[1], 0) / 200);
+  out.push({ label: 'Mayer', value: mayer == null ? '—' : fx(mayer, 2), tag: 'cena / 200D', cls: mayer == null ? '' : mayer < 0.8 ? 'ok' : mayer > 2.4 ? 'er' : '', nav: { page: 'analiza', an: 'chart' }, lvl: 'd' });
+  const dx = lastOf(mpts('DTWEXBGS')), y10 = lastOf(mpts('DGS10')), hy = lastOf(mpts('BAMLH0A0HYM2'));
+  out.push({ label: 'Dolar', value: dx == null ? '—' : fx(dx, 1), tag: 'szeroki indeks', cls: '', nav: mac, lvl: 'd' });
+  out.push({ label: 'Rentowność 10Y', value: y10 == null ? '—' : fx(y10, 2) + '%', tag: 'koszt pieniądza', cls: '', nav: mac, lvl: 'd' });
+  out.push({ label: 'Spread HY', value: hy == null ? '—' : fx(hy, 2), tag: 'stres kredytowy', cls: hy == null ? '' : hy > 5 ? 'er' : '', nav: mac, lvl: 'd' });
+  const ch = D.ext?.chain;
+  out.push({ label: 'Hashrate', value: ch ? fx(ch.hashrate, 0) : '—', tag: 'EH/s', cls: '', nav: { page: 'analiza', an: 'risk', rk: 2 }, lvl: 'd' });
+  out.push({ label: 'Opłaty', value: ch ? String(ch.fees) : '—', tag: 'sat/vB, 30 min', cls: '', nav: { page: 'analiza', an: 'risk', rk: 2 }, lvl: 'd' });
+  const pu = D.onchain?.series['puell-multiple'];
+  const p = lastOf(pu);
+  out.push({ label: 'Puell', value: p == null ? '—' : fx(p, 2), tag: 'przychód kopaczy', cls: p == null ? '' : p < 0.5 ? 'ok' : p > 3 ? 'er' : '', nav: { page: 'analiza', an: 'risk', rk: 2 }, lvl: 'd' });
+  return out;
+}
 
 function tiles(): Tile[] {
   const D = getData();
@@ -59,13 +101,16 @@ function tiles(): Tile[] {
   const t = topWatch(w);
   const bottomish = b.met >= t.met;
   out.push({ label: bottomish ? 'Obserwacja dna' : 'Obserwacja szczytu', value: `${bottomish ? b.met : t.met}/${bottomish ? b.known : t.known}`, tag: 'warunki', cls: bottomish ? 'ok' : 'er', nav: kompas });
-  return out;
+  return out.concat(denseTiles());
 }
 
 export function mountQuick(el: HTMLElement): void {
+  // Dane spoza magazynu (dźwignia, Wikipedia) dociągamy w tle i przerysowujemy.
+  if (!lev) loadLev().then((r) => { lev = r.d; el.dispatchEvent(new Event('cm-redraw')); }).catch(() => undefined);
+  loadInterest().then(() => el.dispatchEvent(new Event('cm-redraw'))).catch(() => undefined);
   live(el, () => {
     el.innerHTML = `<div class="row"><h2>Szybki podgląd</h2><span class="chip">na żywo</span></div><div class="grid" style="margin-top:8px">${tiles()
-      .map((t) => `<button class="m" style="text-align:left" ${navAttr(t.nav)}><span class="l">${esc(t.label)}</span><b style="font-size:20px">${t.value}</b><span class="tag ${t.cls}">${esc(t.tag)}</span></button>`)
-      .join('')}</div><p class="sm" style="margin:8px 0 0">Dotknij kafelka, żeby przejść do szczegółów.</p>`;
+      .map((t) => `<button class="m" style="text-align:left" ${t.lvl ? `data-lvl="${t.lvl}"` : ''} ${navAttr(t.nav)}><span class="l">${esc(t.label)}</span><b style="font-size:20px">${t.value}</b><span class="tag ${t.cls}">${esc(t.tag)}</span></button>`)
+      .join('')}</div><p class="sm" style="margin:8px 0 0">Dotknij kafelka, żeby przejść do szczegółów. W gęstości „Dense” widać 21 kafelków, w tym zainteresowanie z Wikipedii.</p>`;
   });
 }

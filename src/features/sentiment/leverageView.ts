@@ -43,7 +43,7 @@ function cached(): LevData | null {
   }
 }
 
-async function loadLev(): Promise<{ d: LevData; stale: boolean }> {
+export async function loadLev(): Promise<{ d: LevData; stale: boolean }> {
   const c = cached();
   if (c && Date.now() - c.at < TTL) return { d: c, stale: false };
   try {

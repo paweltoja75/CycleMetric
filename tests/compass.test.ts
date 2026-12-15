@@ -54,3 +54,15 @@ describe('compass', () => {
     expect(tideBoat(0.7, 0.8)!.cls).toBe('er');
   });
 });
+
+import { interestScore, parseWiki } from '../src/core/interestData';
+describe('interest', () => {
+  it('parses wikimedia and scores', () => {
+    const p = parseWiki({ items: [{ timestamp: '2026121400', views: 5 }] });
+    expect(p[0][0]).toBe(Date.UTC(2026, 11, 14));
+    const pts = ramp(200, (i) => (i > 190 ? 1000 : 100));
+    const s = interestScore(pts)!;
+    expect(s.score).toBe(100);
+    expect(interestScore(ramp(10, () => 1))).toBeNull();
+  });
+});
