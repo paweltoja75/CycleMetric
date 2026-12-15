@@ -24,6 +24,7 @@ import { mountFngGauge, mountQuick } from './start/quickView';
 import { mountNotify } from './notify/notifyView';
 import { mountBrief, mountScenarios } from './brief/briefView';
 import { mountLongCycles } from './cycles/longCycles';
+import { mountMemo } from './start/memoView';
 import { mountLoukas } from './cycles/loukasView';
 import { findAndFlash, mountSearch } from './search/searchView';
 import type { NavTarget } from './search/searchIndex';
@@ -54,6 +55,7 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   notify: mountNotify,
   brief: mountBrief,
   longcycles: mountLongCycles,
+  memo: mountMemo,
   scenarios: mountScenarios,
 };
 

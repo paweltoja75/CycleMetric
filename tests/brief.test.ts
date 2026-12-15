@@ -24,3 +24,15 @@ describe('brief', () => {
     expect(normalizeProbs([{ name: 'a', prob: 3, trigger: '' }, { name: 'b', prob: 1, trigger: '' }]).map((x) => x.prob)).toEqual([75, 25]);
   });
 });
+
+import { changes } from '../src/features/start/memoView';
+describe('memo changes', () => {
+  it('lists only meaningful changes', () => {
+    const a = { price: 100, risk: 0.3, sum: 0.3, liq: 0.5, fng: 40, z: 1 };
+    expect(changes(a, null)).toEqual([]);
+    expect(changes(a, { ...a, price: 99 })).toEqual([]);
+    const c = changes({ ...a, price: 110, risk: 0.36, fng: 55 }, a);
+    expect(c).toHaveLength(3);
+    expect(c[0]).toContain('+10,0%');
+  });
+});

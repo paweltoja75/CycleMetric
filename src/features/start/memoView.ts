@@ -1,0 +1,144 @@
+import { Capacitor } from '@capacitor/core';
+import { getData } from '../../core/store';
+import { cachedInterest, interestScore } from '../../core/interestData';
+import { bottomWatch, liquidityRisk, summaryRisk, tideBoat, topWatch } from '../../math/compass';
+import { dcaSuggestion } from '../../math/dcaPlan';
+import { liqInput, watchInput } from '../compass/compassView';
+import { upcoming } from '../macro/events';
+import { esc, fx, live, navAttr, sgn } from '../ui';
+
+/**
+ * Memo dnia (Analiza → Terminal): podsumowanie jak krótki raport analityka, liczone z danych,
+ * z sekcją „co się zmieniło od wczoraj” (dzienna migawka w `cm_memo_hist`, 90 dni).
+ */
+
+const KEY = 'cm_memo_hist';
+const DAY = 86_400_000;
+
+interface Day { price: number; risk: number | null; sum: number | null; liq: number | null; fng: number | null; z: number | null }
+
+const dayKey = (t: number) => new Date(t).toISOString().slice(0, 10);
+
+function hist(): Record<string, Day> {
+  try {
+    return JSON.parse(localStorage.getItem(KEY) || '{}') as Record<string, Day>;
+  } catch {
+    return {};
+  }
+}
+
+function lastV(id: string): number | null {
+  const s = getData().onchain?.series[id];
+  return s && s.length ? s[s.length - 1][1] : null;
+}
+
+function current(): Day | null {
+  const D = getData();
+  if (!D.price) return null;
+  const fng = D.ext?.fng?.value ?? null;
+  const z = lastV('mvrv-zscore');
+  return { price: D.price, risk: D.risk ?? null, sum: summaryRisk(D.risk, z, fng).total, liq: liquidityRisk(liqInput()).total, fng, z };
+}
+
+function remember(d: Day): Day | null {
+  const h = hist();
+  const today = dayKey(Date.now());
+  h[today] = d;
+  const keys = Object.keys(h).sort();
+  while (keys.length > 90) delete h[keys.shift()!];
+  try {
+    localStorage.setItem(KEY, JSON.stringify(h));
+  } catch {
+    /* brak miejsca */
+  }
+  const prev = keys.filter((k) => k < today).pop();
+  return prev ? h[prev] : null;
+}
+
+export function changes(now: Day, prev: Day | null): string[] {
+  if (!prev) return [];
+  const out: string[] = [];
+  const pc = (now.price / prev.price - 1) * 100;
+  if (Math.abs(pc) >= 3) out.push(`Cena ${sgn(pc, 1, '%')} od poprzedniego odczytu.`);
+  const d = (a: number | null, b: number | null) => (a == null || b == null ? null : a - b);
+  const dr = d(now.risk, prev.risk);
+  if (dr != null && Math.abs(dr) >= 0.03) out.push(`Ryzyko ceny ${dr > 0 ? 'wzrosło' : 'spadło'} o ${fx(Math.abs(dr), 2)} (do ${fx(now.risk, 2)}).`);
+  const ds = d(now.sum, prev.sum);
+  if (ds != null && Math.abs(ds) >= 0.03) out.push(`Ryzyko łączne ${ds > 0 ? 'w górę' : 'w dół'} o ${fx(Math.abs(ds), 2)}.`);
+  const dl = d(now.liq, prev.liq);
+  if (dl != null && Math.abs(dl) >= 0.03) out.push(`Płynność ${dl > 0 ? 'ciaśniej' : 'luźniej'} (${fx(prev.liq, 2)} → ${fx(now.liq, 2)}).`);
+  const df = d(now.fng, prev.fng);
+  if (df != null && Math.abs(df) >= 8) out.push(`Fear & Greed ${df > 0 ? '+' : ''}${df} pkt (${now.fng}).`);
+  const dz = d(now.z, prev.z);
+  if (dz != null && Math.abs(dz) >= 0.2) out.push(`MVRV Z ${dz > 0 ? '+' : ''}${fx(dz, 2)} (${fx(now.z, 2)}).`);
+  return out;
+}
+
+function memoLines(): { head: string; cls: string; rows: Array<[string, string, Record<string, unknown>]>; diff: string[]; text: string } | null {
+  const D = getData();
+  const cur = current();
+  if (!cur) return null;
+  const prev = remember(cur);
+  const c = D.closes;
+  const at = (days: number) => {
+    const t = c.length ? c[c.length - 1][0] - days * DAY : 0;
+    const p = [...c].reverse().find(([x]) => x <= t);
+    return p ? p[1] : null;
+  };
+  const p7 = at(7);
+  const ath = c.length ? Math.max(...c.map((x) => x[1])) : null;
+  const w = watchInput();
+  const tb = tideBoat(cur.liq, cur.sum);
+  const b = bottomWatch(w);
+  const t = topWatch(w);
+  const ev = upcoming(6).filter((e) => e.t < Date.now() + 7 * DAY);
+  const sg = cur.risk == null ? null : dcaSuggestion(cur.risk, cur.price, { base: Number(localStorage.getItem('cm_base') ?? 100) || 100, sellBase: Number(localStorage.getItem('cm_sb') ?? 100) || 100, sellPct: Number(localStorage.getItem('cm_sp') ?? 0) || 0, hold: 0 });
+  const wi = cachedInterest();
+  const is = wi ? interestScore(wi.pts) : null;
+  const zone = (r: number) => (r < 0.2 ? 'głęboka akumulacja' : r < 0.4 ? 'akumulacja' : r < 0.6 ? 'neutralnie' : r < 0.8 ? 'podwyższone' : 'wysokie');
+  const rows: Array<[string, string, Record<string, unknown>]> = [
+    ['Cena', `${Math.round(cur.price).toLocaleString('pl-PL')} USD${p7 ? `, 7 dni ${sgn((cur.price / p7 - 1) * 100, 1, '%')}` : ''}${ath ? `, ${sgn((cur.price / ath - 1) * 100, 0, '%')} od ATH` : ''}.`, { page: 'analiza', an: 'chart' }],
+    ['Łódka', cur.risk == null ? 'Brak ryzyka ceny.' : `Ryzyko ceny ${fx(cur.risk, 2)} (${zone(cur.risk)})${cur.sum == null ? '' : `, łączne ${fx(cur.sum, 2)}`}${cur.z == null ? '' : `, MVRV Z ${fx(cur.z, 2)}`}.`, { page: 'analiza', an: 'kompas' }],
+    ['Przypływ', cur.liq == null ? 'Czekam na dane FRED.' : `Ryzyko płynności ${fx(cur.liq, 2)}${w.liquidity3mAgo != null ? `, 3 mies. temu ${fx(w.liquidity3mAgo, 2)}` : ''}: ${cur.liq < 0.45 ? 'warunki sprzyjają' : cur.liq > 0.6 ? 'warunki ciasne' : 'warunki mieszane'}.`, { page: 'analiza', an: 'kompas' }],
+    ['Cykl', w.daysFromTop == null ? '—' : `Dzień ${w.daysFromTop} od szczytu cyklu${w.bottomWindow ? `, dna poprzednich cykli w dniach ${w.bottomWindow[0]}–${w.bottomWindow[1]}` : ''}. Lista dna: ${b.met}/${b.known}, szczytu: ${t.met}/${t.known}.`, { page: 'analiza', an: 'kompas' }],
+    ['Nastroje', `${cur.fng == null ? 'F&G —' : `Fear & Greed ${cur.fng}`}${is ? `, zainteresowanie (Wikipedia) ${is.score}/100` : ''}.`, { page: 'analiza', an: 'risk', rk: 1 }],
+    ['Makro 7 dni', ev.length ? ev.map((e) => `${e.short} ${new Date(e.t).toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric' })}`).join(', ') + '.' : 'Brak ważnych publikacji w tym tygodniu.', { page: 'analiza', an: 'macro', mc: 1 }],
+    ['Plan DCA', sg ? `${sg.label}${sg.side === 'buy' ? ` (${Math.round(sg.usd)} USD)` : ''}. Plan wykonujesz bez względu na nastrój.` : '—', { page: 'start', sheet: 'dca' }],
+  ];
+  const diff = changes(cur, prev);
+  const head = tb ? tb.title : 'Czekam na komplet danych';
+  const date = new Date().toLocaleDateString('pl-PL', { weekday: 'long', day: 'numeric', month: 'long' });
+  const text = `CycleMetric · memo ${date}\n${head}\n` + rows.map(([k, v]) => `${k}: ${v}`).join('\n') + (diff.length ? `\nOd wczoraj: ${diff.join(' ')}` : '') + '\nTo nie jest porada inwestycyjna.';
+  return { head, cls: tb?.cls ?? '', rows, diff, text };
+}
+
+async function share(text: string): Promise<void> {
+  try {
+    if (Capacitor.isNativePlatform()) {
+      const { Share } = await import('@capacitor/share');
+      await Share.share({ title: 'Memo dnia', text });
+      return;
+    }
+    await navigator.clipboard.writeText(text);
+    window.__CM_TOAST__?.('Memo skopiowane do schowka');
+  } catch {
+    window.__CM_TOAST__?.('Nie udało się udostępnić');
+  }
+}
+
+export function mountMemo(el: HTMLElement): void {
+  live(el, () => {
+    const m = memoLines();
+    if (!m) {
+      el.innerHTML = '<div class="card"><h2>Memo dnia</h2><p class="sm">Czekam na cenę i ryzyko.</p></div>';
+      return;
+    }
+    el.innerHTML = `<div class="card"><div class="row"><h2>Memo dnia</h2><span class="chip">${new Date().toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' })}</span></div>
+      <div class="big ${m.cls}" style="font-size:19px;margin-top:6px">${esc(m.head)}</div>
+      ${m.rows.map(([k, v, nav]) => `<button class="row" ${navAttr(nav)} style="width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--d);color:inherit;padding:8px 0;gap:10px;align-items:flex-start"><span class="sm" style="width:78px;flex:none">${esc(k)}</span><span style="flex:1;font-size:14px">${esc(v)}</span></button>`).join('')}
+      <div style="margin-top:8px;padding:10px;border:1px solid var(--b);border-radius:12px"><b>Od wczoraj</b><div class="sm" style="margin-top:4px">${m.diff.length ? m.diff.map(esc).join('<br>') : 'Bez istotnych zmian albo pierwszy dzień zapisu (porównanie pojawi się jutro).'}</div></div>
+      <button class="sbtn" data-memo-share style="margin-top:10px">Udostępnij memo</button>
+      <p class="sm">Liczone z danych na żywo. Kontekst do decyzji, nie porada inwestycyjna.</p></div>`;
+    el.querySelector<HTMLElement>('[data-memo-share]')!.onclick = () => void share(m.text);
+  });
+}

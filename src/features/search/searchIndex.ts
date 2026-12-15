@@ -81,6 +81,7 @@ export const STATIC_INDEX: SearchEntry[] = [
   { title: 'Powiadomienia', where: 'Więcej', kw: 'powiadomienia alert przypomnienie cpi fomc dca strefa', nav: { page: 'wiecej', find: 'Powiadomienia' } },
   { title: 'Scenariusze z prawdopodobieństwami', where: 'Raporty', kw: 'scenariusze prawdopodobieństwo prognoza miesiąc', nav: { page: 'raporty', rp: 2 } },
   { title: 'Tezy z oceną po czasie', where: 'Raporty · Notatki', kw: 'teza dziennik decyzji ocena skuteczność', nav: { page: 'raporty', rp: 0 } },
+  { title: 'Memo dnia', where: 'Analiza · Terminal', kw: 'memo podsumowanie raport dzień co się zmieniło wczoraj udostępnij', nav: { page: 'analiza', an: 'terminal' } },
   // Raporty
   { title: 'Notatki (BRIEF)', where: 'Raporty', kw: 'notatki brief dziennik migawka teza', nav: { page: 'raporty', rp: 0 } },
   { title: 'Markery na wykresie', where: 'Raporty', kw: 'markery halving szczyt dno wybory etf covid ftx zdarzenia', nav: { page: 'raporty', rp: 1 } },
