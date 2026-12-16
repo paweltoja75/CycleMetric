@@ -7,6 +7,17 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '16.12.2026',
+    title: 'Koszt holderów, model Saylora, gra i lepsze okienka',
+    items: [
+      'On-chain: koszt nabycia krótko- i długoterminowych holderów (metoda Jamesa Checka) z wykresem i oceną struktury rynku. Alert, gdy cena spada pod koszt nowych kupujących albo się przegrzewa.',
+      'Cele na 5, 10 i 20 lat: porównanie z modelem Bitcoin24 Michaela Saylora i ile dziś odstajemy od jego ścieżki.',
+      'Raporty → Market Replay: gra „Decyzja w ciemno”. Losowy tydzień z historii, decydujesz, potem widzisz rok później i wynik modelu ryzyka.',
+      'Okienka: strona pod spodem się nie przewija, okienko zamkniesz przeciągnięciem w dół.',
+      'Opis ryzyka pokazuje aktualny model. Wykres na Starcie nie oddala się w pustkę.',
+    ],
+  },
+  {
+    date: '16.12.2026',
     title: 'Profil inwestora, cele, świece na Starcie, wyciąg dla AI i strategia',
     items: [
       'Wykres na Starcie: przycisk Linia / Świece (zapamiętany). Przy 5L i Max świece są tygodniowe. Dla SPX, NASDAQ, ropy i dominacji zostaje linia, bo źródło podaje tylko zamknięcia.',

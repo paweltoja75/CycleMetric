@@ -18,6 +18,7 @@ import { cachedMacro, loadMacro } from './core/macroData';
 import { cachedOnchain, loadOnchain } from './core/onchainData';
 import { setData } from './core/store';
 import { initFeatures } from './features';
+import { initSheets } from './ui/sheetGestures';
 import { loadReleaseDates } from './features/macro/events';
 import { getMarkers, mountAsset, mountLab, setMarkers, setSeries, type MarkerEntry, allPairs, pairQuote, startList } from './ui/chart/chartBridge';
 
@@ -120,6 +121,7 @@ async function boot(): Promise<void> {
 
   await import('./ui/shell.js');
   initFeatures();
+  initSheets();
   initPrivacy();
   setTimeout(() => { if (!showOnboardingOnce()) showWhatsNewOnce(); }, 1200);
   window.__CM_FEAT__?.(document);

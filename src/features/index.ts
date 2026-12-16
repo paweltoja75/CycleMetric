@@ -11,6 +11,7 @@ import { mountWhere } from './cycles/whereView';
 import { mountWaves } from './cycles/wavesView';
 import { mountToday, mountNextEvent } from './start/todayView';
 import { mountReplay } from './start/replayView';
+import { mountReplayGame } from './start/replayGame';
 import { mountEtf, mountOnchain } from './risk/onchainView';
 import { mountBackup } from './settings/backupView';
 import { mountGold } from './macro/goldView';
@@ -20,6 +21,7 @@ import { mountMonthly } from './brief/monthlyView';
 import { mountHashRibbons, mountStables } from './risk/chainExtraView';
 import { mountAlerts } from './start/alertsView';
 import { mountRiskChart } from './risk/riskChartView';
+import { mountCostBasis } from './risk/costBasisView';
 import { mountChangelog } from './settings/changelogView';
 import { mountStrategy } from './settings/strategyView';
 import { mountGoals } from './portfolio/goalsView';
@@ -51,9 +53,11 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   today: mountToday,
   'next-event': mountNextEvent,
   replay: mountReplay,
+  replaygame: mountReplayGame,
   onchain: mountOnchain,
   etf: mountEtf,
   backup: mountBackup,
+  costbasis: mountCostBasis,
   lifegoals: mountLifeGoals,
   strategy: mountStrategy,
   gold: mountGold,

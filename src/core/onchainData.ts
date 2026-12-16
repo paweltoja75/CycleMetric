@@ -1,6 +1,6 @@
 /**
  * On-chain i ETF z darmowego API BGeometrics (bitcoin-data.com), bez klucza.
- * Limit darmowy: 10 zapytań/godz. i 15/dzień, więc pobieramy 6 serii najwyżej raz na 12 godzin
+ * Limit darmowy: 10 zapytań/godz. i 15/dzień, więc pobieramy 8 serii najwyżej raz na 20 godzin
  * i trzymamy je w cache. Darmowy plan obejmuje ostatnie 4 lata.
  */
 import { fetchWithTimeout } from './dataClient';
@@ -9,6 +9,8 @@ import type { Point } from '../math/stats';
 export const ONCHAIN_SERIES: Array<{ id: string; name: string }> = [
   { id: 'mvrv-zscore', name: 'MVRV Z-Score' },
   { id: 'realized-price', name: 'Cena realizowana' },
+  { id: 'sth-realized-price', name: 'Koszt krótkoterminowych holderów (STH)' },
+  { id: 'lth-realized-price', name: 'Koszt długoterminowych holderów (LTH)' },
   { id: 'nupl', name: 'NUPL' },
   { id: 'puell-multiple', name: 'Puell Multiple' },
   { id: 'etf-flow-btc', name: 'Przepływy ETF (BTC)' },
@@ -22,7 +24,7 @@ export interface OnchainBundle {
 }
 
 const KEY = 'cm_onchain_v1';
-const MAX_AGE = 12 * 3600_000;
+const MAX_AGE = 20 * 3600_000; // 8 serii × ok. 1 raz dziennie mieści się w darmowym limicie 15 zapytań
 
 /** Odpowiedź API to lista obiektów {d, unixTs, <wartość>}; bierzemy pierwsze pole liczbowe poza datą. */
 export function parseOnchain(raw: unknown): Point[] {

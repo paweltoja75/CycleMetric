@@ -525,6 +525,14 @@ export class ChartEngine {
     const n = this.bars.length;
     const span = Math.max(8, Math.min(Math.max(n * 1.5, 10), this.to - this.from));
     let from = this.from;
+    if (this.opts.tools === false) {
+      // mały wykres (Start): dane zawsze wypełniają widok, bez pustki po bokach
+      const sp = Math.min(span, Math.max(8, n * 1.08));
+      from = Math.max(-sp * 0.02, Math.min(n - 1 - sp * 0.9, from));
+      this.from = from;
+      this.to = from + sp;
+      return;
+    }
     from = Math.max(-span * 0.5, Math.min(n - 3, from));
     this.from = from;
     this.to = from + span;

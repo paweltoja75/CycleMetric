@@ -57,7 +57,7 @@ export function clocks(now = Date.now()): Clock[] {
   const y = new Date(now).getFullYear();
   const bn = bennerPosition(y);
   out.push({ title: 'Cykl Bennera', tag: 'hipoteza', value: String(y), sub: `${bn.now}. Kolejne wg karty: „dobre czasy” ${bn.nextGood}, „trudne czasy” ${bn.nextHard}, panika ${bn.nextPanic}. Karta z 1875 r., nie model.`, nav: { page: 'analiza', an: 'macro', mc: 5, mf: 6, find: 'Benner' } });
-  if (D.risk != null) out.push({ title: 'Ryzyko (Power Law)', tag: 'obliczone', value: fx(D.risk, 2), frac: D.risk, color: D.risk < 0.3 ? 'var(--ok)' : D.risk < 0.6 ? 'var(--wa)' : 'var(--er)', sub: 'Położenie ceny względem długoterminowego trendu potęgowego. 0 = najtaniej w historii, 1 = najdrożej.', nav: { page: 'analiza', an: 'risk', rk: 0 } });
+  if (D.risk != null) out.push({ title: 'Ryzyko cyklu', tag: 'obliczone', value: fx(D.risk, 2), frac: D.risk, color: D.risk < 0.3 ? 'var(--ok)' : D.risk < 0.6 ? 'var(--wa)' : 'var(--er)', sub: 'Położenie ceny względem długoterminowego trendu potęgowego. 0 = najtaniej w historii, 1 = najdrożej.', nav: { page: 'analiza', an: 'risk', rk: 0 } });
   return out;
 }
 

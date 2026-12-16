@@ -10,7 +10,7 @@ import { esc, fx, live, navAttr } from '../ui';
  */
 export interface Alert { text: string; cls: 'ok' | 'wa' | 'er'; nav: Record<string, unknown> }
 
-export interface AlertInput { risk?: number | null; fng?: number | null; levHot?: boolean; hashCap?: boolean; sahm?: number | null }
+export interface AlertInput { risk?: number | null; fng?: number | null; levHot?: boolean; hashCap?: boolean; sahm?: number | null; sthRatio?: number | null }
 
 export function buildAlerts(i: AlertInput): Alert[] {
   const a: Alert[] = [];
@@ -21,6 +21,8 @@ export function buildAlerts(i: AlertInput): Alert[] {
   if (i.levHot) a.push({ text: 'Dźwignia przegrzana: ryzyko kaskady likwidacji', cls: 'wa', nav: { page: 'analiza', an: 'risk', rk: 0, find: 'Dźwignia' } });
   if (i.hashCap) a.push({ text: 'Kapitulacja górników (Hash Ribbons)', cls: 'wa', nav: { page: 'analiza', an: 'risk', rk: 2 } });
   if (i.sahm != null && i.sahm >= 0.5) a.push({ text: `Reguła Sahm wyzwolona (${fx(i.sahm, 2)} pp)`, cls: 'er', nav: { page: 'analiza', an: 'macro', mc: 0 } });
+  if (i.sthRatio != null && i.sthRatio < 1) a.push({ text: `Cena pod kosztem nowych kupujących (STH ${fx(i.sthRatio, 2)}×): struktura bessy`, cls: i.sthRatio < 0.85 ? 'ok' : 'wa', nav: { page: 'analiza', an: 'risk', rk: 2, find: 'Koszt nabycia' } });
+  if (i.sthRatio != null && i.sthRatio > 1.3) a.push({ text: `Cena ${fx((i.sthRatio - 1) * 100, 0)}% nad kosztem STH: przegrzanie`, cls: 'er', nav: { page: 'analiza', an: 'risk', rk: 2, find: 'Koszt nabycia' } });
   return a;
 }
 
@@ -36,6 +38,7 @@ export function mountAlerts(el: HTMLElement): void {
       levHot: localStorage.getItem('cm_ntf_lev') === '1',
       hashCap: h?.length ? hashRibbons(h)?.state === 'capitulation' : false,
       sahm,
+      sthRatio: (() => { const s = D.onchain?.series['sth-realized-price']?.at(-1)?.[1]; const p = D.price ?? D.closes.at(-1)?.[1]; return s && p ? p / s : null; })(),
     });
     el.innerHTML = list.length
       ? `<div class="card" style="padding:8px 12px;border-color:var(--wa)">${list.map((x) => `<button ${navAttr(x.nav)} class="row" style="width:100%;background:none;border:0;color:inherit;min-height:40px;text-align:left;padding:0"><span><span class="chip ${x.cls}" style="margin-right:6px">!</span>${esc(x.text)}</span><span class="mut">›</span></button>`).join('')}</div>`

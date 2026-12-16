@@ -58,7 +58,7 @@ export function sources(now = Date.now()): SourceRow[] {
 
   const oc = D.onchain;
   const ocLast = oc?.series['nupl']?.slice(-1)[0]?.[0];
-  out.push({ name: 'On-chain i ETF · BGeometrics', status: !oc ? 'err' : !oc.ok ? 'cache' : lagStatus(ocLast, 4, now), detail: `pobrane ${dt(oc?.fetchedAt)} · ostatni dzień ${d(ocLast)}`, why: 'Darmowy plan: ok. 15 zapytań dziennie, dlatego zapis na 12 godzin.' });
+  out.push({ name: 'On-chain i ETF · BGeometrics', status: !oc ? 'err' : !oc.ok ? 'cache' : lagStatus(ocLast, 4, now), detail: `pobrane ${dt(oc?.fetchedAt)} · ostatni dzień ${d(ocLast)}`, why: 'Darmowy plan: ok. 15 zapytań dziennie, dlatego zapis na dobę.' });
 
   const cm = cacheAt('cm_rcap_v2');
   let cmLast: number | undefined;

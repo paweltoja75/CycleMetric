@@ -22,7 +22,7 @@ function card(title: string, value: string, sub: string, chip: string, info: str
 }
 
 export function mountOnchain(el: HTMLElement): void {
-  el.innerHTML = `<div data-oc-cards></div><div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>MVRV Z-Score i cena BTC</h2><span class="chip">pinch-zoom</span></div><div data-oc-ch style="padding:0 4px"></div><div class="sm" data-oc-ro style="padding:4px 12px"></div><p class="sm" style="padding:0 12px">Źródło: BGeometrics (bitcoin-data.com), darmowy plan: ostatnie 4 lata, odświeżane co 12 godzin.</p></div>`;
+  el.innerHTML = `<div data-oc-cards></div><div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>MVRV Z-Score i cena BTC</h2><span class="chip">pinch-zoom</span></div><div data-oc-ch style="padding:0 4px"></div><div class="sm" data-oc-ro style="padding:4px 12px"></div><p class="sm" style="padding:0 12px">Źródło: BGeometrics (bitcoin-data.com), darmowy plan: ostatnie 4 lata, odświeżane raz na dobę.</p></div>`;
   const cards = el.querySelector<HTMLElement>('[data-oc-cards]')!;
   const lines = (): LineSeries[] => {
     const out: LineSeries[] = [];

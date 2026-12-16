@@ -84,6 +84,8 @@ export function buildAiExport(i: AiExportInput): { markdown: string; json: Recor
     nupl: oc('nupl'),
     realizedPriceUsd: oc('realized-price'),
     puell: oc('puell-multiple'),
+    sthCostBasisUsd: oc('sth-realized-price'),
+    lthCostBasisUsd: oc('lth-realized-price'),
   };
   const holdings = i.hold.filter((h) => h.a > 0).map((h) => ({ asset: h.t, qty: h.a, avgCostUsd: h.c ?? null, valueUsd: h.t === 'BTC' && px ? Math.round(h.a * px) : null }));
 
@@ -105,6 +107,8 @@ export function buildAiExport(i: AiExportInput): { markdown: string; json: Recor
   if (market.nupl != null) L.push(`- NUPL: ${n2(market.nupl, 3)}`);
   if (market.realizedPriceUsd != null) L.push(`- Cena realizowana: ${usd(market.realizedPriceUsd)}`);
   if (market.puell != null) L.push(`- Puell Multiple: ${n2(market.puell)}`);
+  if (market.sthCostBasisUsd != null) L.push(`- Koszt krótkoterminowych holderów (STH): ${usd(market.sthCostBasisUsd)}${px ? `, cena ${n2(px / market.sthCostBasisUsd, 2)}× tego kosztu` : ''}`);
+  if (market.lthCostBasisUsd != null) L.push(`- Koszt długoterminowych holderów (LTH): ${usd(market.lthCostBasisUsd)}`);
   L.push('');
   L.push('## Portfel (Kula Śnieżna)');
   if (!holdings.length) L.push('Brak wpisanych aktywów.');
