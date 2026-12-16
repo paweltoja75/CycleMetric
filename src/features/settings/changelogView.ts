@@ -40,3 +40,27 @@ export function showWhatsNewOnce(): void {
   box.querySelectorAll<HTMLElement>('[data-wn-x]').forEach((b) => (b.onclick = close));
   box.onclick = (e) => { if (e.target === box) close(); };
 }
+
+const FAQ: Array<[string, string]> = [
+  ['Jak zaktualizować aplikację?', 'Pobierz nowe APK z linku i zainstaluj na wierzch. Dane zostają na telefonie. Odinstalowanie usuwa dane, więc wcześniej zrób pełną kopię w Ustawieniach.'],
+  ['Gdzie są moje dane?', 'Tylko na Twoim telefonie. Aplikacja pobiera dane rynkowe z publicznych źródeł, ale nie wysyła nigdzie Twojego portfela, transakcji ani notatek.'],
+  ['Jak dać dane do analizy AI?', 'Ustawienia → Wyciąg danych → „Kopiuj dla AI” i wklej do czatu. Plik zawiera transakcje z ryzykiem w dniu zakupu, plan, cele i notatki.'],
+  ['Jak podzielić się strategią z kolegą?', 'Więcej → Strategia → Udostępnij. Kolega wkleja wiadomość w „Wczytaj”. Przechodzą tylko zasady, nigdy Twój portfel.'],
+  ['Jak zmienić profil inwestora?', 'Więcej → Strategia → Profil inwestora. Quiz możesz powtórzyć w każdej chwili.'],
+  ['Co znaczy ryzyko 0–1?', 'Gdzie jest cena w cyklu BTC: 0 to okolice den, 1 okolice szczytów. Poniżej 0,45 plan DCA kupuje więcej, powyżej 0,55 stopniowo sprzedaje. To model z historii, nie prognoza.'],
+];
+
+/** Treść okienka „Pomoc”: wersja, pełna historia zmian i najczęstsze pytania. */
+export function helpHTML(): string {
+  return `<div class="row"><span class="sm">Wersja aplikacji</span><b>${esc(APP_VERSION)}</b></div>
+  <h3 style="margin:14px 0 4px">Co nowego</h3>
+  <p class="sm">Każda aktualizacja: co dodaliśmy i co poprawiliśmy. Najnowsze na górze.</p>
+  ${list()}
+  <h3 style="margin:16px 0 4px">Najczęstsze pytania</h3>
+  ${FAQ.map(([q, a]) => `<details class="rw"><summary><span>${esc(q)}</span></summary><p class="sm">${esc(a)}</p></details>`).join('')}
+  <p class="sm" style="margin-top:12px">CycleMetric by SAZ to narzędzie edukacyjne. Nic tutaj nie jest poradą inwestycyjną.</p>`;
+}
+
+export function openHelp(): void {
+  (window as unknown as { __CM_SHEET2__?: (t: string, h: string) => void }).__CM_SHEET2__?.('Pomoc i aktualizacje', helpHTML());
+}

@@ -14,6 +14,7 @@ export const CHANGELOG: Release[] = [
       'Raporty → Market Replay: gra „Decyzja w ciemno”. Losowy tydzień z historii, decydujesz, potem widzisz rok później i wynik modelu ryzyka.',
       'Okienka: strona pod spodem się nie przewija, okienko zamkniesz przeciągnięciem w dół.',
       'Opis ryzyka pokazuje aktualny model. Wykres na Starcie nie oddala się w pustkę.',
+      'Menu → Pomoc: wszystkie aktualizacje z opisem, co doszło i co poprawiono, numer wersji i najczęstsze pytania.',
     ],
   },
   {

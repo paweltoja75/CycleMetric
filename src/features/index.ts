@@ -22,7 +22,7 @@ import { mountHashRibbons, mountStables } from './risk/chainExtraView';
 import { mountAlerts } from './start/alertsView';
 import { mountRiskChart } from './risk/riskChartView';
 import { mountCostBasis } from './risk/costBasisView';
-import { mountChangelog } from './settings/changelogView';
+import { mountChangelog, openHelp } from './settings/changelogView';
 import { mountStrategy } from './settings/strategyView';
 import { mountGoals } from './portfolio/goalsView';
 import { mountLifeGoals } from './portfolio/lifeGoalsView';
@@ -113,6 +113,7 @@ export function initFeatures(): void {
   window.__CM_FEAT__ = mountFeatures;
   window.__CM_FIND__ = findAndFlash;
   document.addEventListener('click', (e) => {
+    if ((e.target as HTMLElement).closest('[data-help],#d-help')) { openHelp(); return; }
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-nav]');
     if (!b) return;
     try {
