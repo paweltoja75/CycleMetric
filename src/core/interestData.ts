@@ -64,3 +64,27 @@ export function interestScore(pts: Point[]): { avg7: number; score: number; vsYe
   const yAvg = yr.reduce((a, p) => a + p[1], 0) / yr.length;
   return { avg7, score, vsYear: (avg7 / yAvg - 1) * 100 };
 }
+
+/** Miesięczne wyświetlenia od lipca 2015 (początek danych Wikimedia), cache 24 h. */
+const MKEY = 'cm_wiki_m_v1';
+export function cachedInterestMonthly(): InterestData | null {
+  try {
+    const raw = localStorage.getItem(MKEY);
+    return raw ? (JSON.parse(raw) as InterestData) : null;
+  } catch {
+    return null;
+  }
+}
+export function loadInterestMonthly(): Promise<InterestData | null> {
+  const c = cachedInterestMonthly();
+  if (c && Date.now() - c.at < 24 * 3600_000) return Promise.resolve(c);
+  const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/Bitcoin/monthly/20150701/${ymd(Date.now())}`;
+  return fetchWithTimeout(url, 10000)
+    .then((r) => r.json())
+    .then((j) => {
+      const d = { at: Date.now(), pts: parseWiki(j) };
+      if (d.pts.length) localStorage.setItem(MKEY, JSON.stringify(d));
+      return d.pts.length ? d : c;
+    })
+    .catch(() => c);
+}
