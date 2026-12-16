@@ -184,3 +184,24 @@ describe('nakładka poprzednich cykli', () => {
     expect(h[b.length - 1]!).toBeLessThan(f[b.length - 1]!);
   });
 });
+
+import { hashRibbons, smaDays } from '../src/math/hashRibbons';
+import { parseHashrate, parseStables } from '../src/core/chainExtra';
+describe('hash ribbons i stablecoiny', () => {
+  const D = 86_400_000;
+  it('parsery', () => {
+    expect(parseHashrate({ hashrates: [{ timestamp: 1700000000, avgHashrate: 5e20 }] })).toEqual([[1700000000000, 500]]);
+    expect(parseStables([{ date: '1700000000', totalCirculatingUSD: { peggedUSD: 1.3e11 } }])).toEqual([[1700000000000, 130]]);
+    expect(parseStables({})).toEqual([]);
+  });
+  it('SMA po dniach', () => {
+    const s = Array.from({ length: 100 }, (_, i) => [i * D, 10] as [number, number]);
+    expect(smaDays(s, 30).at(-1)![1]).toBe(10);
+  });
+  it('spadek hashrate = kapitulacja, potem odbicie', () => {
+    const s = Array.from({ length: 300 }, (_, i) => [i * D, i < 150 ? 100 : i < 200 ? 70 : 120] as [number, number]);
+    expect(hashRibbons(s.slice(0, 190))!.state).toBe('capitulation');
+    const r = hashRibbons(s)!;
+    expect(r.lastBuy).not.toBeNull();
+  });
+});

@@ -1,0 +1,71 @@
+import { getData } from '../../core/store';
+import { cachedHashrate, cachedStables, loadHashrate, loadStables } from '../../core/chainExtra';
+import { hashRibbons } from '../../math/hashRibbons';
+import { pctOver, type Point } from '../../math/stats';
+import { MultiChart } from '../../ui/chart/multiChart';
+import { DAY, dateUtc, fx, live, sgn, usd } from '../ui';
+
+/** Hash Ribbons (mempool.space) i podaż stablecoinów (DefiLlama) w zakładce On-chain. */
+export function mountHashRibbons(el: HTMLElement): void {
+  el.innerHTML = `<div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Hash Ribbons</h2><span class="chip">mempool.space</span></div>
+  <div data-hr-t style="padding:0 12px"></div><div data-hr-ch style="padding:0 4px"></div><div class="sm" data-hr-ro style="padding:4px 12px"></div>
+  <details style="padding:0 12px"><summary class="sm">Jak czytać</summary><p class="sm">Średnia 30-dniowa hashrate pod 60-dniową oznacza kapitulację górników: wyłączają maszyny i sprzedają BTC. Powrót 30D nad 60D kończy kapitulację. W przeszłości takie odbicia wypadały blisko dołków (np. 01.2019, 08.2022, 01.2023). Koncepcja publiczna (Charles Edwards), liczona tu z danych mempool.space. Kontekst, nie sygnał.</p></details></div>`;
+  const chart = new MultiChart(el.querySelector<HTMLElement>('[data-hr-ch]')!, [], { height: 200, xMode: 'time', fmtL: (v) => fx(v, 0) + ' EH/s', readout: el.querySelector<HTMLElement>('[data-hr-ro]'), view: [Date.now() - 3 * 365 * DAY, Date.now() + 20 * DAY] });
+  let pts: Point[] = cachedHashrate()?.pts ?? [];
+  const draw = (): void => {
+    const r = pts.length ? hashRibbons(pts) : null;
+    const t = el.querySelector<HTMLElement>('[data-hr-t]')!;
+    if (!r) {
+      t.innerHTML = '<p class="sm">Pobieram historię hashrate…</p>';
+      return;
+    }
+    const f = r.fast[r.fast.length - 1][1], s = r.slow[r.slow.length - 1][1];
+    const lab = r.state === 'capitulation' ? ['Kapitulacja górników', 'wa'] : r.state === 'recovery' ? ['Odbicie po kapitulacji', 'ok'] : ['Normalnie', ''];
+    t.innerHTML = `<div class="row" style="min-height:44px"><span>Stan<br><span class="sm">30D ${fx(f, 0)} / 60D ${fx(s, 0)} EH/s</span></span><span class="chip ${lab[1]}">${lab[0]}</span></div>
+    <div class="sm">${r.since ? `Ostatnia zmiana: ${dateUtc(r.since)}.` : ''}${r.lastBuy ? ` Ostatnie odbicie 30D nad 60D: ${dateUtc(r.lastBuy)}.` : ''}</div>`;
+    chart.setSeries([
+      { name: '30D', color: '#38bdf8', pts: r.fast, axis: 'L', width: 2, fmt: (v) => fx(v, 0) + ' EH/s' },
+      { name: '60D', color: '#f59e0b', pts: r.slow, axis: 'L', fmt: (v) => fx(v, 0) + ' EH/s' },
+    ]);
+  };
+  void loadHashrate().then((d) => {
+    if (d) pts = d.pts;
+    else el.querySelector<HTMLElement>('[data-hr-t]')!.innerHTML = '<p class="sm">mempool.space nie odpowiada. Spróbuję przy następnym otwarciu.</p>';
+    if (d) draw();
+  });
+  live(el, draw);
+}
+
+export function mountStables(el: HTMLElement): void {
+  el.innerHTML = `<div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Podaż stablecoinów</h2><span class="chip">DefiLlama</span></div>
+  <div data-st-t style="padding:0 12px"></div><div data-st-ch style="padding:0 4px"></div><div class="sm" data-st-ro style="padding:4px 12px"></div>
+  <details style="padding:0 12px"><summary class="sm">Jak czytać</summary><p class="sm">Stablecoiny (USDT, USDC i inne) to dolary już wpuszczone do świata krypto: „sucha amunicja” na zakupy. Rosnąca podaż to płynność napływająca do rynku, malejąca to odpływ. SSR = kapitalizacja BTC / podaż stablecoinów: niski SSR oznacza dużą siłę nabywczą względem BTC. Źródło: DefiLlama, bez klucza.</p></details></div>`;
+  const chart = new MultiChart(el.querySelector<HTMLElement>('[data-st-ch]')!, [], { height: 200, xMode: 'time', logR: true, fmtL: (v) => fx(v, 0) + ' mld', readout: el.querySelector<HTMLElement>('[data-st-ro]'), view: [Date.now() - 5 * 365 * DAY, Date.now() + 20 * DAY] });
+  let pts: Point[] = cachedStables()?.pts ?? [];
+  const draw = (): void => {
+    const t = el.querySelector<HTMLElement>('[data-st-t]')!;
+    if (!pts.length) {
+      t.innerHTML = '<p class="sm">Pobieram dane z DefiLlama…</p>';
+      return;
+    }
+    const D = getData();
+    const now = pts[pts.length - 1][1];
+    const c30 = pctOver(pts, 30), c90 = pctOver(pts, 90);
+    const h = D.ext?.chain?.height;
+    const btcSupply = h ? (() => { let s = 0, r = 50, left = h; while (left > 0) { const n = Math.min(210000, left); s += n * r; left -= n; r /= 2; } return s; })() : 19.9e6;
+    const ssr = D.price ? (D.price * btcSupply) / (now * 1e9) : null;
+    t.innerHTML = `<div class="row" style="min-height:44px"><span>Łącznie<br><span class="sm">30 dni ${c30 == null ? '—' : sgn(c30, 1, '%')} · 90 dni ${c90 == null ? '—' : sgn(c90, 1, '%')}</span></span><b>${fx(now, 0)} mld USD</b></div>
+    <div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>SSR (BTC / stablecoiny)<br><span class="sm">niżej = więcej siły nabywczej</span></span><b>${ssr == null ? '—' : fx(ssr, 1)}</b></div>
+    <p class="sm" style="margin:4px 0">${c90 == null ? '' : c90 > 3 ? 'Podaż rośnie: płynność napływa do krypto.' : c90 < -1 ? 'Podaż maleje: płynność odpływa z krypto.' : 'Podaż stoi w miejscu.'}</p>`;
+    const btc = D.closes.filter((p) => p[0] >= pts[0][0]);
+    chart.setSeries([
+      { name: 'Stablecoiny', color: '#22c55e', pts, axis: 'L', width: 2, fmt: (v) => fx(v, 0) + ' mld' },
+      { name: 'BTC', color: '#f59e0b', pts: btc, axis: 'R', fmt: (v) => usd(v) },
+    ]);
+  };
+  void loadStables().then((d) => {
+    if (d) { pts = d.pts; draw(); }
+    else if (!pts.length) el.querySelector<HTMLElement>('[data-st-t]')!.innerHTML = '<p class="sm">DefiLlama nie odpowiada. Spróbuję przy następnym otwarciu.</p>';
+  });
+  live(el, draw);
+}
