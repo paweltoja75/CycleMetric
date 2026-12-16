@@ -1,9 +1,10 @@
 import { STATIC_INDEX, search, type NavTarget, type SearchEntry } from './searchIndex';
 import { esc } from '../ui';
+import { buildLiveIndex, snippet } from './liveIndex';
 
 declare global {
   interface Window {
-    __CM_NAV__?: (t: NavTarget) => void;
+    __CM_NAV__?: (t: NavTarget, quiet?: boolean) => void;
   }
 }
 
@@ -29,13 +30,29 @@ export function mountSearch(drawer: HTMLElement): void {
   box.className = 'sres';
   input.closest('label')!.after(box);
   let hits: SearchEntry[] = [];
+  let live: SearchEntry[] = [];
+  let state: 'idle' | 'busy' | 'ready' = 'idle';
+  const warm = () => {
+    if (state !== 'idle') return;
+    state = 'busy';
+    buildLiveIndex()
+      .then((l) => { live = l; })
+      .catch(() => { /* zostaje indeks ręczny */ })
+      .finally(() => { state = 'ready'; draw(); });
+  };
   const draw = () => {
     const q = input.value.trim();
-    hits = q ? search(q, [...STATIC_INDEX, ...dynamicEntries()]) : [];
+    hits = q ? search(q, [...STATIC_INDEX, ...dynamicEntries(), ...live]) : [];
+    const more = state === 'busy' ? '<p class="sm" style="padding:6px 4px">Przeszukuję wszystkie ekrany…</p>' : '';
     box.innerHTML = q
       ? hits.length
-        ? hits.map((h, i) => `<button class="item" data-hit="${i}"><span>${esc(h.title)}<small>${esc(h.where)}</small></span></button>`).join('')
-        : `<p class="sm" style="padding:8px 4px">Nic nie znaleziono dla „${esc(q)}”. Spróbuj: cykl, Benner, CPI, płynność, korelacja, ETF, DCA.</p>`
+        ? hits.map((h, i) => {
+            const sn = h.live ? snippet(h.kw, q) : '';
+            return `<button class="item" data-hit="${i}"><span>${esc(h.title)}<small>${esc(h.where)}</small>${sn && sn !== h.title ? `<small class="snip">${esc(sn)}</small>` : ''}</span></button>`;
+          }).join('') + more
+        : state === 'busy'
+          ? more
+          : `<p class="sm" style="padding:8px 4px">Nic nie znaleziono dla „${esc(q)}”. Spróbuj: DCA, ryzyko, cel, CPI, płynność, halving, ETF.</p>`
       : '';
     box.querySelectorAll<HTMLElement>('[data-hit]').forEach((b) => (b.onclick = () => {
       const h = hits[+b.dataset.hit!];
@@ -44,7 +61,8 @@ export function mountSearch(drawer: HTMLElement): void {
       window.__CM_NAV__?.(h.nav);
     }));
   };
-  input.addEventListener('input', draw);
+  input.addEventListener('focus', warm);
+  input.addEventListener('input', () => { warm(); draw(); });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && hits[0]) { const h = hits[0]; input.value = ''; draw(); input.blur(); window.__CM_NAV__?.(h.nav); }
   });
@@ -58,7 +76,7 @@ export function findAndFlash(text: string): void {
   if (text.startsWith('w:')) el = view.querySelector<HTMLElement>(`[data-w="${text.slice(2)}"]`);
   else {
     const n = text.toLowerCase();
-    const cand = view.querySelectorAll<HTMLElement>('h2, h3, summary, b, .eb, label');
+    const cand = view.querySelectorAll<HTMLElement>('h1, h2, h3, summary, .eb, b, label');
     for (const c of cand) if (c.textContent && c.textContent.toLowerCase().includes(n)) { el = c; break; }
   }
   if (!el) return;
@@ -69,4 +87,21 @@ export function findAndFlash(text: string): void {
   card.scrollIntoView({ behavior: 'smooth', block: 'center' });
   card.classList.add('flash');
   setTimeout(() => card.classList.remove('flash'), 1800);
+}
+
+/** Lupa na górnym pasku: otwiera menu i od razu ustawia kursor w polu wyszukiwania. */
+export function mountSearchButton(): void {
+  const gear = document.getElementById('privBtn');
+  if (!gear || document.getElementById('srchBtn')) return;
+  const b = document.createElement('button');
+  b.className = 'ib';
+  b.id = 'srchBtn';
+  b.setAttribute('aria-label', 'Szukaj');
+  b.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
+  gear.before(b);
+  b.onclick = () => {
+    document.getElementById('menu')?.click();
+    const i = document.querySelector<HTMLInputElement>('#drawer .search input');
+    setTimeout(() => i?.focus(), 60);
+  };
 }

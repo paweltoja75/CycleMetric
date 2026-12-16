@@ -87,8 +87,11 @@ svg[style*="width:100%"]{height:auto}
 
 /* --- moduły (features) --- */
 .flash{outline:2px solid var(--p);outline-offset:2px;transition:outline-color 1.6s}
-.sres{display:flex;flex-direction:column;gap:2px;max-height:50vh;overflow:auto}
+.sres{display:flex;flex-direction:column;gap:4px;max-height:55vh;overflow:auto;flex-shrink:0}
+.sres .item{flex-shrink:0;height:auto;min-height:44px;align-items:flex-start;padding-top:8px;padding-bottom:8px}
+.sres .item span{display:block;min-width:0}
 .sres .item small{display:block}
+.sres .item small.snip{opacity:.75;font-size:11px;line-height:1.35;margin-top:2px;white-space:normal}
 .ctab td,.ctab th{padding:6px 4px;border-top:1px solid var(--d);vertical-align:top}
 .wh:active{background:var(--d)}
 @media (prefers-reduced-motion:reduce){.flash{transition:none}}

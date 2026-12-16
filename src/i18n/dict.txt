@@ -1179,3 +1179,17 @@ Przetłumaczone ekrany, opisy, Akademia, quiz profilu, Pomoc i teksty z liczbami
 Miesiące na osiach wykresów w wybranym języku.|Chart axis months in the chosen language.
 Dane przykładowe|Sample data
 Dane z cache|Cached data
+Przeszukuję wszystkie ekrany…|Searching all screens…
+Profil inwestora (quiz)|Investor profile (quiz)
+Moje cele (samochód, dom, kredyt)|My goals (car, house, loan)
+Gra „Decyzja w ciemno”|"Blind decision" game
+Koszt holderów STH / LTH|STH / LTH holder cost
+Pasek alertów i aktualizacji|Alert and update bar
+Pomoc, aktualizacje i co nowego|Help, updates and what's new
+Język aplikacji|App language
+Zegar koniunktury USA (reguła Sahm)|US business cycle clock (Sahm rule)
+Wyszukiwarka, która naprawdę znajduje|Search that actually finds things
+Lupa na górnym pasku otwiera wyszukiwarkę od razu z kursorem w polu.|The magnifier in the top bar opens search with the cursor ready in the field.
+Szuka w treści wszystkich ekranów (nagłówki i opisy kart), nie tylko w liście skrótów. Pod wynikiem widać fragment tekstu z trafieniem.|Searches the content of every screen (card headings and descriptions), not just a shortcut list. Each result shows the matching snippet.
+Dotknięcie wyniku przenosi na właściwy ekran, przewija do karty i podświetla ją.|Tapping a result opens the right screen, scrolls to the card and highlights it.
+Krótkie słowa pasują do początku wyrazu (np. „gra” nie trafia w „infrastruktura”). Działa też bez polskich znaków i po angielsku.|Short words match the start of a word (e.g. "gra" doesn't hit "infrastruktura"). Works without Polish characters and in English too.

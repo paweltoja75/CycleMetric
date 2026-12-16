@@ -7,6 +7,16 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '16.12.2026',
+    title: 'Wyszukiwarka, która naprawdę znajduje',
+    items: [
+      'Lupa na górnym pasku otwiera wyszukiwarkę od razu z kursorem w polu.',
+      'Szuka w treści wszystkich ekranów (nagłówki i opisy kart), nie tylko w liście skrótów. Pod wynikiem widać fragment tekstu z trafieniem.',
+      'Dotknięcie wyniku przenosi na właściwy ekran, przewija do karty i podświetla ją.',
+      'Krótkie słowa pasują do początku wyrazu (np. „gra” nie trafia w „infrastruktura”). Działa też bez polskich znaków i po angielsku.',
+    ],
+  },
+  {
+    date: '16.12.2026',
     title: 'Język aplikacji: polski i angielski',
     items: [
       'Ustawienia → Język · Language: wybór z flagą i nazwą (Polski, English). Po zmianie aplikacja uruchamia się ponownie, dane zostają.',

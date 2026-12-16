@@ -16,6 +16,8 @@ export interface SearchEntry {
   where: string;
   kw: string;
   nav: NavTarget;
+  /** Wpis zebrany z żywego ekranu (pełny tekst karty w kw). */
+  live?: boolean;
 }
 
 const A = (an: NavTarget['an'], extra: Partial<NavTarget> = {}): NavTarget => ({ page: 'analiza', an, ...extra });
@@ -93,22 +95,40 @@ export const STATIC_INDEX: SearchEntry[] = [
   { title: 'Centrum danych', where: 'Więcej', kw: 'centrum danych źródła fred klucz etf binance mempool status', nav: { page: 'wiecej', sheet: 'info:data' } },
   { title: 'Strategia: opisz, udostępnij, wczytaj', where: 'Więcej', kw: 'strategia plan udostępnij kolega wczytaj kod podziel się', nav: { page: 'wiecej', find: 'Strategia' } },
   { title: 'Wyciąg danych i kopia', where: 'Ustawienia', kw: 'wyciąg dane eksport pobierz ai analiza kopia import json backup przywróć', nav: { page: 'start', sheet: 'set' } },
+  { title: 'Profil inwestora (quiz)', where: 'Więcej · Strategia', kw: 'profil inwestora quiz ankieta horyzont ryzyko ostrożny zrównoważony dynamiczny', nav: { page: 'wiecej', find: 'Strategia' } },
+  { title: 'Moje cele (samochód, dom, kredyt)', where: 'Więcej · Kula Śnieżna', kw: 'cele moje cele samochód auto dom mieszkanie kredyt spłata oszczędzanie motywacja postęp', nav: { page: 'wiecej', find: 'Moje cele' } },
+  { title: 'Gra „Decyzja w ciemno”', where: 'Raporty · Market Replay', kw: 'gra decyzja w ciemno quiz replay historia trening', nav: { page: 'raporty', rp: 3 } },
+  { title: 'Koszt holderów STH / LTH', where: 'Analiza · On-chain', kw: 'sth lth koszt holderów nowi kupujący james check cena realizowana', nav: A('risk', { rk: 2, find: 'Koszt' }) },
+  { title: 'Pasek alertów i aktualizacji', where: 'Start', kw: 'baner banner pasek alert alerty ostrzeżenie aktualizacja nowa wersja', nav: { page: 'start' } },
+  { title: 'Pomoc, aktualizacje i co nowego', where: 'Menu · Pomoc', kw: 'pomoc faq aktualizacja aktualizacje wersja co nowego changelog pobierz apk', nav: { page: 'wiecej', sheet: 'help' } },
+  { title: 'Zegar koniunktury USA (reguła Sahm)', where: 'Analiza · Macro · Gdzie jesteśmy', kw: 'zegar koniunktury recesja sahm bezrobocie zasiłek inflacja cykl biznesowy', nav: M(0, { find: 'Zegar' }) },
+  { title: 'Język aplikacji', where: 'Ustawienia', kw: 'język language polski angielski english flaga tłumaczenie', nav: { page: 'start', sheet: 'set' } },
   { title: 'Ustawienia i motyw', where: 'Ustawienia', kw: 'ustawienia motyw jasny ciemny gęstość wygląd', nav: { page: 'start', sheet: 'set' } },
 ];
 
 export const norm = (s: string): string =>
   s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l');
 
-/** Każde słowo zapytania musi wystąpić (jako fragment) w tytule, miejscu lub słowach kluczowych. */
-export function search(q: string, entries: SearchEntry[], limit = 12): SearchEntry[] {
+/** Czy któreś słowo tekstu zaczyna się od w (żeby „gra” nie trafiało w „infrastruktura”). */
+const hasWord = (text: string, w: string): boolean => {
+  if (w.length >= 4 || /[^a-z0-9]/.test(w)) return text.includes(w);
+  return (' ' + text).replace(/[^a-z0-9&]+/g, ' ').includes(' ' + w);
+};
+
+/** Każde słowo zapytania musi wystąpić w tytule, miejscu lub treści. Tytuł waży najwięcej, ręczne wpisy przed zebranymi. */
+export function search(q: string, entries: SearchEntry[], limit = 15): SearchEntry[] {
   const words = norm(q).split(/\s+/).filter(Boolean);
   if (!words.length) return [];
   const scored: Array<[number, SearchEntry]> = [];
+  const seen = new Set<string>();
   for (const e of entries) {
     const t = norm(e.title), all = `${t} ${norm(e.where)} ${norm(e.kw)}`;
-    if (!words.every((w) => all.includes(w))) continue;
-    let score = 0;
-    for (const w of words) { if (t.startsWith(w)) score += 3; else if (t.includes(w)) score += 2; else score += 1; }
+    if (!words.every((w) => hasWord(all, w))) continue;
+    const id = t + '|' + JSON.stringify({ ...e.nav, find: undefined });
+    if (seen.has(id)) continue;
+    seen.add(id);
+    let score = e.live ? 0 : 1;
+    for (const w of words) { if (t.startsWith(w)) score += 4; else if (hasWord(t, w)) score += 3; else if (!e.live) score += 2; else score += 1; }
     scored.push([score, e]);
   }
   return scored.sort((a, b) => b[0] - a[0]).slice(0, limit).map((x) => x[1]);

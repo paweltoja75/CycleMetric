@@ -41,7 +41,7 @@ import { mountLongCycles } from './cycles/longCycles';
 import { mountMemo } from './start/memoView';
 import { mountDataCenter } from './settings/dataCenter';
 import { mountLoukas } from './cycles/loukasView';
-import { findAndFlash, mountSearch } from './search/searchView';
+import { findAndFlash, mountSearch, mountSearchButton } from './search/searchView';
 import type { NavTarget } from './search/searchIndex';
 
 const REGISTRY: Record<string, (el: HTMLElement) => void> = {
@@ -126,6 +126,7 @@ export function initFeatures(): void {
   });
   const drawer = document.getElementById('drawer');
   if (drawer) mountSearch(drawer);
+  mountSearchButton();
   const settings = document.getElementById('sheet');
   if (settings) mountFeatures(settings);
 }
