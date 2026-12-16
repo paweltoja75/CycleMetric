@@ -1,5 +1,6 @@
 import { CHANGELOG } from '../../data/changelog';
 import { esc } from '../ui';
+import { bindUpdateRow, updateRowHTML } from './updateView';
 
 /** Wersja z CI (1.0.N) albo „lokalna” przy budowie poza CI. */
 export const APP_VERSION: string = (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_APP_VERSION ?? 'lokalna';
@@ -52,7 +53,7 @@ const FAQ: Array<[string, string]> = [
 
 /** Treść okienka „Pomoc”: wersja, pełna historia zmian i najczęstsze pytania. */
 export function helpHTML(): string {
-  return `<div class="row"><span class="sm">Wersja aplikacji</span><b>${esc(APP_VERSION)}</b></div>
+  return `<div class="row"><span class="sm">Wersja aplikacji</span><b>${esc(APP_VERSION)}</b></div>${updateRowHTML()}
   <h3 style="margin:14px 0 4px">Co nowego</h3>
   <p class="sm">Każda aktualizacja: co dodaliśmy i co poprawiliśmy. Najnowsze na górze.</p>
   ${list()}
@@ -63,4 +64,6 @@ export function helpHTML(): string {
 
 export function openHelp(): void {
   (window as unknown as { __CM_SHEET2__?: (t: string, h: string) => void }).__CM_SHEET2__?.('Pomoc i aktualizacje', helpHTML());
+  const b = document.getElementById('s2b');
+  if (b) bindUpdateRow(b);
 }

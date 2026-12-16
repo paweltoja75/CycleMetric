@@ -20,6 +20,7 @@ import { mountInterest } from './sentiment/interestView';
 import { mountMonthly } from './brief/monthlyView';
 import { mountHashRibbons, mountStables } from './risk/chainExtraView';
 import { mountAlerts } from './start/alertsView';
+import { mountUpdateBanner } from './settings/updateView';
 import { mountRiskChart } from './risk/riskChartView';
 import { mountCostBasis } from './risk/costBasisView';
 import { mountChangelog, openHelp } from './settings/changelogView';
@@ -57,6 +58,7 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   onchain: mountOnchain,
   etf: mountEtf,
   backup: mountBackup,
+  update: mountUpdateBanner,
   costbasis: mountCostBasis,
   lifegoals: mountLifeGoals,
   strategy: mountStrategy,
