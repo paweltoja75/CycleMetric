@@ -16,6 +16,7 @@ import { mountBackup } from './settings/backupView';
 import { mountGold } from './macro/goldView';
 import { mountRates } from './macro/ratesView';
 import { mountInterest } from './sentiment/interestView';
+import { mountMonthly } from './brief/monthlyView';
 import { mountGoals } from './portfolio/goalsView';
 import { mountRiskHeatmap } from './risk/heatmapView';
 import { mountBottomOrder, mountBusinessClock } from './macro/businessView';
@@ -54,6 +55,7 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   riskhist: mountRiskHistory,
   heatmap: mountRiskHeatmap,
   goals: mountGoals,
+  monthly: mountMonthly,
   interest: mountInterest,
   leverage: mountLeverage,
   fng: mountFng,

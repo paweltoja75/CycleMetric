@@ -182,7 +182,7 @@ function openFull(){let f=$('fs');if(!f){f=document.createElement('div');f.id='f
 const NOTES=load('cm_notes',[]);window.__CM_NOTES__=NOTES;
 const PIN="<svg class='pin' viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3H7l3-3zM12 12v9'/></svg>";
 function repHTML(){return pl('rp',['Notatki','Markery','Scenariusze','Market Replay','Wiedza'],rp)+[
- `<div data-feat='brief'></div>`,
+ `<div data-feat='monthly'></div><div data-feat='brief'></div>`,
  `<div class='card'><h2>Markery na wykresie</h2>${(window.__CM_CHART__?window.__CM_CHART__.markers():[]).map(m=>`<label class='src'><span>${esc(m.label)}<br><span class='sm'>${new Date(m.t).toLocaleDateString('pl-PL')}</span></span><input type='checkbox' data-mk='${m.id}' ${m.on?'checked':''} style='margin-left:auto;width:22px;height:22px;accent-color:var(--p)'>${m.custom?`<button class='ib' data-mkdel='${m.id}' aria-label='Usuń marker'><svg viewBox='0 0 24 24'><path d='M6 6l12 12M18 6L6 18'/></svg></button>`:''}</label>`).join('')}<div class='eb' style='margin-top:12px'>Własny marker</div><input class='fld' id='mk-d' type='date'><input class='fld' id='mk-l' placeholder='Opis, np. CPI, FOMC, moje wejście'><button class='sbtn' id='mk-add'>+ Dodaj marker</button><p class='sm'>Włączone markery pokazują się w Chart Lab jako pionowe linie.</p></div>`,
  `<div data-feat='scenarios'></div>`,
  `<div data-feat='replay'></div>`,know()][rp]}

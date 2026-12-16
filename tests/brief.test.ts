@@ -53,3 +53,22 @@ describe('import CSV Binance', () => {
   });
   it('nieznany plik', () => expect(parseBinanceCsv('a,b\n1,2').entries).toEqual([]));
 });
+
+import { change, hiLo, monthRange } from '../src/math/monthly';
+describe('raport miesięczny', () => {
+  const now = Date.UTC(2026, 11, 16, 12);
+  it('zakresy miesięcy', () => {
+    const r0 = monthRange(0, now), r1 = monthRange(1, now);
+    expect(r0.label).toBe('grudzień 2026');
+    expect(r0.partial).toBe(true);
+    expect(r1.label).toBe('listopad 2026');
+    expect(r1.partial).toBe(false);
+    expect(new Date(r1.from + 1).getUTCMonth()).toBe(10);
+  });
+  it('zmiana i ekstrema', () => {
+    const s: [number, number][] = [[Date.UTC(2026, 9, 31), 100], [Date.UTC(2026, 10, 10), 130], [Date.UTC(2026, 10, 30), 110]];
+    const r = monthRange(1, now);
+    expect(change(s, r).pct).toBeCloseTo(10);
+    expect(hiLo(s, r)).toEqual({ hi: 130, lo: 110 });
+  });
+});
