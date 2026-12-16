@@ -1,0 +1,47 @@
+/**
+ * „Co nowego”: lista zmian widoczna w aplikacji (Więcej → Co nowego) i okienko po aktualizacji.
+ * Nowe wpisy dopisujemy na górze przy każdym wydaniu. Numer wersji w aplikacji pochodzi z CI (1.0.N).
+ */
+export interface Release { date: string; title: string; items: string[] }
+
+export const CHANGELOG: Release[] = [
+  {
+    date: '16.12.2026',
+    title: 'Ryzyko jak u Cowena i aktualizacje bez odinstalowania',
+    items: [
+      'Nowa wersja instaluje się na starą: stały podpis aplikacji i rosnący numer wersji. Dane zostają na telefonie.',
+      'Ekran „Co nowego” z numerem wersji i okienko po każdej aktualizacji.',
+      'Model ryzyka w stylu Benjamina Cowena (cena do średniej 374 dni × czas, historia od 2010 r.), wybór modelu i wygładzanie.',
+      'Wykres ryzyka: cena BTC kolorowana ryzykiem od niebieskiego do czerwonego, linia ryzyka i ceny dla poziomów 0,1–0,9.',
+      'Pasek alertów na Starcie: ryzyko, skrajny strach lub chciwość, dźwignia, kapitulacja górników, reguła Sahm.',
+      'On-chain: Hash Ribbons (mempool.space) oraz podaż stablecoinów i SSR (DefiLlama).',
+      'Raport miesięczny do udostępnienia.',
+      'Zainteresowanie Bitcoinem z Wikipedii od 2015 r. na tle ceny.',
+      'Chart Lab: nakładka poprzednich cykli (od dna albo od halvingu).',
+      'Start: przycisk LOG (zapamiętany), nowa lista aktywów (BTC.D, ETH.D, USDT.D, TOTAL, TOTAL3, SPX, Nasdaq, Brent i inne), zawsze BTC/USD na starcie.',
+    ],
+  },
+  {
+    date: '15.12.2026 (wieczór)',
+    title: 'Plan z repozytorium i burza mózgów',
+    items: [
+      'Powiadomienia: makro przed publikacją, dzień DCA, zmiana strefy ryzyka, przegrzana dźwignia, cena przy Twojej linii z Chart Lab.',
+      'Rejestr: Dynamic DCA na dziś, import CSV z Binance, Twoja średnia względem ceny realizowanej.',
+      'BRIEF z tagami, archiwum i dziennikiem tez; Scenariusze z prawdopodobieństwami.',
+      'Tryb prywatny (oko na górnym pasku).',
+      'Macro: zegar koniunktury USA, kolejność dołków złoto → akcje → BTC, cykle cywilizacyjne.',
+      'Memo dnia w Terminalu, mapa cieplna ryzyka, quizy w Akademii, cele na 5/10/20 lat, Centrum stanu danych.',
+    ],
+  },
+  {
+    date: '15.12.2026 (popołudnie)',
+    title: 'Kompas, widgety i Chart Lab',
+    items: [
+      'Kompas wg metody Cowena i Akademia (5 poziomów, 16 lekcji).',
+      'Widgety Androida: BTC Puls, Kompas cyklu, DCA dziś, Radar makro.',
+      'Gęstość Startu: Calm, Standard, Dense.',
+      'Chart Lab jak TradingView: interwały, wskaźniki z ustawieniami, rysunki, wykresy syntetyczne, wskaźniki Saz z Pine Script.',
+      'Dane na żywo: Binance, FRED, on-chain i ETF (BGeometrics), CoinMetrics; kopia zapasowa JSON.',
+    ],
+  },
+];

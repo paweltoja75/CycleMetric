@@ -72,3 +72,11 @@ describe('raport miesięczny', () => {
     expect(hiLo(s, r)).toEqual({ hi: 130, lo: 110 });
   });
 });
+
+import { CHANGELOG } from '../src/data/changelog';
+describe('co nowego', () => {
+  it('ma wpisy z datą i punktami', () => {
+    expect(CHANGELOG.length).toBeGreaterThan(0);
+    for (const r of CHANGELOG) expect(r.items.length && r.date && r.title).toBeTruthy();
+  });
+});

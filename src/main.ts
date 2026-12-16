@@ -11,6 +11,7 @@ import { buildLiveModel, type LiveModel } from './core/liveModel';
 import { syncWidgets } from './features/widgets/widgetSync';
 import { onPriceUpdate, onRiskUpdate } from './features/notify/notifyView';
 import { initPrivacy } from './features/settings/privacy';
+import { showWhatsNewOnce } from './features/settings/changelogView';
 import { mergeDaily, mergeWeekly } from './core/history';
 import { cachedMacro, loadMacro } from './core/macroData';
 import { cachedOnchain, loadOnchain } from './core/onchainData';
@@ -119,6 +120,7 @@ async function boot(): Promise<void> {
   await import('./ui/shell.js');
   initFeatures();
   initPrivacy();
+  setTimeout(showWhatsNewOnce, 1200);
   window.__CM_FEAT__?.(document);
 
   void loadExtras(false);
