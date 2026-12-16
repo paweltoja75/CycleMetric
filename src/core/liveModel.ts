@@ -10,6 +10,9 @@ import {
 } from '../math/conditionEngine';
 import { priceReadings } from '../math/realReadings';
 import { evaluatePowerLawRisk } from '../math/powerLaw';
+import { activeRisk } from './riskSelect';
+import { mergeDaily } from './history';
+import { valueAt } from '../math/stats';
 
 /** Model przekazywany do powłoki interfejsu (window.__CM__). */
 export interface LiveModel {
@@ -103,6 +106,9 @@ export function buildLiveModel(snap: MarketSnapshot, src: 'live' | 'cache', now 
   const plPoints: [number, number][] = sel.candles.map((c) => [c.timestamp + WEEK, c.close]);
   const pl = evaluatePowerLawRisk([...plPoints, [now, price]]);
   const plPrev = evaluatePowerLawRisk(plPoints);
+  const ar = activeRisk(mergeDaily(snap.early, snap.daily), snap.weekly, price, now);
+  const riskNow = ar ? ar.last : pl ? pl.risk : risk.volatilityAdjustedScore;
+  const riskWeekAgo = ar ? valueAt(ar.series, now - 7 * DAY) : plPrev ? plPrev.risk : null;
   const c4 = sel.candles.length > 4 ? sel.candles[sel.candles.length - 5].close : price;
   const synthesis = evaluateConditionEngine(
     mapRiskToRegime(risk.regimeLabel),
@@ -111,7 +117,7 @@ export function buildLiveModel(snap: MarketSnapshot, src: 'live' | 'cache', now 
       sma20w: risk.sma20w,
       ema21w: risk.ema21w,
       sma200w: risk.sma200w,
-      risk: pl ? pl.risk : risk.volatilityAdjustedScore,
+      risk: riskNow,
       chg4w: c4 > 0 ? (price / c4 - 1) * 100 : 0,
     }),
     structure,
@@ -134,8 +140,8 @@ export function buildLiveModel(snap: MarketSnapshot, src: 'live' | 'cache', now 
     live: src === 'live',
     src,
     time: new Date(snap.fetchedAt).toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' }),
-    risk: pl ? pl.risk : risk.volatilityAdjustedScore,
-    riskPrev: plPrev ? plPrev.risk : null,
+    risk: riskNow,
+    riskPrev: riskWeekAgo,
     riskV2: risk.volatilityAdjustedScore,
     plFair: pl ? pl.fair : 0,
     plMultiple: pl ? pl.multiple : 0,

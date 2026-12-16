@@ -1,5 +1,6 @@
 import { getData } from '../../core/store';
-import { powerLawFair, powerLawRiskSeries } from '../../math/powerLaw';
+import { powerLawFair } from '../../math/powerLaw';
+import { activeRisk } from '../../core/riskSelect';
 import { valueAt, type Point } from '../../math/stats';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { DAY, esc, fx, live, sgn, usd } from '../ui';
@@ -28,8 +29,8 @@ const zone = (r: number): [string, string] =>
   r < 0.2 ? ['Gł. akumulacja', 'ok'] : r < 0.4 ? ['Akumulacja', 'ok'] : r < 0.6 ? ['Neutralnie', ''] : r < 0.8 ? ['Podwyższone', 'wa'] : ['Wysokie', 'er'];
 
 export function mountRiskHistory(el: HTMLElement): void {
-  el.innerHTML = `<div class="card"><div class="row"><h2>Ryzyko w czasie</h2><span class="chip">Power Law</span></div><div data-rh-t></div>
-  <p class="sm">Ten sam model co wskaźnik powyżej, policzony dla dat w przeszłości. Pokazuje, czy rynek jest dziś bliżej akumulacji czy dystrybucji niż pół roku, rok i cykl temu.</p></div>
+  el.innerHTML = `<div class="card"><div class="row"><h2>Ryzyko w czasie</h2><span class="chip">model z Ustawień</span></div><div data-rh-t></div>
+  <p class="sm">Ten sam model co wskaźnik powyżej (wybór na wykresie ryzyka), policzony dla dat w przeszłości. Pokazuje, czy rynek jest dziś bliżej akumulacji czy dystrybucji niż pół roku, rok i cykl temu.</p></div>
   <div class="card"><div class="row"><h2>Cena a kluczowe średnie</h2><button class="i" data-info="ma" aria-label="Informacje">ⓘ</button></div><div data-rh-ma></div>
   <details><summary class="sm">Jak czytać</summary><p class="sm">20W SMA i 21W EMA tworzą wstęgę wsparcia hossy (BMSB): w hossie cena trzyma się nad nią, utrata wstęgi często zaczynała bessę. 200W SMA to historyczna podłoga bessy. Mayer Multiple = cena / 200D SMA: poniżej 1 to historycznie tanio, powyżej 2,4 przegrzanie.</p></details></div>
   <div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Historia ryzyka i cena</h2><span class="chip">pinch-zoom</span></div><div data-rh-ch style="padding:0 4px"></div><div class="sm" data-rh-ro style="padding:4px 12px"></div>
@@ -56,7 +57,7 @@ export function mountRiskHistory(el: HTMLElement): void {
     const price = closesD[closesD.length - 1][1];
     const pts: [number, number][] = weekly.map((k) => [k[0] + 7 * DAY, k[4]] as [number, number]).filter(([t]) => t <= Date.now());
     pts.push([Date.now(), price]);
-    const rs = powerLawRiskSeries(pts) as Point[];
+    const rs = activeRisk(D.daily, D.weekly, price)?.series ?? [];
     const now = Date.now();
     const rows: [string, number][] = [['Teraz', now], ['6 mies. temu', now - 182 * DAY], ['Rok temu', now - 365 * DAY], ['4 lata temu', now - 4 * 365 * DAY]];
     el.querySelector<HTMLElement>('[data-rh-t]')!.innerHTML =

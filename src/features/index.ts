@@ -19,6 +19,7 @@ import { mountInterest } from './sentiment/interestView';
 import { mountMonthly } from './brief/monthlyView';
 import { mountHashRibbons, mountStables } from './risk/chainExtraView';
 import { mountAlerts } from './start/alertsView';
+import { mountRiskChart } from './risk/riskChartView';
 import { mountGoals } from './portfolio/goalsView';
 import { mountRiskHeatmap } from './risk/heatmapView';
 import { mountBottomOrder, mountBusinessClock } from './macro/businessView';
@@ -57,6 +58,7 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   riskhist: mountRiskHistory,
   heatmap: mountRiskHeatmap,
   goals: mountGoals,
+  riskchart: mountRiskChart,
   alerts: mountAlerts,
   hashribbons: mountHashRibbons,
   stables: mountStables,

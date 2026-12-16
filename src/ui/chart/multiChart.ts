@@ -12,6 +12,8 @@ export interface LineSeries {
   dash?: number[];
   width?: number;
   fmt?: (v: number) => string;
+  /** kolor każdego punktu: seria rysowana kropkami (np. cena kolorowana ryzykiem) */
+  colors?: string[];
 }
 
 export interface MultiChartOptions {
@@ -315,6 +317,20 @@ export class MultiChart {
     c.beginPath(); c.rect(this.padL, 0, plotW, H - this.padB); c.clip();
     for (const s of this.series) {
       const axis = s.axis ?? 'R';
+      if (s.colors) {
+        const vis = s.pts.filter(([x]) => x >= this.a && x <= this.b).length;
+        const step = Math.max(1, Math.floor(vis / (plotW * 1.2)));
+        const r = vis > plotW ? 1.6 : 2.4;
+        for (let i = 0; i < s.pts.length; i += step) {
+          const [x, y] = s.pts[i];
+          if (x < this.a || x > this.b) continue;
+          const py = Y(axis, y);
+          if (!Number.isFinite(py)) continue;
+          c.fillStyle = s.colors[i] ?? s.color;
+          c.beginPath(); c.arc(X(x), py, r, 0, Math.PI * 2); c.fill();
+        }
+        continue;
+      }
       c.strokeStyle = s.color; c.lineWidth = s.width ?? 1.6; c.setLineDash(s.dash ?? []);
       c.beginPath();
       let started = false;

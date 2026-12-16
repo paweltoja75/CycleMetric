@@ -4,6 +4,7 @@
 
 ## Zrobione
 
+- 16.12.2026: model ryzyka w stylu Cowena (ln ceny do SMA 374 dni × dni od genezy^0,395, normalizacja bez przemalowania, historia od 07.2010 z CoinDesk), wybór modelu i wygładzania, wykres ryzyka (cena kolorowana ryzykiem + linia), ceny dla poziomów ryzyka.
 - 16.12.2026: lista aktywów Startu (BTC.D, ETH.D, USDT.D, TOTAL, TOTAL3, SPX, Nasdaq, Brent i pary krypto), zawsze BTC/USD na starcie, przycisk LOG (zapamiętany), nakładka poprzednich cykli w Chart Lab, zainteresowanie z Wikipedii od 2015, raport miesięczny, Hash Ribbons (mempool.space), podaż stablecoinów i SSR (DefiLlama), pasek alertów nad Startem.
 - Grudzień 2026, druga runda: powiadomienia (makro, dzień DCA, zmiana strefy ryzyka, przegrzana dźwignia), Dynamic DCA w rejestrze, BRIEF z tagami, archiwum i dziennikiem tez, Scenariusze, tryb prywatności, cykle cywilizacyjne w Mapie cykli (z listą odrzuconych), Memo dnia, panele Ryzyko 0–1 i MVRV w Chart Lab, Centrum stanu danych, zegar koniunktury USA (Sahm, wnioski, krzywa), kolejność dołków złoto → akcje → BTC, mapa cieplna ryzyka i zwrotów, quizy w Akademii.
 - Kompas (Analiza): przypływ i łódka, ryzyko płynności 0–1, ryzyko łączne (cena + MVRV Z + F&G), obserwacja dna i szczytu z potwierdzeniami, obsunięcie na tle cykli, miesiące lat midterm, Akademia (5 poziomów wg ewolucji metody Cowena). Start: skala strachu i chciwości 0–100 i 9 kafelków szybkiego podglądu. Widgety Androida (BTC Puls, Kompas cyklu, DCA dziś, Radar makro).

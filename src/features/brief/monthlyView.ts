@@ -3,9 +3,9 @@ import { getData } from '../../core/store';
 import { cachedPair, loadPair } from '../../core/pairData';
 import { netLiquidity } from '../../math/liquidity';
 import { change, hiLo, monthRange, type Change } from '../../math/monthly';
-import { powerLawRiskSeries } from '../../math/powerLaw';
+import { activeRisk } from '../../core/riskSelect';
 import type { Point } from '../../math/stats';
-import { DAY, esc, fx, live, sgn, usd } from '../ui';
+import { esc, fx, live, sgn, usd } from '../ui';
 
 /**
  * Raport miesięczny do udostępnienia: BTC, ryzyko, złoto i akcje, makro i Twoje zakupy w miesiącu.
@@ -27,8 +27,7 @@ export function mountMonthly(el: HTMLElement): void {
     const M = D.macro ?? {};
     const btc = change(D.closes, r);
     const hl = hiLo(D.closes, r);
-    const wk = D.weekly.map((k) => [k[0] + 7 * DAY, k[4]] as [number, number]).filter(([t]) => t <= Date.now());
-    const risk = change(powerLawRiskSeries(wk) as Point[], r);
+    const risk = change(activeRisk(D.daily, D.weekly, D.price)?.series, r);
     const gold = change((cachedPair('XAU/USD', '1d')?.rows ?? []).map((k) => [k[0], k[4]] as Point), r);
     const spx = change(M.SP500?.pts, r);
     const y10 = change(M.DGS10?.pts, r);
@@ -45,7 +44,7 @@ export function mountMonthly(el: HTMLElement): void {
     const btcVsGold = btc.pct != null && gold.pct != null ? ((1 + btc.pct / 100) / (1 + gold.pct / 100) - 1) * 100 : null;
     const rows: Array<[string, string, string]> = [
       ['BTC', btc.b != null ? usd(btc.b) : '—', `${pct(btc)}${hl ? ` · zakres ${usd(hl.lo)}–${usd(hl.hi)}` : ''}`],
-      ['Ryzyko Power Law', risk.b != null ? fx(risk.b, 2) : '—', risk.a != null ? `było ${fx(risk.a, 2)}` : ''],
+      ['Ryzyko', risk.b != null ? fx(risk.b, 2) : '—', risk.a != null ? `było ${fx(risk.a, 2)}` : ''],
       ['Złoto (PAXG)', pct(gold), btcVsGold == null ? '' : `BTC w złocie ${sgn(btcVsGold, 1, '%')}`],
       ['S&P 500', pct(spx), 'FRED, zamknięcia sesji'],
       ['Rentowność 10Y', y10.b != null ? fx(y10.b, 2) + '%' : '—', pp(y10)],

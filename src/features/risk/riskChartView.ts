@@ -1,0 +1,83 @@
+import { getData, setData } from '../../core/store';
+import { activeRisk, riskModel, riskSmooth, setRiskModel } from '../../core/riskSelect';
+import { priceAtRisk, RISK_MODELS, type RiskModel } from '../../math/cowenRisk';
+import { valueAt, type Point } from '../../math/stats';
+import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
+import { DAY, esc, fx, live, usd } from '../ui';
+
+/**
+ * Wykres ryzyka w stylu Benjamina Cowena: cena BTC (log) kolorowana ryzykiem od niebieskiego (0)
+ * do czerwonego (1) i linia ryzyka na drugiej osi. Do tego ceny odpowiadające poziomom ryzyka dziś.
+ */
+export function riskColor(r: number): string {
+  const x = Math.max(0, Math.min(1, r));
+  return `hsl(${Math.round(240 - 240 * x)} 85% ${x > 0.45 && x < 0.65 ? 48 : 55}%)`;
+}
+
+let showPrice = true;
+let showLine = true;
+
+export function mountRiskChart(el: HTMLElement): void {
+  el.innerHTML = `<div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Wykres ryzyka</h2><span class="chip" data-rc-m></span></div>
+  <div class="pills" style="padding:6px 12px 0" data-rc-model></div>
+  <div class="pills" style="padding:0 12px" data-rc-opt></div>
+  <div data-rc-ch style="padding:0 4px"></div><div class="sm" data-rc-ro style="padding:4px 12px"></div>
+  <div style="margin:4px 12px;height:10px;border-radius:5px;background:linear-gradient(90deg,${[0, 0.2, 0.4, 0.6, 0.8, 1].map(riskColor).join(',')})"></div>
+  <div class="row sm" style="padding:0 12px"><span>0 · historycznie tanio</span><span>1 · historycznie drogo</span></div>
+  <div data-rc-lv style="padding:0 12px"></div>
+  <details style="padding:0 12px"><summary class="sm">Na czym to bazuje</summary><p class="sm">Cowen opisuje swój wskaźnik jako ryzyko liczone z historycznej ceny, czasu i zmienności, z uwzględnieniem malejących zwrotów i wydłużających się cykli. Dokładnego wzoru nie publikuje. Model „Cowen” to najpopularniejsze otwarte odwzorowanie: logarytm ceny do średniej 374-dniowej, pomnożony przez (dni od bloku genezy)^0,395, znormalizowany 0–1 od najniższego do najwyższego odczytu dotąd. Historia od 07.2010 (CoinDesk), dalej Bitstamp i Binance. Odczyty z przeszłości się nie zmieniają. Wygładzanie EMA zdejmuje dzienny szum kosztem kilku dni opóźnienia. Odczyty mogą różnić się od wykresu Cowena o kilka setnych.</p></details></div>`;
+  const chart = new MultiChart(el.querySelector<HTMLElement>('[data-rc-ch]')!, [], {
+    height: 280, xMode: 'time', logR: true, fixedL: [0, 1], fmtL: (v) => fx(v, 1), fmtR: (v) => usd(v),
+    hlinesL: [0.2, 0.4, 0.6, 0.8].map((y) => ({ y, color: riskColor(y).replace('hsl(', 'hsla(').replace(')', ' / .45)') })),
+    readout: el.querySelector<HTMLElement>('[data-rc-ro]'), view: [Date.UTC(2012, 0, 1), Date.now() + 90 * DAY],
+  });
+  let key = '';
+  const draw = (): void => {
+    const D = getData();
+    const ar = D.daily.length ? activeRisk(D.daily, D.weekly, D.price) : null;
+    const m = riskModel(), sm = riskSmooth();
+    el.querySelector<HTMLElement>('[data-rc-m]')!.textContent = ar ? `teraz ${fx(ar.last, 2)}` : '…';
+    el.querySelector<HTMLElement>('[data-rc-model]')!.innerHTML = RISK_MODELS.map(([id, l]) => `<button data-rcm="${id}" class="${m === id ? 'on' : ''}">${esc(l.split(' (')[0])}</button>`).join('') +
+      `<button data-rct="p" class="${showPrice ? 'on' : ''}">Cena kolorem</button><button data-rct="l" class="${showLine ? 'on' : ''}">Linia ryzyka</button>`;
+    el.querySelector<HTMLElement>('[data-rc-opt]')!.innerHTML =
+      '<span class="sm" style="align-self:center;flex:none">Wygładzanie:</span>' + [0, 7, 14, 30].map((d) => `<button data-rcs="${d}" class="${sm === d ? 'on' : ''}">${d ? `${d} dni` : 'brak'}</button>`).join('');
+    if (!ar) {
+      el.querySelector<HTMLElement>('[data-rc-lv]')!.innerHTML = '<p class="sm">Czekam na pełną historię BTC…</p>';
+      return;
+    }
+    const k = `${m}|${sm}|${ar.series.length}|${ar.last}|${showPrice}|${showLine}`;
+    if (k !== key) {
+      key = k;
+      const price: Point[] = D.closes.filter(([t]) => t >= ar.series[0][0]);
+      const ls: LineSeries[] = [];
+      if (showPrice) ls.push({ name: 'BTC', color: '#94a3b8', pts: price, axis: 'R', fmt: (v) => usd(v), colors: price.map(([t]) => riskColor(valueAt(ar.series, t) ?? 0.5)) });
+      if (showLine) ls.push({ name: 'Ryzyko', color: '#f2f5fa', pts: ar.series, axis: 'L', width: 1.4, fmt: (v) => fx(v, 2) });
+      chart.setSeries(ls);
+    }
+    const cw = ar.cowen;
+    el.querySelector<HTMLElement>('[data-rc-lv]')!.innerHTML = cw && m === 'cowen'
+      ? `<div class="sm" style="margin:8px 0 4px"><b>Cena BTC przy poziomach ryzyka dziś</b> (przesuwa się z czasem, bo rośnie średnia i mnożnik czasu)</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${[0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9].map((r) => `<div style="border:1px solid var(--b);border-left:4px solid ${riskColor(r)};border-radius:10px;padding:6px 8px"><span class="sm">${fx(r, 1)}</span><br><b style="font-size:13px">${usd(priceAtRisk(r, cw))}</b></div>`).join('')}</div>`
+      : '<p class="sm" style="margin-top:8px">Tabela cen dla poziomów ryzyka jest dostępna w modelu „Cowen”.</p>';
+    el.querySelectorAll<HTMLButtonElement>('[data-rcm]').forEach((b) => (b.onclick = () => apply(b.dataset.rcm as RiskModel, riskSmooth())));
+    el.querySelectorAll<HTMLButtonElement>('[data-rcs]').forEach((b) => (b.onclick = () => apply(riskModel(), Number(b.dataset.rcs))));
+    el.querySelectorAll<HTMLButtonElement>('[data-rct]').forEach((b) => (b.onclick = () => {
+      if (b.dataset.rct === 'p') showPrice = !showPrice || !showLine;
+      else showLine = !showLine || !showPrice;
+      draw();
+    }));
+  };
+  const apply = (m: RiskModel, sm: number): void => {
+    setRiskModel(m, sm);
+    const D = getData();
+    const ar = activeRisk(D.daily, D.weekly, D.price);
+    if (ar) {
+      const prev = valueAt(ar.series, Date.now() - 7 * DAY);
+      setData({ risk: ar.last });
+      window.__CM_APPLY__?.({ risk: ar.last, riskPrev: prev } as never, true);
+    }
+    window.__CM_TOAST__?.(`Model ryzyka: ${RISK_MODELS.find((x) => x[0] === m)![1]}${sm ? `, EMA ${sm} d` : ''}`);
+    draw();
+  };
+  live(el, draw);
+}
