@@ -18,7 +18,23 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Stały klucz podpisu z CI (sekret CM_DEBUG_KEYSTORE zapisany do pliku CM_KEYSTORE).
+    // Bez tego Gradle sam tworzy losowy klucz i Android odrzuca aktualizację („konflikt z pakietem”).
+    def cmKs = System.getenv("CM_KEYSTORE")
+    signingConfigs {
+        cm {
+            if (cmKs && file(cmKs).exists()) {
+                storeFile file(cmKs)
+                storePassword "android"
+                keyAlias "androiddebugkey"
+                keyPassword "android"
+            }
+        }
+    }
     buildTypes {
+        debug {
+            if (cmKs && file(cmKs).exists()) signingConfig signingConfigs.cm
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'

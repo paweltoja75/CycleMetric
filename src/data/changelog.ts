@@ -9,6 +9,7 @@ export const CHANGELOG: Release[] = [
     date: '16.12.2026',
     title: 'Koszt holderów, model Saylora, gra i lepsze okienka',
     items: [
+      'Naprawione podpisywanie: aplikacja jest teraz naprawdę podpisana stałym kluczem (sprawdzane przy każdym buildzie), więc kolejne wersje instalują się na wierzch.',
       'On-chain: koszt nabycia krótko- i długoterminowych holderów (metoda Jamesa Checka) z wykresem i oceną struktury rynku. Alert, gdy cena spada pod koszt nowych kupujących albo się przegrzewa.',
       'Cele na 5, 10 i 20 lat: porównanie z modelem Bitcoin24 Michaela Saylora i ile dziś odstajemy od jego ścieżki.',
       'Raporty → Market Replay: gra „Decyzja w ciemno”. Losowy tydzień z historii, decydujesz, potem widzisz rok później i wynik modelu ryzyka.',

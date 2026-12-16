@@ -75,10 +75,16 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
+          export CM_KEYSTORE="$HOME/.android/debug.keystore"
           ./gradlew assembleDebug --no-daemon
 
-      - name: Nazwij plik APK
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk CycleMetric-by-SAZ-debug.apk
+      - name: Nazwij plik APK i sprawdź podpis
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk CycleMetric-by-SAZ-debug.apk
+          WANT=$(keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep SHA256 | head -1 | awk '{print $2}')
+          GOT=$(keytool -printcert -jarfile CycleMetric-by-SAZ-debug.apk | grep SHA256 | head -1 | awk '{print $2}')
+          echo "Klucz: $WANT"; echo "APK:   $GOT"
+          if [ "$WANT" != "$GOT" ]; then echo "::error::APK podpisany innym kluczem niż stały klucz aplikacji"; exit 1; fi
 
       - name: Udostępnij APK jako artefakt
         uses: actions/upload-artifact@v4
