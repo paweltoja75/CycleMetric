@@ -205,7 +205,7 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 let HOLD=load('cm_hold',[{t:'BTC',a:0}]),baseUsd=load('cm_base',100);
 const PX=Object.assign({BTC:59935.67,ETH:3120,SOL:148,LINK:14.2,XRP:2.1,ADA:.62,DOGE:.17,AVAX:34},LV.prices||{});
 const num=v=>+String(v).replace(',','.')||0;
-function paint(){const val=h=>PX[h.t]?h.a*PX[h.t]:null,tot=HOLD.reduce((s,h)=>s+(val(h)||0),0);
+function paint(){const val=h=>PX[h.t]?h.a*PX[h.t]:null,tot=HOLD.reduce((s,h)=>s+(val(h)||0),0);window.__CM_PV__={tot,live:!!LV.live};
  paintAsset();const pv=$('pv');if(pv)pv.textContent=f0(tot)+' USD';
  const pr=$('prow');if(pr)pr.innerHTML=HOLD.map(h=>{const v=val(h);return `<div class='row sm' style='min-height:28px'><span><b style='color:var(--t)'>${h.t}</b> ${h.a.toLocaleString('pl-PL',{maximumFractionDigits:6})}</span><span>${v==null?'brak wyceny':f0(v)+' USD'+(tot?' \u00b7 '+Math.round(v/tot*100)+'%':'')}</span></div>`}).join('')||`<div class='sm'>Dodaj aktywa w ustawieniach (\u2699).</div>`;
  const pb=$('pbar');if(pb)pb.innerHTML=HOLD.filter(val).map((h,i)=>`<span style='flex:${val(h)};background:var(--p);opacity:${Math.max(.3,1-i*.2)};border-radius:4px'></span>`).join('');
@@ -241,7 +241,7 @@ ${HOLD.map(h=>{const v=PX[h.t]?h.a*PX[h.t]:null,p=h.c>0&&PX[h.t]?(PX[h.t]/h.c-1)
 <div class='row sm'><span>Brakuje</span><b style='color:var(--t)'>${f0(k.missing)} USD</b></div>
 <div class='row sm'><span>Przy ${f0(GOAL.monthly)} USD/mies. i ${GOAL.ret}% rocznie</span><b style='color:var(--t)'>${k.missing<=0?'cel osiągnięty':k.when?k.when.toLocaleDateString('pl-PL',{month:'long',year:'numeric'}):'powyżej 100 lat'}</b></div>
 ${k.when&&k.missing>0?`<div class='row sm'><span>Za</span><b style='color:var(--t)'>${Math.floor(k.m/12)} lat ${k.m%12} mies.</b></div><div class='row sm'><span>Cel w dzisiejszych pieniądzach (inflacja ${GOAL.infl}%)</span><b style='color:var(--t)'>≈ ${f0(k.realT)} USD</b></div>`:''}
-<button class='sbtn' data-cfg='hold' style='margin-top:10px'>Edytuj aktywa i cel</button><p class='sm'>Symulacja, nie prognoza. Wartość i postęp zmieniają się z cenami Twoich aktywów.</p></div><div data-feat='ledger'></div><div data-feat='goals'></div>`}
+<button class='sbtn' data-cfg='hold' style='margin-top:10px'>Edytuj aktywa i cel</button><p class='sm'>Symulacja, nie prognoza. Wartość i postęp zmieniają się z cenami Twoich aktywów.</p></div><div data-feat='lifegoals'></div><div data-feat='ledger'></div><div data-feat='goals'></div>`}
 const IC=(t,v,s,c)=>`<div class='row' style='min-height:44px;gap:8px;border-top:1px solid var(--d)'><span style='flex:1'>${t}<br><span class='sm'>${s}</span></span><b class='${c||''}'>${v}</b></div>`;
 
 const season=()=>`<div class='card'><h2>Kontekst sezonowy</h2>${[['Lato i Q4','Letnie odbicie bywa normalne. W Q4 korekta akcji cz\u0119sto zamyka\u0142a cykl spadkowy BTC.'],['Szczyt apatyczny','Mniej entuzjazmu przy szczycie to wolniejsza kapitulacja i wi\u0119cej fa\u0142szywych wybi\u0107 w obie strony.'],['Rok midterm','Got\u00f3wka bywa rozs\u0105dna w roku midterm, ale nie na 20 lat.']].map(r=>`<details class='rw'><summary><span>${r[0]}</span><span class='mut'>\u203a</span></summary><p class='sm'>${r[1]}</p></details>`).join('')}<p class='sm'>Wzorce historyczne to kontekst, nie sygna\u0142.</p></div>`;

@@ -7,8 +7,9 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '16.12.2026',
-    title: 'Profil inwestora, wyciąg dla AI i strategia do udostępnienia',
+    title: 'Profil inwestora, cele, wyciąg dla AI i strategia do udostępnienia',
     items: [
+      'Moje cele (Więcej → Kula Śnieżna): samochód, dom, spłata kredytu i inne. Kwota, termin, część portfela, pasek postępu z kamieniami milowymi, ile odkładać miesięcznie, podpowiedzi i seria miesięcy z zakupem.',
       'Quiz przy pierwszym uruchomieniu: horyzont, wiek, stabilność dochodu, poduszka, osoby na utrzymaniu, praca, reakcja na spadek, doświadczenie, cel i kwota miesięczna. Wynik ustawia startową strategię (wygładzanie ryzyka, sprzedaż w %, kwota DCA). Zmienisz go w Więcej → Strategia → Profil.',
       'Ustawienia → Wyciąg danych: jeden plik z Twoimi aktywami, transakcjami (z ryzykiem i ceną BTC w dniu zakupu), planem DCA, celem i notatkami. Gotowy do wklejenia do AI.',
       'Pełna kopia i przywracanie schowane niżej w Ustawieniach, bo aktualizacje zachowują dane same.',

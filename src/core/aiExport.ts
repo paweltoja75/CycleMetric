@@ -24,6 +24,8 @@ export interface AiExportInput {
   dca?: { baseUsd: number; sellBaseUsd: number; sellPct: number };
   notes: unknown[];
   markers: Array<{ t: number; label: string }>;
+  lifeGoals?: Array<{ name: string; target: number; due: string; share: number; current: number; pct: number }>;
+  profile?: { label: string; monthly: number; freq: string } | null;
 }
 
 const DAY = 86_400_000;
@@ -123,6 +125,8 @@ export function buildAiExport(i: AiExportInput): { markdown: string; json: Recor
   L.push('## Plan');
   if (i.dca) L.push(`- DCA: kwota bazowa ${usd(i.dca.baseUsd)} na zakup (mnożnik rośnie przy niskim ryzyku), sprzedaż przy wysokim ryzyku: ${i.dca.sellPct > 0 ? n2(i.dca.sellPct) + '% posiadanych BTC na krok' : 'baza ' + usd(i.dca.sellBaseUsd) + ' na krok'}`);
   if (i.goal) L.push(`- Cel: ${usd(i.goal.target)}, wpłata miesięczna ${usd(i.goal.monthly)}, zakładany zwrot ${n2(i.goal.ret)}% rocznie, inflacja ${n2(i.goal.infl)}%`);
+  if (i.profile) L.push(`- Profil inwestora: ${i.profile.label}${i.profile.monthly ? `, ${usd(i.profile.monthly)} miesięcznie ${i.profile.freq === 'week' ? 'co tydzień' : 'raz w miesiącu'}` : ''}`);
+  for (const g of i.lifeGoals ?? []) L.push(`- Cel „${cell(g.name)}”: ${usd(g.target)} do ${g.due}, ${n2(g.share, 0)}% portfela, teraz ${usd(g.current)} (${n2(g.pct, 0)}%)`);
   L.push('');
   const notes = (i.notes as unknown[][]).filter(Array.isArray).slice(0, 40);
   if (notes.length) {
@@ -135,7 +139,7 @@ export function buildAiExport(i: AiExportInput): { markdown: string; json: Recor
     for (const m of i.markers) L.push(`- ${day(m.t)}: ${cell(m.label)}`);
     L.push('');
   }
-  const json = { app: 'CycleMetric by SAZ', kind: 'ai-export', version: i.version, exportedAt: i.now.toISOString(), market, holdings, ledgerSummary: sum, transactions: tx, avgRiskOfBtcBuys: wRisk == null ? null : +wRisk.toFixed(3), dca: i.dca ?? null, goal: i.goal ?? null, notes: notes.map((n) => ({ date: n[1], title: n[0], text: n[2], tag: n[3] })), markers: i.markers.map((m) => ({ date: day(m.t), label: m.label })) };
+  const json = { app: 'CycleMetric by SAZ', kind: 'ai-export', version: i.version, exportedAt: i.now.toISOString(), market, holdings, ledgerSummary: sum, transactions: tx, avgRiskOfBtcBuys: wRisk == null ? null : +wRisk.toFixed(3), dca: i.dca ?? null, goal: i.goal ?? null, profile: i.profile ?? null, lifeGoals: i.lifeGoals ?? [], notes: notes.map((n) => ({ date: n[1], title: n[0], text: n[2], tag: n[3] })), markers: i.markers.map((m) => ({ date: day(m.t), label: m.label })) };
   L.push('## Dane dla programu (JSON)');
   L.push('```json');
   L.push(JSON.stringify(json, null, 1));

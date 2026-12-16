@@ -5,6 +5,9 @@ import { buildAiExport } from '../../core/aiExport';
 import { getData } from '../../core/store';
 import { activeRisk, riskModel } from '../../core/riskSelect';
 import { APP_VERSION } from './changelogView';
+import { readProfile } from './onboardingView';
+import { loadGoals, portfolioUsd } from '../portfolio/lifeGoalsView';
+import { goalProgress } from '../../math/lifeGoals';
 
 const ls = <T>(k: string, d: T): T => {
   try {
@@ -34,6 +37,8 @@ function aiExport() {
     dca: { baseUsd: ls('cm_base', 100), sellBaseUsd: ls('cm_sb', 100), sellPct: ls('cm_sp', 0) },
     notes: ls('cm_notes', []),
     markers: marks,
+    profile: (() => { const p = readProfile(); return p ? { label: p.label, monthly: p.monthly, freq: p.freq } : null; })(),
+    lifeGoals: loadGoals().map((g) => { const p = goalProgress(g, portfolioUsd().v); return { name: g.name, target: g.target, due: g.due, share: g.share, current: Math.round(p.current), pct: +p.pct.toFixed(1) }; }),
   });
 }
 
