@@ -5,6 +5,7 @@
 import { Capacitor } from '@capacitor/core';
 import { applyStrategy, describeStrategy, encodeStrategy, makeStrategy, parseStrategy, readMeta, STRAT_META, STRAT_PREV, undoStrategy, type StrategyFile } from '../../core/strategy';
 import { esc } from '../ui';
+import { openOnboarding, readProfile } from './onboardingView';
 
 const toast = (t: string) => (window as unknown as { __CM_TOAST__?: (t: string) => void }).__CM_TOAST__?.(t);
 
@@ -37,8 +38,10 @@ export function mountStrategy(el: HTMLElement): void {
     const cur = makeStrategy(m);
     const desc = describeStrategy(cur);
     const canUndo = !!localStorage.getItem(STRAT_PREV);
+    const prof = readProfile();
     el.innerHTML = `<div class="card"><div class="row"><h2>Strategia</h2><span class="chip">bez Twoich kwot</span></div>
     <p class="sm" style="margin-top:6px"><b>${esc(m.name || 'Moja strategia')}</b>${m.author ? ` · ${esc(m.author)}` : ''}</p>
+    <button class="src" data-st="prof" style="width:100%;background:none;border:0;color:inherit;padding:0;text-align:left"><span>Profil inwestora<br><span class="sm">${prof ? `${esc(prof.label)} · ${new Date(prof.at).toLocaleDateString('pl-PL')}` : 'Nieustalony. Krótki quiz ustawi startową strategię.'}</span></span><span class="mut" style="margin-left:auto">${prof ? 'Zmień ›' : 'Ustal ›'}</span></button>
     ${m.desc ? `<p class="sm" style="white-space:pre-wrap">${esc(m.desc)}</p>` : '<p class="sm">Opisz swój plan słowami, np. kiedy kupujesz, kiedy sprzedajesz, na co patrzysz.</p>'}
     ${desc.length ? `<ul class="sm" style="margin:4px 0 8px 18px;padding:0">${desc.map((d) => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
     ${mode === 'edit' ? `<label class="sm" for="st-n">Nazwa</label><input class="fld" id="st-n" maxlength="80" value="${esc(m.name)}" placeholder="np. DCA wg ryzyka Cowena">
@@ -57,6 +60,7 @@ export function mountStrategy(el: HTMLElement): void {
     ${msg ? `<p class="sm">${esc(msg)}</p>` : ''}
     <p class="sm">Udostępniasz zasady (model ryzyka, wygładzanie, sprzedaż DCA w %, wskaźniki, pary, scenariusze, progi powiadomień) i opis. Nigdy portfel, transakcje, kwoty, cel ani klucze.</p></div>`;
     const on = (k: string, f: () => void) => { const b = el.querySelector<HTMLElement>(`[data-st=${k}]`); if (b) b.onclick = f; };
+    on('prof', () => openOnboarding(false));
     on('edit', () => { mode = 'edit'; msg = ''; draw(); });
     on('load', () => { mode = 'load'; msg = ''; draw(); });
     on('cancel', () => { mode = 'view'; draw(); });

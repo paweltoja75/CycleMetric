@@ -48,3 +48,13 @@
 ## Jakość
 13. Przeniesienie reszty `shell.js` do modułów TypeScript i testy ekranów (Playwright) w CI.
 14. Centrum stanu danych: każde źródło z czasem, statusem i przyczyną opóźnienia.
+
+## Dane do analizy własnych decyzji (notatka 16.12.2026)
+Co realnie pomaga ocenić, czy jesteś lepszym inwestorem, i co już zbieramy:
+- Każda transakcja: data, aktywo, ilość, cena, opłata (rejestr, import CSV z Binance). Do tego w wyciągu: ryzyko cyklu i cena BTC w dniu transakcji, zmiana do dziś.
+- Średnie ryzyko w dniu zakupów ważone kwotą: najprostsza miara „kupuję tanio czy drogo”.
+- Plan: kwota bazowa DCA, tryb sprzedaży, cel i wpłata miesięczna, profil inwestora (horyzont, poduszka, nastawienie).
+- Notatki i migawki z dnia decyzji: dlaczego kupiłem lub sprzedałem (najcenniejsze dla AI, bo pokazuje emocje i powody).
+- Kontekst rynku dziś: ryzyko, F&G, MVRV Z, NUPL, cena realizowana, Puell.
+Do rozważenia później: zgodność z planem (czy zakupy szły według sugestii DCA), maksymalne obsunięcie portfela, porównanie z „DCA co tydzień bez myślenia” jako punkt odniesienia.
+Udostępnianie: strategia (zasady + opis) jest osobno od danych o portfelu. Kod CMSTRAT1 w wiadomości albo plik.
