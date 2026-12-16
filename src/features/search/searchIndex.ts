@@ -91,7 +91,8 @@ export const STATIC_INDEX: SearchEntry[] = [
   { title: 'Workspace (układ pulpitu)', where: 'Więcej', kw: 'workspace układ pulpitu profil karty', nav: { page: 'wiecej', find: 'Workspace' } },
   { title: 'Kula Śnieżna i cel', where: 'Więcej', kw: 'kula śnieżna snowball cel symulator zysk strata pnl portfel', nav: { page: 'wiecej', find: 'Kula' } },
   { title: 'Centrum danych', where: 'Więcej', kw: 'centrum danych źródła fred klucz etf binance mempool status', nav: { page: 'wiecej', sheet: 'info:data' } },
-  { title: 'Kopia zapasowa', where: 'Więcej', kw: 'kopia eksport import json backup', nav: { page: 'wiecej', find: 'Kopia zapasowa' } },
+  { title: 'Strategia: opisz, udostępnij, wczytaj', where: 'Więcej', kw: 'strategia plan udostępnij kolega wczytaj kod podziel się', nav: { page: 'wiecej', find: 'Strategia' } },
+  { title: 'Wyciąg danych i kopia', where: 'Ustawienia', kw: 'wyciąg dane eksport pobierz ai analiza kopia import json backup przywróć', nav: { page: 'start', sheet: 'set' } },
   { title: 'Ustawienia i motyw', where: 'Ustawienia', kw: 'ustawienia motyw jasny ciemny gęstość wygląd', nav: { page: 'start', sheet: 'set' } },
 ];
 

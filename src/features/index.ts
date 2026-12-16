@@ -21,6 +21,7 @@ import { mountHashRibbons, mountStables } from './risk/chainExtraView';
 import { mountAlerts } from './start/alertsView';
 import { mountRiskChart } from './risk/riskChartView';
 import { mountChangelog } from './settings/changelogView';
+import { mountStrategy } from './settings/strategyView';
 import { mountGoals } from './portfolio/goalsView';
 import { mountRiskHeatmap } from './risk/heatmapView';
 import { mountBottomOrder, mountBusinessClock } from './macro/businessView';
@@ -52,6 +53,7 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   onchain: mountOnchain,
   etf: mountEtf,
   backup: mountBackup,
+  strategy: mountStrategy,
   gold: mountGold,
   rates: mountRates,
   business: mountBusinessClock,
@@ -115,4 +117,6 @@ export function initFeatures(): void {
   });
   const drawer = document.getElementById('drawer');
   if (drawer) mountSearch(drawer);
+  const settings = document.getElementById('sheet');
+  if (settings) mountFeatures(settings);
 }
