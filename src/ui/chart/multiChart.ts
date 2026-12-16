@@ -35,7 +35,7 @@ export interface MultiChartOptions {
   readoutAt?: number;
 }
 
-const MONTHS = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
+const MONTHS = (() => { try { if (JSON.parse(localStorage.getItem('cm_lang') ?? '"pl"') === 'en') return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; } catch { /* pl */ } return ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru']; })();
 const DAY = 86_400_000;
 
 export const compactNum = (v: number): string => {

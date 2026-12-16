@@ -79,7 +79,7 @@ const AXIS_W = 62;
 const AXIS_H = 24;
 const HANDLE_R = 7;
 const HIT = 10;
-const MONTHS = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
+const MONTHS = (() => { try { if (JSON.parse(localStorage.getItem('cm_lang') ?? '"pl"') === 'en') return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; } catch { /* pl */ } return ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru']; })();
 const BASIC = new Set(['trend', 'hline', 'vline', 'zone', 'measure']);
 const COLORS = ['#318ce7', '#e5a33b', '#24c58a', '#e45d68', '#a78bfa', '#f2f5fa'];
 

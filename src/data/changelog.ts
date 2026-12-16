@@ -7,6 +7,15 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '16.12.2026',
+    title: 'Język aplikacji: polski i angielski',
+    items: [
+      'Ustawienia → Język · Language: wybór z flagą i nazwą (Polski, English). Po zmianie aplikacja uruchamia się ponownie, dane zostają.',
+      'Przetłumaczone ekrany, opisy, Akademia, quiz profilu, Pomoc i teksty z liczbami (np. „za 20 dni” → „in 20 days”). Brakujące tłumaczenie pokazuje się po polsku, nigdy jako pusty tekst.',
+      'Miesiące na osiach wykresów w wybranym języku.',
+    ],
+  },
+  {
+    date: '16.12.2026',
     title: 'Koszt holderów, model Saylora, gra i lepsze okienka',
     items: [
       'Naprawione podpisywanie: aplikacja jest teraz naprawdę podpisana stałym kluczem (sprawdzane przy każdym buildzie), więc kolejne wersje instalują się na wierzch.',

@@ -19,6 +19,7 @@ import { cachedOnchain, loadOnchain } from './core/onchainData';
 import { setData } from './core/store';
 import { initFeatures } from './features';
 import { initSheets } from './ui/sheetGestures';
+import { initI18n, mountLangPicker } from './i18n/i18n';
 import { loadReleaseDates } from './features/macro/events';
 import { getMarkers, mountAsset, mountLab, setMarkers, setSeries, type MarkerEntry, allPairs, pairQuote, startList } from './ui/chart/chartBridge';
 
@@ -121,6 +122,8 @@ async function boot(): Promise<void> {
 
   (window as unknown as { __CM_VER__?: string }).__CM_VER__ = APP_VERSION;
   await import('./ui/shell.js');
+  { const lp = document.getElementById('langPick'); if (lp) mountLangPicker(lp); }
+  void initI18n();
   initFeatures();
   initSheets();
   initPrivacy();

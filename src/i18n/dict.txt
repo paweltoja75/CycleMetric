@@ -1,0 +1,1181 @@
+# pl|en|de|es|fr|it|pt
+Dane aktualne|Data up to date|Daten aktuell|Datos actualizados|Données à jour|Dati aggiornati|Dados atualizados
+Główne aktywo|Main asset|Hauptwert|Activo principal|Actif principal|Asset principale|Ativo principal
+Linia|Line|Linie|Línea|Ligne|Linea|Linha
+Świece|Candles|Kerzen|Velas|Bougies|Candele|Velas
+Ryzyko|Risk|Risiko|Riesgo|Risque|Rischio|Risco
+Niskie|Low|Niedrig|Bajo|Faible|Basso|Baixo
+niskie|low|niedrig|bajo|faible|basso|baixo
+Indeks syntezy|Synthesis index|Synthese-Index|Índice de síntesis|Indice de synthèse|Indice di sintesi|Índice de síntese
+Wzrostowy|Bullish|Bullisch|Alcista|Haussier|Rialzista|Altista
+Spadkowy|Bearish|Bärisch|Bajista|Baissier|Ribassista|Baixista
+Faza cyklu|Cycle phase|Zyklusphase|Fase del ciclo|Phase du cycle|Fase del ciclo|Fase do ciclo
+Szybki podgląd|Quick view|Schnellansicht|Vista rápida|Aperçu rapide|Vista rapida|Visão rápida
+na żywo|live|live|en vivo|en direct|in tempo reale|ao vivo
+Na żywo|Live|Live|En vivo|En direct|In tempo reale|Ao vivo
+Strach/chciwość|Fear/greed|Angst/Gier|Miedo/codicia|Peur/avidité|Paura/avidità|Medo/ganância
+Neutralnie|Neutral|Neutral|Neutral|Neutre|Neutrale|Neutro
+neutralnie|neutral|neutral|neutral|neutre|neutrale|neutro
+Ryzyko łączne|Combined risk|Gesamtrisiko|Riesgo combinado|Risque combiné|Rischio combinato|Risco combinado
+Płynność|Liquidity|Liquidität|Liquidez|Liquidité|Liquidità|Liquidez
+ciasno|tight|eng|ajustada|tendue|stretta|apertada
+uczciwie|fair|fair|justo|équitable|equo|justo
+Do ceny realiz.|To realized price|Zum realisierten Preis|A precio realizado|Au prix réalisé|Al prezzo realizzato|Ao preço realizado
+Dominacja BTC|BTC dominance|BTC-Dominanz|Dominancia BTC|Dominance BTC|Dominanza BTC|Dominância BTC
+Od szczytu cyklu|From cycle top|Seit Zyklushoch|Desde el techo del ciclo|Depuis le sommet du cycle|Dal massimo del ciclo|Desde o topo do ciclo
+Do halvingu|To halving|Bis zum Halving|Hasta el halving|Jusqu'au halving|Al halving|Até ao halving
+Obserwacja dna|Bottom watch|Boden-Beobachtung|Vigilancia de suelo|Surveillance du creux|Monitor del minimo|Vigilância do fundo
+warunki|conditions|Bedingungen|condiciones|conditions|condizioni|condições
+Zainteresowanie (Wikipedia)|Interest (Wikipedia)|Interesse (Wikipedia)|Interés (Wikipedia)|Intérêt (Wikipédia)|Interesse (Wikipedia)|Interesse (Wikipédia)
+Finansowanie|Funding|Funding|Financiación|Financement|Funding|Financiamento
+rocznie, futures|per year, futures|pro Jahr, Futures|anual, futuros|par an, futures|annuo, futures|ao ano, futuros
+konta Binance|Binance accounts|Binance-Konten|cuentas Binance|comptes Binance|conti Binance|contas Binance
+Otwarte pozycje|Open interest|Offene Positionen|Interés abierto|Intérêt ouvert|Open interest|Posições abertas
+BTC netto|BTC net|BTC netto|BTC neto|BTC net|BTC netto|BTC líquido
+Dolar|Dollar|Dollar|Dólar|Dollar|Dollaro|Dólar
+szeroki indeks|broad index|breiter Index|índice amplio|indice large|indice ampio|índice amplo
+koszt pieniądza|cost of money|Geldkosten|coste del dinero|coût de l'argent|costo del denaro|custo do dinheiro
+stres kredytowy|credit stress|Kreditstress|estrés crediticio|stress de crédit|stress creditizio|stress de crédito
+Opłaty|Fees|Gebühren|Comisiones|Frais|Commissioni|Taxas
+przychód kopaczy|miner revenue|Miner-Einnahmen|ingresos mineros|revenus des mineurs|ricavi dei miner|receita dos mineradores
+Symulacja|Simulation|Simulation|Simulación|Simulation|Simulazione|Simulação
+Mnożnik zakupu (x)|Buy multiplier (x)|Kaufmultiplikator (x)|Multiplicador de compra (x)|Multiplicateur d'achat (x)|Moltiplicatore di acquisto (x)|Multiplicador de compra (x)
+Symulator „co jeśli” · ryzyko|"What if" simulator · risk|„Was wäre wenn“-Simulator · Risiko|Simulador "y si" · riesgo|Simulateur « et si » · risque|Simulatore "e se" · rischio|Simulador "e se" · risco
+To symulacja, nie zlecenie. Aplikacja nie wykonuje transakcji.|This is a simulation, not an order. The app does not execute trades.|Das ist eine Simulation, kein Auftrag. Die App führt keine Trades aus.|Es una simulación, no una orden. La app no ejecuta operaciones.|C'est une simulation, pas un ordre. L'appli n'exécute aucune transaction.|È una simulazione, non un ordine. L'app non esegue operazioni.|É uma simulação, não uma ordem. A app não executa transações.
+Kluczowe średnie|Key averages|Wichtige Durchschnitte|Medias clave|Moyennes clés|Medie chiave|Médias-chave
+Analiza cyklu|Cycle analysis|Zyklusanalyse|Análisis del ciclo|Analyse du cycle|Analisi del ciclo|Análise do ciclo
+Akumulacja|Accumulation|Akkumulation|Acumulación|Accumulation|Accumulo|Acumulação
+Dziś w skrócie|Today at a glance|Heute in Kürze|Hoy en resumen|Aujourd'hui en bref|Oggi in breve|Hoje em resumo
+Każdy punkt prowadzi do metryki źródłowej. To nie jest prognoza ceny.|Each point leads to its source metric. This is not a price forecast.|Jeder Punkt führt zur Quellkennzahl. Das ist keine Preisprognose.|Cada punto lleva a su métrica de origen. No es una previsión de precio.|Chaque point mène à sa métrique source. Ce n'est pas une prévision de prix.|Ogni punto porta alla metrica di origine. Non è una previsione di prezzo.|Cada ponto leva à métrica de origem. Não é uma previsão de preço.
+Najbliższe wydarzenie makro|Next macro event|Nächstes Makro-Ereignis|Próximo evento macro|Prochain événement macro|Prossimo evento macro|Próximo evento macro
+Kula Śnieżna|Snowball|Schneeball|Bola de nieve|Boule de neige|Palla di neve|Bola de neve
+Wartość portfela w USD|Portfolio value in USD|Portfoliowert in USD|Valor de la cartera en USD|Valeur du portefeuille en USD|Valore del portafoglio in USD|Valor da carteira em USD
+Szczegóły Kuli Śnieżnej|Snowball details|Schneeball-Details|Detalles de la bola de nieve|Détails de la boule de neige|Dettagli palla di neve|Detalhes da bola de neve
+Radar strukturalny|Structural radar|Struktur-Radar|Radar estructural|Radar structurel|Radar strutturale|Radar estrutural
+spokojna sugestia|calm suggestion|ruhiger Vorschlag|sugerencia tranquila|suggestion calme|suggerimento calmo|sugestão calma
+Zapisz migawkę do BRIEF|Save snapshot to BRIEF|Snapshot in BRIEF speichern|Guardar instantánea en BRIEF|Enregistrer un instantané dans BRIEF|Salva istantanea in BRIEF|Guardar instantâneo no BRIEF
+Pokaż metodologię i szczegóły|Show methodology and details|Methodik und Details zeigen|Mostrar metodología y detalles|Afficher la méthodologie et les détails|Mostra metodologia e dettagli|Mostrar metodologia e detalhes
+Start|Home|Start|Inicio|Accueil|Home|Início
+Analiza|Analysis|Analyse|Análisis|Analyse|Analisi|Análise
+Raporty|Reports|Berichte|Informes|Rapports|Report|Relatórios
+Więcej|More|Mehr|Más|Plus|Altro|Mais
+Pulpit|Dashboard|Dashboard|Panel|Tableau de bord|Dashboard|Painel
+Najważniejsze metryki|Key metrics|Wichtigste Kennzahlen|Métricas clave|Indicateurs clés|Metriche principali|Métricas principais
+DCA i decyzje|DCA and decisions|DCA und Entscheidungen|DCA y decisiones|DCA et décisions|DCA e decisioni|DCA e decisões
+Wykresy i narzędzia|Charts and tools|Charts und Werkzeuge|Gráficos y herramientas|Graphiques et outils|Grafici e strumenti|Gráficos e ferramentas
+Ryzyko i nastroje|Risk and sentiment|Risiko und Stimmung|Riesgo y sentimiento|Risque et sentiment|Rischio e sentiment|Risco e sentimento
+Cykle i makro|Cycles and macro|Zyklen und Makro|Ciclos y macro|Cycles et macro|Cicli e macro|Ciclos e macro
+Dziennik tez|Thesis journal|Thesen-Tagebuch|Diario de tesis|Journal des thèses|Diario delle tesi|Diário de teses
+Ustawienia|Settings|Einstellungen|Ajustes|Paramètres|Impostazioni|Definições
+Motyw, preferencje|Theme, preferences|Design, Einstellungen|Tema, preferencias|Thème, préférences|Tema, preferenze|Tema, preferências
+Pomoc|Help|Hilfe|Ayuda|Aide|Aiuto|Ajuda
+Aktualizacje, co nowego, FAQ|Updates, what's new, FAQ|Updates, Neuigkeiten, FAQ|Actualizaciones, novedades, FAQ|Mises à jour, nouveautés, FAQ|Aggiornamenti, novità, FAQ|Atualizações, novidades, FAQ
+Ustawienia · Wygląd|Settings · Appearance|Einstellungen · Darstellung|Ajustes · Apariencia|Paramètres · Apparence|Impostazioni · Aspetto|Definições · Aparência
+Motyw|Theme|Design|Tema|Thème|Tema|Tema
+Systemowy|System|System|Sistema|Système|Sistema|Sistema
+Jasny|Light|Hell|Claro|Clair|Chiaro|Claro
+Ciemny|Dark|Dunkel|Oscuro|Sombre|Scuro|Escuro
+Prywatność|Privacy|Datenschutz|Privacidad|Confidentialité|Privacy|Privacidade
+Tryb prywatny|Private mode|Privatmodus|Modo privado|Mode privé|Modalità privata|Modo privado
+Rozmywa kwoty portfela, rejestru i DCA, np. do zrzutów ekranu. Szybki przełącznik: oko na górnym pasku.|Blurs portfolio, ledger and DCA amounts, e.g. for screenshots. Quick toggle: the eye in the top bar.|Verwischt Beträge von Portfolio, Journal und DCA, z. B. für Screenshots. Schnellschalter: das Auge oben.|Difumina los importes de cartera, registro y DCA, p. ej. para capturas. Acceso rápido: el ojo de la barra superior.|Floute les montants du portefeuille, du registre et du DCA, p. ex. pour les captures. Raccourci : l'œil en haut.|Sfoca gli importi di portafoglio, registro e DCA, ad es. per gli screenshot. Interruttore rapido: l'occhio in alto.|Desfoca os valores da carteira, registo e DCA, p. ex. para capturas. Atalho: o olho na barra superior.
+Gęstość widoku|View density|Ansichtsdichte|Densidad de vista|Densité d'affichage|Densità della vista|Densidade da vista
+Wyciąg danych|Data export|Datenexport|Exportación de datos|Export des données|Esportazione dati|Exportação de dados
+Pobierz wyciąg|Download export|Export herunterladen|Descargar exportación|Télécharger l'export|Scarica esportazione|Transferir exportação
+Kopiuj dla AI|Copy for AI|Für KI kopieren|Copiar para IA|Copier pour l'IA|Copia per l'IA|Copiar para IA
+Zapisz kopię|Save backup|Backup speichern|Guardar copia|Enregistrer la sauvegarde|Salva backup|Guardar cópia
+Przywróć|Restore|Wiederherstellen|Restaurar|Restaurer|Ripristina|Restaurar
+Kopiuj kopię|Copy backup|Backup kopieren|Copiar copia|Copier la sauvegarde|Copia backup|Copiar cópia
+Typ wykresu|Chart type|Diagrammtyp|Tipo de gráfico|Type de graphique|Tipo di grafico|Tipo de gráfico
+Linia albo świece|Line or candles|Linie oder Kerzen|Línea o velas|Ligne ou bougies|Linea o candele|Linha ou velas
+Skala logarytmiczna|Logarithmic scale|Logarithmische Skala|Escala logarítmica|Échelle logarithmique|Scala logaritmica|Escala logarítmica
+Informacje: Ryzyko|Info: Risk|Info: Risiko|Info: Riesgo|Info : Risque|Info: Rischio|Info: Risco
+Informacje: Indeks syntezy|Info: Synthesis index|Info: Synthese-Index|Info: Índice de síntesis|Info : Indice de synthèse|Info: Indice di sintesi|Info: Índice de síntese
+Informacje: Faza cyklu|Info: Cycle phase|Info: Zyklusphase|Info: Fase del ciclo|Info : Phase du cycle|Info: Fase del ciclo|Info: Fase do ciclo
+Informacje|Info|Info|Info|Infos|Info|Info
+Ustawienia DCA|DCA settings|DCA-Einstellungen|Ajustes DCA|Paramètres DCA|Impostazioni DCA|Definições DCA
+Ryzyko w symulatorze|Risk in simulator|Risiko im Simulator|Riesgo en el simulador|Risque dans le simulateur|Rischio nel simulatore|Risco no simulador
+Ustawienia Kuli Śnieżnej|Snowball settings|Schneeball-Einstellungen|Ajustes de bola de nieve|Paramètres boule de neige|Impostazioni palla di neve|Definições da bola de neve
+Menu boczne|Side menu|Seitenmenü|Menú lateral|Menu latéral|Menu laterale|Menu lateral
+Szukaj w aplikacji…|Search the app…|App durchsuchen…|Buscar en la app…|Rechercher dans l'appli…|Cerca nell'app…|Pesquisar na app…
+Szukaj|Search|Suchen|Buscar|Rechercher|Cerca|Pesquisar
+Zamknij|Close|Schließen|Cerrar|Fermer|Chiudi|Fechar
+Kompas|Compass|Kompass|Brújula|Boussole|Bussola|Bússola
+Dno i szczyt|Bottom and top|Boden und Hoch|Suelo y techo|Creux et sommet|Minimo e massimo|Fundo e topo
+Obsunięcie|Drawdown|Drawdown|Caída|Repli|Drawdown|Queda
+Akademia|Academy|Akademie|Academia|Académie|Accademia|Academia
+Przypływ i łódka|Tide and boat|Flut und Boot|Marea y barco|Marée et bateau|Marea e barca|Maré e barco
+teraz|now|jetzt|ahora|maintenant|ora|agora
+Teraz|Now|Jetzt|Ahora|Maintenant|Ora|Agora
+Przypływ przeciw, BTC tani|Tide against, BTC cheap|Flut dagegen, BTC günstig|Marea en contra, BTC barato|Marée contraire, BTC bon marché|Marea contro, BTC economico|Maré contra, BTC barato
+Przypływ (płynność)|Tide (liquidity)|Flut (Liquidität)|Marea (liquidez)|Marée (liquidité)|Marea (liquidità)|Maré (liquidez)
+Łódka (ryzyko łączne)|Boat (combined risk)|Boot (Gesamtrisiko)|Barco (riesgo combinado)|Bateau (risque combiné)|Barca (rischio combinato)|Barco (risco combinado)
+Ryzyko łączne (łódka)|Combined risk (boat)|Gesamtrisiko (Boot)|Riesgo combinado (barco)|Risque combiné (bateau)|Rischio combinato (barca)|Risco combinado (barco)
+obliczone|calculated|berechnet|calculado|calculé|calcolato|calculado
+Obliczone|Calculated|Berechnet|Calculado|Calculé|Calcolato|Calculado
+Ryzyko ceny|Price risk|Preisrisiko|Riesgo de precio|Risque de prix|Rischio di prezzo|Risco de preço
+Ryzyko on-chain (MVRV Z)|On-chain risk (MVRV Z)|On-Chain-Risiko (MVRV Z)|Riesgo on-chain (MVRV Z)|Risque on-chain (MVRV Z)|Rischio on-chain (MVRV Z)|Risco on-chain (MVRV Z)
+Ryzyko nastrojów (F&G)|Sentiment risk (F&G)|Stimmungsrisiko (F&G)|Riesgo de sentimiento (F&G)|Risque de sentiment (F&G)|Rischio sentiment (F&G)|Risco de sentimento (F&G)
+Jak to liczymy|How we calculate it|So berechnen wir es|Cómo lo calculamos|Comment nous le calculons|Come lo calcoliamo|Como calculamos
+Ryzyko płynności (przypływ)|Liquidity risk (tide)|Liquiditätsrisiko (Flut)|Riesgo de liquidez (marea)|Risque de liquidité (marée)|Rischio di liquidità (marea)|Risco de liquidez (maré)
+Dolar (szeroki indeks)|Dollar (broad index)|Dollar (breiter Index)|Dólar (índice amplio)|Dollar (indice large)|Dollaro (indice ampio)|Dólar (índice amplo)
+Płynność netto Fed, zmiana r/r|Fed net liquidity, y/y change|Fed-Nettoliquidität, Veränd. j/j|Liquidez neta Fed, cambio interanual|Liquidité nette Fed, var. sur 1 an|Liquidità netta Fed, var. a/a|Liquidez líquida Fed, variação homóloga
+Spread obligacji HY|HY bond spread|HY-Anleihen-Spread|Diferencial de bonos HY|Écart obligations HY|Spread obbligazioni HY|Spread de obrigações HY
+Gdzie dalej|Where next|Wie weiter|Qué sigue|Et ensuite|Dove andare|Onde a seguir
+Płynność i stopy|Liquidity and rates|Liquidität und Zinsen|Liquidez y tipos|Liquidité et taux|Liquidità e tassi|Liquidez e taxas
+Gdzie jesteśmy|Where we are|Wo wir stehen|Dónde estamos|Où en sommes-nous|Dove siamo|Onde estamos
+Memo dnia|Daily memo|Tagesmemo|Memo del día|Mémo du jour|Memo del giorno|Memorando do dia
+Cena|Price|Preis|Precio|Prix|Prezzo|Preço
+Łódka|Boat|Boot|Barco|Bateau|Barca|Barco
+Przypływ|Tide|Flut|Marea|Marée|Marea|Maré
+Cykl|Cycle|Zyklus|Ciclo|Cycle|Ciclo|Ciclo
+Nastroje|Sentiment|Stimmung|Sentimiento|Sentiment|Sentiment|Sentimento
+Brak ważnych publikacji w tym tygodniu.|No major releases this week.|Keine wichtigen Veröffentlichungen diese Woche.|Sin publicaciones importantes esta semana.|Aucune publication importante cette semaine.|Nessuna pubblicazione importante questa settimana.|Sem publicações importantes esta semana.
+Plan DCA|DCA plan|DCA-Plan|Plan DCA|Plan DCA|Piano DCA|Plano DCA
+Od wczoraj|Since yesterday|Seit gestern|Desde ayer|Depuis hier|Da ieri|Desde ontem
+Udostępnij memo|Share memo|Memo teilen|Compartir memo|Partager le mémo|Condividi memo|Partilhar memorando
+Szczegóły wyceny|Valuation details|Bewertungsdetails|Detalles de valoración|Détails de valorisation|Dettagli di valutazione|Detalhes da avaliação
+zamknięta świeca|closed candle|geschlossene Kerze|vela cerrada|bougie clôturée|candela chiusa|vela fechada
+Wycena cyklu|Cycle valuation|Zyklusbewertung|Valoración del ciclo|Valorisation du cycle|Valutazione del ciclo|Avaliação do ciclo
+Dystans do średnich|Distance to averages|Abstand zu Durchschnitten|Distancia a las medias|Distance aux moyennes|Distanza dalle medie|Distância às médias
+Tempo DCA i bufor|DCA pace and buffer|DCA-Tempo und Puffer|Ritmo DCA y margen|Rythme DCA et marge|Ritmo DCA e margine|Ritmo DCA e margem
+Zegar cyklu|Cycle clock|Zyklusuhr|Reloj del ciclo|Horloge du cycle|Orologio del ciclo|Relógio do ciclo
+Spadek od ATH|Drop from ATH|Rückgang vom ATH|Caída desde ATH|Baisse depuis l'ATH|Calo dall'ATH|Queda desde o ATH
+Szybki kalkulator|Quick calculator|Schnellrechner|Calculadora rápida|Calculatrice rapide|Calcolatrice rapida|Calculadora rápida
+Kwota (USD)|Amount (USD)|Betrag (USD)|Importe (USD)|Montant (USD)|Importo (USD)|Montante (USD)
+Cena wejścia|Entry price|Einstiegspreis|Precio de entrada|Prix d'entrée|Prezzo di ingresso|Preço de entrada
+Ilość|Quantity|Menge|Cantidad|Quantité|Quantità|Quantidade
+Symulacja. Aplikacja nie wykonuje zleceń.|Simulation. The app does not place orders.|Simulation. Die App platziert keine Aufträge.|Simulación. La app no ejecuta órdenes.|Simulation. L'appli ne passe pas d'ordres.|Simulazione. L'app non esegue ordini.|Simulação. A app não executa ordens.
+Poziomy do obserwacji|Levels to watch|Beobachtungsniveaus|Niveles a vigilar|Niveaux à surveiller|Livelli da osservare|Níveis a observar
+z raportów|from reports|aus Berichten|de informes|des rapports|dai report|de relatórios
+Cena realizowana|Realized price|Realisierter Preis|Precio realizado|Prix réalisé|Prezzo realizzato|Preço realizado
+Cena zrównoważona (balanced)|Balanced price|Balanced Price|Precio equilibrado (balanced)|Prix équilibré (balanced)|Prezzo bilanciato (balanced)|Preço equilibrado (balanced)
+Mediana siatki kwantylowej|Quantile grid median|Median des Quantilrasters|Mediana de la red de cuantiles|Médiane de la grille de quantiles|Mediana della griglia quantilica|Mediana da grelha de quantis
+Złoty kieszonek (golden pocket)|Golden pocket|Golden Pocket|Bolsillo dorado (golden pocket)|Poche dorée (golden pocket)|Tasca d'oro (golden pocket)|Bolso dourado (golden pocket)
+strefa, w której mieści się cena realizowana|zone containing the realized price|Zone mit dem realisierten Preis|zona que contiene el precio realizado|zone contenant le prix réalisé|zona che contiene il prezzo realizzato|zona que contém o preço realizado
+Poziomy z raportów Cowena, nie liczone na żywo. Daty przy poziomach.|Levels from Cowen's reports, not calculated live. Dates next to levels.|Niveaus aus Cowens Berichten, nicht live berechnet. Daten neben den Niveaus.|Niveles de los informes de Cowen, no calculados en vivo. Fechas junto a los niveles.|Niveaux des rapports de Cowen, non calculés en direct. Dates à côté des niveaux.|Livelli dai report di Cowen, non calcolati in tempo reale. Date accanto ai livelli.|Níveis dos relatórios de Cowen, não calculados ao vivo. Datas junto aos níveis.
+Kontekst sezonowy|Seasonal context|Saisonaler Kontext|Contexto estacional|Contexte saisonnier|Contesto stagionale|Contexto sazonal
+Szczyt apatyczny|Apathetic top|Apathisches Hoch|Techo apático|Sommet apathique|Massimo apatico|Topo apático
+Rok midterm|Midterm year|Midterm-Jahr|Año de midterms|Année de mi-mandat|Anno di midterm|Ano de midterms
+Wzorce historyczne to kontekst, nie sygnał.|Historical patterns are context, not a signal.|Historische Muster sind Kontext, kein Signal.|Los patrones históricos son contexto, no una señal.|Les schémas historiques sont un contexte, pas un signal.|I pattern storici sono contesto, non un segnale.|Os padrões históricos são contexto, não um sinal.
+Sentyment|Sentiment|Stimmung|Sentimiento|Sentiment|Sentiment|Sentimento
+Wskaźnik ryzyka|Risk indicator|Risikoindikator|Indicador de riesgo|Indicateur de risque|Indicatore di rischio|Indicador de risco
+Wykres ryzyka|Risk chart|Risiko-Chart|Gráfico de riesgo|Graphique du risque|Grafico del rischio|Gráfico de risco
+Średnia obu modeli|Average of both models|Durchschnitt beider Modelle|Media de ambos modelos|Moyenne des deux modèles|Media dei due modelli|Média dos dois modelos
+Cena kolorem|Price in color|Preis in Farbe|Precio en color|Prix en couleur|Prezzo a colori|Preço a cores
+Linia ryzyka|Risk line|Risikolinie|Línea de riesgo|Ligne de risque|Linea del rischio|Linha de risco
+Wygładzanie|Smoothing|Glättung|Suavizado|Lissage|Smussamento|Suavização
+brak|none|keine|ninguno|aucun|nessuno|nenhum
+Ostatnio|Latest|Zuletzt|Último|Dernier|Ultimo|Último
+Cena BTC przy poziomach ryzyka dziś|BTC price at risk levels today|BTC-Preis bei Risikoniveaus heute|Precio de BTC en niveles de riesgo hoy|Prix du BTC aux niveaux de risque aujourd'hui|Prezzo BTC ai livelli di rischio oggi|Preço do BTC nos níveis de risco hoje
+(przesuwa się z czasem, bo rośnie średnia i mnożnik czasu)|(shifts over time as the average and time multiplier grow)|(verschiebt sich mit der Zeit, da Durchschnitt und Zeitfaktor wachsen)|(se desplaza con el tiempo porque crecen la media y el multiplicador de tiempo)|(se décale avec le temps car la moyenne et le multiplicateur de temps augmentent)|(si sposta nel tempo perché crescono media e moltiplicatore temporale)|(desloca-se com o tempo porque a média e o multiplicador de tempo crescem)
+Na czym to bazuje|What it is based on|Worauf es basiert|En qué se basa|Sur quoi cela repose|Su cosa si basa|Em que se baseia
+Ryzyko w czasie|Risk over time|Risiko im Zeitverlauf|Riesgo en el tiempo|Risque dans le temps|Rischio nel tempo|Risco ao longo do tempo
+model z Ustawień|model from Settings|Modell aus den Einstellungen|modelo de Ajustes|modèle des Paramètres|modello dalle Impostazioni|modelo das Definições
+Kiedy|When|Wann|Cuándo|Quand|Quando|Quando
+dziś|today|heute|hoy|aujourd'hui|oggi|hoje
+Dziś|Today|Heute|Hoy|Aujourd'hui|Oggi|Hoje
+Gł. akumulacja|Deep accumulation|Tiefe Akkumulation|Acumulación profunda|Accumulation profonde|Accumulo profondo|Acumulação profunda
+Rok temu|A year ago|Vor einem Jahr|Hace un año|Il y a un an|Un anno fa|Há um ano
+Cena a kluczowe średnie|Price vs key averages|Preis vs. wichtige Durchschnitte|Precio frente a medias clave|Prix vs moyennes clés|Prezzo vs medie chiave|Preço vs médias-chave
+Jak czytać|How to read|So liest man es|Cómo leer|Comment lire|Come leggere|Como ler
+Historia ryzyka i cena|Risk history and price|Risikoverlauf und Preis|Historial de riesgo y precio|Historique du risque et prix|Storico del rischio e prezzo|Histórico de risco e preço
+Mapa cieplna|Heatmap|Heatmap|Mapa de calor|Carte de chaleur|Mappa di calore|Mapa de calor
+Zwrot %|Return %|Rendite %|Rentabilidad %|Rendement %|Rendimento %|Retorno %
+Dźwignia i ryzyko likwidacji|Leverage and liquidation risk|Hebel und Liquidationsrisiko|Apalancamiento y riesgo de liquidación|Levier et risque de liquidation|Leva e rischio di liquidazione|Alavancagem e risco de liquidação
+Dźwignia spokojna. Rynek nie jest przelewarowany.|Leverage is calm. The market is not over-leveraged.|Hebel ruhig. Der Markt ist nicht überhebelt.|Apalancamiento tranquilo. El mercado no está sobreapalancado.|Levier calme. Le marché n'est pas surendetté.|Leva tranquilla. Il mercato non è sovraleveraggiato.|Alavancagem calma. O mercado não está sobrealavancado.
+dodatnie = longi płacą shortom|positive = longs pay shorts|positiv = Longs zahlen Shorts|positivo = los largos pagan a los cortos|positif = les longs paient les shorts|positivo = i long pagano gli short|positivo = longs pagam aos shorts
+Konta long / short|Long / short accounts|Long-/Short-Konten|Cuentas largas / cortas|Comptes long / short|Conti long / short|Contas long / short
+Kalendarz|Calendar|Kalender|Calendario|Calendrier|Calendario|Calendário
+kalendarz|calendar|Kalender|calendario|calendrier|calendario|calendário
+Korelacje|Correlations|Korrelationen|Correlaciones|Corrélations|Correlazioni|Correlações
+Cykle BTC|BTC cycles|BTC-Zyklen|Ciclos de BTC|Cycles BTC|Cicli BTC|Ciclos do BTC
+Mapa cykli|Cycle map|Zykluskarte|Mapa de ciclos|Carte des cycles|Mappa dei cicli|Mapa de ciclos
+Cykl halvingowy|Halving cycle|Halving-Zyklus|Ciclo del halving|Cycle du halving|Ciclo dell'halving|Ciclo do halving
+Zegar od szczytu cyklu|Clock from cycle top|Uhr seit Zyklushoch|Reloj desde el techo del ciclo|Horloge depuis le sommet|Orologio dal massimo del ciclo|Relógio desde o topo do ciclo
+Cykl prezydencki USA|US presidential cycle|US-Präsidentschaftszyklus|Ciclo presidencial de EE. UU.|Cycle présidentiel américain|Ciclo presidenziale USA|Ciclo presidencial dos EUA
+Najbliższa decyzja Fed|Next Fed decision|Nächste Fed-Entscheidung|Próxima decisión de la Fed|Prochaine décision de la Fed|Prossima decisione della Fed|Próxima decisão da Fed
+dane FRED|FRED data|FRED-Daten|datos FRED|données FRED|dati FRED|dados FRED
+Płynność maleje. Wiatr w oczy dla aktywów ryzykownych.|Liquidity is falling. Headwind for risk assets.|Liquidität sinkt. Gegenwind für Risikoanlagen.|La liquidez cae. Viento en contra para activos de riesgo.|La liquidité baisse. Vent contraire pour les actifs risqués.|La liquidità cala. Vento contrario per gli asset rischiosi.|A liquidez cai. Vento contra para ativos de risco.
+Płynność rośnie. Wiatr w plecy dla aktywów ryzykownych.|Liquidity is rising. Tailwind for risk assets.|Liquidität steigt. Rückenwind für Risikoanlagen.|La liquidez sube. Viento a favor para activos de riesgo.|La liquidité augmente. Vent favorable pour les actifs risqués.|La liquidità cresce. Vento a favore per gli asset rischiosi.|A liquidez sobe. Vento a favor para ativos de risco.
+dane BTC|BTC data|BTC-Daten|datos BTC|données BTC|dati BTC|dados BTC
+Cykl Bennera|Benner cycle|Benner-Zyklus|Ciclo de Benner|Cycle de Benner|Ciclo di Benner|Ciclo de Benner
+hipoteza|hypothesis|Hypothese|hipótesis|hypothèse|ipotesi|hipótese
+Hipoteza|Hypothesis|Hypothese|Hipótesis|Hypothèse|Ipotesi|Hipótese
+Ryzyko cyklu|Cycle risk|Zyklusrisiko|Riesgo del ciclo|Risque du cycle|Rischio del ciclo|Risco do ciclo
+Każdy wiersz prowadzi do szczegółów. Zegary przeliczają się co minutę.|Each row leads to details. Clocks update every minute.|Jede Zeile führt zu Details. Die Uhren aktualisieren sich jede Minute.|Cada fila lleva a los detalles. Los relojes se actualizan cada minuto.|Chaque ligne mène aux détails. Les horloges se mettent à jour chaque minute.|Ogni riga porta ai dettagli. Gli orologi si aggiornano ogni minuto.|Cada linha leva aos detalhes. Os relógios atualizam a cada minuto.
+Zegar koniunktury USA|US business cycle clock|US-Konjunkturuhr|Reloj del ciclo económico de EE. UU.|Horloge conjoncturelle américaine|Orologio congiunturale USA|Relógio do ciclo económico dos EUA
+Ożywienie|Recovery|Erholung|Recuperación|Reprise|Ripresa|Recuperação
+Przegrzanie|Overheating|Überhitzung|Sobrecalentamiento|Surchauffe|Surriscaldamento|Sobreaquecimento
+Stagflacja|Stagflation|Stagflation|Estanflación|Stagflation|Stagflazione|Estagflação
+Spowolnienie|Slowdown|Abschwung|Desaceleración|Ralentissement|Rallentamento|Abrandamento
+Brak sygnałów recesji w rynku pracy.|No recession signals in the labor market.|Keine Rezessionssignale am Arbeitsmarkt.|Sin señales de recesión en el mercado laboral.|Aucun signal de récession sur le marché du travail.|Nessun segnale di recessione nel mercato del lavoro.|Sem sinais de recessão no mercado de trabalho.
+Reguła Sahm|Sahm rule|Sahm-Regel|Regla de Sahm|Règle de Sahm|Regola di Sahm|Regra de Sahm
+Skąd ten zegar|Where this clock comes from|Woher diese Uhr kommt|De dónde sale este reloj|D'où vient cette horloge|Da dove viene questo orologio|De onde vem este relógio
+Zegar koniunktury: Ożywienie|Business clock: Recovery|Konjunkturuhr: Erholung|Reloj económico: Recuperación|Horloge conjoncturelle : Reprise|Orologio congiunturale: Ripresa|Relógio económico: Recuperação
+Zegar koniunktury: Przegrzanie|Business clock: Overheating|Konjunkturuhr: Überhitzung|Reloj económico: Sobrecalentamiento|Horloge conjoncturelle : Surchauffe|Orologio congiunturale: Surriscaldamento|Relógio económico: Sobreaquecimento
+Zegar koniunktury: Stagflacja|Business clock: Stagflation|Konjunkturuhr: Stagflation|Reloj económico: Estanflación|Horloge conjoncturelle : Stagflation|Orologio congiunturale: Stagflazione|Relógio económico: Estagflação
+Zegar koniunktury: Spowolnienie|Business clock: Slowdown|Konjunkturuhr: Abschwung|Reloj económico: Desaceleración|Horloge conjoncturelle : Ralentissement|Orologio congiunturale: Rallentamento|Relógio económico: Abrandamento
+Źródło: Alternative.me · dziś|Source: Alternative.me · today|Quelle: Alternative.me · heute|Fuente: Alternative.me · hoy|Source : Alternative.me · aujourd'hui|Fonte: Alternative.me · oggi|Fonte: Alternative.me · hoje
+Strach i chciwość w czasie|Fear and greed over time|Angst und Gier im Zeitverlauf|Miedo y codicia en el tiempo|Peur et avidité dans le temps|Paura e avidità nel tempo|Medo e ganância ao longo do tempo
+Średnia roku|Yearly average|Jahresdurchschnitt|Media del año|Moyenne de l'année|Media dell'anno|Média do ano
+Dni skrajnego strachu w roku|Days of extreme fear this year|Tage extremer Angst im Jahr|Días de miedo extremo en el año|Jours de peur extrême dans l'année|Giorni di paura estrema nell'anno|Dias de medo extremo no ano
+Zainteresowanie publiczne|Public interest|Öffentliches Interesse|Interés público|Intérêt public|Interesse pubblico|Interesse público
+Wyświetlenia / mies.|Views / month|Aufrufe / Monat|Visitas / mes|Vues / mois|Visualizzazioni / mese|Visualizações / mês
+Podaż wydobyta|Mined supply|Geschürftes Angebot|Oferta minada|Offre minée|Offerta estratta|Oferta minerada
+Źródło: mempool.space · na żywo|Source: mempool.space · live|Quelle: mempool.space · live|Fuente: mempool.space · en vivo|Source : mempool.space · en direct|Fonte: mempool.space · in tempo reale|Fonte: mempool.space · ao vivo
+Cena realizowana (średni koszt monet)|Realized price (average coin cost)|Realisierter Preis (Durchschnittskosten der Coins)|Precio realizado (coste medio de las monedas)|Prix réalisé (coût moyen des pièces)|Prezzo realizzato (costo medio delle monete)|Preço realizado (custo médio das moedas)
+aktualne|current|aktuell|actual|actuel|attuale|atual
+Aktualne|Current|Aktuell|Actual|Actuel|Attuale|Atual
+wycena uczciwa|fair value|faire Bewertung|valoración justa|valorisation juste|valutazione equa|avaliação justa
+NUPL (niezrealizowany zysk/strata)|NUPL (unrealized profit/loss)|NUPL (unrealisierter Gewinn/Verlust)|NUPL (beneficio/pérdida no realizado)|NUPL (profit/perte latent)|NUPL (profitto/perdita non realizzati)|NUPL (lucro/prejuízo não realizado)
+optymizm / niepokój|optimism / anxiety|Optimismus / Sorge|optimismo / ansiedad|optimisme / anxiété|ottimismo / ansia|otimismo / ansiedade
+Puell Multiple (przychód kopaczy)|Puell Multiple (miner revenue)|Puell Multiple (Miner-Einnahmen)|Puell Multiple (ingresos mineros)|Puell Multiple (revenus des mineurs)|Puell Multiple (ricavi dei miner)|Puell Multiple (receita dos mineradores)
+MVRV Z-Score i cena BTC|MVRV Z-Score and BTC price|MVRV Z-Score und BTC-Preis|MVRV Z-Score y precio de BTC|MVRV Z-Score et prix du BTC|MVRV Z-Score e prezzo BTC|MVRV Z-Score e preço do BTC
+Koszt nabycia holderów|Holder cost basis|Einstandspreis der Halter|Coste de adquisición de holders|Coût d'acquisition des holders|Costo di acquisto degli holder|Custo de aquisição dos holders
+pod kosztem nowych|below new buyers' cost|unter Kosten der Neuen|bajo el coste de los nuevos|sous le coût des nouveaux|sotto il costo dei nuovi|abaixo do custo dos novos
+nad kosztem nowych|above new buyers' cost|über Kosten der Neuen|sobre el coste de los nuevos|au-dessus du coût des nouveaux|sopra il costo dei nuovi|acima do custo dos novos
+kapitulacja nowych|new buyers capitulating|Kapitulation der Neuen|capitulación de nuevos|capitulation des nouveaux|capitolazione dei nuovi|capitulação dos novos
+strefa den|bottom zone|Bodenzone|zona de suelos|zone de creux|zona di minimo|zona de fundos
+hossa, przegrzanie|bull market, overheating|Bullenmarkt, Überhitzung|mercado alcista, sobrecalentamiento|marché haussier, surchauffe|mercato rialzista, surriscaldamento|mercado altista, sobreaquecimento
+cena do kosztu STH|price to STH cost|Preis zu STH-Kosten|precio frente a coste STH|prix vs coût STH|prezzo vs costo STH|preço vs custo STH
+Koszt STH|STH cost|STH-Kosten|Coste STH|Coût STH|Costo STH|Custo STH
+Koszt LTH|LTH cost|LTH-Kosten|Coste LTH|Coût LTH|Costo LTH|Custo LTH
+Jak czytać (metoda Jamesa Checka)|How to read (James Check's method)|So liest man es (Methode James Check)|Cómo leer (método de James Check)|Comment lire (méthode de James Check)|Come leggere (metodo di James Check)|Como ler (método de James Check)
+mempool.space nie odpowiada. Spróbuję przy następnym otwarciu.|mempool.space is not responding. I'll retry next time.|mempool.space antwortet nicht. Neuer Versuch beim nächsten Öffnen.|mempool.space no responde. Lo intentaré la próxima vez.|mempool.space ne répond pas. Nouvel essai à la prochaine ouverture.|mempool.space non risponde. Riproverò alla prossima apertura.|mempool.space não responde. Vou tentar na próxima abertura.
+Podaż stablecoinów|Stablecoin supply|Stablecoin-Angebot|Oferta de stablecoins|Offre de stablecoins|Offerta di stablecoin|Oferta de stablecoins
+DefiLlama nie odpowiada. Spróbuję przy następnym otwarciu.|DefiLlama is not responding. I'll retry next time.|DefiLlama antwortet nicht. Neuer Versuch beim nächsten Öffnen.|DefiLlama no responde. Lo intentaré la próxima vez.|DefiLlama ne répond pas. Nouvel essai à la prochaine ouverture.|DefiLlama non risponde. Riproverò alla prossima apertura.|DefiLlama não responde. Vou tentar na próxima abertura.
+Z raportu|From report|Aus Bericht|Del informe|Du rapport|Dal report|Do relatório
+dno najgłębszych bessów, ryzyko skrajne|bottom of the deepest bear markets, extreme risk|Boden der tiefsten Bärenmärkte, extremes Risiko|suelo de los mercados bajistas más profundos, riesgo extremo|creux des marchés baissiers les plus profonds, risque extrême|minimo dei mercati ribassisti più profondi, rischio estremo|fundo dos mercados baixistas mais profundos, risco extremo
+Teoretyczny|Theoretical|Theoretisch|Teórico|Théorique|Teorico|Teórico
+USD (wg modelu)|USD (per model)|USD (laut Modell)|USD (según modelo)|USD (selon le modèle)|USD (secondo il modello)|USD (segundo o modelo)
+Poziom teoretyczny, w tym cyklu nieosiągnięty|Theoretical level, not reached this cycle|Theoretisches Niveau, in diesem Zyklus nicht erreicht|Nivel teórico, no alcanzado en este ciclo|Niveau théorique, non atteint ce cycle|Livello teorico, non raggiunto in questo ciclo|Nível teórico, não atingido neste ciclo
+Przepływy ETF w czasie|ETF flows over time|ETF-Flüsse im Zeitverlauf|Flujos de ETF en el tiempo|Flux des ETF dans le temps|Flussi ETF nel tempo|Fluxos de ETF ao longo do tempo
+Przepływ dzienny|Daily flow|Täglicher Fluss|Flujo diario|Flux quotidien|Flusso giornaliero|Fluxo diário
+BTC w ETF|BTC in ETFs|BTC in ETFs|BTC en ETF|BTC dans les ETF|BTC negli ETF|BTC em ETF
+Przepływy netto ETF Spot|Spot ETF net flows|Spot-ETF-Nettoflüsse|Flujos netos de ETF spot|Flux nets des ETF spot|Flussi netti ETF spot|Fluxos líquidos de ETF spot
+Ręczne|Manual|Manuell|Manual|Manuel|Manuale|Manual
+Wszystkie|All|Alle|Todos|Tous|Tutti|Todos
+Inflacja|Inflation|Inflation|Inflación|Inflation|Inflazione|Inflação
+Praca|Jobs|Arbeit|Empleo|Emploi|Lavoro|Emprego
+Najbliższe publikacje|Upcoming releases|Nächste Veröffentlichungen|Próximas publicaciones|Prochaines publications|Prossime pubblicazioni|Próximas publicações
+odczyty FRED|FRED readings|FRED-Werte|lecturas FRED|relevés FRED|letture FRED|leituras FRED
+Wolne etaty JOLTS|JOLTS job openings|JOLTS offene Stellen|Vacantes JOLTS|Offres d'emploi JOLTS|Posti vacanti JOLTS|Vagas JOLTS
+Oczekiwany|Expected|Erwartet|Esperado|Attendu|Atteso|Esperado
+Poprzedni|Previous|Vorherig|Anterior|Précédent|Precedente|Anterior
+Prognoza|Forecast|Prognose|Previsión|Prévision|Previsione|Previsão
+Odczyt|Actual|Ist-Wert|Dato|Valeur|Dato|Valor
+Rynek pracy (NFP, bezrobocie)|Labor market (NFP, unemployment)|Arbeitsmarkt (NFP, Arbeitslosigkeit)|Mercado laboral (NFP, desempleo)|Marché du travail (NFP, chômage)|Mercato del lavoro (NFP, disoccupazione)|Mercado de trabalho (NFP, desemprego)
+Inflacja CPI|CPI inflation|CPI-Inflation|Inflación IPC|Inflation CPI|Inflazione CPI|Inflação CPI
+Inflacja producencka PPI|PPI producer inflation|Erzeugerpreise PPI|Inflación de productores IPP|Inflation à la production PPI|Inflazione alla produzione PPI|Inflação ao produtor PPI
+Decyzja Fed (FOMC)|Fed decision (FOMC)|Fed-Entscheidung (FOMC)|Decisión de la Fed (FOMC)|Décision de la Fed (FOMC)|Decisione Fed (FOMC)|Decisão da Fed (FOMC)
+Inflacja PCE (preferowana przez Fed)|PCE inflation (Fed's preferred)|PCE-Inflation (von der Fed bevorzugt)|Inflación PCE (preferida por la Fed)|Inflation PCE (préférée par la Fed)|Inflazione PCE (preferita dalla Fed)|Inflação PCE (preferida pela Fed)
+PCE bazowa|Core PCE|Kern-PCE|PCE subyacente|PCE de base|PCE core|PCE subjacente
+Ostatnie odczyty|Latest readings|Letzte Werte|Últimas lecturas|Derniers relevés|Ultime letture|Últimas leituras
+Co to znaczy dla BTC|What it means for BTC|Was es für BTC bedeutet|Qué significa para BTC|Ce que cela signifie pour le BTC|Cosa significa per BTC|O que significa para o BTC
+Stopy procentowe i komunikat Fed. Zmienność rośnie przed i po decyzji.|Interest rates and the Fed statement. Volatility rises before and after the decision.|Zinsen und Fed-Erklärung. Volatilität steigt vor und nach der Entscheidung.|Tipos de interés y comunicado de la Fed. La volatilidad sube antes y después de la decisión.|Taux d'intérêt et communiqué de la Fed. La volatilité augmente avant et après la décision.|Tassi d'interesse e comunicato Fed. La volatilità sale prima e dopo la decisione.|Taxas de juro e comunicado da Fed. A volatilidade sobe antes e depois da decisão.
+Główny odczyt inflacji. Wyżej od oczekiwań zwykle znaczy jastrzębi Fed i silniejszy dolar.|Main inflation reading. Above expectations usually means a hawkish Fed and a stronger dollar.|Wichtigster Inflationswert. Über den Erwartungen heißt meist falkenhafte Fed und stärkerer Dollar.|Principal dato de inflación. Por encima de lo esperado suele significar Fed dura y dólar más fuerte.|Principal indicateur d'inflation. Au-dessus des attentes signifie souvent une Fed restrictive et un dollar plus fort.|Principale dato sull'inflazione. Sopra le attese di solito significa Fed falco e dollaro più forte.|Principal leitura de inflação. Acima do esperado costuma significar Fed restritiva e dólar mais forte.
+Ceny producentów, często wyprzedzają CPI.|Producer prices, often lead CPI.|Erzeugerpreise, laufen dem CPI oft voraus.|Precios de productores, a menudo anticipan el IPC.|Prix à la production, précèdent souvent le CPI.|Prezzi alla produzione, spesso anticipano il CPI.|Preços no produtor, muitas vezes antecipam o CPI.
+Zatrudnienie i bezrobocie. Słabszy rynek pracy zwiększa szanse na obniżki stóp.|Employment and unemployment. A weaker labor market raises the odds of rate cuts.|Beschäftigung und Arbeitslosigkeit. Ein schwächerer Arbeitsmarkt erhöht die Chance auf Zinssenkungen.|Empleo y desempleo. Un mercado laboral más débil aumenta las probabilidades de bajadas de tipos.|Emploi et chômage. Un marché du travail plus faible augmente les chances de baisse des taux.|Occupazione e disoccupazione. Un mercato del lavoro più debole aumenta le probabilità di tagli dei tassi.|Emprego e desemprego. Um mercado de trabalho mais fraco aumenta as hipóteses de cortes de juros.
+Popyt na pracę. Spadek wolnych etatów to schładzanie gospodarki.|Labor demand. Fewer job openings mean a cooling economy.|Arbeitsnachfrage. Weniger offene Stellen bedeuten eine abkühlende Wirtschaft.|Demanda de empleo. Menos vacantes significa una economía que se enfría.|Demande de travail. Moins d'offres signifie une économie qui refroidit.|Domanda di lavoro. Meno posti vacanti significa un'economia che rallenta.|Procura de trabalho. Menos vagas significa uma economia a arrefecer.
+Miara inflacji, na którą patrzy Fed.|The inflation measure the Fed watches.|Das Inflationsmaß, auf das die Fed schaut.|La medida de inflación que vigila la Fed.|La mesure d'inflation que suit la Fed.|La misura di inflazione che guarda la Fed.|A medida de inflação que a Fed acompanha.
+Tempo wzrostu gospodarki.|Pace of economic growth.|Tempo des Wirtschaftswachstums.|Ritmo de crecimiento económico.|Rythme de la croissance économique.|Ritmo di crescita economica.|Ritmo de crescimento económico.
+wpisz|enter|eingeben|introduce|saisir|inserisci|introduza
+Twoja prognoza|Your forecast|Deine Prognose|Tu previsión|Votre prévision|La tua previsione|A sua previsão
+Płynność netto Fed|Fed net liquidity|Fed-Nettoliquidität|Liquidez neta de la Fed|Liquidité nette de la Fed|Liquidità netta Fed|Liquidez líquida da Fed
+Trend kwartalny|Quarterly trend|Quartalstrend|Tendencia trimestral|Tendance trimestrielle|Trend trimestrale|Tendência trimestral
+płasko|flat|seitwärts|plano|stable|piatto|estável
+Bilans Fed (WALCL)|Fed balance sheet (WALCL)|Fed-Bilanz (WALCL)|Balance de la Fed (WALCL)|Bilan de la Fed (WALCL)|Bilancio Fed (WALCL)|Balanço da Fed (WALCL)
+− Konto Skarbu (TGA)|− Treasury account (TGA)|− Schatzamtskonto (TGA)|− Cuenta del Tesoro (TGA)|− Compte du Trésor (TGA)|− Conto del Tesoro (TGA)|− Conta do Tesouro (TGA)
+Składowe makro|Macro components|Makro-Komponenten|Componentes macro|Composantes macro|Componenti macro|Componentes macro
+Stopa Fed|Fed rate|Fed-Zins|Tipo de la Fed|Taux de la Fed|Tasso Fed|Taxa da Fed
+Płynność a cena BTC|Liquidity vs BTC price|Liquidität vs. BTC-Preis|Liquidez frente a precio de BTC|Liquidité vs prix du BTC|Liquidità vs prezzo BTC|Liquidez vs preço do BTC
+Płynność netto|Net liquidity|Nettoliquidität|Liquidez neta|Liquidité nette|Liquidità netta|Liquidez líquida
+Stopy procentowe|Interest rates|Zinsen|Tipos de interés|Taux d'intérêt|Tassi d'interesse|Taxas de juro
+Stopa Fed (górna granica)|Fed rate (upper bound)|Fed-Zins (Obergrenze)|Tipo de la Fed (límite superior)|Taux de la Fed (borne haute)|Tasso Fed (limite superiore)|Taxa da Fed (limite superior)
+rynek wycenia podwyżki albo dłużej wysokie stopy|market prices in hikes or higher for longer|Markt preist Erhöhungen oder länger hohe Zinsen ein|el mercado descuenta subidas o tipos altos más tiempo|le marché anticipe des hausses ou des taux élevés plus longtemps|il mercato prezza rialzi o tassi alti più a lungo|o mercado desconta subidas ou juros altos por mais tempo
+Stres kredytowy|Credit stress|Kreditstress|Estrés crediticio|Stress de crédit|Stress creditizio|Stress de crédito
+spready|spreads|Spreads|diferenciales|écarts|spread|spreads
+Spread CCC i niżej|CCC and lower spread|Spread CCC und schlechter|Diferencial CCC e inferior|Écart CCC et moins|Spread CCC e inferiori|Spread CCC e inferior
+Spready HY i CCC|HY and CCC spreads|HY- und CCC-Spreads|Diferenciales HY y CCC|Écarts HY et CCC|Spread HY e CCC|Spreads HY e CCC
+Kolejność dołków|Order of bottoms|Reihenfolge der Tiefs|Orden de los suelos|Ordre des creux|Ordine dei minimi|Ordem dos fundos
+złoto → akcje → BTC|gold → stocks → BTC|Gold → Aktien → BTC|oro → acciones → BTC|or → actions → BTC|oro → azioni → BTC|ouro → ações → BTC
+Złoto (PAXG)|Gold (PAXG)|Gold (PAXG)|Oro (PAXG)|Or (PAXG)|Oro (PAXG)|Ouro (PAXG)
+odbiło|rebounded|erholt|rebotó|rebondi|rimbalzato|recuperou
+czeka|waiting|wartet|esperando|en attente|in attesa|à espera
+Kolejność dołków teraz|Order of bottoms now|Reihenfolge der Tiefs jetzt|Orden de suelos ahora|Ordre des creux maintenant|Ordine dei minimi ora|Ordem dos fundos agora
+Siła względem złota|Strength vs gold|Stärke gegenüber Gold|Fuerza frente al oro|Force face à l'or|Forza rispetto all'oro|Força face ao ouro
+złoto: na żywo|gold: live|Gold: live|oro: en vivo|or : en direct|oro: in tempo reale|ouro: ao vivo
+BTC / złoto|BTC / gold|BTC / Gold|BTC / oro|BTC / or|BTC / oro|BTC / ouro
+Nasdaq / złoto|Nasdaq / gold|Nasdaq / Gold|Nasdaq / oro|Nasdaq / or|Nasdaq / oro|Nasdaq / ouro
+Złoto w USD|Gold in USD|Gold in USD|Oro en USD|Or en USD|Oro in USD|Ouro em USD
+Porównanie w złocie|Priced in gold|Bewertung in Gold|Comparación en oro|Comparaison en or|Confronto in oro|Comparação em ouro
+Korelacja BTC z rynkami|BTC correlation with markets|BTC-Korrelation mit Märkten|Correlación de BTC con mercados|Corrélation du BTC avec les marchés|Correlazione BTC con i mercati|Correlação do BTC com os mercados
+dzienne zwroty|daily returns|tägliche Renditen|rentabilidades diarias|rendements quotidiens|rendimenti giornalieri|retornos diários
+Korelacja w czasie|Correlation over time|Korrelation im Zeitverlauf|Correlación en el tiempo|Corrélation dans le temps|Correlazione nel tempo|Correlação ao longo do tempo
+Porównywarka cykli BTC|BTC cycle comparison|BTC-Zyklusvergleich|Comparador de ciclos de BTC|Comparateur de cycles BTC|Confronto cicli BTC|Comparador de ciclos do BTC
+dane rynkowe|market data|Marktdaten|datos de mercado|données de marché|dati di mercato|dados de mercado
+Od halvingu|From halving|Seit Halving|Desde el halving|Depuis le halving|Dall'halving|Desde o halving
+Od dna|From bottom|Seit Tief|Desde el suelo|Depuis le creux|Dal minimo|Desde o fundo
+Od szczytu|From top|Seit Hoch|Desde el techo|Depuis le sommet|Dal massimo|Desde o topo
+Rok do roku|Year over year|Jahr für Jahr|Año a año|D'une année sur l'autre|Anno su anno|Ano a ano
+Szczyt|Top|Hoch|Techo|Sommet|Massimo|Topo
+Szczyt → dno|Top → bottom|Hoch → Tief|Techo → suelo|Sommet → creux|Massimo → minimo|Topo → fundo
+przed oknem|before the window|vor dem Fenster|antes de la ventana|avant la fenêtre|prima della finestra|antes da janela
+Bieżący cykl|Current cycle|Aktueller Zyklus|Ciclo actual|Cycle actuel|Ciclo attuale|Ciclo atual
+Cykl tygodniowy (inwestorski)|Weekly (investor) cycle|Wochenzyklus (Investor)|Ciclo semanal (inversor)|Cycle hebdomadaire (investisseur)|Ciclo settimanale (investitore)|Ciclo semanal (investidor)
+Szczyt cyklu|Cycle top|Zyklushoch|Techo del ciclo|Sommet du cycle|Massimo del ciclo|Topo do ciclo
+za wcześnie na ocenę|too early to judge|zu früh für eine Bewertung|demasiado pronto para juzgar|trop tôt pour juger|troppo presto per giudicare|cedo demais para avaliar
+niższy od poprzedniego|lower than the previous one|niedriger als der vorherige|más bajo que el anterior|plus bas que le précédent|più basso del precedente|mais baixo que o anterior
+Cykl dzienny|Daily cycle|Tageszyklus|Ciclo diario|Cycle quotidien|Ciclo giornaliero|Ciclo diário
+prawa translacja|right translation|Rechtstranslation|traslación a la derecha|translation à droite|traslazione a destra|translação à direita
+lewa translacja|left translation|Linkstranslation|traslación a la izquierda|translation à gauche|traslazione a sinistra|translação à esquerda
+Dołki cykli dziennych|Daily cycle lows|Tiefs der Tageszyklen|Mínimos de ciclos diarios|Creux des cycles quotidiens|Minimi dei cicli giornalieri|Mínimos dos ciclos diários
+Jak czytać cykle czasowe|How to read time cycles|So liest man Zeitzyklen|Cómo leer los ciclos temporales|Comment lire les cycles temporels|Come leggere i cicli temporali|Como ler os ciclos temporais
+Fale cykli: hossy i bessy|Cycle waves: bull and bear markets|Zykluswellen: Bullen- und Bärenmärkte|Ondas de ciclos: mercados alcistas y bajistas|Vagues de cycles : marchés haussiers et baissiers|Onde dei cicli: mercati rialzisti e ribassisti|Ondas de ciclos: mercados altistas e baixistas
+Prezydencki USA|US presidential|US-Präsidentschaft|Presidencial EE. UU.|Présidentiel américain|Presidenziale USA|Presidencial EUA
+Wyborczy PL|Polish elections|Wahlen in Polen|Electoral Polonia|Électoral Pologne|Elettorale Polonia|Eleitoral Polónia
+Nieruchomości|Real estate|Immobilien|Inmobiliario|Immobilier|Immobiliare|Imobiliário
+Kondratiew|Kondratiev|Kondratjew|Kondrátiev|Kondratiev|Kondratiev|Kondratiev
+Hegemonia (Modelski)|Hegemony (Modelski)|Hegemonie (Modelski)|Hegemonía (Modelski)|Hégémonie (Modelski)|Egemonia (Modelski)|Hegemonia (Modelski)
+Średnia|Average|Durchschnitt|Media|Moyenne|Media|Média
+Cykle (dotknij, żeby wyłączyć)|Cycles (tap to turn off)|Zyklen (zum Ausschalten tippen)|Ciclos (toca para desactivar)|Cycles (touchez pour désactiver)|Cicli (tocca per disattivare)|Ciclos (toque para desativar)
+Najbliższe bessy|Next bear markets|Nächste Bärenmärkte|Próximos mercados bajistas|Prochains marchés baissiers|Prossimi mercati ribassisti|Próximos mercados baixistas
+Najbliższe hossy|Next bull markets|Nächste Bullenmärkte|Próximos mercados alcistas|Prochains marchés haussiers|Prossimi mercati rialzisti|Próximos mercados altistas
+Gdzie jesteśmy teraz|Where we are now|Wo wir jetzt stehen|Dónde estamos ahora|Où en sommes-nous|Dove siamo ora|Onde estamos agora
+zegary cykli na żywych danych|cycle clocks on live data|Zyklusuhren mit Live-Daten|relojes de ciclos con datos en vivo|horloges de cycles sur données en direct|orologi dei cicli su dati in tempo reale|relógios de ciclos com dados ao vivo
+Rynek|Market|Markt|Mercado|Marché|Mercato|Mercado
+Gospodarka|Economy|Wirtschaft|Economía|Économie|Economia|Economia
+Kredyt|Credit|Kredit|Crédito|Crédit|Credito|Crédito
+Sektory|Sectors|Sektoren|Sectores|Secteurs|Settori|Setores
+Długie|Long|Lang|Largos|Longs|Lunghi|Longos
+Cywilizacyjne|Civilizational|Zivilisatorisch|Civilizatorios|Civilisationnels|Di civiltà|Civilizacionais
+Dane|Data|Daten|Datos|Données|Dati|Dados
+Kalendarz halvingów|Halving calendar|Halving-Kalender|Calendario de halvings|Calendrier des halvings|Calendario degli halving|Calendário de halvings
+Zegar BTC od szczytu|BTC clock from top|BTC-Uhr seit Hoch|Reloj BTC desde el techo|Horloge BTC depuis le sommet|Orologio BTC dal massimo|Relógio BTC desde o topo
+Cena dzienna, data szczytu|Daily price, top date|Tagespreis, Datum des Hochs|Precio diario, fecha del techo|Prix quotidien, date du sommet|Prezzo giornaliero, data del massimo|Preço diário, data do topo
+Kalendarz wyborów|Election calendar|Wahlkalender|Calendario electoral|Calendrier électoral|Calendario elettorale|Calendário eleitoral
+Ceny miesięczne|Monthly prices|Monatspreise|Precios mensuales|Prix mensuels|Prezzi mensili|Preços mensais
+Kalendarz Fed|Fed calendar|Fed-Kalender|Calendario de la Fed|Calendrier de la Fed|Calendario Fed|Calendário da Fed
+Kitchin (zapasy)|Kitchin (inventories)|Kitchin (Lagerbestände)|Kitchin (inventarios)|Kitchin (stocks)|Kitchin (scorte)|Kitchin (stocks)
+Juglar (inwestycje)|Juglar (investment)|Juglar (Investitionen)|Juglar (inversión)|Juglar (investissement)|Juglar (investimenti)|Juglar (investimento)
+Inwestycje, PKB, bezrobocie|Investment, GDP, unemployment|Investitionen, BIP, Arbeitslosigkeit|Inversión, PIB, desempleo|Investissement, PIB, chômage|Investimenti, PIL, disoccupazione|Investimento, PIB, desemprego
+Wzrost vs inflacja|Growth vs inflation|Wachstum vs. Inflation|Crecimiento vs inflación|Croissance vs inflation|Crescita vs inflazione|Crescimento vs inflação
+Rotacja sektorowa|Sector rotation|Sektorrotation|Rotación sectorial|Rotation sectorielle|Rotazione settoriale|Rotação setorial
+zależna od fazy|phase-dependent|phasenabhängig|según la fase|selon la phase|dipende dalla fase|depende da fase
+Indeksy sektorowe|Sector indices|Sektorindizes|Índices sectoriales|Indices sectoriels|Indici settoriali|Índices setoriais
+Półprzewodniki i technologia|Semiconductors and tech|Halbleiter und Technologie|Semiconductores y tecnología|Semi-conducteurs et technologie|Semiconduttori e tecnologia|Semicondutores e tecnologia
+Capex energia i przemysł|Energy and industrial capex|Capex Energie und Industrie|Capex energía e industria|Capex énergie et industrie|Capex energia e industria|Capex energia e indústria
+Capex, ropa|Capex, oil|Capex, Öl|Capex, petróleo|Capex, pétrole|Capex, petrolio|Capex, petróleo
+Budowlany|Construction|Bau|Construcción|Construction|Edilizia|Construção
+Pozwolenia i rozpoczęte budowy.|Permits and housing starts.|Genehmigungen und Baubeginne.|Permisos e inicios de obra.|Permis et mises en chantier.|Permessi e nuovi cantieri.|Licenças e construções iniciadas.
+Polityka monetarna|Monetary policy|Geldpolitik|Política monetaria|Politique monétaire|Politica monetaria|Política monetária
+lata|years|Jahre|años|ans|anni|anos
+Stopa Fed, bilans|Fed rate, balance sheet|Fed-Zins, Bilanz|Tipo Fed, balance|Taux Fed, bilan|Tasso Fed, bilancio|Taxa Fed, balanço
+Krzywa dochodowa|Yield curve|Zinskurve|Curva de tipos|Courbe des taux|Curva dei rendimenti|Curva de rendimentos
+odwrócenie → normalizacja|inversion → normalization|Inversion → Normalisierung|inversión → normalización|inversion → normalisation|inversione → normalizzazione|inversão → normalização
+Kredytowy|Credit|Kredit|Crediticio|Crédit|Creditizio|Crédito
+Upadłości i niewypłacalności|Bankruptcies and defaults|Insolvenzen und Ausfälle|Quiebras e impagos|Faillites et défauts|Fallimenti e insolvenze|Falências e incumprimentos
+zależny od kredytu|credit-dependent|kreditabhängig|depende del crédito|dépend du crédit|dipende dal credito|depende do crédito
+Płynność globalna|Global liquidity|Globale Liquidität|Liquidez global|Liquidité mondiale|Liquidità globale|Liquidez global
+zmienna|variable|variabel|variable|variable|variabile|variável
+Złoto i srebro|Gold and silver|Gold und Silber|Oro y plata|Or et argent|Oro e argento|Ouro e prata
+wiele lat|many years|viele Jahre|muchos años|plusieurs années|molti anni|muitos anos
+IPO i emisje|IPOs and issuance|IPOs und Emissionen|OPV y emisiones|IPO et émissions|IPO ed emissioni|IPO e emissões
+falowy|wave-like|wellenförmig|ondulante|ondulatoire|ondulatorio|ondulante
+Kalendarz IPO|IPO calendar|IPO-Kalender|Calendario de OPV|Calendrier des IPO|Calendario IPO|Calendário de IPO
+Sentyment i psychologia|Sentiment and psychology|Stimmung und Psychologie|Sentimiento y psicología|Sentiment et psychologie|Sentiment e psicologia|Sentimento e psicologia
+krótki i długi|short and long|kurz und lang|corto y largo|court et long|breve e lungo|curto e longo
+Kuznets (infrastruktura)|Kuznets (infrastructure)|Kuznets (Infrastruktur)|Kuznets (infraestructura)|Kuznets (infrastructure)|Kuznets (infrastrutture)|Kuznets (infraestrutura)
+Budownictwo, demografia|Construction, demographics|Bau, Demografie|Construcción, demografía|Construction, démographie|Edilizia, demografia|Construção, demografia
+Dług długoterminowy (Dalio)|Long-term debt (Dalio)|Langfristige Schulden (Dalio)|Deuda a largo plazo (Dalio)|Dette de long terme (Dalio)|Debito di lungo periodo (Dalio)|Dívida de longo prazo (Dalio)
+Dług/PKB, odsetki|Debt/GDP, interest|Schulden/BIP, Zinsen|Deuda/PIB, intereses|Dette/PIB, intérêts|Debito/PIL, interessi|Dívida/PIB, juros
+Wielki cykl imperiów (Dalio)|Big cycle of empires (Dalio)|Großer Zyklus der Imperien (Dalio)|Gran ciclo de los imperios (Dalio)|Grand cycle des empires (Dalio)|Grande ciclo degli imperi (Dalio)|Grande ciclo dos impérios (Dalio)
+Wskaźniki Dalio|Dalio indicators|Dalio-Indikatoren|Indicadores de Dalio|Indicateurs de Dalio|Indicatori di Dalio|Indicadores de Dalio
+Demograficzny|Demographic|Demografisch|Demográfico|Démographique|Demografico|Demográfico
+dekady|decades|Jahrzehnte|décadas|décennies|decenni|décadas
+Dane ONZ|UN data|UN-Daten|Datos de la ONU|Données de l'ONU|Dati ONU|Dados da ONU
+Zgodność długich cykli|Long-cycle agreement|Übereinstimmung langer Zyklen|Concordancia de ciclos largos|Concordance des cycles longs|Concordanza dei cicli lunghi|Concordância dos ciclos longos
+sprzyjają|supportive|günstig|favorables|favorables|favorevoli|favoráveis
+sprzyja|supportive|günstig|favorable|favorable|favorevole|favorável
+przeciw ryzyku|against risk|gegen Risiko|contra el riesgo|contre le risque|contro il rischio|contra o risco
+przejściowo|transitional|vorübergehend|transitorio|transitoire|transitorio|transitório
+Na czym polega|What it is|Worum es geht|En qué consiste|En quoi cela consiste|In cosa consiste|Em que consiste
+Dla inwestora|For the investor|Für Anleger|Para el inversor|Pour l'investisseur|Per l'investitore|Para o investidor
+umiarkowane|moderate|mäßig|moderada|modérée|moderata|moderada
+mocne|strong|stark|fuerte|forte|forte|forte
+słabe|weak|schwach|débil|faible|debole|fraca
+Fale Kondratiewa|Kondratiev waves|Kondratjew-Wellen|Ondas de Kondrátiev|Vagues de Kondratiev|Onde di Kondratiev|Ondas de Kondratiev
+Tło na dekady, nie sygnał na lata.|Background for decades, not a signal for years.|Hintergrund für Jahrzehnte, kein Signal für Jahre.|Fondo para décadas, no una señal para años.|Toile de fond sur des décennies, pas un signal sur des années.|Sfondo per decenni, non un segnale per anni.|Pano de fundo para décadas, não um sinal para anos.
+Sprawdzone i pominięte|Checked and skipped|Geprüft und ausgelassen|Revisados y omitidos|Vérifiés et écartés|Verificati e scartati|Verificados e omitidos
+Fale Elliotta|Elliott waves|Elliott-Wellen|Ondas de Elliott|Vagues d'Elliott|Onde di Elliott|Ondas de Elliott
+Siedem lat obfitości i głodu (Józef, Biblia)|Seven years of plenty and famine (Joseph, Bible)
+Cykl sześcienny i prawo wibracji (Gann)|Cube cycle and law of vibration (Gann)
+Cykl „niemiecki” i „włoski”|"German" and "Italian" cycle
+Notatki|Notes
+Markery|Markers
+Scenariusze|Scenarios
+Wiedza|Knowledge
+Raport miesięczny|Monthly report
+Bieżący|Current
+FRED, zamknięcia sesji|FRED, session closes
+rosnący dolar = wiatr w oczy|rising dollar = headwind
+Twoje zakupy BTC|Your BTC purchases
+z rejestru zakupów|from the purchase ledger
+Udostępnij raport|Share report
+Dodaj notatkę albo tezę|Add a note or thesis
+Tezy|Theses
+Do oceny|To review
+Archiwum|Archive
+Markery na wykresie|Chart markers
+Upadek Mt. Gox|Mt. Gox collapse
+Wybory USA|US election
+Start futures CME|CME futures launch
+Krach COVID|COVID crash
+Upadek Terra/LUNA|Terra/LUNA collapse
+Upadek FTX|FTX collapse
+Start ETF Spot|Spot ETF launch
+Własny marker|Custom marker
+Dodaj marker|Add marker
+Włączone markery pokazują się w Chart Lab jako pionowe linie.|Enabled markers show in Chart Lab as vertical lines.
+Opis, np. CPI, FOMC, moje wejście|Description, e.g. CPI, FOMC, my entry
+nowe|new
+scenariusz|scenario
+Decyzja w ciemno|Blind decision
+gra|game
+Ryzyko wtedy|Risk then
+Kupuję|Buy
+Trzymam|Hold
+Sprzedaję|Sell
+Następny tydzień|Next week
+Dobra decyzja|Good decision
+Rynek poszedł w drugą stronę|The market went the other way
+Bez wyraźnej przewagi|No clear edge
+zeruj|reset
+dane dostępne wtedy|data available then
+Ryzyko PL|PL risk
+Dzień cyklu|Cycle day
+Od ATH|From ATH
+Za rok|One year later
+Tydzień|Week
+Cykle, nie proste linie|Cycles, not straight lines
+W aplikacji|In the app
+Dno to okno, nie data|A bottom is a window, not a date
+Panel techniczny|Technical panel
+Poziomy on-chain jako strefy resetu|On-chain levels as reset zones
+Własny wskaźnik płynności|Own liquidity indicator
+Panel makro|Macro panel
+Cykle długie|Long cycles
+układ pulpitu|dashboard layout
+Analiza techniczna|Technical analysis
+Monitor ryzyka|Risk monitor
+Makro|Macro
+Własny|Custom
+Pokaż Start|Show Home
+dodaj cenę zakupu|add purchase price
+Wartość portfela|Portfolio value
+Wynik|Result
+Cel nominalny|Nominal goal
+Brakuje|Missing
+Za|In
+Edytuj aktywa i cel|Edit assets and goal
+Moje cele|My goals
+auto, dom, kredyt…|car, house, loan…
+Dodaj cel|Add goal
+Edytuj|Edit
+Podpowiedź|Tip
+Termin|Deadline
+osiągnięty|reached
+zgodnie z planem|on track
+poniżej planu|behind plan
+po terminie|overdue
+Samochód|Car
+Wkład własny na dom|House down payment
+Spłata kredytu|Loan payoff
+Poduszka finansowa|Emergency fund
+Podróż|Travel
+Edukacja|Education
+Emerytura|Retirement
+Inny cel|Other goal
+Nazwa|Name
+Kwota celu (USD)|Goal amount (USD)
+Część portfela na ten cel (%)|Share of portfolio for this goal (%)
+Anuluj|Cancel
+Usuń|Delete
+Rejestr zakupów|Purchase ledger
+Dynamic DCA dziś|Dynamic DCA today
+Wpisz sugestię do formularza|Fill in the suggestion
+Dodaj wpis|Add entry
+Import CSV z Binance|Import CSV from Binance
+Eksport CSV|Export CSV
+Ustaw w aktywach|Set in assets
+Dno bessy|Bear bottom
+Hossa|Bull market
+Dla porównania: model Saylora|For comparison: Saylor's model
+Jak to liczę|How I calculate it
+Centrum danych|Data center
+Rynek, on-chain, sentyment, dominacja, ETF, makro|Market, on-chain, sentiment, dominance, ETF, macro
+Strategia|Strategy
+bez Twoich kwot|without your amounts
+Moja strategia|My strategy
+Profil inwestora|Investor profile
+Nieustalony. Krótki quiz ustawi startową strategię.|Not set. A short quiz will set your starting strategy.
+Ustal|Set up
+Zmień|Change
+Model ryzyka: Cowen|Risk model: Cowen
+Model ryzyka: Power Law|Risk model: Power Law
+Wygładzanie ryzyka: brak|Risk smoothing: none
+Sprzedaż DCA: stała kwota w USD|DCA selling: fixed USD amount
+Opisz|Describe
+Udostępnij|Share
+Wczytaj|Load
+Sprawdź|Check
+Z pliku|From file
+Zapisz|Save
+Co nowego|What's new
+Wcześniejsze wersje|Earlier versions
+wersja lokalna|local version
+lokalna|local
+Powiadomienia|Notifications
+tylko Android|Android only
+Wydarzenia makro|Macro events
+Przypomnienie przed publikacją danych z USA.|Reminder before US data releases.
+Ile wcześniej|How early
+Dzień DCA|DCA day
+pon|Mon
+wto|Tue
+śro|Wed
+czw|Thu
+pią|Fri
+sob|Sat
+nie|Sun
+Zmiana strefy ryzyka|Risk zone change
+Cena przy Twoich liniach|Price at your lines
+Przegrzana dźwignia|Overheated leverage
+Zapisz i zaplanuj|Save and schedule
+Samouczek|Tutorial
+Podpowiedzi grupami tematycznymi|Tips grouped by topic
+Pomoc i aktualizacje|Help and updates
+O aplikacji|About the app
+BTC/złoto|BTC/gold
+Złoto/BTC|Gold/BTC
+Złoto/USD|Gold/USD
+＋ Wzór (syntetyczny)…|＋ Formula (synthetic)…
+Interwał|Interval
+Magnes|Magnet
+Pełny ekran|Full screen
+Kursor|Cursor
+Linie|Lines
+Formacje|Patterns
+Prognozy|Projections
+Pomiar|Measure
+Kształty|Shapes
+Tekst|Text
+Wskaźniki|Indicators
+Warstwy|Layers
+Znaczniki|Markers
+Oko|Eye
+Blokada|Lock
+Cofnij|Undo
+Para|Pair
+Własny interwał|Custom interval
+Magnes: przyciąga do O/H/L/C świecy|Magnet: snaps to candle O/H/L/C
+Pokaż lub ukryj znaczniki|Show or hide markers
+Znaczniki: szczyty, dna, halvingi|Markers: tops, bottoms, halvings
+Dynamic DCA · ustawienia|Dynamic DCA · settings
+Baza zakupu x (USD)|Buy base x (USD)
+Baza sprzedaży y (USD)|Sell base y (USD)
+albo procent posiadanych BTC|or a percentage of BTC held
+Aplikacja nie wykonuje zleceń. To sugestia do Twojej decyzji.|The app does not place orders. This is a suggestion for your decision.
+Kula Śnieżna · aktywa|Snowball · assets
+Razem|Total
+Cel|Goal
+Cel nominalny (USD)|Nominal goal (USD)
+Wpłata miesięczna (USD)|Monthly contribution (USD)
+Zakładany zwrot roczny (%)|Assumed annual return (%)
+Inflacja (%)|Inflation (%)
+Ilość BTC|BTC amount
+Śr. cena USD|Avg. price USD
+Średnia cena zakupu BTC|Average BTC purchase price
+Usuń BTC|Remove BTC
+Cena BTC · Binance|BTC price · Binance
+Na żywo, bez klucza.|Live, no key.
+Dzienne świece sprzed Binance, potrzebne do modeli i cykli.|Daily candles from before Binance, needed for models and cycles.
+On-chain i ETF · BGeometrics|On-chain and ETF · BGeometrics
+Cena realizowana · CoinMetrics|Realized price · CoinMetrics
+pobiera się po włączeniu wskaźnika w Chart Lab|downloads when you enable the indicator in Chart Lab
+Wyłączone|Off
+Odświeżane raz dziennie przez dostawcę.|Refreshed once a day by the provider.
+Sieć BTC · mempool.space|BTC network · mempool.space
+Wysokość bloku, hashrate i opłaty na żywo.|Block height, hashrate and fees live.
+Dominacja · CoinGecko|Dominance · CoinGecko
+Darmowe API daje tylko bieżącą wartość, bez historii.|The free API gives only the current value, no history.
+Dźwignia · Binance Futures|Leverage · Binance Futures
+Zainteresowanie · Wikipedia|Interest · Wikipedia
+Wyświetlenia artykułu „Bitcoin”, publiczny zamiennik Google Trends.|Views of the "Bitcoin" article, a public substitute for Google Trends.
+Kalendarz makro|Macro calendar
+Oficjalne terminy Fed, BLS i BEA wpisane w aplikację.|Official Fed, BLS and BEA dates built into the app.
+Bitbo CVDD (opcjonalnie)|Bitbo CVDD (optional)
+nie używane|not used
+Widgety i powiadomienia|Widgets and notifications
+tylko w aplikacji na telefonie|only in the phone app
+Wersja aplikacji|App version
+. Lista zmian: Więcej → Co nowego.|. Changelog: More → What's new.
+ETF Spot BTC · przepływ netto (ręcznie, gdy BGeometrics nie działa)|BTC Spot ETF · net flow (manual, when BGeometrics is down)
+darmowy klucz z fred.stlouisfed.org|free key from fred.stlouisfed.org
+Masz najnowszą znaną wersję|You have the latest known version
+jeszcze nie sprawdzano|not checked yet
+Najczęstsze pytania|Frequently asked questions
+Jak zaktualizować aplikację?|How do I update the app?
+Gdzie są moje dane?|Where is my data?
+Jak dać dane do analizy AI?|How do I give my data to an AI?
+Jak podzielić się strategią z kolegą?|How do I share a strategy with a friend?
+Jak zmienić profil inwestora?|How do I change my investor profile?
+Co znaczy ryzyko 0–1?|What does risk 0–1 mean?
+Nowa wersja|New version
+Później|Later
+Pobierz aktualizację|Download update
+Pobierz|Download
+Pobierz i zainstaluj na wierzch. Twoje dane zostaną. Po instalacji zobaczysz, co nowego.|Download and install over the current app. Your data stays. After installing you'll see what's new.
+Ustalmy Twoją strategię|Let's set your strategy
+Zaczynamy|Let's start
+Wstecz|Back
+Na jak długo chcesz zostawić te pieniądze?|How long do you want to leave this money invested?
+Bitcoin ma cykle około 4-letnie. Krótszy horyzont oznacza ryzyko, że trafisz na bessę.|Bitcoin has roughly 4-year cycles. A shorter horizon means a risk of hitting a bear market.
+Do roku|Up to a year
+Ponad 10 lat|Over 10 years
+Ile masz lat?|How old are you?
+Poniżej 25|Under 25
+65 i więcej|65 and over
+Im więcej lat do emerytury, tym więcej czasu, żeby odrobić spadki.|The more years until retirement, the more time to recover from drops.
+Jak stabilny jest Twój dochód?|How stable is your income?
+Stały etat albo stała emerytura|Permanent job or fixed pension
+Raczej stały, czasem się waha|Fairly stable, sometimes fluctuates
+Zmienny (zlecenia, własna firma)|Variable (freelance, own business)
+Niepewny albo brak|Uncertain or none
+Na ile miesięcy życia starczą Ci oszczędności poza krypto?|How many months of living costs do your non-crypto savings cover?
+Poduszka finansowa chroni przed sprzedażą w najgorszym momencie.|An emergency fund protects you from selling at the worst moment.
+Mniej niż 1 miesiąc|Less than 1 month
+Ponad 6 miesięcy|Over 6 months
+Ile osób utrzymujesz poza sobą (dzieci, partner, rodzice)?|How many people do you support besides yourself (children, partner, parents)?
+Nikogo|Nobody
+Jak oceniasz swoją pracę pod względem zdrowia i pewności na lata?|How do you rate your job in terms of health and long-term security?
+Ciężka praca fizyczna albo branża zagrożona zwolnieniami to mniejsza pewność dochodu w przyszłości.|Hard physical work or an industry at risk of layoffs means less certain future income.
+Lekka, mogę ją robić długo|Light, I can do it for a long time
+Umiarkowana|Moderate
+Ciężka albo niepewna branża|Hard or an uncertain industry
+Twój portfel spada o 50% w kilka miesięcy. Co robisz?|Your portfolio drops 50% in a few months. What do you do?
+W każdym dotychczasowym cyklu BTC tracił od szczytu 75–85%.|In every cycle so far, BTC lost 75–85% from its top.
+Sprzedaję, nie zniosę tego|I sell, I can't stand it
+Nic nie robię i czekam|I do nothing and wait
+Dokupuję według planu|I buy more according to plan
+Jak długo inwestujesz w krypto?|How long have you been investing in crypto?
+Dopiero zaczynam|Just starting
+Przeszedłem jeden cykl (hossa i bessa)|I've been through one cycle (bull and bear)
+Dwa cykle lub więcej|Two cycles or more
+Co jest dla Ciebie najważniejsze?|What matters most to you?
+Nie stracić oszczędności|Not losing my savings
+Spokojny wzrost na lata|Steady growth over the years
+Jak największy wzrost, akceptuję duże wahania|Maximum growth, I accept big swings
+Ile chcesz inwestować miesięcznie?|How much do you want to invest per month?
+Kwota, którą możesz odkładać bez ruszania poduszki i bieżących wydatków. W dolarach, bo w nich liczy aplikacja.|The amount you can set aside without touching your emergency fund or living costs. In dollars, as the app calculates in USD.
+Co tydzień|Every week
+Raz w miesiącu|Once a month
+Pokaż mój profil|Show my profile
+Twój profil|Your profile
+Ostrożny|Cautious
+Zrównoważony|Balanced
+Dynamiczny|Dynamic
+Startowy plan|Starting plan
+Zapisz i zacznij|Save and start
+Pełna kopia i przywracanie (np. nowy telefon)|Full backup and restore (e.g. new phone)
+Udostępniasz zasady (model ryzyka, wygładzanie, sprzedaż DCA w %, wskaźniki, pary, scenariusze, progi powiadomień) i opis. Nigdy portfel, transakcje, kwoty, cel ani klucze.|You share the rules (risk model, smoothing, DCA selling in %, indicators, pairs, scenarios, notification thresholds) and description. Never your portfolio, trades, amounts, goal or keys.
+Opisz swój plan słowami, np. kiedy kupujesz, kiedy sprzedajesz, na co patrzysz.|Describe your plan in words, e.g. when you buy, when you sell, what you watch.
+Cofnij ostatnio wczytaną strategię|Undo the last loaded strategy
+Plan słowami|Plan in words
+Autor (opcjonalnie)|Author (optional)
+~dni|days
+~dzień|day
+~lat|years
+~lata|years
+~mies.|mo.
+~tyg.|wk.
+~tys.|k
+~mln|M
+~mld|B
+~dziś|today
+~Ryzyko|Risk
+~ryzyko|risk
+~Kup|Buy
+~Sprzedaj|Sell
+~KUP|BUY
+~SPRZEDAJ|SELL
+~Trzymaj|Hold
+~Rok|Year
+~rok|year
+~Cena|Price
+~cena|price
+~Tydz.|Wk.
+~wersja|version
+~Zmiana|Change
+~zmiana|change
+~Pasma co ok.|Bands every approx.
+~Sugestia|Suggestion
+~Niskie|Low
+~Wysokie|High
+~Neutralnie|Neutral
+~cyklu|cycle
+~szczytu|top
+~Rund|Rounds
+~seria|streak
+~najlepsza|best
+~lepiej od modelu|better than model
+~trafień|hits
+~pkt|pts
+~Nowa wersja|New version
+~masz|you have
+~sprawdzono|checked
+~Pytanie|Question
+~Możliwość ryzyka|Risk capacity
+~skłonność do ryzyka|risk tolerance
+~Liczy się niższa z nich.|The lower one counts.
+Przesuń palcem, aby przewijać. Dwa palce: powiększenie. Przytrzymaj: kursor. Oś cen: przeciągnij, aby skalować.|Swipe to scroll. Two fingers: zoom. Hold: crosshair. Price axis: drag to scale.
+Skrajny strach bywał okazją do kupna, skrajna chciwość ostrzeżeniem. Dotknij, żeby zobaczyć historię.|Extreme fear has often been a buying opportunity, extreme greed a warning. Tap to see the history.
+Miejsce na założenia modelu, źródła i ograniczenia. Zgodnie z Calm Intelligence szczegóły są schowane, ale zawsze dostępne.|Room for model assumptions, sources and limitations. In line with Calm Intelligence, details are tucked away but always available.
+Twoje aktywa, transakcje z ryzykiem i ceną w dniu zakupu, plan DCA, cel i notatki w jednym pliku tekstowym. Możesz go przeczytać sam albo wkleić do AI, żeby oceniło Twoje wejścia i podpowiedziało kolejne kroki. Plik zawiera też te same dane jako JSON.|Your assets, trades with risk and price on the purchase day, DCA plan, goal and notes in one text file. Read it yourself or paste it into an AI to review your entries and suggest next steps. The file also contains the same data as JSON.
+Aktualizacje aplikacji zachowują dane same. Pełna kopia przydaje się tylko przy zmianie telefonu albo odinstalowaniu.|App updates keep your data automatically. A full backup is only needed when changing phones or uninstalling.
+Kopia obejmuje portfel, cel, notatki, rysunki, markery, prognozy, ustawienia i klucze wpisane przez Ciebie. Nie obejmuje danych rynkowych, bo pobierają się same.|The backup covers your portfolio, goal, notes, drawings, markers, forecasts, settings and the keys you entered. It does not include market data, which downloads by itself.
+Cena i świece BTC/USD: Binance · makro: FRED · sieć: mempool.space · nastroje: alternative.me|BTC/USD price and candles: Binance · macro: FRED · network: mempool.space · sentiment: alternative.me
+Akumulacja cierpliwa: kupuj w strefie i małymi krokami, bo ciasne warunki mogą przeciągać dno w czasie.|Patient accumulation: buy in the zone and in small steps, because tight conditions can drag the bottom out over time.
+„Czytaj przypływ, nie łódkę”: ten sam wykres BTC znaczy co innego przy luźnych i przy ciasnych warunkach. To kompas, nie prognoza ceny.|"Read the tide, not the boat": the same BTC chart means something different in loose and tight conditions. It's a compass, not a price forecast.
+Bez istotnych zmian albo pierwszy dzień zapisu (porównanie pojawi się jutro).|No significant changes, or the first day of records (comparison appears tomorrow).
+Liczone z danych na żywo. Kontekst do decyzji, nie porada inwestycyjna.|Calculated from live data. Context for decisions, not investment advice.
+Mniej entuzjazmu przy szczycie to wolniejsza kapitulacja i więcej fałszywych wybić w obie strony.|Less enthusiasm at the top means slower capitulation and more false breakouts both ways.
+Ten sam model co wskaźnik powyżej (wybór na wykresie ryzyka), policzony dla dat w przeszłości. Pokazuje, czy rynek jest dziś bliżej akumulacji czy dystrybucji niż pół roku, rok i cykl temu.|The same model as the indicator above (chosen on the risk chart), calculated for past dates. Shows whether the market is closer to accumulation or distribution today than six months, a year and a cycle ago.
+Wysokie finansowanie, szybko rosnące otwarte pozycje i przewaga longów oznaczają tłok po jednej stronie. Wtedy spadek łatwo wywołuje kaskadę likwidacji. Ujemne finansowanie przy spadkach często pojawiało się blisko lokalnych dołków. Źródło: Binance Futures (kontrakt BTCUSDT), dane publiczne. To miara pozycjonowania, nie sygnał kupna ani sprzedaży.|High funding, fast-growing open interest and a long majority mean a crowded side. Then a drop easily triggers a liquidation cascade. Negative funding during declines often appeared near local bottoms. Source: Binance Futures (BTCUSDT contract), public data. This measures positioning, it is not a buy or sell signal.
+Gospodarka przyspiesza, inflacja słabnie. Historycznie najlepsza faza dla akcji i aktywów ryzykownych.|The economy is accelerating and inflation is easing. Historically the best phase for stocks and risk assets.
+To uproszczony „zegar inwestycyjny”: cztery fazy z kierunku wzrostu i inflacji. Wzrost liczymy z rynku pracy, bo publikuje się najczęściej (co tydzień i co miesiąc), a PKB jest kwartalny i późny. Reguła Sahm to metoda ekonomistki Claudii Sahm. To opis stanu, nie prognoza.|This is a simplified "investment clock": four phases from the direction of growth and inflation. We measure growth from the labor market because it is published most often (weekly and monthly), while GDP is quarterly and late. The Sahm rule is economist Claudia Sahm's method. It describes the current state, it is not a forecast.
+Fioletowa: miesięczne wyświetlenia artykułu „Bitcoin” w angielskiej Wikipedii (lewa oś, log). Pomarańczowa: cena BTC (prawa oś, log). Google Trends nie ma darmowego API, a Wikipedia mierzy podobną rzecz: ile osób z zewnątrz szuka informacji. Szczyty uwagi tłumu wypadały blisko szczytów cyklu. Niska uwaga przy wysokiej cenie = rynek bez euforii.|Purple: monthly views of the "Bitcoin" article on English Wikipedia (left axis, log). Orange: BTC price (right axis, log). Google Trends has no free API, and Wikipedia measures a similar thing: how many outsiders look for information. Peaks in crowd attention came near cycle tops. Low attention at a high price = a market without euphoria.
+Średnia cena, po której każda moneta ostatnio się przemieściła. Cena pod nią oznaczała w historii głębokie dna, nad nią rynek jest w zysku.|The average price at which each coin last moved. Price below it historically meant deep bottoms; above it the market is in profit.
+Dzienny przychód kopaczy w porównaniu ze średnią roczną. Niskie wartości: kopacze pod presją, często blisko den.|Daily miner revenue compared with the yearly average. Low values: miners under pressure, often near bottoms.
+Cena pod średnim kosztem krótkoterminowych holderów: nowi kupujący są na stracie i sprzedają przy powrotach do kosztu. Ten poziom staje się oporem. To struktura bessy.|Price below the short-term holders' average cost: new buyers are at a loss and sell when price returns to their cost. This level becomes resistance. This is a bear market structure.
+Cena nad średnim kosztem krótkoterminowych holderów: nowi kupujący są w zysku i zwykle bronią tego poziomu. To struktura hossy.|Price above the short-term holders' average cost: new buyers are in profit and usually defend this level. This is a bull market structure.
+Stablecoiny (USDT, USDC i inne) to dolary już wpuszczone do świata krypto: „sucha amunicja” na zakupy. Rosnąca podaż to płynność napływająca do rynku, malejąca to odpływ. SSR = kapitalizacja BTC / podaż stablecoinów: niski SSR oznacza dużą siłę nabywczą względem BTC. Źródło: DefiLlama, bez klucza.|Stablecoins (USDT, USDC and others) are dollars already let into the crypto world: "dry powder" for buying. Growing supply means liquidity flowing in, shrinking means outflow. SSR = BTC market cap / stablecoin supply: a low SSR means strong buying power relative to BTC. Source: DefiLlama, no key.
+Źródło: BGeometrics (bitcoin-data.com). Dane z dnia poprzedniego, sesje giełdowe USA.|Source: BGeometrics (bitcoin-data.com). Previous day's data, US trading sessions.
+Gdy automatyczne dane są niedostępne, możesz wpisać wartość w Centrum danych.|When automatic data is unavailable, you can enter the value in the Data center.
+Płynność netto = bilans Fed − TGA − reverse repo. To przybliżenie płynności w systemie USA. Związek z BTC jest luźny i z opóźnieniem, nie działa liniowo.|Net liquidity = Fed balance sheet − TGA − reverse repo. An approximation of liquidity in the US system. Its link with BTC is loose and lagged, not linear.
+Lewa oś: wybrana seria makro, prawa: BTC (log). Przesuń palcem, dwa palce powiększają, podwójne dotknięcie resetuje widok, dotknięcie pokazuje wartości.|Left axis: selected macro series, right: BTC (log). Swipe to pan, two fingers zoom, double tap resets the view, tap shows values.
+Różnica oprocentowania obligacji śmieciowych i rządowych. Rosnący spread = rynek boi się bankructw, ryzyko ucieka. Najpierw zwykle rośnie CCC (najsłabsze firmy).|The yield gap between junk and government bonds. A widening spread = the market fears defaults, risk is fleeing. CCC (the weakest companies) usually rises first.
+Rynek porusza się falami od dołka do dołka. Prawa translacja (szczyt w drugiej połowie cyklu) świadczy o sile kupujących, lewa o słabości. Gdy cena spada poniżej dołka, od którego zaczął się cykl, cykl jest „nieudany” i zwykle oznacza słabość cyklu wyższego rzędu. W oknie dołka warto spodziewać się lokalnego minimum, ale okno to zakres, a nie data. Dołki wykrywa algorytm z historii zamknięć dziennych, więc mogą się różnić od oznaczeń analityków. Metoda w duchu Boba Loukasa, nie jego oryginalne narzędzie.|The market moves in waves from low to low. Right translation (top in the second half of the cycle) shows buyer strength, left translation shows weakness. When price falls below the low the cycle started from, the cycle has "failed" and usually signals weakness in the higher-order cycle. Expect a local low within the low window, but the window is a range, not a date. Lows are detected by an algorithm from daily closes, so they may differ from analysts' markings. A method in the spirit of Bob Loukas, not his original tool.
+Szczyt fali to hossa, dołek to bessa. Gruba biała linia to średnia włączonych cykli: gdzie kilka fal idzie razem w górę lub w dół, cykle się nakładają.|A wave top is a bull market, a trough is a bear market. The thick white line is the average of the enabled cycles: where several waves move up or down together, the cycles overlap.
+Po głębokim i długim odwróceniu krzywa się normalizuje. To bywa przedrecesyjne.|After a deep and long inversion the curve normalizes. This has often preceded recessions.
+Złoto zwykle dochodzi do dna jako pierwsze po szoku stóp (wg raportu z września).|Gold usually bottoms first after a rate shock (per the September report).
+Te cykle sprawdziłem. Nie mają mechanizmu albo potwierdzenia w danych, więc nie wpływają na wyniki aplikacji.|I checked these cycles. They lack a mechanism or confirmation in data, so they don't affect the app's results.
+Miesiąc bez dużego ruchu BTC. Makro: płynność malała, dolar słabł, stres kredytowy malał.|A month without a big BTC move. Macro: liquidity fell, the dollar weakened, credit stress eased.
+Brak wpisów w tym widoku. Zapisz obserwację albo tezę z terminem oceny, żeby po czasie sprawdzić, czy miałeś rację.|No entries in this view. Save an observation or a thesis with a review date to check later whether you were right.
+Losowy tydzień z historii. Widzisz tylko to, co było wiadomo wtedy. Co robisz? Potem zobaczysz, co stało się w ciągu roku i co mówił model ryzyka.|A random week from history. You only see what was known then. What do you do? Then you'll see what happened over the next year and what the risk model said.
+Ryzyko liczone tylko z danych do tamtego dnia. Data ukryta do decyzji, żeby nie podpowiadać.|Risk is calculated only from data up to that day. The date is hidden until you decide, so it doesn't give hints.
+Przesuń suwak, żeby zobaczyć, jak wyglądał rynek w danym tygodniu. Ryzyko liczone tylko z historii dostępnej do tego dnia (bez zaglądania w przyszłość). „Za rok” pokazuje, co stało się później, do nauki.|Move the slider to see the market in a given week. Risk uses only history available up to that day (no look-ahead). "One year later" shows what happened next, for learning.
+Cena realizowana (średnia cena wejścia posiadaczy) bywa celem „resetu”. Terminal price to poziom teoretyczny.|The realized price (holders' average entry price) is often a "reset" target. Terminal price is a theoretical level.
+Dolar, globalna płynność netto i spready kredytowe w jednym wskaźniku. Wyżej oznacza ciążniejsze warunki.|The dollar, global net liquidity and credit spreads in one indicator. Higher means tighter conditions.
+Streszczenia własnymi słowami z notatek z konferencji. Nie są rekomendacją inwestycyjną.|Summaries in our own words from conference notes. Not an investment recommendation.
+Profil wybiera, które karty widać na ekranie Start. Obliczenia się nie zmieniają.|The profile picks which cards appear on Home. Calculations don't change.
+Symulacja, nie prognoza. Wartość i postęp zmieniają się z cenami Twoich aktywów.|A simulation, not a forecast. Value and progress change with your assets' prices.
+Zapisz, na co odkładasz: samochód, wkład na dom, spłatę kredytu. Pokażę postęp, kamienie milowe i ile odkładać miesięcznie, żeby zdążyć.|Save what you're saving for: a car, a house down payment, paying off a loan. I'll show progress, milestones and how much to set aside monthly to make it.
+Prawdziwe transakcje z datą i ceną. Średnia cena i wynik liczą się same. Symulacja celu powyżej się z nimi nie miesza.|Real trades with date and price. Average price and result calculate themselves. The goal simulation above doesn't mix with them.
+Binance → Zlecenia → Historia transakcji spot → Eksport. Wczytujemy pary w USDT, USDC i FDUSD. Powtórzone wiersze są pomijane. Plik zostaje na telefonie.|Binance → Orders → Spot trade history → Export. We load pairs in USDT, USDC and FDUSD. Duplicate rows are skipped. The file stays on your phone.
+Wpisz ilość BTC, żeby policzyć, kiedy trend doprowadzi portfel do celu.|Enter your BTC amount to calculate when the trend takes your portfolio to the goal.
+Nowa instalka nadpisuje poprzednią wersję, a Twoje dane zostają na telefonie.|A new install overwrites the previous version and your data stays on the phone.
+Strefy: głęboka akumulacja, akumulacja, neutralnie, podwyższone, wysokie. Sprawdzane przy każdym odświeżeniu danych w aplikacji.|Zones: deep accumulation, accumulation, neutral, elevated, high. Checked on every data refresh in the app.
+Gdy BTC przetnie linię poziomą narysowaną w Chart Lab na BTC/USD. Sprawdzane przy każdym odświeżeniu ceny, gdy aplikacja jest otwarta.|When BTC crosses a horizontal line drawn in Chart Lab on BTC/USD. Checked on every price refresh while the app is open.
+W przeglądarce powiadomienia są wyłączone. Działają w aplikacji na Androidzie.|Notifications are off in the browser. They work in the Android app.
+Narzędzia: dotknij grupę, żeby użyć ostatniego narzędzia; przytrzymaj albo dotknij ponownie, żeby wybrać inne.|Tools: tap a group to use the last tool; hold or tap again to pick another.
+Jeden palec: przewijanie. Dwa palce: powiększenie. Przytrzymaj: kursor z ceną i datą. Przeciągnij oś cen w górę/dół: skala. Dotknij rysunku, żeby go przenieść, zablokować albo usunąć.|One finger: scroll. Two fingers: zoom. Hold: crosshair with price and date. Drag the price axis up/down: scale. Tap a drawing to move, lock or delete it.
+Teraz: stała kwota w USD. Wybierz procent, żeby liczyć sprzedaż od posiadanych BTC.|Now: a fixed USD amount. Choose a percentage to calculate selling from the BTC you hold.
+Wpisz ilość i średnią cenę zakupu (USD) każdego aktywa. Z tego liczymy zysk/stratę i postęp do celu.|Enter the amount and average purchase price (USD) of each asset. We use them to calculate profit/loss and progress toward the goal.
+Aktywa spoza listy zapiszemy bez wyceny: pokażemy „brak wyceny”, nie zero.|Assets outside the list are saved without a valuation: we show "no valuation", not zero.
+Wszystkie włączone źródła działają. Dotknij źródła, żeby zobaczyć powód.|All enabled sources are working. Tap a source to see the reason.
+Płatny klucz, potrzebny tylko dla gotowego CVDD. Darmowe CVDD liczymy z CoinMetrics.|A paid key, needed only for ready-made CVDD. We calculate free CVDD from CoinMetrics.
+Klucz zostaje tylko na telefonie. Każde źródło ma własny status, tekstem, nie tylko kolorem.|The key stays only on your phone. Each source has its own status, in text, not just color.
+Każda aktualizacja: co dodaliśmy i co poprawiliśmy. Najnowsze na górze.|Every update: what we added and what we fixed. Newest on top.
+Pobierz nowe APK z linku i zainstaluj na wierzch. Dane zostają na telefonie. Odinstalowanie usuwa dane, więc wcześniej zrób pełną kopię w Ustawieniach.|Download the new APK from the link and install it over the current app. Data stays on the phone. Uninstalling deletes data, so make a full backup in Settings first.
+Tylko na Twoim telefonie. Aplikacja pobiera dane rynkowe z publicznych źródeł, ale nie wysyła nigdzie Twojego portfela, transakcji ani notatek.|Only on your phone. The app downloads market data from public sources but never sends your portfolio, trades or notes anywhere.
+Ustawienia → Wyciąg danych → „Kopiuj dla AI” i wklej do czatu. Plik zawiera transakcje z ryzykiem w dniu zakupu, plan, cele i notatki.|Settings → Data export → "Copy for AI" and paste into the chat. The file contains trades with risk on the purchase day, plan, goals and notes.
+Więcej → Strategia → Udostępnij. Kolega wkleja wiadomość w „Wczytaj”. Przechodzą tylko zasady, nigdy Twój portfel.|More → Strategy → Share. Your friend pastes the message into "Load". Only the rules transfer, never your portfolio.
+Więcej → Strategia → Profil inwestora. Quiz możesz powtórzyć w każdej chwili.|More → Strategy → Investor profile. You can retake the quiz any time.
+Gdzie jest cena w cyklu BTC: 0 to okolice den, 1 okolice szczytów. Poniżej 0,45 plan DCA kupuje więcej, powyżej 0,55 stopniowo sprzedaje. To model z historii, nie prognoza.|Where price sits in the BTC cycle: 0 is near bottoms, 1 near tops. Below 0.45 the DCA plan buys more, above 0.55 it sells gradually. A model based on history, not a forecast.
+CycleMetric by SAZ to narzędzie edukacyjne. Nic tutaj nie jest poradą inwestycyjną.|CycleMetric by SAZ is an educational tool. Nothing here is investment advice.
+Wszystko możesz zmienić później w Więcej → Strategia. Odpowiedzi zostają tylko na Twoim telefonie. Nie pytamy o płeć, bo nie zmienia ona sytuacji finansowej. To materiał edukacyjny, nie porada inwestycyjna.|You can change everything later in More → Strategy. Your answers stay only on your phone. We don't ask about gender because it doesn't change your financial situation. Educational material, not investment advice.
+Sprzedaż po dużym spadku to najczęstszy sposób na trwałą stratę. Mniejsza pozycja pomaga to przetrwać.|Selling after a big drop is the most common way to lock in a loss. A smaller position helps you sit through it.
+Najpierw zbuduj poduszkę na 3–6 miesięcy wydatków. Bez niej spadek może zmusić Cię do sprzedaży w złym momencie.|First build an emergency fund for 3–6 months of expenses. Without it, a drop may force you to sell at a bad moment.
+Horyzont krótszy niż 3 lata to mniej niż jeden cykl BTC. Wynik może zależeć głównie od szczęścia w trafieniu momentu.|A horizon shorter than 3 years is less than one BTC cycle. The result may depend mostly on lucky timing.
+Przy niepewnym dochodzie inwestuj tylko nadwyżki, których nie będziesz potrzebować.|With uncertain income, invest only surplus money you won't need.
+Kupuj regularnie (DCA). Przy niskim ryzyku cyklu kwota rośnie, przy wysokim maleje albo wstrzymujesz zakupy.|Buy regularly (DCA). At low cycle risk the amount grows, at high risk it shrinks or you pause buying.
+Ryzyko bez wygładzania: szybsza reakcja, więcej sygnałów.|Risk without smoothing: faster reaction, more signals.
+Zapisanie ustawi: wygładzanie ryzyka, sprzedaż w % BTC, kwotę DCA i wpłatę miesięczną celu oraz opis w karcie Strategia. Portfel i transakcje się nie zmienią. To materiał edukacyjny, nie porada inwestycyjna.|Saving will set: risk smoothing, selling in % of BTC, the DCA amount and the goal's monthly contribution, plus the description in the Strategy card. Your portfolio and trades won't change. Educational material, not investment advice.
+Do terminu zostało mniej niż 2 lata. Krypto potrafi spaść o połowę w kilka miesięcy, więc pieniądze na bliski cel warto stopniowo przenosić do stabilnych (np. lokata, obligacje, stablecoin).|Less than 2 years to the deadline. Crypto can halve in a few months, so it's worth gradually moving money for a near goal into stable assets (e.g. deposit, bonds, stablecoin).
+Idziesz zgodnie z planem albo szybciej. Tak trzymaj.|You're on track or ahead. Keep it up.
+Cel osiągnięty! Zastanów się, czy zabezpieczyć tę kwotę poza zmiennym rynkiem.|Goal reached! Consider securing this amount outside the volatile market.
+Termin minął. Ustaw nowy termin albo zmniejsz kwotę celu.|The deadline has passed. Set a new deadline or lower the goal amount.
+Każdy zakup przybliża Cię do celu.|Every purchase brings you closer to your goal.
+Brawo, cel osiągnięty!|Well done, goal reached!
+Ostatnia prosta.|The home stretch.
+Ponad połowa drogi.|More than halfway there.
+Ćwierć za Tobą, dobry rytm.|A quarter done, good pace.
+Pierwsze 10% zrobione.|The first 10% is done.
+Zmiana języka uruchomi aplikację ponownie.|Changing the language restarts the app.
+
+# Szablony z liczbami (# = liczba/data) i dłuższe opisy
+· #· szczegóły|· #· details
+Ryzyko #strefa głębokiej akumulacji|Risk #deep accumulation zone
+Cena pod kosztem nowych kupujących (STH #×): struktura bessy|Price below the cost of new buyers (STH #×): bear structure
+Strach i chciwość #–#|Fear & Greed #–#
+#chciwość|#greed
+Rentowność #Y|#Y yield
+Dotknij kafelka, żeby przejść do szczegółów. W gęstości „Dense” widać #kafelków, w tym zainteresowanie z Wikipedii.|Tap a tile to open its details. Dense density shows #tiles, including Wikipedia interest.
+Cena poniżej #W EMA (#USD, −#%)|Price below #W EMA (#USD, −#%)
+Płynność netto Fed spada (#tyg. −#mld USD)|Fed net liquidity falling (#wk −#B USD)
+Cena jest pod pasmem #W SMA / #W EMA. To kontekst do obserwacji, nie sygnał transakcji.|Price is below the #W SMA / #W EMA band. Context to watch, not a trade signal.
+Calm: czysty Start (cena, metryki, ryzyko, DCA, najbliższe wydarzenie). Standard: do tego strach i chciwość, szybki podgląd, średnie, cykl, radar i Kula Śnieżna. Dense: wszystko, #kafelków (dźwignia, ETF, zainteresowanie, makro, sieć) i ciaśniejszy układ. Gęstość zmienia tylko ilość szczegółów, nigdy wyniki.|Calm: a clean Start (price, metrics, risk, DCA, next event). Standard: adds fear & greed, quick view, averages, cycle, radar and Snowball. Dense: everything, #tiles (leverage, ETF, interest, macro, network) and a tighter layout. Density only changes the amount of detail, never the results.
+Pełna kopia i przywracanie (np. nowy telefon) · #zestawy|Full backup and restore (e.g. new phone) · #sets
+ryzyko #· Położenie ceny w modelu potęgowym, czas i zmienność.|risk #· Price position in the power-law model, time and volatility.
+ryzyko #· Jak daleko wycena odjechała od średniego kosztu monet.|risk #· How far valuation has drifted from the average coin cost.
+ryzyko #· Strach = niskie ryzyko, chciwość = wysokie.|risk #· Fear = low risk, greed = high.
+Średnia z trzech składników o równych wagach: ryzyko ceny z modelu aplikacji, MVRV Z przeliczony na #–#(−#= #= #) i Fear & Greed / #Pomijamy brakujący składnik, potrzeba co najmniej dwóch. Cowen łączy ok. #wskaźników; my liczymy jawny odpowiednik z darmowych danych.|Average of three equally weighted parts: price risk from the app model, MVRV Z mapped to #–#(−#= #= #) and Fear & Greed / #A missing part is skipped; at least two are needed. Cowen combines about #indicators; we compute an open equivalent from free data.
+#luźno|#loose
+ryzyko #· Silny dolar zaciska płynność na świecie.|risk #· A strong dollar tightens liquidity worldwide.
+ryzyko #· Bilans Fed − TGA − reverse repo. Spadek = mniej pieniądza w systemie.|risk #· Fed balance sheet − TGA − reverse repo. A drop = less money in the system.
+ryzyko #· Wyższy spread = stres kredytowy.|risk #· Wider spread = credit stress.
+ryzyko #· „Obligacje to grawitacja”: wyższa rentowność ciąży aktywom długiego trwania, jak BTC.|risk #· "Bonds are gravity": higher yields weigh on long-duration assets like BTC.
+Każdy składnik to percentyl z ostatnich #lat: jaka część dni miała niższą wartość. Dla płynności netto bierzemy zmianę r/r i odwracamy (spadek płynności = wyższe ryzyko). Wynik to średnia. Dane z FRED bez klucza.|Each part is a percentile over the last #years: what share of days had a lower value. For net liquidity we take the y/y change and invert it (falling liquidity = higher risk). The result is the average. FRED data, no key.
+Ryzyko ceny #(głęboka akumulacja), łączne #MVRV Z #|Price risk #(deep accumulation), combined #MVRV Z #
+Ryzyko płynności #mies. temu #warunki ciasne.|Liquidity risk #mo ago #conditions tight.
+Dzień #od szczytu cyklu, dna poprzednich cykli w dniach #–#Lista dna: #/#szczytu: #/#|Day #since the cycle top; previous cycle bottoms came on days #–#Bottom checklist: #/#top: #/#
+Kup #x (#USD). Plan wykonujesz bez względu na nastrój.|Buy #x (#USD). Follow the plan regardless of mood.
+Odległość ceny od #W SMA, #W EMA i #W SMA.|Price distance from the #W SMA, #W EMA and #W SMA.
+Pasma ryzyka: kupno x do #x, HOLD #–#sprzedaż y do #y. Bufor histerezy ogranicza skakanie na granicy pasma.|Risk bands: buy x up to #x, HOLD #–#sell y up to #y. A hysteresis buffer limits flipping at band edges.
+Tygodni od szczytu cyklu. Dna cyklu #-letniego wypadały w oknie ok. #–#tygodni, to nie jest dokładna data. Kontekst, nie sygnał.|Weeks since the cycle top. Bottoms of the #-year cycle fell in a window of about #–#weeks; this is not an exact date. Context, not a signal.
+Odległość ceny od szczytu (ATH zamknięcia tygodnia #USD).|Price distance from the top (ATH weekly close #USD).
+#(BGeometrics) · cena +#% względem poziomu|#(BGeometrics) · price +#% vs level
+#· cena +#% względem poziomu|#· price +#% vs level
+#· cena −#% względem poziomu|#· price −#% vs level
+Letnie odbicie bywa normalne. W Q#korekta akcji często zamykała cykl spadkowy BTC.|A summer bounce can be normal. In Q#a stock correction often ended the BTC downtrend.
+Gotówka bywa rozsądna w roku midterm, ale nie na #lat.|Cash can be sensible in a midterm year, but not for #years.
+Cowen opisuje swój wskaźnik jako ryzyko liczone z historycznej ceny, czasu i zmienności, z uwzględnieniem malejących zwrotów i wydłużających się cykli. Dokładnego wzoru nie publikuje. Model „Cowen” to najpopularniejsze otwarte odwzorowanie: logarytm ceny do średniej #-dniowej, pomnożony przez (dni od bloku genezy)^#znormalizowany #–#od najniższego do najwyższego odczytu dotąd. Historia od #(CoinDesk), dalej Bitstamp i Binance. Odczyty z przeszłości się nie zmieniają. Wygładzanie EMA zdejmuje dzienny szum kosztem kilku dni opóźnienia. Odczyty mogą różnić się od wykresu Cowena o kilka setnych.|Cowen describes his indicator as risk calculated from historical price, time and volatility, accounting for diminishing returns and lengthening cycles. He does not publish the exact formula. The "Cowen" model is the most popular open approximation: log of price over the #-day average, multiplied by (days since the genesis block)^#normalized #–#from the lowest to the highest reading so far. History from #(CoinDesk), then Bitstamp and Binance. Past readings do not change. EMA smoothing removes daily noise at the cost of a few days of lag. Readings may differ from Cowen's chart by a few hundredths.
+#W SMA · wstęga hossy|#W SMA · bull market band
+#W EMA · wstęga hossy|#W EMA · bull market band
+#W SMA · trend średni|#W SMA · medium trend
+#W SMA · podłoga bessy|#W SMA · bear market floor
+#W SMA i #W EMA tworzą wstęgę wsparcia hossy (BMSB): w hossie cena trzyma się nad nią, utrata wstęgi często zaczynała bessę. #W SMA to historyczna podłoga bessy. Mayer Multiple = cena / #D SMA: poniżej #to historycznie tanio, powyżej #przegrzanie.|#W SMA and #W EMA form the bull market support band (BMSB): in a bull market price holds above it, and losing the band often started a bear market. #W SMA is the historical bear market floor. Mayer Multiple = price / #D SMA: below #is historically cheap, above #is overheated.
+Niebieska: ryzyko #–#(lewa oś). Pomarańczowa: cena BTC (prawa oś, log). Szara przerywana: trend Power Law. Zielona linia #i czerwona #to progi stref.|Blue: risk #–#(left axis). Orange: BTC price (right axis, log). Grey dashed: Power Law trend. Green line #and red #are the zone thresholds.
+Średnie ryzyko (model z Ustawień) w miesiącu: zielone = tanio względem trendu, czerwone = drogo. Szczyty cykli to czerwone pasy, dna to zielone. Wiersze to lata (ostatnie #).|Average monthly risk (model from Settings): green = cheap vs trend, red = expensive. Cycle tops are red stripes, bottoms are green. Rows are years (last #).
+Napięcie #/#|Tension #/#
+Finansowanie (śr. #dni)|Funding (avg #days)
+Halving #Następny ok. #(za #dni), brakuje #bloków.|Halving #Next approx. #(in #days), #blocks to go.
+Szczyt #przy #USD (zamknięcie dnia), cena teraz −#%. Dna poprzednich cykli: #–#dni po szczycie, czyli okno #– #Okno dna z poprzednich cykli minęło. To okno, nie data.|Top #at #USD (daily close), price now −#%. Previous cycle bottoms: #–#days after the top, i.e. the window #– #The bottom window from previous cycles has passed. It is a window, not a date.
+Rok wyborów połówkowych (midterm). Następne wybory #(za #dni).|Midterm election year. Next elections #(in #days).
+śr., #JOLTS za #dni · NFP za #dni · CPI za #dni|Wed, #JOLTS in #days · NFP in #days · CPI in #days
+Płynność netto Fed (#tyg.)|Fed net liquidity (#wk)
+Sezonowość: grudzień|Seasonality: December
+śr. +#%|avg +#%
+Mediana +#%, wzrost w #z #lat. Słaba statystycznie, to kontekst.|Median +#%, up in #of #years. Statistically weak, this is context.
+rok „dobrych czasów” (sprzedaż wg karty). Kolejne wg karty: „dobre czasy” #„trudne czasy” #panika #Karta z #r., nie model.|"good times" year (sell per the card). Next per the card: "good times" #"hard times" #panic #A card from #not a model.
+Położenie ceny względem długoterminowego trendu potęgowego. #= najtaniej w historii, #= najdrożej.|Price position relative to the long-term power-law trend. #= cheapest ever, #= most expensive.
+Kropki to ostatnie #miesięcy, duża kropka to teraz. Oś pozioma: kierunek rynku pracy (bezrobocie i wnioski o zasiłek). Oś pionowa: czy inflacja r/r przyspiesza.|Dots are the last #months, the big dot is now. Horizontal axis: labour market direction (unemployment and jobless claims). Vertical axis: whether y/y inflation is accelerating.
+Próg #pp. Od #r. przekroczenie prawie zawsze oznaczało recesję. W #r. dała pierwszy fałszywy alarm.|Threshold #pp. Since #crossing it almost always meant a recession. In #it gave its first false alarm.
+Wnioski o zasiłek (#tyg.)|Jobless claims (#wk)
++#% nad dołkiem z roku, trend płaski. Ostrzeżenie powyżej +#%.|+#% above the yearly low, flat trend. Warning above +#%.
+Normalna, bez niedawnego odwrócenia. Dni odwrócenia w #latach: #|Normal, no recent inversion. Inverted days in #years: #
+#= skrajny strach, #= skrajna chciwość|#= extreme fear, #= extreme greed
+Średnia #dni|#-day average
+Długie okresy strachu (poniżej #) często pokrywały się z dołkami, a skrajna chciwość z lokalnymi szczytami. Indeks bywa jednak w strachu tygodniami, więc to kontekst, a nie sygnał. Źródło: alternative.me.|Long periods of fear (below #) often matched bottoms, and extreme greed local tops. The index can stay in fear for weeks, so it is context, not a signal. Source: alternative.me.
+Ostatni pełny miesiąc vs rekord (sie #)|Last full month vs record (Aug #)
+#% podaży · blok #|#% of supply · block #
+opłata #min: #sat/vB|#min fee: #sat/vB
+Źródło: mempool.space · średnia #dni|Source: mempool.space · #-day average
+cena BTC +#% względem kosztu · #|BTC price +#% vs cost · #
+Jak daleko wartość rynkowa odjechała od realizowanej, w odchyleniach standardowych. Poniżej #historyczne dna. Powyżej #–#historyczne szczyty. W kolejnych cyklach szczyty były niższe.|How far market value has drifted from realized value, in standard deviations. Below #historical bottoms. Above #–#historical tops. Tops were lower in each cycle.
+Jaka część kapitalizacji to papierowy zysk. Ujemny = kapitulacja, powyżej #= euforia.|What share of market cap is paper profit. Negative = capitulation, above #= euphoria.
+Źródło: BGeometrics (bitcoin-data.com), darmowy plan: ostatnie #lata, odświeżane raz na dobę.|Source: BGeometrics (bitcoin-data.com), free plan: last #years, refreshed once a day.
+STH to monety kupione w ostatnich ok. #dniach, czyli nowi kupujący. Ich średni koszt to granica między hossą a bessą: nad nim nowi są w zysku i bronią poziomu, pod nim sprzedają przy powrotach do kosztu. LTH to cierpliwi holderzy. Ich koszt i cena realizowana (koszt wszystkich monet) wyznaczały w historii strefy den. Stosunek ceny do kosztu STH powyżej #oznaczał przegrzanie, poniżej #kapitulację nowych.|STH are coins bought in roughly the last #days, i.e. new buyers. Their average cost is the line between bull and bear: above it new buyers are in profit and defend the level, below it they sell on returns to cost. LTH are patient holders. Their cost and the realized price (cost of all coins) marked bottom zones in history. Price to STH cost above #meant overheating, below #capitulation of new buyers.
+Źródło: BGeometrics (bitcoin-data.com), darmowe dane z #lat.|Source: BGeometrics (bitcoin-data.com), free data for #years.
+Średnia #-dniowa hashrate pod #-dniową oznacza kapitulację górników: wyłączają maszyny i sprzedają BTC. Powrót #D nad #D kończy kapitulację. W przeszłości takie odbicia wypadały blisko dołków (np. #). Koncepcja publiczna (Charles Edwards), liczona tu z danych mempool.space. Kontekst, nie sygnał.|The #-day hashrate average below the #-day means miner capitulation: they switch machines off and sell BTC. #D back above #D ends the capitulation. In the past such rebounds came close to bottoms (e.g. #). A public concept (Charles Edwards), computed here from mempool.space data. Context, not a signal.
+Źródło: raport Cowena · #|Source: Cowen report · #
+Źródło: model on-chain · —|Source: on-chain model · —
+nowej podaży z wydobycia w tym czasie (ok. #BTC dziennie). Powyżej #% fundusze wchłaniają więcej, niż kopacze wydobywają.|of new mined supply in that time (approx. #BTC per day). Above #% funds absorb more than miners produce.
+Źródło: — · —|Source: — · —
+wt., #(Twój czas) · za #·|Tue, #(your time) · in #·
+pt., #(Twój czas) · za #·|Fri, #(your time) · in #·
+śr., #(Twój czas) · za #·|Wed, #(your time) · in #·
+czw., #(Twój czas) · za #·|Thu, #(your time) · in #·
+czw., #(Twój czas) · za #Q#·|Thu, #(your time) · in #Q#·
+Godziny w Twojej strefie czasowej. Prognoza to Twoja notatka (brak darmowego źródła konsensusu), odczyt to dane z FRED. Terminy: Fed, BLS, BEA (stan #).|Times in your time zone. The forecast is your note (no free consensus source), the reading is FRED data. Dates: Fed, BLS, BEA (as of #).
+gotówka rządu w Fed, wzrost zabiera płynność · #|government cash at the Fed, a rise drains liquidity · #
+nadwyżka gotówki parkowana w Fed · #|excess cash parked at the Fed · #
+Podaż pieniądza M#(USA)|Money supply M#(USA)
+Rentowność #Y / #Y|#Y / #Y yield
+koszt pieniądza · #|cost of money · #
+dodatnia: po długim odwróceniu normalizacja bywała przed recesją|positive: after a long inversion, re-steepening often came before a recession
+silny dolar zwykle ciąży BTC · #mies. −#|a strong dollar usually weighs on BTC · #mo −#
+rosnący spread = stres kredytowy · #mies. −#pp|widening spread = credit stress · #mo −#pp
+Dane z FRED bez klucza, odświeżane co #godziny. Większość serii ma #–#dni opóźnienia publikacji.|FRED data without a key, refreshed every #hours. Most series lag #–#days behind publication.
+Rentowność #-letnich obligacji to dobre przybliżenie, gdzie rynek widzi stopę Fed za rok. Gdy #Y jest wyraźnie nad stopą Fed, rynek wycenia podwyżki. Fed historycznie podąża za #Y. Wysoka i rosnąca #Y dyskontuje przyszłe zyski wszystkich aktywów, co zwykle szkodzi BTC i akcjom wzrostowym. Szczyt jastrzębiego tonu Fed często zbiegał się z dołkiem BTC.|The #-year yield is a good proxy for where the market sees the Fed rate in a year. When #Y is clearly above the Fed rate, the market prices hikes. The Fed historically follows #Y. A high and rising #Y discounts future earnings of all assets, which usually hurts BTC and growth stocks. Peak Fed hawkishness often coincided with a BTC bottom.
+W bessach #i #płynność wracała najpierw do złota, potem do akcji, a na końcu do BTC. To obserwacja z kilku cykli, nie prawo.|In the #and #bear markets liquidity returned first to gold, then to stocks, and finally to BTC. An observation from a few cycles, not a law.
+Dołek #lat #(#dni temu), cena +#% nad nim, +#% od szczytu.|#-year low #(#days ago), price +#% above it, +#% from the top.
+Dołek #lat #(#dni temu), cena +#% nad nim, −#% od szczytu.|#-year low #(#days ago), price +#% above it, −#% from the top.
+Złoto (PAXG) → Bitcoin → S&P #|Gold (PAXG) → Bitcoin → S&P #
+Złoto już odbiło, BTC jeszcze nie. W #i #BTC dołkował po złocie i akcjach.|Gold has already bounced, BTC not yet. In #and #BTC bottomed after gold and stocks.
+„Odbiło” = dołek z #lat jest starszy niż #dni i cena jest ponad #% wyżej (albo aktywo rośnie przez całe #lata). „Czeka” = brak takiego potwierdzenia.|"Bounced" = the #-year low is older than #days and price is more than #% higher (or the asset rose for the whole #years). "Waiting" = no such confirmation.
+S&P #/ złoto|S&P #/ gold
+Dzielimy cenę przez cenę uncji złota. Wynik pokazuje, ile uncji kosztuje #BTC albo jednostka indeksu. Gdy wszystkie trzy paski są czerwone, wygrywa samo złoto (ucieczka do bezpieczeństwa). Gdy BTC rośnie szybciej niż Nasdaq, kapitał woli ryzyko krypto. Rekordy S&P #w dolarach przy spadającym S&P/złoto to „ukryta bessa” realna. Złoto z tokenu PAXG (#token = #uncja), dane od #w weekend akcje biorą ostatnie zamknięcie z piątku.|We divide the price by the price of an ounce of gold. The result shows how many ounces #BTC or one index unit costs. When all three bars are red, gold alone wins (flight to safety). When BTC rises faster than the Nasdaq, capital prefers crypto risk. S&P #records in dollars while S&P/gold falls is a real "hidden bear market". Gold from the PAXG token (#token = #ounce), data since #at weekends stocks use Friday's last close.
+S&P #/ złoto:|S&P #/ gold:
+umiarkowana ujemna · ujemna = BTC rośnie, gdy dolar słabnie|moderate negative · negative = BTC rises when the dollar weakens
+umiarkowana ujemna · zmiany rentowności w pp|moderate negative · yield changes in pp
+Korelacja Pearsona dziennych zmian w oknie #i #sesji. +#= ruch razem, −#= odwrotnie, #= brak związku. Liczona tylko na wspólnych dniach sesji.|Pearson correlation of daily changes over #and #sessions. +#= move together, −#= opposite, #= no relationship. Computed only on shared trading days.
+Rentowność #Y:|#Y yield:
+* mnożnik ceny względem punktu startu w tym samym dniu cyklu (#). Średnio w zamkniętych cyklach: halving → szczyt #dni, szczyt → dno #dni, spadek −#%.|* price multiple vs the start point on the same cycle day (#). Average in closed cycles: halving → top #days, top → bottom #days, drawdown −#%.
+Oś X: dni od wybranego punktu. Oś Y (log): ile razy cena jest wyżej niż w punkcie startu. Dotknij wykresu, żeby porównać cykle tego samego dnia. Dwa palce: powiększenie, podwójne dotknięcie: cały zakres. Historia od #(Bitstamp) i od #(Binance). Historyczny rytm nie gwarantuje powtórzenia.|X axis: days from the chosen point. Y axis (log): how many times higher the price is than at the start point. Tap the chart to compare cycles on the same day. Two fingers: zoom, double tap: full range. History since #(Bitstamp) and since #(Binance). A historical rhythm does not guarantee a repeat.
+Od dołka cyklu do kolejnego dołka, historycznie ok. #lata.|From one cycle low to the next, historically about #years.
+dołek #· #USD|low #· #USD
+Zwykle #–#tygodnie od dołka do dołka.|Usually #–#weeks from low to low.
+dołek #|low #
+okno dołka #– #|low window #– #
+#USD · #tydzień|#USD · #week
+Dołek cyklu #USD|Cycle low #USD
+Zwykle #–#dni od dołka do dołka.|Usually #–#days from low to low.
+Pionowe linie: wykryte dołki cykli dziennych. Bursztynowe: okno kolejnego dołka (średnia długość ±#%).|Vertical lines: detected daily cycle lows. Amber: the window for the next low (average length ±#%).
+Model ilustracyjny przeniesiony z Twojej symulacji „Fale cykli”. Fazy zakotwiczone w datach z literatury, ale cykle są nieregularne i kwestionowane. Nie służą do prognoz. Dwa palce: powiększenie (np. same lata #–#), podwójne dotknięcie: cały zakres.|An illustrative model ported from your "Cycle waves" simulation. Phases are anchored to dates from the literature, but cycles are irregular and disputed. Not for forecasting. Two fingers: zoom (e.g. only years #–#), double tap: full range.
+#dni od halvingu (kwiecień #). Dno #wypadło ok. #dni po poprzednim halvingu.|#days since the halving (April #). The #bottom came about #days after the previous halving.
+#dni od szczytu (październik #). Trzy poprzednie dna: #–#dni po szczycie. To okno, nie data.|#days since the top (October #). Three previous bottoms: #–#days after the top. It is a window, not a date.
+Rok #z #(midterm), wybory #za nami. Historycznie najsłabszy rok cyklu, po wyborach statystycznie lepiej.|Year #of #(midterm), elections #behind us. Historically the weakest year of the cycle, statistically better after the elections.
+Sezonowość #-mies.|#-month seasonality
+#miesięcy|#months
+Koniec roku. Wzorce sezonowe są słabe statystycznie, to kontekst.|End of the year. Seasonal patterns are statistically weak; this is context.
+#posiedzeń rocznie|#meetings a year
+Ostatnie posiedzenie #–#(wg raportu Cowena). Okresy przed i po decyzji zwiększają zmienność.|Last meeting #–#(per Cowen's report). The periods before and after a decision increase volatility.
+Cykl zapasów firm. Faza wymaga odczytów ISM i zapasów.|Company inventory cycle. The phase needs ISM and inventory readings.
+Cykl biznesowy. Cowen opisuje fazy późnego cyklu przy bezrobociu ok. #%.|Business cycle. Cowen describes late-cycle phases with unemployment around #%.
+Odbicie, przegrzanie, stagflacja, reflacja wg wzrostu i inflacji. Energia podbija inflację przy słabnącym zatrudnieniu (hipoteza).|Recovery, overheat, stagflation, reflation by growth and inflation. Energy pushes inflation up while employment weakens (hypothesis).
+Które sektory prowadzą w danej fazie cyklu. Wymaga ETF-ów sektorowych.|Which sectors lead in a given cycle phase. Needs sector ETFs.
+Cykl popytu na układy scalone i inwestycji technologicznych.|Chip demand and tech investment cycle.
+Sprzedaż, zamówienia, SOX|Sales, orders, SOX
+Cykl inwestycji w energię i przemysł. Ropa napina inflację.|Energy and industrial investment cycle. Oil strains inflation.
+Wg raportów Cowena Fed wznowił podwyżki jesienią #|According to Cowen's reports the Fed resumed hikes in autumn #
+Szczyt rentowności #Y i #Y w #(wg raportu z września).|Peak #Y and #Y yields in #(per the September report).
+Bankructwa zwykle zaczynają rosnąć po rozszerzeniu spreadów.|Bankruptcies usually start rising after spreads widen.
+Statystyki upadłości, CCC|Bankruptcy statistics, CCC
+M#i bilanse banków centralnych. Rekord M#nie gwarantuje wzrostów.|M#and central bank balance sheets. A record M#does not guarantee gains.
+DXY ok. #pod koniec października, najwyżej od marca #(wg Cowena).|DXY approx. #at the end of October, the highest since March #(per Cowen).
+Energia i ceny producenckie napinają inflację (wg raportów Cowena).|Energy and producer prices strain inflation (per Cowen's reports).
+Fale dużych IPO bywają sygnałem późnej fazy. Warto notować głośne debiuty.|Waves of big IPOs can signal a late phase. Worth noting loud debuts.
+Fear & Greed, uwaga społeczna. Szczyt apatyczny różni się od euforycznego.|Fear & Greed, social attention. An apathetic top differs from a euphoric one.
+Dług rządowy rośnie, odsetki ok. #bln USD rocznie (wg panelu). Późna faza wg zwolenników.|Government debt is rising, interest approx. #trillion USD a year (per the panel). A late phase according to supporters.
+Rywalizacja USA–Chiny, populizm, dług.|US–China rivalry, populism, debt.
+#przeciw, #sprzyja, reszta przejściowo. Średnia ważona siłą dowodów (mocne ×#umiarkowane ×#słabe ×#). To tło na lata, nie sygnał na teraz: długie cykle nie mówią, w którym miesiącu kupić.|#against, #supportive, the rest transitional. Average weighted by strength of evidence (strong ×#moderate ×#weak ×#). This is a backdrop for years, not a signal for now: long cycles don't tell you which month to buy.
+Każda wielka technologia przechodzi przez instalację (kapitał spekulacyjny, bańka w liderach), punkt zwrotny (krach i regulacje) i wdrożenie (szeroki „złoty wiek”). Pięć fal od #r.: przemysł, kolej, stal i elektryczność, ropa i auta, informatyka.|Every big technology goes through installation (speculative capital, a bubble in leaders), a turning point (crash and regulation) and deployment (a broad "golden age"). Five waves since #industry, railways, steel and electricity, oil and cars, IT.
+Fala informatyczna (od #) jest w wdrożeniu. AI wygląda na początek nowej instalacji: inwestycje pięciu gigantów ponad #mld USD w #r. i wąska szerokość rynku. Między fazami.|The IT wave (since #) is in deployment. AI looks like the start of a new installation: investment by five giants above #B USD in #and narrow market breadth. Between phases.
+W instalacji wygrywają liderzy i rośnie koncentracja indeksów. Punkt zwrotny bywa bolesny dla liderów, a wdrożenie podnosi resztę gospodarki.|In installation the leaders win and index concentration grows. The turning point can be painful for leaders, and deployment lifts the rest of the economy.
+Status: Hipoteza · siła dowodów:|Status: Hypothesis · strength of evidence:
+Wzrost populacji obniża płace realne, rośnie nadprodukcja elit (więcej chętnych niż stanowisk władzy i majątku), państwo popada w kłopoty fiskalne. Model testowany na bazie danych historycznych Seshat.|Population growth lowers real wages, elite overproduction rises (more aspirants than positions of power and wealth), and the state runs into fiscal trouble. The model is tested on the Seshat historical database.
+Turchin w #r. przewidział szczyt niestabilności w USA ok. #r. i jego wysoki poziom w latach #Wskaźniki: polaryzacja, długi, rozwarstwienie.|In #Turchin predicted a peak of US instability around #and a high level in the years #Indicators: polarisation, debt, inequality.
+Faza dezintegracji to większa zmienność polityczna, populizm, wyższe deficyty. Sprzyja aktywom twardym i rozproszeniu ryzyka.|The disintegration phase means more political volatility, populism and higher deficits. It favours hard assets and spreading risk.
+Hyman Minsky · bez stałego okresu, zwykle #–#lat|Hyman Minsky · no fixed period, usually #–#years
+Stabilność rodzi niestabilność: po latach spokoju finansowanie przechodzi od bezpiecznego (hedge) do spekulacyjnego i „Ponzi”. Kończy się „momentem Minsky’ego”, czyli wymuszoną wyprzedażą.|Stability breeds instability: after years of calm, financing moves from safe (hedge) to speculative and "Ponzi". It ends with a "Minsky moment", i.e. forced selling.
+Bardzo wąskie spready kredytowe to zadowolenie z siebie i późna faza. Bardzo szerokie, po krachu, to historycznie okazje.|Very tight credit spreads mean complacency and a late phase. Very wide ones, after a crash, have historically been opportunities.
+Status: Dane · siła dowodów:|Status: Data · strength of evidence:
+Cykl płynności globalnej|Global liquidity cycle
+Płynność (bilanse banków centralnych, kredyt, refinansowanie długu) faluje w rytmie ok. #–#lat. BTC jest jednym z najbardziej wrażliwych na nią aktywów.|Liquidity (central bank balance sheets, credit, debt refinancing) moves in waves of about #–#years. BTC is one of the assets most sensitive to it.
+Ryzyko płynności z Kompasu: #(#luźno, #ciasno).|Liquidity risk from the Compass: #(#loose, #tight).
+Rosnąca płynność sprzyja BTC i akcjom wzrostowym, malejąca złotu i gotówce.|Rising liquidity favours BTC and growth stocks, falling liquidity favours gold and cash.
+Krótki cykl zadłużenia|Short-term debt cycle
+Bank centralny obniża stopy, kredyt rośnie, gospodarka się rozgrzewa, rosną stopy, kredyt hamuje. To w praktyce cykl biznesowy.|The central bank cuts rates, credit grows, the economy heats up, rates rise, credit slows. In practice this is the business cycle.
+Stopa Fed: #%, zmiana r/r +#pp. Bez wyraźnej zmiany.|Fed rate: #%, y/y change +#pp. No clear change.
+Podwyżki stóp w późnym cyklu ciążą aktywom długiego trwania, a pierwsze obniżki po kryzysie otwierają hossy.|Rate hikes late in the cycle weigh on long-duration assets, and the first cuts after a crisis open bull markets.
+Nikołaj Kondratiew, Joseph Schumpeter · #–#lat|Nikolai Kondratiev, Joseph Schumpeter · #–#years
+Długie fale cen i produkcji związane z innowacjami. Statystycznie słabo potwierdzone (mało pełnych cykli w danych).|Long waves of prices and output tied to innovation. Statistically weakly confirmed (few complete cycles in the data).
+Zwolennicy opisują szczyt cyklu surowcowego jako bliski, po nim trudniejsze lata.|Supporters describe the commodity cycle peak as close, with harder years after it.
+Cykl pokoleń (Czwarty Zwrot)|Generational cycle (The Fourth Turning)
+Według autorów trwa faza kryzysu (ok. #–#).|According to the authors a crisis phase is under way (approx. #–#).
+Hipoteza społeczna, nie model rynkowy. Pomaga rozumieć narracje.|A social hypothesis, not a market model. Helps understand narratives.
+Nieruchomości #-letni|#-year real estate cycle
+Szczyty cen ziemi i kredytu hipotecznego co ok. #lat (#). Działa przez kredyt i spekulację gruntami.|Peaks in land prices and mortgage credit every approx. #years (#). Works through credit and land speculation.
+Zwolennicy wskazują szczyt ok. #–#|Supporters point to a peak around #–#
+Szczyt nieruchomości poprzedzał kryzysy bankowe.|Real estate peaks preceded banking crises.
+XIX-wieczna karta lat paniki, dobrych i trudnych czasów, oparta na cenach surówki, świń i zboża.|A 19th-century card of panic, good and hard years, based on pig iron, hog and corn prices.
+#to rok „dobrych czasów”, czyli wg karty sprzedaży.|#is a "good times" year, i.e. a sell year per the card.
+Ciekawostka z zaskakująco trafnymi datami, ale bez mechanizmu.|A curiosity with surprisingly accurate dates, but no mechanism.
+Spójność grupy (asabijja) pozwala zdobyć władzę, a dobrobyt i luksus ją rozpuszczają w #–#pokoleniach. Prekursor kliodynamiki.|Group cohesion (asabiyyah) allows winning power, and prosperity and luxury dissolve it within #–#generations. A precursor of cliodynamics.
+Brak daty do policzenia, tylko rama myślowa.|No date to compute, only a mental framework.
+Rama jakościowa: jak rozpad zaufania społecznego przekłada się na ryzyko polityczne.|A qualitative framework: how the breakdown of social trust turns into political risk.
+Status: Idea · siła dowodów:|Status: Idea · strength of evidence:
+Spirala cywilizacji: wiek bogów, herosów i ludzi, potem upadek i powrót na wyższym poziomie.|The spiral of civilisation: the age of gods, heroes and men, then decline and a return at a higher level.
+Rama myślowa bez pomiaru.|A mental framework without measurement.
+Cykle maltuzjańskie|Malthusian cycles
+Thomas Malthus (#) · stulecia (przed rewolucją przemysłową)|Thomas Malthus (#) · centuries (before the industrial revolution)
+Ludność rośnie szybciej niż żywność, płace spadają, przychodzi głód lub zaraza. Dobrze widoczne do XIX w., potem przerwane przez wzrost wydajności.|Population grows faster than food, wages fall, famine or plague follows. Clearly visible until the 19th century, then broken by productivity growth.
+Nie dotyczy współczesnych bogatych gospodarek.|Does not apply to today's rich economies.
+Dziś działa pośrednio przez ceny żywności i energii oraz w modelu Turchina.|Today it works indirectly through food and energy prices and in Turchin's model.
+Status: Historyczny · siła dowodów:|Status: Historical · strength of evidence:
+Katalog okresowości|Catalogue of periodicities
+Edward R. Dewey, Fundacja Badań Cykli (#) · np. #; #; #lata|Edward R. Dewey, Foundation for the Study of Cycles (#) · e.g. #; #; #years
+Dewey zebrał setki okresowości z gospodarki i przyrody. Część pokrywa się z Juglarem, cyklem #-letnim i Kondratiewem, ale wiele nie przetrwało testów poza próbą.|Dewey collected hundreds of periodicities from the economy and nature. Some overlap with Juglar, the #-year cycle and Kondratiev, but many failed out-of-sample tests.
+Każdą okresowość trzeba testować osobno.|Each periodicity must be tested separately.
+Dobre źródło pomysłów do sprawdzenia, nie gotowe sygnały.|A good source of ideas to check, not ready-made signals.
+Opowieść o śnie faraona, a nie zapis pomiarów. Nie znaleziono #-letniej okresowości w danych o wylewach Nilu ani zbiorach.|A story about Pharaoh's dream, not a record of measurements. No #-year periodicity was found in Nile flood or harvest data.
+Wylewy Nilu są dobrze zapisane (nilometry od VII w.), ale ich zmienność wiąże się z monsunem i El Niño, bez stałego okresu #lat.|Nile floods are well recorded (nilometers since the 7th century), but their variability is tied to the monsoon and El Niño, with no fixed #-year period.
+Brak sprawdzalnej definicji: nie da się go policzyć tak, żeby inna osoba dostała ten sam wynik.|No testable definition: it cannot be computed so that another person gets the same result.
+Plamy słoneczne (Jevons, #lat)|Sunspots (Jevons, #years)
+Związek z cenami zbóż i kryzysami nie przetrwał testów na dłuższych danych.|The link to grain prices and crises did not survive tests on longer data.
+To struktura ceny, a nie cykl czasowy. Są w Chart Lab jako narzędzie rysunkowe (grupa formacji).|This is price structure, not a time cycle. Available in Chart Lab as a drawing tool (patterns group).
+Nie znalazłem źródła z definicją i okresem. Jeśli masz link albo autora, sprawdzę i dodam.|I found no source with a definition and period. If you have a link or the author, I'll check and add it.
+było #|was #
+BTC w złocie −#%|BTC in gold −#%
+Fed: start podwyżek #|Fed: hikes start #
+Fed: pierwsza obniżka #|Fed: first cut #
+Zamiast jednej prognozy zapisz #–#scenariusze z prawdopodobieństwami i warunkiem, który je potwierdzi. Aktualizuj raz w miesiącu i patrz, jak zmieniało się Twoje zdanie.|Instead of one forecast, write #–#scenarios with probabilities and the condition that would confirm each. Update once a month and watch how your view changed.
+Zapisz na grudzień #|Save for December #
+M#na rekordzie i akcje blisko szczytu, a BTC ok. −#% od ATH. Związek płynności z ceną nie jest linią prostą.|M#at a record and stocks near the top, while BTC is about −#% from ATH. The link between liquidity and price is not a straight line.
+Macro › Płynność: M#zawsze obok ceny i spadku od ATH|Macro › Liquidity: M#always next to price and drawdown from ATH
+Gdy detal nie kupuje szczytu, kapitulacja dna też jest wolniejsza, więc rosną fałszywe wybicia (#/#).|When retail doesn't buy the top, bottom capitulation is slower too, so false breakouts increase (#/#).
+Chart Lab: wybicie potwierdzane dopiero zamknięciem świecy|Chart Lab: breakout confirmed only on candle close
+Bessy trwały ok. #–#tygodni. Nie ma dokładnej daty.|Bear markets lasted approx. #–#weeks. There is no exact date.
+BTC to aktywo risk-on. Korekta Nasdaq w Q#często łączyła się z dnem cyklu.|BTC is a risk-on asset. A Nasdaq correction in Q#often coincided with the cycle bottom.
+Wzrost rentowności długich to wiatr w twarz dla BTC. Rentowność #Y często prowadzi Fed.|Rising long yields are a headwind for BTC. The #Y yield often leads the Fed.
+Macro › Płynność: #Y, #Y, #Y–#Y|Macro › Liquidity: #Y, #Y, #Y–#Y
+Macro › Płynność: wskaźnik napięcia|Macro › Liquidity: tension indicator
+Benner, Kondratiew (surowce #–#lat), cykl #-letni i biznesowy bywają wskazywane razem. To hipoteza, nie pewnik.|Benner, Kondratiev (commodities #–#years), the #-year cycle and the business cycle are sometimes cited together. A hypothesis, not a certainty.
+Macro › Cykle: dodatkowe serie i zgodność|Macro › Cycles: extra series and agreement
+Widoczne: Główne aktywo, Metryki, Skala ryzyka, Strach i chciwość, Szybki podgląd, Dynamic DCA, Kluczowe średnie, Analiza cyklu, Dziś w skrócie, Wydarzenie makro, Kula Śnieżna, Radar strukturalny.|Visible: Main asset, Metrics, Risk scale, Fear & Greed, Quick view, Dynamic DCA, Key averages, Cycle analysis, Today in brief, Macro event, Snowball, Structural radar.
+Cel w dzisiejszych pieniądzach (inflacja #%)|Goal in today's money (inflation #%)
+Wpisz aktywa w Kuli Śnieżnej, żeby liczyć postęp. „Ile miesięcznie” zakłada, że ceny stoją w miejscu. Seria liczy miesiące z zakupem w rejestrze transakcji.|Enter assets in the Snowball to track progress. "Per month" assumes prices stand still. The streak counts months with a buy in the transaction ledger.
+#wpisów|#entries
+Nie masz wpisanego BTC, więc pokazuję cenę #BTC.|You have no BTC entered, so I show the price of #BTC.
+#· cena #BTC w trendzie #tys. $ · #BTC, wpłaty #tys. $|#· price #BTC on trend #k $ · #BTC, deposits #k $
+#· cena #BTC w trendzie #mln $ · #BTC, wpłaty #tys. $|#· price #BTC on trend #M $ · #BTC, deposits #k $
+Michael Saylor (#) zakłada średnio #%, #% albo #% rocznie do #r. (#albo #mln USD za BTC). Według wariantu bazowego BTC powinien dziś kosztować ok. #tys. $, a kosztuje #tys. $ (−#%).|Michael Saylor (#) assumes on average #%, #% or #% a year until #(#or #M USD per BTC). Under the base case BTC should cost about #k $ today, and it costs #k $ (−#%).
+Kolumny: wariant ostrożny, bazowy, optymistyczny, cena #BTC. To wizja zwolennika BTC, nie prognoza. Różnica między modelami pokazuje, jak niepewne są tak dalekie wyceny.|Columns: bear, base and bull case, price of #BTC. This is a BTC advocate's vision, not a forecast. The spread between models shows how uncertain such distant valuations are.
+Trend: model potęgowy ceny względem dni od bloku genezy. Dno bessy: trend × najniższa krotność trendu od #r. (#×). Hossa: połowa drogi (w skali log) do najwyższej krotności (#×). DCA kupuje po cenie trendu. Wpłatę miesięczną i cel zmieniasz przyciskiem „Edytuj aktywa i cel” wyżej. Im dalej w czasie, tym mniej pewny model: #lat to ekstrapolacja, nie prognoza.|Trend: power-law model of price vs days since the genesis block. Bear bottom: trend × the lowest trend multiple since #(#×). Bull: halfway (on a log scale) to the highest multiple (#×). DCA buys at the trend price. Change the monthly deposit and goal with the "Edit assets and goal" button above. The further out, the less certain the model: #years is extrapolation, not a forecast.
+Koszt holderów, model Saylora, gra i lepsze okienka|Holder cost, Saylor's model, a game and better sheets
+Naprawione podpisywanie: aplikacja jest teraz naprawdę podpisana stałym kluczem (sprawdzane przy każdym buildzie), więc kolejne wersje instalują się na wierzch.|Fixed signing: the app is now really signed with a fixed key (checked on every build), so new versions install over the old one.
+On-chain: koszt nabycia krótko- i długoterminowych holderów (metoda Jamesa Checka) z wykresem i oceną struktury rynku. Alert, gdy cena spada pod koszt nowych kupujących albo się przegrzewa.|On-chain: cost basis of short- and long-term holders (James Check's method) with a chart and market structure assessment. Alert when price falls below the cost of new buyers or overheats.
+Cele na #i #lat: porównanie z modelem Bitcoin#Michaela Saylora i ile dziś odstajemy od jego ścieżki.|Goals for #and #years: comparison with Michael Saylor's Bitcoin#model and how far we are from its path today.
+Raporty → Market Replay: gra „Decyzja w ciemno”. Losowy tydzień z historii, decydujesz, potem widzisz rok później i wynik modelu ryzyka.|Reports → Market Replay: the "Blind decision" game. A random week from history, you decide, then see a year later and the risk model result.
+Okienka: strona pod spodem się nie przewija, okienko zamkniesz przeciągnięciem w dół.|Sheets: the page underneath doesn't scroll, and you close a sheet by dragging it down.
+Opis ryzyka pokazuje aktualny model. Wykres na Starcie nie oddala się w pustkę.|The risk description shows the current model. The Start chart doesn't zoom out into empty space.
+Powiadomienie o aktualizacji: gdy w repozytorium pojawi się nowa wersja, na Starcie wyskoczy pasek z przyciskiem „Pobierz aktualizację”. Instalujesz na wierzch, dane zostają. Ręcznie: Menu → Pomoc → Sprawdź.|Update notice: when a new version appears in the repository, Start shows a bar with a "Download update" button. Install over the top, data stays. Manually: Menu → Help → Check.
+Menu → Pomoc: wszystkie aktualizacje z opisem, co doszło i co poprawiono, numer wersji i najczęstsze pytania.|Menu → Help: all updates with what was added and fixed, version number and FAQ.
+Profil inwestora, cele, świece na Starcie, wyciąg dla AI i strategia|Investor profile, goals, Start candles, AI export and strategy
+Wykres na Starcie: przycisk Linia / Świece (zapamiętany). Przy #L i Max świece są tygodniowe. Dla SPX, NASDAQ, ropy i dominacji zostaje linia, bo źródło podaje tylko zamknięcia.|Start chart: Line / Candles button (remembered). For #Y and Max the candles are weekly. SPX, NASDAQ, oil and dominance stay as lines because the source gives only closes.
+Moje cele (Więcej → Kula Śnieżna): samochód, dom, spłata kredytu i inne. Kwota, termin, część portfela, pasek postępu z kamieniami milowymi, ile odkładać miesięcznie, podpowiedzi i seria miesięcy z zakupem.|My goals (More → Snowball): car, house, paying off a loan and more. Amount, deadline, share of the portfolio, progress bar with milestones, how much to save monthly, tips and a streak of months with a buy.
+Quiz przy pierwszym uruchomieniu: horyzont, wiek, stabilność dochodu, poduszka, osoby na utrzymaniu, praca, reakcja na spadek, doświadczenie, cel i kwota miesięczna. Wynik ustawia startową strategię (wygładzanie ryzyka, sprzedaż w %, kwota DCA). Zmienisz go w Więcej → Strategia → Profil.|First-launch quiz: horizon, age, income stability, cushion, dependants, work, reaction to a drop, experience, goal and monthly amount. The result sets your starting strategy (risk smoothing, sell %, DCA amount). Change it in More → Strategy → Profile.
+Ustawienia → Wyciąg danych: jeden plik z Twoimi aktywami, transakcjami (z ryzykiem i ceną BTC w dniu zakupu), planem DCA, celem i notatkami. Gotowy do wklejenia do AI.|Settings → Data export: one file with your assets, transactions (with risk and BTC price on the buy day), DCA plan, goal and notes. Ready to paste into an AI.
+Pełna kopia i przywracanie schowane niżej w Ustawieniach, bo aktualizacje zachowują dane same.|Full backup and restore moved lower in Settings, since updates keep data on their own.
+Więcej → Strategia: opisz swój plan, udostępnij go koledze jako kod w wiadomości albo plik i wczytaj cudzą strategię. Bez Twoich kwot i portfela. Można cofnąć.|More → Strategy: describe your plan, share it with a friend as a code in a message or a file, and load someone else's strategy. Without your amounts or portfolio. Can be undone.
+Nowa wersja instaluje się na starą: stały podpis aplikacji i rosnący numer wersji. Dane zostają na telefonie.|A new version installs over the old one: a fixed app signature and a rising version number. Data stays on the phone.
+Ekran „Co nowego” z numerem wersji i okienko po każdej aktualizacji.|"What's new" screen with the version number and a popup after each update.
+Model ryzyka w stylu Benjamina Cowena (cena do średniej #dni × czas, historia od #r.), wybór modelu i wygładzanie.|Benjamin Cowen-style risk model (price over the #-day average × time, history since #), model choice and smoothing.
+Wykres ryzyka: cena BTC kolorowana ryzykiem od niebieskiego do czerwonego, linia ryzyka i ceny dla poziomów #–#|Risk chart: BTC price coloured by risk from blue to red, the risk line and prices for levels #–#
+Pasek alertów na Starcie: ryzyko, skrajny strach lub chciwość, dźwignia, kapitulacja górników, reguła Sahm.|Alert bar on Start: risk, extreme fear or greed, leverage, miner capitulation, Sahm rule.
+On-chain: Hash Ribbons (mempool.space) oraz podaż stablecoinów i SSR (DefiLlama).|On-chain: Hash Ribbons (mempool.space) and stablecoin supply with SSR (DefiLlama).
+Raport miesięczny do udostępnienia.|A shareable monthly report.
+Chart Lab: nakładka poprzednich cykli (od dna albo od halvingu).|Chart Lab: overlay of previous cycles (from the bottom or from the halving).
+Start: przycisk LOG (zapamiętany), nowa lista aktywów (BTC.D, ETH.D, USDT.D, TOTAL, TOTAL#SPX, Nasdaq, Brent i inne), zawsze BTC/USD na starcie.|Start: LOG button (remembered), new asset list (BTC.D, ETH.D, USDT.D, TOTAL, TOTAL#SPX, Nasdaq, Brent and more), always BTC/USD on launch.
+Plan z repozytorium i burza mózgów|Repository roadmap and brainstorm
+#(wieczór)|#(evening)
+Powiadomienia: makro przed publikacją, dzień DCA, zmiana strefy ryzyka, przegrzana dźwignia, cena przy Twojej linii z Chart Lab.|Notifications: macro before release, DCA day, risk zone change, overheated leverage, price at your Chart Lab line.
+Rejestr: Dynamic DCA na dziś, import CSV z Binance, Twoja średnia względem ceny realizowanej.|Ledger: today's Dynamic DCA, Binance CSV import, your average vs the realized price.
+BRIEF z tagami, archiwum i dziennikiem tez; Scenariusze z prawdopodobieństwami.|BRIEF with tags, archive and a thesis journal; Scenarios with probabilities.
+Tryb prywatny (oko na górnym pasku).|Private mode (eye on the top bar).
+Macro: zegar koniunktury USA, kolejność dołków złoto → akcje → BTC, cykle cywilizacyjne.|Macro: US business cycle clock, bottom order gold → stocks → BTC, civilisational cycles.
+#(popołudnie)|#(afternoon)
+Kompas wg metody Cowena i Akademia (#poziomów, #lekcji).|Compass based on Cowen's method and the Academy (#levels, #lessons).
+Widgety Androida: BTC Puls, Kompas cyklu, DCA dziś, Radar makro.|Android widgets: BTC Pulse, Cycle compass, DCA today, Macro radar.
+Gęstość Startu: Calm, Standard, Dense.|Start density: Calm, Standard, Dense.
+Chart Lab jak TradingView: interwały, wskaźniki z ustawieniami, rysunki, wykresy syntetyczne, wskaźniki Saz z Pine Script.|Chart Lab like TradingView: intervals, indicators with settings, drawings, synthetic charts, Saz indicators from Pine Script.
+Dane na żywo: Binance, FRED, on-chain i ETF (BGeometrics), CoinMetrics; kopia zapasowa JSON.|Live data: Binance, FRED, on-chain and ETF (BGeometrics), CoinMetrics; JSON backup.
+Co tydzień: poniedziałek, #|Every week: Monday, #
+Gdy napięcie dźwigni z rynku terminowego przekroczy #/#(finansowanie, otwarte pozycje, long/short).|When futures leverage tension exceeds #/#(funding, open interest, long/short).
+Pasma co ok. #po lewej kupno x do #x, na środku HOLD (#–#), po prawej sprzedaż y do #y. Parametry można dostroić.|Bands every approx. #on the left buy x up to #x, in the middle HOLD (#–#), on the right sell y up to #y. Parameters can be tuned.
+ostatnia świeca #|last candle #
+#aktualnych, #opóźnionych, #brak · pobrane #|#current, #delayed, #missing · fetched #
+Bez klucza (fredgraph.csv), odświeżane co #godziny.|No key (fredgraph.csv), refreshed every #hours.
+Darmowy plan: ok. #zapytań dziennie, dlatego zapis na dobę.|Free plan: approx. #requests a day, so it is saved daily.
+Widgety same odświeżają cenę co #min, reszta przy otwarciu aplikacji.|Widgets refresh the price every #min on their own, the rest when the app opens.
+Każdy inwestuje inaczej. #krótkich pytań o Twój horyzont, sytuację i nastawienie do ryzyka. Na tej podstawie aplikacja ustawi startowy plan DCA, sprzedaż przy wysokim ryzyku i wygładzanie sygnałów.|Everyone invests differently. #short questions about your horizon, situation and attitude to risk. Based on them the app sets a starting DCA plan, selling at high risk and signal smoothing.
+#–#miesiące|#–#months
+#–#miesięcy|#–#months
+#osobę|#person
+#i więcej|#or more
+Możliwość ryzyka #/#· skłonność do ryzyka #/#Liczy się niższa z nich.|Risk capacity #/#· risk tolerance #/#The lower one counts.
+Krypto do około #% pieniędzy, które odkładasz na inwestycje. Reszta w bezpieczniejszych miejscach.|Crypto up to about #% of the money you set aside for investing. The rest in safer places.
+Gdy ryzyko jest wysokie (powyżej #), sprzedawaj stopniowo około #% posiadanych BTC na każdy krok, zamiast próbować trafić szczyt.|When risk is high (above #), sell gradually about #% of your BTC at each step instead of trying to hit the top.
+Ryzyko wygładzone (#dni): mniej nerwowych sygnałów.|Smoothed risk (#days): fewer nervous signals.
+cena+on-chain+F&G|price+on-chain+F&G
+Spadek od ATH: −#%|Drawdown from ATH: −#%
+Pasmo: +#x (ryzyko #)|Band: +#x (risk #)
+Dystans do #W SMA: −#%|Distance to #W SMA: −#%
+#dni od szczytu cyklu, cena −#% od niego|#days since the cycle top, price −#% from it
+za #dni|in #days
+#USD, #dni +#%, −#% od ATH.|#USD, #days +#%, −#% from ATH.
+Makro #dni|Macro #days
+Zmiana w #dni: +#|Change over #days: +#
+teraz #|now #
+#mies. temu|#mo ago
+zmiana w #dni|change over #days
+ile kont gra na wzrost na #na spadek|long accounts per #short account
+trend #dni +#%|#-day trend +#%
+w funduszach · ok. #mld USD · #|in funds · approx. #B USD · #
+Ostatni dzień (#)|Last day (#)
+dz. #po halv.|day #after halv.
+#z ok. #lat|#of approx. #years
+#z ok. #tyg.|#of approx. #wk
+#z ok. #dni|#of approx. #days
+ok. #lat|approx. #years
+ok. #lata|approx. #years
+#spready HY #pb, CCC #pb (wg Cowena). Szerokie spready jeszcze niskie.|#HY spreads #bp, CCC #bp (per Cowen). Broad spreads still low.
+Carlota Perez · #–#lat|Carlota Perez · #–#years
+Peter Turchin, kliodynamika · #–#lat, w nich fale niepokoju ok. #lat|Peter Turchin, cliodynamics · #–#years, with waves of unrest every approx. #years
+Spread HY #pp, #percentyl z #lat. Szeroko: stres, historycznie okazja.|HY spread #pp, #percentile over #years. Wide: stress, historically an opportunity.
+Michael Howell · ok. #–#lat (ok. #mies.)|Michael Howell · approx. #–#years (approx. #mo)
+Ray Dalio · #–#lat|Ray Dalio · #–#years
+Strauss i Howe · #–#lat|Strauss and Howe · #–#years
+Cztery „zwroty” po ok. #lat. Ostatni, kryzysowy, od ok. #do ok. #r.|Four "turnings" of approx. #years each. The last one, the crisis, from approx. #to approx. #
+Homer Hoyt, Fred Harrison · ok. #lat|Homer Hoyt, Fred Harrison · approx. #years
+Samuel Benner (#) · naprzemienne #–#–#lat|Samuel Benner (#) · alternating #–#–#years
+Ibn Chaldun (XIV w.) · ok. #–#pokolenia (ok. #lat)|Ibn Khaldun (XIV c.) · approx. #–#generations (approx. #years)
+Filozofia historii, bez dat. Nie wchodzi do wyniku.|Philosophy of history, no dates. Not included in the score.
+Opisany w „Zapiskach historyka” jako #lat urodzaju i #nieurodzaju w rytmie obiegu Jowisza. Brak mechanizmu i brak potwierdzenia w danych o plonach.|Described in the "Records of the Grand Historian" as #years of plenty and #of famine following Jupiter's orbit. No mechanism and no confirmation in harvest data.
+Risk › On-chain: cena vs cena realizowana|Risk › On-chain: price vs realized price
+Przy #USD/mies. i #% rocznie|At #USD/mo and #% a year
+Kupno ok. #USD = #BTC po #USD.|Buy approx. #USD = #BTC at #USD.
+Zakupy BTC w #dni:|BTC buys in #days:
+Cele na #i #lat|Goals for #and #years
+Zainteresowanie Bitcoinem z Wikipedii od #r. na tle ceny.|Interest in Bitcoin from Wikipedia since #against the price.
+Memo dnia w Terminalu, mapa cieplna ryzyka, quizy w Akademii, cele na #/#/#lat, Centrum stanu danych.|Daily memo in the Terminal, risk heatmap, Academy quizzes, #/#/#-year goals, Data status centre.
+Bitcoin w dolarach (historia od #).|Bitcoin in dollars (history since #).
+od #|since #
+pobrane #· ostatni dzień #|fetched #· last day #
+Community API, od #r., bez klucza.|Community API, since #no key.
+Finansowanie, otwarte pozycje, long/short. Zapis na #minut.|Funding, open interest, long/short. Cached for #minutes.
+terminy do #|dates until #
+Klucz API FRED (opcjonalny: daty publikacji po #r.)|FRED API key (optional: release dates after #)
+#lata temu|#years ago
+#lat temu|#years ago
+#rok temu|#year ago
+#dni temu|#days ago
+#dzień temu|#day ago
+#mies. temu|#mo ago
+#tyg. temu|#wk ago
+#godz. temu|#h ago
+#min temu|#min ago
+za #dni|in #days
+za #dzień|in #day
+za #godz.|in #h
+#dni|#days
+#lata|#years
+#lat|#years
+Język aplikacji: polski i angielski|App language: Polish and English
+Ustawienia → Język · Language: wybór z flagą i nazwą (Polski, English). Po zmianie aplikacja uruchamia się ponownie, dane zostają.|Settings → Język · Language: pick by flag and name (Polski, English). The app restarts after the change, data stays.
+Przetłumaczone ekrany, opisy, Akademia, quiz profilu, Pomoc i teksty z liczbami (np. „za #dni” → „in #days”). Brakujące tłumaczenie pokazuje się po polsku, nigdy jako pusty tekst.|Translated screens, descriptions, Academy, profile quiz, Help and texts with numbers (e.g. "za #dni" → "in #days"). A missing translation shows in Polish, never as empty text.
+Miesiące na osiach wykresów w wybranym języku.|Chart axis months in the chosen language.
+Dane przykładowe|Sample data
+Dane z cache|Cached data
