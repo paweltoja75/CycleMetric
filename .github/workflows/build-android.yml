@@ -11,6 +11,10 @@ permissions:
 jobs:
   build-apk:
     runs-on: ubuntu-latest
+    env:
+      HAS_KS: ${{ secrets.CM_DEBUG_KEYSTORE != '' }}
+      CM_VERSION_CODE: ${{ github.run_number }}
+      VITE_APP_VERSION: 1.0.${{ github.run_number }}
     steps:
       - name: Pobierz kod repozytorium
         uses: actions/checkout@v4
@@ -39,6 +43,34 @@ jobs:
       - name: Zsynchronizuj Capacitor z projektem Android
         run: npx cap sync android
 
+      # Stały klucz podpisu. Android pozwala zaktualizować aplikację tylko wtedy, gdy nowa wersja
+      # jest podpisana tym samym kluczem. Bez tego każdy build w CI dostawał nowy, losowy klucz
+      # debug i telefon kazał odinstalować starą wersję.
+      # 1) Sekret repozytorium CM_DEBUG_KEYSTORE (base64 pliku debug.keystore) — źródło docelowe.
+      # 2) Gdy sekretu brak: klucz trzymany w pamięci podręcznej Actions (stały klucz cache).
+      - name: Przywróć klucz podpisu z pamięci podręcznej
+        if: ${{ env.HAS_KS != 'true' }}
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: cm-debug-keystore-v1
+
+      - name: Ustaw klucz podpisu
+        env:
+          CM_DEBUG_KEYSTORE: ${{ secrets.CM_DEBUG_KEYSTORE }}
+        run: |
+          mkdir -p ~/.android
+          if [ -n "$CM_DEBUG_KEYSTORE" ]; then
+            echo "$CM_DEBUG_KEYSTORE" | base64 -d > ~/.android/debug.keystore
+            echo "Klucz z sekretu repozytorium."
+          elif [ -f ~/.android/debug.keystore ]; then
+            echo "Klucz z pamięci podręcznej."
+          else
+            keytool -genkeypair -keystore ~/.android/debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
+            echo "Nowy klucz (zostanie zapisany w pamięci podręcznej)."
+          fi
+          keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep SHA256 | head -1
+
       - name: Zbuduj app-debug.apk
         run: |
           cd android
@@ -62,4 +94,4 @@ jobs:
           gh release create debug-latest CycleMetric-by-SAZ-debug.apk \
             --prerelease \
             --title "CycleMetric by SAZ — debug APK" \
-            --notes "Automatyczny build debug z commita ${GITHUB_SHA::7}. Wersja testowa, nie do sklepu Play."
+            --notes "Wersja 1.0.${{ github.run_number }} z commita ${GITHUB_SHA::7}. Instaluje się na poprzednią wersję bez odinstalowania (ten sam klucz podpisu). Wersja testowa, nie do sklepu Play."

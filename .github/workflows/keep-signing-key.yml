@@ -1,0 +1,18 @@
+name: Podtrzymaj klucz podpisu w pamięci podręcznej
+
+# GitHub usuwa pamięć podręczną nieużywaną przez 7 dni. Gdy nie ma sekretu CM_DEBUG_KEYSTORE,
+# klucz podpisu APK żyje właśnie tam, więc co 4 dni go „dotykamy”, żeby nie zniknął.
+on:
+  schedule:
+    - cron: "17 6 */4 * *"
+  workflow_dispatch:
+
+jobs:
+  touch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: cm-debug-keystore-v1
+      - run: ls -la ~/.android/ || echo "brak klucza w pamięci podręcznej"

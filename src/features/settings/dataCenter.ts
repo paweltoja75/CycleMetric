@@ -90,5 +90,6 @@ export function mountDataCenter(el: HTMLElement): void {
   const rows = sources();
   const bad = rows.filter((r) => r.status === 'err' || r.status === 'stale').length;
   el.innerHTML = `<p class="sm">${bad ? `${bad} źródeł wymaga uwagi.` : 'Wszystkie włączone źródła działają.'} Dotknij źródła, żeby zobaczyć powód.</p>` +
-    rows.map((r) => `<details class="rw" style="border-top:1px solid var(--d)"><summary style="min-height:52px"><span><b>${esc(r.name)}</b><br><span class="sm">${esc(r.detail)}</span></span><span class="chip ${LABEL[r.status][1]}">${LABEL[r.status][0]}</span></summary><p class="sm">${esc(r.why)}</p></details>`).join('');
+    rows.map((r) => `<details class="rw" style="border-top:1px solid var(--d)"><summary style="min-height:52px"><span><b>${esc(r.name)}</b><br><span class="sm">${esc(r.detail)}</span></span><span class="chip ${LABEL[r.status][1]}">${LABEL[r.status][0]}</span></summary><p class="sm">${esc(r.why)}</p></details>`).join('') +
+    `<p class="sm" style="margin-top:8px">Wersja aplikacji: <b>${esc((import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_APP_VERSION ?? 'lokalna')}</b>. Nowa instalka nadpisuje poprzednią, dane zostają na telefonie.</p>`;
 }
