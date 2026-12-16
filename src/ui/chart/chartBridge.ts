@@ -169,6 +169,26 @@ export function pairQuote(pair: string, onReady?: () => void): { v: number; ch: 
   return q;
 }
 
+/** Świece tygodniowe z dziennych (tydzień od poniedziałku, UTC). */
+export function weekAgg(bars: Bar[]): Bar[] {
+  const out: Bar[] = [];
+  for (const k of bars) {
+    const d = new Date(k.t);
+    const wk = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - ((d.getUTCDay() + 6) % 7) * DAY;
+    const last = out[out.length - 1];
+    if (last && last.t === wk) {
+      last.h = Math.max(last.h, k.h);
+      last.l = Math.min(last.l, k.l);
+      last.c = k.c;
+      last.v += k.v;
+    } else out.push({ t: wk, o: k.o, h: k.h, l: k.l, c: k.c, v: k.v });
+  }
+  return out;
+}
+
+/** Czy dane mają prawdziwe świece (a nie tylko zamknięcia, jak FRED i CoinGecko). */
+export const hasOHLC = (bars: Bar[]): boolean => bars.slice(-60).some((k) => k.h !== k.l);
+
 const PERIODS: [string, number][] = [
   ['1M', 30],
   ['3M', 91],
@@ -180,9 +200,9 @@ const PERIODS: [string, number][] = [
 
 export function mountAsset(root: HTMLElement | null, pair: string, readout: HTMLElement | null): void {
   if (!root) return;
-  root.innerHTML = `<div class="as-host" style="height:230px;margin-top:8px"></div><div class="pills as-per" style="padding:6px 0 0">${PERIODS.map(
+  root.innerHTML = `<div class="as-host" style="height:230px;margin-top:8px"></div><div class="pills as-per" style="padding:6px 0 0;flex-wrap:wrap">${PERIODS.map(
     ([l, d]) => `<button data-per="${d}" class="${l === '1R' ? 'on' : ''}">${l}</button>`,
-  ).join('')}<button data-aslog class="${load<boolean>('cm_as_log', false) ? 'on' : ''}" aria-pressed="${load<boolean>('cm_as_log', false)}" title="Skala logarytmiczna">LOG</button></div><div class="sm">Przesuń palcem, aby przewijać. Dwa palce: powiększenie. Przytrzymaj: kursor. Oś cen: przeciągnij, aby skalować.</div>`;
+  ).join('')}<button data-astype aria-label="Typ wykresu" title="Linia albo świece">${load<string>('cm_as_type', 'line') === 'candles' ? 'Świece' : 'Linia'}</button><button data-aslog class="${load<boolean>('cm_as_log', false) ? 'on' : ''}" aria-pressed="${load<boolean>('cm_as_log', false)}" title="Skala logarytmiczna">LOG</button></div><div class="sm">Przesuń palcem, aby przewijać. Dwa palce: powiększenie. Przytrzymaj: kursor. Oś cen: przeciągnij, aby skalować.</div>`;
   const host = root.querySelector<HTMLElement>('.as-host') as HTMLElement;
   let bars = pair === 'BTC/USD' ? daily : [];
   const e = mount('asset', () =>
@@ -243,11 +263,29 @@ export function mountAsset(root: HTMLElement | null, pair: string, readout: HTML
         if (readout) readout.textContent = `Nie udało się pobrać danych ${def.label}.`;
       });
   }
+  const typeBtn = root.querySelector<HTMLButtonElement>('[data-astype]');
   const apply = (days: number): void => {
     if (!bars.length) return;
+    const ohlc = hasOHLC(bars);
+    const cand = load<string>('cm_as_type', 'line') === 'candles' && ohlc;
+    if (typeBtn) {
+      typeBtn.disabled = !ohlc;
+      typeBtn.title = ohlc ? 'Linia albo świece' : 'To źródło podaje tylko zamknięcia, więc pokazuję linię';
+      typeBtn.style.opacity = ohlc ? '' : '.5';
+    }
+    e.setMode(cand ? 'candles' : 'line');
+    const view = cand && (days === 0 || days > 400) ? weekAgg(bars) : bars;
+    e.setData(view);
     if (days === 0) e.showAll();
-    else e.setRangeByTime(bars[bars.length - 1].t - days * DAY);
+    else e.setRangeByTime(view[view.length - 1].t - days * DAY);
   };
+  if (typeBtn)
+    typeBtn.onclick = () => {
+      const next = load<string>('cm_as_type', 'line') === 'candles' ? 'line' : 'candles';
+      save('cm_as_type', next);
+      typeBtn.textContent = next === 'candles' ? 'Świece' : 'Linia';
+      (root.querySelector('.as-per button.on') as HTMLButtonElement | null)?.click();
+    };
   root.querySelectorAll<HTMLButtonElement>('[data-per]').forEach((b) => {
     b.onclick = () => {
       root.querySelectorAll('[data-per]').forEach((x) => x.classList.toggle('on', x === b));

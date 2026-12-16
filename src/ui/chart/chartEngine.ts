@@ -337,6 +337,17 @@ export class ChartEngine {
     return this.hidden;
   }
 
+  setMode(m: 'candles' | 'line'): void {
+    if (this.opts.mode === m) return;
+    this.opts.mode = m;
+    this.auto = true;
+    this.draw();
+  }
+
+  getMode(): 'candles' | 'line' {
+    return this.opts.mode;
+  }
+
   setLog(on: boolean): void {
     this.log = on;
     this.auto = true;
