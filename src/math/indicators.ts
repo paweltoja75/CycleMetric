@@ -395,6 +395,53 @@ function sazCycle(b: IBar[], p: Record<string, number>, ctx: IndCtx): IndOut {
   return out;
 }
 
+/**
+ * Nakładka poprzednich cykli („duchy”): ścieżka ceny z poprzedniego cyklu, liczona od jego dna
+ * (albo halvingu) i przeniesiona na obecny cykl, startując od ceny obecnego dna/halvingu.
+ * Tłumienie < 100% zmniejsza zwroty w skali log (malejące zwroty kolejnych cykli).
+ */
+const GHOST_ANCHORS: Record<number, number[]> = {
+  0: [Date.UTC(2015, 0, 14), Date.UTC(2018, 11, 15), Date.UTC(2022, 10, 21)], // dna cykli (zamknięcie dnia)
+  1: [Date.UTC(2016, 6, 9), Date.UTC(2020, 4, 11), Date.UTC(2024, 3, 20)], // halvingi 2016, 2020, 2024
+};
+export function ghostCycles(b: IBar[], p: Record<string, number>): IndOut {
+  const n = b.length;
+  const out: IndOut = { lines: [], vlines: [] };
+  if (n < 50) return out;
+  const [a1, a2, cur] = GHOST_ANCHORS[p.anchor === 1 ? 1 : 0];
+  const step = b[n - 1].t - b[n - 2].t || DAY;
+  const extra = Math.ceil((p.forecast * DAY) / step);
+  const tAt = (i: number): number => (i < n ? b[i].t : b[n - 1].t + (i - n + 1) * step);
+  const closeAt = (t: number): number | null => {
+    let lo = 0, hi = n - 1, ans = -1;
+    while (lo <= hi) {
+      const m = (lo + hi) >> 1;
+      if (b[m].t <= t) { ans = m; lo = m + 1; } else hi = m - 1;
+    }
+    return ans >= 0 && t - b[ans].t <= 8 * DAY ? b[ans].c : null;
+  };
+  const base = closeAt(cur);
+  if (base == null) return out;
+  const damp = p.damp / 100;
+  const mk = (prev: number): Vals => {
+    const p0 = closeAt(prev);
+    const v: Vals = [];
+    for (let i = 0; i < n + extra; i++) {
+      const t = tAt(i);
+      const tp = prev + (t - cur);
+      const pp = t >= cur && tp <= b[n - 1].t ? closeAt(tp) : null;
+      v.push(p0 && pp ? base * Math.pow(pp / p0, damp) : null);
+    }
+    return v;
+  };
+  const yr = (t: number): number => new Date(t).getUTCFullYear();
+  if (p.c1) out.lines.push({ name: `Cykl od ${yr(a1)}`, color: '#a78bfa', vals: mk(a1), width: 1.5 });
+  if (p.c2) out.lines.push({ name: `Cykl od ${yr(a2)}`, color: '#f59e0b', vals: mk(a2), width: 1.5 });
+  const iCur = b.findIndex((k) => k.t >= cur);
+  if (iCur >= 0) out.vlines!.push({ i: iCur, text: p.anchor === 1 ? 'halving 2024' : 'dno 2022', color: 'rgba(148,163,184,.7)' });
+  return out;
+}
+
 const P = (key: string, label: string, def: number, min: number, max: number, step = 1): ParamDef => ({ key, label, def, min, max, step });
 const B = (key: string, label: string, def: boolean): ParamDef => ({ key, label, def: def ? 1 : 0, min: 0, max: 1, step: 1, type: 'bool' });
 const S = (key: string, label: string, def: number, options: Array<[number, string]>): ParamDef => ({
@@ -484,6 +531,18 @@ export const INDICATORS: IndicatorDef[] = [
       });
       return { lines: [], bands };
     },
+  },
+  {
+    id: 'ghost', name: 'Nakładka poprzednich cykli', kind: 'overlay', color: '#a78bfa',
+    params: [
+      S('anchor', 'Wyrównanie', 0, [[0, 'Od dna cyklu'], [1, 'Od halvingu']]),
+      B('c1', 'Cykl 2015/2016', true),
+      B('c2', 'Cykl 2018/2020', true),
+      P('damp', 'Tłumienie zwrotów (%)', 100, 20, 150, 5),
+      S('forecast', 'Przedłużenie w przyszłość', 365, [[0, 'Brak'], [180, '6 miesięcy'], [365, '12 miesięcy'], [730, '24 miesiące']]),
+    ],
+    info: 'Ścieżka ceny z poprzednich cykli, przeniesiona na obecny: od dna 2022 albo od halvingu 2024, w tej samej odległości w dniach. Tłumienie poniżej 100% zmniejsza zwroty, bo każdy cykl dawał mniej. To analogia, nie prognoza. Tylko BTC/USD, najlepiej 1D lub 1T.',
+    compute: (b, p, ctx) => (ctx.genesis == null ? { lines: [] } : ghostCycles(b, p)),
   },
   {
     id: 'pi', name: 'Pi Cycle Top', kind: 'overlay', color: '#f472b6', params: [P('short', 'Krótka SMA (dni)', 111, 10, 400), P('long', 'Długa SMA (dni)', 350, 50, 1000), P('mult', 'Mnożnik długiej', 2, 1, 4, 0.1)],

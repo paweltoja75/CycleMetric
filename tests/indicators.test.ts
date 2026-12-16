@@ -161,3 +161,26 @@ describe('panele ryzyka', () => {
     expect(out.lines[0].vals[500]).toBeCloseTo(2, 5);
   });
 });
+
+import { ghostCycles } from '../src/math/indicators';
+describe('nakładka poprzednich cykli', () => {
+  const D = 86_400_000;
+  const b = Array.from({ length: 4500 }, (_, i) => {
+    const t = Date.UTC(2014, 0, 1) + i * D;
+    const c = 100 * Math.exp(i / 1000);
+    return { t, o: c, h: c, l: c, c, v: 0 };
+  });
+  it('duch zaczyna się od ceny obecnego dna i sięga w przyszłość', () => {
+    const o = ghostCycles(b, { anchor: 0, c1: 1, c2: 1, damp: 100, forecast: 365 });
+    expect(o.lines.length).toBe(2);
+    const iCur = b.findIndex((k) => k.t >= Date.UTC(2022, 10, 21));
+    expect(o.lines[0].vals[iCur]).toBeCloseTo(b[iCur].c, 6);
+    expect(o.lines[0].vals.length).toBe(b.length + 365);
+    expect(o.lines[0].vals[b.length + 100]).not.toBeNull();
+  });
+  it('tłumienie 50% daje mniejszy wzrost', () => {
+    const f = ghostCycles(b, { anchor: 0, c1: 1, c2: 0, damp: 100, forecast: 0 }).lines[0].vals;
+    const h = ghostCycles(b, { anchor: 0, c1: 1, c2: 0, damp: 50, forecast: 0 }).lines[0].vals;
+    expect(h[b.length - 1]!).toBeLessThan(f[b.length - 1]!);
+  });
+});
