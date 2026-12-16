@@ -83,3 +83,13 @@ describe('alerty z linii', () => {
   it('przecięcie w dół dwóch linii', () => expect(crossedLevels(101000, 89000, [90000, 100000]).length).toBe(2));
   it('bez ruchu nic', () => expect(crossedLevels(95000, 95000, [90000])).toEqual([]));
 });
+
+import { buildAlerts } from '../src/features/start/alertsView';
+describe('pasek alertów', () => {
+  it('pusty, gdy nic nie przekracza progów', () => expect(buildAlerts({ risk: 0.5, fng: 50 })).toEqual([]));
+  it('skrajności', () => {
+    const a = buildAlerts({ risk: 0.15, fng: 12, levHot: true, hashCap: true, sahm: 0.6 });
+    expect(a.length).toBe(5);
+    expect(a[0].cls).toBe('ok');
+  });
+});

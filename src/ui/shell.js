@@ -31,6 +31,7 @@ const tabs=[['start','Start','home'],['analiza','Analiza','an'],['raporty','Rapo
 let cur='start';
 const startHTML=()=>`
 <button class="fresh" data-info="data" style="width:100%"><span class="dot" style="background:${srcDot()}"></span><span>${srcTxt()}</span><span class="sm">· ${LV.time} · szczegóły</span><span style="margin-left:auto">›</span></button>
+<div data-feat="alerts"></div>
 <section data-w="asset" class="card"><div class="row"><span class="eb">Główne aktywo</span><button class="chip" data-info="asset" id="apc" style="min-height:36px">BTC / USD ▾</button></div>
  <div class="price" id="aprice">59 935,67</div><div class="up" id="achg">▲ +2,48% <span class="sm">(24h)</span></div>
  <div class="row sm" style="margin-top:8px"><b id="ard" style="color:var(--t);font-size:13px"></b></div><div id="as-root"></div></section>
