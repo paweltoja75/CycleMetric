@@ -3,6 +3,7 @@ import { ChartEngine, type Bar, type ChartMarker, type Drawing, type LayerFlags,
 import type { Kline } from '../../core/dataClient';
 import { getData } from '../../core/store';
 import { INTERVALS, PAIRS, aggregate, loadInterval, loadPair, monthlyFromDaily, pairDef, quickQuote, refreshEvery, type PairId } from '../../core/pairData';
+import { START_ASSETS, globalBars, loadFredAsset, loadGlobal, startAsset, startQuote } from '../../core/startAssets';
 import { SYN_EXAMPLES, FRED_ALIASES, loadSynthetic, parseFormula } from '../../core/synthetic';
 import { getCvddKey, loadCvdd, loadOnchain, setCvddKey } from '../../core/cvddData';
 import { EXTRAS, INDICATORS, VIS_GROUPS, defaultParams, indicatorDef, type ActiveIndicator, type IndicatorDef, type LineStyle, type ParamDef } from '../../math/indicators';
@@ -151,8 +152,15 @@ export function allPairs(): string[] {
   return [...PAIRS.map((p) => p.id), ...custom.filter((c) => !PAIRS.some((p) => p.id === c))];
 }
 
+/** Lista aktywów do wyboru na Starcie: najczęściej obserwowane tickery (id i opis). */
+export function startList(): Array<[string, string]> {
+  return START_ASSETS.map((a) => [a.id, a.label]);
+}
+
 /** Notowanie pary z cache; gdy brak, pobiera w tle i woła `onReady`. */
 export function pairQuote(pair: string, onReady?: () => void): { v: number; ch: number; dec: number; unit: string } | null {
+  const sa = startAsset(pair);
+  if (sa && sa.kind !== 'pair') return startQuote(pair, onReady);
   const q = quickQuote(pair);
   if (!q && onReady)
     loadPair(pair, '1d')
@@ -193,7 +201,27 @@ export function mountAsset(root: HTMLElement | null, pair: string, readout: HTML
     }),
   );
   e.setData(bars);
-  if (pair !== 'BTC/USD') {
+  const sa = startAsset(pair);
+  if (sa && sa.kind !== 'pair') {
+    const fill = (rows: Kline[], note?: string): void => {
+      bars = toBars(rows);
+      e.setData(bars);
+      (root.querySelector('.as-per button.on') as HTMLButtonElement | null)?.click();
+      if (note && readout) readout.textContent = note;
+    };
+    if (sa.kind === 'fred')
+      loadFredAsset(pair)
+        .then((r) => fill(r))
+        .catch(() => readout && (readout.textContent = `Nie udało się pobrać ${sa.label} z FRED.`));
+    else {
+      const show = (): void => {
+        const rows = globalBars(pair);
+        fill(rows, rows.length < 30 ? `CoinGecko nie daje darmowej historii. Zapisuję jeden odczyt dziennie: ${rows.length} ${rows.length === 1 ? 'dzień' : 'dni'} na wykresie.` : undefined);
+      };
+      show();
+      void loadGlobal().then(show);
+    }
+  } else if (pair !== 'BTC/USD') {
     const def = pairDef(pair);
     loadPair(pair, '1d')
       .then((r) => {

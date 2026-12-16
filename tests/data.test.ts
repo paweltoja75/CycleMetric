@@ -51,3 +51,19 @@ describe('wyszukiwarka', () => {
     expect(search('korelacja nasdaq', STATIC_INDEX)[0].nav.mc).toBe(3);
   });
 });
+
+import { addToHistory, globalValue, parseGlobal } from '../src/core/startAssets';
+describe('aktywa Startu: CoinGecko global', () => {
+  const g = parseGlobal({ data: { total_market_cap: { usd: 3e12 }, market_cap_percentage: { btc: 55, eth: 10, usdt: 5 }, market_cap_change_percentage_24h_usd: 1.2 } }, Date.UTC(2026, 11, 16, 8))!;
+  it('wartości', () => {
+    expect(globalValue('BTC.D', g)).toBe(55);
+    expect(globalValue('TOTAL', g)).toBe(3000);
+    expect(globalValue('TOTAL3', g)).toBeCloseTo(1050);
+  });
+  it('historia: jeden odczyt na dzień', () => {
+    const h = addToHistory(addToHistory([], g), { ...g, at: g.at + 3600_000, btc: 56 });
+    expect(h.length).toBe(1);
+    expect(h[0].btc).toBe(56);
+  });
+  it('zły JSON = null', () => expect(parseGlobal({})).toBeNull());
+});
