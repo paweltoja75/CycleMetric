@@ -182,7 +182,7 @@ export function mountAsset(root: HTMLElement | null, pair: string, readout: HTML
   if (!root) return;
   root.innerHTML = `<div class="as-host" style="height:230px;margin-top:8px"></div><div class="pills as-per" style="padding:6px 0 0">${PERIODS.map(
     ([l, d]) => `<button data-per="${d}" class="${l === '1R' ? 'on' : ''}">${l}</button>`,
-  ).join('')}</div><div class="sm">Przesuń palcem, aby przewijać. Dwa palce: powiększenie. Przytrzymaj: kursor. Oś cen: przeciągnij, aby skalować.</div>`;
+  ).join('')}<button data-aslog class="${load<boolean>('cm_as_log', false) ? 'on' : ''}" aria-pressed="${load<boolean>('cm_as_log', false)}" title="Skala logarytmiczna">LOG</button></div><div class="sm">Przesuń palcem, aby przewijać. Dwa palce: powiększenie. Przytrzymaj: kursor. Oś cen: przeciągnij, aby skalować.</div>`;
   const host = root.querySelector<HTMLElement>('.as-host') as HTMLElement;
   let bars = pair === 'BTC/USD' ? daily : [];
   const e = mount('asset', () =>
@@ -201,6 +201,16 @@ export function mountAsset(root: HTMLElement | null, pair: string, readout: HTML
     }),
   );
   e.setData(bars);
+  e.setLog(load<boolean>('cm_as_log', false));
+  const logBtn = root.querySelector<HTMLButtonElement>('[data-aslog]');
+  if (logBtn)
+    logBtn.onclick = () => {
+      const on = !e.isLog();
+      e.setLog(on);
+      save('cm_as_log', on);
+      logBtn.classList.toggle('on', on);
+      logBtn.setAttribute('aria-pressed', String(on));
+    };
   const sa = startAsset(pair);
   if (sa && sa.kind !== 'pair') {
     const fill = (rows: Kline[], note?: string): void => {

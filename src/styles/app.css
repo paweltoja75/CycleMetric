@@ -99,3 +99,4 @@ svg[style*="width:100%"]{height:auto}
 .hm{display:grid;grid-template-columns:26px repeat(12,1fr);gap:2px;margin:8px 0;font-size:10px;font-variant-numeric:tabular-nums}
 .hm b{color:var(--t3);font-weight:500;text-align:center;align-self:center}
 .hm span{display:flex;align-items:center;justify-content:center;min-height:22px;border-radius:4px;color:#0b0f17;font-weight:600}
+.as-per{gap:5px}.as-per button{padding:0 9px;flex:1 1 auto}
