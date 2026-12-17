@@ -4,6 +4,8 @@ buildscript {
     
     repositories {
         google()
+        // Lustro Maven Central od Google: gdy repo.maven.apache.org odpowiada 429 (limit zapytań z GitHub Actions)
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
         mavenCentral()
     }
     dependencies {
@@ -20,6 +22,8 @@ apply from: "variables.gradle"
 allprojects {
     repositories {
         google()
+        // Lustro Maven Central od Google: gdy repo.maven.apache.org odpowiada 429 (limit zapytań z GitHub Actions)
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
         mavenCentral()
     }
 }
