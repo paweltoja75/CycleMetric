@@ -51,9 +51,22 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/macro_info" />
         </receiver>
+        <receiver android:name=".widgets.MorningWidget" android:exported="false" android:label="CycleMetric · Rano w 30 s">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/morning_info" />
+        </receiver>
     </application>
 
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Czytanie na głos („Rano w 30 s”): Android 11+ wymaga widoczności usługi syntezy mowy -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
 </manifest>

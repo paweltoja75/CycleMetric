@@ -16,11 +16,11 @@ import { esc, fx, live, navAttr, sgn } from '../ui';
 const KEY = 'cm_memo_hist';
 const DAY = 86_400_000;
 
-interface Day { price: number; risk: number | null; sum: number | null; liq: number | null; fng: number | null; z: number | null }
+export interface Day { price: number; risk: number | null; sum: number | null; liq: number | null; fng: number | null; z: number | null }
 
 const dayKey = (t: number) => new Date(t).toISOString().slice(0, 10);
 
-function hist(): Record<string, Day> {
+export function hist(): Record<string, Day> {
   try {
     return JSON.parse(localStorage.getItem(KEY) || '{}') as Record<string, Day>;
   } catch {
@@ -33,7 +33,7 @@ function lastV(id: string): number | null {
   return s && s.length ? s[s.length - 1][1] : null;
 }
 
-function current(): Day | null {
+export function current(): Day | null {
   const D = getData();
   if (!D.price) return null;
   const fng = D.ext?.fng?.value ?? null;

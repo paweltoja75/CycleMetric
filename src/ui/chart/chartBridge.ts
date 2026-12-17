@@ -1,4 +1,5 @@
 import { GROUPS, TEXT_TOOLS, TOOL_DEFS, toolDef } from './drawTools';
+import { atEnd, closePos, newReplay, openPos, posPnl, startIndex, stepReplay, totalPnl, type ReplayState } from '../../math/barReplay';
 import { ChartEngine, type Bar, type ChartMarker, type Drawing, type LayerFlags, type ToolId } from './chartEngine';
 import type { Kline } from '../../core/dataClient';
 import { getData } from '../../core/store';
@@ -394,11 +395,12 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
   ${fullscreen ? '<button class="ib cl-x" aria-label="Zamknij"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : ''}
   <select class="cl-pair" aria-label="Para" style="min-height:40px;border:1px solid var(--b);border-radius:10px;background:var(--s2,transparent);color:var(--t);padding:0 8px;font-weight:700">${pairOptions()}</select>
   <div class="pills" style="padding:0;gap:6px;flex-wrap:wrap;overflow:visible">
-    <button data-tf="1D">1D</button><button data-tf="1W">1T</button><button data-tf="1M">1M</button><button data-act="tf" class="cl-tfbtn" title="Własny interwał">Interwał ▾</button><button data-log="1">Log</button><button data-mag="1" title="Magnes: przyciąga do O/H/L/C świecy">Magnes</button>
+    <button data-tf="1D">1D</button><button data-tf="1W">1T</button><button data-tf="1M">1M</button><button data-act="tf" class="cl-tfbtn" title="Własny interwał">Interwał ▾</button><button data-log="1">Log</button><button data-mag="1" title="Magnes: przyciąga do O/H/L/C świecy">Magnes</button><button data-rep="1" title="Replay: odtwarzanie świeca po świecy">▶ Replay</button>
   </div>
   ${fullscreen ? '' : '<button class="chip cl-full" style="min-height:36px;margin-left:auto">Pełny ekran</button>'}
 </div>
 <div class="sm cl-note" style="padding:4px ${fullscreen ? '8px' : '12px'} 0"></div>
+<div class="cl-rep" style="display:none;padding:6px ${fullscreen ? '8px' : '12px'} 0"></div>
 <div style="position:relative;${fullscreen ? 'flex:1;min-height:0;display:flex;flex-direction:column' : ''}"><div class="cl-host" style="${fullscreen ? 'flex:1;min-height:0' : 'height:460px'};margin-top:6px"></div><button class="cl-markeye" aria-label="Pokaż lub ukryj znaczniki" title="Znaczniki: szczyty, dna, halvingi" style="position:absolute;top:30px;right:68px;width:36px;height:36px;border-radius:18px;border:1px solid var(--b);background:rgba(17,27,43,.85);color:var(--t);display:flex;align-items:center;justify-content:center;padding:0;z-index:2"></button></div>
 <div class="cl-sel" style="display:none;gap:6px;padding:8px;flex-wrap:wrap;justify-content:center"></div>
 <div class="cl-panel" style="display:none;padding:8px 12px;max-height:${fullscreen ? '45vh' : 'none'};overflow:auto"></div>
@@ -434,6 +436,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
     (root.querySelector('[data-act=ind]') as HTMLElement).classList.toggle('on', inds.some((a) => !a.hidden) || panelMode === 'ind');
     (root.querySelector('[data-act=layers]') as HTMLElement).classList.toggle('on', panelMode === 'layers');
     (root.querySelector('[data-mag]') as HTMLElement).classList.toggle('on', e.isMagnet());
+    root.querySelector<HTMLElement>('[data-rep]')?.classList.toggle('on', root.querySelector<HTMLElement>('.cl-rep')?.style.display === '');
   };
 
   const askText = (): void => {
@@ -488,13 +491,21 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
   const pairSel = root.querySelector<HTMLSelectElement>('.cl-pair') as HTMLSelectElement;
   pairSel.value = pair;
   let req = 0;
+  let lastBars: Bar[] = [];
+  let rep: ReplayState | null = null;
+  let repFull: Bar[] = [];
+  let repTimer = 0;
+  let repSpeed = 1;
   const reload = async (live = false): Promise<void> => {
+    if (rep && live) return; // w trakcie Replay nie dociągamy nowych świec
+    if (rep) stopReplay(false);
     const my = ++req;
     const def = defOf(pair);
     if (!live) noteEl.textContent = `${def.note} Ładowanie…`;
     try {
       const r = await barsFor(pair, tf);
       if (my !== req) return;
+      lastBars = r.bars;
       e.setData(r.bars, live);
       const at = live ? ` · odświeżono ${new Date().toLocaleTimeString('pl-PL')}` : '';
       noteEl.textContent = `${def.note}${r.note ? ` · ${r.note}` : ''}${at}`;
@@ -586,6 +597,95 @@ ${list.length ? `<div class="sm" style="margin:10px 0 4px">Zapisane wzory:</div>
         }),
     );
   };
+  // ------------------------------------------------------------ Replay
+  const repBox = root.querySelector<HTMLElement>('.cl-rep') as HTMLElement;
+  const repBtn = root.querySelector<HTMLButtonElement>('[data-rep]') as HTMLButtonElement;
+  const fmtP = (v: number): string => v.toLocaleString('pl-PL', { maximumFractionDigits: v >= 100 ? 0 : v >= 1 ? 2 : 6 });
+  const pause = (): void => {
+    clearInterval(repTimer);
+    repTimer = 0;
+  };
+  const showRep = (): void => {
+    if (!rep) return;
+    const b = repFull[rep.k];
+    const b0 = repFull[rep.startK];
+    const px = b.c;
+    const pnl = rep.pos ? posPnl(rep.pos, px) : null;
+    const tot = totalPnl(rep.trades);
+    const cs = 'min-height:40px;min-width:44px;justify-content:center';
+    repBox.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+<button class="chip" data-rp="back" style="${cs}" aria-label="Świeca wstecz">⏮</button><button class="chip" data-rp="play" style="${cs};${repTimer ? 'border-color:var(--p);color:var(--p)' : ''}" aria-label="Odtwarzaj">${repTimer ? '⏸' : '▶'}</button><button class="chip" data-rp="next" style="${cs}" aria-label="Następna świeca">⏭</button><button class="chip" data-rp="speed" style="${cs}" title="Prędkość: świece na sekundę">${repSpeed}×</button><button class="chip" data-rp="pick" style="min-height:40px" title="Wybierz nowy start">✂ Start</button><button class="chip" data-rp="exit" style="min-height:40px;margin-left:auto">Koniec</button></div>
+<div class="row sm" style="margin-top:4px"><span><b style="color:var(--t)">${new Date(b.t).toLocaleDateString('pl-PL', { day: '2-digit', month: '2-digit', year: 'numeric' })}</b> · świeca ${rep.k - rep.startK} z ${rep.max - rep.startK}</span><span>od startu ${((px / b0.c - 1) * 100 >= 0 ? '+' : '−') + Math.abs((px / b0.c - 1) * 100).toFixed(1).replace('.', ',')}%</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px">${rep.pos ? `<span class="sm">${rep.pos.side === 'long' ? 'Long' : 'Short'} od ${fmtP(rep.pos.entry)}: <b style="color:${pnl! >= 0 ? 'var(--ok)' : 'var(--er)'}">${(pnl! >= 0 ? '+' : '−') + Math.abs(pnl!).toFixed(1).replace('.', ',')}%</b></span><button class="chip" data-rp="close" style="min-height:36px">Zamknij pozycję</button>` : `<span class="sm">Ćwiczenie:</span><button class="chip" data-rp="long" style="min-height:36px;color:var(--ok)">Kup (long)</button><button class="chip" data-rp="short" style="min-height:36px;color:var(--er)">Sprzedaj (short)</button>`}<span class="sm" style="margin-left:auto">${rep.trades.length ? `${rep.trades.length} transakcji · razem ${(tot >= 0 ? '+' : '−') + Math.abs(tot).toFixed(1).replace('.', ',')}%` : ''}</span></div>
+${atEnd(rep) ? '<div class="sm" style="margin-top:4px">Koniec historii: to już dzisiejsza świeca.</div>' : ''}`;
+    repBox.querySelectorAll<HTMLButtonElement>('[data-rp]').forEach((x) => (x.onclick = () => repAct(x.dataset.rp as string)));
+  };
+  const setK = (k: number, force = false): void => {
+    if (!rep) return;
+    rep = { ...rep, k };
+    e.setData(repFull.slice(0, k + 1), true);
+    e.followLast(force);
+    showRep();
+  };
+  const step = (n: number): void => {
+    if (!rep) return;
+    const next = stepReplay(rep, n);
+    if (next.k === rep.k && n > 0) pause();
+    setK(next.k);
+  };
+  const play = (): void => {
+    if (repTimer) { pause(); showRep(); return; }
+    if (rep && atEnd(rep)) return;
+    repTimer = window.setInterval(() => {
+      if (!root.isConnected || !rep) { pause(); return; }
+      step(1);
+      if (rep && atEnd(rep)) { pause(); showRep(); }
+    }, Math.round(1000 / repSpeed));
+    showRep();
+  };
+  const begin = (t: number): void => {
+    repFull = lastBars.slice();
+    if (repFull.length < 30) { window.__CM_TOAST__?.('Za mało świec na Replay'); return; }
+    const k = startIndex(repFull.map((b) => b.t), t);
+    rep = newReplay(k, repFull.length - 1);
+    noteEl.textContent = 'Replay: przyszłe świece są ukryte. ▶ odtwarza, ⏭ dodaje jedną świecę.';
+    setK(k, true);
+    refreshTools();
+  };
+  const pickStart = (): void => {
+    pause();
+    if (rep) { e.setData(repFull, true); rep = null; }
+    repBox.style.display = '';
+    repBox.innerHTML = `<div class="row sm" style="gap:6px;flex-wrap:wrap"><span><b style="color:var(--t)">Replay:</b> stuknij świecę, od której zacząć, albo wpisz datę</span><input type="date" class="cl-repd" style="min-height:36px;border:1px solid var(--b);border-radius:10px;background:transparent;color:var(--t);padding:0 6px"><button class="chip" data-rp="exit" style="min-height:36px">Anuluj</button></div>`;
+    (repBox.querySelector('[data-rp=exit]') as HTMLButtonElement).onclick = () => stopReplay(true);
+    const di = repBox.querySelector<HTMLInputElement>('.cl-repd') as HTMLInputElement;
+    di.onchange = () => { const t = Date.parse(di.value + 'T12:00:00Z'); if (Number.isFinite(t)) { e.pickTime(null); begin(t); } };
+    e.pickTime((t) => begin(t));
+    refreshTools();
+  };
+  const stopReplay = (restore: boolean): void => {
+    pause();
+    e.pickTime(null);
+    const had = rep != null;
+    rep = null;
+    repBox.style.display = 'none';
+    repBox.innerHTML = '';
+    if (restore && had && repFull.length) { e.setData(lastBars.length ? lastBars : repFull, true); e.followLast(true); }
+    if (restore) noteEl.textContent = defOf(pair).note;
+    refreshTools();
+  };
+  const repAct = (a: string): void => {
+    if (!rep) return;
+    const px = repFull[rep.k].c;
+    if (a === 'back') { pause(); step(-1); } else if (a === 'next') { pause(); step(1); } else if (a === 'play') play();
+    else if (a === 'speed') { repSpeed = repSpeed === 1 ? 2 : repSpeed === 2 ? 5 : repSpeed === 5 ? 10 : 1; if (repTimer) { pause(); play(); } else showRep(); }
+    else if (a === 'pick') pickStart();
+    else if (a === 'exit') stopReplay(true);
+    else if (a === 'long' || a === 'short') { rep = openPos(rep, a, px); showRep(); }
+    else if (a === 'close') { rep = closePos(rep, px); showRep(); }
+  };
+  repBtn.onclick = () => (rep || repBox.style.display !== 'none' ? stopReplay(true) : pickStart());
+
   (root.querySelector('[data-mag]') as HTMLButtonElement).onclick = () => {
     e.setMagnet(!e.isMagnet());
     save(MAGNET_KEY, e.isMagnet());

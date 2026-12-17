@@ -1415,3 +1415,57 @@ Nie znalazłem tego odcinka. Odśwież listę.|Episode not found. Refresh the li
 Wiadomości: odświeżanie i analiza na żądanie|Messages: refresh and on-demand analysis
 Skopiuj cały klucz i wklej go poniżej. Google zmienia wygląd kluczy, więc może zaczynać się różnie.|Copy the whole key and paste it below. Google changes how keys look, so it may start differently.
 To nie wygląda na cały klucz. Skopiuj go jeszcze raz w całości.|That doesn't look like the whole key. Copy it again in full.
+Rano w 30 s|Morning in 30 s
+▶ Posłuchaj|▶ Listen
+■ Zatrzymaj|■ Stop
+Czekam na cenę i ryzyko.|Waiting for price and risk.
+Krótki skrót do odsłuchania rano. Dodaj widget „Rano w 30 s” na ekran główny: stuknięcie otwiera aplikację i od razu czyta.|A short summary to listen to in the morning. Add the "Morning in 30 s" widget to your home screen: tapping it opens the app and reads it right away.
+Ten telefon nie ma syntezatora mowy. Zainstaluj „Usługi mowy Google”.|This phone has no speech engine. Install "Speech Services by Google".
+Opcje|Options
+Altcoiny|Altcoins
+Zmienność opcji (DVOL)|Options volatility (DVOL)
+DVOL teraz|DVOL now
+Zrealizowana 30 dni|Realized 30 days
+Premia (DVOL − zreal.)|Premium (DVOL − realized)
+Na tle historii|Versus history
+Spokój (tanie opcje)|Calm (cheap options)
+Normalnie|Normal
+Nerwowo|Nervous
+Panika lub euforia|Panic or euphoria
+DVOL w typowym zakresie.|DVOL in its usual range.
+Pobieram historię DVOL z Deribit…|Fetching DVOL history from Deribit…
+Deribit nie odpowiada. Spróbuję przy następnym otwarciu.|Deribit is not responding. I'll try again next time.
+Wygasania opcji|Options expiries
+Pobieram opcje z Deribit…|Fetching options from Deribit…
+Otwarte łącznie|Open in total
+Największe|Largest
+Dat wygaśnięcia|Expiry dates
+kwartalne|quarterly
+Pokaż mniej|Show less
+Sezon altów|Altcoin season
+Sezon bitcoina|Bitcoin season
+Bez wyraźnego sezonu|No clear season
+Indeks teraz|Index now
+Ryzyko altcoinów|Altcoin risk
+Odświeżam…|Refreshing…
+BTC (model główny)|BTC (main model)
+Krwawi względem BTC|Bleeding vs BTC
+Kapitalizacja|Market cap
+Najniższe ryzyko|Lowest risk
+Najsilniejsze 90 dni|Strongest 90 days
+Moneta|Coin
+Ryzyko 0–1|Risk 0–1
+90 dni vs BTC|90 days vs BTC
+Rok vs BTC|Year vs BTC
+Czekam na notowania (karta wyżej).|Waiting for quotes (card above).
+▶ Replay|▶ Replay
+Koniec|End
+✂ Start|✂ Start
+Ćwiczenie:|Practice:
+Kup (long)|Buy (long)
+Sprzedaj (short)|Sell (short)
+Zamknij pozycję|Close position
+Replay: przyszłe świece są ukryte. ▶ odtwarza, ⏭ dodaje jedną świecę.|Replay: future candles are hidden. ▶ plays, ⏭ adds one candle.
+Koniec historii: to już dzisiejsza świeca.|End of history: this is today's candle.
+Za mało świec na Replay|Not enough candles for Replay
+Nowości: Rano w 30 s, Replay, opcje i altcoiny|New: Morning in 30 s, Replay, options and altcoins

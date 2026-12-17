@@ -202,6 +202,26 @@ export class ChartEngine {
     this.draw();
   }
 
+  /** Następne dotknięcie wykresu wybiera świecę (Replay: punkt startu). */
+  private pickCb: ((t: number) => void) | null = null;
+  pickTime(cb: ((t: number) => void) | null): void {
+    this.pickCb = cb;
+  }
+
+  /** Przesuwa widok tak, żeby ostatnia świeca była przy prawej krawędzi (Replay). */
+  followLast(force = false): void {
+    const n = this.bars.length;
+    if (!n) return;
+    const span = this.to - this.from;
+    const right = n - 1 + span * 0.12;
+    if (force || n - 1 > this.to - span * 0.06 || n - 1 < this.from) {
+      this.from = right - span;
+      this.to = right;
+      this.auto = true;
+    }
+    this.draw();
+  }
+
   showAll(): void {
     this.from = 0;
     this.to = this.bars.length - 1 + 0.5;
@@ -926,6 +946,13 @@ export class ChartEngine {
       return;
     }
     if (g?.kind === 'pan') {
+      if (tap && this.pickCb && this.bars.length) {
+        const i = Math.max(0, Math.min(this.bars.length - 1, Math.round(this.iOf(x))));
+        const cb = this.pickCb;
+        this.pickCb = null;
+        cb(this.bars[i].t);
+        return;
+      }
       if (tap) {
         this.select(null);
         this.cross = this.cross ? null : { x, y };

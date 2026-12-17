@@ -7,6 +7,17 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '17.12.2026',
+    title: 'Nowości: Rano w 30 s, Replay, opcje i altcoiny',
+    items: [
+      'Start → „Rano w 30 s”: kilka zdań o rynku (cena, ryzyko, nastroje, plan DCA, najbliższe makro) i przycisk „▶ Posłuchaj”, który czyta skrót na głos.',
+      'Nowy widget „Rano w 30 s” na ekran główny: stuknięcie otwiera aplikację i od razu czyta skrót.',
+      'Chart Lab → „▶ Replay”: stuknij świecę i odtwarzaj wykres świeca po świecy, z ukrytą przyszłością, prędkością 1–10× i ćwiczebną pozycją long/short.',
+      'Ryzyko → Opcje: zmienność opcji DVOL z Deribit na tle zmienności zrealizowanej oraz najbliższe wygasania opcji (otwarte pozycje, put/call, max pain).',
+      'Ryzyko → Altcoiny: indeks sezonu altów (50 największych altów względem BTC w 90 dni) i panel ryzyka monet z siłą względem BTC i znakiem 🩸 „krwawi”.',
+    ],
+  },
+  {
+    date: '17.12.2026',
     title: 'Wiadomości: odświeżanie i analiza na żądanie',
     items: [
       'Odcinki: przycisk „⟳ Odśwież” pobiera od razu najnowsze filmy obserwowanych kanałów i mówi, ile jest nowych.',

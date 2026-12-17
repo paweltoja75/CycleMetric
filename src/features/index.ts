@@ -54,6 +54,9 @@ import { mountSummaryHist } from './risk/summaryHistView';
 import { mountRiskDca } from './risk/riskDcaView';
 import { mountMidterm } from './cycles/midtermView';
 import { mountCowenButton } from './cowen/cowenInbox';
+import { initMorningOpen, mountMorning } from './start/morningView';
+import { mountDvol, mountExpiries } from './risk/optionsView';
+import { mountAltRisk, mountAltSeason } from './risk/altView';
 
 const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   calendar: mountCalendar,
@@ -110,6 +113,11 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   sumhist: mountSummaryHist,
   riskdca: mountRiskDca,
   midterm: mountMidterm,
+  morning: mountMorning,
+  dvol: mountDvol,
+  expiries: mountExpiries,
+  altseason: mountAltSeason,
+  altrisk: mountAltRisk,
 };
 
 export function mountFeatures(root: ParentNode = document): void {
@@ -149,6 +157,7 @@ export function initFeatures(): void {
   if (drawer) mountSearch(drawer);
   mountSearchButton();
   mountCowenButton();
+  initMorningOpen();
   const settings = document.getElementById('sheet');
   if (settings) mountFeatures(settings);
 }
