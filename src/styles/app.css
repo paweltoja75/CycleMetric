@@ -104,3 +104,11 @@ svg[style*="width:100%"]{height:auto}
 .hm b{color:var(--t3);font-weight:500;text-align:center;align-self:center}
 .hm span{display:flex;align-items:center;justify-content:center;min-height:22px;border-radius:4px;color:#0b0f17;font-weight:600}
 .as-per{gap:5px}.as-per button{padding:0 9px;flex:1 1 auto}
+/* Odświeżanie przeciągnięciem */
+html,body{overscroll-behavior-y:contain}
+.ptr{position:fixed;top:calc(env(safe-area-inset-top) + 56px);left:50%;z-index:60;width:40px;height:40px;border-radius:50%;background:var(--s);border:1px solid var(--b);box-shadow:0 4px 14px rgba(0,0,0,.35);display:grid;place-items:center;transform:translate(-50%,-48px);opacity:0;pointer-events:none}
+.ptr svg{width:22px;height:22px;fill:none;stroke:var(--t3);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ptr.ready svg{stroke:var(--p)}
+.ptr.anim{transition:transform .25s ease,opacity .25s ease}
+.ptr.spin svg{stroke:var(--p);animation:ptrspin .8s linear infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}

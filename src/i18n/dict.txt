@@ -1193,3 +1193,8 @@ Lupa na górnym pasku otwiera wyszukiwarkę od razu z kursorem w polu.|The magni
 Szuka w treści wszystkich ekranów (nagłówki i opisy kart), nie tylko w liście skrótów. Pod wynikiem widać fragment tekstu z trafieniem.|Searches the content of every screen (card headings and descriptions), not just a shortcut list. Each result shows the matching snippet.
 Dotknięcie wyniku przenosi na właściwy ekran, przewija do karty i podświetla ją.|Tapping a result opens the right screen, scrolls to the card and highlights it.
 Krótkie słowa pasują do początku wyrazu (np. „gra” nie trafia w „infrastruktura”). Działa też bez polskich znaków i po angielsku.|Short words match the start of a word (e.g. "gra" doesn't hit "infrastruktura"). Works without Polish characters and in English too.
+Dane odświeżone|Data refreshed
+Brak połączenia: zostają ostatnie dane|No connection: keeping the latest data
+Odświeżanie przeciągnięciem w dół|Pull down to refresh
+Na samej górze ekranu pociągnij w dół: pojawi się kółko, a po puszczeniu aplikacja pobierze od nowa ceny, wykresy, makro i on-chain. Bez restartu aplikacji.|At the very top of the screen pull down: a circle appears, and on release the app re-downloads prices, charts, macro and on-chain. No app restart.
+Działa na każdej zakładce. Gesty wykresów i okienek się nie gryzą: na wykresie przesuwasz wykres, nie odświeżasz.|Works on every tab. Chart and sheet gestures don't clash: on a chart you pan the chart, not refresh.

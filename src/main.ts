@@ -19,6 +19,7 @@ import { cachedOnchain, loadOnchain } from './core/onchainData';
 import { setData } from './core/store';
 import { initFeatures } from './features';
 import { initSheets } from './ui/sheetGestures';
+import { initPullRefresh } from './ui/pullRefresh';
 import { initI18n, mountLangPicker } from './i18n/i18n';
 import { loadReleaseDates } from './features/macro/events';
 import { getMarkers, mountAsset, mountLab, setMarkers, setSeries, type MarkerEntry, allPairs, pairQuote, startList } from './ui/chart/chartBridge';
@@ -148,10 +149,26 @@ async function boot(): Promise<void> {
       }),
     )
     .catch(() => undefined);
+  let snapshot = base;
   window.__CM_REFRESH__ = () => {
     void loadExtras(true);
     void loadMacroData(true);
   };
+  // Pełne odświeżenie (przeciągnięcie w dół): rynek, dodatkowe dane, makro i on-chain (on-chain z limitem dziennym, więc z cache, gdy świeże).
+  const refreshAll = async (): Promise<void> => {
+    const market = fetchMarketSnapshot(snapshot?.early).then((snap) => {
+      saveCachedSnapshot(snap);
+      snapshot = snap;
+      const m = buildLiveModel(snap, 'live');
+      publishSeries(snap, m);
+      window.__CM_APPLY__?.(m, true);
+      syncWidgets(m);
+    });
+    const res = await Promise.allSettled([market, loadExtras(true), loadMacroData(true), loadOnchain().then(applyOnchain)]);
+    const ok = res[0].status === 'fulfilled';
+    window.__CM_TOAST__?.(ok ? 'Dane odświeżone' : 'Brak połączenia: zostają ostatnie dane');
+  };
+  initPullRefresh(refreshAll);
   setInterval(() => void loadExtras(false), EXTRA_REFRESH_MS);
   setInterval(() => void loadMacroData(), MACRO_REFRESH_MS);
   setInterval(() => void loadOnchain().then(applyOnchain), 3 * 3600_000);
@@ -168,7 +185,6 @@ async function boot(): Promise<void> {
       .catch(() => undefined);
   }
 
-  let snapshot = base;
   void network.then((s) => (snapshot = s)).catch(() => undefined);
   setInterval(async () => {
     if (!snapshot) return;

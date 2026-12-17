@@ -6,6 +6,14 @@ export interface Release { date: string; title: string; items: string[] }
 
 export const CHANGELOG: Release[] = [
   {
+    date: '17.12.2026',
+    title: 'Odświeżanie przeciągnięciem w dół',
+    items: [
+      'Na samej górze ekranu pociągnij w dół: pojawi się kółko, a po puszczeniu aplikacja pobierze od nowa ceny, wykresy, makro i on-chain. Bez restartu aplikacji.',
+      'Działa na każdej zakładce. Gesty wykresów i okienek się nie gryzą: na wykresie przesuwasz wykres, nie odświeżasz.',
+    ],
+  },
+  {
     date: '16.12.2026',
     title: 'Wyszukiwarka, która naprawdę znajduje',
     items: [
