@@ -1,10 +1,83 @@
 {
-"updated": "2026-12-17T11:15:19Z",
+"updated": "2026-12-17T16:47:07Z",
 "episodes": [
+{
+"id": "-3PlpRFHHnY",
+"title": "Bitcoin: The Nature of Capitulations",
+"date": "2026-12-17",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=-3PlpRFHHnY",
+"thumb": "https://i.ytimg.com/vi/-3PlpRFHHnY/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-17_-3PlpRFHHnY.md",
+"teza": "Po świecy kapitulacyjnej o wysokim wolumenie Bitcoin zazwyczaj przez 2–4 tygodnie wykazuje dalszą słabość i dryfuje w dół, a obecna kapitulacja przy skrajnej apatii społecznej przypomina schemat z 2018 roku pod presją silnego dolara i jastrzębiego Fed.",
+"nastawienie": "niedzwiedzi",
+"horyzont": "tygodnie do miesięcy (koniec roku / Q4 roku midterm)",
+"streszczenie": "W materiale Benjamin Cowen omawia naturę i strukturę kapitulacji na rynku Bitcoina, porównując obecną słabość rynkową do historycznych schematów z 2018 i 2022 roku. Autor zwraca uwagę, że po wystąpieniu silnej, wolumenowej świecy kapitulacyjnej, Bitcoin zazwyczaj nie notuje natychmiastowego dynamicznego odbicia, lecz przez kolejne 2 do 4 tygodni dryfuje w dół lub konsoliduje w osłabieniu. Analizując wskaźnik Social Risk na platformie ITC, zauważa, że obecny spadek odbywa się przy skrajnej apatii (poziom poniżej 0.10), co przypomina kapitulacje z końca 2018 oraz marca 2020 roku, w przeciwieństwie do głośnych krachów z 2022 roku. Wśród przyczyn makroekonomicznych utrzymującej się presji wymienia silnego dolara (DXY w rejonie 106–107), restrykcyjne nastawienie Rezerwy Federalnej oraz czynniki proinflacyjne, takie jak taryfy celne, wydatki na infrastrukturę AI i ryzyka geopolityczne. W ocenie Cowena kluczowe dla krótkoterminowego zachowania kursu będzie utrzymanie poziomu 40 000 USD; brak obrony tej strefy może doprowadzić do zejścia w przedział 30 000–40 000 USD, co stanowiłoby analogię do utraty wsparcia 6 000 USD w 2018 roku.",
+"punkty": [
+"Świeca kapitulacyjna o wysokim wolumenie nie oznacza natychmiastowego dołka cenowego – w 2018 i 2022 roku po takim sygnale cena przez 2–4 tygodnie powoli dryfowała w dół.",
+"Obecny spadek charakteryzuje się skrajną apatią inwestorów indywidualnych (Social Risk poniżej 0.10), co przypomina dołek z końca 2018 roku, a nie medialną panikę z 2022 roku.",
+"Kluczowym wsparciem technicznym jest rejon 40 000 USD; jego utrzymanie przez miesiąc jest warunkiem koniecznym do zbudowania trwałego odbicia.",
+"W przypadku utraty 40 000 USD rynek prawdopodobnie zrealizuje scenariusz zejścia w przedział 30 000–40 000 USD, analogicznie do załamania poziomu 6 000 USD w 2018 roku.",
+"Środowisko makroekonomiczne z silnym dolarem (DXY 106–107), wyższą inflacją (~3.7%) i jastrzębim Fed tworzy trudniejsze tło niż w 2018 roku.",
+"Czynniki podbijające inflację to m.in. ryzyka geopolityczne (Iran), protekcjonizm celny oraz ogromne nakłady kapitałowe na sztuczną inteligencję.",
+"Czteroletni cykl Bitcoina nie uległ zaburzeniu – zachowanie ceny jest spójne z historycznymi schematami IV kwartału roku midterm."
+],
+"wskazniki": [
+{
+"n": "Social Risk (ITC Historical Risk)",
+"o": "0.098 - 0.099 (poniżej 0.10)",
+"i": "Skrajna apatia inwestorów detalicznych; kapitulacja odbywa się bez paniki medialnej, co historycznie wydłużało proces wyznaczania dołka.",
+"nowy": false
+},
+{
+"n": "50-week SMA",
+"o": "Przebiega powyżej bieżącego kursu, rynek pod nią skonsolidował i wybił w dół.",
+"i": "Utrata 50W SMA w cyklu zacieśniania monetarnego zapowiada drugą falę głębszej wyprzedaży.",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli Bitcoin utrzyma poziom 40 000 USD przez kolejne 3 do 4 tygodni → Zbuduje solidną bazę pod trwałe, mocniejsze odbicie w górę.",
+"Jeśli Bitcoin nie zdoła utrzymać wsparcia 40 000 USD → Nastąpi kapitulacyjne zejście do przedziału 30 000–40 000 USD na wzór spadku pod 6 000 USD w 2018 roku.",
+"Jeśli Czynniki inflacyjne (taryfy, konflikt na Bliskim Wschodzie, capex AI) wyhamują, a dolar osłabnie → Fed złagodzi retorykę, co przekształci obecne 'headwinds' w 'tailwinds' dla rynków."
+],
+"sekcje": [
+{
+"sekcja": "Nastroje",
+"co_wyjasnia": "Wyjaśnia zjawisko 'kapitulacji na apatii', w której wyprzedaż następuje przy skrajnie niskim zainteresowaniu detalicznym (Social Risk < 0.10).",
+"sugestia": "Wprowadzić wskaźnik 'Apathy Capitulation Alert' łączący skok wolumenu sprzedaży na świecy tygodniowej z odczytem Social Risk poniżej progu 0.10."
+},
+{
+"sekcja": "Cykle",
+"co_wyjasnia": "Prezentuje zachowanie kursu w IV kwartale roku midterm oraz korelację z cyklem zacieśniania Fed (First Rate Hike Tracker).",
+"sugestia": "Dodać nakładkę znormalizowanego wykresu ROI po podwyżkach stóp w latach midterm (wrzesień 2018 vs wrzesień 2022 vs obecny cykl)."
+},
+{
+"sekcja": "Makro",
+"co_wyjasnia": "Analizuje wpływ DXY w strefie 106–107 oraz prawdopodobieństw CME FedWatch na dynamikę Bitcoina.",
+"sugestia": "Zaimplementować panel korelacji kroczącej BTC z indeksem DXY oraz rentownościami obligacji w interwałach tygodniowych."
+}
+],
+"pomysly": [
+{
+"pomysl": "Wskaźnik Post-Capitulation Drift: mierzenie średniego czasu trwania (2-4 tygodnie) i głębokości osuwania się ceny po świecy o wolumenie przekraczającym 2 odchylenia standardowe.",
+"dane_darmowe": "TradingView / Yahoo Finance / CoinGecko (darmowe dane OHLCV)",
+"priorytet": "wysoki"
+},
+{
+"pomysl": "Social Risk vs Volume Matrix: dwuwymiarowy wykres punktowy kategoryzujący kapitulacje na 'paniczne' (wysoki Social Risk) i 'apatyczne' (niski Social Risk).",
+"dane_darmowe": "Google Trends API (pytrends) + wolumen giełdowy",
+"priorytet": "sredni"
+}
+]
+},
 {
 "id": "oGzMA9J2Qr0",
 "title": "Bitcoin: The Bottoming Process",
 "date": "2026-12-17",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
 "url": "https://www.youtube.com/watch?v=oGzMA9J2Qr0",
 "thumb": "https://i.ytimg.com/vi/oGzMA9J2Qr0/hqdefault.jpg",
 "note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-17_oGzMA9J2Qr0.md",
@@ -81,6 +154,107 @@
 "pomysl": "Zintegrowany panel 'Historical Summary Risk' łączący wagowo 50% metryk cenowych, 30% metryk on-chain i 20% wskaźników sentymentu/społecznościowych.",
 "dane_darmowe": "Własne modele CycleMetric (kalkulacje wewnętrzne na bazie darmowych danych CoinGecko + Google Trends)",
 "priorytet": "wysoki"
+}
+]
+},
+{
+"id": "3dueKjG3bXo",
+"title": "Preparing for the Next Major Collapse - ITC Conference 2026",
+"date": "2026-12-16",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=3dueKjG3bXo",
+"thumb": "https://i.ytimg.com/vi/3dueKjG3bXo/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-16_3dueKjG3bXo.md",
+"teza": "Rynki finansowe znajdują się w końcowej fazie fali 5. wieloletniego supercyklu, gdzie sztuczna stymulacja monetarna i eksplozja długu doprowadzą w okolicach lat 2026–2031 do historycznego kryzysu wielkości Wielkiego Kryzysu z 1929 roku lub hiperinflacji Republiki Weimarskiej.",
+"nastawienie": "niedzwiedzi",
+"horyzont": "cykl / 2-5 lat (horyzont makro 2026-2031)",
+"streszczenie": "Podczas panelu dyskusyjnego na konferencji 'Investing through the cycles' prowadzonego przez Matta Crosby'ego, eksperci rynkowi Gareth Soloway oraz Alessio Rastani omawiają perspektywę nadchodzącego wielkiego załamania rynkowego. Gareth Soloway argumentuje, że obecne zawirowania rynkowe nie są jeszcze 'tym wielkim kryzysem', lecz jedynie wstrząsami wstępnymi (tremors) przed kulminacją 100-letniego supercyklu długu i płynności przypadającego na lata 2029–2031. Alessio Rastani wyjaśnia mechanikę rynkową opartą na socjonomice, psychologii tłumu oraz teorii fal Elliotta, dowodząc, że to nastroje społeczne wywołują ruchy cen, a wiadomości medialne są jedynie wtórnym efektem. Prezentuje sygnał sprzedaży wg Teorii Dowa, dywergencję na linii Advance-Decline oraz cykl Bennera, który sugeruje szczyt hossy w okolicach 2026/2027 roku, a następnie gwałtowny rynek niedźwiedzia ze zniesieniem S&P 500 do poziomów 3800–2200 pkt. Obaj panowie przestrzegają przed ślepą wiarą w interwencje Rezerwy Federalnej, zwracając uwagę na geometrycznie rosnące koszty obsługi długu USA i ryzyko kryzysu na wzór Republiki Weimarskiej lub stagflacji. W kwestii Bitcoina Rastani prognozuje, że przed osiągnięciem poziomu miliona dolarów BTC zachowa się jak aktywo typu 'risk-on' i może doświadczyć dotkliwego krachu do 10k–20k USD w fazie rynkowej kapitulacji. W ramach ochrony kapitału paneliści rekomendują dywersyfikację w twarde aktywa (złoto, fizyczne srebro, selektywny Bitcoin, gotówka bez długu) oraz budowanie realnej niezależności życiowej.",
+"punkty": [
+"Obecna sytuacja rynkowa to dopiero wstrząsy wstępne przed kulminacją 100-letniego cyklu długu w latach 2029–2031.",
+"Rynki poruszają się w oparciu o nastroje społeczne i psychologię tłumu; wiadomości medialne są wtórnym skutkiem, a nie przyczyną ruchów cen.",
+"Interwencje banków centralnych i rządu nie powstrzymują natychmiastowo paniki rynkowej, co udowodniły lata 2008 i 2020.",
+"Bańka sztucznej inteligencji (AI) powiela schemat manii technologicznych z 1929 r. (radio), 1989 r. (Japonia) i 2000 r. (dot-com).",
+"Teoria Dowa oraz linia Advance-Decline wysłały formalne sygnały ostrzegawcze przed zbliżającym się rynkiem niedźwiedzia.",
+"Zgodnie z Teorią Fal Elliotta, od 2009 roku znajdujemy się w fali 5., której szczyt przypada na lata 2026–2027.",
+"Docelowe poziomy spadków dla indeksu S&P 500 to 3800 pkt (dołek fali 4), a w scenariuszu kryzysowym 2600–2200 pkt.",
+"Bitcoin jest wciąż traktowany jako aktywo risk-on i w scenariuszu paniki płynnościowej może spaść do 10 000 – 20 000 USD przed rajdem na 1 000 000 USD.",
+"Strategia przetrwania opiera się na wyjściu z aktywów, które można dodrukować: akumulacji złota, fizycznego srebra, selektywnym BTC i redukcji zadłużenia do zera."
+],
+"wskazniki": [
+{
+"n": "Dow Theory Sell Signal",
+"o": "Aktywny sygnał sprzedaży wygenerowany po wybiciu wrześniowych dołków.",
+"i": "Wzrasta prawdopodobieństwo rynku niedźwiedzia do 60% i recesji do 30%.",
+"nowy": true
+},
+{
+"n": "Advance-Decline Line (Linia A/D)",
+"o": "Wyraźna negatywna dywergencja (niższy szczyt przy wyższym szczycie S&P 500).",
+"i": "Klasyczny sygnał ostrzegawczy zwiastujący wyczerpanie kapitału napędzającego hossę.",
+"nowy": false
+},
+{
+"n": "50-day Simple Moving Average (50 SMA) Stretch",
+"o": "Poniżej 10% odchylenia w dół.",
+"i": "Dopiero rozszerzenie dystansu powyżej 10% poniżej 50 SMA sygnalizuje kapitulację i stanowi potencjalny byczy sygnał kupna.",
+"nowy": true
+},
+{
+"n": "Benner Cycle Formula",
+"o": "Zbliżanie się do punktu zwrotnego B (High Prices / Time to Sell) wyznaczonego na 2026 r.",
+"i": "Nadchodzi punkt kulminacyjny hossy, po którym nastąpi wieloletnia bessa.",
+"nowy": true
+}
+],
+"scenariusze": [
+"Jeśli S&P 500 oraz Dow Jones przełamią wsparcie na poziomie 6300 pkt (dołki z marca) → Prawdopodobieństwo ustanowienia ostatecznego szczytu fali 5 i wejścia w megabessę wzrasta do 80%",
+"Jeśli Wystąpi krach płynnościowy typu 'risk-off' na rynkach tradycyjnych → Bitcoin doświadczy gwałtownego obsunięcia w kierunku 10 000 – 20 000 USD, zanim rozpocznie marsz ku wycenie 1 mln USD",
+"Jeśli Cena S&P 500 odchyli się o ponad 10% poniżej 50-dniowej średniej kroczącej (50 SMA) → Zostanie wygenerowany taktyczny sygnał kapitulacji rynkowej i lokalne dno do odbicia (buy signal)",
+"Jeśli Rząd USA powróci do masowego QE w odpowiedzi na recesję → Gospodarka wejdzie w scenariusz niszczącej stagflacji na wzór Weimaru zamiast czystej deflacji"
+],
+"sekcje": [
+{
+"sekcja": "Cykle",
+"co_wyjasnia": "Wyjaśnia nakładanie się 100-letniego megacyklu, Cyklu Bennera (prognozującego szczyt w 2026 r.) oraz 5-falowego cyklu Elliotta od 2009 r.",
+"sugestia": "Wdrożenie modułu 'Benner Cycle Overlay' oraz wizualizacji kanału 100-letniego log-channel dla głównych indeksów."
+},
+{
+"sekcja": "Ryzyko",
+"co_wyjasnia": "Tłumaczy mechanizm kapitulacji płynnościowej, w której korelacja wszystkich aktywów risk-on (w tym BTC) zmierza do 1.",
+"sugestia": "Stworzenie wskaźnika 'Liquidity Flush Risk Index' mierzącego prawdopodobieństwo wymuszonego delewarowania Bitcoina."
+},
+{
+"sekcja": "Makro",
+"co_wyjasnia": "Analizuje wpływ geometrycznego wzrostu odsetek od długu USA (Interest Snowball) na politykę monetarną i ryzyko stagflacji.",
+"sugestia": "Dodanie wykresu 'US Interest vs Tax Revenue' oraz wskaźnika rozbieżności rentowności obligacji względem rynku akcji."
+},
+{
+"sekcja": "Nastroje",
+"co_wyjasnia": "Dowodzi, że socjonomika i skrajne emocje (euforia/panika) wyprzedzają wydarzenia fundamentalne.",
+"sugestia": "Implementacja wskaźnika dywergencji nastrojów opartego na 'information for the classes' (analiza techniczna/struktura) vs 'masses' (sentyment w mediach)."
+}
+],
+"pomysly": [
+{
+"pomysl": "Interaktywny model Cyklu Bennera z naniesionymi punktami zwrotnymi dla Bitcoina i S&P 500",
+"dane_darmowe": "Historyczne dane Bennera (domena publiczna)",
+"priorytet": "sredni"
+},
+{
+"pomysl": "Detektor sygnałów sprzedaży Teorii Dowa (przełamanie dołków wtórnych na SPX i DJI)",
+"dane_darmowe": "Yahoo Finance API / Stooq",
+"priorytet": "wysoki"
+},
+{
+"pomysl": "Wskaźnik odchylenia '50 SMA Stretch' (>10%) dla wyznaczania stref kapitulacji",
+"dane_darmowe": "Darmowe feedy cenowe (Binance / Yahoo Finance)",
+"priorytet": "wysoki"
+},
+{
+"pomysl": "Pulpit 'Hard Money vs Fiat Debt' monitorujący relację złota, srebra i BTC do podaży M2 i długu USA",
+"dane_darmowe": "FRED API",
+"priorytet": "sredni"
 }
 ]
 }
