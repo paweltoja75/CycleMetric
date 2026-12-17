@@ -1387,3 +1387,9 @@ Strefa dna: ryzyko on-chain poniżej #|Bottom zone: on-chain risk below #
 Historycznie takie odczyty były blisko dołków cyklu.|Historically such readings were near cycle bottoms.
 Strefa dna|Bottom zone
 Pomysły z odcinka Cowena „The Bottoming Process”|Ideas from Cowen's episode “The Bottoming Process”
+Średnia:|Average:
+linia|line
+linia + pas|line + band
+pas dziś|band today
+Biała linia to średnia z zaznaczonych, zamkniętych lat (bez bieżącego roku, żeby było z czym go porównać). Liczymy ją na skali logarytmicznej, czyli rok +#% i rok −#% dają razem zero. Przerywany pas to średnia ± jedno odchylenie standardowe: w nim mieściła się mniej więcej co druga ścieżka. Potrzeba co najmniej dwóch zamkniętych lat.|The white line is the average of the selected, completed years (the current year is left out so you can compare it). It is computed on a log scale, so a +#% year and a −#% year average to zero. The dashed band is the average ± one standard deviation: roughly every other path stayed inside it. At least two completed years are needed.
+Rok do roku: średnia z zaznaczonych lat|Year over year: average of selected years

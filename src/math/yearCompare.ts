@@ -50,3 +50,40 @@ export function valueAtDay(s: YearStats, day: number): number | null {
   }
   return v;
 }
+
+export interface YearAverage {
+  /** średnia geometryczna mnożników wybranych lat, [dzień roku, mnożnik] */
+  mean: Point[];
+  /** pas średniego ruchu: średnia ± 1 odchylenie standardowe (w logarytmach) */
+  lo: Point[];
+  hi: Point[];
+  years: number[];
+}
+
+/**
+ * Średnia z wybranych lat dzień po dniu (na skali log, bo lata różnią się skalą ruchu) i pas ±1σ.
+ * Liczymy tylko dni, w których dane ma co najmniej `minYears` lat i co najmniej 60% wybranych lat.
+ */
+export function yearAverage(ys: YearStats[], minYears = 2): YearAverage | null {
+  if (ys.length < minYears) return null;
+  const mean: Point[] = [], lo: Point[] = [], hi: Point[] = [];
+  const idx = ys.map(() => 0);
+  const cur: Array<number | null> = ys.map(() => null);
+  // dzień liczymy, gdy dane ma co najmniej 60% lat (np. 31 grudnia w latach przestępnych nie szarpie średnią)
+  const need = Math.max(minYears, Math.ceil(ys.length * 0.6));
+  for (let d = 0; d <= 365; d++) {
+    const logs: number[] = [];
+    ys.forEach((y, i) => {
+      while (idx[i] < y.pts.length && y.pts[idx[i]][0] <= d) cur[i] = y.pts[idx[i]++][1];
+      const last = y.pts[y.pts.length - 1][0];
+      if (cur[i] != null && d >= y.firstDay && d <= last) logs.push(Math.log(cur[i]!));
+    });
+    if (logs.length < need) continue;
+    const m = logs.reduce((a, b) => a + b, 0) / logs.length;
+    const sd = Math.sqrt(logs.reduce((a, b) => a + (b - m) ** 2, 0) / logs.length);
+    mean.push([d, Math.exp(m)]);
+    lo.push([d, Math.exp(m - sd)]);
+    hi.push([d, Math.exp(m + sd)]);
+  }
+  return mean.length ? { mean, lo, hi, years: ys.map((y) => y.year) } : null;
+}
