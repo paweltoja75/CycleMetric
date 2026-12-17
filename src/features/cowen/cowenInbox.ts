@@ -92,6 +92,32 @@ function render(eps: Episode[], tab: Tab): string {
   return seg + `<div id="cwBody" style="margin-top:10px">${body}</div><p class="sm" style="margin-top:10px">Notatki robi AI, które ogląda cały film (obraz i dźwięk). Liczby z wykresów warto sprawdzić w odcinku.</p>`;
 }
 
+/** Okienko: jak założyć własny darmowy klucz Gemini (zostaje tylko na tym telefonie). */
+export function keyPopup(channel: string, after: () => void): void {
+  window.__CM_SHEET2__?.('Twój klucz Gemini', `<p>Aby AI oglądało i notowało odcinki kanału <b>${esc(channel)}</b>, potrzebny jest Twój własny, darmowy klucz Gemini od Google.</p>
+<ol class="cw-ul">
+<li>Otwórz <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> i zaloguj się kontem Google.</li>
+<li>Kliknij „Create API key”.</li>
+<li>Skopiuj kod (zaczyna się od „AIza”) i wklej go poniżej.</li>
+</ol>
+<div class="cw-act"><input class="fld" id="kpKey" type="password" autocomplete="off" placeholder="Wklej klucz" aria-label="Klucz Gemini"><button class="cw-b ok" id="kpSave">Zapisz</button></div>
+<p class="sm" id="kpMsg">Klucz zostaje tylko na tym telefonie i liczy się do Twojego darmowego limitu. Nikt inny go nie używa.</p>
+<div class="cw-act"><button class="cw-b" id="kpLater">Później</button></div>`);
+  const $ = (id: string) => document.getElementById(id);
+  $('kpLater')!.onclick = after;
+  $('kpSave')!.onclick = () => {
+    const k = ($('kpKey') as HTMLInputElement).value.trim(), msg = $('kpMsg')!;
+    if (!/^AIza[\w-]{30,}$/.test(k)) { msg.textContent = 'To nie wygląda na klucz Gemini (powinien zaczynać się od „AIza”).'; return; }
+    msg.textContent = 'Sprawdzam klucz…';
+    fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1', { headers: { 'x-goog-api-key': k } })
+      .then((r) => {
+        if (r.status === 400 || r.status === 401 || r.status === 403) throw new Error('bad');
+        setGeminiKey(k); after();
+      })
+      .catch((e: Error) => { msg.textContent = e.message === 'bad' ? 'Google nie przyjął tego klucza. Sprawdź, czy skopiowałeś cały.' : 'Brak połączenia. Spróbuj za chwilę.'; });
+  };
+}
+
 let curTab: Tab = 'odc';
 function open(): void {
   const show = (eps: Episode[], tab: Tab = curTab) => {
@@ -111,7 +137,9 @@ function open(): void {
       msg.textContent = 'Szukam kanału…';
       resolveChannel(inp.value).then((c) => {
         if (creators().some((x) => x.id === c.id)) { msg.textContent = 'Ten kanał już jest na liście.'; return; }
-        setCreators([...creators(), c]); reload();
+        setCreators([...creators(), c]);
+        // Kanał spoza automatu i brak klucza: okienko z instrukcją, bez klucza nie będzie analiz
+        if (!geminiKey() && !isAuto(c.id)) keyPopup(c.name, reload); else reload();
       }).catch((e: Error) => { msg.textContent = e.message || 'Nie udało się dodać kanału.'; });
     };
     const cw = $('cwCowen');
