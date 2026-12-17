@@ -9,7 +9,8 @@ import {
 } from './core/dataClient';
 import { buildLiveModel, type LiveModel } from './core/liveModel';
 import { syncWidgets } from './features/widgets/widgetSync';
-import { onPriceUpdate, onRiskUpdate } from './features/notify/notifyView';
+import { onChainRiskUpdate, onPriceUpdate, onRiskUpdate } from './features/notify/notifyView';
+import { chainRiskNow } from './core/chainRisk';
 import { initPrivacy } from './features/settings/privacy';
 import { APP_VERSION, showWhatsNewOnce } from './features/settings/changelogView';
 import { showOnboardingOnce } from './features/settings/onboardingView';
@@ -136,6 +137,7 @@ async function boot(): Promise<void> {
   const applyOnchain = (onchain: Awaited<ReturnType<typeof loadOnchain>>) => {
     if (!onchain) return;
     setData({ onchain });
+    void onChainRiskUpdate(chainRiskNow()?.total);
     const rp = onchain.series['realized-price'];
     const l = rp?.[rp.length - 1];
     if (l) window.__CM_APPLY__?.({ rpLive: l[1], rpDate: new Date(l[0]).toLocaleDateString('pl-PL') } as ShellModel, false);

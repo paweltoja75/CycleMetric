@@ -1,3 +1,4 @@
+import { chainRiskNow } from '../../core/chainRisk';
 import { getData } from '../../core/store';
 import { liquidityRisk, summaryRisk, bottomWatch, topWatch } from '../../math/compass';
 import { HALVINGS, nextHalvingEta, DAY } from '../../math/cycleStats';
@@ -79,11 +80,11 @@ function tiles(): Tile[] {
   const out: Tile[] = [];
   const fng = D.ext?.fng?.value ?? null;
   const z = lastV('mvrv-zscore');
-  const sum = summaryRisk(D.risk, z, fng).total;
+  const sum = summaryRisk(D.risk, z, fng, chainRiskNow()?.total).total;
   const liq = liquidityRisk(liqInput(), now).total;
   const kompas = { page: 'analiza', an: 'kompas' };
   out.push({ label: 'Strach/chciwość', value: fng == null ? '—' : String(fng), tag: fng == null ? 'brak' : fngLabelPl(fng), cls: fng == null ? '' : fngCls(fng), nav: { page: 'analiza', an: 'risk', rk: 1 } });
-  out.push({ label: 'Ryzyko łączne', value: sum == null ? '—' : fx(sum, 2), tag: 'cena+on-chain+F&G', cls: sum == null ? '' : rCls(sum), nav: kompas });
+  out.push({ label: 'Ryzyko łączne', value: sum == null ? '—' : fx(sum, 2), tag: 'cena 50 · on-chain 30 · F&G 20', cls: sum == null ? '' : rCls(sum), nav: kompas });
   out.push({ label: 'Płynność', value: liq == null ? '—' : fx(liq, 2), tag: liq == null ? 'brak' : liq < 0.5 ? 'sprzyja' : 'ciasno', cls: liq == null ? '' : rCls(liq), nav: kompas });
   out.push({ label: 'MVRV Z', value: z == null ? '—' : fx(z, 2), tag: z == null ? 'brak' : z < 0 ? 'pod kosztem' : z < 2 ? 'uczciwie' : z < 5 ? 'podwyższony' : 'szczytowo', cls: z == null ? '' : z < 2 ? 'ok' : z < 5 ? 'wa' : 'er', nav: { page: 'analiza', an: 'risk', rk: 2 } });
   const rp = lastV('realized-price');

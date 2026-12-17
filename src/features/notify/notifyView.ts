@@ -1,10 +1,11 @@
+import { bottomChange } from '../../math/riskTools';
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { KIND_META, type EventKind } from '../../data/macroSchedule';
 import { allEvents } from '../macro/events';
 import { dcaBand } from '../widgets/widgetSync';
 import { esc } from '../ui';
-import { DCA_ID, DEFAULT_NOTIFY, LEV_ID, LINE_ID0, crossedLevels, lineLevels, MACRO_ID0, ZONE_ID, ZONES, levChange, planDca, planMacro, zoneChange, type NotifySettings, type PlannedNote } from './notifyPlan';
+import { BOTTOM_ID, DCA_ID, DEFAULT_NOTIFY, LEV_ID, LINE_ID0, crossedLevels, lineLevels, MACRO_ID0, ZONE_ID, ZONES, levChange, planDca, planMacro, zoneChange, type NotifySettings, type PlannedNote } from './notifyPlan';
 
 /**
  * Powiadomienia lokalne (Capacitor Local Notifications). Planowane na telefonie, bez serwera:
@@ -100,6 +101,20 @@ export async function onLevUpdate(score: number | null): Promise<void> {
   if (ch.note && native() && getNotify().lev && (await allowed(false))) await LocalNotifications.schedule({ notifications: [toNative({ ...ch.note, id: LEV_ID })] });
 }
 
+/** Wołane po pobraniu danych on-chain: alert, gdy łączne ryzyko on-chain zejdzie pod 0,10 (strefa dna). */
+export async function onChainRiskUpdate(risk: number | null | undefined): Promise<void> {
+  if (risk == null) return;
+  const raw = localStorage.getItem('cm_ntf_bottom');
+  const ch = bottomChange(raw == null ? null : raw === '1', risk);
+  if (!ch) return;
+  localStorage.setItem('cm_ntf_bottom', ch.inZone ? '1' : '0');
+  if (!ch.enter || !getNotify().bottom) return;
+  const v = risk.toFixed(2).replace('.', ',');
+  window.__CM_TOAST__?.(`Ryzyko on-chain ${v}: strefa dna (poniżej 0,10)`);
+  if (native() && (await allowed(false)))
+    await LocalNotifications.schedule({ notifications: [toNative({ id: BOTTOM_ID, title: `Ryzyko on-chain ${v}: strefa dna`, body: 'Łączne ryzyko on-chain spadło poniżej 0,10. Historycznie takie odczyty były blisko dołków cyklu. To kontekst, nie gwarancja.', at: Date.now() + 2000 })] });
+}
+
 /** Wołane przy każdym odświeżeniu ceny BTC: czy cena przecięła linię poziomą z Chart Lab. */
 let lastPx: number | null = null;
 let lineSeq = 0;
@@ -142,6 +157,7 @@ export function mountNotify(el: HTMLElement): void {
       <div class="pills">${days}</div><div class="pills">${hours}</div>
       ${tog('zone', 'Zmiana strefy ryzyka', `Strefy: ${ZONES.join(', ')}. Sprawdzane przy każdym odświeżeniu danych w aplikacji.`)}
       ${tog('lines', 'Cena przy Twoich liniach', 'Gdy BTC przetnie linię poziomą narysowaną w Chart Lab na BTC/USD. Sprawdzane przy każdym odświeżeniu ceny, gdy aplikacja jest otwarta.')}
+      ${tog('bottom', 'Strefa dna on-chain', 'Gdy łączne ryzyko on-chain (MVRV Z, MVRV, NUPL, Puell, koszt STH) spadnie poniżej 0,10. Sprawdzane po pobraniu danych on-chain, raz na kilka godzin.')}
       ${tog('lev', 'Przegrzana dźwignia', 'Gdy napięcie dźwigni z rynku terminowego przekroczy 70/100 (finansowanie, otwarte pozycje, long/short).')}
       <button class="sbtn" data-ntest style="margin-top:8px">Zapisz i zaplanuj</button>
       <p class="sm" data-nst>${esc(status)}</p></div>`;

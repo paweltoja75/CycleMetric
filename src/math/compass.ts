@@ -1,3 +1,4 @@
+import { weightedSummary } from './riskTools';
 import { valueAt, type Point } from './stats';
 
 /**
@@ -91,17 +92,18 @@ export function liquidityRisk(inp: LiquidityInput, now = Date.now()): { total: n
 export const mvrvRisk = (z: number): number => clamp01((z + 0.5) / 7.5);
 
 /**
- * Ryzyko łączne: średnia ryzyka ceny (model w aplikacji), on-chain (MVRV Z) i nastrojów (Fear & Greed).
- * Brakujący składnik jest pomijany, potrzeba co najmniej dwóch.
+ * Ryzyko łączne (od 17.12.2026 wagi 50/30/20, jak „Historical Summary Risk” z sugestii odcinka Cowena):
+ * 50% ryzyko ceny (model w aplikacji), 30% ryzyko on-chain (pięć wskaźników; bez nich MVRV Z),
+ * 20% nastroje (Fear & Greed). Brakujący składnik pomijamy i przeskalowujemy wagi, potrzeba co najmniej dwóch.
  */
-export function summaryRisk(price?: number | null, mvrvZ?: number | null, fng?: number | null): { total: number | null; parts: RiskPart[] } {
+export function summaryRisk(price?: number | null, mvrvZ?: number | null, fng?: number | null, chainRisk?: number | null): { total: number | null; parts: RiskPart[] } {
+  const chain = chainRisk != null ? clamp01(chainRisk) : mvrvZ == null ? null : mvrvRisk(mvrvZ);
   const parts: RiskPart[] = [
-    { id: 'price', name: 'Ryzyko ceny', risk: price == null ? null : clamp01(price), value: price == null ? '—' : f(price), note: 'Położenie ceny w modelu potęgowym, czas i zmienność.' },
-    { id: 'chain', name: 'Ryzyko on-chain (MVRV Z)', risk: mvrvZ == null ? null : mvrvRisk(mvrvZ), value: mvrvZ == null ? '—' : f(mvrvZ), note: 'Jak daleko wycena odjechała od średniego kosztu monet.' },
-    { id: 'social', name: 'Ryzyko nastrojów (F&G)', risk: fng == null ? null : clamp01(fng / 100), value: fng == null ? '—' : String(Math.round(fng)), note: 'Strach = niskie ryzyko, chciwość = wysokie.' },
+    { id: 'price', name: 'Ryzyko ceny · 50%', risk: price == null ? null : clamp01(price), value: price == null ? '—' : f(price), note: 'Położenie ceny w modelu ryzyka: czas, średnia i zmienność.' },
+    { id: 'chain', name: chainRisk != null ? 'Ryzyko on-chain · 30%' : 'Ryzyko on-chain (MVRV Z) · 30%', risk: chain, value: chainRisk != null ? f(chainRisk) : mvrvZ == null ? '—' : f(mvrvZ), note: chainRisk != null ? 'MVRV Z, MVRV, NUPL, Puell i koszt STH przeliczone na 0–1.' : 'Jak daleko wycena odjechała od średniego kosztu monet.' },
+    { id: 'social', name: 'Ryzyko nastrojów (F&G) · 20%', risk: fng == null ? null : clamp01(fng / 100), value: fng == null ? '—' : String(Math.round(fng)), note: 'Strach = niskie ryzyko, chciwość = wysokie.' },
   ];
-  const ok = parts.map((p) => p.risk).filter((v): v is number => v != null);
-  return { total: ok.length >= 2 ? ok.reduce((a, b) => a + b, 0) / ok.length : null, parts };
+  return { total: weightedSummary(parts[0].risk, parts[1].risk, parts[2].risk), parts };
 }
 
 /** Ile ostatnich zamkniętych tygodni z rzędu zamknęło się nad SMA z `n` tygodni (ujemne = pod). */

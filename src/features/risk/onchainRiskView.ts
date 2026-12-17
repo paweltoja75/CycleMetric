@@ -1,24 +1,21 @@
 import { getData } from '../../core/store';
-import { COMPONENTS, divide, onchainRisk } from '../../math/onchainRisk';
-import type { Point } from '../../math/stats';
+import { COMPONENTS } from '../../math/onchainRisk';
+import { chainRiskNow, OCR_WKEY as WKEY, ocrWeights as weights } from '../../core/chainRisk';
+import { BOTTOM_LINE, bottomSignals } from '../../math/riskTools';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { esc, fx, live, usd } from '../ui';
 import { riskColor } from './riskChartView';
 
-const WKEY = 'cm_ocr_w';
-function weights(): Record<string, number> {
-  try { return JSON.parse(localStorage.getItem(WKEY) || '{}'); } catch { return {}; }
-}
 
 /** Ryzyko on-chain 0–1 z pięciu wskaźników (wzorowane na „On-Chain Metrics Historical Risk” ITC). */
 export function mountOnchainRisk(el: HTMLElement): void {
   el.innerHTML = `<div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Ryzyko on-chain</h2><span class="chip" data-or-v>…</span></div>
-  <div data-or-ch style="padding:0 4px"></div><div class="sm" data-or-ro style="padding:4px 12px"></div>
+  <div class="sm" data-or-alert style="padding:2px 12px"></div><div data-or-ch style="padding:0 4px"></div><div class="sm" data-or-ro style="padding:4px 12px"></div>
   <div data-or-list style="padding:0 12px"></div>
   <details style="padding:0 12px"><summary class="sm">Jak to liczymy</summary><p class="sm">Każdy wskaźnik przeliczamy na skalę 0–1 według jego zakresu w całej historii BTC (dolny próg to okolice dołków bessy, górny okolice szczytów cykli). Wynik to średnia z zaznaczonych wskaźników, dotknięcie wiersza włącza go lub wyłącza. Podobny zestaw ma płatna karta „On-Chain Metrics Historical Risk” w Into the Cryptoverse; tamte progi są zamknięte, nasze są jawne. Dane z BGeometrics (ostatnie 4 lata), odświeżane raz dziennie.</p></details></div>`;
   const chart = new MultiChart(el.querySelector<HTMLElement>('[data-or-ch]')!, [], {
     height: 220, xMode: 'time', fixedL: [0, 1], logR: true, fmtL: (v) => fx(v, 2), fmtR: (v) => usd(v),
-    hlinesL: [0.2, 0.5, 0.8].map((y) => ({ y })), readout: el.querySelector<HTMLElement>('[data-or-ro]'),
+    hlinesL: [{ y: BOTTOM_LINE, color: '#22c55e' }, ...[0.2, 0.5, 0.8].map((y) => ({ y }))], readout: el.querySelector<HTMLElement>('[data-or-ro]'),
   });
   let key = '';
   const draw = (): void => {
@@ -26,10 +23,12 @@ export function mountOnchainRisk(el: HTMLElement): void {
     const s = D.onchain?.series ?? {};
     const list = el.querySelector<HTMLElement>('[data-or-list]')!;
     if (!s['mvrv-zscore']) { list.innerHTML = '<p class="sm">Czekam na dane on-chain (BGeometrics)…</p>'; return; }
-    const rp = s['realized-price'] ?? [], sth = s['sth-realized-price'] ?? [];
-    const all: Record<string, Point[]> = { ...s, mvrv: divide(D.closes, rp), 'sth-mvrv': divide(D.closes, sth) };
     const w = weights();
-    const r = onchainRisk(all, w);
+    const r = chainRiskNow()!;
+    const sig = bottomSignals(r.series);
+    el.querySelector<HTMLElement>('[data-or-alert]')!.innerHTML = r.total != null && r.total < BOTTOM_LINE
+      ? `<span class="chip ok">Strefa dna: ryzyko on-chain poniżej ${fx(BOTTOM_LINE, 2)}</span> Historycznie takie odczyty były blisko dołków cyklu.`
+      : `Zielona linia ${fx(BOTTOM_LINE, 2)} = strefa dna${sig.length ? `, zielone kropki to dni pod nią (ostatnio ${new Date(sig[sig.length - 1][0]).toLocaleDateString('pl-PL')})` : ''}. Alert przychodzi, gdy ryzyko zejdzie pod tę linię.`;
     el.querySelector<HTMLElement>('[data-or-v]')!.textContent = r.total == null ? '—' : `teraz ${fx(r.total, 2)}`;
     const k = `${r.series.length}|${r.total}`;
     if (k !== key) {
@@ -38,6 +37,7 @@ export function mountOnchainRisk(el: HTMLElement): void {
       chart.setSeries([
         { name: 'BTC', color: '#94a3b8', pts: D.closes.filter(([t]) => t >= from), axis: 'R', fmt: (v) => usd(v) },
         { name: 'Ryzyko on-chain', color: '#f2f5fa', pts: r.series, axis: 'L', width: 1.5, fmt: (v) => fx(v, 2), colors: r.series.map(([, v]) => riskColor(v)) },
+        ...(sig.length ? [{ name: 'Strefa dna', color: '#22c55e', pts: sig, axis: 'L' as const, fmt: (v: number) => fx(v, 2), colors: sig.map(() => '#22c55e') }] : []),
       ]);
     }
     list.innerHTML = r.parts.map((p) => {

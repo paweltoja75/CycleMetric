@@ -50,6 +50,9 @@ import { mountStress } from './macro/stressView';
 import { mountCommodities } from './macro/commoditiesView';
 import { findAndFlash, mountSearch, mountSearchButton } from './search/searchView';
 import type { NavTarget } from './search/searchIndex';
+import { mountSummaryHist } from './risk/summaryHistView';
+import { mountRiskDca } from './risk/riskDcaView';
+import { mountMidterm } from './cycles/midtermView';
 import { mountCowenButton } from './cowen/cowenInbox';
 
 const REGISTRY: Record<string, (el: HTMLElement) => void> = {
@@ -104,6 +107,9 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   cycleclock: mountCycleClock,
   stress: mountStress,
   commodities: mountCommodities,
+  sumhist: mountSummaryHist,
+  riskdca: mountRiskDca,
+  midterm: mountMidterm,
 };
 
 export function mountFeatures(root: ParentNode = document): void {
