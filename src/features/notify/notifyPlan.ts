@@ -18,6 +18,8 @@ export interface NotifySettings {
   lev: boolean;
   /** Cena BTC przecina linię poziomą z Chart Lab (BTC/USD). */
   lines: boolean;
+  /** Ryzyko on-chain schodzi poniżej 0,10 (strefa dna). */
+  bottom: boolean;
 }
 
 export const DEFAULT_NOTIFY: NotifySettings = {
@@ -30,6 +32,7 @@ export const DEFAULT_NOTIFY: NotifySettings = {
   zone: true,
   lev: true,
   lines: true,
+  bottom: true,
 };
 
 export interface PlannedNote {
@@ -45,6 +48,7 @@ export const DCA_ID = 2000;
 export const ZONE_ID = 3000;
 export const LEV_ID = 4000;
 export const LINE_ID0 = 5000;
+export const BOTTOM_ID = 6000;
 
 export interface EventLite { kind: EventKind; t: number; title: string; short: string }
 

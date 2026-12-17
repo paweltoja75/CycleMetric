@@ -1,6 +1,7 @@
 import { getData, setData } from '../../core/store';
 import { activeRisk, riskModel, riskSmooth, setRiskModel } from '../../core/riskSelect';
-import { priceAtRisk, RISK_MODELS, type RiskModel } from '../../math/cowenRisk';
+import { riskSteps } from '../../math/riskTools';
+import { priceAtRisk, RISK_MODELS, type CowenRisk, type RiskModel } from '../../math/cowenRisk';
 import { valueAt, type Point } from '../../math/stats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { DAY, esc, fx, live, usd } from '../ui';
@@ -56,8 +57,7 @@ export function mountRiskChart(el: HTMLElement): void {
     }
     const cw = ar.cowen;
     el.querySelector<HTMLElement>('[data-rc-lv]')!.innerHTML = cw && m === 'cowen'
-      ? `<div class="sm" style="margin:8px 0 4px"><b>Cena BTC przy poziomach ryzyka dziś</b> (przesuwa się z czasem, bo rośnie średnia i mnożnik czasu)</div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">${[0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9].map((r) => `<div style="border:1px solid var(--b);border-left:4px solid ${riskColor(r)};border-radius:10px;padding:6px 8px"><span class="sm">${fx(r, 1)}</span><br><b style="font-size:13px">${usd(priceAtRisk(r, cw))}</b></div>`).join('')}</div>`
+      ? keyRisksHtml(cw, ar.last, D.price ?? D.closes.at(-1)?.[1] ?? 0)
       : '<p class="sm" style="margin-top:8px">Tabela cen dla poziomów ryzyka jest dostępna w modelu „Cowen”.</p>';
     el.querySelectorAll<HTMLButtonElement>('[data-rcm]').forEach((b) => (b.onclick = () => apply(b.dataset.rcm as RiskModel, riskSmooth())));
     el.querySelectorAll<HTMLButtonElement>('[data-rcs]').forEach((b) => (b.onclick = () => apply(riskModel(), Number(b.dataset.rcs))));
@@ -80,4 +80,19 @@ export function mountRiskChart(el: HTMLElement): void {
     draw();
   };
   live(el, draw);
+}
+
+/** Tabela „Key Risks”: cena BTC dla każdego poziomu ryzyka co 0,05 przy dzisiejszej średniej i mnożniku czasu. */
+function keyRisksHtml(cw: CowenRisk, now: number, price: number): string {
+  const steps = riskSteps(0.05);
+  const cur = Math.round(now * 20) / 20;
+  const row = (r: number): string => {
+    const p = priceAtRisk(r, cw);
+    const d = price > 0 ? (p / price - 1) * 100 : null;
+    const here = Math.abs(r - cur) < 0.001;
+    return `<tr style="${here ? 'background:rgba(255,255,255,.06);font-weight:700' : ''}"><td style="padding:5px 6px;border-left:4px solid ${riskColor(r)}">${fx(r, 2)}${here ? ' · teraz' : ''}</td><td style="text-align:right;padding:5px 6px">${usd(p)}</td><td class="sm" style="text-align:right;padding:5px 6px">${d == null ? '—' : (d >= 0 ? '+' : '') + fx(d, 1) + '%'}</td></tr>`;
+  };
+  return `<div class="sm" style="margin:8px 0 4px"><b>Kluczowe poziomy ryzyka</b> · cena BTC dla ryzyka co 0,05 dziś (teraz ${fx(now, 3)}). Poziomy przesuwają się z czasem, bo rośnie średnia i mnożnik czasu.</div>
+  <table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr class="sm"><th style="text-align:left;padding:4px 6px">Ryzyko</th><th style="text-align:right;padding:4px 6px">Cena BTC</th><th style="text-align:right;padding:4px 6px">od ceny teraz</th></tr></thead>
+  <tbody>${steps.slice().reverse().map(row).join('')}</tbody></table>`;
 }

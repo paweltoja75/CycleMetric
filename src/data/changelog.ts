@@ -7,6 +7,17 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '17.12.2026',
+    title: 'Pomysły z odcinka Cowena „The Bottoming Process”',
+    items: [
+      'Ryzyko → Kluczowe poziomy ryzyka: tabela cen BTC dla ryzyka co 0,05 z odległością od ceny teraz (model Cowen).',
+      'Ryzyko → Ryzyko łączne w czasie: wykres historii. Ryzyko łączne liczymy teraz z wagami 50% cena, 30% on-chain (pięć wskaźników), 20% nastroje, także na Starcie i w Kompasie.',
+      'Ryzyko → DCA ważone ryzykiem: większa transza poniżej 0,30 / 0,25 / 0,20 i porównanie ze zwykłym DCA na historii.',
+      'On-chain → Ryzyko on-chain: zielona linia strefy dna 0,10, kropki w dniach pod nią i powiadomienie, gdy ryzyko tam zejdzie (Ustawienia powiadomień → Strefa dna on-chain).',
+      'Makro → Gdzie jesteśmy → Zakupy pod koniec roku midterm: jak wypadało kupowanie w paź–gru (albo w grudniu) lat 2014, 2018, 2022 i 2026.',
+    ],
+  },
+  {
+    date: '17.12.2026',
     title: 'Wiadomości: odcinki twórców z YouTube',
     items: [
       'Nowa ikonka wiadomości na górnym pasku. Nowe odcinki Benjamina Cowena z miniaturką (stuknij, aby obejrzeć na YouTube), podsumowaniem, analizą wskaźników i scenariuszy.',

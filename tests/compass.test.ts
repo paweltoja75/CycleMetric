@@ -16,7 +16,8 @@ describe('compass', () => {
 
   it('summaryRisk needs two parts and averages', () => {
     expect(summaryRisk(0.2, null, null).total).toBeNull();
-    expect(summaryRisk(0.2, null, 40).total).toBeCloseTo(0.3, 5);
+    expect(summaryRisk(0.2, null, 40).total).toBeCloseTo((0.2 * 0.5 + 0.4 * 0.2) / 0.7, 5);
+    expect(summaryRisk(0.2, null, 40, 0.1).total).toBeCloseTo(0.2 * 0.5 + 0.1 * 0.3 + 0.4 * 0.2, 5);
     expect(mvrvRisk(-1)).toBe(0);
     expect(mvrvRisk(7)).toBe(1);
   });

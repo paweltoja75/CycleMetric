@@ -1347,3 +1347,43 @@ Wpisz @nazwę kanału, link do kanału albo link do filmu.|Type the channel @han
 Nie znalazłem kanału o tym ID.|No channel found with this ID.
 YouTube zasłania kanał stroną zgody. Wklej link do dowolnego filmu z tego kanału albo ID kanału (UC…).|YouTube hides the channel behind a consent page. Paste a link to any video from this channel or the channel ID (UC…).
 Nie znalazłem tego kanału. Spróbuj @nazwy z adresu kanału albo wklej link do jego filmu.|Channel not found. Try the @handle from the channel address or paste a link to one of its videos.
+Ryzyko łączne w czasie|Summary risk over time
+#% cena · #% on-chain · #% nastroje (F&G)|#% price · #% on-chain · #% sentiment (F&G)
+czekam na dane|waiting for data
+cena #· on-chain #· F&G #|price #· on-chain #· F&G #
+Ryzyko ceny · #%|Price risk · #%
+Ryzyko on-chain · #%|On-chain risk · #%
+Ryzyko on-chain (MVRV Z) · #%|On-chain risk (MVRV Z) · #%
+Ryzyko nastrojów (F&G) · #%|Sentiment risk (F&G) · #%
+Położenie ceny w modelu ryzyka: czas, średnia i zmienność.|Where price sits in the risk model: time, average and volatility.
+MVRV Z, MVRV, NUPL, Puell i koszt STH przeliczone na #–#|MVRV Z, MVRV, NUPL, Puell and STH cost mapped to #–#
+DCA ważone ryzykiem|Risk-weighted DCA
+Stała kwota co tydzień, a gdy ryzyko jest niskie, większa transza. Progi z odcinka Cowena „The Bottoming Process”.|A fixed weekly amount, and a bigger tranche when risk is low. Thresholds from Cowen's episode “The Bottoming Process”.
+Kwota bazowa na tydzień (USD)|Base amount per week (USD)
+Nie kupuj od:|Don't buy from:
+nigdy|never
+wyżej → #×|higher → #×
+Zwykłe DCA|Plain DCA
+Ważone ryzykiem|Risk-weighted
+nie kupuj|don't buy
+Za mało danych w tym okresie.|Not enough data in this period.
+Zakupy pod koniec roku midterm|Buying at the end of a midterm year
+Cowen: sprzedaż w grudniu roku midterm historycznie była złym pomysłem na dłuższą metę. Tu widać, co dawało kupowanie w tym czasie.|Cowen: selling in December of a midterm year has historically been a bad long-term idea. Here you can see what buying at that time gave.
+paź–gru|Oct–Dec
+tylko grudzień|December only
+Rok|Year
+Śr. cena|Avg price
+po #r.|after #y
+po #l.|after #y
+szczyt|peak
+najgłębiej|deepest
+trwa|ongoing
+Kluczowe poziomy ryzyka|Key risk levels
+Cena BTC|BTC price
+od ceny teraz|vs price now
+Strefa dna on-chain|On-chain bottom zone
+Gdy łączne ryzyko on-chain (MVRV Z, MVRV, NUPL, Puell, koszt STH) spadnie poniżej #Sprawdzane po pobraniu danych on-chain, raz na kilka godzin.|When combined on-chain risk (MVRV Z, MVRV, NUPL, Puell, STH cost) drops below #Checked after on-chain data loads, every few hours.
+Strefa dna: ryzyko on-chain poniżej #|Bottom zone: on-chain risk below #
+Historycznie takie odczyty były blisko dołków cyklu.|Historically such readings were near cycle bottoms.
+Strefa dna|Bottom zone
+Pomysły z odcinka Cowena „The Bottoming Process”|Ideas from Cowen's episode “The Bottoming Process”

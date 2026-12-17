@@ -9,7 +9,7 @@ import { DAY, esc, fx, usd } from '../ui';
 const KEY = 'cm_fng_v1';
 const TTL = 3 * 3600 * 1000;
 
-async function loadFng(): Promise<{ at: number; pts: Point[] }> {
+export async function loadFng(): Promise<{ at: number; pts: Point[] }> {
   try {
     const raw = localStorage.getItem(KEY);
     const c = raw ? (JSON.parse(raw) as { at: number; pts: Point[] }) : null;
