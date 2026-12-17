@@ -40,8 +40,14 @@ def pick_models(key):
         raw = json.loads(http("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": key}, timeout=30))
         names = [m["name"].split("/")[-1] for m in raw.get("models", []) if "generateContent" in m.get("supportedGenerationMethods", [])]
         ranked = sorted((n for n in names if model_rank(n)), key=model_rank)
-        if ranked:
-            return env + ranked[:4]
+        # różne rodzaje, nie 4 wersje tego samego: gdy flash jest przeciążony, pro/lite często działają
+        pick = []
+        for kind in (0, 0, 1, 2):
+            n = next((x for x in ranked if model_rank(x)[1] == kind and x not in pick), None)
+            if n:
+                pick.append(n)
+        if pick:
+            return env + pick
     except Exception as e:
         print("Lista modeli niedostępna:", e, file=sys.stderr)
     return env + FALLBACK_MODELS
@@ -120,11 +126,16 @@ def gemini(video_url, key, models):
                 return data
             except urllib.error.HTTPError as e:
                 last = f"{model}: HTTP {e.code} {e.read()[:300]!r}"
+                print("  próba", attempt + 1, last[:200], file=sys.stderr)
                 if e.code in (429, 500, 503):
                     time.sleep(30 * (attempt + 1)); continue
                 break  # 400/403/404 -> następny model
             except (KeyError, ValueError, IndexError) as e:
-                last = f"{model}: zła odpowiedź {e}"; break
+                last = f"{model}: zła odpowiedź {e}"
+                print("  ", last[:200], file=sys.stderr); break
+            except (TimeoutError, OSError) as e:
+                last = f"{model}: brak odpowiedzi {e}"
+                print("  ", last[:200], file=sys.stderr); break
     raise RuntimeError(last)
 
 
