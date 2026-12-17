@@ -4,7 +4,7 @@
  */
 import { cachedCowen, decide, decisions, issueUrl, loadCowen, markSeen, suggKey, suggestionsBySection, unseenCount, type Episode } from '../../core/cowenFeed';
 import { esc } from '../ui';
-import { COWEN_ID, MAX_CREATORS, MAX_PER_DAY, phoneBudget, creatorMode, creators, geminiKey, resolveChannel, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
+import { COWEN_ID, MAX_CREATORS, MAX_PER_DAY, phoneBudget, creatorMode, creators, geminiKey, unlockAuthor, resolveChannel, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
 import { analyzePending, AUTO_EDIT_URL, autoChannelIssue, isAuto } from '../../core/cowenFeed';
 
 const ICON = '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
@@ -81,7 +81,9 @@ ${list.some((c) => c.id === COWEN_ID) ? '' : '<div class="cw-act"><button class=
 <p class="sm">Załóż go na aistudio.google.com/apikey. Zostaje tylko na tym telefonie. Bez klucza zobaczysz nowe odcinki, ale bez analizy.</p>
 <div class="cw-act"><input class="fld" id="cwKey" type="password" autocomplete="off" placeholder="${geminiKey() ? 'Klucz zapisany' : 'Wklej klucz'}" style="flex:1;min-height:44px" aria-label="Klucz Gemini"><button class="cw-b ok" id="cwKeyB">Zapisz</button>${geminiKey() ? '<button class="cw-b" id="cwKeyX">Usuń klucz</button>' : ''}</div>
 ${creatorMode() ? `<p class="sm" style="margin-top:8px">„Do automatu” otwiera gotowe zgłoszenie na GitHubie. Kliknij tam „Create”, a od następnej godziny bot ogląda każdy nowy odcinek tego kanału (Twój klucz, do 12 analiz na dobę, zmiana widoczna w aplikacji po ok. 30 min). <a href="${AUTO_EDIT_URL}" target="_blank" rel="noopener">Edytuj listę automatu na GitHubie →</a></p>` : ''}
-<label class="row" style="min-height:48px;margin-top:8px"><span>Tryb autora aplikacji<br><span class="sm">Akceptuj otwiera zgłoszenie na GitHubie CycleMetric. Tylko dla autora aplikacji.</span></span><input type="checkbox" id="cwDev" ${creatorMode() ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--p)"></label>`;
+${creatorMode()
+  ? '<div class="row" style="min-height:48px;margin-top:8px"><span>Tryb autora aplikacji: włączony</span><button class="cw-b" id="cwDevOff">Wyłącz</button></div>'
+  : '<details style="margin-top:8px"><summary class="sm">Jestem autorem aplikacji</summary><div class="cw-act"><input class="fld" id="cwCode" autocomplete="off" placeholder="Kod autora" aria-label="Kod autora"><button class="cw-b ok" id="cwCodeB">Odblokuj</button></div><p class="sm" id="cwCodeMsg"></p></details>'}`;
 }
 
 function render(eps: Episode[], tab: Tab): string {
@@ -148,8 +150,12 @@ function open(): void {
     if (kb) kb.onclick = () => { const v = ($('cwKey') as HTMLInputElement).value; if (v.trim()) { setGeminiKey(v); show(eps, 'tw'); } };
     const kx = $('cwKeyX');
     if (kx) kx.onclick = () => { setGeminiKey(''); show(eps, 'tw'); };
-    const dev = $('cwDev') as HTMLInputElement | null;
-    if (dev) dev.onchange = () => setCreatorMode(dev.checked);
+    const off = $('cwDevOff');
+    if (off) off.onclick = () => { setCreatorMode(false); show(eps, 'tw'); };
+    const cb = $('cwCodeB');
+    if (cb) cb.onclick = () => unlockAuthor(($('cwCode') as HTMLInputElement).value).then((ok) => {
+      if (ok) show(eps, 'tw'); else $('cwCodeMsg')!.textContent = 'Nieprawidłowy kod.';
+    });
   };
   const c = cachedCowen();
   show(c?.episodes ?? []);

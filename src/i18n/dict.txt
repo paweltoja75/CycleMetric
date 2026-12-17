@@ -1335,3 +1335,9 @@ Klucz zostaje tylko na tym telefonie i liczy się do Twojego darmowego limitu. N
 To nie wygląda na klucz Gemini (powinien zaczynać się od „AIza”).|This does not look like a Gemini key (it should start with "AIza").
 Google nie przyjął tego klucza. Sprawdź, czy skopiowałeś cały.|Google rejected this key. Check that you copied all of it.
 Brak połączenia. Spróbuj za chwilę.|No connection. Try again in a moment.
+Jestem autorem aplikacji|I am the app's author
+Kod autora|Author code
+Odblokuj|Unlock
+Nieprawidłowy kod.|Wrong code.
+Tryb autora aplikacji: włączony|App author mode: on
+Wyłącz|Turn off

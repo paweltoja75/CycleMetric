@@ -45,3 +45,14 @@ describe('limit dopasowuje się sam', () => {
     expect(learnedCap().max).toBe(1);
   });
 });
+
+describe('kod autora', () => {
+  it('zły kod nie odblokowuje, skrót liczy się poprawnie', async () => {
+    const mem: Record<string, string> = {};
+    (globalThis as unknown as { localStorage: Storage }).localStorage = { getItem: (k: string) => mem[k] ?? null, setItem: (k: string, v: string) => { mem[k] = v; } } as Storage;
+    const { unlockAuthor, creatorMode, sha256hex } = await import('./creators');
+    expect(await sha256hex('abc')).toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+    expect(await unlockAuthor('ZLY-KOD')).toBe(false);
+    expect(creatorMode()).toBe(false);
+  });
+});

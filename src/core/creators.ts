@@ -32,6 +32,21 @@ export function setGeminiKey(k: string): void { ls.set(GKEY, k.trim()); }
 /** Tryb twórcy aplikacji: przycisk Akceptuj otwiera zgłoszenie na GitHubie repozytorium CycleMetric. */
 export function creatorMode(): boolean { return ls.get(CREATOR_MODE, false); }
 export function setCreatorMode(on: boolean): void { ls.set(CREATOR_MODE, on); }
+/**
+ * Kod autora: w aplikacji jest tylko skrót SHA-256 kodu, nie sam kod.
+ * Prawdziwą ochroną jest GitHub: zmiany automatu przyjmuje tylko konto właściciela repo,
+ * więc kod odblokowuje jedynie przyciski, które otwierają zgłoszenia.
+ */
+const AUTHOR_HASH = '6cad5ae2de1de9c88023bf42f2fadbafd5c4e49c1e6c18ed7d0c400d9e72a670';
+export async function sha256hex(t: string): Promise<string> {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+}
+export async function unlockAuthor(code: string): Promise<boolean> {
+  const ok = (await sha256hex(code.trim().toUpperCase())) === AUTHOR_HASH;
+  if (ok) setCreatorMode(true);
+  return ok;
+}
 
 /** Z „@nazwa”, linku do kanału albo ID „UC…” robi adres do sprawdzenia. */
 export function parseChannelInput(s: string): { id?: string; handle?: string } | null {
