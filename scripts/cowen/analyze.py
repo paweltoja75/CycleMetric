@@ -21,8 +21,30 @@ CHANNEL_ID = "UCRvqjQPSeaWn-uEx-w0XOIg"  # @benjaminjcowen
 REPO_BLOB = "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/"
 FEED_MAX = 40
 UA = {"User-Agent": "Mozilla/5.0 (CycleMetric cowen-watcher)"}
-MODELS = [m for m in [os.environ.get("GEMINI_MODEL")] if m] + [
-    "gemini-2.5-pro", "gemini-2.5-flash"]
+FALLBACK_MODELS = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3-flash", "gemini-2.5-flash"]
+
+
+def model_rank(name):
+    """Kolejność: najnowsza wersja; przy tej samej flash > pro > flash-lite (flash ma darmowy limit i dobrze ogląda wideo)."""
+    m = re.match(r"gemini-(\d+(?:\.\d+)?)-(flash-lite|flash|pro)(?:-(.+))?$", name)
+    if not m or (m.group(3) and not m.group(3).startswith("preview")):
+        return None
+    kind = {"flash": 0, "pro": 1, "flash-lite": 2}[m.group(2)]
+    return (-float(m.group(1)), kind, 1 if m.group(3) else 0)
+
+
+def pick_models(key):
+    """Google co jakiś czas wyłącza stare modele, więc pytamy API, które są dostępne."""
+    env = [m for m in [os.environ.get("GEMINI_MODEL")] if m]
+    try:
+        raw = json.loads(http("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": key}, timeout=30))
+        names = [m["name"].split("/")[-1] for m in raw.get("models", []) if "generateContent" in m.get("supportedGenerationMethods", [])]
+        ranked = sorted((n for n in names if model_rank(n)), key=model_rank)
+        if ranked:
+            return env + ranked[:4]
+    except Exception as e:
+        print("Lista modeli niedostępna:", e, file=sys.stderr)
+    return env + FALLBACK_MODELS
 
 PROMPT = """Jesteś analitykiem pracującym dla aplikacji CycleMetric (cykle Bitcoina,
 ryzyko, makro). Obejrzyj CAŁY film (obraz i dźwięk) Benjamina Cowena.
@@ -80,12 +102,12 @@ def feed(cid):
     return out
 
 
-def gemini(video_url, key):
+def gemini(video_url, key, models):
     body = {"contents": [{"parts": [{"file_data": {"file_uri": video_url}}, {"text": PROMPT}]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2,
                                  "maxOutputTokens": 65536}}
     last = None
-    for model in MODELS:
+    for model in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         for attempt in range(3):
             try:
@@ -223,8 +245,8 @@ def rebuild_aggregates():
         "zbiór wskaźników w [WSKAZNIKI.md](WSKAZNIKI.md), surowe dane w `odcinki/*.json`.\n\n" + "\n".join(lines))
 
 
-def process(v, key):
-    d = gemini(v["url"].replace("/shorts/", "/watch?v="), key)
+def process(v, key, models):
+    d = gemini(v["url"].replace("/shorts/", "/watch?v="), key, models)
     name = f"{v['published']}_{v['id']}"
     v = {**v, "file": f"odcinki/{name}.md"}
     d["_video"] = v
@@ -262,9 +284,12 @@ def main():
         todo = [v for v in feed(channel_id()) if not v["short"] and v["id"] not in state["zrobione"]
                 and now - tries.get(v["id"], 0) > 3 * 3600]
         todo = sorted(todo, key=lambda v: v["published"], reverse=True)[: int(os.environ.get("COWEN_MAX", "2"))]
+    models = pick_models(key) if todo else []
+    if todo:
+        print("Modele:", models)
     for v in todo:
         try:
-            process(v, key)
+            process(v, key, models)
             state["zrobione"].append(v["id"]); state["bledy"].pop(v["id"], None)
         except Exception as e:  # np. "Members first" - film jeszcze niepubliczny, spróbujemy jutro
             state["proby"][v["id"]] = time.time()

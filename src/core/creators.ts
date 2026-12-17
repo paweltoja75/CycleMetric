@@ -96,7 +96,39 @@ export function toEpisode(v: Video, d: Record<string, unknown>): Episode {
   };
 }
 
-export async function analyzeOnPhone(v: Video, key = geminiKey(), model = 'gemini-2.5-flash'): Promise<Episode> {
+/** Kolejność modeli: najnowsza wersja; przy tej samej flash > pro > flash-lite. Inne warianty (tts, embedding…) odpadają. */
+export function modelRank(name: string): [number, number, number] | null {
+  const m = name.match(/^gemini-(\d+(?:\.\d+)?)-(flash-lite|flash|pro)(?:-(.+))?$/);
+  if (!m || (m[3] && !m[3].startsWith('preview'))) return null;
+  return [-Number(m[1]), { flash: 0, pro: 1, 'flash-lite': 2 }[m[2] as 'flash' | 'pro' | 'flash-lite'], m[3] ? 1 : 0];
+}
+export function rankModels(names: string[]): string[] {
+  const cmp = (a: [number, number, number], b: [number, number, number]) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
+  return names.filter((n) => modelRank(n)).sort((a, b) => cmp(modelRank(a)!, modelRank(b)!));
+}
+const MODEL_KEY = 'cm_gemini_models';
+/** Google wyłącza stare modele, więc raz na dobę pytamy API, które są dostępne dla tego klucza. */
+async function models(key: string): Promise<string[]> {
+  const c = ls.get<{ at: number; list: string[] } | null>(MODEL_KEY, null);
+  if (c && Date.now() - c.at < 86_400_000 && c.list.length) return c.list;
+  try {
+    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': key } });
+    const j = (await r.json()) as { models?: Array<{ name: string; supportedGenerationMethods?: string[] }> };
+    const list = rankModels((j.models ?? []).filter((m) => m.supportedGenerationMethods?.includes('generateContent')).map((m) => m.name.split('/').pop()!)).slice(0, 3);
+    if (list.length) { ls.set(MODEL_KEY, { at: Date.now(), list }); return list; }
+  } catch { /* zapas niżej */ }
+  return ['gemini-3.5-flash', 'gemini-3.5-flash-lite'];
+}
+
+export async function analyzeOnPhone(v: Video, key = geminiKey()): Promise<Episode> {
+  let last: unknown;
+  for (const m of await models(key)) {
+    try { return await analyzeWith(v, key, m); } catch (e) { last = e; if (!/HTTP (400|403|404|429)/.test(String(e))) break; }
+  }
+  throw last instanceof Error ? last : new Error('Gemini niedostępny');
+}
+
+async function analyzeWith(v: Video, key: string, model: string): Promise<Episode> {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 300_000);
   try {

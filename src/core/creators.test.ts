@@ -24,3 +24,11 @@ describe('własni twórcy', () => {
     expect(e.local).toBe(true);
   });
 });
+
+describe('wybór modelu Gemini', () => {
+  it('najnowszy flash najpierw, odrzuca tts/embedding/stare warianty', async () => {
+    const { rankModels } = await import('./creators');
+    expect(rankModels(['gemini-2.5-flash', 'gemini-3.5-pro', 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.5-flash-tts', 'gemini-embedding-001', 'gemini-2.0-flash-001']))
+      .toEqual(['gemini-3.5-flash', 'gemini-3.5-pro', 'gemini-3.5-flash-lite', 'gemini-2.5-flash']);
+  });
+});
