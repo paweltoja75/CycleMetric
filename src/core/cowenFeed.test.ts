@@ -66,3 +66,24 @@ describe('akceptacja sugestii', () => {
     expect(decodeURIComponent(u)).toContain('Z odcinka:** [Bitcoin: X]');
   });
 });
+
+describe('automat dla wielu twórców', () => {
+  it('pokazuje z repo tylko obserwowane kanały; stare wpisy bez chId to Cowen', async () => {
+    const { filterRepo } = await import('./cowenFeed');
+    const eps = [
+      { id: '1', title: 'a', date: '2026-12-17', url: '', thumb: '' },
+      { id: '2', title: 'b', date: '2026-12-17', url: '', thumb: '', chId: 'UCqK_GSMbpiV8spgD3ZGloSw' },
+    ];
+    expect(filterRepo(eps, [{ id: 'UCRvqjQPSeaWn-uEx-w0XOIg' }]).map((e) => e.id)).toEqual(['1']);
+    expect(filterRepo(eps, [{ id: 'UCqK_GSMbpiV8spgD3ZGloSw' }]).map((e) => e.id)).toEqual(['2']);
+  });
+});
+
+describe('kanał do automatu z aplikacji', () => {
+  it('tytuł zgłoszenia pasuje do formatu workflow', async () => {
+    const { autoChannelIssue } = await import('./cowenFeed');
+    const u = new URL(autoChannelIssue('+', 'UCqK_GSMbpiV8spgD3ZGloSw', 'Coin Bureau'));
+    expect(u.searchParams.get('labels')).toBe('kanal-automatu');
+    expect(u.searchParams.get('title')).toMatch(/^\[kanał\+\] UC[\w-]{22} Coin Bureau$/);
+  });
+});

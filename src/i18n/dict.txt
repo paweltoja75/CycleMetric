@@ -1323,3 +1323,8 @@ Załóż go na aistudio.google.com/apikey. Zostaje tylko na tym telefonie. Bez k
 Wybierz twórców z YouTube, których chcesz obserwować. Benjamin Cowen ma gotowe notatki z automatu. Dla innych kanałów analizę robi ten telefon Twoim darmowym kluczem Gemini.|Choose YouTube creators to follow. Benjamin Cowen has ready notes from the automation. For other channels this phone does the analysis with your free Gemini key.
 Nowy odcinek. Telefon przeanalizuje go, gdy otworzysz Wiadomości (najnowszy najpierw).|New episode. The phone will analyse it when you open Messages (newest first).
 Nowy odcinek. Dodaj darmowy klucz Gemini w zakładce Twórcy, aby telefon robił analizy.|New episode. Add a free Gemini key in the Creators tab so the phone can analyse.
+· analiza na telefonie|· analysed on this phone
+· notatki z automatu|· notes from the automation
+Edytuj listę automatu na GitHubie →|Edit the automation list on GitHub →
+Do automatu|Add to automation
+Z automatu|Remove from automation
