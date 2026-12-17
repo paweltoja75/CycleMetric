@@ -102,6 +102,7 @@ export const STATIC_INDEX: SearchEntry[] = [
   { title: 'Pasek alertów i aktualizacji', where: 'Start', kw: 'baner banner pasek alert alerty ostrzeżenie aktualizacja nowa wersja', nav: { page: 'start' } },
   { title: 'Pomoc, aktualizacje i co nowego', where: 'Menu · Pomoc', kw: 'pomoc faq aktualizacja aktualizacje wersja co nowego changelog pobierz apk', nav: { page: 'wiecej', sheet: 'help' } },
   { title: 'Zegar koniunktury USA (reguła Sahm)', where: 'Analiza · Macro · Gdzie jesteśmy', kw: 'zegar koniunktury recesja sahm bezrobocie zasiłek inflacja cykl biznesowy', nav: M(0, { find: 'Zegar' }) },
+  { title: 'Nastrój ulicy', where: 'Analiza · Sentyment', kw: 'ulica tłum kowalski media prasa youtube gdelt nastrój wiadomości oglądalność ton bbc cnbc bloomberg', nav: A('risk', { rk: 1, find: 'Nastrój ulicy' }) },
   { title: 'Język aplikacji', where: 'Ustawienia', kw: 'język language polski angielski english flaga tłumaczenie', nav: { page: 'start', sheet: 'set' } },
   { title: 'Ustawienia i motyw', where: 'Ustawienia', kw: 'ustawienia motyw jasny ciemny gęstość wygląd', nav: { page: 'start', sheet: 'set' } },
 ];

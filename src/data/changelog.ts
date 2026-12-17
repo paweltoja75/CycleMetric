@@ -7,6 +7,15 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '17.12.2026',
+    title: 'Nastrój ulicy: co myśli zwykły Kowalski',
+    items: [
+      'Ryzyko › Sentyment: nowa karta „Nastrój ulicy”. Łączy wyszukiwania w Wikipedii, oglądalność nowych odcinków na 10 największych kanałach krypto na YouTube, ton tytułów filmów i ton światowej prasy (GDELT).',
+      'Werdykt: apatia, spokój, ożywienie, euforia albo strach. Gdy cena jest wysoko w cyklu, a ulica śpi, karta mówi wprost, że rosną instytucje i wieloryby, nie tłum.',
+      'Lista „Czym karmi się ulica”: najchętniej oglądane filmy o krypto z ostatnich 7 dni.',
+    ],
+  },
+  {
+    date: '17.12.2026',
     title: 'Moduły w stylu Into the Cryptoverse',
     items: [
       'Ryzyko → Wachlarz kwantylowy: model Benjamina Cowena z jego darmowej pracy z maja 2026 (pasma Q1–Q99), bieżący kwantyl, odległość od mediany i poziomy pasm dziś oraz za rok.',
