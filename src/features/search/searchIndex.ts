@@ -1,8 +1,17 @@
+import { pathLabel } from '../layout';
+
 /** Indeks wyszukiwarki: każde miejsce w aplikacji z kluczowymi słowami i adresem nawigacji. */
 
 export interface NavTarget {
   page: 'start' | 'analiza' | 'raporty' | 'wiecej';
-  an?: 'terminal' | 'kompas' | 'chart' | 'risk' | 'macro';
+  /** zakładka Analizy (features/layout.ts); stare: terminal */
+  an?: 'terminal' | 'kompas' | 'chart' | 'risk' | 'macro' | 'cycles';
+  /** podzakładka (id z layout.ts) */
+  sub?: string;
+  /** klucz modułu: nawigacja sama znajdzie zakładkę, podzakładkę i przełącznik */
+  feat?: string;
+  /** wybrane pozycje przełączników */
+  picks?: Record<string, number>;
   rk?: number;
   mc?: number;
   mf?: number;
@@ -24,7 +33,7 @@ const A = (an: NavTarget['an'], extra: Partial<NavTarget> = {}): NavTarget => ({
 const M = (mc: number, extra: Partial<NavTarget> = {}): NavTarget => A('macro', { mc, ...extra });
 const CY = (find: string, mf = 0): NavTarget => M(5, { mf, find });
 
-export const STATIC_INDEX: SearchEntry[] = [
+const RAW_INDEX: SearchEntry[] = [
   // Start
   { title: 'Główne aktywo i wykres ceny', where: 'Start', kw: 'btc bitcoin cena wykres 1m 3m 6m 1r 5l max pinch zoom aktywo para', nav: { page: 'start', find: 'w:asset' } },
   { title: 'Metryki: ryzyko, synteza, faza cyklu', where: 'Start', kw: 'metryki ryzyko indeks syntezy faza cyklu', nav: { page: 'start', find: 'w:metrics' } },
@@ -46,8 +55,8 @@ export const STATIC_INDEX: SearchEntry[] = [
   { title: 'Chart Lab', where: 'Analiza', kw: 'chart lab wykres świece rysowanie trend linia pozioma pomiar linijka strefa warstwy log pełny ekran tradingview', nav: A('chart') },
   // Ryzyko
   { title: 'Wskaźnik ryzyka', where: 'Analiza · Ryzyko', kw: 'ryzyko risk power law cowen', nav: A('risk', { rk: 0 }) },
-  { title: 'Mapa likwidacji', where: 'Analiza · Ryzyko', kw: 'likwidacje dźwignia longs shorts', nav: A('risk', { rk: 0, find: 'Mapa likwidacji' }) },
-  { title: 'Sentyment i Fear & Greed', where: 'Analiza · Sentyment', kw: 'sentyment nastroje fear greed strach chciwość google trends', nav: A('risk', { rk: 1 }) },
+  { title: 'Mapa likwidacji', where: 'Analiza · Ryzyko', kw: 'likwidacje dźwignia longs shorts', nav: { page: 'analiza', feat: 'leverage' } },
+  { title: 'Sentyment i Fear & Greed', where: 'Analiza · Sentyment', kw: 'sentyment nastroje fear greed strach chciwość google trends', nav: { page: 'analiza', feat: 'fng' } },
   { title: 'On-chain: sieć BTC', where: 'Analiza · On-chain', kw: 'on-chain onchain hashrate podaż wydobyta cena realizowana mvrv blok opłaty trudność', nav: A('risk', { rk: 2 }) },
   { title: 'ETF Spot BTC', where: 'Analiza · ETF', kw: 'etf spot przepływy blackrock ibit fidelity', nav: A('risk', { rk: 3 }) },
   // Makro
@@ -78,25 +87,25 @@ export const STATIC_INDEX: SearchEntry[] = [
   { title: 'Cykl kredytowy i upadłości', where: 'Analiza · Macro · Mapa cykli', kw: 'kredyt spready upadłości ccc', nav: CY('Kredytowy', 4) },
   { title: 'Złoto i srebro', where: 'Analiza · Macro · Mapa cykli', kw: 'złoto srebro xau gold', nav: CY('Złoto', 1) },
   { title: 'Kompas: przypływ i łódka', where: 'Analiza · Kompas', kw: 'kompas cowen płynność ryzyko łączne przypływ łódka', nav: { page: 'analiza', an: 'kompas' } },
-  { title: 'Obserwacja dna i szczytu', where: 'Analiza · Kompas', kw: 'dno szczyt checklista potwierdzenie 50w', nav: { page: 'analiza', an: 'kompas' } },
-  { title: 'Akademia (nauka etapami)', where: 'Analiza · Kompas', kw: 'akademia nauka lekcje cowen', nav: { page: 'analiza', an: 'kompas' } },
-  { title: 'Powiadomienia', where: 'Więcej', kw: 'powiadomienia alert przypomnienie cpi fomc dca strefa', nav: { page: 'wiecej', find: 'Powiadomienia' } },
+  { title: 'Obserwacja dna i szczytu', where: 'Analiza · Kompas', kw: 'dno szczyt checklista potwierdzenie 50w', nav: { page: 'analiza', feat: 'watch' } },
+  { title: 'Akademia (nauka etapami)', where: 'Analiza · Kompas', kw: 'akademia nauka lekcje cowen', nav: { page: 'analiza', feat: 'academy' } },
+  { title: 'Powiadomienia', where: 'Więcej', kw: 'powiadomienia alert przypomnienie cpi fomc dca strefa', nav: { page: 'wiecej', feat: 'notify' } },
   { title: 'Scenariusze z prawdopodobieństwami', where: 'Raporty', kw: 'scenariusze prawdopodobieństwo prognoza miesiąc', nav: { page: 'raporty', rp: 2 } },
   { title: 'Tezy z oceną po czasie', where: 'Raporty · Notatki', kw: 'teza dziennik decyzji ocena skuteczność', nav: { page: 'raporty', rp: 0 } },
-  { title: 'Memo dnia', where: 'Analiza · Terminal', kw: 'memo podsumowanie raport dzień co się zmieniło wczoraj udostępnij', nav: { page: 'analiza', an: 'terminal' } },
+  { title: 'Memo dnia', where: 'Analiza · Terminal', kw: 'memo podsumowanie raport dzień co się zmieniło wczoraj udostępnij', nav: { page: 'analiza', feat: 'memo' } },
   // Raporty
   { title: 'Notatki (BRIEF)', where: 'Raporty', kw: 'notatki brief dziennik migawka teza', nav: { page: 'raporty', rp: 0 } },
-  { title: 'Markery na wykresie', where: 'Raporty', kw: 'markery halving szczyt dno wybory etf covid ftx zdarzenia', nav: { page: 'raporty', rp: 1 } },
+  { title: 'Markery na wykresie', where: 'Raporty', kw: 'markery halving szczyt dno wybory etf covid ftx zdarzenia', nav: { page: 'analiza', feat: 'markers' } },
   { title: 'Market Replay', where: 'Raporty', kw: 'market replay historia cofnij czas', nav: { page: 'raporty', rp: 3 } },
-  { title: 'Wiedza', where: 'Raporty', kw: 'wiedza edukacja cowen keynote', nav: { page: 'raporty', rp: 4 } },
+  { title: 'Wiedza', where: 'Raporty', kw: 'wiedza edukacja cowen keynote', nav: { page: 'analiza', feat: 'know' } },
   // Więcej
-  { title: 'Workspace (układ pulpitu)', where: 'Więcej', kw: 'workspace układ pulpitu profil karty', nav: { page: 'wiecej', find: 'Workspace' } },
-  { title: 'Kula Śnieżna i cel', where: 'Więcej', kw: 'kula śnieżna snowball cel symulator zysk strata pnl portfel', nav: { page: 'wiecej', find: 'Kula' } },
+  { title: 'Workspace (układ pulpitu)', where: 'Więcej', kw: 'workspace układ pulpitu profil karty', nav: { page: 'wiecej', feat: 'workspace' } },
+  { title: 'Kula Śnieżna i cel', where: 'Więcej', kw: 'kula śnieżna snowball cel symulator zysk strata pnl portfel', nav: { page: 'wiecej', feat: 'snow' } },
   { title: 'Centrum danych', where: 'Więcej', kw: 'centrum danych źródła fred klucz etf binance mempool status', nav: { page: 'wiecej', sheet: 'info:data' } },
-  { title: 'Strategia: opisz, udostępnij, wczytaj', where: 'Więcej', kw: 'strategia plan udostępnij kolega wczytaj kod podziel się', nav: { page: 'wiecej', find: 'Strategia' } },
+  { title: 'Strategia: opisz, udostępnij, wczytaj', where: 'Więcej', kw: 'strategia plan udostępnij kolega wczytaj kod podziel się', nav: { page: 'wiecej', feat: 'strategy' } },
   { title: 'Wyciąg danych i kopia', where: 'Ustawienia', kw: 'wyciąg dane eksport pobierz ai analiza kopia import json backup przywróć', nav: { page: 'start', sheet: 'set' } },
-  { title: 'Profil inwestora (quiz)', where: 'Więcej · Strategia', kw: 'profil inwestora quiz ankieta horyzont ryzyko ostrożny zrównoważony dynamiczny', nav: { page: 'wiecej', find: 'Strategia' } },
-  { title: 'Moje cele (samochód, dom, kredyt)', where: 'Więcej · Kula Śnieżna', kw: 'cele moje cele samochód auto dom mieszkanie kredyt spłata oszczędzanie motywacja postęp', nav: { page: 'wiecej', find: 'Moje cele' } },
+  { title: 'Profil inwestora (quiz)', where: 'Więcej · Strategia', kw: 'profil inwestora quiz ankieta horyzont ryzyko ostrożny zrównoważony dynamiczny', nav: { page: 'wiecej', feat: 'strategy' } },
+  { title: 'Moje cele (samochód, dom, kredyt)', where: 'Więcej · Kula Śnieżna', kw: 'cele moje cele samochód auto dom mieszkanie kredyt spłata oszczędzanie motywacja postęp', nav: { page: 'wiecej', feat: 'lifegoals' } },
   { title: 'Rano w 30 s', where: 'Start', kw: 'rano poranek skrót 30 sekund posłuchaj czytaj na głos mowa widget podsumowanie dnia', nav: { page: 'start', find: 'w:morning' } },
   { title: 'Zmienność opcji (DVOL)', where: 'Analiza · Ryzyko · Opcje', kw: 'dvol deribit opcje zmienność implikowana vix zrealizowana premia volatility', nav: A('risk', { rk: 4 }) },
   { title: 'Wygasania opcji', where: 'Analiza · Ryzyko · Opcje', kw: 'wygasanie opcji expiry deribit max pain put call open interest kwartalne piątek', nav: A('risk', { rk: 4, find: 'Wygasania opcji' }) },
@@ -107,11 +116,15 @@ export const STATIC_INDEX: SearchEntry[] = [
   { title: 'Koszt holderów STH / LTH', where: 'Analiza · On-chain', kw: 'sth lth koszt holderów nowi kupujący james check cena realizowana', nav: A('risk', { rk: 2, find: 'Koszt' }) },
   { title: 'Pasek alertów i aktualizacji', where: 'Start', kw: 'baner banner pasek alert alerty ostrzeżenie aktualizacja nowa wersja', nav: { page: 'start' } },
   { title: 'Pomoc, aktualizacje i co nowego', where: 'Menu · Pomoc', kw: 'pomoc faq aktualizacja aktualizacje wersja co nowego changelog pobierz apk', nav: { page: 'wiecej', sheet: 'help' } },
-  { title: 'Zegar koniunktury USA (reguła Sahm)', where: 'Analiza · Macro · Gdzie jesteśmy', kw: 'zegar koniunktury recesja sahm bezrobocie zasiłek inflacja cykl biznesowy', nav: M(0, { find: 'Zegar' }) },
+  { title: 'Zegar koniunktury USA (reguła Sahm)', where: 'Analiza · Macro · Gdzie jesteśmy', kw: 'zegar koniunktury recesja sahm bezrobocie zasiłek inflacja cykl biznesowy', nav: { page: 'analiza', feat: 'business' } },
   { title: 'Nastrój ulicy', where: 'Analiza · Sentyment', kw: 'ulica tłum kowalski media prasa youtube gdelt nastrój wiadomości oglądalność ton bbc cnbc bloomberg', nav: A('risk', { rk: 1, find: 'Nastrój ulicy' }) },
   { title: 'Język aplikacji', where: 'Ustawienia', kw: 'język language polski angielski english flaga tłumaczenie', nav: { page: 'start', sheet: 'set' } },
   { title: 'Ustawienia i motyw', where: 'Ustawienia', kw: 'ustawienia motyw jasny ciemny gęstość wygląd', nav: { page: 'start', sheet: 'set' } },
 ];
+
+/** Ścieżka „gdzie” liczona z mapy układu, więc po przegrupowaniu nie trzeba jej poprawiać ręcznie. */
+export const STATIC_INDEX: SearchEntry[] = RAW_INDEX.map((e) =>
+  e.nav.page === 'start' || e.nav.sheet ? e : { ...e, where: pathLabel(e.nav) });
 
 export const norm = (s: string): string =>
   s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l');

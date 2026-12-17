@@ -19,6 +19,7 @@ import { cachedMacro, loadMacro } from './core/macroData';
 import { cachedOnchain, loadOnchain } from './core/onchainData';
 import { setData } from './core/store';
 import { initFeatures } from './features';
+import { LAYOUT, resolveNav } from './features/layout';
 import { initSheets } from './ui/sheetGestures';
 import { initPullRefresh } from './ui/pullRefresh';
 import { initI18n, mountLangPicker } from './i18n/i18n';
@@ -30,6 +31,7 @@ type ShellModel = Partial<LiveModel> & { ext?: ExtraData; fredKey?: string; rpLi
 declare global {
   interface Window {
     __CM__?: ShellModel;
+    __CM_LAYOUT__?: { LAYOUT: typeof LAYOUT; resolve: typeof resolveNav };
     __CM_APPLY__?: (data: ShellModel, full?: boolean) => void;
     __CM_REFRESH__?: () => void;
     __CM_CHART__?: {
@@ -123,6 +125,7 @@ async function boot(): Promise<void> {
   else setSeries(undefined, undefined);
 
   (window as unknown as { __CM_VER__?: string }).__CM_VER__ = APP_VERSION;
+  window.__CM_LAYOUT__ = { LAYOUT, resolve: resolveNav };
   await import('./ui/shell.js');
   { const lp = document.getElementById('langPick'); if (lp) mountLangPicker(lp); }
   void initI18n();

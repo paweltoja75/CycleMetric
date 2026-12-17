@@ -1469,3 +1469,47 @@ Replay: przyszłe świece są ukryte. ▶ odtwarza, ⏭ dodaje jedną świecę.|
 Koniec historii: to już dzisiejsza świeca.|End of history: this is today's candle.
 Za mało świec na Replay|Not enough candles for Replay
 Nowości: Rano w 30 s, Replay, opcje i altcoiny|New: Morning in 30 s, Replay, options and altcoins
+Szczegóły|Details
+Wycena|Valuation
+Poziomy|Levels
+Kalkulator|Calculator
+Nauka|Learning
+Lekcje|Lessons
+Wnioski z ITC 2026|ITC 2026 takeaways
+Wykres|Chart
+Łączne|Combined
+Historia i średnie|History and averages
+Kwantyle|Quantiles
+Pasma|Bands
+Strach i chciwość|Fear and greed
+Zainteresowanie|Interest
+Ulica|Street
+Dźwignia i opcje|Leverage and options
+Dźwignia|Leverage
+Zmienność DVOL|DVOL volatility
+Wygasania|Expiries
+On-chain i ETF|On-chain and ETF
+Szczegóły on-chain|On-chain details
+MVRV|MVRV
+Koszt holderów|Holder cost basis
+Stablecoiny|Stablecoins
+Stopy i stres|Rates and stress
+Stopy i spready|Rates and spreads
+Stres i recesja|Stress and recession
+Kalendarz i koniunktura|Calendar and business cycle
+Rynki|Markets
+BTC na tle rynków|BTC vs markets
+Złoto|Gold
+Cykle|Cycles
+Porównywarka|Comparison
+Rytm Loukasa|Loukas rhythm
+Midterm i sezon|Midterm and season
+Trening|Training
+Plan i zakupy|Plan and purchases
+Cele 5/10/20 lat|5/10/20-year goals
+Werdykt, dno i szczyt, Akademia|Verdict, bottom and top, Academy
+Ryzyko, nastroje, on-chain|Risk, sentiment, on-chain
+Płynność, kalendarz, rynki|Liquidity, calendar, markets
+Gdzie jesteśmy, cykle BTC, mapa|Where we are, BTC cycles, map
+BRIEF, scenariusze, trening|BRIEF, scenarios, training
+Porządki: mniej ekranów, wszystko w jednym miejscu|Cleanup: fewer screens, everything in one place

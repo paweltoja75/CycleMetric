@@ -7,6 +7,17 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '17.12.2026',
+    title: 'Porządki: mniej ekranów, wszystko w jednym miejscu',
+    items: [
+      'Analiza ma teraz zakładki Kompas, Chart Lab, Ryzyko, Makro i Cykle. Podobne wykresy są w jednym miejscu, przełączane małymi przyciskami nad kartą.',
+      'Terminal wszedł do Kompasu: werdykt, Memo dnia i „Szczegóły” (wycena, poziomy, kalkulator).',
+      'Ryzyko: 4 podzakładki zamiast 6. ETF jest przy on-chain, opcje przy dźwigni, a wykresy ryzyka w czasie w jednym przełączniku.',
+      'Makro: Płynność, Kalendarz i koniunktura, Rynki. Cykle (gdzie jesteśmy, cykle BTC, obsunięcie, midterm, mapa cykli) mają własną zakładkę.',
+      'Raporty: Notatki i Trening. Markery są w Chart Lab, wnioski z ITC 2026 w Akademii. Aplikacja pamięta, który widok wybrałeś w każdym przełączniku.',
+    ],
+  },
+  {
+    date: '17.12.2026',
     title: 'Nowości: Rano w 30 s, Replay, opcje i altcoiny',
     items: [
       'Start → „Rano w 30 s”: kilka zdań o rynku (cena, ryzyko, nastroje, plan DCA, najbliższe makro) i przycisk „▶ Posłuchaj”, który czyta skrót na głos.',

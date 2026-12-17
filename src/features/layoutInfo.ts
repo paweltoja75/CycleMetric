@@ -1,0 +1,104 @@
+/**
+ * Opis każdego modułu z mapy układu (features/layout.ts): nazwa i co pokazuje.
+ * Z tego (razem z LAYOUT) powstaje docs/cowen/mapa-aplikacji.json, którą czyta analiza odcinków,
+ * żeby każda sugestia od razu wiedziała, do której istniejącej karty dołożyć nowe dane.
+ */
+import { LAYOUT, LIMITS, type Block } from './layout';
+
+export const INFO: Record<string, [nazwa: string, coPokazuje: string]> = {
+  compass: ['Przypływ i łódka', 'Werdykt: ryzyko płynności (przypływ) i ryzyko łączne BTC (łódka) ze składnikami.'],
+  memo: ['Memo dnia', 'Krótkie podsumowanie dnia: cena, łódka, przypływ, cykl, nastroje, makro 7 dni.'],
+  wycena: ['Szczegóły wyceny', 'Wycena cyklu, dystans do średnich, tempo DCA, zegar cyklu, spadek od ATH.'],
+  poziomy: ['Poziomy do obserwacji', 'Ceny-klucze: cena realizowana, kwantyle, golden pocket, wsparcia.'],
+  kalkulator: ['Szybki kalkulator', 'Ile BTC za daną kwotę i cenę wejścia.'],
+  watch: ['Obserwacja dna i szczytu', 'Lista warunków dna i szczytu (procedura Cowena) z potwierdzeniem.'],
+  academy: ['Akademia', 'Lekcje w 5 poziomach (cena, ryzyko, on-chain, makro, scenariusze) z quizami.'],
+  know: ['Wnioski z ITC 2026', 'Notatki z wystąpień konferencji ITC 2026 z odnośnikiem do miejsca w aplikacji.'],
+  chartlab: ['Chart Lab', 'Wykres świecowy z interwałami, wskaźnikami, rysunkami, nakładką cykli i replayem.'],
+  markers: ['Markery na wykresie', 'Zdarzenia (halving, szczyty, własne) jako pionowe linie w Chart Lab.'],
+  risknow: ['Wskaźnik ryzyka', 'Aktualne ryzyko 0–1 z modelu aplikacji i zmiana w 7 dni.'],
+  riskchart: ['Wykres ryzyka', 'Cena kolorowana ryzykiem i linia ryzyka; wybór modelu i wygładzania.'],
+  sumhist: ['Ryzyko łączne w czasie', 'Historia ryzyka łącznego (cena 50%, on-chain 30%, F&G 20%).'],
+  riskhist: ['Historia ryzyka i średnie', 'Ryzyko teraz/6 mies./rok/4 lata, cena a średnie 20W/21W/50W/200W/Mayer.'],
+  quantfan: ['Wachlarz kwantylowy', 'Pasma kwantylowe ceny względem trendu.'],
+  riskbands: ['Czas w pasmach ryzyka', 'Ile dni BTC spędzał w każdym paśmie ryzyka i ceny dla poziomów.'],
+  heatmap: ['Mapa cieplna', 'Mapa cieplna ryzyka i zwrotów miesięcznych.'],
+  riskdca: ['DCA ważone ryzykiem', 'Symulacja zakupów ważonych ryzykiem na tle zwykłego DCA.'],
+  fng: ['Strach i chciwość w czasie', 'Historia Fear & Greed na tle ceny.'],
+  interest: ['Zainteresowanie publiczne', 'Odsłony Wikipedii „Bitcoin” od 2015 jako miara zainteresowania.'],
+  street: ['Nastrój ulicy', 'Wskaźniki zainteresowania detalu (aplikacje, wyszukiwania) zebrane w jedną skalę.'],
+  leverage: ['Dźwignia i ryzyko likwidacji', 'Finansowanie, otwarte pozycje, long/short i napięcie dźwigni.'],
+  dvol: ['Zmienność opcji (DVOL)', 'DVOL z Deribit na tle zmienności zrealizowanej.'],
+  expiries: ['Wygasania opcji', 'Najbliższe wygasania z put/call i max pain.'],
+  onchainrisk: ['Ryzyko on-chain', 'Pięć wskaźników on-chain przeliczonych na 0–1 i średnia.'],
+  onchain: ['MVRV Z-Score i cena', 'MVRV Z, NUPL, cena realizowana, Puell na tle ceny.'],
+  costbasis: ['Koszt nabycia holderów', 'Koszt STH/LTH (James Check) i cena względem niego.'],
+  hashribbons: ['Hash Ribbons', 'Kapitulacja i odbicie górników z hashrate.'],
+  stables: ['Podaż stablecoinów', 'Podaż stablecoinów i SSR.'],
+  etf: ['Przepływy ETF', 'Dzienne i skumulowane przepływy ETF spot BTC.'],
+  altseason: ['Sezon altów', 'Indeks sezonu altcoinów i dominacja.'],
+  altrisk: ['Ryzyko altcoinów', 'Ryzyko 0–1 dla 50 altcoinów.'],
+  liquidity: ['Płynność netto Fed', 'Bilans Fed − TGA − RRP, składowe (M2, DXY, rentowności) i płynność a cena BTC.'],
+  rates: ['Stopy i spready', 'Fed, 2Y, 10Y, różnica 2Y−Fed, spready HY i CCC.'],
+  stress: ['Stres finansowy i recesja', 'Indeksy stresu finansowego i sygnały recesji.'],
+  calendar: ['Kalendarz makro', 'Najbliższe publikacje (CPI, FOMC, NFP…), ostatnie odczyty i znaczenie dla BTC.'],
+  business: ['Zegar koniunktury USA', 'Reguła Sahm, wnioski o zasiłek, krzywa 10Y–2Y, faza koniunktury.'],
+  correlation: ['Korelacje', 'Korelacja BTC z Nasdaq, S&P, złotem, DXY i jej zmiana w czasie.'],
+  gold: ['Siła względem złota', 'BTC, Nasdaq i S&P 500 w uncjach złota.'],
+  commodities: ['Surowce i energia', 'Ropa, miedź, złoto/srebro i proporcje cyklu surowców.'],
+  bottomorder: ['Kolejność dołków', 'Kolejność dołków: złoto → akcje → BTC.'],
+  where: ['Gdzie jesteśmy', 'Zegary cykli na żywych danych: halving, szczyt, okno dna, Fed, sezonowość.'],
+  cycleclock: ['Zegar cyklu', 'Pozycja w cyklu 4-letnim na tarczy.'],
+  cycles: ['Porównywarka cykli BTC', 'Nałożone cykle BTC od dołka lub szczytu.'],
+  drawdown: ['Obsunięcie od szczytu', 'Spadek od szczytu każdego cyklu w dniach od szczytu.'],
+  loukas: ['Rytm Loukasa', 'Cykle dzienny, tygodniowy i 4-letni z oknami dołków.'],
+  midterm: ['Zakupy pod koniec roku midterm', 'Wyniki zakupów w Q4 lat midterm.'],
+  midtermmonths: ['Miesiące w latach midterm', 'Tabela zwrotów miesięcznych BTC w latach midterm.'],
+  season: ['Kontekst sezonowy', 'Lato, Q4, szczyt apatyczny, rok midterm: wzorce jako tło.'],
+  waves: ['Fale cykli', 'Hossy i bessy BTC jako fale.'],
+  mapa: ['Mapa cykli', 'Katalog cykli (Kitchin, Juglar, Kondratiew, Benner…) z filtrami i zgodnością długich cykli.'],
+  brief: ['BRIEF', 'Dziennik tez i migawek z tagami, archiwum i oceną po czasie.'],
+  monthly: ['Raport miesięczny', 'Podsumowanie miesiąca do udostępnienia.'],
+  scenarios: ['Scenariusze', 'Scenariusze z prawdopodobieństwami.'],
+  replaygame: ['Decyzja w ciemno', 'Gra: decyzja na ukrytym fragmencie historii.'],
+  replay: ['Market Replay', 'Odtwarzanie historii rynku.'],
+  snow: ['Kula Śnieżna', 'Wartość portfela, wynik i cel nominalny.'],
+  ledger: ['Rejestr zakupów', 'Wpisy zakupów, średnia cena, wynik, CSV, import z Binance.'],
+  lifegoals: ['Moje cele', 'Cele życiowe (auto, dom, kredyt) z postępem.'],
+  goals: ['Cele 5/10/20 lat', 'Symulacja celów długoterminowych.'],
+  strategy: ['Strategia', 'Opis strategii, profil inwestora, udostępnianie kodem.'],
+  notify: ['Powiadomienia', 'Alerty: makro, dzień DCA, strefa ryzyka, dźwignia, linie Chart Lab.'],
+  workspace: ['Pulpit (Workspace)', 'Które karty widać na Starcie.'],
+  datacard: ['Centrum danych', 'Status każdego źródła danych i klucze.'],
+  changelog: ['Co nowego', 'Lista zmian w wersjach.'],
+  helpcard: ['Pomoc', 'Samouczek, pomoc i wersja aplikacji.'],
+};
+
+
+export interface MapCard { id: string; nazwa: string; co_pokazuje: string }
+export interface MapEntry { sciezka: string; przelacznik?: string; karty: MapCard[] }
+
+const card = (id: string): MapCard => ({ id, nazwa: INFO[id]?.[0] ?? id, co_pokazuje: INFO[id]?.[1] ?? '' });
+
+/** Mapa aplikacji dla analizy odcinków: gdzie co leży i do czego dołożyć nowe dane. */
+export function buildAppMap(): { zasady: string[]; sekcje: MapEntry[] } {
+  const sekcje: MapEntry[] = [];
+  for (const t of LAYOUT) for (const s of t.subs) {
+    const base = [t.page === 'analiza' ? 'Analiza' : '', t.label, t.subs.length > 1 ? s.label : ''].filter(Boolean).join(' → ');
+    const loose = s.blocks.filter((b): b is string => typeof b === 'string');
+    if (loose.length) sekcje.push({ sciezka: base, karty: loose.map(card) });
+    for (const b of s.blocks as Block[]) {
+      if (typeof b === 'string') continue;
+      sekcje.push({ sciezka: `${base} → ${b.title}`, przelacznik: b.sw, karty: b.items.flatMap((i) => [i[1]].flat().map(card)) });
+    }
+  }
+  return {
+    zasady: [
+      'Nowa rzecz nie dostaje nowej strony. Najpierw: seria lub przełącznik na istniejącym wykresie, wiersz istniejącej karty, pozycja istniejącego przełącznika.',
+      'Jeśli dane są podobne do istniejących, połącz je (średnia, składnik syntezy, wspólny wykres) zamiast duplikować.',
+      `Limity: ${LIMITS.tabs} zakładek Analizy, ${LIMITS.subs} podzakładki na zakładkę, ${LIMITS.blocks} bloki na ekran, ${LIMITS.items} pozycji w przełączniku.`,
+      'Przy każdej zmianie sprawdź, czy coś przenieść, scalić albo schować w przełącznik. Źródło prawdy: src/features/layout.ts.',
+    ],
+    sekcje,
+  };
+}

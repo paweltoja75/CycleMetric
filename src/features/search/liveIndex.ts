@@ -1,5 +1,6 @@
 import type { NavTarget, SearchEntry } from './searchIndex';
 import { norm } from './searchIndex';
+import { allScreens, pathLabel } from '../layout';
 
 declare global {
   interface Window {
@@ -10,20 +11,10 @@ declare global {
 
 type QuietNav = (t: NavTarget, quiet?: boolean) => void;
 
-/** Wszystkie ekrany, które przechodzimy, żeby zebrać to, co naprawdę widać w aplikacji. */
+/** Wszystkie ekrany i pozycje przełączników z mapy układu (features/layout.ts). */
 export const CRAWL: Array<[NavTarget, string]> = [
   [{ page: 'start' }, 'Start'],
-  [{ page: 'analiza', an: 'terminal' }, 'Analiza · Terminal'],
-  [{ page: 'analiza', an: 'kompas' }, 'Analiza · Kompas'],
-  [{ page: 'analiza', an: 'chart' }, 'Analiza · Chart Lab'],
-  [{ page: 'analiza', an: 'risk', rk: 0 }, 'Analiza · Ryzyko'],
-  [{ page: 'analiza', an: 'risk', rk: 1 }, 'Analiza · Sentyment'],
-  [{ page: 'analiza', an: 'risk', rk: 2 }, 'Analiza · On-chain'],
-  [{ page: 'analiza', an: 'risk', rk: 3 }, 'Analiza · ETF'],
-  ...[0, 1, 2, 3, 4].map((mc): [NavTarget, string] => [{ page: 'analiza', an: 'macro', mc }, 'Analiza · Macro']),
-  [{ page: 'analiza', an: 'macro', mc: 5, mf: 0 }, 'Analiza · Macro · Mapa cykli'],
-  ...[0, 1, 2, 3, 4].map((rp): [NavTarget, string] => [{ page: 'raporty', rp }, 'Raporty']),
-  [{ page: 'wiecej' }, 'Więcej'],
+  ...allScreens().map((t): [NavTarget, string] => [t as NavTarget, pathLabel(t)]),
 ];
 
 const HEAD = 'h1, h2, h3, summary, .eb';
