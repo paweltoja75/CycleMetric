@@ -40,6 +40,13 @@ describe('wiadomości Cowena', () => {
     const m = mergeEpisodes([], [v('a', 40), v('b', 50), v('c', 60)], now);
     expect(m.map((e) => e.id)).toEqual(['a', 'b']);
   });
+  it('kolejność: dokładny czas publikacji, bez faworyzowania kanału', () => {
+    const H = 3600_000;
+    const v = (id: string, ch: string, h: number) => ({ id, ch, title: id, t: now - h * H, views: 0, short: false });
+    const done: Episode[] = [{ id: 'old', title: 'old', date: new Date(now - 5 * H).toISOString().slice(0, 10), pub: new Date(now - 5 * H).toISOString(), url: '', thumb: '' }];
+    const m = mergeEpisodes(done, [v('b', 'B', 2), v('a', 'A', 1), v('c', 'Benjamin Cowen', 3)], now);
+    expect(m.map((e) => e.id)).toEqual(['a', 'b', 'c', 'old']);
+  });
   it('znaczek: po obejrzeniu zero, gotowa analiza zapala go znowu', () => {
     const p: Episode[] = [{ id: 'a', title: 'A', date: '2026-12-17', url: '', thumb: '', pending: true }];
     expect(unseenCount(p)).toBe(1);

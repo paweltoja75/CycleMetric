@@ -29,3 +29,7 @@ notatka, a wnioski zbierane w jednym miejscu do rozbudowy CycleMetric.
 ## Do zrobienia przez właściciela (jednorazowo)
 1. Klucz: https://aistudio.google.com/apikey → „Create API key” (darmowy, konto Google).
 2. Repo → Settings → Secrets and variables → Actions → New repository secret: `GEMINI_API_KEY`.
+
+## Miejsce sugestii w aplikacji (17.12.2026)
+
+Każda sugestia i pomysł z odcinka ma pola `gdzie` (zakładka → podzakładka → karta), `laczy_z` (istniejąca karta lub wskaźnik, który wspiera albo dubluje) i `forma` (rozbudowa karty, przełącznik, seria na wykresie, scalenie/średnia, nowa karta obok, nowa sekcja). Bot i analiza na telefonie biorą układ z `docs/cowen/mapa-aplikacji.json`, generowanej z układu aplikacji (`npm run mapa`). Zgłoszenie z „Akceptuj” zawiera to miejsce; przy wdrożeniu wystarczy je sprawdzić i ewentualnie przenieść obok podobnych danych.

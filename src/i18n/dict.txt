@@ -1494,3 +1494,5 @@ Replay: przyszłe świece są ukryte. ▶ odtwarza, ⏭ dodaje jedną świecę.|
 Koniec historii: to już dzisiejsza świeca.|End of history: this is today's candle.
 Za mało świec na Replay|Not enough candles for Replay
 Nowości: Rano w 30 s, Replay, opcje i altcoiny|New: Morning in 30 s, Replay, options and altcoins
+Sugestie z odcinków wskazują miejsce w aplikacji|Episode suggestions show where they belong in the app
+łączy z:|links to:
