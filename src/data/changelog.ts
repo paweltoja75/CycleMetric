@@ -11,6 +11,7 @@ export const CHANGELOG: Release[] = [
     items: [
       'Każda nowa sugestia mówi, gdzie w aplikacji ją umieścić (zakładka, podzakładka, karta), z czym się łączy i w jakiej formie: rozbudowa karty, przełącznik, scalenie z istniejącym wskaźnikiem albo nowa karta obok.',
       'To miejsce widać pod sugestią (📍) i trafia do zgłoszenia na GitHubie po „Akceptuj”.',
+      'Odcinki: zawsze od najnowszego do najstarszego według dokładnej godziny publikacji, bez względu na kanał.',
     ],
   },
   {

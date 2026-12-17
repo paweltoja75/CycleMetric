@@ -182,7 +182,7 @@ export function toEpisode(v: Video, d: Record<string, unknown>): Episode {
   type S = { jesli?: string; to?: string };
   type T = { czas?: string; co_widac?: string; co_mowi?: string };
   return {
-    id: v.id, title: v.title, ch: v.ch, date: new Date(v.t).toISOString().slice(0, 10), url: `https://www.youtube.com/watch?v=${v.id}`,
+    id: v.id, title: v.title, ch: v.ch, date: new Date(v.t).toISOString().slice(0, 10), pub: new Date(v.t).toISOString(), url: `https://www.youtube.com/watch?v=${v.id}`,
     thumb: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, teza: String(d.teza_glowna ?? ''), nastawienie: String(d.nastawienie ?? ''),
     horyzont: String(d.horyzont ?? ''), streszczenie: String(d.streszczenie ?? ''), punkty: arr<string>(d.kluczowe_punkty).map(String),
     wskazniki: arr<W>(d.wskazniki).map((w) => ({ n: w.nazwa ?? '', o: w.odczyt_teraz, i: w.interpretacja, nowy: !!w.nowy })),

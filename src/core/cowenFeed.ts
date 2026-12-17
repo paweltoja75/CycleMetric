@@ -35,6 +35,8 @@ export interface Episode {
   oc?: string[];
   /** analiza zrobiona na tym telefonie */
   local?: boolean;
+  /** dokładny czas publikacji (ISO z YouTube), do sortowania od najnowszych */
+  pub?: string;
 }
 export interface CowenCache { at: number; episodes: Episode[] }
 
@@ -57,8 +59,12 @@ export function mergeEpisodes(done: Episode[], rss: Video[], now = Date.now()): 
   for (const list of byCh.values()) list.sort((a, b) => b.t - a.t).slice(0, 2).forEach((v) => newest.add(v.id));
   const pending: Episode[] = rss
     .filter((v) => !v.short && !have.has(v.id) && (now - v.t < PENDING_DAYS * 86_400_000 || newest.has(v.id)))
-    .map((v) => ({ id: v.id, title: v.title, ch: v.ch, date: new Date(v.t).toISOString().slice(0, 10), url: `https://www.youtube.com/watch?v=${v.id}`, thumb: thumb(v.id), pending: true }));
-  return [...pending, ...done].sort((a, b) => b.date.localeCompare(a.date));
+    .map((v) => ({ id: v.id, title: v.title, ch: v.ch, date: new Date(v.t).toISOString().slice(0, 10), pub: new Date(v.t).toISOString(), url: `https://www.youtube.com/watch?v=${v.id}`, thumb: thumb(v.id), pending: true }));
+  // zawsze od najnowszego do najstarszego według dokładnego czasu publikacji, bez względu na kanał i stan analizy
+  const exact = new Map(rss.map((v) => [v.id, v.t]));
+  const when = (e: Episode): number => exact.get(e.id) ?? (e.pub ? Date.parse(e.pub) : NaN);
+  const ts = (e: Episode): number => { const t = when(e); return Number.isFinite(t) ? t : Date.parse(e.date + 'T12:00:00Z') || 0; };
+  return [...pending, ...done].sort((a, b) => ts(b) - ts(a) || a.title.localeCompare(b.title));
 }
 
 export function cachedCowen(): CowenCache | null {

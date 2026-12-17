@@ -142,7 +142,7 @@ def feed(cid):
     for e in root.findall("a:entry", ns):
         link = e.find("a:link", ns).get("href")
         out.append({"id": e.find("yt:videoId", ns).text, "title": e.find("a:title", ns).text,
-                    "published": e.find("a:published", ns).text[:10], "url": link,
+                    "published": e.find("a:published", ns).text[:10], "published_at": e.find("a:published", ns).text, "url": link,
                     "short": "/shorts/" in link})
     return out
 
@@ -255,7 +255,7 @@ def write_feed(eps):
     for d in eps[:FEED_MAX]:
         v = d["_video"]
         items.append({
-            "id": v["id"], "title": v["title"], "date": v["published"], "ch": v.get("ch", "Benjamin Cowen"), "chId": v.get("chId") or CHANNEL_ID, "url": f"https://www.youtube.com/watch?v={v['id']}",
+            "id": v["id"], "title": v["title"], "date": v["published"], "pub": v.get("published_at") or v["published"], "ch": v.get("ch", "Benjamin Cowen"), "chId": v.get("chId") or CHANNEL_ID, "url": f"https://www.youtube.com/watch?v={v['id']}",
             "thumb": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", "note": REPO_BLOB + v["file"],
             "teza": d.get("teza_glowna", ""), "nastawienie": d.get("nastawienie", ""), "horyzont": d.get("horyzont", ""),
             "streszczenie": d.get("streszczenie", ""), "punkty": d.get("kluczowe_punkty") or [],
@@ -283,7 +283,7 @@ def rebuild_aggregates():
     for f in sorted(EP_DIR.glob("*.json")):
         d = json.loads(f.read_text())
         eps.append(d)
-    eps.sort(key=lambda d: d["_video"]["published"], reverse=True)
+    eps.sort(key=lambda d: d["_video"].get("published_at") or d["_video"]["published"], reverse=True)
     ind, charts = {}, {}
     for d in eps:
         v = d["_video"]
