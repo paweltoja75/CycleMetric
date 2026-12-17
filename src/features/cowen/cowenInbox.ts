@@ -112,7 +112,7 @@ export function keyPopup(channel: string, after: () => void): void {
 <ol class="cw-ul">
 <li>Otwórz <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> i zaloguj się kontem Google.</li>
 <li>Kliknij „Create API key”.</li>
-<li>Skopiuj kod (zaczyna się od „AIza”) i wklej go poniżej.</li>
+<li>Skopiuj cały klucz i wklej go poniżej. Google zmienia wygląd kluczy, więc może zaczynać się różnie.</li>
 </ol>
 <div class="cw-act"><input class="fld" id="kpKey" type="password" autocomplete="off" placeholder="Wklej klucz" aria-label="Klucz Gemini"><button class="cw-b ok" id="kpSave">Zapisz</button></div>
 <p class="sm" id="kpMsg">Klucz zostaje tylko na tym telefonie i liczy się do Twojego darmowego limitu. Nikt inny go nie używa.</p>
@@ -121,7 +121,8 @@ export function keyPopup(channel: string, after: () => void): void {
   $('kpLater')!.onclick = after;
   $('kpSave')!.onclick = () => {
     const k = ($('kpKey') as HTMLInputElement).value.trim(), msg = $('kpMsg')!;
-    if (!/^AIza[\w-]{30,}$/.test(k)) { msg.textContent = 'To nie wygląda na klucz Gemini (powinien zaczynać się od „AIza”).'; return; }
+    // Google zmienia format kluczy (dawniej „AIza…”), więc sprawdzamy tylko długość, a resztę mówi samo API
+    if (k.length < 20 || /\s/.test(k)) { msg.textContent = 'To nie wygląda na cały klucz. Skopiuj go jeszcze raz w całości.'; return; }
     msg.textContent = 'Sprawdzam klucz…';
     fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1', { headers: { 'x-goog-api-key': k } })
       .then((r) => {

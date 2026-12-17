@@ -1413,3 +1413,5 @@ Analiza trwała za długo (ponad #min). Spróbuj ponownie.|The analysis took too
 Nie udało się przeanalizować. Sprawdź internet i spróbuj ponownie.|Analysis failed. Check your internet and try again.
 Nie znalazłem tego odcinka. Odśwież listę.|Episode not found. Refresh the list.
 Wiadomości: odświeżanie i analiza na żądanie|Messages: refresh and on-demand analysis
+Skopiuj cały klucz i wklej go poniżej. Google zmienia wygląd kluczy, więc może zaczynać się różnie.|Copy the whole key and paste it below. Google changes how keys look, so it may start differently.
+To nie wygląda na cały klucz. Skopiuj go jeszcze raz w całości.|That doesn't look like the whole key. Copy it again in full.
