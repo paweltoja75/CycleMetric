@@ -88,3 +88,27 @@ export function loadInterestMonthly(): Promise<InterestData | null> {
     })
     .catch(() => c);
 }
+
+/** Miesięczne wyświetlenia dowolnego artykułu angielskiej Wikipedii od 07.2015 (cache 24 h). */
+export function cachedWikiMonthly(article: string): InterestData | null {
+  try {
+    const raw = localStorage.getItem('cm_wiki_m_' + article);
+    return raw ? (JSON.parse(raw) as InterestData) : null;
+  } catch {
+    return null;
+  }
+}
+export function loadWikiMonthly(article: string): Promise<InterestData | null> {
+  if (article === 'Bitcoin') return loadInterestMonthly();
+  const c = cachedWikiMonthly(article);
+  if (c && Date.now() - c.at < 24 * 3600_000) return Promise.resolve(c);
+  const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/${encodeURIComponent(article)}/monthly/20150701/${ymd(Date.now())}`;
+  return fetchWithTimeout(url, 10000)
+    .then((r) => r.json())
+    .then((j) => {
+      const d = { at: Date.now(), pts: parseWiki(j) };
+      if (d.pts.length) localStorage.setItem('cm_wiki_m_' + article, JSON.stringify(d));
+      return d.pts.length ? d : c;
+    })
+    .catch(() => c);
+}

@@ -54,6 +54,9 @@ import { mountSummaryHist } from './risk/summaryHistView';
 import { mountRiskDca } from './risk/riskDcaView';
 import { mountMidterm } from './cycles/midtermView';
 import { mountCowenButton } from './cowen/cowenInbox';
+import { mountCapitulation } from './sentiment/capitView';
+import { mountSocial } from './sentiment/socialView';
+import { mountFedCycles } from './cycles/fedCycleView';
 
 const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   calendar: mountCalendar,
@@ -110,6 +113,9 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   sumhist: mountSummaryHist,
   riskdca: mountRiskDca,
   midterm: mountMidterm,
+  capit: mountCapitulation,
+  social: mountSocial,
+  fedcycles: mountFedCycles,
 };
 
 export function mountFeatures(root: ParentNode = document): void {
