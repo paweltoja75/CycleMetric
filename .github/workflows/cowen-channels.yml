@@ -2,7 +2,8 @@ name: Lista kanałów automatu (z aplikacji)
 
 # Aplikacja (tryb twórcy) otwiera gotowe zgłoszenie „[kanał+] UC… Nazwa” albo „[kanał-] UC… Nazwa”
 # z etykietą kanal-automatu. Ten workflow dopisuje/usuwa kanał w docs/cowen/kanaly.json i zamyka zgłoszenie.
-# Działa tylko dla zgłoszeń właściciela repo.
+# Działa tylko dla zgłoszeń właściciela repo. GitHub (zwłaszcza w telefonie) bywa, że gubi etykietę
+# z linku, więc wystarczy też sam początek tytułu „[kanał+]” / „[kanał-]”.
 
 on:
   issues:
@@ -16,7 +17,7 @@ concurrency: cowen-watcher
 
 jobs:
   channel:
-    if: github.event.issue.user.login == github.repository_owner && contains(github.event.issue.labels.*.name, 'kanal-automatu')
+    if: github.event.issue.user.login == github.repository_owner && (contains(github.event.issue.labels.*.name, 'kanal-automatu') || startsWith(github.event.issue.title, '[kanał+]') || startsWith(github.event.issue.title, '[kanał-]'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
