@@ -4,7 +4,7 @@
  */
 import { cachedCowen, decide, decisions, issueUrl, loadCowen, markSeen, suggKey, suggestionsBySection, unseenCount, type Episode } from '../../core/cowenFeed';
 import { esc } from '../ui';
-import { COWEN_ID, creatorMode, creators, geminiKey, resolveChannel, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
+import { COWEN_ID, MAX_CREATORS, MAX_PER_DAY, phoneBudget, creatorMode, creators, geminiKey, resolveChannel, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
 import { analyzePending } from '../../core/cowenFeed';
 
 const ICON = '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
@@ -73,10 +73,11 @@ function creatorsHtml(): string {
   const list = creators();
   return `<p class="sm">Wybierz twórców z YouTube, których chcesz obserwować. Benjamin Cowen ma gotowe notatki z automatu. Dla innych kanałów analizę robi ten telefon Twoim darmowym kluczem Gemini.</p>
 <ul class="cw-ul" style="list-style:none;padding:0">${list.map((c) => `<li class="row" style="min-height:44px"><span>${esc(c.name)}${c.id === COWEN_ID ? ' <span class="sm">· notatki z automatu</span>' : ''}</span><button class="cw-b" data-rm="${esc(c.id)}">Usuń</button></li>`).join('') || '<li class="sm">Nikogo nie obserwujesz.</li>'}</ul>
-<div class="cw-act"><input class="fld" id="cwAdd" placeholder="@kanał albo link do kanału" style="flex:1;min-height:44px" aria-label="Dodaj kanał"><button class="cw-b ok" id="cwAddB">Dodaj</button></div>
+${list.length >= MAX_CREATORS ? `<p class="sm">Masz już ${MAX_CREATORS} kanałów, to maksimum. Usuń któryś, aby dodać nowy.</p>` : `<div class="cw-act"><input class="fld" id="cwAdd" placeholder="@kanał albo link do kanału" style="flex:1;min-height:44px" aria-label="Dodaj kanał"><button class="cw-b ok" id="cwAddB">Dodaj</button></div>`}
 ${list.some((c) => c.id === COWEN_ID) ? '' : '<div class="cw-act"><button class="cw-b" id="cwCowen">Przywróć Benjamina Cowena</button></div>'}
 <p class="sm" id="cwMsg"></p>
 <div class="eb">Klucz Gemini (darmowy)</div>
+<p class="sm">Limit: do ${MAX_PER_DAY} analiz na dobę (darmowy Gemini ogląda do 8 godzin filmów dziennie). Dziś: ${phoneBudget().used} z ${MAX_PER_DAY}. Najnowsze odcinki idą pierwsze, reszta czeka w kolejce do 14 dni.</p>
 <p class="sm">Załóż go na aistudio.google.com/apikey. Zostaje tylko na tym telefonie. Bez klucza zobaczysz nowe odcinki, ale bez analizy.</p>
 <div class="cw-act"><input class="fld" id="cwKey" type="password" autocomplete="off" placeholder="${geminiKey() ? 'Klucz zapisany' : 'Wklej klucz'}" style="flex:1;min-height:44px" aria-label="Klucz Gemini"><button class="cw-b ok" id="cwKeyB">Zapisz</button>${geminiKey() ? '<button class="cw-b" id="cwKeyX">Usuń klucz</button>' : ''}</div>
 <label class="row" style="min-height:48px;margin-top:8px"><span>Tryb twórcy aplikacji<br><span class="sm">Akceptuj otwiera zgłoszenie na GitHubie CycleMetric. Tylko dla autora aplikacji.</span></span><input type="checkbox" id="cwDev" ${creatorMode() ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--p)"></label>`;

@@ -15,7 +15,10 @@ const GKEY = 'cm_gemini_key';
 const AN_KEY = 'cm_yt_an_v1';
 const CREATOR_MODE = 'cm_creator_mode';
 const MAX_STORED = 40;
-const MAX_PER_DAY = 6;
+/** Darmowy Gemini: najwyżej 8 godzin filmów z YouTube na dobę na klucz. 8 odcinków (zwykle 15–40 min) zostawia zapas. */
+export const MAX_PER_DAY = 8;
+/** Więcej kanałów = dłuższa kolejka; przy 10 nowe odcinki zwykle mieszczą się w dobowym limicie. */
+export const MAX_CREATORS = 10;
 
 const ls = {
   get<T>(k: string, d: T): T { try { const v = localStorage.getItem(k); return v == null ? d : (JSON.parse(v) as T); } catch { return d; } },
@@ -147,6 +150,14 @@ async function analyzeWith(v: Video, key: string, model: string): Promise<Episod
 }
 
 const TRY_KEY = 'cm_yt_try';
+/** Ile analiz telefon zrobił w ostatnich 24 h i ile odcinków czeka w kolejce. */
+export function phoneBudget(videos: Video[] = []): { used: number; max: number; queue: number } {
+  const tries = ls.get<Record<string, number>>(TRY_KEY, {});
+  const used = Object.values(tries).filter((t) => Date.now() - t < 86_400_000).length;
+  const done = localAnalyses();
+  const queue = videos.filter((x) => !x.short && x.ch !== 'Benjamin Cowen' && !done[x.id] && Date.now() - x.t < 14 * 86_400_000).length;
+  return { used, max: MAX_PER_DAY, queue };
+}
 /** Analizuje najnowszy nieprzeanalizowany odcinek (jeden na raz, limit dzienny, błędy ponawiane po 3 h). */
 export async function analyzeNext(videos: Video[], skip: Set<string>): Promise<Episode | null> {
   const key = geminiKey();
