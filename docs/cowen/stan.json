@@ -1,9 +1,9 @@
 {
  "zrobione": [],
  "bledy": {
-  "oGzMA9J2Qr0": "2026-12-17: gemini-2.5-flash: HTTP 404 b'{\\n  \"error\": {\\n    \"code\": 404,\\n    \"message\": \"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs'"
+  "oGzMA9J2Qr0": "2026-12-17: gemini-3.5-flash: HTTP 503 b'{\\n  \"error\": {\\n    \"code\": 503,\\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\\n    \"status\": \"UNAVAILABLE\"\\n  }\\n}\\n'"
  },
  "proby": {
-  "oGzMA9J2Qr0": 1797502445.3005097
+  "oGzMA9J2Qr0": 1797504059.4322722
  }
 }
