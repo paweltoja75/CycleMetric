@@ -1,10 +1,98 @@
 {
-"updated": "2026-12-17T16:47:07Z",
+"updated": "2026-12-17T21:26:46Z",
 "episodes": [
+{
+"id": "ztH9dYneQUc",
+"title": "Randi Hipper: Money For A New Generation - ITC Conference 2026",
+"date": "2026-12-17",
+"pub": "2026-12-17T16:40:51+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=ztH9dYneQUc",
+"thumb": "https://i.ytimg.com/vi/ztH9dYneQUc/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-17_ztH9dYneQUc.md",
+"teza": "Tradycyjny system finansowy i edukacyjny zawodzi pokolenie Gen Z, a Bitcoin stanowi neutralną, dostępną dla każdego 'drabinę' do budowy niezależności i suwerenności finansowej w erze cyfrowej.",
+"nastawienie": "byczy",
+"horyzont": "długoterminowy / generacyjny / cykl",
+"streszczenie": "Randi Hipper (znana w sieci jako Miss Teen Crypto) przedstawia perspektywę pokolenia Gen Z na tradycyjny system monetarny, edukację finansową oraz rolę Bitcoina w budowaniu niezależności majątkowej. Prelegentka podkreśla, że młode pokolenie zostało postawione przed 'ścianą' trudności gospodarczych – gwałtowną inflacją, niedostępnością rynku nieruchomości oraz brakiem elementarnej edukacji finansowej w szkołach publicznych (gdzie według badań zaledwie 13% uczniów uczy się o pieniądzach). Gen Z czerpie wiedzę o finansach głównie z internetu, sztucznej inteligencji oraz od twórców internetowych, jednak kluczem pozostaje weryfikacja i praktyczne zrozumienie narzędzi. Bitcoin jest definiowany jako 'drabina' (the ladder) oferująca sprawiedliwy, bezstronny i niezmienny system monetarny z twardym limitem 21 milionów monet, działający 24/7 bez cenzury i pośredników. W przeciwieństwie do tradycyjnej bankowości podatnej na debanking, ograniczenia wiekowe i ingerencje rządowe, Bitcoin daje suwerenność finansową i jest pokojową rewolucją energetyczno-monetarną. Wystąpienie kończy się wezwaniem młodych ludzi do wzięcia odpowiedzialności za własną przyszłość finansową poprzez samokształcenie, małe zakupy i własną opiekę nad kluczami prywatnymi.",
+"punkty": [
+"Pokolenie Gen Z stoi w obliczu najtrudniejszych warunków makroekonomicznych od dekad (drogie nieruchomości, stopy 7%+, inflacja).",
+"Tylko 13% uczniów w USA uczy się w szkołach podstaw zarządzania pieniędzmi, co tworzy strukturalne uzależnienie od systemu.",
+"System bankowy nakłada sztuczne bariery wieku, godzin otwarcia i cenzury (de-banking, blokady transakcji).",
+"Bitcoin jest neutralny: nie posiada biurokratycznych 'gatekeeperów', działa 24/7/365 i traktuje każdego uczestnika identycznie.",
+"Twardy limit 21 milionów monet to matematyczna gwarancja rzadkości, niemożliwa do sfałszowania przez rządy czy banki centralne.",
+"Trzyetapowa ścieżka adaptacji dla początkujących: edukacja przed zakupem, start od mikrokwot (równowartość kawy) oraz pełna własność (własny portfel).",
+"Bitcoin pełni rolę globalnego koła ratunkowego dla praw człowieka i niezależności kobiet w krajach o reżimach opresyjnych.",
+"Rewolucja Bitcoina to pokojowa rewolucja energetyczno-monetarna oparta na dobrowolnym wyjściu z inflacyjnego systemu fiat."
+],
+"wskazniki": [
+{
+"n": "Hard Cap 21M",
+"o": "21 milionów monet",
+"i": "Gwarancja rzadkości i odporności na deprecjację siły nabywczej w przeciwieństwie do nielimitowanego dodruku walut fiducjarnych.",
+"nowy": false
+},
+{
+"n": "Wskaźnik edukacji finansowej młodzieży (13% Stat)",
+"o": "13%",
+"i": "Wskazuje na strukturalny brak przygotowania wchodzących na rynek pracy do zarządzania budżetem i inwestowania.",
+"nowy": true
+}
+],
+"scenariusze": [
+"Jeśli Szkoły i rządy nie wprowadzą rzetelnej edukacji finansowej dla młodzieży, → Pokolenie Gen Z będzie zmuszone czerpać wiedzę z algorytmów AI i mediów społecznościowych, co rodzi ryzyko manipulacji, ale też przyspiesza masową ucieczkę do Bitcoina.",
+"Jeśli Rządy wdrożą CBDC i zaostrzą procedury de-bankingu, → Bitcoin stanie się jedynym realnym schronieniem dla wolności słowa, wolności wyboru i suwerenności majątkowej jednostki."
+],
+"sekcje": [
+{
+"sekcja": "Akademia",
+"co_wyjasnia": "Wystąpienie dostarcza gotowej syntezy problemu braku edukacji finansowej (statystyka 13%) oraz 3-krokowego podejścia do Bitcoina (Learn before you earn, Start small, Own it).",
+"sugestia": "Wprowadzenie dedykowanej lekcji wprowadzającej dla początkujących 'Dlaczego Bitcoin to drabina (The Ladder)' z notatką z ITC 2026.",
+"gdzie": "Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026",
+"laczy_z": "Wnioski z ITC 2026",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Nastroje",
+"co_wyjasnia": "Wystąpienie tłumaczy specyfikę zachowań młodych inwestorów (Gen Z, media społecznościowe, konsumpcja w tempie 2x, wpływ influencerów).",
+"sugestia": "Rozszerzenie wskaźnika nastroju ulicy o metryki zaangażowania Gen Z w mediach społecznościowych i wyszukiwaniach.",
+"gdzie": "Analiza → Ryzyko → Sentyment → Nastroje: Nastrój ulicy",
+"laczy_z": "Nastrój ulicy",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Terminal/DCA",
+"co_wyjasnia": "Zalecenie 'Start small' (zaczynaj od małych kwot, np. równowartości kawy dziennie/tygodniowo) wspiera strategię micro-DCA.",
+"sugestia": "Dodanie w kalkulatorze predefiniowanego trybu 'Kawa DCA' ($5-$10 dziennie) pokazującego symulację budowania majątku w BTC przez 4-letni cykl.",
+"gdzie": "Analiza → Kompas → Teraz → Szczegóły: Szybki kalkulator",
+"laczy_z": "Szybki kalkulator",
+"forma": "przełącznik/opcja w karcie"
+}
+],
+"pomysly": [
+{
+"pomysl": "Karta edukacyjno-analityczna 'The Ladder: Bitcoin vs Tradycyjne Finanse', podsumowująca kluczowe różnice infrastrukturalne (24/7 vs godziny bankowe, 21M limit vs dodruk fiat, self-custody vs ryzyko de-bankingu).",
+"dane_darmowe": "dane statyczne protokołu BTC i wskaźniki podaży z węzła / mempool.space",
+"priorytet": "sredni",
+"gdzie": "Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026",
+"laczy_z": "Wnioski z ITC 2026",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"pomysl": "Tryb symulacji 'Micro-DCA dla studenta / Gen Z' w kalkulatorze wejścia, uwzględniający zakupy o wartości 5–20 USD miesięcznie/tygodniowo w oparciu o strefy niskiego ryzyka (Risk Band 0.0–0.3).",
+"dane_darmowe": "darmowe dane historyczne cen BTC (CoinGecko / Binance API)",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Ryzyko → Ryzyko: DCA ważone ryzykiem",
+"laczy_z": "DCA ważone ryzykiem",
+"forma": "przełącznik/opcja w karcie"
+}
+]
+},
 {
 "id": "-3PlpRFHHnY",
 "title": "Bitcoin: The Nature of Capitulations",
 "date": "2026-12-17",
+"pub": "2026-12-17",
 "ch": "Benjamin Cowen",
 "chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
 "url": "https://www.youtube.com/watch?v=-3PlpRFHHnY",
@@ -76,6 +164,7 @@
 "id": "oGzMA9J2Qr0",
 "title": "Bitcoin: The Bottoming Process",
 "date": "2026-12-17",
+"pub": "2026-12-17",
 "ch": "Benjamin Cowen",
 "chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
 "url": "https://www.youtube.com/watch?v=oGzMA9J2Qr0",
@@ -161,6 +250,7 @@
 "id": "3dueKjG3bXo",
 "title": "Preparing for the Next Major Collapse - ITC Conference 2026",
 "date": "2026-12-16",
+"pub": "2026-12-16",
 "ch": "Benjamin Cowen",
 "chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
 "url": "https://www.youtube.com/watch?v=3dueKjG3bXo",
@@ -255,6 +345,87 @@
 "pomysl": "Pulpit 'Hard Money vs Fiat Debt' monitorujący relację złota, srebra i BTC do podaży M2 i długu USA",
 "dane_darmowe": "FRED API",
 "priorytet": "sredni"
+}
+]
+},
+{
+"id": "Fky5pOl-lsc",
+"title": "Rob Wolff: It’s Not How Much You Make, It’s How Much You Keep - ITC Conference 2026",
+"date": "2026-12-15",
+"pub": "2026-12-15T20:40:04+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=Fky5pOl-lsc",
+"thumb": "https://i.ytimg.com/vi/Fky5pOl-lsc/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-15_Fky5pOl-lsc.md",
+"teza": "Prawdziwy sukces inwestora w kryptowalutach zależy od ochrony wypracowanego kapitału przed cyberprzestępczością poprzez dywersyfikację metod przechowywania oraz przed podatkami poprzez legalne strategie odpisu (analiza separacji kosztów nieruchomości) lub relokację jurysdykcyjną.",
+"nastawienie": "neutralny",
+"horyzont": "cykl / wieloletni (2024–2027+)",
+"streszczenie": "Wystąpienie Roba Wolffa (Digital Asset News) na konferencji ITC 2026 skupia się na kluczowej, lecz często pomijanej zasadzie inwestycyjnej: liczy się nie tylko to, ile zarobisz, ale ile faktycznie zatrzymasz. Prelegent zwraca uwagę na dwa największe zagrożenia dla kapitału inwestorów kryptowalutowych: cyberprzestępców (hakerów, scammerów) oraz fiskusa (podatki kapitałowe). Na autentycznych przykładach ofiar kradzieży (m.in. utrata 3,2 mln USD z portfela Ledger oraz 200 tys. USD przez sfałszowane urządzenie) pokazuje, że tradycyjne podejście 'zimnego portfela' nie gwarantuje pełnego bezpieczeństwa, zwłaszcza w obliczu zaawansowanego złośliwego oprogramowania, takiego jak fałszywe weryfikacje reCAPTCHA instalujące spyware poprzez skróty klawiszowe (Win+R / Ctrl+V). Jako rozwiązanie w zakresie bezpieczeństwa Wolff postuluje bezwzględną dywersyfikację form przechowywania (wiele modeli cold walletów, ETF-y, zaufani powiernicy). W drugiej części prezentacji omawia optymalizację podatkową zysków z krypto, prezentując analizę separacji kosztów nieruchomości (Cost Segregation Study) umożliwiającą 100% natychmiastowego odpisu amortyzacyjnego w roku 1, a także opcję relokacji do Portoryko w ramach Act 60 (gdzie stawka podatku od zysków kapitałowych wynosi 0%, a po 2026 r. wzrasta do 4%). Prezentację podsumowuje wezwanie do zabezpieczenia zysków przed nadchodzącym szczytem cyklu.",
+"punkty": [
+"Zarządzanie majątkiem krypto składa się z dwóch faz: wygenerowania zysków oraz ich skutecznej ochrony przed kradzieżą i podatkami.",
+"Nawet doświadczeni inwestorzy padają ofiarami kradzieży z cold walletów z powodu zaawansowanego złośliwego oprogramowania, socjotechniki lub wad w łańcuchu dostaw.",
+"Funkcja synchronizacji kodów Google Authenticator w chmurze stanowi poważną lukę bezpieczeństwa – jej przejęcie otwiera furtkę do wszystkich kont giełdowych.",
+"Złośliwe skrypty podszywające się pod zabezpieczenia reCAPTCHA nakazują użytkownikom wklejenie polecenia do konsoli Windows (Win+R / Ctrl+V), instalując niewykrywalne spyware.",
+"Dywersyfikacja przechowywania kapitału (różne marki cold walletów, zaufane giełdy, regulowane ETF-y spot) eliminuje ryzyko utraty całego majątku przy pojedynczym ataku.",
+"Podatek od zysków kapitałowych w USA przekracza 30%, co oznacza, że bez planowania podatkowego inwestor oddaje znaczną część zysków z hossy.",
+"Analiza Cost Segregation w nieruchomościach pozwala na natychmiastowe zamortyzowanie 20-25% wartości nieruchomości w 1. roku, kompensując zysk ze sprzedaży kryptowalut.",
+"Przeprowadzka do Portoryko (Act 60) pozwala na legalne osiągnięcie 0% podatku od zysków kapitałowych, jednak 'okno' na tę stawkę zamyka się 31 grudnia 2026 r. (od 2027 r. stawka wynosi 4%).",
+"Podatki od nieruchomości w Portoryko są zamrożone na poziomie wyceny z 1957 r., co drastycznie obniża koszty utrzymania luksusowych posiadłości w porównaniu ze stanami takimi jak Teksas czy Nowy Jork."
+],
+"wskazniki": [
+{
+"n": "Cost Segregation Write-off (Odpis separacji kosztów)",
+"o": "20-25% wartości zakupu nieruchomości (np. 120k USD przy cenie 600k USD)",
+"i": "Pozwala całkowicie zrównoważyć podatek od zysków kapitałowych z kryptowalut w danym roku podatkowym",
+"nowy": true
+},
+{
+"n": "Act 60 Capital Gain Rate (Stawka podatku od zysków kapitałowych w Portoryko)",
+"o": "0% (dla wniosków do 31 grudnia 2026 r.) / 4% (od 1 stycznia 2027 r.)",
+"i": "Daje możliwość całkowitego legalnego uniknięcia federalnego podatku od zysków kapitałowych w USA",
+"nowy": true
+}
+],
+"scenariusze": [
+"Jeśli Trzymasz 100% kryptowalut na jednym urządzeniu sprzętowym (np. Ledger) → W przypadku wycieku danych, ataku malware lub błędu oprogramowania ryzykujesz utratę 100% kapitału (pojedynczy punkt awarii)",
+"Jeśli Zrealizujesz duży zysk kapitałowy na krypto i reinwestujesz w nieruchomość na wynajem z analizą Cost Segregation → Możesz zredukować należny podatek dochodowy do 0 USD w pierwszym roku",
+"Jeśli Złożysz wniosek o Act 60 w Portoryko przed 31 grudnia 2026 r. → Zachowujesz stawkę 0% podatku od zysków kapitałowych do 2035 r.; po 1 stycznia 2027 r. nowi rezydenci płacą 4%"
+],
+"sekcje": [
+{
+"sekcja": "Akademia",
+"co_wyjasnia": "Wystąpienie Roba Wolffa z konferencji ITC 2026 omawia praktyczne zasady ochrony kapitału (cyberbezpieczeństwo cold storage) oraz legalne metody unikania podatku od zysków kapitałowych (Cost Segregation, Portoryko Act 60).",
+"sugestia": "Dodać pełne podsumowanie prezentacji Roba Wolffa jako dedykowaną notatkę edukacyjną z listą kontrolną weryfikacji bezpieczeństwa (audyt 2FA, ochrona przed złośliwym CAPTCHA) oraz kalkulatorem oszczędności podatkowej.",
+"gdzie": "Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026",
+"laczy_z": "Wnioski z ITC 2026",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Pulpit",
+"co_wyjasnia": "Prezentacja zwraca uwagę na konieczność uwzględnienia podatków przy realizacji celów zysku nominalnego w portfelu.",
+"sugestia": "Wprowadzić przełącznik 'Wartość netto po podatku' (domyślnie np. 19% w Polsce lub konfigurowalna stawka 0-30%) oraz wskaźnik dywersyfikacji nośników (ile % w cold walletach, ile w ETF/giełdach).",
+"gdzie": "Więcej: Kula Śnieżna",
+"laczy_z": "Kula Śnieżna",
+"forma": "przełącznik/opcja w karcie"
+}
+],
+"pomysly": [
+{
+"pomysl": "Kalkulator podatkowy exit-planu cyklu (Crypto-to-Real Estate Offset): symulacja ile podatku inwestor zaoszczędzi reinwestując zyski z BTC w nieruchomości lub zmieniając rezydencję podatkową na koniec cyklu hossy.",
+"dane_darmowe": "brak (własny model kalkulacyjny na podstawie stawek podatkowych)",
+"priorytet": "sredni",
+"gdzie": "Więcej → Plan i zakupy: Moje cele",
+"laczy_z": "Moje cele",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"pomysl": "Interaktywny audyt cyberbezpieczeństwa przechowywania BTC: checklist sprawdzająca podatności (czy włączona jest chmura w Google Authenticator, dywersyfikacja urządzeń Ledger/Trezor/Coldcard/ETF, test świadomości fałszywych weryfikacji reCAPTCHA).",
+"dane_darmowe": "brak",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Kompas → Akademia → Nauka: Akademia",
+"laczy_z": "Akademia",
+"forma": "rozbudowa istniejącej karty"
 }
 ]
 }

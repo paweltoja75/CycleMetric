@@ -1,0 +1,296 @@
+{
+ "streszczenie": "Wystąpienie Roba Wolffa (Digital Asset News) na konferencji ITC 2026 skupia się na kluczowej, lecz często pomijanej zasadzie inwestycyjnej: liczy się nie tylko to, ile zarobisz, ale ile faktycznie zatrzymasz. Prelegent zwraca uwagę na dwa największe zagrożenia dla kapitału inwestorów kryptowalutowych: cyberprzestępców (hakerów, scammerów) oraz fiskusa (podatki kapitałowe). Na autentycznych przykładach ofiar kradzieży (m.in. utrata 3,2 mln USD z portfela Ledger oraz 200 tys. USD przez sfałszowane urządzenie) pokazuje, że tradycyjne podejście 'zimnego portfela' nie gwarantuje pełnego bezpieczeństwa, zwłaszcza w obliczu zaawansowanego złośliwego oprogramowania, takiego jak fałszywe weryfikacje reCAPTCHA instalujące spyware poprzez skróty klawiszowe (Win+R / Ctrl+V). Jako rozwiązanie w zakresie bezpieczeństwa Wolff postuluje bezwzględną dywersyfikację form przechowywania (wiele modeli cold walletów, ETF-y, zaufani powiernicy). W drugiej części prezentacji omawia optymalizację podatkową zysków z krypto, prezentując analizę separacji kosztów nieruchomości (Cost Segregation Study) umożliwiającą 100% natychmiastowego odpisu amortyzacyjnego w roku 1, a także opcję relokacji do Portoryko w ramach Act 60 (gdzie stawka podatku od zysków kapitałowych wynosi 0%, a po 2026 r. wzrasta do 4%). Prezentację podsumowuje wezwanie do zabezpieczenia zysków przed nadchodzącym szczytem cyklu.",
+ "teza_glowna": "Prawdziwy sukces inwestora w kryptowalutach zależy od ochrony wypracowanego kapitału przed cyberprzestępczością poprzez dywersyfikację metod przechowywania oraz przed podatkami poprzez legalne strategie odpisu (analiza separacji kosztów nieruchomości) lub relokację jurysdykcyjną.",
+ "nastawienie": "neutralny",
+ "horyzont": "cykl / wieloletni (2024–2027+)",
+ "os_czasu": [
+  {
+   "czas": "00:00",
+   "co_mowi": "Prowadząca zapowiada kolejnego prelegenta konferencji ITC, Roba Wolffa z kanału Digital Asset News, podkreślając jego zaangażowanie w edukację na temat ochrony wypracowanego kapitału.",
+   "co_widac": "Scena konferencyjna w Miami, ekran z napisem 'Thank You Miami - Ben Cowen - James Check - Alessio Rastani...', prowadząca z mikrofonem i wchodzący Rob Wolff.",
+   "wniosek": "Rozpoczęcie prezentacji na temat bezpieczeństwa aktywów cyfrowych i zarządzania zyskami."
+  },
+  {
+   "czas": "00:44",
+   "co_mowi": "Rob wita publiczność, zapowiadając szybkie, 15-minutowe wystąpienie w formie ostrzeżenia publicznego (PSA). Wskazuje temat: 'It's not how much you make, it's how much you keep'.",
+   "co_widac": "Slajd tytułowy: 'It's not how much you make. It's how much you keep. *ITC Conference. Rob Wolff - Digital Asset News - Into the Cryptoverse 2026'.",
+   "wniosek": "Kluczowym elementem strategii inwestycyjnej jest zarządzanie ryzykiem utraty zysków na rzecz oszustów lub podatków."
+  },
+  {
+   "czas": "01:35",
+   "co_mowi": "Prelegent pyta o sztuczną inteligencję i wprowadza kod QR dający dostęp do prezentowanych strategii.",
+   "co_widac": "Slajd z kodem QR, logo DAN i napis 'Thank you everyone. Rob Wolff - Digital Asset News - Into the Cryptoverse 2026'.",
+   "wniosek": "Materiały i strategie mają ułatwić analizę za pomocą narzędzi AI (np. Claude, Grok)."
+  },
+  {
+   "czas": "02:40",
+   "co_mowi": "Rob żartobliwie przytacza negatywne komentarze z mediów społecznościowych na temat swoich występów na NFA Live z Benem Cowenem i Guyem ze Swann, dziękując społeczności za dystans.",
+   "co_widac": "Slajdy z zabawnymi zrzutami ekranu z Twittera/YouTube krytykującymi Roba w komiczny sposób.",
+   "wniosek": "Budowanie luźnej relacji z widownią przed przejściem do poważnych tematów bezpieczeństwa."
+  },
+  {
+   "czas": "03:59",
+   "co_mowi": "Przedstawienie hipotetycznej / realnej sytuacji z 19 grudnia 2024 r.: Bitcoin przekroczył 100 tys. USD (4 grudnia), a następnie skorygował do 98 tys. USD. Rob odbiera telefon od znajomego 'Jerry'ego', któremu skradziono 3,2 miliona USD w krypto.",
+   "co_widac": "Slajd z datą 'December 19th, 2024 | 08:04am', BTC: $98k, oraz zapis dialogu SMS/telefonu: 'Jerry: It's Gone... ALL OF IT - $3.2 Million'.",
+   "wniosek": "Szczyty hossy niosą za sobą ogromną falę wyrafinowanych ataków na inwestorów posiadających znaczące majątki."
+  },
+  {
+   "czas": "04:40",
+   "co_mowi": "Obalenie mitu 'Jestem bezpieczny, bo mam portfel sprzętowy Ledger i jestem sprytny'. Jerry posiadał portfel Ledger, a mimo to został całkowicie wyczyszczony.",
+   "co_widac": "Memy z 'Gigachad' przechodzącym w krzyk, obok zdjęcie urządzenia Ledger Nano.",
+   "wniosek": "Samo posiadanie cold storage nie gwarantuje 100% bezpieczeństwa w przypadku zaawansowanych wektorów ataku."
+  },
+  {
+   "czas": "05:18",
+   "co_mowi": "Rob omawia analizę wektora ataku u poszkodowanego: komputer z Costco, brak wycieku frazy seed na papierze, ale błąd w chmurze Google Authenticator (synchronizacja kodów 2FA w chmurze bez zabezpieczenia).",
+   "co_widac": "Slajdy przedstawiające listę pytań kontrolnych (audyt incydentu) oraz zrzut ekranu Google Authenticator z włączoną synchronizacją chmurową (ikona zielonej chmurki).",
+   "wniosek": "Kopia zapasowa 2FA w chmurze Google tworzy krytyczny punkt podatności; przejęcie konta Google daje dostęp do kodów 2FA na giełdach."
+  },
+  {
+   "czas": "06:19",
+   "co_mowi": "Prezentacja kolejnych historii poszkodowanych: Matt tracący 350 tys. USD oszczędności życia, 84-letni Robert okradziony na Coinbase, Anton z Indonezji tracący 200 tys. USD przez sfałszowany Ledger kupiony od rzekomo autoryzowanego resellera (Crypto Bilis).",
+   "co_widac": "Zrzuty ekranu autentycznych e-maili i postów z opisem strat: Matt ($350,000), Robert (84 lata, oszczędności dla 8 wnuków), Anton ($200,000 na edukację syna).",
+   "wniosek": "Błędy w łańcuchu dostaw urządzeń oraz socjotechnika doprowadzają do życiowych tragedii całych rodzin."
+  },
+  {
+   "czas": "07:15",
+   "co_mowi": "Rob ujawnia własną stratę: 25 maja utracił 17 500 USD z MetaMask w ciągu 3 godzin. Wskazuje mechanizm ataku: fałszywa weryfikacja CAPTCHA.",
+   "co_widac": "Slajd 'May 25, 2026. 3 hours. $17,500. Gone. MetaMask'. Następnie przykłady fałszywych weryfikacji 'Press Windows Key + R, Ctrl+V, Enter'.",
+   "wniosek": "Nowy typ złośliwego oprogramowania wymusza wklejenie i uruchomienie skryptu PowerShell podszywającego się pod weryfikację CAPTCHA, instalując spyware i drenując portfele."
+  },
+  {
+   "czas": "08:30",
+   "co_mowi": "Statystyki ataków: Cold storage nie jest już niezdobytą fortecą. 6,3 mld USD w Binance, 1,5 mld Bybit, 282 mln Trezor fake support call, wyciek 272k klientów Ledgera, ataki fizyczne ('wrench attacks'). Liczba okradzionych wzrosła z 40k (2022) do ponad 80k (2025/2026).",
+   "co_widac": "Slajd 'Cold storage isn't a fortress anymore' ze statystykami kradzieży oraz slajd 'The target moved to you: 40K (2022) -> 80K+ (2025)'.",
+   "wniosek": "Ataki przenoszą się z centralnych giełd bezpośrednio na użytkowników końcowych i ich urządzenia."
+  },
+  {
+   "czas": "09:28",
+   "co_mowi": "Rozwiązanie w zakresie bezpieczeństwa: dywersyfikacja przechowywania. Rozbicie aktywów pomiędzy różne portfele (Ledger, Trezor, Tangem, Coldcard) oraz ETF spot.",
+   "co_widac": "Slajd: 'Diversify your storage like you diversify your portfolio' - porównanie trzymania 100% w jednym miejscu (100% ryzyka) vs 4 różne miejsca (Ledger, Trezor, Tangem, ETF).",
+   "wniosek": "Zasada 'Not your keys, not your crypto' może w pewnych okolicznościach oznaczać 'Not your keys, not your problem' przy korzystaniu z regulowanych ETF-ów dla części kapitału."
+  },
+  {
+   "czas": "10:55",
+   "co_mowi": "Druga część: ochrona przed podatkami (IRS). W USA podatek od dużego zysku ze sprzedaży krypto wynosi ponad 30% (federalny + NIIT + stanowy).",
+   "co_widac": "Slajd '30%+ What a mainland investor can hand over on a big crypto sale'. Plakat 'I want your taxes' wujka Sama.",
+   "wniosek": "Brak planowania podatkowego przed realizacją zysków w hossie pozbawia inwestora niemal 1/3 wypracowanego majątku."
+  },
+  {
+   "czas": "11:26",
+   "co_mowi": "Opcje podatkowe: Odroczenie (Defer taxes: Charitable Remainder Trust), Unikanie (Avoid taxes: pożyczki, Roth IRA), Neutralizacja (Offset taxes: odpisy z nieruchomości).",
+   "co_widac": "Slajd z trzema kolumnami: DEFER TAXES, AVOID TAXES, OFFSET TAXES (pomarańczowe wyróżnienie).",
+   "wniosek": "Legalna minimalizacja podatków (tax minimization) jest obowiązkiem każdego świadomego inwestora."
+  },
+  {
+   "czas": "12:11",
+   "co_mowi": "Wyjaśnienie 'Cost Segregation Analysis': rekwalifikacja części nieruchomości mieszkalnej ze standardowego 27,5-letniego okresu amortyzacji na 5, 7 lub 15 lat, co dzięki ustawie pozwala na 100% odpisu w pierwszym roku.",
+   "co_widac": "Slajd: 'The offset: Crypto -> Real Estate (Cost Seg Analysis)'. Wyjaśnienie odpisów dla nieruchomości na wynajem krótkoterminowy.",
+   "wniosek": "Zyski z krypto można przenieść w rynek nieruchomości i natychmiastowo zneutralizować należny podatek dochodowy."
+  },
+  {
+   "czas": "13:00",
+   "co_mowi": "Przykład liczbowy: 300 000 USD zysku z krypto = 100 000 USD podatku (30%). Kupno nieruchomości na wynajem za 600 000 USD generuje 120 000 USD odpisu z Cost Seg, całkowicie kasując 100 000 USD podatku.",
+   "co_widac": "Kalkulacja slajdowa: Crypto gain $300k, Tax bill ~$100k, Buy short-term rental $600k -> Cost seg write-off $120k. Schemat podziału na shell ($360k), wyposażenie ($86,4k), ulepszenia gruntu ($33,6k), grunt ($120k).",
+   "wniosek": "Rzeczywiste wykorzystanie przepisów podatkowych pozwala zachować 100 000 USD w kieszeni inwestora i zamienić podatek w namacalny majątek."
+  },
+  {
+   "czas": "15:06",
+   "co_mowi": "Opcja atomowa: relokacja do Portoryko w ramach ustawy Act 60. Stawka 0% podatku od zysków kapitałowych przy aplikacji do końca 2026 r., od 1 stycznia 2027 r. stawka wzrasta do 4%. Podatek od nieruchomości w Portoryko oparty na wartości z 1957 r.",
+   "co_widac": "Slajdy: 'Puerto Rico - Act 60 - Individual Investor: 0%'. Zmiana na 4% po 1 stycznia 2027 r. Porównanie podatku od domu o wartości 1,5 mln USD: Portoryko ~3 000 USD vs Teksas 24 000 USD vs New Jersey 33 000 USD.",
+   "wniosek": "Portoryko oferuje bezprecedensowe schronienie podatkowe dla rezydentów spełniających warunki (183 dni w roku, darowizny 10k USD, zakup domu)."
+  },
+  {
+   "czas": "17:15",
+   "co_mowi": "Wskazówki wykonawcze: budowa zespołu w Portoryko (prawnik Act 60 Jaime Aponte-Parsi, audytor RSM Puerto Rico, agent nieruchomości Efrain Gonzalez) oraz lokalne organizacje charytatywne (Amigos de los Animales, Protechos).",
+   "co_widac": "Slajdy z kontaktami do specjalistów oraz stronami fundacji charytatywnych.",
+   "wniosek": "Skuteczna optymalizacja wymaga współpracy z certyfikowanymi ekspertami prawno-podatkowymi."
+  },
+  {
+   "czas": "18:07",
+   "co_mowi": "Podsumowanie: 1. Zdywersyfikuj metody przechowywania, 2. Wybierz swój dom podatkowy, 3. Zaprzęgnij wypracowane zyski do pracy. Prelegent dziękuje uczestnikom.",
+   "co_widac": "Slajd podsumowujący: 'Diversify your storage. Pick your tax home. Put your gains to work.' wraz z kodem QR do serwisu danteachescrypto.com.",
+   "wniosek": "Ochrona kapitału przed cyberzagrożeniami i fiskusem to filar długoterminowego budowania bogactwa."
+  }
+ ],
+ "wykresy": [
+  {
+   "nazwa": "Symulacja podatkowa: Zysk krypto vs odpis amortyzacyjny nieruchomości (Cost Segregation)",
+   "zrodlo": "inne",
+   "symbol": "BTC / USD / Real Estate",
+   "interwal": "roczny",
+   "wskazniki": [
+    "Cost Segregation Write-off",
+    "Bonus Depreciation 100%"
+   ],
+   "co_pokazuje": "Porównanie zapłaty 100 000 USD podatku (30% od 300k USD) z zakupem nieruchomości za 600k USD generującym 120 000 USD natychmiastowego odpisu w 1. roku",
+   "czas": "13:00"
+  },
+  {
+   "nazwa": "Porównanie rocznego podatku od nieruchomości (dom o wartości 1,5 mln USD)",
+   "zrodlo": "inne",
+   "symbol": "Property Tax Comparison",
+   "interwal": "roczny",
+   "wskazniki": [
+    "Effective property tax rate"
+   ],
+   "co_pokazuje": "Zestawienie efektywnego podatku katastralnego: Portoryko (baza z 1957 r.) = 3 000 USD/rok, Teksas (1,6%) = 24 000 USD/rok, Nowy Jork/New Jersey (2,2%) = 33 000 USD/rok",
+   "czas": "17:07"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "Cost Segregation Write-off (Odpis separacji kosztów)",
+   "definicja": "Rekwalifikacja elementów wyposażenia (meble, sprzęt AGD, podłogi - 5 lat) i ulepszeń terenu (ogrodzenia, chodniki - 15 lat) z 27,5-letniego standardowego okresu amortyzacji nieruchomości na natychmiastowy odpis w roku zakupu",
+   "odczyt_teraz": "20-25% wartości zakupu nieruchomości (np. 120k USD przy cenie 600k USD)",
+   "interpretacja": "Pozwala całkowicie zrównoważyć podatek od zysków kapitałowych z kryptowalut w danym roku podatkowym",
+   "nowy": true
+  },
+  {
+   "nazwa": "Act 60 Capital Gain Rate (Stawka podatku od zysków kapitałowych w Portoryko)",
+   "definicja": "Preferencyjna stawka podatkowa dla rezydentów Portoryko spełniających wymóg min. 183 dni pobytu w roku",
+   "odczyt_teraz": "0% (dla wniosków do 31 grudnia 2026 r.) / 4% (od 1 stycznia 2027 r.)",
+   "interpretacja": "Daje możliwość całkowitego legalnego uniknięcia federalnego podatku od zysków kapitałowych w USA",
+   "nowy": true
+  }
+ ],
+ "poziomy_cenowe": [
+  {
+   "aktywo": "BTC",
+   "poziom": "100000",
+   "rola": "historyczny poziom psychologiczny (przebity 4 grudnia 2024 r.)"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "98000",
+   "rola": "poziom lokalnej korekty w grudniu 2024 r."
+  }
+ ],
+ "daty_i_analogie": [
+  "4 grudnia 2024 r. – pierwsze historyczne przekroczenie 100k USD przez BTC",
+  "19 grudnia 2024 r. – korekta BTC do 98k USD i przykład dramatycznego wyczyszczenia portfela na 3,2 mln USD",
+  "25 maja 2026 r. – incydent kradzieży środków z portfela MetaMask Roba Wolffa (17,5 tys. USD) przez fałszywą weryfikację CAPTCHA",
+  "31 grudnia 2026 r. (23:59) – ostateczny termin złożenia wniosku o stawkę 0% podatku Act 60 w Portoryko przed podwyżką do 4% od 1 stycznia 2027 r.",
+  "1957 r. – rok bazowy wyceny nieruchomości w Portoryko na potrzeby podatku katastralnego (Ley de Contribución Municipal sobre la Propiedad de 1991)"
+ ],
+ "makro": [
+  "Stawka podatku od zysków kapitałowych w USA (federalny zysk długoterminowy 20% + NIIT 3,8% + podatki stanowe = 30%+)",
+  "Potencjalna recesja lub stagflacja na rynku nieruchomości i zapotrzebowanie na wynajem krótkoterminowy/średnioterminowy",
+  "Regulacje prawne i rezydencje podatkowe (Portoryko Act 60 jako wewnętrzne schronienie podatkowe dla obywateli USA)",
+  "Ryzyko systemowe giełd kryptowalutowych i ekspozycja ETF-ów spot"
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "Trzymasz 100% kryptowalut na jednym urządzeniu sprzętowym (np. Ledger)",
+   "to": "W przypadku wycieku danych, ataku malware lub błędu oprogramowania ryzykujesz utratę 100% kapitału (pojedynczy punkt awarii)",
+   "prawdopodobienstwo": "wysokie w ujęciu długoterminowym"
+  },
+  {
+   "jesli": "Zrealizujesz duży zysk kapitałowy na krypto i reinwestujesz w nieruchomość na wynajem z analizą Cost Segregation",
+   "to": "Możesz zredukować należny podatek dochodowy do 0 USD w pierwszym roku",
+   "prawdopodobienstwo": "bardzo wysokie przy prawidłowym audycie CPA"
+  },
+  {
+   "jesli": "Złożysz wniosek o Act 60 w Portoryko przed 31 grudnia 2026 r.",
+   "to": "Zachowujesz stawkę 0% podatku od zysków kapitałowych do 2035 r.; po 1 stycznia 2027 r. nowi rezydenci płacą 4%",
+   "prawdopodobienstwo": "pewne zgodnie z przepisami prawnymi"
+  }
+ ],
+ "cytaty": [
+  {
+   "czas": "00:56",
+   "tekst": "It's not how much you make. It's how much you keep."
+  },
+  {
+   "czas": "04:25",
+   "tekst": "No, 3.2 million dollars, Rob. 3.2 million dollars is gone."
+  },
+  {
+   "czas": "08:18",
+   "tekst": "Congrats! You just installed spyware & malware!"
+  },
+  {
+   "czas": "08:30",
+   "tekst": "Cold storage isn't a fortress anymore."
+  },
+  {
+   "czas": "09:20",
+   "tekst": "Not your keys, not your crypto. I love that phrase... until everything goes wrong."
+  },
+  {
+   "czas": "09:37",
+   "tekst": "Not your keys, not your crypto. Not your keys, not your problem?"
+  },
+  {
+   "czas": "18:07",
+   "tekst": "Diversify your storage. Pick your tax home. Put your gains to work."
+  }
+ ],
+ "co_nowego": [
+  "Analiza wektora ataku przez fałszywą weryfikację 'Click-Fix CAPTCHA' wymuszającą uruchomienie skrótu klawiszowego Win+R i wklejenie kodu PowerShell",
+  "Ostrzeżenie przed automatyczną synchronizacją kodów Google Authenticator z chmurą Google Cloud",
+  "Prezentacja strategii Cost Segregation Study w nieruchomościach jako tarczy podatkowej przeciwko podatkowi od zysków kapitałowych z kryptowalut",
+  "Szczegółowe omówienie nadchodzących zmian w ustawie Act 60 w Portoryko (przejście ze stawki 0% na 4% z końcem 2026 r.)"
+ ],
+ "kluczowe_punkty": [
+  "Zarządzanie majątkiem krypto składa się z dwóch faz: wygenerowania zysków oraz ich skutecznej ochrony przed kradzieżą i podatkami.",
+  "Nawet doświadczeni inwestorzy padają ofiarami kradzieży z cold walletów z powodu zaawansowanego złośliwego oprogramowania, socjotechniki lub wad w łańcuchu dostaw.",
+  "Funkcja synchronizacji kodów Google Authenticator w chmurze stanowi poważną lukę bezpieczeństwa – jej przejęcie otwiera furtkę do wszystkich kont giełdowych.",
+  "Złośliwe skrypty podszywające się pod zabezpieczenia reCAPTCHA nakazują użytkownikom wklejenie polecenia do konsoli Windows (Win+R / Ctrl+V), instalując niewykrywalne spyware.",
+  "Dywersyfikacja przechowywania kapitału (różne marki cold walletów, zaufane giełdy, regulowane ETF-y spot) eliminuje ryzyko utraty całego majątku przy pojedynczym ataku.",
+  "Podatek od zysków kapitałowych w USA przekracza 30%, co oznacza, że bez planowania podatkowego inwestor oddaje znaczną część zysków z hossy.",
+  "Analiza Cost Segregation w nieruchomościach pozwala na natychmiastowe zamortyzowanie 20-25% wartości nieruchomości w 1. roku, kompensując zysk ze sprzedaży kryptowalut.",
+  "Przeprowadzka do Portoryko (Act 60) pozwala na legalne osiągnięcie 0% podatku od zysków kapitałowych, jednak 'okno' na tę stawkę zamyka się 31 grudnia 2026 r. (od 2027 r. stawka wynosi 4%).",
+  "Podatki od nieruchomości w Portoryko są zamrożone na poziomie wyceny z 1957 r., co drastycznie obniża koszty utrzymania luksusowych posiadłości w porównaniu ze stanami takimi jak Teksas czy Nowy Jork."
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Akademia",
+   "co_wyjasnia": "Wystąpienie Roba Wolffa z konferencji ITC 2026 omawia praktyczne zasady ochrony kapitału (cyberbezpieczeństwo cold storage) oraz legalne metody unikania podatku od zysków kapitałowych (Cost Segregation, Portoryko Act 60).",
+   "sugestia": "Dodać pełne podsumowanie prezentacji Roba Wolffa jako dedykowaną notatkę edukacyjną z listą kontrolną weryfikacji bezpieczeństwa (audyt 2FA, ochrona przed złośliwym CAPTCHA) oraz kalkulatorem oszczędności podatkowej.",
+   "gdzie": "Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026",
+   "laczy_z": "Wnioski z ITC 2026",
+   "forma": "rozbudowa istniejącej karty"
+  },
+  {
+   "sekcja": "Pulpit",
+   "co_wyjasnia": "Prezentacja zwraca uwagę na konieczność uwzględnienia podatków przy realizacji celów zysku nominalnego w portfelu.",
+   "sugestia": "Wprowadzić przełącznik 'Wartość netto po podatku' (domyślnie np. 19% w Polsce lub konfigurowalna stawka 0-30%) oraz wskaźnik dywersyfikacji nośników (ile % w cold walletach, ile w ETF/giełdach).",
+   "gdzie": "Więcej: Kula Śnieżna",
+   "laczy_z": "Kula Śnieżna",
+   "forma": "przełącznik/opcja w karcie"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Kalkulator podatkowy exit-planu cyklu (Crypto-to-Real Estate Offset): symulacja ile podatku inwestor zaoszczędzi reinwestując zyski z BTC w nieruchomości lub zmieniając rezydencję podatkową na koniec cyklu hossy.",
+   "dane_darmowe": "brak (własny model kalkulacyjny na podstawie stawek podatkowych)",
+   "priorytet": "sredni",
+   "gdzie": "Więcej → Plan i zakupy: Moje cele",
+   "laczy_z": "Moje cele",
+   "forma": "nowa seria na istniejącym wykresie"
+  },
+  {
+   "pomysl": "Interaktywny audyt cyberbezpieczeństwa przechowywania BTC: checklist sprawdzająca podatności (czy włączona jest chmura w Google Authenticator, dywersyfikacja urządzeń Ledger/Trezor/Coldcard/ETF, test świadomości fałszywych weryfikacji reCAPTCHA).",
+   "dane_darmowe": "brak",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Kompas → Akademia → Nauka: Akademia",
+   "laczy_z": "Akademia",
+   "forma": "rozbudowa istniejącej karty"
+  }
+ ],
+ "transkrypcja": "[00:00] our next speaker,\n[00:05] Rob Wolff, Digital Asset News.\n[00:09] He's been lately dedicated\n[00:13] to helping people keep the money\n[00:17] that they've worked so hard to make.\n[00:20] So, whenever I think I'm getting scammed,\n[00:23] I just call my cousin,\n[00:26] and he's a criminal defense attorney.\n[00:29] So,\n[00:30] if that tells you the type of people\n[00:33] I'm used to dealing with,\n[00:36] um,\n[00:37] that's that's about,\n[00:40] you know, that's all I need to say.\n[00:43] So, Rob, please welcome\n[00:46] Rob Wolff.\n[01:31] Okay.\n[01:35] Hello, everybody.\n[01:38] Ah, this is a nice room.\n[01:41] Look at all you guys.\n[01:44] Thank you for coming in.\n[01:46] We appreciate it.\n[01:48] So, today, we're\n[01:52] it's a pretty much like a PSA essentially.\n[01:56] I'm going to make this really quick.\n[01:58] It's about 15 minutes or so.\n[02:01] It's not how much you make.\n[02:04] It's how much you keep.\n[02:06] And today and tomorrow,\n[02:09] you guys are going to hear\n[02:12] a lot of different ways to\n[02:16] expand your portfolio\n[02:19] and to get a nice ROI\n[02:22] and to really make things go.\n[02:25] And it's great if you can do,\n[02:29] you know, these things called as\n[02:32] I'm going to use the P word.\n[02:35] It's called profits.\n[02:39] I know right now it doesn't seem like that, right?\n[02:44] It sucks.\n[02:47] But I will tell you right now,\n[02:50] as time goes on and you start to listen\n[02:54] to the people that are here,\n[02:58] that ROI, everything increases and it'll be great.\n[03:04] But it does you absolutely no good\n[03:08] if you lose it all\n[03:13] as time goes on\n[03:16] in certain ways.\n[03:18] And there's two ways you can really do that.\n[03:22] There's these scammers and hackers\n[03:26] and the biggest crooks of all,\n[03:30] government.\n[03:34] So, with this one, I'll say like this.\n[03:38] First of all, has anybody heard of AI?\n[03:47] Okay.\n[03:49] Does anybody use AI?\n[03:52] I'm sorry, SSI.\n[03:56] Has anybody used SSI?\n[04:00] So, for this one, I use it all the time.\n[04:04] I think it's a pretty good thing to do.\n[04:07] The things we're going to talk about today,\n[04:10] these strategies,\n[04:13] if you'd like to\n[04:17] put that into Grock or Claude,\n[04:21] I think it's a lot easier to do that\n[04:25] than having to remember\n[04:28] what everybody said.\n[04:32] That QR code, which I'll leave up at the very end,\n[04:37] will give you access to that\n[04:40] so you can download it,\n[04:44] or actually, you can view it\n[04:47] and you can put that into Claude or Grock\n[04:51] or whatever else,\n[04:54] and you can use these strategies moving forward.\n[04:58] So, it makes a lot of sense.\n[05:02] And also, before I get started,\n[05:05] I want to say\n[05:09] everybody here,\n[05:13] uh, thank you\n[05:17] for watching the videos\n[05:21] and supporting us\n[05:25] and going through it.\n[05:28] I I will say that everybody here\n[05:32] has either watched my videos\n[05:36] or probably NFA live with with me,\n[05:40] Ben and Guy.\n[05:43] So,\n[05:45] so thank you for all the things\n[05:49] you guys have done\n[05:52] and and the comments that you've left\n[05:56] and and just watching the videos.\n[06:00] I I greatly appreciate it.\n[06:04] And because of that,\n[06:07] I'd like to just give you a\n[06:11] some of the best\n[06:16] comments we've had\n[06:21] as time has gone on.\n[06:26] Comment number one,\n[06:33] this is boring.\n[06:39] And I have to say, okay, I got you.\n[06:44] This is from Grandpa Rock.\n[06:49] And uh,\n[06:51] Monkey Hero says,\n[06:54] I'm really disappointed in all of you.\n[06:57] And I said, why are you selling my parents?\n[07:01] So then also, we have one from\n[07:05] Geardown's flap up,\n[07:10] Dan, please listen to me.\n[07:13] Go cross some highway while blindfolded.\n[07:20] The world does not need another YouTuber\n[07:25] who reads tweets and has no other use.\n[07:29] We promise we will not miss you.\n[07:34] XD, XD, XD.\n[07:41] That was a pretty good one.\n[07:44] But then these ones,\n[07:48] Adam Bloom says,\n[07:51] it's a credit to how likable Rob is,\n[07:55] that he's the delight to have in this trio\n[08:00] despite having nowhere near\n[08:05] the intellect of the other two guys.\n[08:12] So for Guy and Ben,\n[08:17] thank you for allowing me\n[08:21] to be on NFA live.\n[08:23] I appreciate you.\n[08:26] And then lastly,\n[08:29] this is one of my favorite ones of all time.\n[08:33] Stiley Pizza,\n[08:36] it's a good one.\n[08:39] Rob is like that one dumb friend\n[08:44] in a friend group\n[08:48] that sticks around\n[08:51] because everyone is too nice\n[08:55] to kick him out.\n[09:35] That was pretty good.\n[09:38] And it wasn't just this one.\n[09:41] I thought to myself,\n[09:43] that's pretty good, I'll give it to,\n[09:46] but it wasn't just that, it was that\n[09:49] 16 people agreed with him.\n[10:14] So,\n[10:18] roughly,\n[10:22] that does not keep me up at night.\n[10:26] This is what keeps me up at night.\n[10:31] I'm going to take you guys back to 2024.\n[10:37] During this time,\n[10:41] Bitcoin had just crossed 100k.\n[10:46] This is in December 19th, 2024.\n[10:51] Now, it had gone down to 98k.\n[10:56] I get this message.\n[10:59] A friend of mine calls me up.\n[11:02] Jerry, not his real name.\n[11:07] What's up, Jerry? It's gone.\n[11:11] What's gone? My crypto.\n[11:14] Like, like a little bit,\n[11:18] or like uh what are your your your your wallet?\n[11:24] No, $3.2 million, Rob.\n[11:30] $3.2 million is gone.\n[11:37] I know Jerry, it's not his real name.\n[11:42] He had sold his house in California,\n[11:47] had not paid the capital gains tax,\n[11:51] lost everything, and now he has to pay that money.\n[11:56] Where's that money going to come from?\n[12:00] What do I do?\n[12:05] Can't do much.\n[12:09] So, the question you're probably saying\n[12:12] to yourself is like, Rob,\n[12:16] how much I know what I'm doing.\n[12:22] I'm a Chad.\n[12:30] I got a cold storage device.\n[12:34] I keep it on paper.\n[12:37] This moron,\n[12:40] he probably just put it in some\n[12:44] Metamask wallet, stupid.\n[12:49] Moron.\n[12:54] It was a ledger.\n[12:58] So, it was a ledger.\n[13:02] And I'm not going to say\n[13:05] there's there's a whole on ledger.\n[13:08] I'm saying this is what happened,\n[13:12] and this was the conversation.\n[13:16] I checked my exchange accounts first\n[13:21] and they were drained.\n[13:24] I thought, well, that sucks,\n[13:27] but at least I have my ledger.\n[13:30] I checked my ledger and it's wiped out, too.\n[13:34] What the F am I supposed to do now?\n[13:40] What do you say to a friend like that?\n[13:46] And it's not just him.\n[13:51] I get these messages weekly\n[13:57] or bi-monthly,\n[14:00] and it keeps happening.\n[14:04] Then we have something like this\n[14:08] where I say, okay, let's let's take a look at this.\n[14:12] What can we do with two-factor authentication?\n[14:16] And real quick, if you guys use Google\n[14:21] two-factor authentication,\n[14:24] if you see this icon right here\n[14:28] where the cloud is,\n[14:31] did you know they backed that up\n[14:34] as one-time uses?\n[14:38] So, there's 10 of them.\n[14:41] If they get access to your Gmail account,\n[14:46] they can take those two-factor authentication\n[14:50] codes and go right into your exchanges and wipe you out.\n[14:57] So, if you don't have that turned off,\n[15:02] that's what happens.\n[15:04] And that's one of the problems that he had.\n[15:08] So, the next question probably asking is this,\n[15:13] well, it's probably something stupid he did.\n[15:18] Did he have a computer?\n[15:22] Got it from Costco.\n[15:25] Is it a Mac, a PC, or a PC?\n[15:28] It's a PC. Is it a\n[15:31] where did he get it from? A third party,\n[15:35] an authorized dealer like we just saw?\n[15:39] No, straight from Ledger.\n[15:42] Did he sign a transaction with dApp?\n[15:47] Did he stake any crypto in his ledger? Yes.\n[15:52] Did he save the mnemonic phrase in the cloud?\n[15:56] No, only on paper.\n[16:00] Was his home broken into?\n[16:04] No evidence.\n[16:06] Did he click on any corrupted emails?\n[16:11] None that remember.\n[16:14] Was this a SIM swap?\n[16:17] No, it's not a SIM swap\n[16:20] because you lose functionality of your phone.\n[16:24] Was he using ledger recovery? No.\n[16:29] What was it?\n[16:32] Don't know.\n[16:35] The only thing we know is he lost $3.2 million.\n[16:40] And one of the things that I get mostly\n[16:45] in every single one of these emails,\n[16:48] which hurts every time I read them,\n[16:53] is that they say,\n[16:56] I can't believe this happened to me.\n[17:01] And right now everybody says the same thing.\n[17:04] It's not going to happen to me until it does.\n[17:09] And when that happens, it sucks.\n[17:15] And it sucks big\n[17:19] because then you had to go to your family\n[17:26] and you got to tell them\n[17:31] the entire family's entire life savings is gone.\n[17:39] This is also from Robert,\n[17:46] 84 years old,\n[17:50] said I got three kids and eight grandkids.\n[17:57] And uh I just uh have to tell them that\n[18:03] we lost everything.\n[18:07] This is also from Crypto Billis incident,\n[18:13] which we all know about that one with Ledger.\n[18:18] Authorized reseller.\n[18:23] Lost $200,000.\n[18:28] And in some of these countries,\n[18:32] they have to buy because they can't get it direct from Ledger.\n[18:36] This is what happens.\n[18:41] And it's always the same thing.\n[18:45] I'm in total disbelief this actually happened.\n[18:50] What am I going to tell?\n[18:53] My wife is in pieces.\n[18:58] I can't afford anything.\n[19:05] And then there's me.\n[19:10] May 25th, it's just happened.\n[19:15] 17,000, not a lot,\n[19:21] but it's enough to where I say to myself,\n[19:24] what the hell happened?\n[19:27] In three hours it was gone.\n[19:30] $17,500.\n[19:34] I have no idea this happened.\n[19:38] My wallet, my seed phrase,\n[19:42] I don't know how it is, but it's gone.\n[19:47] Not so much about me.\n[19:53] I'm just trying to help you guys out\n[19:57] to kind of do the right thing.\n[20:00] So what do you do?\n[20:02] Well, first of all,\n[20:06] I think it might have been in this recapture issue.\n[20:12] You know, recapture, you click on something,\n[20:16] not a robot.\n[20:19] This is my least favorite one.\n[20:23] Type the word above the capture.\n[20:26] No, no, this is my least favorite one.\n[20:30] These goddamn traffic lights.\n[20:36] Yeah, right?\n[20:41] Because if you're a type A personality,\n[20:44] you're like, oh, it's this one,\n[20:46] it's this one, this one.\n[20:50] And you screw it up.\n[20:53] Now they got this one.\n[20:56] This is a good move by Google.\n[21:00] Press and hold the Windows key.\n[21:05] Press control V, finished.\n[21:11] This is how things are supposed to get done.\n[21:16] When you click on these,\n[21:20] you could be clicking into a malicious site,\n[21:26] a malicious download.\n[21:29] Don't even know what you're clicking.\n[21:32] This one is just on your keyboard.\n[21:37] That's a good thing. I like that.\n[21:43] Unfortunately,\n[21:49] you just download spyware and malware,\n[21:56] just by that.\n[21:58] Why did I lie to you?\n[22:02] Because everybody lies to you.\n[22:08] All the scammers and hackers that are out there,\n[22:12] that's what they're going to do.\n[22:15] So, you're going to see something like that,\n[22:18] and that's just one of them.\n[22:21] There are so many things out there.\n[22:24] It makes it very difficult.\n[22:27] So, we know all these things that have gone on,\n[22:31] we're seeing more and more.\n[22:35] And I got to tell you,\n[22:38] it's not just about the uh\n[22:42] the the cold storage devices.\n[22:47] Quite honestly,\n[22:50] it's about the data leaks.\n[22:54] And I got to say, if it was me, how I would do it,\n[23:01] I wouldn't focus on the zip codes\n[23:05] where the median average income is $30,000 or below.\n[23:12] I'd focus on $100,000 or above.\n[23:19] And what I would do,\n[23:22] and someone just told me about this\n[23:24] that happened over the last year,\n[23:28] take small sips out of your\n[23:34] account\n[23:36] because you don't know,\n[23:39] especially over the last year,\n[23:44] our wallets,\n[23:49] our valuations have gone down, right?\n[23:55] So, sometimes we don't even know\n[23:58] and these things just happen in the background.\n[24:02] That's how I would do it,\n[24:05] but some of these scammers,\n[24:07] they try to take everything,\n[24:10] and that's just how it is.\n[24:14] We see more of the targets being moved.\n[24:20] 2022 is 40,000.\n[24:24] Now you got 80,000,\n[24:28] and it's only going to get even worse,\n[24:32] especially with AI.\n[24:36] So, what do you do?\n[24:39] Not your keys, not your crypto.\n[24:45] I love that phrase.\n[24:49] It makes a lot of sense, right?\n[24:54] Until everything goes wrong.\n[24:59] What's the solution? It's pretty easy.\n[25:06] If you don't keep everything in one place,\n[25:12] that's the best thing you can do.\n[25:15] So, we can use multiple cold storage devices,\n[25:21] we can do\n[25:25] uh other types of\n[25:29] prospects like an ETF.\n[25:32] I remember when\n[25:35] everybody anybody know Plan B?\n[25:42] For that one?\n[25:44] Yeah, yeah, yeah.\n[25:47] Remember what he said?\n[25:50] He said, I'm I'm changing everything,\n[25:54] I'm putting my Bitcoin in an ETF.\n[26:01] And everybody lambasted him.\n[26:05] How dare you do that? How dare you go against us?\n[26:09] Well, guess what?\n[26:12] Cold card wallets,\n[26:17] I'm sure they would have been just fine doing that.\n[26:22] So, for me, I use I-Trust custody account,\n[26:29] which is the same one that's uh BlackRock,\n[26:34] and uh MicroStrategy use\n[26:41] uh ETF through Kraken.\n[26:47] Tandem, I still use a ledger,\n[26:51] but I don't use\n[26:55] cold card wallet,\n[26:58] but the whole thing is this,\n[27:03] is that the things that you do,\n[27:07] just diversify.\n[27:09] We talk about diversifying your portfolio,\n[27:13] well, diversify your storage,\n[27:17] stuff like that.\n[27:20] And the question that you have to ask is,\n[27:26] you've had a lot of good presenters so far.\n[27:30] There's even better ones coming up tomorrow,\n[27:35] and they're all investing in, well,\n[27:39] except for Mike McMahon.\n[27:42] I don't think he's investing in a Bitcoin.\n[27:46] Go up to him, ask him,\n[27:52] where do you keep your crypto?\n[27:56] How do you do with it?\n[27:58] How do you keep it safe?\n[28:01] You guys have access to them, so ask them,\n[28:05] because it's always interesting to see where it goes.\n[28:10] So, that's the first part.\n[28:14] Congratulations,\n[28:19] you've navigated it.\n[28:22] Sorry, this is a very bearish\n[28:27] uh situation,\n[28:31] but it is the truth.\n[28:35] Now let's talk about the biggest crooks of all,\n[28:43] the government.\n[28:46] So, let's say stuff like this.\n[28:54] I know it doesn't seem like we're going to have profits,\n[28:59] but uh this is just like 2018,\n[29:05] 2022,\n[29:09] 2026,\n[29:13] pretty good time to accumulate.\n[29:17] Let's say in 2028, 2029,\n[29:22] you get some good profits, right? Big stuff.\n[29:28] And a mainland investor,\n[29:35] it's about 30%\n[29:40] capital gains.\n[29:43] Now, there's long-term, there's short-term capital gains,\n[29:48] it's all about how you actually file,\n[29:52] is it with your wife,\n[29:55] is it uh solo,\n[29:58] how are you doing these things?\n[30:00] So let's just give like a round number of 30%,\n[30:05] right?\n[30:07] So there's you got three options for taxes.\n[30:13] Does anybody like to pay taxes?\n[30:17] Is everybody like, I love it.\n[30:20] Yes, exactly.\n[30:22] Mark Kuso\n[30:26] is like, I love it.\n[30:29] The BTL alternative,\n[30:33] which is tax\n[30:40] avoidance.\n[30:43] We want to do tax minimization.\n[30:51] Right? Tax evasion is bad. Exactly.\n[30:57] So, defer taxes,\n[31:02] you can do a charitable remainder trust,\n[31:07] sounds pretty good.\n[31:10] You can do uh loans\n[31:16] and a Roth IRA.\n[31:19] I personally do a Roth IRA myself.\n[31:23] You can do loans.\n[31:26] I I don't do those.\n[31:30] I have PTSD from Celsius.\n[31:37] So, I don't do that,\n[31:41] but it is an option.\n[31:44] And offset taxes,\n[31:51] real estate write-offs.\n[31:55] Now, I know\n[31:59] this is our crypto president.\n[32:04] Some people hate him, some people love him.\n[32:10] But it came down to this.\n[32:16] A real estate cost segment analysis.\n[32:23] A cost segregation study\n[32:28] is a tax strategy that reclassifies portions\n[32:33] of a real estate property\n[32:37] from standard long-term depreciation,\n[32:41] 27 and 1/2 years, or 39 for commercial,\n[32:47] into a shorter recovery period\n[32:51] of 5, 7, or 15 years,\n[32:57] accelerating tax write-offs into earlier years.\n[33:04] Well, that's great, Rob.\n[33:08] You can tell me that now it's 5\n[33:12] to 15 years?\n[33:16] And I got to wait that long?\n[33:20] Only more.\n[33:24] So,\n[33:28] this is the one big beautiful bill.\n[33:34] Came on July 4th, 2005.\n[33:41] And because of that,\n[33:45] it came to this.\n[33:48] Permanent,\n[33:53] 100% first-year write-off.\n[33:58] Every dollar cost segregation study reclassifies\n[34:03] into a 5, 7, or 15-year property\n[34:09] (including Qualified Improvement Property)\n[34:13] can now be deducted 100% in year one,\n[34:19] rather than phasing down toward zero.\n[34:25] That's pretty good if you want to do\n[34:28] some times of real estate.\n[34:31] This would have looked like.\n[34:35] You got a crypto gain of like let's say 300,000.\n[34:42] Tax bill,\n[34:46] 30%.\n[34:49] Pretty.\n[34:52] 100,000.\n[34:55] Nothing better than paying the government $100,000.\n[35:05] You could take that,\n[35:08] you can buy it into\n[35:13] Bitcoin mining operation, you can buy it into real estate,\n[35:20] buy a short-term rental,\n[35:25] 600,000, just as an example.\n[35:32] Cost seg write-off, $120,000.\n[35:38] But what is that cost seg write-off?\n[35:43] How does that work?\n[35:48] There's a difference between\n[35:54] the house that you have with the shell,\n[36:00] which is the walls and the roof and things like that,\n[36:07] and that can be depreciated over 27 and 1/2 years.\n[36:13] Personal property\n[36:18] and land improvements,\n[36:26] that's where you get that 120,000\n[36:30] and the land can't be depreciated.\n[36:34] So, real quick, what is personal property\n[36:40] and land improvements that I can now\n[36:44] have a tax write-off for?\n[36:49] Appliances,\n[36:53] cabinets,\n[36:56] flooring, masonry,\n[37:00] pools, patios, security systems, etc.\n[37:06] Everything that you do\n[37:10] to make your place look better,\n[37:15] if you're going to do short-term, medium-term, or long-term rentals,\n[37:21] for real estate.\n[37:24] Just an option.\n[37:27] Who does the study?\n[37:33] ASCSP, American Society of\n[37:39] Cost Segregation Professionals.\n[37:44] You can look them up. That's about $2,000 per property.\n[37:51] Or you can do it yourself,\n[37:55] about 500 bucks.\n[37:58] And again, that QR code will be at the end,\n[38:05] and you can take a look at that, stick that in the cloud,\n[38:11] make things a lot easier.\n[38:15] So, here's the pros and the cons.\n[38:21] Obviously, for real estate.\n[38:26] It's the positive cash flow,\n[38:31] usually.\n[38:34] Not all the time.\n[38:37] These things actually have issues,\n[38:40] especially if you're in specific areas of the United States\n[38:46] where maybe you don't have as much traffic,\n[38:51] or maybe you don't have any renters.\n[38:56] But I will say this,\n[39:00] if there's going to be like a\n[39:06] depression,\n[39:09] the D word is going to be used pretty soon,\n[39:13] or a recession,\n[39:17] some of the people that are going to need a place to stay\n[39:23] and real estate's not a bad option even though\n[39:27] it's not the most attractive that people talk about.\n[39:32] Asset appreciation, the house appreciates,\n[39:39] especially if you did something like 2020, 2019.\n[39:46] The cons is it can be seasonal.\n[39:52] Property taxes,\n[39:57] that's the part that sucks.\n[40:02] It's forever.\n[40:06] And it keeps going up\n[40:11] every single year.\n[40:15] So,\n[40:18] we have that,\n[40:22] why don't you just do a nuclear option, like I did?\n[40:29] This is\n[40:32] Mark, what would you say?\n[40:36] Tax minimization?\n[40:48] Yeah.\n[40:53] Yeah, tax minimization, tax avoid, right?\n[40:59] How about this?\n[41:03] Act 60 in Puerto Rico.\n[41:08] 0% capital gains.\n[41:14] You got six weeks.\n[41:35] You got six weeks\n[41:39] until that changes to 4%.\n[41:48] Because when I move there in 2021,\n[41:53] that's what the deal was.\n[41:57] Go over there and live.\n[42:01] 0% now, as of January 1st, 2027,\n[42:06] goes to 4%.\n[42:10] Export service for corporate tax is only 4%.\n[42:15] Not too bad.\n[42:19] And it's not a it's\n[42:24] it's not a loophole. You're gonna\n[42:27] if you want to investigate this\n[42:33] a little further,\n[42:35] you got to live there 183 days a year.\n[42:40] Not hard to do.\n[42:43] It's a beautiful place.\n[42:47] Own your own home, $10,000 a year to charities,\n[42:55] and you file your annual report. Every year.\n[43:00] But here's the thing.\n[43:10] Own your own home.\n[43:16] This is the craziest part.\n[43:24] In Puerto Rico,\n[43:32] Ley de Contribución Municipal Sobre la Propiedad\n[43:40] of 1991.\n[43:48] What that says,\n[43:52] the tax office\n[43:58] will evaluate your property\n[44:06] at 1957 levels and it stays that way.\n[44:17] Pretty crazy, right?\n[44:23] So,\n[44:26] what used to cost 45,000,\n[44:31] this is how it kind of what should be.\n[44:36] It's 45,000\n[44:41] and it appreciates and you build on it.\n[44:46] 1.5 million.\n[44:53] Same thing over here. You just touch it up.\n[45:00] 45,000 to 1.5.\n[45:06] Here's the breakdown.\n[45:12] Property's 1.5 million.\n[45:19] Tax is based on 1957, 45,000.\n[45:26] Primary residence exoneration,\n[45:32] 15,000 off.\n[45:37] You pay taxes on 30,000 at 10%.\n[45:45] 3,000 bucks a year.\n[45:51] Sounds pretty awful.\n[45:56] Just kidding.\n[46:00] 1.5 million.\n[46:05] Not too bad.\n[46:08] So in Puerto Rico,\n[46:13] that's how much you're paying.\n[46:17] Take a look at Texas and New Jersey,\n[46:21] that's 1.6 and 2.2,\n[46:25] that's how much you're paying every year.\n[46:28] Guess what? Keeps going up.\n[46:34] So,\n[46:40] if you're looking to something like that,\n[46:46] this will kind of wrap things up.\n[46:50] You need three things.\n[46:58] You're going to need an attorney to walk you through the Act 60 process.\n[47:06] Here's one that I've used, Jaime Aponte-Parsi.\n[47:13] Then also, you're going to need a CPA.\n[47:17] Here's a global group of CPAs,\n[47:23] RSM Puerto Rico.\n[47:27] You're also going to need a real estate agent.\n[47:33] And he's right over there.\n[47:38] And his name is Efrayn Gonzalez, he's my friend.\n[47:45] And I've used him to\n[47:50] buy condos and properties and apartments.\n[47:56] So, if you're looking for something like that,\n[48:02] and then also for Act 60 donations, $10,000.\n[48:11] Disclaimer,\n[48:16] I'm on the board for the animal shelter.\n[48:22] Amigos de los Animales is a great one\n[48:27] for rescuing dogs.\n[48:30] Then also for Protechos,\n[48:35] where they rebuild\n[48:42] rooftops\n[48:47] and train people how to be roofers\n[48:54] and contractors at the same time.\n[49:00] Those are the two that I recommend,\n[49:05] but I'm biased.\n[49:09] And that's it.\n[49:13] So again, I know we talked about a lot.\n[49:17] It doesn't seem too great,\n[49:21] but it's about protecting everybody here.\n[49:27] So diversify your storage as best you can.\n[49:33] Pick your tax home, put your gains to work.\n[49:38] There's the QR code.\n[49:42] Thank you.",
+ "_model": "gemini-3.8-flash",
+ "_model_transkrypcji": "gemini-3.5-flash-lite",
+ "_video": {
+  "id": "Fky5pOl-lsc",
+  "title": "Rob Wolff: It’s Not How Much You Make, It’s How Much You Keep - ITC Conference 2026",
+  "published": "2026-12-15",
+  "published_at": "2026-12-15T20:40:04+00:00",
+  "url": "https://www.youtube.com/watch?v=Fky5pOl-lsc",
+  "short": false,
+  "ch": "Benjamin Cowen",
+  "chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+  "file": "odcinki/2026-12-15_Fky5pOl-lsc.md"
+ }
+}

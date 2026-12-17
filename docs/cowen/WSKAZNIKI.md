@@ -4,6 +4,8 @@ Generowane automatycznie z odcinków.
 
 | Wskaźnik | Ile razy | Ostatnio | Ostatni odczyt | Definicja | Odcinki |
 |---|---|---|---|---|---|
+| Hard Cap 21M | 1 | 2026-12-17 | 21 milionów monet | Maksymalna podaż monet w sieci Bitcoin zakodowana w protokole (21 000 000 BTC). | [2026-12-17](odcinki/2026-12-17_ztH9dYneQUc.md) |
+| Wskaźnik edukacji finansowej młodzieży (13% Stat) | 1 | 2026-12-17 | 13% | Odsetek młodzieży szkolnej, który deklaruje formalną naukę o pieniądzu i podstawach finansów w programie szkolnym. | [2026-12-17](odcinki/2026-12-17_ztH9dYneQUc.md) |
 | Social Risk (ITC Historical Risk) | 1 | 2026-12-17 | 0.098 - 0.099 (poniżej 0.10) | Zagregowany model mierzący zainteresowanie społeczności (Google Trends, YouTube, Twitter/X, wolumeny aplikacji giełdowych) znormalizowany w skali od 0 do 1. | [2026-12-17](odcinki/2026-12-17_-3PlpRFHHnY.md) |
 | 50-week SMA | 1 | 2026-12-17 | Przebiega powyżej bieżącego kursu, rynek pod nią skonsolidował i wybił w dół. | Prosta 50-tygodniowa średnia krocząca. | [2026-12-17](odcinki/2026-12-17_-3PlpRFHHnY.md) |
 | On-Chain Metrics Historical Risk | 1 | 2026-12-17 | 0,09 (wcześniejszy dołek knota: 0,079) | Zagregowany wskaźnik ryzyka tworzony z zestawu kluczowych wskaźników on-chain (m.in. Puell Multiple, MVRV Z-Score, Transaction Volume, Supply in Profit/Loss), znormalizowany w skali 0-1. | [2026-12-17](odcinki/2026-12-17_oGzMA9J2Qr0.md) |
@@ -13,6 +15,8 @@ Generowane automatycznie z odcinków.
 | Advance-Decline Line (Linia A/D) | 1 | 2026-12-16 | Wyraźna negatywna dywergencja (niższy szczyt przy wyższym szczycie S&P 500). | Skumulowana różnica między liczbą spółek rosnących a spadających na danej giełdzie. | [2026-12-16](odcinki/2026-12-16_3dueKjG3bXo.md) |
 | 50-day Simple Moving Average (50 SMA) Stretch | 1 | 2026-12-16 | Poniżej 10% odchylenia w dół. | Procentowe odchylenie ceny indeksu S&P 500 od 50-dniowej prostej średniej kroczącej. | [2026-12-16](odcinki/2026-12-16_3dueKjG3bXo.md) |
 | Benner Cycle Formula | 1 | 2026-12-16 | Zbliżanie się do punktu zwrotnego B (High Prices / Time to Sell) wyznaczonego na 2026 r. | XIX-wieczny model cykli paniki (16-18-20 lat) i dobrych czasów (8-9-10 lat) Samuela Bennera. | [2026-12-16](odcinki/2026-12-16_3dueKjG3bXo.md) |
+| Cost Segregation Write-off (Odpis separacji kosztów) | 1 | 2026-12-15 | 20-25% wartości zakupu nieruchomości (np. 120k USD przy cenie 600k USD) | Rekwalifikacja elementów wyposażenia (meble, sprzęt AGD, podłogi - 5 lat) i ulepszeń terenu (ogrodzenia, chodniki - 15 lat) z 27,5-letniego standardowego okresu amortyzacji nieruchomości na natychmiastowy odpis w roku zakupu | [2026-12-15](odcinki/2026-12-15_Fky5pOl-lsc.md) |
+| Act 60 Capital Gain Rate (Stawka podatku od zysków kapitałowych w Portoryko) | 1 | 2026-12-15 | 0% (dla wniosków do 31 grudnia 2026 r.) / 4% (od 1 stycznia 2027 r.) | Preferencyjna stawka podatkowa dla rezydentów Portoryko spełniających wymóg min. 183 dni pobytu w roku | [2026-12-15](odcinki/2026-12-15_Fky5pOl-lsc.md) |
 
 ## Wykresy
 - Bitcoin / US Dollar Weekly Chart (1×)
@@ -31,3 +35,5 @@ Generowane automatycznie z odcinków.
 - Advance-Decline Line Divergence (1×)
 - S&P 500 Elliott Wave Grand Supercycle (1×)
 - The Interest Snowball (1×)
+- Symulacja podatkowa: Zysk krypto vs odpis amortyzacyjny nieruchomości (Cost Segregation) (1×)
+- Porównanie rocznego podatku od nieruchomości (dom o wartości 1,5 mln USD) (1×)

@@ -4,6 +4,10 @@ Lista kanałów: [kanaly.json](kanaly.json).
 
 Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odcinki/`, zbiór wskaźników w [WSKAZNIKI.md](WSKAZNIKI.md), surowe dane w `odcinki/*.json`.
 
+## 2026-12-17 · Benjamin Cowen · [Randi Hipper: Money For A New Generation - ITC Conference 2026](odcinki/2026-12-17_ztH9dYneQUc.md)
+- byczy: Tradycyjny system finansowy i edukacyjny zawodzi pokolenie Gen Z, a Bitcoin stanowi neutralną, dostępną dla każdego 'drabinę' do budowy niezależności i suwerenności finansowej w erze cyfrowej.
+- 💡 Tryb symulacji 'Micro-DCA dla studenta / Gen Z' w kalkulatorze wejścia, uwzględniający zakupy o wartości 5–20 USD miesięcznie/tygodniowo w oparciu o strefy niskiego ryzyka (Risk Band 0.0–0.3).
+
 ## 2026-12-17 · Benjamin Cowen · [Bitcoin: The Nature of Capitulations](odcinki/2026-12-17_-3PlpRFHHnY.md)
 - niedzwiedzi: Po świecy kapitulacyjnej o wysokim wolumenie Bitcoin zazwyczaj przez 2–4 tygodnie wykazuje dalszą słabość i dryfuje w dół, a obecna kapitulacja przy skrajnej apatii społecznej przypomina schemat z 2018 roku pod presją silnego dolara i jastrzębiego Fed.
 - 💡 Wskaźnik Post-Capitulation Drift: mierzenie średniego czasu trwania (2-4 tygodnie) i głębokości osuwania się ceny po świecy o wolumenie przekraczającym 2 odchylenia standardowe.
@@ -17,3 +21,7 @@ Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odci
 - niedzwiedzi: Rynki finansowe znajdują się w końcowej fazie fali 5. wieloletniego supercyklu, gdzie sztuczna stymulacja monetarna i eksplozja długu doprowadzą w okolicach lat 2026–2031 do historycznego kryzysu wielkości Wielkiego Kryzysu z 1929 roku lub hiperinflacji Republiki Weimarskiej.
 - 💡 Detektor sygnałów sprzedaży Teorii Dowa (przełamanie dołków wtórnych na SPX i DJI)
 - 💡 Wskaźnik odchylenia '50 SMA Stretch' (>10%) dla wyznaczania stref kapitulacji
+
+## 2026-12-15 · Benjamin Cowen · [Rob Wolff: It’s Not How Much You Make, It’s How Much You Keep - ITC Conference 2026](odcinki/2026-12-15_Fky5pOl-lsc.md)
+- neutralny: Prawdziwy sukces inwestora w kryptowalutach zależy od ochrony wypracowanego kapitału przed cyberprzestępczością poprzez dywersyfikację metod przechowywania oraz przed podatkami poprzez legalne strategie odpisu (analiza separacji kosztów nieruchomości) lub relokację jurysdykcyjną.
+- 💡 Interaktywny audyt cyberbezpieczeństwa przechowywania BTC: checklist sprawdzająca podatności (czy włączona jest chmura w Google Authenticator, dywersyfikacja urządzeń Ledger/Trezor/Coldcard/ETF, test świadomości fałszywych weryfikacji reCAPTCHA).
