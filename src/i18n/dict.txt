@@ -1343,3 +1343,7 @@ Tryb autora aplikacji: włączony|App author mode: on
 Wyłącz|Turn off
 Zalogowano jako autor|Signed in as author
 Wyloguj|Sign out
+Wpisz @nazwę kanału, link do kanału albo link do filmu.|Type the channel @handle, a channel link or a video link.
+Nie znalazłem kanału o tym ID.|No channel found with this ID.
+YouTube zasłania kanał stroną zgody. Wklej link do dowolnego filmu z tego kanału albo ID kanału (UC…).|YouTube hides the channel behind a consent page. Paste a link to any video from this channel or the channel ID (UC…).
+Nie znalazłem tego kanału. Spróbuj @nazwy z adresu kanału albo wklej link do jego filmu.|Channel not found. Try the @handle from the channel address or paste a link to one of its videos.
