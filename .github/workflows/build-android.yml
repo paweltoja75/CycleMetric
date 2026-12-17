@@ -30,6 +30,8 @@ jobs:
         with:
           distribution: "temurin"
           java-version: "17"
+          # pamięć podręczna zależności Gradle: mniej pobrań z Maven Central (limit 429)
+          cache: gradle
 
       - name: Zainstaluj zależności
         run: npm ci
