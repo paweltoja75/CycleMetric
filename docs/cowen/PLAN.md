@@ -9,7 +9,7 @@ notatka, a wnioski zbierane w jednym miejscu do rozbudowy CycleMetric.
 2. **Oglądanie:** Gemini API (Google) przyjmuje link do publicznego filmu z YouTube i analizuje obraz + dźwięk
    razem. To jedyna darmowa droga, w której AI naprawdę „widzi” film bez pobierania go.
    Claude nie umie dziś przyjąć filmu, a YouTube blokuje pobieranie z serwerów w chmurze.
-3. **Automat:** GitHub Actions `.github/workflows/cowen-watcher.yml`, codziennie ok. 7:30 (PL) + ręcznie z ID filmu.
+3. **Automat:** GitHub Actions `.github/workflows/cowen-watcher.yml`, co godzinę sprawdza RSS (nic nie kosztuje), Gemini rusza tylko przy nowym odcinku; ręcznie też z ID filmu. Film z błędem ponawiany co 3 h.
    Do 2 odcinków na przebieg (limit darmowego Gemini).
 4. **Zapis (w repo):**
    - `docs/cowen/odcinki/DATA_ID.md` – notatka: streszczenie, oś czasu „co mówi / co widać”, wykresy, wskaźniki,

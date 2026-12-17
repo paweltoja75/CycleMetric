@@ -205,7 +205,8 @@ def main():
     a = ap.parse_args()
     key = os.environ.get("GEMINI_API_KEY") or sys.exit("Brak GEMINI_API_KEY")
     EP_DIR.mkdir(parents=True, exist_ok=True)
-    state = json.loads(STATE.read_text()) if STATE.exists() else {"zrobione": [], "bledy": {}}
+    state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    state.setdefault("zrobione", []); state.setdefault("bledy", {}); state.setdefault("proby", {})
     if a.video:
         title = a.title
         if not title:
@@ -216,13 +217,17 @@ def main():
         todo = [{"id": a.video, "title": title, "published": a.date,
                  "url": f"https://www.youtube.com/watch?v={a.video}", "short": False}]
     else:
-        todo = [v for v in feed(channel_id()) if not v["short"] and v["id"] not in state["zrobione"]]
-        todo = sorted(todo, key=lambda v: v["published"])[: int(os.environ.get("COWEN_MAX", "2"))]
+        now, tries = time.time(), state.setdefault("proby", {})
+        # film z błędem (np. "Members first") ponawiamy najwyżej co 3 godziny
+        todo = [v for v in feed(channel_id()) if not v["short"] and v["id"] not in state["zrobione"]
+                and now - tries.get(v["id"], 0) > 3 * 3600]
+        todo = sorted(todo, key=lambda v: v["published"], reverse=True)[: int(os.environ.get("COWEN_MAX", "2"))]
     for v in todo:
         try:
             process(v, key)
             state["zrobione"].append(v["id"]); state["bledy"].pop(v["id"], None)
         except Exception as e:  # np. "Members first" - film jeszcze niepubliczny, spróbujemy jutro
+            state["proby"][v["id"]] = time.time()
             state["bledy"][v["id"]] = f"{time.strftime('%Y-%m-%d')}: {e}"[:400]
             print("BŁĄD", v["id"], e, file=sys.stderr)
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1))

@@ -2,7 +2,7 @@ name: Cowen Watcher (notatki z odcinków YouTube)
 
 on:
   schedule:
-    - cron: "30 6 * * *"   # codziennie ok. 7:30 czasu polskiego
+    - cron: "7 * * * *"   # co godzinę; Gemini startuje tylko gdy jest nowy odcinek
   workflow_dispatch:
     inputs:
       video:
