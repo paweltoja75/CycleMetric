@@ -2,7 +2,7 @@
  * Ikonka wiadomości na górnym pasku: nowe odcinki Benjamina Cowena z miniaturką (link do YouTube),
  * rozwijanym podsumowaniem, analizą i sugestiami usprawnień aplikacji.
  */
-import { cachedCowen, decide, decisions, issueUrl, loadCowen, markSeen, suggKey, suggestionsBySection, unseenCount, type Episode } from '../../core/cowenFeed';
+import { cachedCowen, decide, decisions, issueUrl, loadCowen, markSeen, suggKey, suggestionsBySection, unseenCount, type Episode, type Sugg } from '../../core/cowenFeed';
 import { esc } from '../ui';
 import { COWEN_ID, MAX_CREATORS, MAX_PER_DAY, phoneBudget, creatorMode, creators, geminiKey, unlockAuthor, resolveChannel, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
 import { analyzeNow, analyzePending, AUTO_EDIT_URL, autoChannelIssue, isAuto } from '../../core/cowenFeed';
@@ -52,14 +52,15 @@ function suggestionsHtml(eps: Episode[]): string {
   if (!g.length) return '<p class="sm">Sugestie pojawią się po pierwszej analizie odcinka.</p>';
   const dec = decisions();
   const gh = creatorMode();
-  const item = (sec: string, s: { text: string; ep: Episode }) => {
+  const item = (sec: string, s: Sugg) => {
     const k = suggKey(s.ep.id, s.text), d = dec[k];
     const btns = d === 'ok'
-      ? `<span class="chip ok">Zaakceptowana</span> ${gh ? `<a class="cw-b" href="${esc(issueUrl(sec, s.text, s.ep))}" target="_blank" rel="noopener">Zgłoszenie na GitHubie</a> ` : ''}<button class="cw-b" data-dec="" data-k="${esc(k)}">Cofnij</button>`
+      ? `<span class="chip ok">Zaakceptowana</span> ${gh ? `<a class="cw-b" href="${esc(issueUrl(sec, s.text, s.ep, s.place))}" target="_blank" rel="noopener">Zgłoszenie na GitHubie</a> ` : ''}<button class="cw-b" data-dec="" data-k="${esc(k)}">Cofnij</button>`
       : d === 'no'
         ? `<button class="cw-b" data-dec="" data-k="${esc(k)}">Przywróć</button>`
-        : (gh ? `<a class="cw-b ok" data-dec="ok" data-k="${esc(k)}" href="${esc(issueUrl(sec, s.text, s.ep))}" target="_blank" rel="noopener">Akceptuj</a>` : `<button class="cw-b ok" data-dec="ok" data-k="${esc(k)}">Akceptuj</button>`) + ` <button class="cw-b" data-dec="no" data-k="${esc(k)}">Odrzuć</button>`;
-    return `<li>${esc(s.text)} <span class="sm">· ${esc(s.ep.date)}</span><div class="cw-act">${btns}</div></li>`;
+        : (gh ? `<a class="cw-b ok" data-dec="ok" data-k="${esc(k)}" href="${esc(issueUrl(sec, s.text, s.ep, s.place))}" target="_blank" rel="noopener">Akceptuj</a>` : `<button class="cw-b ok" data-dec="ok" data-k="${esc(k)}">Akceptuj</button>`) + ` <button class="cw-b" data-dec="no" data-k="${esc(k)}">Odrzuć</button>`;
+    const pl = s.place ? `<br><span class="sm">📍 ${esc(s.place.gdzie || '')}${s.place.forma ? ` · ${esc(s.place.forma)}` : ''}${s.place.laczy_z ? ` · łączy z: ${esc(s.place.laczy_z)}` : ''}</span>` : '';
+    return `<li>${esc(s.text)} <span class="sm">· ${esc(s.ep.date)}</span>${pl}<div class="cw-act">${btns}</div></li>`;
   };
   const open = g.map(([k, v]) => {
     const todo = v.filter((s) => !dec[suggKey(s.ep.id, s.text)]);

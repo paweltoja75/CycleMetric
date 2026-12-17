@@ -18,6 +18,15 @@ export const CHANGELOG: Release[] = [
   },
   {
     date: '17.12.2026',
+    title: 'Sugestie z odcinków wskazują miejsce w aplikacji',
+    items: [
+      'Każda nowa sugestia mówi, gdzie w aplikacji ją umieścić (zakładka, podzakładka, karta), z czym się łączy i w jakiej formie: rozbudowa karty, przełącznik, scalenie z istniejącym wskaźnikiem albo nowa karta obok.',
+      'To miejsce widać pod sugestią (📍) i trafia do zgłoszenia na GitHubie po „Akceptuj”.',
+      'Odcinki: zawsze od najnowszego do najstarszego według dokładnej godziny publikacji, bez względu na kanał.',
+    ],
+  },
+  {
+    date: '17.12.2026',
     title: 'Kapitulacje, apatia i cykle Fed (sugestie z odcinka Cowena)',
     items: [
       'Ryzyko → Sentyment → Kapitulacje: spadkowe świece z wolumenem ≥ 2σ w całej historii BTC, co cena robiła po 1–4 tygodniach, mediana dołka i wykres dryfu po ostatniej kapitulacji. Dzienne i tygodniowe.',
