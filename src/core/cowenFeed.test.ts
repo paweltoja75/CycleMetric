@@ -34,6 +34,12 @@ describe('wiadomości Cowena', () => {
     expect(m.filter((e) => e.pending).length).toBeGreaterThan(0);
     for (let i = 1; i < m.length; i++) expect(m[i - 1].date >= m[i].date).toBe(true);
   });
+  it('stare filmy: zawsze 2 najnowsze z kanału', () => {
+    const D = 86_400_000;
+    const v = (id: string, d: number) => ({ id, ch: 'X', title: id, t: now - d * D, views: 0, short: false });
+    const m = mergeEpisodes([], [v('a', 40), v('b', 50), v('c', 60)], now);
+    expect(m.map((e) => e.id)).toEqual(['a', 'b']);
+  });
   it('znaczek: po obejrzeniu zero, gotowa analiza zapala go znowu', () => {
     const p: Episode[] = [{ id: 'a', title: 'A', date: '2026-12-17', url: '', thumb: '', pending: true }];
     expect(unseenCount(p)).toBe(1);

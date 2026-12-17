@@ -7,6 +7,15 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '17.12.2026',
+    title: 'Wiadomości: odświeżanie i analiza na żądanie',
+    items: [
+      'Odcinki: przycisk „⟳ Odśwież” pobiera od razu najnowsze filmy obserwowanych kanałów i mówi, ile jest nowych.',
+      'Na karcie nowego odcinka przycisk „⬇ Analizuj teraz”: telefon od razu ogląda cały film Twoim darmowym kluczem Gemini i robi podsumowanie, analizę i sugestie (do 5 minut).',
+      'Widać zawsze 2 najnowsze filmy każdego kanału, także gdy twórca nagrywa rzadko.',
+    ],
+  },
+  {
+    date: '17.12.2026',
     title: 'Rok do roku: średnia z zaznaczonych lat',
     items: [
       'Porównywarka cykli → Rok do roku: biała linia to średnia z zaznaczonych lat, a przerywany pas pokazuje, w jakim zakresie zwykle poruszała się cena (średnia ± jedno odchylenie).',
