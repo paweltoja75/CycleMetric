@@ -1445,3 +1445,12 @@ Ilość (sztuk)|Quantity (units)
 Co sprzedajesz (aktywo, np. BTC)|What you sell (asset, e.g. BTC)
 Kiedy (dzień sprzedaży)|When (sale day)
 Razem otrzymane (ile × po ile)|Total received (units × price)
+Wartość portfela w czasie|Portfolio value over time
+Bez średniej|No average
+Średnia # dni|Average # days
+Wartość portfela|Portfolio value
+Wpłacony kapitał|Capital paid in
+Pas górny|Upper band
+Pas dolny|Lower band
+Wykres wartości portfela pojawi się, gdy dodasz zakupy z datą (⚙ → Dodaj zakup).|The portfolio value chart appears once you add purchases with a date (⚙ → Add purchase).
+Niebieska linia: ile był wart portfel każdego dnia. Szara przerywana: ile w sumie wpłaciłeś. Pomarańczowa: średnia wartości z pasem (± jedno odchylenie), widać, czy portfel jest nad, czy pod swoją średnią. Dwa palce: przybliżanie, dwa razy dotknij: cały okres.|Blue line: what the portfolio was worth each day. Grey dashed: how much you paid in in total. Orange: average value with a band (± one deviation), so you can see whether the portfolio is above or below its average. Two fingers: zoom, double tap: whole period.

@@ -231,3 +231,80 @@ export function addBuyToHolding(h: { a: number; c?: number }, q: number, p: numb
   if (!(h.c && h.c > 0)) return { a };
   return { a, c: (h.a * h.c + q * p) / a };
 }
+
+/**
+ * Wartość całego portfela z rejestru w czasie (dzień po dniu, UTC):
+ * [czas, wartość rynkowa wszystkich aktywów, wpłacony kapitał netto].
+ * Ceny aktywów są przenoszone do przodu, gdy w danym dniu brakuje świecy.
+ * Aktywo bez żadnej ceny z historii jest liczone po koszcie zakupu (nie zero).
+ */
+export function portfolioHistory(entries: LedgerEntry[], closes: Record<string, Array<[number, number]>>, now = Date.now()): Array<[number, number, number]> {
+  const DAY = 86_400_000;
+  const es = [...entries].filter((e) => e.q > 0 && e.p >= 0).sort((x, y) => (x.d < y.d ? -1 : x.d > y.d ? 1 : 0));
+  if (!es.length) return [];
+  const start = Date.parse(es[0].d + 'T00:00:00Z');
+  const end = Math.floor(now / DAY) * DAY;
+  const qty: Record<string, number> = {};
+  const cost: Record<string, number> = {};
+  const last: Record<string, number> = {};
+  const ptr: Record<string, number> = {};
+  let i = 0;
+  const out: Array<[number, number, number]> = [];
+  for (let t = start; t <= end; t += DAY) {
+    while (i < es.length && Date.parse(es[i].d + 'T00:00:00Z') <= t) {
+      const e = es[i++];
+      const a = e.a;
+      qty[a] ??= 0;
+      cost[a] ??= 0;
+      if (e.side === 'buy') {
+        qty[a] += e.q;
+        cost[a] += e.q * e.p + (e.fee ?? 0);
+      } else {
+        const q = Math.min(e.q, qty[a]);
+        cost[a] -= qty[a] > 0 ? (cost[a] / qty[a]) * q : 0;
+        qty[a] -= q;
+      }
+      if (last[a] == null || !closes[a]?.length) last[a] = e.p;
+    }
+    let val = 0;
+    let inv = 0;
+    for (const a of Object.keys(qty)) {
+      const c = closes[a] ?? [];
+      let k = ptr[a] ?? 0;
+      while (k < c.length && c[k][0] < t + DAY) last[a] = c[k++][1];
+      ptr[a] = k;
+      val += qty[a] * (last[a] ?? 0);
+      inv += cost[a];
+    }
+    out.push([t, val, inv]);
+  }
+  return out;
+}
+
+/**
+ * Średnia krocząca wartości z pasem ±k odchyleń standardowych (okno w dniach).
+ * Na początku historii okno rośnie od 7 punktów, żeby linia nie zaczynała się dopiero po N dniach.
+ */
+export function valueBand(pts: Array<[number, number]>, win: number, k = 1): { mid: Array<[number, number]>; lo: Array<[number, number]>; hi: Array<[number, number]> } {
+  const mid: Array<[number, number]> = [];
+  const lo: Array<[number, number]> = [];
+  const hi: Array<[number, number]> = [];
+  let s = 0;
+  let s2 = 0;
+  for (let i = 0; i < pts.length; i++) {
+    s += pts[i][1];
+    s2 += pts[i][1] ** 2;
+    if (i >= win) {
+      s -= pts[i - win][1];
+      s2 -= pts[i - win][1] ** 2;
+    }
+    const n = Math.min(i + 1, win);
+    if (n < Math.min(7, win)) continue;
+    const m = s / n;
+    const sd = Math.sqrt(Math.max(0, s2 / n - m * m));
+    mid.push([pts[i][0], m]);
+    lo.push([pts[i][0], Math.max(0, m - k * sd)]);
+    hi.push([pts[i][0], m + k * sd]);
+  }
+  return { mid, lo, hi };
+}

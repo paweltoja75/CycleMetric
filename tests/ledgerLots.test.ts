@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addBuyToHolding, lotSplit, openLots, type LedgerEntry } from '../src/math/ledger';
+import { addBuyToHolding, lotSplit, openLots, portfolioHistory, valueBand, type LedgerEntry } from '../src/math/ledger';
 
 const E = (d: string, side: 'buy' | 'sell', q: number, p: number, a = 'BTC', fee = 0): LedgerEntry => ({ id: d + side + q, d, a, side, q, p, fee });
 
@@ -41,5 +41,33 @@ describe('addBuyToHolding', () => {
   });
   it('bez znanej starej ceny nie zgaduje średniej', () => {
     expect(addBuyToHolding({ a: 1 }, 1, 90000)).toEqual({ a: 2 });
+  });
+});
+
+describe('portfolioHistory', () => {
+  const D = 86_400_000;
+  const day = (n: number) => new Date(n * D).toISOString().slice(0, 10);
+  it('sumuje aktywa dzień po dniu i przenosi cenę do przodu', () => {
+    const es = [E(day(0), 'buy', 1, 100), E(day(1), 'buy', 2, 10, 'ETH')];
+    const h = portfolioHistory(es, { BTC: [[0, 100], [D, 110], [2 * D, 120]], ETH: [[D, 10]] }, 2 * D + 5);
+    expect(h).toHaveLength(3);
+    expect(h[0]).toEqual([0, 100, 100]);
+    expect(h[1]).toEqual([D, 130, 120]);
+    expect(h[2]).toEqual([2 * D, 140, 120]);
+  });
+  it('sprzedaż zmniejsza ilość i kapitał po średnim koszcie', () => {
+    const h = portfolioHistory([E(day(0), 'buy', 2, 100), E(day(1), 'sell', 1, 150)], { BTC: [[0, 100], [D, 150]] }, D);
+    expect(h[1]).toEqual([D, 150, 100]);
+  });
+});
+
+describe('valueBand', () => {
+  it('średnia krocząca i pas', () => {
+    const pts: Array<[number, number]> = Array.from({ length: 10 }, (_, i) => [i, i % 2 ? 12 : 8]);
+    const b = valueBand(pts, 4);
+    expect(b.mid).toHaveLength(7);
+    expect(b.mid[6][1]).toBe(10);
+    expect(b.hi[6][1]).toBe(12);
+    expect(b.lo[6][1]).toBe(8);
   });
 });

@@ -11,6 +11,7 @@ export const CHANGELOG: Release[] = [
     items: [
       'Kula Śnieżna → Edytuj aktywa i cel: dodajesz zakup lub sprzedaż (co, kiedy, ile, po ile). Po wyborze dnia cena ustawia się sama z historii, a jeśli pamiętasz swoją, wpisujesz ją. Wpis trafia do rejestru, a ilość i średnia cena w Kuli liczą się same.',
       'Lista „Twoje zakupy”: każdy zakup osobno z wynikiem na dziś, plus pasek, jaka część portfela jest w zysku, a jaka pod kreską. Pomaga przy wychodzeniu z rynku.',
+      'Start → Kula Śnieżna: wykres wartości całego portfela w czasie i wpłaconego kapitału, ze średnią 30/90/200 dni i pasem średniej wartości. Przybliżanie dwoma palcami, przełącznik LOG.',
       'Rejestr zakupów w Więcej tylko pokazuje historię. Usunięcie wpisu cofa go też w Kuli, a import z Binance od razu dolicza się do aktywów.',
     ],
   },
