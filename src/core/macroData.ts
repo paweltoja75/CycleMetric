@@ -39,6 +39,23 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'JTSJOL', name: 'Wolne etaty (JOLTS)', unit: 'tys.', freq: 'M', since: '2018-01-01' },
   { id: 'A191RL1Q225SBEA', name: 'PKB USA (kw/kw, zannualizowany)', unit: '%', freq: 'Q', since: '2018-01-01' },
   { id: 'ICSA', name: 'Wnioski o zasiłek', unit: 'osób', freq: 'W', since: '2018-01-01' },
+  // stres finansowy i ryzyko recesji (panel w stylu ITC)
+  { id: 'NFCI', name: 'Warunki finansowe NFCI', unit: 'pkt', freq: 'W', since: '1990-01-01' },
+  { id: 'STLFSI4', name: 'Stres finansowy St. Louis Fed', unit: 'pkt', freq: 'W', since: '1994-01-01' },
+  { id: 'SAHMREALTIME', name: 'Reguła Sahm', unit: 'pp', freq: 'M', since: '1970-01-01' },
+  { id: 'T10Y3M', name: 'Krzywa 10Y–3M', unit: 'pp', freq: 'D', since: '2000-01-01' },
+  { id: 'DRTSCILM', name: 'Banki zaostrzające kredyt (SLOOS)', unit: '%', freq: 'Q', since: '1990-01-01' },
+  { id: 'UMCSENT', name: 'Nastroje konsumentów Michigan', unit: 'pkt', freq: 'M', since: '1978-01-01' },
+  { id: 'USEPUINDXD', name: 'Niepewność polityki gospodarczej', unit: 'pkt', freq: 'D', since: '2005-01-01' },
+  { id: 'T10YIE', name: 'Oczekiwana inflacja 10 lat', unit: '%', freq: 'D', since: '2005-01-01' },
+  // surowce i energia
+  { id: 'DCOILWTICO', name: 'Ropa WTI', unit: 'USD/bbl', freq: 'D', since: '2005-01-01' },
+  { id: 'DCOILBRENTEU', name: 'Ropa Brent', unit: 'USD/bbl', freq: 'D', since: '2005-01-01' },
+  { id: 'DHHNGSP', name: 'Gaz ziemny Henry Hub', unit: 'USD/MMBtu', freq: 'D', since: '2005-01-01' },
+  { id: 'PURANUSDM', name: 'Uran', unit: 'USD/lb', freq: 'M', since: '1990-01-01' },
+  { id: 'PCOPPUSDM', name: 'Miedź', unit: 'USD/t', freq: 'M', since: '1990-01-01' },
+  { id: 'PNICKUSDM', name: 'Nikiel', unit: 'USD/t', freq: 'M', since: '1990-01-01' },
+  { id: 'PALUMUSDM', name: 'Aluminium', unit: 'USD/t', freq: 'M', since: '1990-01-01' },
 ];
 
 export interface SeriesData {

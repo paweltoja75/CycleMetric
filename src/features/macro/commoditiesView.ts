@@ -1,0 +1,62 @@
+import { getData } from '../../core/store';
+import { loadPair } from '../../core/pairData';
+import { assetRisk, COMMODITIES, momentum, monthly, ratioMonthly } from '../../math/commodities';
+import type { Point } from '../../math/stats';
+import { MultiChart } from '../../ui/chart/multiChart';
+import { esc, fx, live, sgn } from '../ui';
+import { riskColor } from '../risk/riskChartView';
+
+/**
+ * Surowce i energia: ryzyko 0–1 każdego surowca (cena miesięczna do średniej 4-letniej),
+ * ranking siły (12 miesięcy) i proporcje, które Cowen i analitycy cykli surowcowych śledzą najczęściej.
+ */
+let gold: Point[] = [];
+let goldLoading = false;
+
+function seriesOf(id: string): Point[] {
+  if (id === 'GOLD') return monthly(gold);
+  const pts = getData().macro?.[id]?.pts ?? [];
+  return id.startsWith('P') ? pts : monthly(pts);
+}
+
+export function mountCommodities(el: HTMLElement): void {
+  el.innerHTML = `<div class="card"><div class="row"><h2>Surowce i energia</h2><span class="chip">FRED · MFW · PAXG</span></div>
+  <div class="sm" data-cm-lead style="margin:4px 0"></div><div data-cm-list></div>
+  <details style="margin-top:6px"><summary class="sm">Jak czytać</summary><p class="sm">Ryzyko 0–1 liczymy jak dla BTC: logarytm średniej ceny z miesiąca do średniej z 48 miesięcy, porównany z najniższym i najwyższym odczytem dotąd. 0 = surowiec historycznie tani względem trendu, 1 = drogi. Siła to zmiana w 12 miesięcy. W typowym późnym cyklu najpierw rośnie złoto, potem metale przemysłowe, a na końcu energia; drogie paliwo często poprzedza recesję. To obserwacja z historii, nie reguła. Ceny metali i uranu to miesięczne średnie MFW (z opóźnieniem ok. miesiąca), ropa i gaz dziennie z EIA przez FRED, złoto z tokenu PAXG.</p></details></div>
+  <div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Proporcje cyklu</h2><span class="chip">miesięcznie</span></div>
+  <div class="pills" style="padding:6px 12px 0" data-cm-rp></div>
+  <div data-cm-ch style="padding:0 4px"></div><div class="sm" data-cm-ro style="padding:4px 12px"></div><p class="sm" data-cm-rn style="padding:0 12px"></p></div>`;
+  const RATIOS: Array<[string, string, string, string]> = [
+    ['cu-au', 'Miedź / złoto', 'PCOPPUSDM', 'rośnie = rynek wierzy we wzrost gospodarczy; spada = strach. Często idzie razem z rentownością 10Y.'],
+    ['oil-au', 'Ropa / złoto', 'DCOILWTICO', 'wysoko = presja inflacyjna z energii; skoki poprzedzały recesje.'],
+    ['btc-au', 'BTC / złoto', 'BTC', 'ile uncji kosztuje 1 BTC: BTC kontra „stary” bezpieczny pieniądz.'],
+  ];
+  let ratio = 'cu-au';
+  const chart = new MultiChart(el.querySelector<HTMLElement>('[data-cm-ch]')!, [], { height: 220, xMode: 'time', logR: true, fmtR: (v) => fx(v, v < 10 ? 3 : 0), readout: el.querySelector<HTMLElement>('[data-cm-ro]') });
+  let key = '';
+  const draw = (): void => {
+    if (!gold.length && !goldLoading) {
+      goldLoading = true;
+      loadPair('XAU/USD', '1w').then((r) => { gold = r.rows.map((k) => [k[0], k[4]] as Point); }).catch(() => undefined).finally(() => { goldLoading = false; el.dispatchEvent(new Event('cm-redraw')); });
+    }
+    const rows = COMMODITIES.map((c) => {
+      const m = seriesOf(c.id);
+      const r = assetRisk(m, Math.max(12, Math.min(48, Math.floor(m.length / 3))));
+      return { c, last: m[m.length - 1], risk: r.length ? r[r.length - 1][1] : null, mom: momentum(m, 12) };
+    });
+    const ranked = rows.filter((r) => r.mom != null).sort((a, b) => b.mom! - a.mom!);
+    el.querySelector<HTMLElement>('[data-cm-lead]')!.innerHTML = ranked.length ? `Najsilniejszy w 12 mies.: <b>${esc(ranked[0].c.name)}</b> (${sgn(ranked[0].mom, 0, '%')}), najsłabszy: <b>${esc(ranked[ranked.length - 1].c.name)}</b> (${sgn(ranked[ranked.length - 1].mom, 0, '%')})` : 'Pobieram ceny surowców…';
+    el.querySelector<HTMLElement>('[data-cm-list]')!.innerHTML = ['energia', 'metale', 'szlachetne'].map((g) => `<div class="sm" style="margin:8px 0 2px;text-transform:uppercase;letter-spacing:.05em">${g}</div>` + rows.filter((r) => r.c.group === g).map((r) => `<div style="padding:6px 0;border-top:1px solid var(--d)"><div class="row"><span>${esc(r.c.name)}</span><span><b>${r.last ? fx(r.last[1], r.last[1] < 20 ? 2 : 0) : '—'}</b> <span class="sm">${esc(r.c.unit)}</span></span></div>
+      <div style="height:6px;background:var(--d);border-radius:3px;margin:4px 0"><div style="height:6px;width:${(r.risk ?? 0) * 100}%;background:${riskColor(r.risk ?? 0)};border-radius:3px"></div></div>
+      <div class="sm">ryzyko ${r.risk == null ? '—' : fx(r.risk, 2)} · 12 mies. ${sgn(r.mom, 0, '%')} · ${esc(r.c.note)}</div></div>`).join('')).join('');
+    el.querySelector<HTMLElement>('[data-cm-rp]')!.innerHTML = RATIOS.map(([id, l]) => `<button data-cmr="${id}" class="${ratio === id ? 'on' : ''}">${l}</button>`).join('');
+    el.querySelectorAll<HTMLElement>('[data-cmr]').forEach((b) => (b.onclick = () => { ratio = b.dataset.cmr!; key = ''; draw(); }));
+    const def = RATIOS.find((r) => r[0] === ratio)!;
+    const num = def[2] === 'BTC' ? monthly(getData().closes) : seriesOf(def[2]);
+    const pts = ratioMonthly(num, monthly(gold));
+    el.querySelector<HTMLElement>('[data-cm-rn]')!.textContent = def[3];
+    const k = `${ratio}|${pts.length}`;
+    if (k !== key && pts.length) { key = k; chart.setSeries([{ name: def[1], color: '#f59e0b', pts, axis: 'R', width: 1.5, fmt: (v) => fx(v, v < 10 ? 3 : 1) }]); chart.setView(pts[0][0], pts[pts.length - 1][0] + 40 * 86_400_000); }
+  };
+  live(el, draw);
+}

@@ -41,6 +41,12 @@ import { mountLongCycles } from './cycles/longCycles';
 import { mountMemo } from './start/memoView';
 import { mountDataCenter } from './settings/dataCenter';
 import { mountLoukas } from './cycles/loukasView';
+import { mountQuantFan } from './risk/quantFanView';
+import { mountRiskBands } from './risk/riskBandsView';
+import { mountOnchainRisk } from './risk/onchainRiskView';
+import { mountCycleClock } from './cycles/cycleClockView';
+import { mountStress } from './macro/stressView';
+import { mountCommodities } from './macro/commoditiesView';
 import { findAndFlash, mountSearch, mountSearchButton } from './search/searchView';
 import type { NavTarget } from './search/searchIndex';
 
@@ -89,6 +95,12 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   memo: mountMemo,
   datacenter: mountDataCenter,
   scenarios: mountScenarios,
+  quantfan: mountQuantFan,
+  riskbands: mountRiskBands,
+  onchainrisk: mountOnchainRisk,
+  cycleclock: mountCycleClock,
+  stress: mountStress,
+  commodities: mountCommodities,
 };
 
 export function mountFeatures(root: ParentNode = document): void {

@@ -58,3 +58,22 @@ Co realnie pomaga ocenić, czy jesteś lepszym inwestorem, i co już zbieramy:
 - Kontekst rynku dziś: ryzyko, F&G, MVRV Z, NUPL, cena realizowana, Puell.
 Do rozważenia później: zgodność z planem (czy zakupy szły według sugestii DCA), maksymalne obsunięcie portfela, porównanie z „DCA co tydzień bez myślenia” jako punkt odniesienia.
 Udostępnianie: strategia (zasady + opis) jest osobno od danych o portfelu. Kod CMSTRAT1 w wiadomości albo plik.
+
+## Moduły w stylu Into the Cryptoverse (17.12.2026)
+
+Mapa wszystkich modułów ITC i ocena darmowych źródeł: Claude Doc https://claude.ai/artifact/D3pWWpEeRrARJF4KYw1bxa
+
+Zrobione:
+- Wachlarz kwantylowy Cowena (praca z 29.05.2026, współczynniki stałe) – `src/math/quantileFan.ts`, Ryzyko.
+- Czas w pasmach ryzyka i zwrot po zakupie w paśmie – `src/math/cycleClock.ts`, Ryzyko.
+- Ryzyko on-chain z 5 wskaźników BGeometrics – `src/math/onchainRisk.ts`, On-chain.
+- Zegar cyklu (dni od szczytu i halvingu, okna dołków) – Makro → Gdzie jesteśmy.
+- Stres finansowy i recesja (10 serii FRED) – `src/math/macroStress.ts`, Makro → Płynność.
+- Surowce i energia (ropa, gaz, uran, metale, złoto, proporcje) – `src/math/commodities.ts`, Makro → Surowce.
+
+Następne kandydaty (darmowe dane):
+- Altcoin Season Index i „Does it bleed” (świece Binance top 50).
+- Cykl prezydencki i reżimy polityczne (SP500 + daty kadencji).
+- EIA: zapasy ropy i gazu, Cushing (darmowy klucz EIA).
+- Wieloryby Hyperliquid (publiczne API).
+- Cowen Corridor (gdy Saz wklei kod Pine z TradingView).
