@@ -1284,3 +1284,25 @@ Nastrój ulicy: co myśli zwykły Kowalski|Street mood: what the average person 
 Ryzyko › Sentyment: nowa karta „Nastrój ulicy”. Łączy wyszukiwania w Wikipedii, oglądalność nowych odcinków na #największych kanałach krypto na YouTube, ton tytułów filmów i ton światowej prasy (GDELT).|Risk › Sentiment: new "Street mood" card. Combines Wikipedia searches, views of new episodes on the #biggest crypto YouTube channels, video title tone and world press tone (GDELT).
 Werdykt: apatia, spokój, ożywienie, euforia albo strach. Gdy cena jest wysoko w cyklu, a ulica śpi, karta mówi wprost, że rosną instytucje i wieloryby, nie tłum.|Verdict: apathy, calm, revival, euphoria or fear. When price is high in the cycle and the street sleeps, the card says plainly that institutions and whales are rising, not the crowd.
 Lista „Czym karmi się ulica”: najchętniej oglądane filmy o krypto z ostatnich #dni.|"What the street is fed" list: the most-watched crypto videos of the last #days.
+Wiadomości · Benjamin Cowen|Messages · Benjamin Cowen
+Odcinki|Episodes
+Sugestie usprawnień|Improvement ideas
+Analiza: wskaźniki i scenariusze|Analysis: indicators and scenarios
+Co to znaczy dla CycleMetric|What it means for CycleMetric
+Pełna notatka i transkrypcja słowo po słowie →|Full note and word-for-word transcript →
+Nowy odcinek. Analiza w przygotowaniu (automat sprawdza co godzinę; odcinki „Members first” czekają, aż będą publiczne).|New episode. Analysis in progress (checked hourly; "Members first" episodes wait until they are public).
+Notatki robi AI, które ogląda cały film (obraz i dźwięk). Liczby z wykresów warto sprawdzić w odcinku.|Notes are made by an AI that watches the whole video (picture and sound). Double-check chart numbers in the episode.
+Sugestie pojawią się po pierwszej analizie odcinka.|Ideas will appear after the first episode is analysed.
+Brak wskaźników.|No indicators.
+Brak odcinków. Sprawdź połączenie z internetem.|No episodes. Check your internet connection.
+Podsumowanie|Summary
+Teza:|Thesis:
+Sugestie|Ideas
+Akceptuj|Accept
+Odrzuć|Reject
+Cofnij|Undo
+Przywróć|Restore
+Zaakceptowana|Accepted
+Zgłoszenie na GitHubie|GitHub issue
+Odrzucone|Rejected
+Akceptuj otwiera gotowe zgłoszenie na GitHubie (kliknij tam „Create”). Nic nie zmienia się w aplikacji samo.|Accept opens a ready GitHub issue (tap "Create" there). Nothing in the app changes by itself.

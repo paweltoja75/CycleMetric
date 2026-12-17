@@ -50,6 +50,7 @@ import { mountStress } from './macro/stressView';
 import { mountCommodities } from './macro/commoditiesView';
 import { findAndFlash, mountSearch, mountSearchButton } from './search/searchView';
 import type { NavTarget } from './search/searchIndex';
+import { mountCowenButton } from './cowen/cowenInbox';
 
 const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   calendar: mountCalendar,
@@ -141,6 +142,7 @@ export function initFeatures(): void {
   const drawer = document.getElementById('drawer');
   if (drawer) mountSearch(drawer);
   mountSearchButton();
+  mountCowenButton();
   const settings = document.getElementById('sheet');
   if (settings) mountFeatures(settings);
 }

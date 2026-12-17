@@ -17,6 +17,9 @@ OUT = ROOT / "docs" / "cowen"
 EP_DIR = OUT / "odcinki"
 STATE = OUT / "stan.json"
 HANDLE = "benjaminjcowen"
+CHANNEL_ID = "UCRvqjQPSeaWn-uEx-w0XOIg"  # @benjaminjcowen
+REPO_BLOB = "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/"
+FEED_MAX = 40
 UA = {"User-Agent": "Mozilla/5.0 (CycleMetric cowen-watcher)"}
 MODELS = [m for m in [os.environ.get("GEMINI_MODEL")] if m] + [
     "gemini-2.5-pro", "gemini-2.5-flash"]
@@ -39,6 +42,8 @@ cytaty i transkrypcja w oryginale po angielsku):
  "warunki_scenariusze": [{"jesli":"...","to":"...","prawdopodobienstwo":"jeśli podał"}],
  "cytaty": [{"czas":"mm:ss","tekst":"dosłowny cytat EN"}],
  "co_nowego": ["rzeczy, których wcześniej raczej nie pokazywał / nowe narzędzia"],
+ "kluczowe_punkty": ["5-10 najważniejszych rzeczy, które tłumaczy, każda 1-2 zdania"],
+ "sekcje_aplikacji": [{"sekcja":"jedna z: Pulpit, Terminal/DCA, Chart Lab, Ryzyko, Nastroje, On-chain, Makro, Cykle, Kompas, Akademia, BRIEF, Surowce, Nowa sekcja","co_wyjasnia":"co z odcinka wyjaśnia lub uzupełnia tę sekcję","sugestia":"konkretne usprawnienie tej sekcji"}],
  "pomysly_dla_cyclemetric": [{"pomysl":"...","dane_darmowe":"skąd wziąć dane za darmo albo 'brak'","priorytet":"wysoki|sredni|niski"}],
  "transkrypcja": "PEŁNA dosłowna transkrypcja całego odcinka po angielsku, z znacznikiem [mm:ss] co ok. 30 s"
 }
@@ -52,7 +57,7 @@ def http(url, data=None, headers=None, timeout=600):
 
 
 def channel_id():
-    env = os.environ.get("COWEN_CHANNEL_ID")
+    env = os.environ.get("COWEN_CHANNEL_ID") or CHANNEL_ID
     if env:
         return env
     html = http(f"https://www.youtube.com/@{HANDLE}", timeout=60).decode("utf-8", "ignore")
@@ -142,6 +147,12 @@ def to_md(v, d):
 ## Co nowego
 {lst(d.get('co_nowego'), lambda x: f"- {x}")}
 
+## Najważniejsze punkty
+{lst(d.get('kluczowe_punkty'), lambda x: f"- {x}")}
+
+## Powiązanie z sekcjami aplikacji
+{lst(d.get('sekcje_aplikacji'), lambda x: f"- **{x.get('sekcja')}**: {x.get('co_wyjasnia','')} → sugestia: {x.get('sugestia','')}")}
+
 ## Pomysły dla CycleMetric
 {lst(d.get('pomysly_dla_cyclemetric'), lambda p: f"- [{p.get('priorytet')}] {p.get('pomysl')} · dane: {p.get('dane_darmowe')}")}
 
@@ -151,6 +162,34 @@ def to_md(v, d):
 ## Transkrypcja (EN, dosłowna)
 {d.get('transkrypcja','')}
 """
+
+
+def write_feed(eps):
+    """Lekki plik dla aplikacji (ikonka wiadomości): najnowsze odcinki z podsumowaniem i sugestiami."""
+    items = []
+    for d in eps[:FEED_MAX]:
+        v = d["_video"]
+        items.append({
+            "id": v["id"], "title": v["title"], "date": v["published"], "url": f"https://www.youtube.com/watch?v={v['id']}",
+            "thumb": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", "note": REPO_BLOB + v["file"],
+            "teza": d.get("teza_glowna", ""), "nastawienie": d.get("nastawienie", ""), "horyzont": d.get("horyzont", ""),
+            "streszczenie": d.get("streszczenie", ""), "punkty": d.get("kluczowe_punkty") or [],
+            "wskazniki": [{"n": w.get("nazwa", ""), "o": w.get("odczyt_teraz", ""), "i": w.get("interpretacja", ""), "nowy": bool(w.get("nowy"))} for w in d.get("wskazniki") or []],
+            "scenariusze": [f"Jeśli {x.get('jesli','')} → {x.get('to','')}" for x in d.get("warunki_scenariusze") or []],
+            "sekcje": d.get("sekcje_aplikacji") or [],
+            "pomysly": d.get("pomysly_dla_cyclemetric") or [],
+        })
+    (OUT / "feed.json").write_text(json.dumps({"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "episodes": items}, ensure_ascii=False, indent=0))
+    by = {}
+    for d in eps:
+        v = d["_video"]
+        for x in d.get("sekcje_aplikacji") or []:
+            if x.get("sugestia"):
+                by.setdefault(x.get("sekcja") or "Inne", []).append(f"- {x['sugestia']} ([{v['published']}]({v['file']}))")
+        for x in d.get("pomysly_dla_cyclemetric") or []:
+            by.setdefault("Pomysły ogólne", []).append(f"- [{x.get('priorytet','?')}] {x.get('pomysl','')} · dane: {x.get('dane_darmowe','?')} ([{v['published']}]({v['file']}))")
+    (OUT / "SUGESTIE.md").write_text("# Sugestie usprawnień CycleMetric z odcinków Cowena\n\nGenerowane automatycznie.\n\n" +
+                                     "\n\n".join(f"## {k}\n" + "\n".join(v) for k, v in sorted(by.items())) + "\n")
 
 
 def rebuild_aggregates():
@@ -173,6 +212,7 @@ def rebuild_aggregates():
                      for e in sorted(ind.values(), key=lambda e: -e["ile"]))
     (OUT / "WSKAZNIKI.md").write_text("# Wskaźniki używane przez Cowena\n\nGenerowane automatycznie z odcinków.\n\n| Wskaźnik | Ile razy | Ostatnio | Ostatni odczyt | Definicja | Odcinki |\n|---|---|---|---|---|---|\n" + rows + "\n\n## Wykresy\n" +
                                   "\n".join(f"- {c['nazwa']} ({c['ile']}×)" for c in sorted(charts.values(), key=lambda c: -c["ile"])) + "\n")
+    write_feed(eps)
     lines = []
     for d in eps:
         v = d["_video"]
