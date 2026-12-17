@@ -355,7 +355,9 @@ def main():
     for v in todo:
         try:
             process(v, key, models)
-            state["zrobione"].append(v["id"]); state["bledy"].pop(v["id"], None)
+            if v["id"] not in state["zrobione"]:
+                state["zrobione"].append(v["id"])
+            state["bledy"].pop(v["id"], None)
             state.setdefault("dzis", []).append(time.time())
         except Exception as e:  # np. "Members first" - film jeszcze niepubliczny, spróbujemy jutro
             if "HTTP 429" in str(e):  # Google obniżył limit: przerwa 3 h, reszta czeka w kolejce
