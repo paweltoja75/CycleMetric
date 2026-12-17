@@ -67,6 +67,9 @@ export function mountEtf(el: HTMLElement): void {
     const f = S('etf-flow-btc'), tot = last(S('etf-btc-total'));
     const oc = getData().onchain;
     const price = getData().price ?? 0;
+    // Pusta karta „wpis ręczny” (z shell.js) ma sens tylko, gdy automatyczne dane ETF się nie pobrały.
+    const manual = el.parentElement?.querySelector<HTMLElement>('[data-etf-manual]');
+    if (manual) manual.hidden = !!(f.length || tot);
     if (!f.length && !tot) { c.innerHTML = '<div class="card"><p class="sm">Automatyczne dane ETF jeszcze się nie pobrały (darmowy limit API). Spróbuj później.</p></div>'; return; }
     const sum = (n: number) => f.slice(-n).reduce((a, x) => a + x[1], 0);
     const d1 = f.length ? f[f.length - 1] : null;
