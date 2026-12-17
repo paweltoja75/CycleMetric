@@ -1,4 +1,88 @@
 {
-"updated": "2026-12-17T10:14:05Z",
-"episodes": []
+"updated": "2026-12-17T11:15:19Z",
+"episodes": [
+{
+"id": "oGzMA9J2Qr0",
+"title": "Bitcoin: The Bottoming Process",
+"date": "2026-12-17",
+"url": "https://www.youtube.com/watch?v=oGzMA9J2Qr0",
+"thumb": "https://i.ytimg.com/vi/oGzMA9J2Qr0/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-17_oGzMA9J2Qr0.md",
+"teza": "Bitcoin znajduje się w zaawansowanym procesie formowania dna makrocyklu, o czym świadczy spadek wskaźnika On-Chain Risk poniżej 0,1 oraz wysoka aktywność kapitulacyjna wielorybów, co czyni sprzedaż w grudniu roku midterm wysoce ryzykowną strategią długoterminową.",
+"nastawienie": "byczy",
+"horyzont": "kilka miesięcy do pełnego cyklu (1-3 lata)",
+"streszczenie": "Benjamin Cowen omawia proces formowania dna rynkowego (bottoming process) na Bitcoinie w grudniu 2022 roku (rok midterm). Zauważa, że sprzedawanie BTC w grudniu roku wyborów środka kadencji w USA historycznie okazywało się błędną decyzją w perspektywie kolejnych lat. Analityk podkreśla, że nikt nie zna dokładnego dołka cenowego, jednak kluczowe wskaźniki fundamentalne i behawioralne weszły w rejon typowy dla makro dna. Wskaźnik On-Chain Risk spadł poniżej kluczowego progu 0,1 (do poziomu około 0,09), co w każdym poprzednim cyklu (2011, 2015, 2018, 2020) oznaczało trwający proces ubijania dna. Dodatkowo wskaźnik Whale Activity Score oscyluje w pobliżu poziomu 0,8–0,9, charakterystycznego dla historycznych kapitulacji wielorybów. Cowen zaleca zachowanie otwartego umysłu, unikanie dogmatyzmu odnośnie jednego precyzyjnego poziomu cenowego oraz systematyczną strategię ważonego uśredniania kosztów (DCA) w oparciu o pasma ryzyka.",
+"punkty": [
+"Dno rynkowe nie jest pojedynczym punktem w czasie ani jedną ceną, lecz rozciągniętym w czasie procesem (bottoming process) trwającym tygodnie lub miesiące.",
+"Sprzedawanie Bitcoina w grudniu roku wyborów środka kadencji (midterm) historycznie okazywało się fatalną strategią z perspektywy kolejnych lat.",
+"Wskaźnik On-Chain Risk spadł poniżej kluczowego poziomu 0,1 (do 0,09), co we wszystkich wcześniejszych cyklach Bitcoina oznaczało obecność w strefie ostatecznego dołka.",
+"Wskaźnik Whale Activity Score oscyluje blisko 0,8–0,9, co odzwierciedla masowe przemieszczanie monet i kapitulację dużych podmiotów – typowe zjawisko dla makro dołków.",
+"Próba wytypowania idealnego dna punktowego jest nieefektywna; skuteczniejszym podejściem jest ważone uśrednianie kosztów (DCA) w miarę schodzenia do niższych pasm ryzyka.",
+"Agregat Historical Summary Risk (0,142) jednoznacznie wskazuje na skrajne, wieloletnie wyprzedanie rynku we wszystkich trzech filarach: cenie, on-chainie i nastrojach społecznych."
+],
+"wskazniki": [
+{
+"n": "On-Chain Metrics Historical Risk",
+"o": "0,09 (wcześniejszy dołek knota: 0,079)",
+"i": "Wartości poniżej 0,1 sygnalizują rozpoczęcie procesu formowania wieloletniego dna rynkowego (bottoming process).",
+"nowy": false
+},
+{
+"n": "Whale Activity Score",
+"o": "0,783 (z epizodami sięgającymi 0,90)",
+"i": "Odczyty w okolicach 0,9 oznaczają kapitulację wielorybów, która występuje wyłącznie w pobliżu makro dołków cyklu.",
+"nowy": false
+},
+{
+"n": "Summary Risk Indicator",
+"o": "0,142 (Price: 0.140, On-Chain: 0.104, Social: 0.198)",
+"i": "Skrajnie niska strefa ryzyka odpowiadająca dołkom z 2011, 2015, 2018 i 2020 roku.",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli Wskaźnik On-Chain Risk spada poniżej 0,1 → Rynek znajduje się w procesie formowania dna (bottoming process), który może potrwać od kilku tygodni do kilku miesięcy przed rozpoczęciem nowego cyklu.",
+"Jeśli Inwestor sprzedaje Bitcoina w grudniu roku midterm w fazie głębokiej bessy → Krótkoterminowo cena może jeszcze spaść o kilka procent, ale długoterminowo (w horyzoncie 1-3 lat) decyzja ta okaże się niekorzystna."
+],
+"sekcje": [
+{
+"sekcja": "On-chain",
+"co_wyjasnia": "Wyjaśnia rolę zagregowanego wskaźnika On-Chain Risk i próg 0,1 jako twardy wyznacznik fazy formowania dna bessy.",
+"sugestia": "Dodać automatyczny alert i oznaczenie wizualne na wykresie on-chain w momencie, gdy zagregowane ryzyko on-chain spada poniżej 0,10."
+},
+{
+"sekcja": "Ryzyko",
+"co_wyjasnia": "Tłumaczy strukturę pasm ryzyka (od 0,0 do 1,0) oraz przypisanie konkretnych poziomów cenowych do poszczególnych kwantyli ryzyka.",
+"sugestia": "Wprowadzić tabelę Key Risks z automatycznym przeliczaniem cen BTC odpowiadających krokom ryzyka co 0,05."
+},
+{
+"sekcja": "Terminal/DCA",
+"co_wyjasnia": "Przedstawia koncepcję dynamicznego ważenia zakupów DCA w zależności od spadku wskaźnika ryzyka (im niższe ryzyko poniżej 0,3, tym większa alokacja kapitału).",
+"sugestia": "Wdrożyć kalkulator 'Dynamic Risk-Weighted DCA', który automatycznie zwiększa wielkość transzy zakupowej, gdy BTC wchodzi w pasma ryzyka poniżej 0,3 / 0,25 / 0,20."
+},
+{
+"sekcja": "Nastroje",
+"co_wyjasnia": "Omawia Whale Activity Score i jego komponenty (napływy na giełdy, transakcje wielorybów) jako wskaźnik kapitulacji instytucjonalnej/wielorybniczej.",
+"sugestia": "Dodać sub-moduł Whale Capitulation Tracker śledzący nietypowe transfery wielorybów w relacji do historycznych minimów cenowych."
+}
+],
+"pomysly": [
+{
+"pomysl": "Zagregowany wskaźnik 'Whale Activity Capitulation Index' łączący wolumen dużych transakcji z napływami monet na giełdy w celu sygnalizowania makro dołków.",
+"dane_darmowe": "Blockchain.com API / mempool.space / Glassnode tier darmowy",
+"priorytet": "wysoki"
+},
+{
+"pomysl": "Kalkulator strategii 'Midterm December Accumulator' badający stopę zwrotu z zakupów dokonywanych w IV kwartale lat wyborów środka kadencji w USA.",
+"dane_darmowe": "Yahoo Finance (historyczne dzienne świece BTC)",
+"priorytet": "sredni"
+},
+{
+"pomysl": "Zintegrowany panel 'Historical Summary Risk' łączący wagowo 50% metryk cenowych, 30% metryk on-chain i 20% wskaźników sentymentu/społecznościowych.",
+"dane_darmowe": "Własne modele CycleMetric (kalkulacje wewnętrzne na bazie darmowych danych CoinGecko + Google Trends)",
+"priorytet": "wysoki"
+}
+]
+}
+]
 }

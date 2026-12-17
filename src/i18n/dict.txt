@@ -1307,11 +1307,11 @@ Zgłoszenie na GitHubie|GitHub issue
 Odrzucone|Rejected
 Akceptuj otwiera gotowe zgłoszenie na GitHubie (kliknij tam „Create”). Nic nie zmienia się w aplikacji samo.|Accept opens a ready GitHub issue (tap "Create" there). Nothing in the app changes by itself.
 Wiadomości · twórcy|Messages · creators
-Twórcy|Creators
+Obserwowani|Following
 Dodaj|Add
 Usuń klucz|Remove key
 Klucz Gemini (darmowy)|Gemini key (free)
-Tryb twórcy aplikacji|App creator mode
+Tryb autora aplikacji|App author mode
 Przywróć Benjamina Cowena|Restore Benjamin Cowen
 Nikogo nie obserwujesz.|You follow nobody.
 Szukam kanału…|Looking for the channel…
@@ -1322,4 +1322,22 @@ Akceptuj otwiera zgłoszenie na GitHubie CycleMetric. Tylko dla autora aplikacji
 Załóż go na aistudio.google.com/apikey. Zostaje tylko na tym telefonie. Bez klucza zobaczysz nowe odcinki, ale bez analizy.|Create it at aistudio.google.com/apikey. It stays on this phone only. Without a key you see new episodes, but no analysis.
 Wybierz twórców z YouTube, których chcesz obserwować. Benjamin Cowen ma gotowe notatki z automatu. Dla innych kanałów analizę robi ten telefon Twoim darmowym kluczem Gemini.|Choose YouTube creators to follow. Benjamin Cowen has ready notes from the automation. For other channels this phone does the analysis with your free Gemini key.
 Nowy odcinek. Telefon przeanalizuje go, gdy otworzysz Wiadomości (najnowszy najpierw).|New episode. The phone will analyse it when you open Messages (newest first).
-Nowy odcinek. Dodaj darmowy klucz Gemini w zakładce Twórcy, aby telefon robił analizy.|New episode. Add a free Gemini key in the Creators tab so the phone can analyse.
+Nowy odcinek. Dodaj darmowy klucz Gemini w zakładce Obserwowani, aby telefon robił analizy.|New episode. Add a free Gemini key in the Following tab so the phone can analyse.
+· analiza na telefonie|· analysed on this phone
+· notatki z automatu|· notes from the automation
+Edytuj listę automatu na GitHubie →|Edit the automation list on GitHub →
+Do automatu|Add to automation
+Z automatu|Remove from automation
+Twój klucz Gemini|Your Gemini key
+Kliknij „Create API key”.|Tap "Create API key".
+Sprawdzam klucz…|Checking the key…
+Klucz zostaje tylko na tym telefonie i liczy się do Twojego darmowego limitu. Nikt inny go nie używa.|The key stays on this phone only and counts against your own free limit. Nobody else uses it.
+To nie wygląda na klucz Gemini (powinien zaczynać się od „AIza”).|This does not look like a Gemini key (it should start with "AIza").
+Google nie przyjął tego klucza. Sprawdź, czy skopiowałeś cały.|Google rejected this key. Check that you copied all of it.
+Brak połączenia. Spróbuj za chwilę.|No connection. Try again in a moment.
+Jestem autorem aplikacji|I am the app's author
+Kod autora|Author code
+Odblokuj|Unlock
+Nieprawidłowy kod.|Wrong code.
+Tryb autora aplikacji: włączony|App author mode: on
+Wyłącz|Turn off

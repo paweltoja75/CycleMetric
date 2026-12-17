@@ -12,7 +12,7 @@ export const CHANGELOG: Release[] = [
       'Nowa ikonka wiadomości na górnym pasku. Nowe odcinki Benjamina Cowena z miniaturką (stuknij, aby obejrzeć na YouTube), podsumowaniem, analizą wskaźników i scenariuszy.',
       'Notatki robi AI, które ogląda cały film, obraz i dźwięk. Pełna transkrypcja słowo po słowie jest w notatce.',
       'Zakładka Sugestie: pomysły na usprawnienie aplikacji z odcinków, z przyciskami Akceptuj i Odrzuć. Nic nie zmienia się samo.',
-      'Zakładka Twórcy: możesz obserwować własne kanały. Dla nich analizę robi telefon Twoim darmowym kluczem Gemini, który zostaje tylko na telefonie.',
+      'Zakładka Obserwowani: każdy wkleja link do kanału, który chce obserwować. Dla nich analizę robi telefon Twoim darmowym kluczem Gemini, który zostaje tylko na telefonie.',
     ],
   },
   {

@@ -24,3 +24,35 @@ describe('własni twórcy', () => {
     expect(e.local).toBe(true);
   });
 });
+
+describe('wybór modelu Gemini', () => {
+  it('najnowszy flash najpierw, odrzuca tts/embedding/stare warianty', async () => {
+    const { rankModels } = await import('./creators');
+    expect(rankModels(['gemini-2.5-flash', 'gemini-3.5-pro', 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3.5-flash-tts', 'gemini-embedding-001', 'gemini-2.0-flash-001']))
+      .toEqual(['gemini-3.5-flash', 'gemini-3.5-pro', 'gemini-3.5-flash-lite', 'gemini-2.5-flash']);
+  });
+});
+
+describe('limit dopasowuje się sam', () => {
+  it('po błędzie 429 obniża dobowy limit i robi przerwę', async () => {
+    const mem: Record<string, string> = {};
+    (globalThis as unknown as { localStorage: Storage }).localStorage = { getItem: (k: string) => mem[k] ?? null, setItem: (k: string, v: string) => { mem[k] = v; } } as Storage;
+    const { learnedCap, onQuotaHit, MAX_PER_DAY } = await import('./creators');
+    expect(learnedCap().max).toBe(MAX_PER_DAY);
+    onQuotaHit(4, 1000);
+    expect(learnedCap()).toEqual({ max: 3, pauseUntil: 1000 + 6 * 3600_000 });
+    onQuotaHit(1, 0);
+    expect(learnedCap().max).toBe(1);
+  });
+});
+
+describe('kod autora', () => {
+  it('zły kod nie odblokowuje, skrót liczy się poprawnie', async () => {
+    const mem: Record<string, string> = {};
+    (globalThis as unknown as { localStorage: Storage }).localStorage = { getItem: (k: string) => mem[k] ?? null, setItem: (k: string, v: string) => { mem[k] = v; } } as Storage;
+    const { unlockAuthor, creatorMode, sha256hex } = await import('./creators');
+    expect(await sha256hex('abc')).toBe('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+    expect(await unlockAuthor('ZLY-KOD')).toBe(false);
+    expect(creatorMode()).toBe(false);
+  });
+});

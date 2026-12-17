@@ -8,6 +8,9 @@ import { type Video } from './streetData';
 import { COWEN_ID, analyzeNext, creatorFeeds, creators, localAnalyses } from './creators';
 
 export const FEED_URL = 'https://raw.githubusercontent.com/paweltoja75/CycleMetric/main/docs/cowen/feed.json';
+/** Kanały, które ogląda automat w repo (tych telefon nie analizuje sam). */
+export const AUTO_URL = 'https://raw.githubusercontent.com/paweltoja75/CycleMetric/main/docs/cowen/kanaly.json';
+export const AUTO_EDIT_URL = 'https://github.com/paweltoja75/CycleMetric/edit/main/docs/cowen/kanaly.json';
 const KEY = 'cm_cowen_v1';
 const SEEN = 'cm_cowen_seen';
 const TTL = 30 * 60_000;
@@ -22,6 +25,8 @@ export interface Episode {
   scenariusze?: string[]; sekcje?: Section[]; pomysly?: Idea[];
   /** true = odcinek jest już na YouTube, ale automat go jeszcze nie przeanalizował */
   pending?: boolean;
+  /** ID kanału YouTube (UC…) */
+  chId?: string;
   /** nazwa kanału (brak = Benjamin Cowen) */
   ch?: string;
   /** oś czasu z analizy na telefonie */
@@ -53,38 +58,52 @@ export function cachedCowen(): CowenCache | null {
   try { return JSON.parse(localStorage.getItem(KEY) || 'null') as CowenCache | null; } catch { return null; }
 }
 
+/** Odcinki z automatu pokazujemy tylko dla kanałów, które ten użytkownik obserwuje. */
+export function filterRepo(eps: Episode[], followed: Array<{ id: string }>): Episode[] {
+  return eps.filter((e) => followed.some((x) => x.id === (e.chId || COWEN_ID)));
+}
+
 export async function loadCowen(force = false): Promise<CowenCache> {
   const c = cachedCowen();
   if (c && !force && Date.now() - c.at < TTL) return c;
   const list = creators();
-  const withCowen = list.some((x) => x.id === COWEN_ID);
-  const [f, r] = await Promise.allSettled([
-    withCowen ? fetchWithTimeout(FEED_URL + '?t=' + Math.floor(Date.now() / TTL), 12000).then((x) => x.json()).then(parseFeed) : Promise.resolve([] as Episode[]),
+  const bust = '?t=' + Math.floor(Date.now() / TTL);
+  const [f, r, a] = await Promise.allSettled([
+    fetchWithTimeout(FEED_URL + bust, 12000).then((x) => x.json()).then(parseFeed),
     creatorFeeds(list),
+    fetchWithTimeout(AUTO_URL + bust, 8000).then((x) => x.json() as Promise<Array<{ id: string }>>),
   ]);
   if (f.status === 'rejected' && r.status === 'rejected' && c) return c;
-  const repo = f.status === 'fulfilled' ? f.value : (c?.episodes ?? []).filter((e) => !e.pending && !e.local);
+  if (a.status === 'fulfilled' && Array.isArray(a.value)) autoIds = new Set(a.value.map((x) => x.id));
+  const repo = filterRepo(f.status === 'fulfilled' ? f.value : (c?.episodes ?? []).filter((e) => !e.pending && !e.local), list);
   const local = Object.values(localAnalyses()).filter((e) => list.some((x) => x.name === e.ch));
   const done = [...repo, ...local.filter((e) => !repo.some((x) => x.id === e.id))];
   const out = { at: Date.now(), episodes: mergeEpisodes(done, r.status === 'fulfilled' ? r.value : []) };
   try { localStorage.setItem(KEY, JSON.stringify(out)); } catch { /* pełna pamięć */ }
   lastVideos = r.status === 'fulfilled' ? r.value : lastVideos;
+  repoIds = new Set(repo.map((e) => e.id));
   return out;
 }
 
 let lastVideos: Video[] = [];
+let repoIds = new Set<string>();
+let autoIds = new Set<string>([COWEN_ID]);
 let busy = false;
-/** Odcinki innych twórców niż Cowen analizuje telefon (własny klucz Gemini). Cowena robi automat w repo. */
+/** Telefon analizuje (własnym kluczem Gemini) tylko kanały, których nie ogląda automat w repo. */
 export async function analyzePending(): Promise<boolean> {
   if (busy) return false;
   busy = true;
   try {
-    const cowenVids = new Set(lastVideos.filter((v) => v.ch === 'Benjamin Cowen').map((v) => v.id));
-    const e = await analyzeNext(lastVideos.filter((v) => !cowenVids.has(v.id)), new Set());
+    const byName = new Map(creators().map((c) => [c.name, c.id]));
+    const mine = lastVideos.filter((v) => !autoIds.has(byName.get(v.ch) ?? '') && !repoIds.has(v.id));
+    const e = await analyzeNext(mine, repoIds);
     if (e) await loadCowen(true);
     return !!e;
   } catch { return false; } finally { busy = false; }
 }
+
+/** Czy ten kanał ogląda automat w repo. */
+export const isAuto = (id: string): boolean => autoIds.has(id);
 
 /** Klucz „widziany” zależy też od stanu analizy, więc gotowa analiza znów zapala znaczek. */
 const seenKey = (e: Episode) => e.id + (e.pending ? ':p' : ':a');
@@ -137,4 +156,11 @@ export function issueUrl(section: string, text: string, ep: Episode): string {
     ep.note ? `**Notatka i transkrypcja:** ${ep.note}` : '', ep.teza ? `**Teza odcinka:** ${ep.teza}` : '', '',
     '_Zaakceptowane w aplikacji CycleMetric (Wiadomości → Sugestie)._'].filter((x) => x !== null).join('\n');
   return `${ISSUES_NEW}?labels=sugestia-cowen&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
+
+/** Zgłoszenie, które workflow „Lista kanałów automatu” zamienia na zmianę w docs/cowen/kanaly.json. */
+export function autoChannelIssue(op: '+' | '-', id: string, name: string): string {
+  const title = `[kanał${op}] ${id} ${name}`.slice(0, 120);
+  const body = op === '+' ? `Dodaj kanał „${name}” do automatu: każdy nowy odcinek będzie oglądany i notowany.` : `Usuń kanał „${name}” z automatu.`;
+  return `https://github.com/paweltoja75/CycleMetric/issues/new?labels=kanal-automatu&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body + '\n\n_Z aplikacji CycleMetric (Wiadomości → Twórcy). Kliknij „Create”, resztę zrobi automat._')}`;
 }

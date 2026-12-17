@@ -1,0 +1,38 @@
+name: Lista kanałów automatu (z aplikacji)
+
+# Aplikacja (tryb twórcy) otwiera gotowe zgłoszenie „[kanał+] UC… Nazwa” albo „[kanał-] UC… Nazwa”
+# z etykietą kanal-automatu. Ten workflow dopisuje/usuwa kanał w docs/cowen/kanaly.json i zamyka zgłoszenie.
+# Działa tylko dla zgłoszeń właściciela repo.
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: cowen-watcher
+
+jobs:
+  channel:
+    if: github.event.issue.user.login == github.repository_owner && contains(github.event.issue.labels.*.name, 'kanal-automatu')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zmień listę kanałów
+        env:
+          TITLE: ${{ github.event.issue.title }}
+        run: python3 scripts/cowen/channels_cli.py "$TITLE"
+      - name: Zapisz i zamknij zgłoszenie
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+          TITLE: ${{ github.event.issue.title }}
+        run: |
+          git config user.name "cowen-watcher"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/cowen/kanaly.json
+          git diff --cached --quiet || git commit -m "Kanały automatu: $TITLE [skip ci]"
+          git push
+          gh issue close "$NUM" --comment "Gotowe: lista kanałów automatu zaktualizowana."

@@ -4,8 +4,8 @@
  */
 import { cachedCowen, decide, decisions, issueUrl, loadCowen, markSeen, suggKey, suggestionsBySection, unseenCount, type Episode } from '../../core/cowenFeed';
 import { esc } from '../ui';
-import { COWEN_ID, creatorMode, creators, geminiKey, resolveChannel, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
-import { analyzePending } from '../../core/cowenFeed';
+import { COWEN_ID, MAX_CREATORS, MAX_PER_DAY, phoneBudget, creatorMode, creators, geminiKey, unlockAuthor, resolveChannel, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
+import { analyzePending, AUTO_EDIT_URL, autoChannelIssue, isAuto } from '../../core/cowenFeed';
 
 const ICON = '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
 const MOOD: Record<string, string> = { byczy: '🟢 byczy', niedzwiedzi: '🔴 niedźwiedzi', neutralny: '⚪ neutralny', mieszany: '🟡 mieszany' };
@@ -24,7 +24,7 @@ const list = (a: string[] | undefined) => (a?.length ? `<ul class="cw-ul">${a.ma
 export function episodeCard(e: Episode): string {
   const thumb = `<a class="cw-th" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Obejrzyj na YouTube: ${esc(e.title)}"><img src="${esc(e.thumb)}" alt="" loading="lazy"><span class="cw-play">▶</span></a>`;
   const head = `<div class="cw-h"><b>${esc(e.title)}</b><span class="sm">${e.ch && e.ch !== 'Benjamin Cowen' ? esc(e.ch) + ' · ' : ''}${esc(e.date)}${e.nastawienie ? ' · ' + esc(MOOD[e.nastawienie] ?? e.nastawienie) : ''}</span></div>`;
-  if (e.pending) return `<article class="card cw">${thumb}${head}<p class="sm">${!e.ch || e.ch === 'Benjamin Cowen' ? 'Nowy odcinek. Analiza w przygotowaniu (automat sprawdza co godzinę; odcinki „Members first” czekają, aż będą publiczne).' : geminiKey() ? 'Nowy odcinek. Telefon przeanalizuje go, gdy otworzysz Wiadomości (najnowszy najpierw).' : 'Nowy odcinek. Dodaj darmowy klucz Gemini w zakładce Twórcy, aby telefon robił analizy.'}</p></article>`;
+  if (e.pending) return `<article class="card cw">${thumb}${head}<p class="sm">${!e.ch || e.ch === 'Benjamin Cowen' ? 'Nowy odcinek. Analiza w przygotowaniu (automat sprawdza co godzinę; odcinki „Members first” czekają, aż będą publiczne).' : geminiKey() ? 'Nowy odcinek. Telefon przeanalizuje go, gdy otworzysz Wiadomości (najnowszy najpierw).' : 'Nowy odcinek. Dodaj darmowy klucz Gemini w zakładce Obserwowani, aby telefon robił analizy.'}</p></article>`;
   const ind = (e.wskazniki ?? []).map((w) => `<li><b>${esc(w.n)}</b>${w.nowy ? ' 🆕' : ''}${w.o ? ` · teraz: ${esc(w.o)}` : ''}${w.i ? `<br><span class="sm">${esc(w.i)}</span>` : ''}</li>`).join('');
   const sec = (e.sekcje ?? []).map((s) => `<li><b>${esc(s.sekcja ?? '')}</b>: ${esc(s.co_wyjasnia ?? '')}${s.sugestia ? `<br><span class="sm">Sugestia: ${esc(s.sugestia)}</span>` : ''}</li>`).join('');
   return `<article class="card cw">${thumb}${head}
@@ -72,22 +72,52 @@ type Tab = 'odc' | 'sug' | 'tw';
 function creatorsHtml(): string {
   const list = creators();
   return `<p class="sm">Wybierz twórców z YouTube, których chcesz obserwować. Benjamin Cowen ma gotowe notatki z automatu. Dla innych kanałów analizę robi ten telefon Twoim darmowym kluczem Gemini.</p>
-<ul class="cw-ul" style="list-style:none;padding:0">${list.map((c) => `<li class="row" style="min-height:44px"><span>${esc(c.name)}${c.id === COWEN_ID ? ' <span class="sm">· notatki z automatu</span>' : ''}</span><button class="cw-b" data-rm="${esc(c.id)}">Usuń</button></li>`).join('') || '<li class="sm">Nikogo nie obserwujesz.</li>'}</ul>
-<div class="cw-act"><input class="fld" id="cwAdd" placeholder="@kanał albo link do kanału" style="flex:1;min-height:44px" aria-label="Dodaj kanał"><button class="cw-b ok" id="cwAddB">Dodaj</button></div>
+<ul class="cw-ul" style="list-style:none;padding:0">${list.map((c) => `<li class="row" style="min-height:44px"><span>${esc(c.name)}${isAuto(c.id) || c.id === COWEN_ID ? ' <span class="sm">· notatki z automatu</span>' : ' <span class="sm">· analiza na telefonie</span>'}</span><span class="cw-act" style="margin:0">${creatorMode() ? `<a class="cw-b${isAuto(c.id) ? '' : ' ok'}" href="${esc(autoChannelIssue(isAuto(c.id) ? '-' : '+', c.id, c.name))}" target="_blank" rel="noopener">${isAuto(c.id) ? 'Z automatu' : 'Do automatu'}</a>` : ''}<button class="cw-b" data-rm="${esc(c.id)}">Usuń</button></span></li>`).join('') || '<li class="sm">Nikogo nie obserwujesz.</li>'}</ul>
+${list.length >= MAX_CREATORS ? `<p class="sm">Masz już ${MAX_CREATORS} kanałów, to maksimum. Usuń któryś, aby dodać nowy.</p>` : `<div class="cw-act"><input class="fld" id="cwAdd" placeholder="@kanał albo link do kanału" style="flex:1;min-height:44px" aria-label="Dodaj kanał"><button class="cw-b ok" id="cwAddB">Dodaj</button></div>`}
 ${list.some((c) => c.id === COWEN_ID) ? '' : '<div class="cw-act"><button class="cw-b" id="cwCowen">Przywróć Benjamina Cowena</button></div>'}
 <p class="sm" id="cwMsg"></p>
 <div class="eb">Klucz Gemini (darmowy)</div>
+<p class="sm">Limit: do ${MAX_PER_DAY} analiz na dobę (darmowy Gemini ogląda do 8 godzin filmów dziennie). Dziś: ${phoneBudget().used} z ${phoneBudget().max}.${phoneBudget().max < MAX_PER_DAY ? ' Google obniżył limit, więc telefon sam zwolnił.' : ''} Najnowsze odcinki idą pierwsze, reszta czeka w kolejce do 14 dni.</p>
 <p class="sm">Załóż go na aistudio.google.com/apikey. Zostaje tylko na tym telefonie. Bez klucza zobaczysz nowe odcinki, ale bez analizy.</p>
 <div class="cw-act"><input class="fld" id="cwKey" type="password" autocomplete="off" placeholder="${geminiKey() ? 'Klucz zapisany' : 'Wklej klucz'}" style="flex:1;min-height:44px" aria-label="Klucz Gemini"><button class="cw-b ok" id="cwKeyB">Zapisz</button>${geminiKey() ? '<button class="cw-b" id="cwKeyX">Usuń klucz</button>' : ''}</div>
-<label class="row" style="min-height:48px;margin-top:8px"><span>Tryb twórcy aplikacji<br><span class="sm">Akceptuj otwiera zgłoszenie na GitHubie CycleMetric. Tylko dla autora aplikacji.</span></span><input type="checkbox" id="cwDev" ${creatorMode() ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--p)"></label>`;
+${creatorMode() ? `<p class="sm" style="margin-top:8px">„Do automatu” otwiera gotowe zgłoszenie na GitHubie. Kliknij tam „Create”, a od następnej godziny bot ogląda każdy nowy odcinek tego kanału (Twój klucz, do 12 analiz na dobę, zmiana widoczna w aplikacji po ok. 30 min). <a href="${AUTO_EDIT_URL}" target="_blank" rel="noopener">Edytuj listę automatu na GitHubie →</a></p>` : ''}
+${creatorMode()
+  ? '<div class="row" style="min-height:48px;margin-top:8px"><span>Tryb autora aplikacji: włączony</span><button class="cw-b" id="cwDevOff">Wyłącz</button></div>'
+  : '<details style="margin-top:8px"><summary class="sm">Jestem autorem aplikacji</summary><div class="cw-act"><input class="fld" id="cwCode" autocomplete="off" placeholder="Kod autora" aria-label="Kod autora"><button class="cw-b ok" id="cwCodeB">Odblokuj</button></div><p class="sm" id="cwCodeMsg"></p></details>'}`;
 }
 
 function render(eps: Episode[], tab: Tab): string {
-  const seg = `<div class="seg" id="cwSeg" style="grid-template-columns:1fr 1fr 1fr"><button data-cw="odc" class="${tab === 'odc' ? 'on' : ''}">Odcinki</button><button data-cw="sug" class="${tab === 'sug' ? 'on' : ''}">Sugestie${pendingSuggestions(eps) ? ` (${pendingSuggestions(eps)})` : ''}</button><button data-cw="tw" class="${tab === 'tw' ? 'on' : ''}">Twórcy</button></div>`;
+  const seg = `<div class="seg" id="cwSeg" style="grid-template-columns:1fr 1fr 1fr"><button data-cw="odc" class="${tab === 'odc' ? 'on' : ''}">Odcinki</button><button data-cw="sug" class="${tab === 'sug' ? 'on' : ''}">Sugestie${pendingSuggestions(eps) ? ` (${pendingSuggestions(eps)})` : ''}</button><button data-cw="tw" class="${tab === 'tw' ? 'on' : ''}">Obserwowani</button></div>`;
   const body = tab === 'tw' ? creatorsHtml() : tab === 'odc'
     ? eps.length ? eps.map(episodeCard).join('') : '<p class="sm">Brak odcinków. Sprawdź połączenie z internetem.</p>'
     : suggestionsHtml(eps);
   return seg + `<div id="cwBody" style="margin-top:10px">${body}</div><p class="sm" style="margin-top:10px">Notatki robi AI, które ogląda cały film (obraz i dźwięk). Liczby z wykresów warto sprawdzić w odcinku.</p>`;
+}
+
+/** Okienko: jak założyć własny darmowy klucz Gemini (zostaje tylko na tym telefonie). */
+export function keyPopup(channel: string, after: () => void): void {
+  window.__CM_SHEET2__?.('Twój klucz Gemini', `<p>Aby AI oglądało i notowało odcinki kanału <b>${esc(channel)}</b>, potrzebny jest Twój własny, darmowy klucz Gemini od Google.</p>
+<ol class="cw-ul">
+<li>Otwórz <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> i zaloguj się kontem Google.</li>
+<li>Kliknij „Create API key”.</li>
+<li>Skopiuj kod (zaczyna się od „AIza”) i wklej go poniżej.</li>
+</ol>
+<div class="cw-act"><input class="fld" id="kpKey" type="password" autocomplete="off" placeholder="Wklej klucz" aria-label="Klucz Gemini"><button class="cw-b ok" id="kpSave">Zapisz</button></div>
+<p class="sm" id="kpMsg">Klucz zostaje tylko na tym telefonie i liczy się do Twojego darmowego limitu. Nikt inny go nie używa.</p>
+<div class="cw-act"><button class="cw-b" id="kpLater">Później</button></div>`);
+  const $ = (id: string) => document.getElementById(id);
+  $('kpLater')!.onclick = after;
+  $('kpSave')!.onclick = () => {
+    const k = ($('kpKey') as HTMLInputElement).value.trim(), msg = $('kpMsg')!;
+    if (!/^AIza[\w-]{30,}$/.test(k)) { msg.textContent = 'To nie wygląda na klucz Gemini (powinien zaczynać się od „AIza”).'; return; }
+    msg.textContent = 'Sprawdzam klucz…';
+    fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=1', { headers: { 'x-goog-api-key': k } })
+      .then((r) => {
+        if (r.status === 400 || r.status === 401 || r.status === 403) throw new Error('bad');
+        setGeminiKey(k); after();
+      })
+      .catch((e: Error) => { msg.textContent = e.message === 'bad' ? 'Google nie przyjął tego klucza. Sprawdź, czy skopiowałeś cały.' : 'Brak połączenia. Spróbuj za chwilę.'; });
+  };
 }
 
 let curTab: Tab = 'odc';
@@ -109,7 +139,9 @@ function open(): void {
       msg.textContent = 'Szukam kanału…';
       resolveChannel(inp.value).then((c) => {
         if (creators().some((x) => x.id === c.id)) { msg.textContent = 'Ten kanał już jest na liście.'; return; }
-        setCreators([...creators(), c]); reload();
+        setCreators([...creators(), c]);
+        // Kanał spoza automatu i brak klucza: okienko z instrukcją, bez klucza nie będzie analiz
+        if (!geminiKey() && !isAuto(c.id)) keyPopup(c.name, reload); else reload();
       }).catch((e: Error) => { msg.textContent = e.message || 'Nie udało się dodać kanału.'; });
     };
     const cw = $('cwCowen');
@@ -118,8 +150,12 @@ function open(): void {
     if (kb) kb.onclick = () => { const v = ($('cwKey') as HTMLInputElement).value; if (v.trim()) { setGeminiKey(v); show(eps, 'tw'); } };
     const kx = $('cwKeyX');
     if (kx) kx.onclick = () => { setGeminiKey(''); show(eps, 'tw'); };
-    const dev = $('cwDev') as HTMLInputElement | null;
-    if (dev) dev.onchange = () => setCreatorMode(dev.checked);
+    const off = $('cwDevOff');
+    if (off) off.onclick = () => { setCreatorMode(false); show(eps, 'tw'); };
+    const cb = $('cwCodeB');
+    if (cb) cb.onclick = () => unlockAuthor(($('cwCode') as HTMLInputElement).value).then((ok) => {
+      if (ok) show(eps, 'tw'); else $('cwCodeMsg')!.textContent = 'Nieprawidłowy kod.';
+    });
   };
   const c = cachedCowen();
   show(c?.episodes ?? []);
@@ -147,7 +183,10 @@ export function mountCowenButton(): void {
   b.innerHTML = ICON;
   priv.before(b);
   b.onclick = open;
-  const tick = () => loadCowen().then((x) => setBadge(unseenCount(x.episodes))).catch(() => { /* offline */ });
+  const tick = () => loadCowen()
+    .then((x) => { setBadge(unseenCount(x.episodes)); return analyzePending(); })
+    .then((done) => { const n = done ? cachedCowen() : null; if (n) setBadge(unseenCount(n.episodes)); })
+    .catch(() => { /* offline */ });
   const c = cachedCowen();
   if (c) setBadge(unseenCount(c.episodes));
   setTimeout(tick, 4000);
