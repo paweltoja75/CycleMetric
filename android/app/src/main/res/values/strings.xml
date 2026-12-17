@@ -8,4 +8,5 @@
     <string name="widget_compass_desc">Kompas cyklu: dzień cyklu, ryzyko, F&amp;G, BMSB, odliczanie do halvingu</string>
     <string name="widget_dca_desc">Sygnał Dynamic DCA na dziś: kupuj, trzymaj albo sprzedaj</string>
     <string name="widget_macro_desc">Radar makro: najbliższe Fed, CPI, NFP z odliczaniem</string>
+    <string name="widget_morning_desc">Rano w 30 s: krótki skrót rynku, stuknij, a aplikacja przeczyta go na głos</string>
 </resources>

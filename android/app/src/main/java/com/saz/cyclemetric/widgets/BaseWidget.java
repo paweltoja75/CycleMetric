@@ -13,6 +13,12 @@ import com.saz.cyclemetric.MainActivity;
 /** Wspólna logika: rysowanie z zapisanych danych, a w tle dociągnięcie świeżej ceny. */
 public abstract class BaseWidget extends AppWidgetProvider {
     static final String EXTRA_NO_FETCH = "cm_no_fetch";
+    public static final String EXTRA_OPEN = "cm_open";
+
+    /** Co pokazać w aplikacji po stuknięciu widgetu (null = zwykłe otwarcie). */
+    protected String openWhat() {
+        return null;
+    }
 
     protected abstract RemoteViews render(Context c, AppWidgetManager m, int id);
 
@@ -54,7 +60,12 @@ public abstract class BaseWidget extends AppWidgetProvider {
         }
         Intent open = new Intent(c, MainActivity.class);
         open.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        PendingIntent pi = PendingIntent.getActivity(c, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        String what = openWhat();
+        if (what != null) {
+            open.putExtra(EXTRA_OPEN, what);
+            open.setAction("com.saz.cyclemetric.OPEN_" + what);
+        }
+        PendingIntent pi = PendingIntent.getActivity(c, what == null ? 0 : what.hashCode(), open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         v.setOnClickPendingIntent(android.R.id.background, pi);
         m.updateAppWidget(id, v);
     }

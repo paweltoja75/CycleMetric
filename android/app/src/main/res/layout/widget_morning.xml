@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg" android:orientation="vertical"
+    android:padding="14dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+            android:text="RANO W 30 S" android:textColor="#F7931A" android:textSize="10sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="▶ Posłuchaj" android:textColor="#318CE7" android:textSize="12sp" android:textStyle="bold" />
+    </LinearLayout>
+    <TextView android:id="@+id/w_lines" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginTop="6dp" android:text="Otwórz aplikację, żeby przygotować skrót." android:textColor="#E8ECF2"
+        android:textSize="12sp" android:lineSpacingExtra="2dp" android:ellipsize="end" />
+    <TextView android:id="@+id/w_at" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#7A8494" android:textSize="10sp" android:maxLines="1" />
+</LinearLayout>
