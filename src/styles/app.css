@@ -128,3 +128,10 @@ html,body{overscroll-behavior-y:contain}
 .cw-b{min-height:40px;padding:0 14px;border:1px solid var(--b);border-radius:10px;display:inline-flex;align-items:center;font-weight:600;font-size:13px;color:var(--t2);text-decoration:none}
 .cw-b.ok{border-color:var(--p);color:var(--p);background:var(--ps)}
 .cw-th img[src=""]{visibility:hidden}
+/* Przełączniki w jednym miejscu (features/layout.ts): podzakładki i grupy widoków */
+.pills.sub button{min-height:38px;font-size:12.5px;padding:0 12px}
+.swh{display:flex;flex-direction:column;gap:4px;margin:14px 2px 2px}
+.swh .pills.sw{padding-bottom:6px}
+.swh .pills.sw button{min-height:34px;padding:0 11px;font-size:12px;border-style:dashed}
+.swh .pills.sw button.on{border-style:solid}
+.pills.antop{gap:6px}.pills.antop button{padding:0 11px;flex:1 0 auto}

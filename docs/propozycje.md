@@ -2,6 +2,18 @@
 
 Źródła: Blueprint 2.0, Rozszerzony backlog, UI kit, Master Specification, Checklista, Wytyczne redesignu, Kompletny Blueprint wizualno-techniczny, transkrypcje ITC 2026 i stare repozytoria (v1, v2, DRAFT).
 
+## Zasada: integruj, nie dokładaj (17.12.2026)
+
+Saz: aplikacja ma już dość sekcji. Każda sugestia z odcinków i każdy nowy wskaźnik trafia do istniejącej grupy
+(seria na wykresie, składnik karty, pozycja przełącznika), a podobne dane łączymy (średnia, synteza) zamiast dublować.
+Przy każdym wdrożeniu robimy przegląd układu: co przenieść, scalić albo schować. Szczegóły i kolejność kroków: `CLAUDE.md`.
+Mapa miejsc: `src/features/layout.ts`, opis kart dla analizy odcinków: `docs/cowen/mapa-aplikacji.json` (`npm run mapa`).
+
+Porządki 17.12.2026: Terminal wszedł do Kompasu (Teraz: werdykt, Memo, Szczegóły: wycena/poziomy/kalkulator),
+Risk & Sentiment ma 4 podzakładki zamiast 6 (ETF przy on-chain, opcje przy dźwigni), Macro ma 3 zamiast 7,
+cykle mają własną zakładkę Cykle (z obsunięciem i midterm z Kompasu), Raporty mają 2 zamiast 5
+(Markery w Chart Lab, Wiedza z ITC w Akademii), w Więcej plan i ustawienia są w przełącznikach.
+
 ## Zrobione
 
 - 17.12.2026: „Rano w 30 s” (karta na Starcie, czytanie na głos natywnym syntezatorem Androida, widget otwierający skrót), Replay świeca po świecy w Chart Lab (z ćwiczebną pozycją), opcje z Deribit (DVOL na tle zmienności zrealizowanej, wygasania z put/call i max pain), sezon altów i panel ryzyka 50 altcoinów (CoinGecko + Binance). Moduły: `src/math/morning.ts`, `src/math/barReplay.ts`, `src/core/deribit.ts`, `src/math/vol.ts`, `src/math/altseason.ts`, `src/core/altData.ts`.

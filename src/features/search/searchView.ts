@@ -12,11 +12,11 @@ function dynamicEntries(): SearchEntry[] {
   const out: SearchEntry[] = [];
   try {
     const notes = JSON.parse(localStorage.getItem('cm_notes') || '[]') as Array<[string, string, string, string]>;
-    for (const n of notes) out.push({ title: n[0], where: 'Raporty · notatka ' + n[1], kw: `${n[2]} ${n[3]}`, nav: { page: 'raporty', rp: 0, find: n[0] } });
+    for (const n of notes) out.push({ title: n[0], where: 'Raporty · notatka ' + n[1], kw: `${n[2]} ${n[3]}`, nav: { page: 'raporty', feat: 'brief', find: n[0] } });
   } catch { /* brak notatek */ }
   try {
     const mk = window.__CM_CHART__?.markers() ?? [];
-    for (const m of mk) out.push({ title: 'Marker: ' + m.label, where: 'Raporty · Markery · ' + new Date(m.t).toLocaleDateString('pl-PL'), kw: 'marker', nav: { page: 'raporty', rp: 1, find: m.label } });
+    for (const m of mk) out.push({ title: 'Marker: ' + m.label, where: 'Analiza · Chart Lab · marker · ' + new Date(m.t).toLocaleDateString('pl-PL'), kw: 'marker', nav: { page: 'analiza', feat: 'markers', find: m.label } });
   } catch { /* brak markerów */ }
   return out;
 }

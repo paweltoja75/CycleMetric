@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "android:sync": "npm run build && npx cap sync android",
     "android:assets": "npx @capacitor/assets generate --android",
-    "test": "vitest run"
+    "test": "vitest run",
+    "mapa": "vite-node scripts/app/mapa.ts"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.4",

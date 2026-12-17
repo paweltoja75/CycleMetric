@@ -34,4 +34,6 @@ Zasady:
 - Każda wartość pokazuje źródło i świeżość. Brak danych to „—”.
 - Żadnych kluczy w repo. Klucz FRED użytkownik wpisuje w Centrum danych, zapis lokalny.
 
-Kierunek: kolejne części `shell.js` (Terminal, Ryzyko, Raporty, Więcej) przenosimy do `features/` po jednej na wydanie.
+Układ ekranów (zakładki, podzakładki, przełączniki) opisuje jeden plik `src/features/layout.ts`; `shell.js` tylko go rysuje. Zasady dokładania nowych modułów: `CLAUDE.md`.
+
+Kierunek: kolejne części `shell.js` przenosimy do `features/` po jednej na wydanie.

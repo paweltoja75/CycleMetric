@@ -19,8 +19,8 @@ export function buildAlerts(i: AlertInput): Alert[] {
   if (i.fng != null && i.fng <= 20) a.push({ text: `Skrajny strach (${i.fng}/100)`, cls: 'ok', nav: { page: 'analiza', an: 'risk', rk: 1 } });
   if (i.fng != null && i.fng >= 80) a.push({ text: `Skrajna chciwość (${i.fng}/100)`, cls: 'er', nav: { page: 'analiza', an: 'risk', rk: 1 } });
   if (i.levHot) a.push({ text: 'Dźwignia przegrzana: ryzyko kaskady likwidacji', cls: 'wa', nav: { page: 'analiza', an: 'risk', rk: 0, find: 'Dźwignia' } });
-  if (i.hashCap) a.push({ text: 'Kapitulacja górników (Hash Ribbons)', cls: 'wa', nav: { page: 'analiza', an: 'risk', rk: 2 } });
-  if (i.sahm != null && i.sahm >= 0.5) a.push({ text: `Reguła Sahm wyzwolona (${fx(i.sahm, 2)} pp)`, cls: 'er', nav: { page: 'analiza', an: 'macro', mc: 0 } });
+  if (i.hashCap) a.push({ text: 'Kapitulacja górników (Hash Ribbons)', cls: 'wa', nav: { page: 'analiza', feat: 'hashribbons' } });
+  if (i.sahm != null && i.sahm >= 0.5) a.push({ text: `Reguła Sahm wyzwolona (${fx(i.sahm, 2)} pp)`, cls: 'er', nav: { page: 'analiza', feat: 'business' } });
   if (i.sthRatio != null && i.sthRatio < 1) a.push({ text: `Cena pod kosztem nowych kupujących (STH ${fx(i.sthRatio, 2)}×): struktura bessy`, cls: i.sthRatio < 0.85 ? 'ok' : 'wa', nav: { page: 'analiza', an: 'risk', rk: 2, find: 'Koszt nabycia' } });
   if (i.sthRatio != null && i.sthRatio > 1.3) a.push({ text: `Cena ${fx((i.sthRatio - 1) * 100, 0)}% nad kosztem STH: przegrzanie`, cls: 'er', nav: { page: 'analiza', an: 'risk', rk: 2, find: 'Koszt nabycia' } });
   return a;

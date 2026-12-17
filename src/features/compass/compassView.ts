@@ -16,8 +16,6 @@ import { academyHtml, bindAcademy } from './academy';
  * obsunięcie na tle cykli, sezonowość lat midterm i Akademia.
  */
 
-const TABS = ['Kompas', 'Dno i szczyt', 'Obsunięcie', 'Akademia'];
-let tab = 0;
 
 const macro = (id: string): Point[] => getData().macro?.[id]?.pts ?? [];
 const chain = (id: string): Point[] => getData().onchain?.series[id] ?? [];
@@ -99,9 +97,10 @@ function compassHtml(): string {
     gauge('Ryzyko płynności (przypływ)', liq.total, liq.parts, '0 luźno', '1 ciasno',
       'Każdy składnik to percentyl z ostatnich 10 lat: jaka część dni miała niższą wartość. Dla płynności netto bierzemy zmianę r/r i odwracamy (spadek płynności = wyższe ryzyko). Wynik to średnia. Dane z FRED bez klucza.') +
     `<div class="card"><h2>Gdzie dalej</h2><div class="pills" style="flex-wrap:wrap">
-      <button ${navAttr({ page: 'analiza', an: 'macro', mc: 2 })}>Płynność i stopy</button>
-      <button ${navAttr({ page: 'analiza', an: 'risk', rk: 2 })}>On-chain</button>
-      <button ${navAttr({ page: 'analiza', an: 'macro', mc: 0 })}>Gdzie jesteśmy</button></div></div>`;
+      <button ${navAttr({ page: 'analiza', feat: 'liquidity' })}>Płynność i stopy</button>
+      <button ${navAttr({ page: 'analiza', feat: 'watch' })}>Dno i szczyt</button>
+      <button ${navAttr({ page: 'analiza', feat: 'onchainrisk' })}>On-chain</button>
+      <button ${navAttr({ page: 'analiza', feat: 'where' })}>Gdzie jesteśmy</button></div></div>`;
 }
 
 function checkRow(c: CheckItem): string {
@@ -125,6 +124,12 @@ function watchHtml(): string {
 const CYCLE_COLORS = ['#7f8ca1', '#a78bfa', '#38bdf8', '#f59e0b'];
 
 function drawdownHtml(): string {
+  return `<div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Obsunięcie od szczytu cyklu</h2><span class="chip">pinch-zoom</span></div>
+    <div data-dd-ch style="padding:0 4px"></div><div class="sm" data-dd-ro style="padding:4px 12px"></div>
+    <p class="sm" style="padding:0 12px">Oś pozioma: dni od szczytu cyklu (zamknięcie dnia). Pionowa: % od szczytu. ${ddNote()}</p></div>`;
+}
+
+function midtermMonthsHtml(): string {
   const y = midtermMonths(getData().closes);
   const years = Object.keys(y).map(Number).sort();
   const M = ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'];
@@ -136,10 +141,7 @@ function drawdownHtml(): string {
     const avg = done.length ? done.reduce((a, b) => a + b, 0) / done.length : null;
     return `<tr><td style="padding:4px 6px">${m}</td>${vals.map(cell).join('')}${cell(avg)}</tr>`;
   }).join('');
-  return `<div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Obsunięcie od szczytu cyklu</h2><span class="chip">pinch-zoom</span></div>
-    <div data-dd-ch style="padding:0 4px"></div><div class="sm" data-dd-ro style="padding:4px 12px"></div>
-    <p class="sm" style="padding:0 12px">Oś pozioma: dni od szczytu cyklu (zamknięcie dnia). Pionowa: % od szczytu. ${ddNote()}</p></div>
-    <div class="card" style="overflow-x:auto"><div class="row"><h2>Miesiące w latach midterm</h2><span class="chip">z historii BTC</span></div>
+  return `<div class="card" style="overflow-x:auto"><div class="row"><h2>Miesiące w latach midterm</h2><span class="chip">z historii BTC</span></div>
     <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px"><tr><th></th>${years.map((yr) => `<th style="text-align:right;padding:4px 6px">${yr}</th>`).join('')}<th style="text-align:right;padding:4px 6px">śr.</th></tr>${rows}</table>
     <p class="sm">Rok wyborów połówkowych w USA. Średnia tylko z lat zakończonych. Mała próba (3–4 lata), więc to tło, nie reguła.</p></div>`;
 }
@@ -162,23 +164,31 @@ function ddSeries(): LineSeries[] {
   })).filter((s) => s.pts.length > 5);
 }
 
+/** Moduły Kompasu montowane osobno, żeby każdy miał swoje miejsce w układzie (features/layout.ts). */
 export function mountCompass(el: HTMLElement): void {
+  live(el, () => { el.innerHTML = compassHtml(); });
+}
+
+export function mountWatch(el: HTMLElement): void {
+  live(el, () => { el.innerHTML = watchHtml(); });
+}
+
+export function mountMidtermMonths(el: HTMLElement): void {
+  live(el, () => { el.innerHTML = midtermMonthsHtml(); });
+}
+
+export function mountDrawdown(el: HTMLElement): void {
   let chart: MultiChart | null = null;
-  const render = () => {
-    const pills = `<div class="pills">${TABS.map((t, i) => `<button data-cp="${i}" class="${i === tab ? 'on' : ''}">${t}</button>`).join('')}</div>`;
-    const body = [compassHtml, watchHtml, drawdownHtml, academyHtml][tab]();
-    el.innerHTML = pills + body;
-    el.querySelectorAll<HTMLButtonElement>('[data-cp]').forEach((b) => (b.onclick = () => { tab = Number(b.dataset.cp); render(); }));
-    chart = null;
+  live(el, () => {
+    // Wykres nie przerysowuje się przy każdej zmianie danych (zachowuje zoom).
+    if (chart) { chart.setSeries(ddSeries()); return; }
+    el.innerHTML = drawdownHtml();
     const ch = el.querySelector<HTMLElement>('[data-dd-ch]');
     if (ch) chart = new MultiChart(ch, ddSeries(), { height: 260, xMode: 'number', xLabel: (x) => `d${Math.round(x)}`, fmtL: (v) => Math.round(v) + '%', hlinesL: [{ y: -50, color: 'rgba(229,163,59,.4)' }, { y: -80, color: 'rgba(228,93,104,.4)' }], readout: el.querySelector<HTMLElement>('[data-dd-ro]') });
-    if (tab === 3) bindAcademy(el, render);
-  };
-  let first = true;
-  live(el, () => {
-    // Akademia i wykres nie przerysowują się przy każdej zmianie danych (zachowują przewinięcie i zoom).
-    if (!first && (tab === 3 || (tab === 2 && chart))) { if (chart) chart.setSeries(ddSeries()); return; }
-    first = false;
-    render();
   });
+}
+
+export function mountAcademy(el: HTMLElement): void {
+  const render = () => { el.innerHTML = academyHtml(); bindAcademy(el, render); };
+  render();
 }

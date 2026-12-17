@@ -1,0 +1,488 @@
+{
+  "zasady": [
+    "Nowa rzecz nie dostaje nowej strony. Najpierw: seria lub przełącznik na istniejącym wykresie, wiersz istniejącej karty, pozycja istniejącego przełącznika.",
+    "Jeśli dane są podobne do istniejących, połącz je (średnia, składnik syntezy, wspólny wykres) zamiast duplikować.",
+    "Limity: 5 zakładek Analizy, 4 podzakładki na zakładkę, 4 bloki na ekran, 6 pozycji w przełączniku.",
+    "Przy każdej zmianie sprawdź, czy coś przenieść, scalić albo schować w przełącznik. Źródło prawdy: src/features/layout.ts."
+  ],
+  "sekcje": [
+    {
+      "sciezka": "Analiza → Kompas → Teraz",
+      "karty": [
+        {
+          "id": "compass",
+          "nazwa": "Przypływ i łódka",
+          "co_pokazuje": "Werdykt: ryzyko płynności (przypływ) i ryzyko łączne BTC (łódka) ze składnikami."
+        },
+        {
+          "id": "memo",
+          "nazwa": "Memo dnia",
+          "co_pokazuje": "Krótkie podsumowanie dnia: cena, łódka, przypływ, cykl, nastroje, makro 7 dni."
+        }
+      ]
+    },
+    {
+      "sciezka": "Analiza → Kompas → Teraz → Szczegóły",
+      "przelacznik": "kp-detail",
+      "karty": [
+        {
+          "id": "wycena",
+          "nazwa": "Szczegóły wyceny",
+          "co_pokazuje": "Wycena cyklu, dystans do średnich, tempo DCA, zegar cyklu, spadek od ATH."
+        },
+        {
+          "id": "poziomy",
+          "nazwa": "Poziomy do obserwacji",
+          "co_pokazuje": "Ceny-klucze: cena realizowana, kwantyle, golden pocket, wsparcia."
+        },
+        {
+          "id": "kalkulator",
+          "nazwa": "Szybki kalkulator",
+          "co_pokazuje": "Ile BTC za daną kwotę i cenę wejścia."
+        }
+      ]
+    },
+    {
+      "sciezka": "Analiza → Kompas → Dno i szczyt",
+      "karty": [
+        {
+          "id": "watch",
+          "nazwa": "Obserwacja dna i szczytu",
+          "co_pokazuje": "Lista warunków dna i szczytu (procedura Cowena) z potwierdzeniem."
+        }
+      ]
+    },
+    {
+      "sciezka": "Analiza → Kompas → Akademia → Nauka",
+      "przelacznik": "kp-learn",
+      "karty": [
+        {
+          "id": "academy",
+          "nazwa": "Akademia",
+          "co_pokazuje": "Lekcje w 5 poziomach (cena, ryzyko, on-chain, makro, scenariusze) z quizami."
+        },
+        {
+          "id": "know",
+          "nazwa": "Wnioski z ITC 2026",
+          "co_pokazuje": "Notatki z wystąpień konferencji ITC 2026 z odnośnikiem do miejsca w aplikacji."
+        }
+      ]
+    },
+    {
+      "sciezka": "Analiza → Chart Lab",
+      "karty": [
+        {
+          "id": "chartlab",
+          "nazwa": "Chart Lab",
+          "co_pokazuje": "Wykres świecowy z interwałami, wskaźnikami, rysunkami, nakładką cykli i replayem."
+        },
+        {
+          "id": "markers",
+          "nazwa": "Markery na wykresie",
+          "co_pokazuje": "Zdarzenia (halving, szczyty, własne) jako pionowe linie w Chart Lab."
+        }
+      ]
+    },
+    {
+      "sciezka": "Analiza → Ryzyko → Ryzyko",
+      "karty": [
+        {
+          "id": "risknow",
+          "nazwa": "Wskaźnik ryzyka",
+          "co_pokazuje": "Aktualne ryzyko 0–1 z modelu aplikacji i zmiana w 7 dni."
+        },
+        {
+          "id": "riskdca",
+          "nazwa": "DCA ważone ryzykiem",
+          "co_pokazuje": "Symulacja zakupów ważonych ryzykiem na tle zwykłego DCA."
+        }
+      ]
+    },
+    {
+      "sciezka": "Analiza → Ryzyko → Ryzyko → Ryzyko w czasie",
+      "przelacznik": "rk-time",
+      "karty": [
+        {
+          "id": "riskchart",
+          "nazwa": "Wykres ryzyka",
+          "co_pokazuje": "Cena kolorowana ryzykiem i linia ryzyka; wybór modelu i wygładzania."
+        },
+        {
+          "id": "sumhist",
+          "nazwa": "Ryzyko łączne w czasie",
+          "co_pokazuje": "Historia ryzyka łącznego (cena 50%, on-chain 30%, F&G 20%)."
+        },
+        {
+          "id": "riskhist",
+          "nazwa": "Historia ryzyka i średnie",
+          "co_pokazuje": "Ryzyko teraz/6 mies./rok/4 lata, cena a średnie 20W/21W/50W/200W/Mayer."
+        },
+        {
+          "id": "quantfan",
+          "nazwa": "Wachlarz kwantylowy",
+          "co_pokazuje": "Pasma kwantylowe ceny względem trendu."
+        },
+        {
+          "id": "riskbands",
+          "nazwa": "Czas w pasmach ryzyka",
+          "co_pokazuje": "Ile dni BTC spędzał w każdym paśmie ryzyka i ceny dla poziomów."
+        },
+        {
+          "id": "heatmap",
+          "nazwa": "Mapa cieplna",
+          "co_pokazuje": "Mapa cieplna ryzyka i zwrotów miesięcznych."
+        }
+      ]
+    },
+    {
+      "sciezka": "Analiza → Ryzyko → Sentyment → Nastroje",
+      "przelacznik": "rk-mood",
+      "karty": [
+        {
+          "id": "fng",
+          "nazwa": "Strach i chciwość w czasie",
+          "co_pokazuje": "Historia Fear & Greed na tle ceny."
+        },
+        {
+          "id": "social",
+          "nazwa": "Ryzyko społeczne i apatia",
+          "co_pokazuje": "Wskaźnik 0–1 z Wikipedii i obrotu Binance: tłum (wysokie) albo apatia (niskie)."
+        },
+        {
+          "id": "interest",
+          "nazwa": "Zainteresowanie publiczne",
+          "co_pokazuje": "Odsłony Wikipedii „Bitcoin” od 2015 jako miara zainteresowania."
+        },
+        {
+          "id": "street",
+          "nazwa": "Nastrój ulicy",
+          "co_pokazuje": "Wskaźniki zainteresowania detalu (aplikacje, wyszukiwania) zebrane w jedną skalę."
+        },
+        {
+          "id": "capit",
+          "nazwa": "Świece kapitulacyjne i dryf",
+          "co_pokazuje": "Spadkowe świece z wolumenem ≥ 2σ i co cena robiła po nich (dryf do dołka)."
+        }
+      ]
+    },
+    {
+      "sciezka": "Analiza → Ryzyko → Sentyment → Dźwignia i opcje",
+      "przelacznik": "rk-deriv",
+      "karty": [
+        {
+          "id": "leverage",
+          "nazwa": "Dźwignia i ryzyko likwidacji",
+          "co_pokazuje": "Finansowanie, otwarte pozycje, long/short i napięcie dźwigni."
+        },
+        {
+          "id": "dvol",
+          "nazwa": "Zmienność opcji (DVOL)",
+          "co_pokazuje": "DVOL z Deribit na tle zmienności zrealizowanej."
+        },
+        {
+          "id": "expiries",
+          "nazwa": "Wygasania opcji",
+          "co_pokazuje": "Najbliższe wygasania z put/call i max pain."
+        }
+      ]
+    },
+    {
+      "sciezka": "Analiza → Ryzyko → On-chain i ETF",
+      "karty": [
+        {
+          "id": "onchainrisk",
+          "nazwa": "Ryzyko on-chain",
+          "co_pokazuje": "Pięć wskaźników on-chain przeliczonych na 0–1 i średnia."
+        }
+      ]
+    },
+    {
+      "sciezka": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+      "przelacznik": "rk-chain",
+      "karty": [
+        {
+          "id": "onchain",
+          "nazwa": "MVRV Z-Score i cena",
+          "co_pokazuje": "MVRV Z, NUPL, cena realizowana, Puell na tle ceny."
+        },
+        {
+          "id": "costbasis",
+          "nazwa": "Koszt nabycia holderów",
+          "co_pokazuje": "Koszt STH/LTH (James Check) i cena względem niego."
+        },
+        {
+          "id": "hashribbons",
+          "nazwa": "Hash Ribbons",
+          "co_pokazuje": "Kapitulacja i odbicie górników z hashrate."
+        },
+        {
+          "id": "stables",
+          "nazwa": "Podaż stablecoinów",
+          "co_pokazuje": "Podaż stablecoinów i SSR."
+        },
+        {
+          "id": "etf",
+          "nazwa": "Przepływy ETF",
+          "co_pokazuje": "Dzienne i skumulowane przepływy ETF spot BTC."
+        }
+      ]
+    },
+    {
+      "sciezka": "Analiza → Ryzyko → Altcoiny",
+      "karty": [
+        {
+          "id": "altseason",
+          "nazwa": "Sezon altów",
+          "co_pokazuje": "Indeks sezonu altcoinów i dominacja."
+        },
+        {
+          "id": "altrisk",
+          "nazwa": "Ryzyko altcoinów",
+          "co_pokazuje": "Ryzyko 0–1 dla 50 altcoinów."
+        }
+      ]
+    },
+    {
+      "sciezka": "Analiza → Makro → Płynność",
+      "karty": [
+        {
+          "id": "liquidity",
+          "nazwa": "Płynność netto Fed",
+          "co_pokazuje": "Bilans Fed − TGA − RRP, składowe (M2, DXY, rentowności) i płynność a cena BTC."
+        }
+      ]
+    },
+    {
+      "sciezka": "Analiza → Makro → Płynność → Stopy i stres",
+      "przelacznik": "mc-rates",
+      "karty": [
+        {
+          "id": "rates",
+          "nazwa": "Stopy i spready",
+          "co_pokazuje": "Fed, 2Y, 10Y, różnica 2Y−Fed, czego rynek oczekuje od Fed (bony 3M–2Y), spready HY i CCC."
+        },
+        {
+          "id": "stress",
+          "nazwa": "Stres finansowy i recesja",
+          "co_pokazuje": "Indeksy stresu finansowego i sygnały recesji."
+        }
+      ]
+    },
+    {
+      "sciezka": "Analiza → Makro → Kalendarz i koniunktura",
+      "karty": [
+        {
+          "id": "calendar",
+          "nazwa": "Kalendarz makro",
+          "co_pokazuje": "Najbliższe publikacje (CPI, FOMC, NFP…), ostatnie odczyty i znaczenie dla BTC."
+        },
+        {
+          "id": "business",
+          "nazwa": "Zegar koniunktury USA",
+          "co_pokazuje": "Reguła Sahm, wnioski o zasiłek, krzywa 10Y–2Y, faza koniunktury."
+        }
+      ]
+    },
+    {
+      "sciezka": "Analiza → Makro → Rynki → BTC na tle rynków",
+      "przelacznik": "mc-mkt",
+      "karty": [
+        {
+          "id": "correlation",
+          "nazwa": "Korelacje",
+          "co_pokazuje": "Korelacja BTC z Nasdaq, S&P, złotem, DXY i jej zmiana w czasie."
+        },
+        {
+          "id": "gold",
+          "nazwa": "Siła względem złota",
+          "co_pokazuje": "BTC, Nasdaq i S&P 500 w uncjach złota."
+        },
+        {
+          "id": "commodities",
+          "nazwa": "Surowce i energia",
+          "co_pokazuje": "Ropa, miedź, złoto/srebro i proporcje cyklu surowców."
+        },
+        {
+          "id": "bottomorder",
+          "nazwa": "Kolejność dołków",
+          "co_pokazuje": "Kolejność dołków: złoto → akcje → BTC."
+        }
+      ]
+    },
+    {
+      "sciezka": "Analiza → Cykle → Gdzie jesteśmy",
+      "karty": [
+        {
+          "id": "where",
+          "nazwa": "Gdzie jesteśmy",
+          "co_pokazuje": "Zegary cykli na żywych danych: halving, szczyt, okno dna, Fed, sezonowość."
+        },
+        {
+          "id": "cycleclock",
+          "nazwa": "Zegar cyklu",
+          "co_pokazuje": "Pozycja w cyklu 4-letnim na tarczy."
+        }
+      ]
+    },
+    {
+      "sciezka": "Analiza → Cykle → Cykle BTC → Cykle BTC",
+      "przelacznik": "cy-btc",
+      "karty": [
+        {
+          "id": "cycles",
+          "nazwa": "Porównywarka cykli BTC",
+          "co_pokazuje": "Nałożone cykle BTC od dołka lub szczytu."
+        },
+        {
+          "id": "drawdown",
+          "nazwa": "Obsunięcie od szczytu",
+          "co_pokazuje": "Spadek od szczytu każdego cyklu w dniach od szczytu."
+        },
+        {
+          "id": "loukas",
+          "nazwa": "Rytm Loukasa",
+          "co_pokazuje": "Cykle dzienny, tygodniowy i 4-letni z oknami dołków."
+        },
+        {
+          "id": "fedcycles",
+          "nazwa": "BTC od początku cyklu Fed",
+          "co_pokazuje": "Trajektorie ceny BTC od pierwszej obniżki lub podwyżki stóp."
+        },
+        {
+          "id": "midterm",
+          "nazwa": "Zakupy pod koniec roku midterm",
+          "co_pokazuje": "Wyniki zakupów w Q4 lat midterm."
+        },
+        {
+          "id": "midtermmonths",
+          "nazwa": "Miesiące w latach midterm",
+          "co_pokazuje": "Tabela zwrotów miesięcznych BTC w latach midterm."
+        },
+        {
+          "id": "season",
+          "nazwa": "Kontekst sezonowy",
+          "co_pokazuje": "Lato, Q4, szczyt apatyczny, rok midterm: wzorce jako tło."
+        }
+      ]
+    },
+    {
+      "sciezka": "Analiza → Cykle → Mapa cykli",
+      "karty": [
+        {
+          "id": "waves",
+          "nazwa": "Fale cykli",
+          "co_pokazuje": "Hossy i bessy BTC jako fale."
+        },
+        {
+          "id": "mapa",
+          "nazwa": "Mapa cykli",
+          "co_pokazuje": "Katalog cykli (Kitchin, Juglar, Kondratiew, Benner…) z filtrami i zgodnością długich cykli."
+        }
+      ]
+    },
+    {
+      "sciezka": "Raporty → Notatki → Notatki",
+      "przelacznik": "rp-notes",
+      "karty": [
+        {
+          "id": "brief",
+          "nazwa": "BRIEF",
+          "co_pokazuje": "Dziennik tez i migawek z tagami, archiwum i oceną po czasie."
+        },
+        {
+          "id": "monthly",
+          "nazwa": "Raport miesięczny",
+          "co_pokazuje": "Podsumowanie miesiąca do udostępnienia."
+        },
+        {
+          "id": "scenarios",
+          "nazwa": "Scenariusze",
+          "co_pokazuje": "Scenariusze z prawdopodobieństwami."
+        }
+      ]
+    },
+    {
+      "sciezka": "Raporty → Trening → Trening",
+      "przelacznik": "rp-train",
+      "karty": [
+        {
+          "id": "replaygame",
+          "nazwa": "Decyzja w ciemno",
+          "co_pokazuje": "Gra: decyzja na ukrytym fragmencie historii."
+        },
+        {
+          "id": "replay",
+          "nazwa": "Market Replay",
+          "co_pokazuje": "Odtwarzanie historii rynku."
+        }
+      ]
+    },
+    {
+      "sciezka": "Więcej",
+      "karty": [
+        {
+          "id": "snow",
+          "nazwa": "Kula Śnieżna",
+          "co_pokazuje": "Wartość portfela, wynik i cel nominalny."
+        },
+        {
+          "id": "helpcard",
+          "nazwa": "Pomoc",
+          "co_pokazuje": "Samouczek, pomoc i wersja aplikacji."
+        }
+      ]
+    },
+    {
+      "sciezka": "Więcej → Plan i zakupy",
+      "przelacznik": "wq-plan",
+      "karty": [
+        {
+          "id": "ledger",
+          "nazwa": "Rejestr zakupów",
+          "co_pokazuje": "Wpisy zakupów, średnia cena, wynik, CSV, import z Binance."
+        },
+        {
+          "id": "lifegoals",
+          "nazwa": "Moje cele",
+          "co_pokazuje": "Cele życiowe (auto, dom, kredyt) z postępem."
+        },
+        {
+          "id": "goals",
+          "nazwa": "Cele 5/10/20 lat",
+          "co_pokazuje": "Symulacja celów długoterminowych."
+        }
+      ]
+    },
+    {
+      "sciezka": "Więcej → Ustawienia",
+      "przelacznik": "wq-set",
+      "karty": [
+        {
+          "id": "strategy",
+          "nazwa": "Strategia",
+          "co_pokazuje": "Opis strategii, profil inwestora, udostępnianie kodem."
+        },
+        {
+          "id": "notify",
+          "nazwa": "Powiadomienia",
+          "co_pokazuje": "Alerty: makro, dzień DCA, strefa ryzyka, dźwignia, linie Chart Lab."
+        },
+        {
+          "id": "workspace",
+          "nazwa": "Pulpit (Workspace)",
+          "co_pokazuje": "Które karty widać na Starcie."
+        },
+        {
+          "id": "datacard",
+          "nazwa": "Centrum danych",
+          "co_pokazuje": "Status każdego źródła danych i klucze."
+        },
+        {
+          "id": "changelog",
+          "nazwa": "Co nowego",
+          "co_pokazuje": "Lista zmian w wersjach."
+        }
+      ]
+    }
+  ]
+}

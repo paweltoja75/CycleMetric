@@ -7,6 +7,17 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '17.12.2026',
+    title: 'Porządki: mniej ekranów, wszystko w jednym miejscu',
+    items: [
+      'Analiza ma teraz zakładki Kompas, Chart Lab, Ryzyko, Makro i Cykle. Podobne wykresy są w jednym miejscu, przełączane małymi przyciskami nad kartą.',
+      'Terminal wszedł do Kompasu: werdykt, Memo dnia i „Szczegóły” (wycena, poziomy, kalkulator).',
+      'Ryzyko: 4 podzakładki zamiast 6. ETF jest przy on-chain, opcje przy dźwigni, a wykresy ryzyka w czasie w jednym przełączniku.',
+      'Makro: Płynność, Kalendarz i koniunktura, Rynki. Cykle (gdzie jesteśmy, cykle BTC, obsunięcie, midterm, mapa cykli) mają własną zakładkę.',
+      'Raporty: Notatki i Trening. Markery są w Chart Lab, wnioski z ITC 2026 w Akademii. Aplikacja pamięta, który widok wybrałeś w każdym przełączniku.',
+    ],
+  },
+  {
+    date: '17.12.2026',
     title: 'Sugestie z odcinków wskazują miejsce w aplikacji',
     items: [
       'Każda nowa sugestia mówi, gdzie w aplikacji ją umieścić (zakładka, podzakładka, karta), z czym się łączy i w jakiej formie: rozbudowa karty, przełącznik, scalenie z istniejącym wskaźnikiem albo nowa karta obok.',
@@ -18,10 +29,10 @@ export const CHANGELOG: Release[] = [
     date: '17.12.2026',
     title: 'Kapitulacje, apatia i cykle Fed (sugestie z odcinka Cowena)',
     items: [
-      'Sentyment → Świece kapitulacyjne: spadkowe świece z wolumenem ≥ 2σ w całej historii BTC, co cena robiła po 1–4 tygodniach, mediana dołka i wykres dryfu po ostatniej kapitulacji. Dzienne i tygodniowe.',
-      'Sentyment → Ryzyko społeczne i apatia: wskaźnik 0–1 z Wikipedii (Bitcoin, Cryptocurrency) i obrotu Binance, próg apatii 0,10.',
-      'Macro → Cykle BTC → BTC od początku cyklu Fed: trajektorie ceny od pierwszej obniżki albo podwyżki stóp na jednym wykresie i tabela zmian po 30–365 dniach.',
-      'Macro → Płynność → Czego rynek oczekuje od Fed: szacunek obniżek i podwyżek z rentowności bonów 3M, 6M, 1Y i 2Y.',
+      'Ryzyko → Sentyment → Kapitulacje: spadkowe świece z wolumenem ≥ 2σ w całej historii BTC, co cena robiła po 1–4 tygodniach, mediana dołka i wykres dryfu po ostatniej kapitulacji. Dzienne i tygodniowe.',
+      'Ryzyko → Sentyment → Uwaga i apatia: wskaźnik 0–1 z Wikipedii (Bitcoin, Cryptocurrency) i obrotu Binance, próg apatii 0,10.',
+      'Cykle → Cykle BTC → Cykl Fed: trajektorie ceny od pierwszej obniżki albo podwyżki stóp na jednym wykresie i tabela zmian po 30–365 dniach.',
+      'Makro → Płynność → Czego rynek oczekuje od Fed: szacunek obniżek i podwyżek z rentowności bonów 3M, 6M, 1Y i 2Y.',
     ],
   },
   {
