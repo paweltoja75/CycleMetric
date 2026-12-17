@@ -1244,3 +1244,43 @@ Banki zaostrzają kredyt (SLOOS)|Banks tightening credit (SLOOS)
 Nastroje konsumentów (Michigan)|Consumer sentiment (Michigan)
 Niepewność polityki gosp. (EPU)|Economic policy uncertainty (EPU)
 Oczekiwana inflacja 10 lat|10-year inflation expectations
+Nastrój ulicy|Street mood
+YouTube · prasa · Wikipedia|YouTube · press · Wikipedia
+Werdykt|Verdict
+Apatia|Apathy
+Spokój|Calm
+Ożywienie|Revival
+Euforia|Euphoria
+Strach|Fear
+Ulica się nie interesuje. Historycznie tak wyglądały okolice den: mało kto ogląda, mało kto szuka.|The street isn't interested. Historically this is what bottoms looked like: few watch, few search.
+Zwykłe zainteresowanie, bez paniki i bez gorączki.|Normal interest, no panic and no fever.
+Ulica wraca: więcej wyszukiwań i oglądania niż zwykle.|The street is coming back: more searching and watching than usual.
+Tłum się nakręca: rekordowa uwaga i optymistyczne tytuły. Tak bywało blisko szczytów.|The crowd is getting hyped: record attention and optimistic titles. This is what it looked like near tops.
+Przewaga negatywnych treści: tytuły o krachu, ostrzeżenia i kapitulacji. Strach tłumu często był okazją dla cierpliwych.|Negative content dominates: titles about crashes, warnings and capitulation. Crowd fear was often an opportunity for the patient.
+Cena wysoko w cyklu, a ulica śpi: wzrost napędzają raczej instytucje i wieloryby niż zwykli ludzie.|Price is high in the cycle while the street sleeps: the rise is driven by institutions and whales rather than ordinary people.
+Cena nisko w cyklu, a uwaga duża: tłum się boi albo panikuje. Tak bywało przy kapitulacji.|Price is low in the cycle but attention is high: the crowd is scared or panicking. This is what capitulation looked like.
+Wikipedia: wyszukiwania|Wikipedia: searches
+YouTube: oglądalność nowych odcinków|YouTube: views of new episodes
+Tytuły filmów (#dni)|Video titles (#days)
+Prasa światowa: ton|World press: tone
+Prasa światowa: ilość tekstów|World press: volume
+GDELT chwilowo nie odpowiada, spróbuję później|GDELT is not responding right now, I'll try later
+udział artykułów o Bitcoinie, #dni vs #mies.|share of articles about Bitcoin, #days vs #mo
+neutralne|neutral
+brak danych|no data
+Pobieram dane…|Fetching data…
+Czym karmi się ulica (najpopularniejsze z #dni)|What the street is fed (most popular of #days)
+percentyl od #· #% vs rok|percentile since #· #% vs year
+percentyl od #· −#% vs rok|percentile since #· −#% vs year
+suma median z #kanałów · porównanie po #dniach zapisu (#/#)|sum of medians from #channels · comparison after #days of records (#/#)
+percentyl #/#z #dni|percentile #/#of #days
+#strach · #chciwość|#fear · #greed
+#filmów|#videos
+#dni #vs #mies. #(GDELT, ujemny = negatywnie)|#days #vs #mo #(GDELT, negative = negative)
+Ton prasy|Press tone
+Oglądalność YouTube|YouTube views
+Jak to liczymy|How we calculate it
+Nastrój ulicy: co myśli zwykły Kowalski|Street mood: what the average person thinks
+Ryzyko › Sentyment: nowa karta „Nastrój ulicy”. Łączy wyszukiwania w Wikipedii, oglądalność nowych odcinków na #największych kanałach krypto na YouTube, ton tytułów filmów i ton światowej prasy (GDELT).|Risk › Sentiment: new "Street mood" card. Combines Wikipedia searches, views of new episodes on the #biggest crypto YouTube channels, video title tone and world press tone (GDELT).
+Werdykt: apatia, spokój, ożywienie, euforia albo strach. Gdy cena jest wysoko w cyklu, a ulica śpi, karta mówi wprost, że rosną instytucje i wieloryby, nie tłum.|Verdict: apathy, calm, revival, euphoria or fear. When price is high in the cycle and the street sleeps, the card says plainly that institutions and whales are rising, not the crowd.
+Lista „Czym karmi się ulica”: najchętniej oglądane filmy o krypto z ostatnich #dni.|"What the street is fed" list: the most-watched crypto videos of the last #days.

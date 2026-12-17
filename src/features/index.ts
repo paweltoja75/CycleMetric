@@ -17,6 +17,7 @@ import { mountBackup } from './settings/backupView';
 import { mountGold } from './macro/goldView';
 import { mountRates } from './macro/ratesView';
 import { mountInterest } from './sentiment/interestView';
+import { mountStreet } from './sentiment/streetView';
 import { mountMonthly } from './brief/monthlyView';
 import { mountHashRibbons, mountStables } from './risk/chainExtraView';
 import { mountAlerts } from './start/alertsView';
@@ -82,6 +83,7 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   stables: mountStables,
   monthly: mountMonthly,
   interest: mountInterest,
+  street: mountStreet,
   leverage: mountLeverage,
   fng: mountFng,
   ledger: mountLedger,
