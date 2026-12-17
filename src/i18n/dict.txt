@@ -1198,3 +1198,49 @@ Brak połączenia: zostają ostatnie dane|No connection: keeping the latest data
 Odświeżanie przeciągnięciem w dół|Pull down to refresh
 Na samej górze ekranu pociągnij w dół: pojawi się kółko, a po puszczeniu aplikacja pobierze od nowa ceny, wykresy, makro i on-chain. Bez restartu aplikacji.|At the very top of the screen pull down: a circle appears, and on release the app re-downloads prices, charts, macro and on-chain. No app restart.
 Działa na każdej zakładce. Gesty wykresów i okienek się nie gryzą: na wykresie przesuwasz wykres, nie odświeżasz.|Works on every tab. Chart and sheet gestures don't clash: on a chart you pan the chart, not refresh.
+Moduły w stylu Into the Cryptoverse|Into the Cryptoverse style modules
+Wachlarz kwantylowy|Quantile fan
+Poziomy pasm|Band levels
+Na czym to bazuje|What it is based on
+Czas w pasmach ryzyka|Time in risk bands
+zwrot po 1 roku|return after 1 year
+po 2 latach|after 2 years
+po 4 latach|after 4 years
+Ryzyko on-chain|On-chain risk
+Jak to liczymy|How we calculate it
+Zegar cyklu|Cycle clock
+Od szczytu cyklu|From cycle top
+Od halvingu|From halving
+Skąd to|Where this comes from
+przed oknem|before the window
+w oknie dołka|in the bottom window
+po oknie|after the window
+Stres finansowy i recesja|Financial stress and recession
+Surowce|Commodities
+Surowce i energia|Commodities and energy
+Proporcje cyklu|Cycle ratios
+Miedź / złoto|Copper / gold
+Ropa / złoto|Oil / gold
+BTC / złoto|BTC / gold
+energia|energy
+metale|metals
+szlachetne|precious
+Ropa WTI|WTI crude
+Ropa Brent|Brent crude
+Gaz ziemny (Henry Hub)|Natural gas (Henry Hub)
+Uran|Uranium
+Miedź|Copper
+Nikiel|Nickel
+Aluminium|Aluminium
+Złoto (PAXG)|Gold (PAXG)
+Pobieram ceny surowców…|Loading commodity prices…
+Czekam na dane on-chain (BGeometrics)…|Waiting for on-chain data (BGeometrics)…
+Czekam na historię BTC…|Waiting for BTC history…
+Warunki finansowe (NFCI, Chicago Fed)|Financial conditions (NFCI, Chicago Fed)
+Stres finansowy (St. Louis Fed)|Financial stress (St. Louis Fed)
+Reguła Sahm|Sahm rule
+Krzywa 10Y–3M|10Y–3M curve
+Banki zaostrzają kredyt (SLOOS)|Banks tightening credit (SLOOS)
+Nastroje konsumentów (Michigan)|Consumer sentiment (Michigan)
+Niepewność polityki gosp. (EPU)|Economic policy uncertainty (EPU)
+Oczekiwana inflacja 10 lat|10-year inflation expectations

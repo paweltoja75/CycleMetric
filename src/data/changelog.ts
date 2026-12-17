@@ -7,6 +7,18 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '17.12.2026',
+    title: 'Moduły w stylu Into the Cryptoverse',
+    items: [
+      'Ryzyko → Wachlarz kwantylowy: model Benjamina Cowena z jego darmowej pracy z maja 2026 (pasma Q1–Q99), bieżący kwantyl, odległość od mediany i poziomy pasm dziś oraz za rok.',
+      'Ryzyko → Czas w pasmach ryzyka: ile dni BTC spędził w każdym paśmie i jaki był środkowy zwrot po 1, 2 albo 4 latach od zakupu w danym paśmie.',
+      'On-chain → Ryzyko on-chain: jedna liczba 0–1 z MVRV Z, MVRV, NUPL, Puell i ceny do kosztu STH, z wykresem historii. Dotknięcie wskaźnika włącza go lub wyłącza.',
+      'Makro → Gdzie jesteśmy → Zegar cyklu: dni od szczytu i od halvingu na tle okien, w których wypadały dołki poprzednich cykli.',
+      'Makro → Płynność → Stres finansowy i recesja: 10 serii FRED (NFCI, St. Louis Fed, spready HY i CCC, Sahm, krzywa 10Y–3M, kredyt bankowy, Michigan, niepewność polityki, oczekiwana inflacja) z oceną 0–1.',
+      'Makro → Surowce: ropa, gaz, uran, miedź, nikiel, aluminium i złoto z ryzykiem 0–1, siłą w 12 miesięcy i proporcjami miedź/złoto, ropa/złoto, BTC/złoto.',
+    ],
+  },
+  {
+    date: '17.12.2026',
     title: 'Odświeżanie przeciągnięciem w dół',
     items: [
       'Na samej górze ekranu pociągnij w dół: pojawi się kółko, a po puszczeniu aplikacja pobierze od nowa ceny, wykresy, makro i on-chain. Bez restartu aplikacji.',
