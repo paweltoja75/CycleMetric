@@ -62,7 +62,9 @@ export const LAYOUT: Tab[] = [
       'riskdca',
     ] },
     { id: 'sentyment', label: 'Sentyment', blocks: [
-      { sw: 'rk-mood', title: 'Nastroje', items: [['Strach i chciwość', 'fng'], ['Zainteresowanie', 'interest'], ['Ulica', 'street']] },
+      { sw: 'rk-mood', title: 'Nastroje', items: [
+        ['Strach i chciwość', 'fng'], ['Uwaga i apatia', ['social', 'interest']], ['Ulica', 'street'], ['Kapitulacje', 'capit'],
+      ] },
       { sw: 'rk-deriv', title: 'Dźwignia i opcje', items: [['Dźwignia', 'leverage'], ['Zmienność DVOL', 'dvol'], ['Wygasania', 'expiries']] },
     ] },
     { id: 'onchain', label: 'On-chain i ETF', blocks: [
@@ -91,7 +93,7 @@ export const LAYOUT: Tab[] = [
     { id: 'btc', label: 'Cykle BTC', blocks: [
       { sw: 'cy-btc', title: 'Cykle BTC', items: [
         ['Porównywarka', 'cycles'], ['Obsunięcie', 'drawdown'], ['Rytm Loukasa', 'loukas'],
-        ['Midterm i sezon', ['midterm', 'midtermmonths', 'season']],
+        ['Cykl Fed', 'fedcycles'], ['Midterm i sezon', ['midterm', 'midtermmonths', 'season']],
       ] },
     ] },
     { id: 'mapa', label: 'Mapa cykli', blocks: ['waves', 'mapa'] },

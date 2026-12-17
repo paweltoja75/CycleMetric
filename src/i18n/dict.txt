@@ -1415,6 +1415,31 @@ Nie znalazłem tego odcinka. Odśwież listę.|Episode not found. Refresh the li
 Wiadomości: odświeżanie i analiza na żądanie|Messages: refresh and on-demand analysis
 Skopiuj cały klucz i wklej go poniżej. Google zmienia wygląd kluczy, więc może zaczynać się różnie.|Copy the whole key and paste it below. Google changes how keys look, so it may start differently.
 To nie wygląda na cały klucz. Skopiuj go jeszcze raz w całości.|That doesn't look like the whole key. Copy it again in full.
+Świece kapitulacyjne|Capitulation candles
+Dzienne|Daily
+Tygodniowe|Weekly
+Ostatnia kapitulacja|Last capitulation
+Okno dryfu po ostatniej kapitulacji już minęło.|The drift window after the last capitulation has passed.
+Dryf po kapitulacji|Post-capitulation drift
+Ostatnie kapitulacje|Recent capitulations
+Czekam na świece BTC.|Waiting for BTC candles.
+Brak kapitulacji w historii przy tym progu.|No capitulations in history at this threshold.
+Biała: mediana zmiany ceny po wszystkich kapitulacjach (0 = zamknięcie świecy kapitulacji). Pomarańczowa: ostatnia kapitulacja.|White: median price change after all capitulations (0 = close of the capitulation candle). Orange: the latest capitulation.
+Ryzyko społeczne i apatia|Social risk and apathy
+Ryzyko społeczne|Social risk
+apatia: tłum nie interesuje się Bitcoinem|apathy: the crowd is not interested in Bitcoin
+niska uwaga tłumu|low crowd attention
+umiarkowana uwaga|moderate attention
+wysoka uwaga|high attention
+euforia uwagi: blisko szczytów zainteresowania|attention euphoria: near peak interest
+BTC od początku cyklu Fed|BTC since the start of a Fed cycle
+Pierwsza obniżka|First cut
+Pierwsza podwyżka|First hike
+Czekam na dane FRED i ceny BTC.|Waiting for FRED data and BTC prices.
+Czego rynek oczekuje od Fed|What the market expects from the Fed
+bony skarbowe|Treasury bills
+bez zmian|no change
+Kapitulacje, apatia i cykle Fed (sugestie z odcinka Cowena)|Capitulations, apathy and Fed cycles (ideas from Cowen's episode)
 Rano w 30 s|Morning in 30 s
 ▶ Posłuchaj|▶ Listen
 ■ Zatrzymaj|■ Stop
@@ -1513,3 +1538,6 @@ Płynność, kalendarz, rynki|Liquidity, calendar, markets
 Gdzie jesteśmy, cykle BTC, mapa|Where we are, BTC cycles, map
 BRIEF, scenariusze, trening|BRIEF, scenarios, training
 Porządki: mniej ekranów, wszystko w jednym miejscu|Cleanup: fewer screens, everything in one place
+Uwaga i apatia|Attention and apathy
+Kapitulacje|Capitulations
+Cykl Fed|Fed cycle
