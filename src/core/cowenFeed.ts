@@ -5,7 +5,7 @@
  */
 import { fetchWithTimeout } from './dataClient';
 import { type Video } from './streetData';
-import { COWEN_ID, analyzeNext, creatorFeeds, creators, localAnalyses } from './creators';
+import { COWEN_ID, analyzeManual, analyzeNext, creatorFeeds, creators, localAnalyses } from './creators';
 
 export const FEED_URL = 'https://raw.githubusercontent.com/paweltoja75/CycleMetric/main/docs/cowen/feed.json';
 /** Kanały, które ogląda automat w repo (tych telefon nie analizuje sam). */
@@ -48,8 +48,13 @@ export function parseFeed(j: unknown): Episode[] {
 /** Łączy przeanalizowane odcinki z RSS: nowe filmy (bez Shorts, do 14 dni) trafiają na górę jako „w analizie”. */
 export function mergeEpisodes(done: Episode[], rss: Video[], now = Date.now()): Episode[] {
   const have = new Set(done.map((e) => e.id));
+  // świeże (do 14 dni) oraz zawsze 2 najnowsze filmy każdego kanału, żeby rzadko nagrywający też byli widoczni
+  const newest = new Set<string>();
+  const byCh = new Map<string, Video[]>();
+  for (const v of rss) if (!v.short) byCh.set(v.ch, [...(byCh.get(v.ch) ?? []), v]);
+  for (const list of byCh.values()) list.sort((a, b) => b.t - a.t).slice(0, 2).forEach((v) => newest.add(v.id));
   const pending: Episode[] = rss
-    .filter((v) => !v.short && !have.has(v.id) && now - v.t < PENDING_DAYS * 86_400_000)
+    .filter((v) => !v.short && !have.has(v.id) && (now - v.t < PENDING_DAYS * 86_400_000 || newest.has(v.id)))
     .map((v) => ({ id: v.id, title: v.title, ch: v.ch, date: new Date(v.t).toISOString().slice(0, 10), url: `https://www.youtube.com/watch?v=${v.id}`, thumb: thumb(v.id), pending: true }));
   return [...pending, ...done].sort((a, b) => b.date.localeCompare(a.date));
 }
@@ -100,6 +105,17 @@ export async function analyzePending(): Promise<boolean> {
     if (e) await loadCowen(true);
     return !!e;
   } catch { return false; } finally { busy = false; }
+}
+
+/** Ręczna analiza jednego odcinka (strzałka „Analizuj” na karcie). Po sukcesie odświeża listę. */
+export async function analyzeNow(id: string): Promise<CowenCache> {
+  const ep = cachedCowen()?.episodes.find((e) => e.id === id);
+  const v: Video | undefined = lastVideos.find((x) => x.id === id) ??
+    (ep ? { id, title: ep.title, ch: ep.ch || 'Benjamin Cowen', t: Date.parse(ep.date + 'T12:00:00Z'), views: 0, short: false } : undefined);
+  if (!v) throw new Error('Nie znalazłem tego odcinka. Odśwież listę.');
+  busy = true;
+  try { await analyzeManual(v); } finally { busy = false; }
+  return loadCowen(true);
 }
 
 /** Czy ten kanał ogląda automat w repo. */

@@ -279,3 +279,27 @@ export async function analyzeNext(videos: Video[], skip: Set<string>): Promise<E
     throw err;
   }
 }
+
+/**
+ * Analiza na żądanie (przycisk na karcie odcinka): bez kolejki i odstępu 3 h, ale liczy się do limitu dnia,
+ * a po „limit wyczerpany” (429) robi przerwę jak analiza automatyczna. Błędy po polsku dla użytkownika.
+ */
+export async function analyzeManual(v: Video): Promise<Episode> {
+  const key = geminiKey();
+  if (!key) throw new Error('Najpierw dodaj darmowy klucz Gemini w zakładce Obserwowani.');
+  const cap = learnedCap();
+  const tries = ls.get<Record<string, number>>(TRY_KEY, {});
+  const today = Object.values(tries).filter((t) => Date.now() - t < 86_400_000).length;
+  if (Date.now() < cap.pauseUntil) throw new Error(`Google chwilowo ogranicza Twój darmowy limit. Spróbuj po ${new Date(cap.pauseUntil).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}.`);
+  tries[v.id] = Date.now();
+  ls.set(TRY_KEY, tries);
+  try {
+    return await analyzeOnPhone(v, key);
+  } catch (err) {
+    const m = String(err);
+    if (/HTTP 429/.test(m)) { delete tries[v.id]; ls.set(TRY_KEY, tries); onQuotaHit(today + 1); throw new Error('Wyczerpany dzienny limit Gemini. Spróbuj jutro.'); }
+    if (/HTTP 40[03]/.test(m)) throw new Error('Google nie przyjął klucza albo tego filmu (np. prywatny, „Members first” lub transmisja na żywo).');
+    if (/abort/i.test(m)) throw new Error('Analiza trwała za długo (ponad 5 min). Spróbuj ponownie.');
+    throw new Error('Nie udało się przeanalizować. Sprawdź internet i spróbuj ponownie.');
+  }
+}

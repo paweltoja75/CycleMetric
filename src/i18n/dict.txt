@@ -1393,3 +1393,23 @@ linia + pas|line + band
 pas dziś|band today
 Biała linia to średnia z zaznaczonych, zamkniętych lat (bez bieżącego roku, żeby było z czym go porównać). Liczymy ją na skali logarytmicznej, czyli rok +#% i rok −#% dają razem zero. Przerywany pas to średnia ± jedno odchylenie standardowe: w nim mieściła się mniej więcej co druga ścieżka. Potrzeba co najmniej dwóch zamkniętych lat.|The white line is the average of the selected, completed years (the current year is left out so you can compare it). It is computed on a log scale, so a +#% year and a −#% year average to zero. The dashed band is the average ± one standard deviation: roughly every other path stayed inside it. At least two completed years are needed.
 Rok do roku: średnia z zaznaczonych lat|Year over year: average of selected years
+⟳ Odśwież|⟳ Refresh
+⟳ Sprawdzam…|⟳ Checking…
+⬇ Analizuj teraz|⬇ Analyse now
+⏳ Analizuję…|⏳ Analysing…
+Analizuję cały film (obraz i dźwięk), to trwa do #minut. Możesz zamknąć okno.|Analysing the whole video (picture and sound), this takes up to #minutes. You can close the window.
+Nowy odcinek. Automat sprawdza co godzinę; możesz też przeanalizować go od razu na telefonie.|New episode. The bot checks every hour; you can also analyse it right away on the phone.
+Nowy odcinek, jeszcze bez analizy.|New episode, not analysed yet.
+Nowy odcinek. Do analizy potrzebny jest darmowy klucz Gemini.|New episode. A free Gemini key is needed for analysis.
+Sprawdzone #|Checked #
+Brak nowych odcinków|No new episodes
+Nowe odcinki: #|New episodes: #
+Analiza gotowa|Analysis ready
+Brak połączenia z internetem|No internet connection
+Najpierw dodaj darmowy klucz Gemini w zakładce Obserwowani.|First add a free Gemini key in the Following tab.
+Wyczerpany dzienny limit Gemini. Spróbuj jutro.|Daily Gemini limit used up. Try tomorrow.
+Google nie przyjął klucza albo tego filmu (np. prywatny, „Members first” lub transmisja na żywo).|Google rejected the key or this video (e.g. private, “Members first” or a live stream).
+Analiza trwała za długo (ponad #min). Spróbuj ponownie.|The analysis took too long (over #min). Try again.
+Nie udało się przeanalizować. Sprawdź internet i spróbuj ponownie.|Analysis failed. Check your internet and try again.
+Nie znalazłem tego odcinka. Odśwież listę.|Episode not found. Refresh the list.
+Wiadomości: odświeżanie i analiza na żądanie|Messages: refresh and on-demand analysis
