@@ -7,6 +7,16 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '17.12.2026',
+    title: 'Wiadomości: odcinki twórców z YouTube',
+    items: [
+      'Nowa ikonka wiadomości na górnym pasku. Nowe odcinki Benjamina Cowena z miniaturką (stuknij, aby obejrzeć na YouTube), podsumowaniem, analizą wskaźników i scenariuszy.',
+      'Notatki robi AI, które ogląda cały film, obraz i dźwięk. Pełna transkrypcja słowo po słowie jest w notatce.',
+      'Zakładka Sugestie: pomysły na usprawnienie aplikacji z odcinków, z przyciskami Akceptuj i Odrzuć. Nic nie zmienia się samo.',
+      'Zakładka Twórcy: możesz obserwować własne kanały. Dla nich analizę robi telefon Twoim darmowym kluczem Gemini, który zostaje tylko na telefonie.',
+    ],
+  },
+  {
+    date: '17.12.2026',
     title: 'Nastrój ulicy: co myśli zwykły Kowalski',
     items: [
       'Ryzyko › Sentyment: nowa karta „Nastrój ulicy”. Łączy wyszukiwania w Wikipedii, oglądalność nowych odcinków na 10 największych kanałach krypto na YouTube, ton tytułów filmów i ton światowej prasy (GDELT).',

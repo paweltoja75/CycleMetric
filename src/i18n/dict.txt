@@ -1306,3 +1306,20 @@ Zaakceptowana|Accepted
 Zgłoszenie na GitHubie|GitHub issue
 Odrzucone|Rejected
 Akceptuj otwiera gotowe zgłoszenie na GitHubie (kliknij tam „Create”). Nic nie zmienia się w aplikacji samo.|Accept opens a ready GitHub issue (tap "Create" there). Nothing in the app changes by itself.
+Wiadomości · twórcy|Messages · creators
+Twórcy|Creators
+Dodaj|Add
+Usuń klucz|Remove key
+Klucz Gemini (darmowy)|Gemini key (free)
+Tryb twórcy aplikacji|App creator mode
+Przywróć Benjamina Cowena|Restore Benjamin Cowen
+Nikogo nie obserwujesz.|You follow nobody.
+Szukam kanału…|Looking for the channel…
+Ten kanał już jest na liście.|This channel is already on the list.
+Oś czasu (co widać i co mówi)|Timeline (what is shown and said)
+Akceptuj zapisuje sugestię na Twojej liście. Nic nie zmienia się w aplikacji samo.|Accept saves the idea to your list. Nothing in the app changes by itself.
+Akceptuj otwiera zgłoszenie na GitHubie CycleMetric. Tylko dla autora aplikacji.|Accept opens an issue on the CycleMetric GitHub. Only for the app's author.
+Załóż go na aistudio.google.com/apikey. Zostaje tylko na tym telefonie. Bez klucza zobaczysz nowe odcinki, ale bez analizy.|Create it at aistudio.google.com/apikey. It stays on this phone only. Without a key you see new episodes, but no analysis.
+Wybierz twórców z YouTube, których chcesz obserwować. Benjamin Cowen ma gotowe notatki z automatu. Dla innych kanałów analizę robi ten telefon Twoim darmowym kluczem Gemini.|Choose YouTube creators to follow. Benjamin Cowen has ready notes from the automation. For other channels this phone does the analysis with your free Gemini key.
+Nowy odcinek. Telefon przeanalizuje go, gdy otworzysz Wiadomości (najnowszy najpierw).|New episode. The phone will analyse it when you open Messages (newest first).
+Nowy odcinek. Dodaj darmowy klucz Gemini w zakładce Twórcy, aby telefon robił analizy.|New episode. Add a free Gemini key in the Creators tab so the phone can analyse.
