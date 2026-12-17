@@ -4,6 +4,8 @@
  */
 import { cachedCowen, decide, decisions, issueUrl, loadCowen, markSeen, suggKey, suggestionsBySection, unseenCount, type Episode } from '../../core/cowenFeed';
 import { esc } from '../ui';
+import { COWEN_ID, creatorMode, creators, geminiKey, resolveChannel, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
+import { analyzePending } from '../../core/cowenFeed';
 
 const ICON = '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
 const MOOD: Record<string, string> = { byczy: '🟢 byczy', niedzwiedzi: '🔴 niedźwiedzi', neutralny: '⚪ neutralny', mieszany: '🟡 mieszany' };
@@ -21,14 +23,14 @@ const list = (a: string[] | undefined) => (a?.length ? `<ul class="cw-ul">${a.ma
 
 export function episodeCard(e: Episode): string {
   const thumb = `<a class="cw-th" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Obejrzyj na YouTube: ${esc(e.title)}"><img src="${esc(e.thumb)}" alt="" loading="lazy"><span class="cw-play">▶</span></a>`;
-  const head = `<div class="cw-h"><b>${esc(e.title)}</b><span class="sm">${esc(e.date)}${e.nastawienie ? ' · ' + esc(MOOD[e.nastawienie] ?? e.nastawienie) : ''}</span></div>`;
-  if (e.pending) return `<article class="card cw">${thumb}${head}<p class="sm">Nowy odcinek. Analiza w przygotowaniu (automat sprawdza co godzinę; odcinki „Members first” czekają, aż będą publiczne).</p></article>`;
+  const head = `<div class="cw-h"><b>${esc(e.title)}</b><span class="sm">${e.ch && e.ch !== 'Benjamin Cowen' ? esc(e.ch) + ' · ' : ''}${esc(e.date)}${e.nastawienie ? ' · ' + esc(MOOD[e.nastawienie] ?? e.nastawienie) : ''}</span></div>`;
+  if (e.pending) return `<article class="card cw">${thumb}${head}<p class="sm">${!e.ch || e.ch === 'Benjamin Cowen' ? 'Nowy odcinek. Analiza w przygotowaniu (automat sprawdza co godzinę; odcinki „Members first” czekają, aż będą publiczne).' : geminiKey() ? 'Nowy odcinek. Telefon przeanalizuje go, gdy otworzysz Wiadomości (najnowszy najpierw).' : 'Nowy odcinek. Dodaj darmowy klucz Gemini w zakładce Twórcy, aby telefon robił analizy.'}</p></article>`;
   const ind = (e.wskazniki ?? []).map((w) => `<li><b>${esc(w.n)}</b>${w.nowy ? ' 🆕' : ''}${w.o ? ` · teraz: ${esc(w.o)}` : ''}${w.i ? `<br><span class="sm">${esc(w.i)}</span>` : ''}</li>`).join('');
   const sec = (e.sekcje ?? []).map((s) => `<li><b>${esc(s.sekcja ?? '')}</b>: ${esc(s.co_wyjasnia ?? '')}${s.sugestia ? `<br><span class="sm">Sugestia: ${esc(s.sugestia)}</span>` : ''}</li>`).join('');
   return `<article class="card cw">${thumb}${head}
 ${e.teza ? `<p><b>Teza:</b> ${esc(e.teza)}</p>` : ''}
 <details><summary>Podsumowanie</summary><p>${esc(e.streszczenie ?? '')}</p>${list(e.punkty)}</details>
-<details><summary>Analiza: wskaźniki i scenariusze</summary>${ind ? `<ul class="cw-ul">${ind}</ul>` : '<p class="sm">Brak wskaźników.</p>'}${list(e.scenariusze)}</details>
+<details><summary>Analiza: wskaźniki i scenariusze</summary>${ind ? `<ul class="cw-ul">${ind}</ul>` : '<p class="sm">Brak wskaźników.</p>'}${list(e.scenariusze)}${e.oc?.length ? `<p class="sm" style="margin-top:6px"><b>Oś czasu (co widać i co mówi)</b></p>${list(e.oc)}` : ''}</details>
 ${sec ? `<details><summary>Co to znaczy dla CycleMetric</summary><ul class="cw-ul">${sec}</ul></details>` : ''}
 ${e.note ? `<p class="sm"><a href="${esc(e.note)}" target="_blank" rel="noopener">Pełna notatka i transkrypcja słowo po słowie →</a></p>` : ''}
 </article>`;
@@ -38,13 +40,14 @@ function suggestionsHtml(eps: Episode[]): string {
   const g = suggestionsBySection(eps);
   if (!g.length) return '<p class="sm">Sugestie pojawią się po pierwszej analizie odcinka.</p>';
   const dec = decisions();
+  const gh = creatorMode();
   const item = (sec: string, s: { text: string; ep: Episode }) => {
     const k = suggKey(s.ep.id, s.text), d = dec[k];
     const btns = d === 'ok'
-      ? `<span class="chip ok">Zaakceptowana</span> <a class="cw-b" href="${esc(issueUrl(sec, s.text, s.ep))}" target="_blank" rel="noopener">Zgłoszenie na GitHubie</a> <button class="cw-b" data-dec="" data-k="${esc(k)}">Cofnij</button>`
+      ? `<span class="chip ok">Zaakceptowana</span> ${gh ? `<a class="cw-b" href="${esc(issueUrl(sec, s.text, s.ep))}" target="_blank" rel="noopener">Zgłoszenie na GitHubie</a> ` : ''}<button class="cw-b" data-dec="" data-k="${esc(k)}">Cofnij</button>`
       : d === 'no'
         ? `<button class="cw-b" data-dec="" data-k="${esc(k)}">Przywróć</button>`
-        : `<a class="cw-b ok" data-dec="ok" data-k="${esc(k)}" href="${esc(issueUrl(sec, s.text, s.ep))}" target="_blank" rel="noopener">Akceptuj</a> <button class="cw-b" data-dec="no" data-k="${esc(k)}">Odrzuć</button>`;
+        : (gh ? `<a class="cw-b ok" data-dec="ok" data-k="${esc(k)}" href="${esc(issueUrl(sec, s.text, s.ep))}" target="_blank" rel="noopener">Akceptuj</a>` : `<button class="cw-b ok" data-dec="ok" data-k="${esc(k)}">Akceptuj</button>`) + ` <button class="cw-b" data-dec="no" data-k="${esc(k)}">Odrzuć</button>`;
     return `<li>${esc(s.text)} <span class="sm">· ${esc(s.ep.date)}</span><div class="cw-act">${btns}</div></li>`;
   };
   const open = g.map(([k, v]) => {
@@ -54,7 +57,7 @@ function suggestionsHtml(eps: Episode[]): string {
     return `<details open><summary>${esc(k)} <span class="sm">(${todo.length} do decyzji)</span></summary><ul class="cw-ul">${todo.map((s) => item(k, s)).join('')}${ok.map((s) => item(k, s)).join('')}</ul></details>`;
   }).join('');
   const rej = g.flatMap(([k, v]) => v.filter((s) => dec[suggKey(s.ep.id, s.text)] === 'no').map((s) => item(k, s)));
-  return `<p class="sm">Akceptuj otwiera gotowe zgłoszenie na GitHubie (kliknij tam „Create”). Nic nie zmienia się w aplikacji samo.</p>` + open +
+  return `<p class="sm">${gh ? 'Akceptuj otwiera gotowe zgłoszenie na GitHubie (kliknij tam „Create”). Nic nie zmienia się w aplikacji samo.' : 'Akceptuj zapisuje sugestię na Twojej liście. Nic nie zmienia się w aplikacji samo.'}</p>` + open +
     (rej.length ? `<details><summary>Odrzucone <span class="sm">(${rej.length})</span></summary><ul class="cw-ul">${rej.join('')}</ul></details>` : '');
 }
 
@@ -64,29 +67,70 @@ export function pendingSuggestions(eps: Episode[]): number {
   return suggestionsBySection(eps).reduce((n, [, v]) => n + v.filter((s) => !dec[suggKey(s.ep.id, s.text)]).length, 0);
 }
 
-function render(eps: Episode[], tab: 'odc' | 'sug'): string {
-  const seg = `<div class="seg" id="cwSeg"><button data-cw="odc" class="${tab === 'odc' ? 'on' : ''}">Odcinki</button><button data-cw="sug" class="${tab === 'sug' ? 'on' : ''}">Sugestie${pendingSuggestions(eps) ? ` (${pendingSuggestions(eps)})` : ''}</button></div>`;
-  const body = tab === 'odc'
+type Tab = 'odc' | 'sug' | 'tw';
+
+function creatorsHtml(): string {
+  const list = creators();
+  return `<p class="sm">Wybierz twórców z YouTube, których chcesz obserwować. Benjamin Cowen ma gotowe notatki z automatu. Dla innych kanałów analizę robi ten telefon Twoim darmowym kluczem Gemini.</p>
+<ul class="cw-ul" style="list-style:none;padding:0">${list.map((c) => `<li class="row" style="min-height:44px"><span>${esc(c.name)}${c.id === COWEN_ID ? ' <span class="sm">· notatki z automatu</span>' : ''}</span><button class="cw-b" data-rm="${esc(c.id)}">Usuń</button></li>`).join('') || '<li class="sm">Nikogo nie obserwujesz.</li>'}</ul>
+<div class="cw-act"><input class="fld" id="cwAdd" placeholder="@kanał albo link do kanału" style="flex:1;min-height:44px" aria-label="Dodaj kanał"><button class="cw-b ok" id="cwAddB">Dodaj</button></div>
+${list.some((c) => c.id === COWEN_ID) ? '' : '<div class="cw-act"><button class="cw-b" id="cwCowen">Przywróć Benjamina Cowena</button></div>'}
+<p class="sm" id="cwMsg"></p>
+<div class="eb">Klucz Gemini (darmowy)</div>
+<p class="sm">Załóż go na aistudio.google.com/apikey. Zostaje tylko na tym telefonie. Bez klucza zobaczysz nowe odcinki, ale bez analizy.</p>
+<div class="cw-act"><input class="fld" id="cwKey" type="password" autocomplete="off" placeholder="${geminiKey() ? 'Klucz zapisany' : 'Wklej klucz'}" style="flex:1;min-height:44px" aria-label="Klucz Gemini"><button class="cw-b ok" id="cwKeyB">Zapisz</button>${geminiKey() ? '<button class="cw-b" id="cwKeyX">Usuń klucz</button>' : ''}</div>
+<label class="row" style="min-height:48px;margin-top:8px"><span>Tryb twórcy aplikacji<br><span class="sm">Akceptuj otwiera zgłoszenie na GitHubie CycleMetric. Tylko dla autora aplikacji.</span></span><input type="checkbox" id="cwDev" ${creatorMode() ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--p)"></label>`;
+}
+
+function render(eps: Episode[], tab: Tab): string {
+  const seg = `<div class="seg" id="cwSeg" style="grid-template-columns:1fr 1fr 1fr"><button data-cw="odc" class="${tab === 'odc' ? 'on' : ''}">Odcinki</button><button data-cw="sug" class="${tab === 'sug' ? 'on' : ''}">Sugestie${pendingSuggestions(eps) ? ` (${pendingSuggestions(eps)})` : ''}</button><button data-cw="tw" class="${tab === 'tw' ? 'on' : ''}">Twórcy</button></div>`;
+  const body = tab === 'tw' ? creatorsHtml() : tab === 'odc'
     ? eps.length ? eps.map(episodeCard).join('') : '<p class="sm">Brak odcinków. Sprawdź połączenie z internetem.</p>'
     : suggestionsHtml(eps);
   return seg + `<div id="cwBody" style="margin-top:10px">${body}</div><p class="sm" style="margin-top:10px">Notatki robi AI, które ogląda cały film (obraz i dźwięk). Liczby z wykresów warto sprawdzić w odcinku.</p>`;
 }
 
+let curTab: Tab = 'odc';
 function open(): void {
-  const show = (eps: Episode[], tab: 'odc' | 'sug' = 'odc') => {
-    window.__CM_SHEET2__?.('Wiadomości · Benjamin Cowen', render(eps, tab));
-    document.querySelectorAll<HTMLElement>('#cwSeg [data-cw]').forEach((b) => (b.onclick = () => show(eps, b.dataset.cw as 'odc' | 'sug')));
+  const show = (eps: Episode[], tab: Tab = curTab) => {
+    curTab = tab;
+    window.__CM_SHEET2__?.('Wiadomości · twórcy', render(eps, tab));
+    const $ = (id: string) => document.getElementById(id);
+    document.querySelectorAll<HTMLElement>('#cwSeg [data-cw]').forEach((b) => (b.onclick = () => show(eps, b.dataset.cw as Tab)));
     document.querySelectorAll<HTMLElement>('#cwBody [data-dec]').forEach((b) => b.addEventListener('click', () => {
       decide(b.dataset.k!, (b.dataset.dec || null) as 'ok' | 'no' | null);
       setTimeout(() => show(eps, 'sug'), 50); // link „Akceptuj” zdąży otworzyć GitHuba
     }));
+    const reload = () => loadCowen(true).then((x) => show(x.episodes, 'tw')).catch(() => show(eps, 'tw'));
+    document.querySelectorAll<HTMLElement>('#cwBody [data-rm]').forEach((b) => (b.onclick = () => { setCreators(creators().filter((c) => c.id !== b.dataset.rm)); reload(); }));
+    const add = $('cwAddB');
+    if (add) add.onclick = () => {
+      const inp = $('cwAdd') as HTMLInputElement, msg = $('cwMsg')!;
+      msg.textContent = 'Szukam kanału…';
+      resolveChannel(inp.value).then((c) => {
+        if (creators().some((x) => x.id === c.id)) { msg.textContent = 'Ten kanał już jest na liście.'; return; }
+        setCreators([...creators(), c]); reload();
+      }).catch((e: Error) => { msg.textContent = e.message || 'Nie udało się dodać kanału.'; });
+    };
+    const cw = $('cwCowen');
+    if (cw) cw.onclick = () => { setCreators([{ id: COWEN_ID, name: 'Benjamin Cowen' }, ...creators()]); reload(); };
+    const kb = $('cwKeyB');
+    if (kb) kb.onclick = () => { const v = ($('cwKey') as HTMLInputElement).value; if (v.trim()) { setGeminiKey(v); show(eps, 'tw'); } };
+    const kx = $('cwKeyX');
+    if (kx) kx.onclick = () => { setGeminiKey(''); show(eps, 'tw'); };
+    const dev = $('cwDev') as HTMLInputElement | null;
+    if (dev) dev.onchange = () => setCreatorMode(dev.checked);
   };
   const c = cachedCowen();
   show(c?.episodes ?? []);
   if (c) { markSeen(c.episodes); setBadge(0); }
+  const live = () => !!document.getElementById('cwSeg') && document.getElementById('sheet2')?.classList.contains('on');
   loadCowen().then((x) => {
-    if (document.getElementById('cwSeg') && (!c || x.at !== c.at)) show(x.episodes, document.querySelector('#cwSeg .on')?.getAttribute('data-cw') === 'sug' ? 'sug' : 'odc');
+    if (live() && curTab !== 'tw' && (!c || x.at !== c.at)) show(x.episodes);
     markSeen(x.episodes); setBadge(0);
+    return analyzePending().then((done) => {
+      if (done && live() && curTab !== 'tw') { const n = cachedCowen(); if (n) { show(n.episodes); markSeen(n.episodes); } }
+    });
   }).catch(() => { /* zostaje pamięć */ });
 }
 
@@ -99,7 +143,7 @@ export function mountCowenButton(): void {
   const b = document.createElement('button');
   b.className = 'ib';
   b.id = 'cowenBtn';
-  b.setAttribute('aria-label', 'Wiadomości: odcinki Benjamina Cowena');
+  b.setAttribute('aria-label', 'Wiadomości: odcinki obserwowanych twórców');
   b.innerHTML = ICON;
   priv.before(b);
   b.onclick = open;

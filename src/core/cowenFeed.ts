@@ -4,10 +4,10 @@
  * które automat jeszcze analizuje. Bez klucza, wynik w pamięci telefonu.
  */
 import { fetchWithTimeout } from './dataClient';
-import { parseYtFeed, type Video } from './streetData';
+import { type Video } from './streetData';
+import { COWEN_ID, analyzeNext, creatorFeeds, creators, localAnalyses } from './creators';
 
 export const FEED_URL = 'https://raw.githubusercontent.com/paweltoja75/CycleMetric/main/docs/cowen/feed.json';
-const RSS_URL = 'https://www.youtube.com/feeds/videos.xml?channel_id=UCRvqjQPSeaWn-uEx-w0XOIg';
 const KEY = 'cm_cowen_v1';
 const SEEN = 'cm_cowen_seen';
 const TTL = 30 * 60_000;
@@ -22,6 +22,12 @@ export interface Episode {
   scenariusze?: string[]; sekcje?: Section[]; pomysly?: Idea[];
   /** true = odcinek jest już na YouTube, ale automat go jeszcze nie przeanalizował */
   pending?: boolean;
+  /** nazwa kanału (brak = Benjamin Cowen) */
+  ch?: string;
+  /** oś czasu z analizy na telefonie */
+  oc?: string[];
+  /** analiza zrobiona na tym telefonie */
+  local?: boolean;
 }
 export interface CowenCache { at: number; episodes: Episode[] }
 
@@ -39,7 +45,7 @@ export function mergeEpisodes(done: Episode[], rss: Video[], now = Date.now()): 
   const have = new Set(done.map((e) => e.id));
   const pending: Episode[] = rss
     .filter((v) => !v.short && !have.has(v.id) && now - v.t < PENDING_DAYS * 86_400_000)
-    .map((v) => ({ id: v.id, title: v.title, date: new Date(v.t).toISOString().slice(0, 10), url: `https://www.youtube.com/watch?v=${v.id}`, thumb: thumb(v.id), pending: true }));
+    .map((v) => ({ id: v.id, title: v.title, ch: v.ch, date: new Date(v.t).toISOString().slice(0, 10), url: `https://www.youtube.com/watch?v=${v.id}`, thumb: thumb(v.id), pending: true }));
   return [...pending, ...done].sort((a, b) => b.date.localeCompare(a.date));
 }
 
@@ -50,15 +56,34 @@ export function cachedCowen(): CowenCache | null {
 export async function loadCowen(force = false): Promise<CowenCache> {
   const c = cachedCowen();
   if (c && !force && Date.now() - c.at < TTL) return c;
+  const list = creators();
+  const withCowen = list.some((x) => x.id === COWEN_ID);
   const [f, r] = await Promise.allSettled([
-    fetchWithTimeout(FEED_URL + '?t=' + Math.floor(Date.now() / TTL), 12000).then((x) => x.json()).then(parseFeed),
-    fetchWithTimeout(RSS_URL, 10000).then((x) => x.text()).then((x) => parseYtFeed(x, 'Benjamin Cowen')),
+    withCowen ? fetchWithTimeout(FEED_URL + '?t=' + Math.floor(Date.now() / TTL), 12000).then((x) => x.json()).then(parseFeed) : Promise.resolve([] as Episode[]),
+    creatorFeeds(list),
   ]);
   if (f.status === 'rejected' && r.status === 'rejected' && c) return c;
-  const done = f.status === 'fulfilled' ? f.value : (c?.episodes ?? []).filter((e) => !e.pending);
+  const repo = f.status === 'fulfilled' ? f.value : (c?.episodes ?? []).filter((e) => !e.pending && !e.local);
+  const local = Object.values(localAnalyses()).filter((e) => list.some((x) => x.name === e.ch));
+  const done = [...repo, ...local.filter((e) => !repo.some((x) => x.id === e.id))];
   const out = { at: Date.now(), episodes: mergeEpisodes(done, r.status === 'fulfilled' ? r.value : []) };
   try { localStorage.setItem(KEY, JSON.stringify(out)); } catch { /* pełna pamięć */ }
+  lastVideos = r.status === 'fulfilled' ? r.value : lastVideos;
   return out;
+}
+
+let lastVideos: Video[] = [];
+let busy = false;
+/** Odcinki innych twórców niż Cowen analizuje telefon (własny klucz Gemini). Cowena robi automat w repo. */
+export async function analyzePending(): Promise<boolean> {
+  if (busy) return false;
+  busy = true;
+  try {
+    const cowenVids = new Set(lastVideos.filter((v) => v.ch === 'Benjamin Cowen').map((v) => v.id));
+    const e = await analyzeNext(lastVideos.filter((v) => !cowenVids.has(v.id)), new Set());
+    if (e) await loadCowen(true);
+    return !!e;
+  } catch { return false; } finally { busy = false; }
 }
 
 /** Klucz „widziany” zależy też od stanu analizy, więc gotowa analiza znów zapala znaczek. */
