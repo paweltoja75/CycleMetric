@@ -10,7 +10,7 @@ export const CHANGELOG: Release[] = [
     title: 'Ryzyko on-chain: wykres znów rysuje historię',
     items: [
       'Analiza → Ryzyko on-chain: wykres pokazywał tylko przerywane linie i rok 1970, bo po pobraniu danych zostawał na pustym zakresie. Teraz rysuje historię ryzyka i cenę BTC (poprawka działa też w innych wykresach tego typu).',
-      'Pod wykresem jest legenda: co znaczą kolorowe kropki, szara linia ceny i przerywane progi.',
+      'Ta sama poprawka naprawia wykres „Ryzyko łączne w czasie”. Oba wykresy mają pod spodem legendę: co znaczą kolorowe kropki, szara linia ceny i przerywane progi.',
       'ETF: pusta karta „Przepływy netto ETF Spot” (—) znika, gdy działają automatyczne dane ETF. Wraca tylko, gdy ich zabraknie, żeby można było wpisać wartość ręcznie.',
     ],
   },
