@@ -82,8 +82,8 @@ ${list.some((c) => c.id === COWEN_ID) ? '' : '<div class="cw-act"><button class=
 <div class="cw-act"><input class="fld" id="cwKey" type="password" autocomplete="off" placeholder="${geminiKey() ? 'Klucz zapisany' : 'Wklej klucz'}" style="flex:1;min-height:44px" aria-label="Klucz Gemini"><button class="cw-b ok" id="cwKeyB">Zapisz</button>${geminiKey() ? '<button class="cw-b" id="cwKeyX">Usuń klucz</button>' : ''}</div>
 ${creatorMode() ? `<p class="sm" style="margin-top:8px">„Do automatu” otwiera gotowe zgłoszenie na GitHubie. Kliknij tam „Create”, a od następnej godziny bot ogląda każdy nowy odcinek tego kanału (Twój klucz, do 12 analiz na dobę, zmiana widoczna w aplikacji po ok. 30 min). <a href="${AUTO_EDIT_URL}" target="_blank" rel="noopener">Edytuj listę automatu na GitHubie →</a></p>` : ''}
 ${creatorMode()
-  ? '<div class="row" style="min-height:48px;margin-top:8px"><span>Tryb autora aplikacji: włączony</span><button class="cw-b" id="cwDevOff">Wyłącz</button></div>'
-  : '<details style="margin-top:8px"><summary class="sm">Jestem autorem aplikacji</summary><div class="cw-act"><input class="fld" id="cwCode" autocomplete="off" placeholder="Kod autora" aria-label="Kod autora"><button class="cw-b ok" id="cwCodeB">Odblokuj</button></div><p class="sm" id="cwCodeMsg"></p></details>'}`;
+  ? '<div class="row" style="min-height:48px;margin-top:8px"><span>Zalogowano jako autor</span><button class="cw-b" id="cwDevOff">Wyloguj</button></div>'
+  : '<details style="margin-top:8px"><summary class="sm">Jestem autorem aplikacji</summary><div class="cw-act"><input class="fld" id="cwCode" type="password" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Kod autora" aria-label="Kod autora"><button class="cw-b ok" id="cwCodeB">Odblokuj</button></div><p class="sm" id="cwCodeMsg"></p></details>'}`;
 }
 
 function render(eps: Episode[], tab: Tab): string {
@@ -153,9 +153,14 @@ function open(): void {
     const off = $('cwDevOff');
     if (off) off.onclick = () => { setCreatorMode(false); show(eps, 'tw'); };
     const cb = $('cwCodeB');
-    if (cb) cb.onclick = () => unlockAuthor(($('cwCode') as HTMLInputElement).value).then((ok) => {
-      if (ok) show(eps, 'tw'); else $('cwCodeMsg')!.textContent = 'Nieprawidłowy kod.';
-    });
+    if (cb) cb.onclick = () => {
+      const inp = $('cwCode') as HTMLInputElement;
+      const code = inp.value;
+      inp.value = ''; // kod nie zostaje w polu ani nigdzie w pamięci telefonu
+      unlockAuthor(code).then((ok) => {
+        if (ok) show(eps, 'tw'); else $('cwCodeMsg')!.textContent = 'Nieprawidłowy kod.';
+      });
+    };
   };
   const c = cachedCowen();
   show(c?.episodes ?? []);
