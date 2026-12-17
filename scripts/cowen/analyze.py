@@ -78,7 +78,7 @@ cytaty i transkrypcja w oryginale po angielsku):
 Opisuj tylko to, co faktycznie słychać i widać. Gdy czegoś nie da się odczytać, napisz 'nieczytelne'."""
 
 
-def http(url, data=None, headers=None, timeout=600):
+def http(url, data=None, headers=None, timeout=900):
     req = urllib.request.Request(url, data=data, headers={**UA, **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
@@ -108,10 +108,18 @@ def feed(cid):
     return out
 
 
-def gemini(video_url, key, models):
-    body = {"contents": [{"parts": [{"file_data": {"file_uri": video_url}}, {"text": PROMPT}]}],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2,
-                                 "maxOutputTokens": 65536}}
+TRANSCRIPT_PROMPT = """Transcribe this ENTIRE video word for word in the original language (English).
+Do not summarize, shorten or skip anything: every sentence the speaker says, from the first to the last second.
+Put a timestamp [mm:ss] at the start of each paragraph (about every 20-30 seconds).
+Output plain text only."""
+
+
+def gemini(video_url, key, models, prompt=PROMPT, as_json=True):
+    cfg = {"temperature": 0.2 if as_json else 0.0, "maxOutputTokens": 65536}
+    if as_json:
+        cfg["responseMimeType"] = "application/json"
+    body = {"contents": [{"parts": [{"file_data": {"file_uri": video_url}}, {"text": prompt}]}],
+            "generationConfig": cfg}
     last = None
     for model in models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -121,6 +129,10 @@ def gemini(video_url, key, models):
                                                             "x-goog-api-key": key})
                 res = json.loads(raw)
                 text = "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"])
+                if not as_json:
+                    if len(text) < 500:
+                        raise ValueError("za krótka transkrypcja")
+                    return {"text": text.strip(), "_model": model}
                 data = json.loads(text)
                 data["_model"] = model
                 return data
@@ -257,7 +269,16 @@ def rebuild_aggregates():
 
 
 def process(v, key, models):
-    d = gemini(v["url"].replace("/shorts/", "/watch?v="), key, models)
+    url = v["url"].replace("/shorts/", "/watch?v=")
+    d = gemini(url, key, models)
+    # Osobne zapytanie tylko o dosłowną transkrypcję: w jednym JSON-ie model ją skraca.
+    try:
+        t = gemini(url, key, models, TRANSCRIPT_PROMPT, as_json=False)
+        if len(t["text"]) > len(d.get("transkrypcja") or ""):
+            d["transkrypcja"], d["_model_transkrypcji"] = t["text"], t["_model"]
+    except Exception as e:
+        print("  transkrypcja: zostaje wersja z analizy,", str(e)[:200], file=sys.stderr)
+        d["transkrypcja"] = "(UWAGA: możliwe skróty, pełna transkrypcja się nie udała)\n" + (d.get("transkrypcja") or "")
     name = f"{v['published']}_{v['id']}"
     v = {**v, "file": f"odcinki/{name}.md"}
     d["_video"] = v
