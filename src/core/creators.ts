@@ -151,12 +151,18 @@ async function analyzeWith(v: Video, key: string, model: string): Promise<Episod
 
 const TRY_KEY = 'cm_yt_try';
 /** Ile analiz telefon zrobił w ostatnich 24 h i ile odcinków czeka w kolejce. */
+const CAP_KEY = 'cm_yt_cap';
+/** Limit dopasowuje się sam: gdy Google zwróci „limit wyczerpany” (429), zapamiętujemy, ile się udało, i robimy przerwę. */
+export function learnedCap(): { max: number; pauseUntil: number } { return ls.get(CAP_KEY, { max: MAX_PER_DAY, pauseUntil: 0 }); }
+export function onQuotaHit(usedToday: number, now = Date.now()): void {
+  ls.set(CAP_KEY, { max: Math.max(1, Math.min(MAX_PER_DAY, usedToday - 1 || 1)), pauseUntil: now + 6 * 3600_000 });
+}
 export function phoneBudget(videos: Video[] = []): { used: number; max: number; queue: number } {
   const tries = ls.get<Record<string, number>>(TRY_KEY, {});
   const used = Object.values(tries).filter((t) => Date.now() - t < 86_400_000).length;
   const done = localAnalyses();
   const queue = videos.filter((x) => !x.short && x.ch !== 'Benjamin Cowen' && !done[x.id] && Date.now() - x.t < 14 * 86_400_000).length;
-  return { used, max: MAX_PER_DAY, queue };
+  return { used, max: learnedCap().max, queue };
 }
 /** Analizuje najnowszy nieprzeanalizowany odcinek (jeden na raz, limit dzienny, błędy ponawiane po 3 h). */
 export async function analyzeNext(videos: Video[], skip: Set<string>): Promise<Episode | null> {
@@ -164,12 +170,21 @@ export async function analyzeNext(videos: Video[], skip: Set<string>): Promise<E
   if (!key) return null;
   const tries = ls.get<Record<string, number>>(TRY_KEY, {});
   const today = Object.values(tries).filter((t) => Date.now() - t < 86_400_000).length;
-  if (today >= MAX_PER_DAY) return null;
+  const cap = learnedCap();
+  if (today >= cap.max || Date.now() < cap.pauseUntil) return null;
   const done = localAnalyses();
   const v = videos.filter((x) => !x.short && !done[x.id] && !skip.has(x.id) && Date.now() - (tries[x.id] ?? 0) > 3 * 3600_000 && Date.now() - x.t < 14 * 86_400_000)
     .sort((a, b) => b.t - a.t)[0];
   if (!v) return null;
   tries[v.id] = Date.now();
   ls.set(TRY_KEY, Object.fromEntries(Object.entries(tries).filter(([, t]) => Date.now() - t < 7 * 86_400_000)));
-  return analyzeOnPhone(v, key);
+  try {
+    const e = await analyzeOnPhone(v, key);
+    // co tydzień próbujemy podnieść wyuczony limit o 1, gdyby Google go zwiększył
+    if (cap.max < MAX_PER_DAY && Date.now() - cap.pauseUntil > 7 * 86_400_000) ls.set(CAP_KEY, { max: cap.max + 1, pauseUntil: 0 });
+    return e;
+  } catch (err) {
+    if (/HTTP 429/.test(String(err))) { delete tries[v.id]; ls.set(TRY_KEY, tries); onQuotaHit(today + 1); }
+    throw err;
+  }
 }

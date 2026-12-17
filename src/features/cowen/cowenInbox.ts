@@ -77,7 +77,7 @@ ${list.length >= MAX_CREATORS ? `<p class="sm">Masz już ${MAX_CREATORS} kanał�
 ${list.some((c) => c.id === COWEN_ID) ? '' : '<div class="cw-act"><button class="cw-b" id="cwCowen">Przywróć Benjamina Cowena</button></div>'}
 <p class="sm" id="cwMsg"></p>
 <div class="eb">Klucz Gemini (darmowy)</div>
-<p class="sm">Limit: do ${MAX_PER_DAY} analiz na dobę (darmowy Gemini ogląda do 8 godzin filmów dziennie). Dziś: ${phoneBudget().used} z ${MAX_PER_DAY}. Najnowsze odcinki idą pierwsze, reszta czeka w kolejce do 14 dni.</p>
+<p class="sm">Limit: do ${MAX_PER_DAY} analiz na dobę (darmowy Gemini ogląda do 8 godzin filmów dziennie). Dziś: ${phoneBudget().used} z ${phoneBudget().max}.${phoneBudget().max < MAX_PER_DAY ? ' Google obniżył limit, więc telefon sam zwolnił.' : ''} Najnowsze odcinki idą pierwsze, reszta czeka w kolejce do 14 dni.</p>
 <p class="sm">Załóż go na aistudio.google.com/apikey. Zostaje tylko na tym telefonie. Bez klucza zobaczysz nowe odcinki, ale bez analizy.</p>
 <div class="cw-act"><input class="fld" id="cwKey" type="password" autocomplete="off" placeholder="${geminiKey() ? 'Klucz zapisany' : 'Wklej klucz'}" style="flex:1;min-height:44px" aria-label="Klucz Gemini"><button class="cw-b ok" id="cwKeyB">Zapisz</button>${geminiKey() ? '<button class="cw-b" id="cwKeyX">Usuń klucz</button>' : ''}</div>
 <label class="row" style="min-height:48px;margin-top:8px"><span>Tryb twórcy aplikacji<br><span class="sm">Akceptuj otwiera zgłoszenie na GitHubie CycleMetric. Tylko dla autora aplikacji.</span></span><input type="checkbox" id="cwDev" ${creatorMode() ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--p)"></label>`;
