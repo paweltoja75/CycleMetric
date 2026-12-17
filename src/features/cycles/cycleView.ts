@@ -2,7 +2,8 @@ import { getData, subscribe } from '../../core/store';
 import { DAY, anchorOf, cycleSeries, detectCycles, lastCompletedStats, type Anchor, type Cycle } from '../../math/cycleStats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { dateUtc, fx, sgn } from '../ui';
-import { valueAtDay, yearSeries } from '../../math/yearCompare';
+import { valueAtDay, yearAverage, yearSeries } from '../../math/yearCompare';
+import { valueAt } from '../../math/stats';
 
 type Mode = Anchor | 'year';
 const YEARS_KEY = 'cm_cy_years';
@@ -27,6 +28,11 @@ const saveYears = (v: number[]) => {
   }
 };
 
+// średnia z zaznaczonych lat: 'off' | 'avg' (sama linia) | 'band' (linia + pas ±1σ)
+const AVG_KEY = 'cm_cy_avg';
+type AvgMode = 'off' | 'avg' | 'band';
+const avgMode = (): AvgMode => (localStorage.getItem(AVG_KEY) as AvgMode) || 'band';
+
 const COLORS = ['#94a3b8', '#a78bfa', '#38bdf8', '#f59e0b'];
 const ANCHORS: Array<[Anchor, string, string]> = [
   ['halving', 'Od halvingu', 'dni od halvingu'],
@@ -50,7 +56,25 @@ function buildYears(): { lines: LineSeries[]; today: number; all: number[]; html
   const lines: LineSeries[] = ys
     .filter((y) => sel.includes(y.year))
     .map((y) => ({ name: String(y.year), color: ycol(y.year), axis: 'R' as const, pts: y.pts, width: y.year === cur ? 2.6 : 1.4, fmt: pctM }));
-  const rows = ys
+  // średnia tylko z lat zamkniętych (bieżący rok porównujemy ze średnią, więc go nie wliczamy)
+  const mode = avgMode();
+  const avg = mode === 'off' ? null : yearAverage(ys.filter((y) => sel.includes(y.year) && y.complete));
+  if (avg) {
+    if (mode === 'band') {
+      lines.push({ name: 'Pas +1σ', color: 'rgba(255,255,255,.55)', axis: 'R', pts: avg.hi, width: 1, dash: [5, 4], fmt: pctM });
+      lines.push({ name: 'Pas −1σ', color: 'rgba(255,255,255,.55)', axis: 'R', pts: avg.lo, width: 1, dash: [5, 4], fmt: pctM });
+    }
+    lines.push({ name: 'Średnia', color: '#ffffff', axis: 'R', pts: avg.mean, width: 2.4, fmt: pctM });
+  }
+  const avgRow = avg
+    ? (() => {
+        const at = valueAt(avg.mean, today);
+        const end = avg.mean[avg.mean.length - 1][1];
+        const lo = valueAt(avg.lo, today), hi = valueAt(avg.hi, today);
+        return `<tr style="font-weight:700"><td><i style="display:inline-block;width:10px;height:3px;background:#fff;vertical-align:middle"></i> Średnia<br><span class="sm">${avg.years.length} lat</span></td><td>${pctM(end)}</td><td>${mode === 'band' && lo != null && hi != null ? `<span class="sm">pas dziś<br>${pctM(lo)} … ${pctM(hi)}</span>` : '—'}</td><td>${at == null ? '—' : pctM(at)}</td></tr>`;
+      })()
+    : '';
+  const rows = avgRow + ys
     .filter((y) => sel.includes(y.year))
     .map((y) => {
       const at = valueAtDay(y, today);
@@ -61,7 +85,8 @@ function buildYears(): { lines: LineSeries[]; today: number; all: number[]; html
     })
     .join('');
   const html = `<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px" class="ctab"><thead><tr class="sm"><th align="left">Rok</th><th align="left">Cały rok</th><th align="left">Maks. / min.</th><th align="left">Do ${dayLabel(today)}*</th></tr></thead><tbody>${rows}</tbody></table>
-  <p class="sm">* zmiana od 1 stycznia do tego samego dnia roku co dziś. Rok 2011 zaczyna się w sierpniu (początek historii Bitstamp).</p>`;
+  <p class="sm">* zmiana od 1 stycznia do tego samego dnia roku co dziś. Rok 2011 zaczyna się w sierpniu (początek historii Bitstamp).</p>
+  <p class="sm">Biała linia to średnia z zaznaczonych, zamkniętych lat (bez bieżącego roku, żeby było z czym go porównać). Liczymy ją na skali logarytmicznej, czyli rok +100% i rok −50% dają razem zero. Przerywany pas to średnia ± jedno odchylenie standardowe: w nim mieściła się mniej więcej co druga ścieżka. Potrzeba co najmniej dwóch zamkniętych lat.</p>`;
   return { lines, today, all, html };
 }
 
@@ -125,7 +150,11 @@ export function mountCycles(el: HTMLElement): void {
       yBox.style.display = 'flex';
       yBox.innerHTML =
         y.all.map((yr) => `<button class="chip" data-yr="${yr}" style="min-height:34px;${sel.includes(yr) ? `border-color:${ycol(yr)};color:${ycol(yr)};font-weight:700` : 'opacity:.55'}">${yr}</button>`).join('') +
-        `<button class="chip" data-yr="all" style="min-height:34px">Wszystkie</button><button class="chip" data-yr="none" style="min-height:34px">Wyczyść</button>`;
+        `<button class="chip" data-yr="all" style="min-height:34px">Wszystkie</button><button class="chip" data-yr="none" style="min-height:34px">Wyczyść</button>` +
+        `<div class="pills" style="width:100%;padding:2px 0"><span class="sm" style="align-self:center;flex:none">Średnia:</span>${([['off', 'brak'], ['avg', 'linia'], ['band', 'linia + pas']] as const).map(([k, l]) => `<button data-cyavg="${k}" class="${avgMode() === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+      yBox.querySelectorAll<HTMLButtonElement>('[data-cyavg]').forEach((bt) => {
+        bt.onclick = () => { localStorage.setItem(AVG_KEY, bt.dataset.cyavg!); refresh(); };
+      });
       yBox.querySelectorAll<HTMLButtonElement>('[data-yr]').forEach((bt) => {
         bt.onclick = () => {
           const k = bt.dataset.yr as string;

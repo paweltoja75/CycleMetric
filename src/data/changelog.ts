@@ -7,6 +7,14 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '17.12.2026',
+    title: 'Rok do roku: średnia z zaznaczonych lat',
+    items: [
+      'Porównywarka cykli → Rok do roku: biała linia to średnia z zaznaczonych lat, a przerywany pas pokazuje, w jakim zakresie zwykle poruszała się cena (średnia ± jedno odchylenie).',
+      'Przełącznik „Średnia: brak / linia / linia + pas”. W tabeli nowy wiersz „Średnia” z wynikiem na dziś i zakresem pasa.',
+    ],
+  },
+  {
+    date: '17.12.2026',
     title: 'Pomysły z odcinka Cowena „The Bottoming Process”',
     items: [
       'Ryzyko → Kluczowe poziomy ryzyka: tabela cen BTC dla ryzyka co 0,05 z odległością od ceny teraz (model Cowen).',
