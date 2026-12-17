@@ -95,7 +95,8 @@ const PHONE_PROMPT = (ch: string) => `Obejrzyj CAŁY film (obraz i dźwięk) tw�
 "os_czasu":[{"czas":"mm:ss","co_widac":"jaki wykres/wskaźnik jest na ekranie","co_mowi":"..."}],
 "sekcje_aplikacji":[{"sekcja":"Pulpit|Terminal/DCA|Chart Lab|Ryzyko|Nastroje|On-chain|Makro|Cykle|Kompas|Akademia|BRIEF|Surowce|Nowa sekcja","co_wyjasnia":"...","sugestia":"..."}],
 "pomysly_dla_cyclemetric":[{"pomysl":"...","dane_darmowe":"...","priorytet":"wysoki|sredni|niski"}]}
-Opisuj tylko to, co naprawdę słychać i widać.`;
+Opisuj tylko to, co naprawdę słychać i widać.
+Jeśli film NIE dotyczy rynków, inwestowania, ekonomii ani krypto (np. gry, rozrywka), zwróć puste listy "sekcje_aplikacji" i "pomysly_dla_cyclemetric", a resztę wypełnij normalnie.`;
 
 /** Wynik Gemini → karta odcinka (ta sama postać co z automatu w repo). */
 export function toEpisode(v: Video, d: Record<string, unknown>): Episode {
