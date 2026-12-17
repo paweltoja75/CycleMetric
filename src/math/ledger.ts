@@ -146,3 +146,88 @@ export function parseBinanceCsv(text: string): { entries: LedgerEntry[]; skipped
 
 /** Klucz do pomijania duplikatów przy ponownym imporcie. */
 export const entryKey = (e: LedgerEntry): string => `${e.d}|${e.a}|${e.side}|${e.q}|${e.p}`;
+
+/** Otwarta partia zakupu (to, co z danego kupna jeszcze zostało po sprzedażach). */
+export interface OpenLot {
+  id: string;
+  d: string;
+  a: string;
+  /** ilość, która z tej partii jeszcze została */
+  q: number;
+  /** cena zakupu za sztukę (USD, z opłatą rozłożoną na sztuki) */
+  p: number;
+  note?: string;
+}
+
+/**
+ * Otwarte partie zakupów: każde kupno osobno, a sprzedaże zdejmują najstarsze partie (FIFO).
+ * Służy do pokazania, które zakupy są dziś na plusie, a które pod kreską.
+ */
+export function openLots(entries: LedgerEntry[]): OpenLot[] {
+  const sorted = [...entries].sort((x, y) => (x.d < y.d ? -1 : x.d > y.d ? 1 : 0));
+  const lots: OpenLot[] = [];
+  for (const e of sorted) {
+    if (!(e.q > 0) || !(e.p >= 0)) continue;
+    if (e.side === 'buy') {
+      lots.push({ id: e.id, d: e.d, a: e.a, q: e.q, p: e.p + (e.fee ?? 0) / e.q, ...(e.note ? { note: e.note } : {}) });
+    } else {
+      let left = e.q;
+      for (const l of lots) {
+        if (left <= 1e-12) break;
+        if (l.a !== e.a || l.q <= 1e-12) continue;
+        const take = Math.min(l.q, left);
+        l.q -= take;
+        left -= take;
+      }
+    }
+  }
+  return lots.filter((l) => l.q > 1e-12);
+}
+
+export interface LotSplit {
+  /** wartość rynkowa partii na plusie / na minusie */
+  upVal: number;
+  downVal: number;
+  /** wynik (USD) partii na plusie / na minusie */
+  upPnl: number;
+  downPnl: number;
+  upCount: number;
+  downCount: number;
+  /** udział wartości partii na plusie w wycenionej całości, 0–100; null gdy brak wyceny */
+  upShare: number | null;
+}
+
+/** Jaka część rejestru jest dziś w zysku, a jaka pod kreską (po aktualnych cenach). */
+export function lotSplit(lots: OpenLot[], price: (a: string) => number | null): LotSplit {
+  const s: LotSplit = { upVal: 0, downVal: 0, upPnl: 0, downPnl: 0, upCount: 0, downCount: 0, upShare: null };
+  for (const l of lots) {
+    const px = price(l.a);
+    if (px == null) continue;
+    const val = l.q * px;
+    const pnl = val - l.q * l.p;
+    if (px >= l.p) {
+      s.upVal += val;
+      s.upPnl += pnl;
+      s.upCount++;
+    } else {
+      s.downVal += val;
+      s.downPnl += pnl;
+      s.downCount++;
+    }
+  }
+  const tot = s.upVal + s.downVal;
+  s.upShare = tot > 0 ? (s.upVal / tot) * 100 : null;
+  return s;
+}
+
+/**
+ * Dopisanie zakupu do pozycji w Kuli Śnieżnej: nowa ilość i średnia ważona cena.
+ * Gdy dotychczasowa ilość nie ma ceny zakupu, średniej nie da się policzyć (zostaje bez ceny),
+ * chyba że pozycja była pusta.
+ */
+export function addBuyToHolding(h: { a: number; c?: number }, q: number, p: number): { a: number; c?: number } {
+  const a = (h.a > 0 ? h.a : 0) + q;
+  if (!(h.a > 0)) return { a, c: p };
+  if (!(h.c && h.c > 0)) return { a };
+  return { a, c: (h.a * h.c + q * p) / a };
+}

@@ -7,6 +7,15 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '17.12.2026',
+    title: 'Kula Śnieżna: zakupy wpisujesz w jednym miejscu',
+    items: [
+      'Kula Śnieżna → Edytuj aktywa i cel: dodajesz zakup lub sprzedaż (co, kiedy, ile, po ile). Po wyborze dnia cena ustawia się sama z historii, a jeśli pamiętasz swoją, wpisujesz ją. Wpis trafia do rejestru, a ilość i średnia cena w Kuli liczą się same.',
+      'Lista „Twoje zakupy”: każdy zakup osobno z wynikiem na dziś, plus pasek, jaka część portfela jest w zysku, a jaka pod kreską. Pomaga przy wychodzeniu z rynku.',
+      'Rejestr zakupów w Więcej tylko pokazuje historię. Usunięcie wpisu cofa go też w Kuli, a import z Binance od razu dolicza się do aktywów.',
+    ],
+  },
+  {
+    date: '17.12.2026',
     title: 'Wiadomości: odświeżanie i analiza na żądanie',
     items: [
       'Odcinki: przycisk „⟳ Odśwież” pobiera od razu najnowsze filmy obserwowanych kanałów i mówi, ile jest nowych.',
