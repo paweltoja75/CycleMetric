@@ -17,6 +17,7 @@ notatka, a wnioski zbierane w jednym miejscu do rozbudowy CycleMetric.
    - `docs/cowen/odcinki/DATA_ID.json` – te same dane w formie maszynowej (do agregacji i dla Claude).
    - `docs/cowen/WSKAZNIKI.md` – zbiorcza tabela wskaźników (ile razy, ostatni odczyt, w których odcinkach).
    - `docs/cowen/README.md` – lista odcinków z tezą i pomysłami o wysokim priorytecie.
+   - `docs/cowen/transkrypcje/TYTUŁ ODCINKA.txt` – pełna dosłowna transkrypcja, nazwa pliku = tytuł z YouTube (dwukropek zamieniony na „ -”).
    - `docs/cowen/stan.json` – co już zrobione i błędy (np. film „Members first”, jeszcze niepubliczny – ponowi jutro).
 5. **Wykorzystanie:** Claude czyta `docs/cowen/` przy rozbudowie aplikacji (wskaźniki, Kompas, Akademia).
 

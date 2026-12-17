@@ -190,6 +190,11 @@ def process(v, key):
     d["_video"] = v
     (EP_DIR / f"{name}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1))
     (EP_DIR / f"{name}.md").write_text(to_md(v, d))
+    # Pełna transkrypcja jako osobny .txt nazwany jak tytuł odcinka
+    # (znaki niedozwolone w nazwach plików Windows/Android zamieniane: ":" -> " -", reszta usuwana)
+    safe = re.sub(r'[\\/*?"<>|]', "", v["title"].replace(":", " -")).strip().rstrip(".") or v["id"]
+    tdir = OUT / "transkrypcje"; tdir.mkdir(exist_ok=True)
+    (tdir / f"{safe}.txt").write_text(f"{v['title']}\n{v['url']}\n{v['published']}\n\n{d.get('transkrypcja','')}\n")
     print("OK", name, v["title"])
 
 
@@ -202,7 +207,13 @@ def main():
     EP_DIR.mkdir(parents=True, exist_ok=True)
     state = json.loads(STATE.read_text()) if STATE.exists() else {"zrobione": [], "bledy": {}}
     if a.video:
-        todo = [{"id": a.video, "title": a.title or a.video, "published": a.date,
+        title = a.title
+        if not title:
+            try:
+                title = json.loads(http("https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=" + a.video, timeout=30))["title"]
+            except Exception:
+                title = a.video
+        todo = [{"id": a.video, "title": title, "published": a.date,
                  "url": f"https://www.youtube.com/watch?v={a.video}", "short": False}]
     else:
         todo = [v for v in feed(channel_id()) if not v["short"] and v["id"] not in state["zrobione"]]
