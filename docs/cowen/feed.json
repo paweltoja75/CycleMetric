@@ -1,4 +1,68 @@
 {
-"updated": "2026-12-17T10:40:59Z",
-"episodes": []
+"updated": "2026-12-17T11:00:48Z",
+"episodes": [
+{
+"id": "oGzMA9J2Qr0",
+"title": "Bitcoin: The Bottoming Process",
+"date": "2026-12-17",
+"url": "https://www.youtube.com/watch?v=oGzMA9J2Qr0",
+"thumb": "https://i.ytimg.com/vi/oGzMA9J2Qr0/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-17_oGzMA9J2Qr0.md",
+"teza": "Spadek wskaźników ryzyka on-chain poniżej poziomu 0,1 oznacza, że proces budowania dna Bitcoina się rozpoczął, choć dokładnego dołka cenowego nie da się precyzyjnie przewidzieć.",
+"nastawienie": "neutralny",
+"horyzont": "cykl",
+"streszczenie": "W tym odcinku Benjamin Cowen analizuje obecną sytuację Bitcoina, wskazując na trwający proces formowania dna w ramach trwającego cyklu oraz omawiając znaczenie wskaźników on-chain i ryzyka. Przypomina, że nikt nie jest w stanie dokładnie wskazać idealnego dołka, dlatego kluczowe jest zachowanie otwartego umysłu i stosowanie strategii DCA przy spadających wskaźnikach ryzyka. Zauważa, że sprzedaż BTC w czwartym kwartale środka cyklu zazwyczaj okazuje się błędna w dłuższej perspektywie, a historyczne analogie pokazują, że wchodzenie poniżej poziomu 0,1 ryzyka on-chain sygnalizuje początek procesu budowania dna. Ostatecznie Cowen podkreśla, że kluczem do sukcesu nie jest próba bycia zawsze nieomylnym, lecz systematyczne zarządzanie ryzykiem i unikanie skrajnej determinacji w oparciu o pojedyncze wskaźniki.",
+"punkty": [
+"Nikt nie zna dokładnego dołka cenowego Bitcoina, dlatego próby idealnego wyczucia rynku są nieskuteczne.",
+"Spadek wskaźników ryzyka on-chain poniżej 0,1 sygnalizuje początek wielomiesięcznego procesu budowania dna.",
+"Sprzedawanie Bitcoina w czwartym kwartale roku środka cyklu zazwyczaj okazuje się nietrafioną decyzją w długim terminie.",
+"Momentum rynkowe bywa silne w obu kierunkach, ale na dłuższą metę zmienność wymaga elastycznego podejścia.",
+"Najlepszą strategią przy niepewności rynkowej jest systematyczne DCA na coraz niższych poziomach ryzyka.",
+"Wskaźniki takie jak Whale Activity Score pomagają zidentyfikować strefy zbliżone do maksimów kapitulacyjnych."
+],
+"wskazniki": [
+{
+"n": "On-Chain Historical Risk",
+"o": "poniżej 0,1 (ok. 0,09)",
+"i": "Sygnalizuje początek procesu budowania dna cyklu",
+"nowy": false
+},
+{
+"n": "Whale Activity Score",
+"o": "zbliżający się do maksimów kapitulacyjnych",
+"i": "Wskazuje na zachowania typowe dla historycznych dołków cyklu",
+"nowy": false
+},
+{
+"n": "Key Risks & Flat Risks",
+"o": "0.3 ryzyka przy cenie ok. 46k USD",
+"i": "Pomaga wyznaczać poziomy do stopniowego zakupu (DCA)",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli wskaźnik on-chain risk spada poniżej 0,1 → rozpoczyna się proces bottomingu (tworzenia dna)",
+"Jeśli inwestorzy sprzedają BTC w IV kwartale roku midterm → często czują się mądrzy na chwilę, ale w dłuższej perspektywie (np. do 2027) okazuje się to błędne"
+],
+"sekcje": [
+{
+"sekcja": "Ryzyko",
+"co_wyjasnia": "Pokazuje historyczny wskaźnik ryzyka on-chain oraz tabele Key Risks i Flat Risks używane do planowania poziomów zakupu.",
+"sugestia": "Dodać automatyczne alerty powiadamiające użytkownika, gdy ryzyko spada poniżej progu 0,1."
+},
+{
+"sekcja": "Terminal/DCA",
+"co_wyjasnia": "Ilustruje zasadność stosowania strategii uśredniania kosztów (DCA) w miarę spadku wskaźników ryzyka.",
+"sugestia": "Rozbudować kalkulator DCA o rekomendacje wielkości transz zależne od aktualnego poziomu Key Risks."
+}
+],
+"pomysly": [
+{
+"pomysl": "Moduł prognozowania stref dołka na bazie historycznego ryzyka on-chain i Whale Activity Score",
+"dane_darmowe": "On-chain data aggregators / free blockchain metrics",
+"priorytet": "wysoki"
+}
+]
+}
+]
 }
