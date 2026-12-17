@@ -7,6 +7,16 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '17.12.2026',
+    title: 'Kapitulacje, apatia i cykle Fed (sugestie z odcinka Cowena)',
+    items: [
+      'Sentyment → Świece kapitulacyjne: spadkowe świece z wolumenem ≥ 2σ w całej historii BTC, co cena robiła po 1–4 tygodniach, mediana dołka i wykres dryfu po ostatniej kapitulacji. Dzienne i tygodniowe.',
+      'Sentyment → Ryzyko społeczne i apatia: wskaźnik 0–1 z Wikipedii (Bitcoin, Cryptocurrency) i obrotu Binance, próg apatii 0,10.',
+      'Macro → Cykle BTC → BTC od początku cyklu Fed: trajektorie ceny od pierwszej obniżki albo podwyżki stóp na jednym wykresie i tabela zmian po 30–365 dniach.',
+      'Macro → Płynność → Czego rynek oczekuje od Fed: szacunek obniżek i podwyżek z rentowności bonów 3M, 6M, 1Y i 2Y.',
+    ],
+  },
+  {
+    date: '17.12.2026',
     title: 'Nowości: Rano w 30 s, Replay, opcje i altcoiny',
     items: [
       'Start → „Rano w 30 s”: kilka zdań o rynku (cena, ryzyko, nastroje, plan DCA, najbliższe makro) i przycisk „▶ Posłuchaj”, który czyta skrót na głos.',
