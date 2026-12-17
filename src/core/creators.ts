@@ -48,28 +48,103 @@ export async function unlockAuthor(code: string): Promise<boolean> {
   return ok;
 }
 
-/** Z „@nazwa”, linku do kanału albo ID „UC…” robi adres do sprawdzenia. */
-export function parseChannelInput(s: string): { id?: string; handle?: string } | null {
+export type ChannelQuery = { id?: string; handle?: string; video?: string; name?: string };
+
+/** Rozpoznaje: ID „UC…”, link do kanału, @nazwę, link do filmu albo zwykłą nazwę (szukanie). */
+export function parseChannelInput(s: string): ChannelQuery | null {
   const t = s.trim();
+  if (!t) return null;
   const id = t.match(/(UC[\w-]{22})/)?.[1];
   if (id) return { id };
-  const h = t.match(/@([\w.-]{3,40})/)?.[1] ?? (/^[\w.-]{3,40}$/.test(t) ? t : undefined);
-  return h ? { handle: h } : null;
+  const h = t.match(/@([\w.\-]{3,40})/)?.[1];
+  if (h) return { handle: h };
+  const v = t.match(/(?:[?&]v=|youtu\.be\/|\/shorts\/|\/live\/)([\w-]{11})/)?.[1];
+  if (v) return { video: v };
+  const c = t.match(/youtube\.com\/(?:c|user)\/([^/?#\s]+)/)?.[1];
+  if (c) return { handle: decodeURIComponent(c) };
+  if (/^[\w.\-]{3,40}$/.test(t)) return { handle: t };
+  return t.length >= 2 && t.length <= 80 && !/^https?:/i.test(t) ? { name: t } : null;
 }
 
+const unhtml = (x: string) => x.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/\\u0026/g, '&');
+
 export function parseChannelPage(html: string): Creator | null {
-  const id = html.match(/"(?:externalId|channelId)":"(UC[\w-]{22})"/)?.[1];
+  const id = html.match(/"(?:externalId|channelId)":"(UC[\w-]{22})"/)?.[1]
+    ?? html.match(/<link rel="canonical" href="https:\/\/(?:www|m)\.youtube\.com\/channel\/(UC[\w-]{22})"/)?.[1]
+    ?? html.match(/itemprop="(?:identifier|channelId)" content="(UC[\w-]{22})"/)?.[1]
+    ?? html.match(/"browseId":"(UC[\w-]{22})"/)?.[1];
   const name = html.match(/<meta property="og:title" content="([^"]+)"/)?.[1] ?? html.match(/<title>([^<]+?)(?: - YouTube)?<\/title>/)?.[1];
-  return id ? { id, name: (name ?? id).replace(/&amp;/g, '&').replace(/&#39;/g, "'") } : null;
+  return id ? { id, name: unhtml(name ?? id) } : null;
+}
+
+/** Pierwszy kanał z wyników wyszukiwania YouTube (filtr „Kanały”). */
+export function parseSearchPage(html: string): Creator | null {
+  const m = html.match(/"(?:compactChannelRenderer|channelRenderer)":\{"channelId":"(UC[\w-]{22})"(?:,"title":\{(?:"simpleText":"([^"]+)"|"runs":\[\{"text":"([^"]+)"))?/);
+  return m ? { id: m[1], name: unhtml(m[2] ?? m[3] ?? m[1]) } : null;
+}
+
+export const isConsentPage = (html: string): boolean => /consent\.youtube\.com|consent\.google\.com|before you continue to youtube/i.test(html);
+
+/** YouTube w UE najpierw pokazuje stronę zgody na ciasteczka; te ciasteczka ją pomijają (odmowa zgody na śledzenie). */
+const YT_HEADERS = { Cookie: 'SOCS=CAI; CONSENT=PENDING+987', 'Accept-Language': 'en-US,en;q=0.8' };
+
+async function ytPage(url: string): Promise<string> {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 12000);
+  try {
+    const r = await fetch(url, { headers: YT_HEADERS, signal: ctl.signal });
+    if (r.status === 404) throw new Error('404');
+    return await r.text();
+  } finally { clearTimeout(t); }
+}
+
+/** Nazwa kanału z RSS (to źródło działa zawsze, bez strony zgody). */
+async function rssName(id: string): Promise<string | null> {
+  try {
+    const x = await fetchWithTimeout(`https://www.youtube.com/feeds/videos.xml?channel_id=${id}`, 10000).then((r) => r.text());
+    return unhtml(x.match(/<title>([^<]+)<\/title>/)?.[1] ?? '') || null;
+  } catch { return null; }
 }
 
 export async function resolveChannel(input: string): Promise<Creator> {
   const p = parseChannelInput(input);
-  if (!p) throw new Error('Wpisz @nazwę kanału albo link do kanału.');
-  const url = p.id ? `https://www.youtube.com/channel/${p.id}` : `https://www.youtube.com/@${p.handle}`;
-  const c = parseChannelPage(await fetchWithTimeout(url, 12000).then((r) => r.text()));
-  if (!c) throw new Error('Nie znalazłem tego kanału.');
-  return c;
+  if (!p) throw new Error('Wpisz @nazwę kanału, link do kanału albo link do filmu.');
+  if (p.id) {
+    const name = await rssName(p.id);
+    if (!name) throw new Error('Nie znalazłem kanału o tym ID.');
+    return { id: p.id, name };
+  }
+  let handle = p.handle;
+  if (p.video) {
+    // link do filmu: autora podaje oEmbed (bez strony zgody)
+    const o = await fetchWithTimeout(`https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=${p.video}`, 10000)
+      .then((r) => r.json() as Promise<{ author_url?: string; author_name?: string }>).catch(() => null);
+    handle = o?.author_url?.match(/@([^/?#]+)/)?.[1] ?? undefined;
+    if (!handle && o?.author_name) p.name = o.author_name;
+  }
+  const tries: string[] = [];
+  if (handle) tries.push(`https://www.youtube.com/@${encodeURIComponent(handle)}`, `https://m.youtube.com/@${encodeURIComponent(handle)}`, `https://www.youtube.com/c/${encodeURIComponent(handle)}`);
+  let consent = false;
+  for (const u of tries) {
+    try {
+      const html = await ytPage(u);
+      const c = parseChannelPage(html);
+      if (c) return { id: c.id, name: (await rssName(c.id)) ?? c.name };
+      consent ||= isConsentPage(html);
+    } catch { /* następny adres */ }
+  }
+  const q = p.name ?? handle;
+  if (q) {
+    try {
+      const html = await ytPage(`https://www.youtube.com/results?search_query=${encodeURIComponent(q)}&sp=EgIQAg%253D%253D`);
+      const c = parseSearchPage(html) ?? parseChannelPage(html);
+      if (c) return { id: c.id, name: (await rssName(c.id)) ?? c.name };
+      consent ||= isConsentPage(html);
+    } catch { /* brak wyniku */ }
+  }
+  throw new Error(consent
+    ? 'YouTube zasłania kanał stroną zgody. Wklej link do dowolnego filmu z tego kanału albo ID kanału (UC…).'
+    : 'Nie znalazłem tego kanału. Spróbuj @nazwy z adresu kanału albo wklej link do jego filmu.');
 }
 
 export async function creatorFeeds(list = creators()): Promise<Video[]> {

@@ -7,11 +7,24 @@ describe('własni twórcy', () => {
     expect(parseChannelInput('https://www.youtube.com/@CoinBureau/videos')).toEqual({ handle: 'CoinBureau' });
     expect(parseChannelInput('https://youtube.com/channel/UCRvqjQPSeaWn-uEx-w0XOIg')).toEqual({ id: 'UCRvqjQPSeaWn-uEx-w0XOIg' });
     expect(parseChannelInput('  ')).toBeNull();
+    expect(parseChannelInput('https://www.youtube.com/watch?v=oGzMA9J2Qr0&t=10')).toEqual({ video: 'oGzMA9J2Qr0' });
+    expect(parseChannelInput('https://youtu.be/oGzMA9J2Qr0')).toEqual({ video: 'oGzMA9J2Qr0' });
+    expect(parseChannelInput('https://www.youtube.com/shorts/QV67wHPTy2s')).toEqual({ video: 'QV67wHPTy2s' });
+    expect(parseChannelInput('https://m.youtube.com/@benjaminjcowen?si=x')).toEqual({ handle: 'benjaminjcowen' });
+    expect(parseChannelInput('Benjamin Cowen')).toEqual({ name: 'Benjamin Cowen' });
   });
   it('czyta ID i nazwę ze strony kanału', () => {
     const c = parseChannelPage('<meta property="og:title" content="Coin Bureau">..."externalId":"UCqK_GSMbpiV8spgD3ZGloSw",...');
     expect(c).toEqual({ id: 'UCqK_GSMbpiV8spgD3ZGloSw', name: 'Coin Bureau' });
     expect(parseChannelPage('<html></html>')).toBeNull();
+    expect(parseChannelPage('<link rel="canonical" href="https://m.youtube.com/channel/UCRvqjQPSeaWn-uEx-w0XOIg">')?.id).toBe('UCRvqjQPSeaWn-uEx-w0XOIg');
+  });
+  it('wyniki wyszukiwania i strona zgody', async () => {
+    const { parseSearchPage, isConsentPage } = await import('./creators');
+    expect(parseSearchPage('..."channelRenderer":{"channelId":"UCRvqjQPSeaWn-uEx-w0XOIg","title":{"simpleText":"Benjamin Cowen"}...'))
+      .toEqual({ id: 'UCRvqjQPSeaWn-uEx-w0XOIg', name: 'Benjamin Cowen' });
+    expect(isConsentPage('<form action="https://consent.youtube.com/save">')).toBe(true);
+    expect(isConsentPage('<html>ok</html>')).toBe(false);
   });
   it('wynik Gemini zamienia na kartę odcinka i znosi braki', () => {
     const v = { id: 'abc', ch: 'Coin Bureau', title: 'T', t: Date.UTC(2026, 11, 16), views: 1, short: false };
