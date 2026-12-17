@@ -162,16 +162,18 @@ function saveAnalysis(e: Episode): void {
   ls.set(AN_KEY, Object.fromEntries(keep.map((x) => [x.id, x])));
 }
 
-const PHONE_PROMPT = (ch: string) => `Obejrzyj CAŁY film (obraz i dźwięk) twórcy ${ch}. Zwróć WYŁĄCZNIE JSON, teksty po polsku:
+const PHONE_PROMPT = (ch: string, mapa = '') => `Obejrzyj CAŁY film (obraz i dźwięk) twórcy ${ch}. Zwróć WYŁĄCZNIE JSON, teksty po polsku:
 {"streszczenie":"5-8 zdań","teza_glowna":"1 zdanie","nastawienie":"byczy|niedzwiedzi|neutralny|mieszany","horyzont":"...",
 "kluczowe_punkty":["5-10 rzeczy, które tłumaczy"],
 "wskazniki":[{"nazwa":"...","odczyt_teraz":"...","interpretacja":"...","nowy":false}],
 "warunki_scenariusze":[{"jesli":"...","to":"..."}],
 "os_czasu":[{"czas":"mm:ss","co_widac":"jaki wykres/wskaźnik jest na ekranie","co_mowi":"..."}],
-"sekcje_aplikacji":[{"sekcja":"Pulpit|Terminal/DCA|Chart Lab|Ryzyko|Nastroje|On-chain|Makro|Cykle|Kompas|Akademia|BRIEF|Surowce|Nowa sekcja","co_wyjasnia":"...","sugestia":"..."}],
-"pomysly_dla_cyclemetric":[{"pomysl":"...","dane_darmowe":"...","priorytet":"wysoki|sredni|niski"}]}
+"sekcje_aplikacji":[{"sekcja":"Pulpit|Terminal/DCA|Chart Lab|Ryzyko|Nastroje|On-chain|Makro|Cykle|Kompas|Akademia|BRIEF|Surowce|Nowa sekcja","co_wyjasnia":"...","sugestia":"...","gdzie":"dokładna ścieżka z MAPY: zakładka → podzakładka → karta","laczy_z":"istniejąca karta/wskaźnik, który to wspiera lub dubluje","forma":"rozbudowa karty|przełącznik w karcie|seria na wykresie|scalenie/średnia z istniejącym|nowa karta obok|nowa sekcja"}],
+"pomysly_dla_cyclemetric":[{"pomysl":"...","dane_darmowe":"...","priorytet":"wysoki|sredni|niski","gdzie":"...","laczy_z":"...","forma":"..."}]}
 Opisuj tylko to, co naprawdę słychać i widać.
-Jeśli film NIE dotyczy rynków, inwestowania, ekonomii ani krypto (np. gry, rozrywka), zwróć puste listy "sekcje_aplikacji" i "pomysly_dla_cyclemetric", a resztę wypełnij normalnie.`;
+Każdą sugestię przypisz do miejsca z MAPY. Najpierw szukaj istniejącej karty i proponuj rozbudowę, przełącznik albo scalenie obok podobnych danych; nową kartę tylko, gdy nic nie pasuje.
+Jeśli film NIE dotyczy rynków, inwestowania, ekonomii ani krypto (np. gry, rozrywka), zwróć puste listy "sekcje_aplikacji" i "pomysly_dla_cyclemetric", a resztę wypełnij normalnie.
+${mapa}`;
 
 /** Wynik Gemini → karta odcinka (ta sama postać co z automatu w repo). */
 export function toEpisode(v: Video, d: Record<string, unknown>): Episode {
@@ -199,6 +201,23 @@ export function modelRank(name: string): [number, number, number] | null {
 export function rankModels(names: string[]): string[] {
   const cmp = (a: [number, number, number], b: [number, number, number]) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
   return names.filter((n) => modelRank(n)).sort((a, b) => cmp(modelRank(a)!, modelRank(b)!));
+}
+/** Mapa zakładek i kart aplikacji z repo (ta sama, której używa bot), cache 24 h. */
+export const APP_MAP_URL = 'https://raw.githubusercontent.com/paweltoja75/CycleMetric/main/docs/cowen/mapa-aplikacji.json';
+export function appMapToText(raw: unknown, limit = 9000): string {
+  const secs = (Array.isArray(raw) ? raw : (raw as { sekcje?: unknown })?.sekcje) as Array<{ sciezka?: string; karty?: Array<{ id?: string; nazwa?: string; co_pokazuje?: string; opis?: string }> }> | undefined;
+  if (!Array.isArray(secs) || !secs.length) return '';
+  const lines = secs.map((s) => `- ${s.sciezka ?? '?'}: ` + (s.karty ?? []).map((k) => (k.nazwa || k.id || '') + ((k.co_pokazuje || k.opis) ? ` (${(k.co_pokazuje || k.opis)!.slice(0, 90)})` : '')).join('; '));
+  return ('MAPA APLIKACJI (zakładka → podzakładka: karty):\n' + lines.join('\n')).slice(0, limit);
+}
+async function appMapText(): Promise<string> {
+  const c = ls.get<{ at: number; txt: string } | null>('cm_app_map', null);
+  if (c && Date.now() - c.at < 86_400_000) return c.txt;
+  try {
+    const txt = appMapToText(await fetchWithTimeout(APP_MAP_URL, 8000).then((r) => r.json()));
+    ls.set('cm_app_map', { at: Date.now(), txt });
+    return txt;
+  } catch { return c?.txt ?? ''; }
 }
 const MODEL_KEY = 'cm_gemini_models';
 /** Google wyłącza stare modele, więc raz na dobę pytamy API, które są dostępne dla tego klucza. */
@@ -228,7 +247,7 @@ async function analyzeWith(v: Video, key: string, model: string): Promise<Episod
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({ contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${v.id}` } }, { text: PHONE_PROMPT(v.ch) }] }],
+      body: JSON.stringify({ contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${v.id}` } }, { text: PHONE_PROMPT(v.ch, await appMapText()) }] }],
         generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }),
     });
     if (!r.ok) throw new Error(`Gemini: HTTP ${r.status}`);

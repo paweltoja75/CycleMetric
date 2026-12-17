@@ -16,8 +16,10 @@ const SEEN = 'cm_cowen_seen';
 const TTL = 30 * 60_000;
 const PENDING_DAYS = 14;
 
-export interface Section { sekcja?: string; co_wyjasnia?: string; sugestia?: string }
-export interface Idea { pomysl?: string; dane_darmowe?: string; priorytet?: string }
+/** Gdzie w aplikacji umieścić sugestię (bot wskazuje według docs/cowen/mapa-aplikacji.json). */
+export interface Place { gdzie?: string; laczy_z?: string; forma?: string }
+export interface Section extends Place { sekcja?: string; co_wyjasnia?: string; sugestia?: string }
+export interface Idea extends Place { pomysl?: string; dane_darmowe?: string; priorytet?: string }
 export interface Episode {
   id: string; title: string; date: string; url: string; thumb: string; note?: string;
   teza?: string; nastawienie?: string; horyzont?: string; streszczenie?: string;
@@ -137,12 +139,14 @@ export function markSeen(eps: Episode[]): void {
 }
 
 /** Wszystkie sugestie usprawnień z odcinków, pogrupowane po sekcji aplikacji. */
-export function suggestionsBySection(eps: Episode[]): Array<[string, Array<{ text: string; ep: Episode }>]> {
-  const by = new Map<string, Array<{ text: string; ep: Episode }>>();
-  const add = (k: string, text: string, ep: Episode) => { if (!text) return; if (!by.has(k)) by.set(k, []); by.get(k)!.push({ text, ep }); };
+export interface Sugg { text: string; ep: Episode; place?: Place }
+const placeOf = (x: Place): Place | undefined => (x.gdzie || x.laczy_z || x.forma ? { gdzie: x.gdzie, laczy_z: x.laczy_z, forma: x.forma } : undefined);
+export function suggestionsBySection(eps: Episode[]): Array<[string, Sugg[]]> {
+  const by = new Map<string, Sugg[]>();
+  const add = (k: string, text: string, ep: Episode, place?: Place) => { if (!text) return; if (!by.has(k)) by.set(k, []); by.get(k)!.push({ text, ep, place }); };
   for (const e of eps) {
-    for (const s of e.sekcje ?? []) add(s.sekcja || 'Inne', s.sugestia ?? '', e);
-    for (const p of e.pomysly ?? []) add('Nowe pomysły', (p.priorytet ? `[${p.priorytet}] ` : '') + (p.pomysl ?? '') + (p.dane_darmowe ? ` · dane: ${p.dane_darmowe}` : ''), e);
+    for (const s of e.sekcje ?? []) add(s.sekcja || 'Inne', s.sugestia ?? '', e, placeOf(s));
+    for (const p of e.pomysly ?? []) add('Nowe pomysły', (p.priorytet ? `[${p.priorytet}] ` : '') + (p.pomysl ?? '') + (p.dane_darmowe ? ` · dane: ${p.dane_darmowe}` : ''), e, placeOf(p));
   }
   return [...by.entries()].sort((a, b) => b[1].length - a[1].length);
 }
@@ -166,9 +170,13 @@ export function decide(key: string, d: Decision | null): void {
   try { localStorage.setItem(DEC, JSON.stringify(all)); } catch { /* pełna pamięć */ }
 }
 /** Link do gotowego zgłoszenia (issue) na GitHubie: wystarczy kliknąć „Create”. */
-export function issueUrl(section: string, text: string, ep: Episode): string {
+export function issueUrl(section: string, text: string, ep: Episode, place?: Place): string {
   const title = `[Sugestia Cowen] ${section}: ${text}`.slice(0, 120);
-  const body = [`**Sekcja:** ${section}`, `**Sugestia:** ${text}`, '', `**Z odcinka:** [${ep.title}](${ep.url}) (${ep.date})`,
+  const where = place
+    ? ['', place.gdzie ? `**Gdzie w aplikacji:** ${place.gdzie}` : '', place.laczy_z ? `**Łączy się z:** ${place.laczy_z}` : '', place.forma ? `**Forma:** ${place.forma}` : '',
+      '_Przy wdrożeniu sprawdź, czy to miejsce jest trafne. Jeśli lepiej pasuje gdzie indziej (obok podobnych danych), przenieś i scal._'].filter(Boolean)
+    : [];
+  const body = [`**Sekcja:** ${section}`, `**Sugestia:** ${text}`, ...where, '', `**Z odcinka:** [${ep.title}](${ep.url}) (${ep.date})`,
     ep.note ? `**Notatka i transkrypcja:** ${ep.note}` : '', ep.teza ? `**Teza odcinka:** ${ep.teza}` : '', '',
     '_Zaakceptowane w aplikacji CycleMetric (Wiadomości → Sugestie)._'].filter((x) => x !== null).join('\n');
   return `${ISSUES_NEW}?labels=sugestia-cowen&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;

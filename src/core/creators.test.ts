@@ -69,3 +69,23 @@ describe('kod autora', () => {
     expect(creatorMode()).toBe(false);
   });
 });
+
+describe('mapa aplikacji i miejsce sugestii', () => {
+  it('mapa → tekst do promptu', async () => {
+    const { appMapToText } = await import('./creators');
+    const t = appMapToText([{ sciezka: 'Analiza → Ryzyko', karty: [{ id: 'riskchart', nazwa: 'Wykres ryzyka', co_pokazuje: 'cena kolorem ryzyka' }] }]);
+    expect(t).toContain('Analiza → Ryzyko: Wykres ryzyka (cena kolorem ryzyka)');
+    expect(appMapToText({ sekcje: [{ sciezka: 'Start', karty: [{ nazwa: 'A', opis: 'b' }] }] })).toContain('Start: A (b)');
+    expect(appMapToText(null)).toBe('');
+  });
+  it('miejsce trafia do sugestii i zgłoszenia', async () => {
+    const { suggestionsBySection, issueUrl } = await import('./cowenFeed');
+    const ep = { id: 'x', title: 'T', date: '2026-12-17', url: 'u', thumb: '', sekcje: [{ sekcja: 'Ryzyko', sugestia: 'S', gdzie: 'Analiza → Ryzyko → Wykres ryzyka', forma: 'przełącznik w karcie', laczy_z: 'Ryzyko on-chain' }] };
+    const g = suggestionsBySection([ep]);
+    expect(g[0][1][0].place?.gdzie).toBe('Analiza → Ryzyko → Wykres ryzyka');
+    const u = decodeURIComponent(issueUrl('Ryzyko', 'S', ep, g[0][1][0].place));
+    expect(u).toContain('**Gdzie w aplikacji:** Analiza → Ryzyko → Wykres ryzyka');
+    expect(u).toContain('**Forma:** przełącznik w karcie');
+    expect(u).toContain('**Łączy się z:** Ryzyko on-chain');
+  });
+});

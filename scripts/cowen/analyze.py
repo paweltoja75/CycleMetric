@@ -76,11 +76,37 @@ cytaty i transkrypcja w oryginalnym języku filmu):
  "cytaty": [{"czas":"mm:ss","tekst":"dosłowny cytat EN"}],
  "co_nowego": ["rzeczy, których wcześniej raczej nie pokazywał / nowe narzędzia"],
  "kluczowe_punkty": ["5-10 najważniejszych rzeczy, które tłumaczy, każda 1-2 zdania"],
- "sekcje_aplikacji": [{"sekcja":"jedna z: Pulpit, Terminal/DCA, Chart Lab, Ryzyko, Nastroje, On-chain, Makro, Cykle, Kompas, Akademia, BRIEF, Surowce, Nowa sekcja","co_wyjasnia":"co z odcinka wyjaśnia lub uzupełnia tę sekcję","sugestia":"konkretne usprawnienie tej sekcji"}],
- "pomysly_dla_cyclemetric": [{"pomysl":"...","dane_darmowe":"skąd wziąć dane za darmo albo 'brak'","priorytet":"wysoki|sredni|niski"}],
+ "sekcje_aplikacji": [{"sekcja":"jedna z: Pulpit, Terminal/DCA, Chart Lab, Ryzyko, Nastroje, On-chain, Makro, Cykle, Kompas, Akademia, BRIEF, Surowce, Nowa sekcja","co_wyjasnia":"co z odcinka wyjaśnia lub uzupełnia tę sekcję","sugestia":"konkretne usprawnienie tej sekcji","gdzie":"DOKŁADNA ścieżka z MAPY APLIKACJI: zakładka → podzakładka → nazwa karty","laczy_z":"istniejąca karta/wskaźnik z mapy, który to wspiera, uzupełnia albo dubluje","forma":"rozbudowa istniejącej karty | przełącznik/opcja w karcie | nowa seria na istniejącym wykresie | scalenie lub średnia z istniejącym wskaźnikiem | nowa karta obok wskazanej | nowa sekcja (tylko gdy nic nie pasuje)"}],
+ "pomysly_dla_cyclemetric": [{"pomysl":"...","dane_darmowe":"skąd wziąć dane za darmo albo 'brak'","priorytet":"wysoki|sredni|niski","gdzie":"jak wyżej","laczy_z":"jak wyżej","forma":"jak wyżej"}],
  "transkrypcja": "PEŁNA dosłowna transkrypcja całego odcinka w oryginalnym języku, z znacznikiem [mm:ss] co ok. 30 s"
 }
-Opisuj tylko to, co faktycznie słychać i widać. Gdy czegoś nie da się odczytać, napisz 'nieczytelne'."""
+Opisuj tylko to, co faktycznie słychać i widać. Gdy czegoś nie da się odczytać, napisz 'nieczytelne'.
+Przy KAŻDEJ sugestii i pomyśle wskaż miejsce w aplikacji według MAPY APLIKACJI poniżej. Najpierw szukaj istniejącej
+karty, którą to wspiera lub dubluje, i proponuj rozbudowę, przełącznik, dodatkową serię albo scalenie (np. średnią)
+w tym samym miejscu lub tuż obok. Nową kartę lub sekcję proponuj tylko, gdy nic podobnego nie istnieje.
+Jeśli film NIE dotyczy rynków, inwestowania, ekonomii ani krypto, zwróć puste "sekcje_aplikacji" i "pomysly_dla_cyclemetric".
+{mapa}"""
+
+MAP_FILE = ROOT / "docs" / "cowen" / "mapa-aplikacji.json"
+
+
+def app_map_text(limit=9000):
+    """Zwięzła mapa zakładek i kart aplikacji (docs/cowen/mapa-aplikacji.json, generowana z układu aplikacji)."""
+    try:
+        raw = json.loads(MAP_FILE.read_text())
+    except Exception:
+        return "MAPA APLIKACJI: niedostępna, użyj nazw sekcji z listy powyżej."
+    secs = raw.get("sekcje", raw) if isinstance(raw, dict) else raw
+    lines = []
+    for sec in secs if isinstance(secs, list) else []:
+        cards = []
+        for k in sec.get("karty") or []:
+            n = k.get("nazwa") or k.get("id") or ""
+            d = k.get("co_pokazuje") or k.get("opis") or ""
+            cards.append(n + (f" ({d[:90]})" if d else ""))
+        lines.append(f"- {sec.get('sciezka', '?')}: " + "; ".join(cards))
+    txt = "MAPA APLIKACJI (zakładka → podzakładka: karty):\n" + "\n".join(lines)
+    return txt[:limit]
 
 
 def http(url, data=None, headers=None, timeout=900):
@@ -128,7 +154,7 @@ Output plain text only."""
 
 
 def gemini(video_url, key, models, prompt=None, as_json=True, kanal="Benjamin Cowen"):
-    prompt = prompt or PROMPT.replace("{kanal}", kanal)
+    prompt = prompt or PROMPT.replace("{kanal}", kanal).replace("{mapa}", app_map_text())
     cfg = {"temperature": 0.2 if as_json else 0.0, "maxOutputTokens": 65536}
     if as_json:
         cfg["responseMimeType"] = "application/json"
@@ -210,7 +236,7 @@ def to_md(v, d):
 {lst(d.get('kluczowe_punkty'), lambda x: f"- {x}")}
 
 ## Powiązanie z sekcjami aplikacji
-{lst(d.get('sekcje_aplikacji'), lambda x: f"- **{x.get('sekcja')}**: {x.get('co_wyjasnia','')} → sugestia: {x.get('sugestia','')}")}
+{lst(d.get('sekcje_aplikacji'), lambda x: f"- **{x.get('sekcja')}**: {x.get('co_wyjasnia','')} → sugestia: {x.get('sugestia','')}" + (f" · gdzie: {x.get('gdzie')}" if x.get('gdzie') else '') + (f" · łączy z: {x.get('laczy_z')}" if x.get('laczy_z') else '') + (f" · forma: {x.get('forma')}" if x.get('forma') else ''))}
 
 ## Pomysły dla CycleMetric
 {lst(d.get('pomysly_dla_cyclemetric'), lambda p: f"- [{p.get('priorytet')}] {p.get('pomysl')} · dane: {p.get('dane_darmowe')}")}
@@ -244,7 +270,8 @@ def write_feed(eps):
         v = d["_video"]
         for x in d.get("sekcje_aplikacji") or []:
             if x.get("sugestia"):
-                by.setdefault(x.get("sekcja") or "Inne", []).append(f"- {x['sugestia']} ([{v['published']}]({v['file']}))")
+                where = "".join(f" · {lab}: {x.get(k)}" for k, lab in (("gdzie", "gdzie"), ("laczy_z", "łączy z"), ("forma", "forma")) if x.get(k))
+                by.setdefault(x.get("sekcja") or "Inne", []).append(f"- {x['sugestia']}{where} ([{v['published']}]({v['file']}))")
         for x in d.get("pomysly_dla_cyclemetric") or []:
             by.setdefault("Pomysły ogólne", []).append(f"- [{x.get('priorytet','?')}] {x.get('pomysl','')} · dane: {x.get('dane_darmowe','?')} ([{v['published']}]({v['file']}))")
     (OUT / "SUGESTIE.md").write_text("# Sugestie usprawnień CycleMetric z odcinków twórców\n\nGenerowane automatycznie.\n\n" +
