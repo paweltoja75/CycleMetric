@@ -55,8 +55,6 @@ import { mountRiskDca } from './risk/riskDcaView';
 import { mountMidterm } from './cycles/midtermView';
 import { mountCowenButton } from './cowen/cowenInbox';
 import { mountCapitulation } from './sentiment/capitView';
-import { mountSocial } from './sentiment/socialView';
-import { mountFedCycles } from './cycles/fedCycleView';
 import { initMorningOpen, mountMorning } from './start/morningView';
 import { mountDvol, mountExpiries } from './risk/optionsView';
 import { mountAltRisk, mountAltSeason } from './risk/altView';
@@ -117,8 +115,6 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   riskdca: mountRiskDca,
   midterm: mountMidterm,
   capit: mountCapitulation,
-  social: mountSocial,
-  fedcycles: mountFedCycles,
   morning: mountMorning,
   dvol: mountDvol,
   expiries: mountExpiries,

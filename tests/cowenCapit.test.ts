@@ -100,3 +100,15 @@ describe('ryzyko społeczne', () => {
     expect(m).toEqual([[Date.UTC(2022, 5, 1), 20], [Date.UTC(2023, 5, 1), 30]]);
   });
 });
+
+import { bottomWatch, topWatch } from '../src/math/compass';
+describe('sygnały tłumu w obserwacji dna i szczytu', () => {
+  it('apatia i świeża kapitulacja liczą się do dna, euforia do szczytu', () => {
+    const b = bottomWatch({ now: Date.UTC(2026, 5, 1), social: 0.05, capitAgo: 20 });
+    expect(b.items.find((x) => x.label.startsWith('Apatia'))!.ok).toBe(true);
+    expect(b.items.find((x) => x.label.startsWith('Była kapitulacja'))!.ok).toBe(true);
+    expect(bottomWatch({ now: Date.UTC(2026, 5, 1), capitAgo: 200 }).items.find((x) => x.label.startsWith('Była kapitulacja'))!.ok).toBe(false);
+    expect(topWatch({ now: Date.UTC(2026, 5, 1), social: 0.9 }).items.find((x) => x.label.startsWith('Euforia uwagi'))!.ok).toBe(true);
+    expect(bottomWatch({ now: Date.UTC(2026, 5, 1) }).items.find((x) => x.label.startsWith('Apatia'))!.ok).toBeNull();
+  });
+});

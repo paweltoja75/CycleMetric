@@ -1494,3 +1494,13 @@ Replay: przyszłe świece są ukryte. ▶ odtwarza, ⏭ dodaje jedną świecę.|
 Koniec historii: to już dzisiejsza świeca.|End of history: this is today's candle.
 Za mało świec na Replay|Not enough candles for Replay
 Nowości: Rano w 30 s, Replay, opcje i altcoiny|New: Morning in 30 s, Replay, options and altcoins
+Kapitulacje i dryf|Capitulations and drift
+szczegóły|details
+Wyświetlenia|Views
+Od cyklu Fed|From Fed cycle
+Od pierwszej obniżki|From first cut
+Od pierwszej podwyżki|From first hike
+Apatia tłumu (ryzyko społeczne poniżej 0,10)|Crowd apathy (social risk below 0.10)
+Była kapitulacja z dużym wolumenem (ostatnie 8 tyg.)|High-volume capitulation in the last 8 weeks
+Euforia uwagi tłumu (ryzyko społeczne powyżej 0,8)|Crowd attention euphoria (social risk above 0.8)
+Bez nowych sekcji: nowe dane wpięte w to, co już było.|No new sections: new data is built into what was already there.

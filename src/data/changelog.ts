@@ -9,10 +9,11 @@ export const CHANGELOG: Release[] = [
     date: '17.12.2026',
     title: 'Kapitulacje, apatia i cykle Fed (sugestie z odcinka Cowena)',
     items: [
-      'Sentyment → Świece kapitulacyjne: spadkowe świece z wolumenem ≥ 2σ w całej historii BTC, co cena robiła po 1–4 tygodniach, mediana dołka i wykres dryfu po ostatniej kapitulacji. Dzienne i tygodniowe.',
-      'Sentyment → Ryzyko społeczne i apatia: wskaźnik 0–1 z Wikipedii (Bitcoin, Cryptocurrency) i obrotu Binance, próg apatii 0,10.',
-      'Macro → Cykle BTC → BTC od początku cyklu Fed: trajektorie ceny od pierwszej obniżki albo podwyżki stóp na jednym wykresie i tabela zmian po 30–365 dniach.',
-      'Macro → Płynność → Czego rynek oczekuje od Fed: szacunek obniżek i podwyżek z rentowności bonów 3M, 6M, 1Y i 2Y.',
+      'Bez nowych sekcji: nowe dane wpięte w to, co już było.',
+      'Kompas → Obserwacja: dwa nowe warunki dna („Apatia tłumu” i „Była kapitulacja z dużym wolumenem”) i jeden szczytu („Euforia uwagi tłumu”). Liczą się też w skrótach na Starcie. Pod listą zwinięte szczegóły „Kapitulacje i dryf”: co cena robiła 1–4 tygodnie po świecach z wolumenem ≥ 2σ.',
+      'Sentyment → Zainteresowanie publiczne: przełącznik „Ryzyko społeczne” (0–1 z Wikipedii i obrotu Binance, apatia poniżej 0,10).',
+      'Macro → Cykle BTC → Porównywarka: nowy przycisk „Od cyklu Fed”, czyli BTC od pierwszej obniżki albo podwyżki stóp na tym samym wykresie.',
+      'Macro → Płynność → Stopy procentowe: rozwijane „Czego rynek oczekuje od Fed” (szacunek obniżek z bonów 3M–2Y).',
     ],
   },
   {

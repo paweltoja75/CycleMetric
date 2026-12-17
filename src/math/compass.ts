@@ -183,6 +183,10 @@ export interface WatchInput {
   lowToTop?: [number, number] | null;
   streak50w?: number | null;
   streakBmsb?: number | null;
+  /** dni od ostatniej świecy kapitulacyjnej (wolumen ≥ 2σ) */
+  capitAgo?: number | null;
+  /** ryzyko społeczne 0–1 (Wikipedia + obrót) */
+  social?: number | null;
 }
 
 const yes = (c: boolean | null | undefined): boolean | null => (c == null ? null : c);
@@ -200,6 +204,8 @@ export function bottomWatch(i: WatchInput): { items: CheckItem[]; confirm: Check
     { label: 'MVRV Z poniżej 0 (cena pod realizowaną)', ok: i.mvrvZ == null ? null : i.mvrvZ < 0, detail: `MVRV Z ${n2(i.mvrvZ)}${i.realized && i.price ? ` · cena realizowana ${Math.round(i.realized).toLocaleString('pl-PL')} USD` : ''}` },
     { label: 'NUPL poniżej 0 (więcej monet na stracie)', ok: i.nupl == null ? null : i.nupl < 0, detail: `NUPL ${n2(i.nupl, 3)} · przybliżenie „podaż w stracie > w zysku”` },
     { label: 'Skrajny strach (F&G poniżej 25)', ok: i.fng == null ? null : i.fng < 25, detail: `F&G ${i.fng == null ? '—' : Math.round(i.fng)}` },
+    { label: 'Apatia tłumu (ryzyko społeczne poniżej 0,10)', ok: i.social == null ? null : i.social < 0.1, detail: `teraz ${n2(i.social)} · Wikipedia i obrót, dna cykli wypadały przy niskiej uwadze` },
+    { label: 'Była kapitulacja z dużym wolumenem (ostatnie 8 tyg.)', ok: i.capitAgo == null ? null : i.capitAgo <= 56, detail: i.capitAgo == null ? 'brak danych' : `ostatnia ${i.capitAgo} dni temu · potem zwykle 2–4 tyg. słabości, zanim przyjdzie dno` },
     {
       label: 'W historycznym oknie dna od szczytu',
       ok: i.daysFromTop == null || !i.bottomWindow ? null : i.daysFromTop >= i.bottomWindow[0] - 30 && i.daysFromTop <= i.bottomWindow[1] + 30,
@@ -233,6 +239,7 @@ export function topWatch(i: WatchInput): { items: CheckItem[]; confirm: CheckIte
     { label: 'MVRV Z powyżej 5', ok: i.mvrvZ == null ? null : i.mvrvZ > 5, detail: `MVRV Z ${n2(i.mvrvZ)} · szczyty kolejnych cykli były coraz niższe` },
     { label: 'NUPL powyżej 0,6 (wiara/euforia)', ok: i.nupl == null ? null : i.nupl > 0.6, detail: `NUPL ${n2(i.nupl, 3)}` },
     { label: 'Skrajna chciwość (F&G powyżej 80)', ok: i.fng == null ? null : i.fng > 80, detail: `F&G ${i.fng == null ? '—' : Math.round(i.fng)}` },
+    { label: 'Euforia uwagi tłumu (ryzyko społeczne powyżej 0,8)', ok: i.social == null ? null : i.social > 0.8, detail: `teraz ${n2(i.social)}` },
     {
       label: 'Czas od dna jak w poprzednich cyklach',
       ok: i.daysFromLow == null || !i.lowToTop ? null : i.daysFromLow >= i.lowToTop[0] - 60,
