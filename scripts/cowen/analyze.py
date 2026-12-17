@@ -1,0 +1,222 @@
+#!/usr/bin/env python3
+"""Cowen Watcher: znajduje nowe odcinki Benjamina Cowena na YouTube i każe
+Gemini obejrzeć je (obraz + dźwięk). Zapisuje notatkę .md, surowy JSON
+i odświeża zbiorcze pliki w docs/cowen/.
+
+Użycie:
+  python scripts/cowen/analyze.py                # nowe odcinki z RSS kanału
+  python scripts/cowen/analyze.py --video ID     # jeden konkretny odcinek
+Zmienne: GEMINI_API_KEY (wymagana), GEMINI_MODEL, COWEN_MAX (ile na raz, dom. 2)
+"""
+import argparse, json, os, re, sys, time, urllib.request, urllib.error
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "docs" / "cowen"
+EP_DIR = OUT / "odcinki"
+STATE = OUT / "stan.json"
+HANDLE = "benjaminjcowen"
+UA = {"User-Agent": "Mozilla/5.0 (CycleMetric cowen-watcher)"}
+MODELS = [m for m in [os.environ.get("GEMINI_MODEL")] if m] + [
+    "gemini-2.5-pro", "gemini-2.5-flash"]
+
+PROMPT = """Jesteś analitykiem pracującym dla aplikacji CycleMetric (cykle Bitcoina,
+ryzyko, makro). Obejrzyj CAŁY film (obraz i dźwięk) Benjamina Cowena.
+Zwróć WYŁĄCZNIE JSON zgodny z tym schematem (teksty opisowe po polsku,
+cytaty i transkrypcja w oryginale po angielsku):
+{
+ "streszczenie": "5-8 zdań: teza odcinka i wniosek",
+ "teza_glowna": "1 zdanie",
+ "nastawienie": "byczy|niedzwiedzi|neutralny|mieszany",
+ "horyzont": "np. tygodnie / miesiące / cykl",
+ "os_czasu": [{"czas":"mm:ss","co_mowi":"...","co_widac":"dokładny opis ekranu: jaki wykres, symbol/para, interwał, zakres dat, wskaźniki i ich ustawienia, linie/strefy które rysuje lub zaznacza, liczby widoczne na osi","wniosek":"..."}],
+ "wykresy": [{"nazwa":"...","zrodlo":"TradingView / ITC app / FRED / inne","symbol":"...","interwal":"...","wskazniki":["..."],"co_pokazuje":"...","czas":"mm:ss"}],
+ "wskazniki": [{"nazwa":"np. 20W SMA, Bull Market Support Band, risk metric","definicja":"jak liczony, jeśli powiedział lub widać","odczyt_teraz":"wartość/strefa w odcinku","interpretacja":"co z tego wynika wg Cowena","nowy":true}],
+ "poziomy_cenowe": [{"aktywo":"BTC","poziom":"np. 74000","rola":"wsparcie/opór/cel/realized price..."}],
+ "daty_i_analogie": ["np. porównanie do 2014/2018/2022, miesiące roku, cykl midterm"],
+ "makro": ["stopy, płynność, DXY, akcje, bezrobocie... co mówi"],
+ "warunki_scenariusze": [{"jesli":"...","to":"...","prawdopodobienstwo":"jeśli podał"}],
+ "cytaty": [{"czas":"mm:ss","tekst":"dosłowny cytat EN"}],
+ "co_nowego": ["rzeczy, których wcześniej raczej nie pokazywał / nowe narzędzia"],
+ "pomysly_dla_cyclemetric": [{"pomysl":"...","dane_darmowe":"skąd wziąć dane za darmo albo 'brak'","priorytet":"wysoki|sredni|niski"}],
+ "transkrypcja": "PEŁNA dosłowna transkrypcja całego odcinka po angielsku, z znacznikiem [mm:ss] co ok. 30 s"
+}
+Opisuj tylko to, co faktycznie słychać i widać. Gdy czegoś nie da się odczytać, napisz 'nieczytelne'."""
+
+
+def http(url, data=None, headers=None, timeout=600):
+    req = urllib.request.Request(url, data=data, headers={**UA, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def channel_id():
+    env = os.environ.get("COWEN_CHANNEL_ID")
+    if env:
+        return env
+    html = http(f"https://www.youtube.com/@{HANDLE}", timeout=60).decode("utf-8", "ignore")
+    m = re.search(r'"(?:channelId|externalId)":"(UC[\w-]{22})"', html)
+    if not m:
+        sys.exit("Nie znalazłem channelId kanału")
+    return m.group(1)
+
+
+def feed(cid):
+    ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
+          "media": "http://search.yahoo.com/mrss/"}
+    root = ET.fromstring(http(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}", timeout=60))
+    out = []
+    for e in root.findall("a:entry", ns):
+        link = e.find("a:link", ns).get("href")
+        out.append({"id": e.find("yt:videoId", ns).text, "title": e.find("a:title", ns).text,
+                    "published": e.find("a:published", ns).text[:10], "url": link,
+                    "short": "/shorts/" in link})
+    return out
+
+
+def gemini(video_url, key):
+    body = {"contents": [{"parts": [{"file_data": {"file_uri": video_url}}, {"text": PROMPT}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2,
+                                 "maxOutputTokens": 65536}}
+    last = None
+    for model in MODELS:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        for attempt in range(3):
+            try:
+                raw = http(url, json.dumps(body).encode(), {"Content-Type": "application/json",
+                                                            "x-goog-api-key": key})
+                res = json.loads(raw)
+                text = "".join(p.get("text", "") for p in res["candidates"][0]["content"]["parts"])
+                data = json.loads(text)
+                data["_model"] = model
+                return data
+            except urllib.error.HTTPError as e:
+                last = f"{model}: HTTP {e.code} {e.read()[:300]!r}"
+                if e.code in (429, 500, 503):
+                    time.sleep(30 * (attempt + 1)); continue
+                break  # 400/403/404 -> następny model
+            except (KeyError, ValueError, IndexError) as e:
+                last = f"{model}: zła odpowiedź {e}"; break
+    raise RuntimeError(last)
+
+
+def lst(items, fmt):
+    return "\n".join(fmt(i) for i in items or []) or "_brak_"
+
+
+def to_md(v, d):
+    tl = lst(d.get("os_czasu"), lambda t: f"| {t.get('czas','')} | {t.get('co_mowi','')} | {t.get('co_widac','')} | {t.get('wniosek','')} |")
+    return f"""# {v['title']}
+
+- Data: {v['published']} · [YouTube]({v['url']}) · model: {d.get('_model')}
+- Nastawienie: **{d.get('nastawienie','?')}** · horyzont: {d.get('horyzont','?')}
+- Teza: {d.get('teza_glowna','')}
+
+## Streszczenie
+{d.get('streszczenie','')}
+
+## Oś czasu (co mówi i co widać)
+| Czas | Co mówi | Co widać na ekranie | Wniosek |
+|---|---|---|---|
+{tl}
+
+## Wykresy
+{lst(d.get('wykresy'), lambda w: f"- **{w.get('nazwa')}** ({w.get('zrodlo','')}, {w.get('symbol','')}, {w.get('interwal','')}) [{w.get('czas','')}]: {w.get('co_pokazuje','')} · wskaźniki: {', '.join(w.get('wskazniki') or [])}")}
+
+## Wskaźniki
+{lst(d.get('wskazniki'), lambda w: f"- **{w.get('nazwa')}**{' 🆕' if w.get('nowy') else ''}: {w.get('definicja','')} · teraz: {w.get('odczyt_teraz','')} · {w.get('interpretacja','')}")}
+
+## Poziomy cenowe
+{lst(d.get('poziomy_cenowe'), lambda p: f"- {p.get('aktywo')} {p.get('poziom')}: {p.get('rola')}")}
+
+## Analogie i daty
+{lst(d.get('daty_i_analogie'), lambda x: f"- {x}")}
+
+## Makro
+{lst(d.get('makro'), lambda x: f"- {x}")}
+
+## Scenariusze
+{lst(d.get('warunki_scenariusze'), lambda s: f"- Jeśli {s.get('jesli')} → {s.get('to')} {('(' + s['prawdopodobienstwo'] + ')') if s.get('prawdopodobienstwo') else ''}")}
+
+## Co nowego
+{lst(d.get('co_nowego'), lambda x: f"- {x}")}
+
+## Pomysły dla CycleMetric
+{lst(d.get('pomysly_dla_cyclemetric'), lambda p: f"- [{p.get('priorytet')}] {p.get('pomysl')} · dane: {p.get('dane_darmowe')}")}
+
+## Cytaty
+{lst(d.get('cytaty'), lambda c: f"- [{c.get('czas')}] “{c.get('tekst')}”")}
+
+## Transkrypcja (EN, dosłowna)
+{d.get('transkrypcja','')}
+"""
+
+
+def rebuild_aggregates():
+    eps = []
+    for f in sorted(EP_DIR.glob("*.json")):
+        d = json.loads(f.read_text())
+        eps.append(d)
+    eps.sort(key=lambda d: d["_video"]["published"], reverse=True)
+    ind, charts = {}, {}
+    for d in eps:
+        v = d["_video"]
+        for w in d.get("wskazniki") or []:
+            k = (w.get("nazwa") or "?").strip()
+            e = ind.setdefault(k.lower(), {"nazwa": k, "ile": 0, "ostatnio": v["published"], "odczyt": w.get("odczyt_teraz", ""), "def": w.get("definicja", ""), "odc": []})
+            e["ile"] += 1; e["odc"].append(f"[{v['published']}]({v['file']})")
+        for w in d.get("wykresy") or []:
+            k = (w.get("nazwa") or "?").strip()
+            charts.setdefault(k.lower(), {"nazwa": k, "ile": 0})["ile"] += 1
+    rows = "\n".join(f"| {e['nazwa']} | {e['ile']} | {e['ostatnio']} | {e['odczyt']} | {e['def']} | {', '.join(e['odc'][:5])} |"
+                     for e in sorted(ind.values(), key=lambda e: -e["ile"]))
+    (OUT / "WSKAZNIKI.md").write_text("# Wskaźniki używane przez Cowena\n\nGenerowane automatycznie z odcinków.\n\n| Wskaźnik | Ile razy | Ostatnio | Ostatni odczyt | Definicja | Odcinki |\n|---|---|---|---|---|---|\n" + rows + "\n\n## Wykresy\n" +
+                                  "\n".join(f"- {c['nazwa']} ({c['ile']}×)" for c in sorted(charts.values(), key=lambda c: -c["ile"])) + "\n")
+    lines = []
+    for d in eps:
+        v = d["_video"]
+        lines.append(f"## {v['published']} · [{v['title']}]({v['file']})\n- {d.get('nastawienie','?')}: {d.get('teza_glowna','')}\n" +
+                     "".join(f"- 💡 {p.get('pomysl')}\n" for p in (d.get('pomysly_dla_cyclemetric') or []) if p.get('priorytet') == 'wysoki'))
+    (OUT / "README.md").write_text("# Odcinki Benjamina Cowena (automatyczne notatki)\n\n"
+        "Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odcinki/`, "
+        "zbiór wskaźników w [WSKAZNIKI.md](WSKAZNIKI.md), surowe dane w `odcinki/*.json`.\n\n" + "\n".join(lines))
+
+
+def process(v, key):
+    d = gemini(v["url"].replace("/shorts/", "/watch?v="), key)
+    name = f"{v['published']}_{v['id']}"
+    v = {**v, "file": f"odcinki/{name}.md"}
+    d["_video"] = v
+    (EP_DIR / f"{name}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1))
+    (EP_DIR / f"{name}.md").write_text(to_md(v, d))
+    print("OK", name, v["title"])
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--video"); ap.add_argument("--title", default="")
+    ap.add_argument("--date", default=time.strftime("%Y-%m-%d"))
+    a = ap.parse_args()
+    key = os.environ.get("GEMINI_API_KEY") or sys.exit("Brak GEMINI_API_KEY")
+    EP_DIR.mkdir(parents=True, exist_ok=True)
+    state = json.loads(STATE.read_text()) if STATE.exists() else {"zrobione": [], "bledy": {}}
+    if a.video:
+        todo = [{"id": a.video, "title": a.title or a.video, "published": a.date,
+                 "url": f"https://www.youtube.com/watch?v={a.video}", "short": False}]
+    else:
+        todo = [v for v in feed(channel_id()) if not v["short"] and v["id"] not in state["zrobione"]]
+        todo = sorted(todo, key=lambda v: v["published"])[: int(os.environ.get("COWEN_MAX", "2"))]
+    for v in todo:
+        try:
+            process(v, key)
+            state["zrobione"].append(v["id"]); state["bledy"].pop(v["id"], None)
+        except Exception as e:  # np. "Members first" - film jeszcze niepubliczny, spróbujemy jutro
+            state["bledy"][v["id"]] = f"{time.strftime('%Y-%m-%d')}: {e}"[:400]
+            print("BŁĄD", v["id"], e, file=sys.stderr)
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1))
+    rebuild_aggregates()
+
+
+if __name__ == "__main__":
+    main()
