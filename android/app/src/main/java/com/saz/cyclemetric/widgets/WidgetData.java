@@ -107,7 +107,7 @@ public final class WidgetData {
 
     /** Odświeża wszystkie widgety aplikacji. */
     static void updateAll(Context c) {
-        Class<?>[] all = {PulseWidget.class, CompassWidget.class, DcaWidget.class, MacroWidget.class};
+        Class<?>[] all = {PulseWidget.class, CompassWidget.class, DcaWidget.class, MacroWidget.class, MorningWidget.class};
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         for (Class<?> cls : all) {
             int[] ids = m.getAppWidgetIds(new ComponentName(c, cls));

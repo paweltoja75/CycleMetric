@@ -4,6 +4,8 @@
 
 ## Zrobione
 
+- 17.12.2026: „Rano w 30 s” (karta na Starcie, czytanie na głos natywnym syntezatorem Androida, widget otwierający skrót), Replay świeca po świecy w Chart Lab (z ćwiczebną pozycją), opcje z Deribit (DVOL na tle zmienności zrealizowanej, wygasania z put/call i max pain), sezon altów i panel ryzyka 50 altcoinów (CoinGecko + Binance). Moduły: `src/math/morning.ts`, `src/math/barReplay.ts`, `src/core/deribit.ts`, `src/math/vol.ts`, `src/math/altseason.ts`, `src/core/altData.ts`.
+
 - 16.12.2026: model ryzyka w stylu Cowena (ln ceny do SMA 374 dni × dni od genezy^0,395, normalizacja bez przemalowania, historia od 07.2010 z CoinDesk), wybór modelu i wygładzania, wykres ryzyka (cena kolorowana ryzykiem + linia), ceny dla poziomów ryzyka.
 - 16.12.2026: lista aktywów Startu (BTC.D, ETH.D, USDT.D, TOTAL, TOTAL3, SPX, Nasdaq, Brent i pary krypto), zawsze BTC/USD na starcie, przycisk LOG (zapamiętany), nakładka poprzednich cykli w Chart Lab, zainteresowanie z Wikipedii od 2015, raport miesięczny, Hash Ribbons (mempool.space), podaż stablecoinów i SSR (DefiLlama), pasek alertów nad Startem.
 - Grudzień 2026, druga runda: powiadomienia (makro, dzień DCA, zmiana strefy ryzyka, przegrzana dźwignia), Dynamic DCA w rejestrze, BRIEF z tagami, archiwum i dziennikiem tez, Scenariusze, tryb prywatności, cykle cywilizacyjne w Mapie cykli (z listą odrzuconych), Memo dnia, panele Ryzyko 0–1 i MVRV w Chart Lab, Centrum stanu danych, zegar koniunktury USA (Sahm, wnioski, krzywa), kolejność dołków złoto → akcje → BTC, mapa cieplna ryzyka i zwrotów, quizy w Akademii.
@@ -72,7 +74,6 @@ Zrobione:
 - Surowce i energia (ropa, gaz, uran, metale, złoto, proporcje) – `src/math/commodities.ts`, Makro → Surowce.
 
 Następne kandydaty (darmowe dane):
-- Altcoin Season Index i „Does it bleed” (świece Binance top 50).
 - Cykl prezydencki i reżimy polityczne (SP500 + daty kadencji).
 - EIA: zapasy ropy i gazu, Cushing (darmowy klucz EIA).
 - Wieloryby Hyperliquid (publiczne API).

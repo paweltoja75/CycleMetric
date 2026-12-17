@@ -3,14 +3,12 @@
  * najbliższe wydarzenia makro), a widget sam co 30 min dociąga cenę i Fear & Greed z sieci.
  * W przeglądarce (bez Androida) nic się nie dzieje.
  */
-import { Capacitor, registerPlugin } from '@capacitor/core';
+import { Capacitor } from '@capacitor/core';
 import type { LiveModel } from '../../core/liveModel';
 import { allEvents } from '../macro/events';
 
-interface CmWidgetsPlugin {
-  update(o: { json: string }): Promise<void>;
-}
-const CmWidgets = registerPlugin<CmWidgetsPlugin>('CmWidgets');
+import { CmWidgets } from '../../core/native';
+import { currentMorning } from '../start/morningView';
 
 const DAY = 86_400_000;
 const HALVING_4 = Date.UTC(2024, 3, 20);
@@ -63,6 +61,7 @@ export function widgetSnapshot(m: LiveModel, now = Date.now()): Record<string, u
     sma200: m.sma200,
     dca: { band, usd: band > 0 ? band * base : band < 0 ? -band * sellUsd : 0, pct: sellPct },
     events,
+    morning: (() => { try { return currentMorning(now); } catch { return []; } })(),
   };
 }
 
