@@ -115,6 +115,10 @@ html,body{overscroll-behavior-y:contain}
 /* Wiadomości: odcinki Benjamina Cowena */
 #cwSeg{grid-template-columns:1fr 1fr}
 .cw{margin:10px 0;padding:12px}
+.cw-f{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.cw-f button{min-height:44px;padding:0 12px;border:1px solid var(--b);border-radius:99px;color:var(--t2);font-size:13px;font-weight:600}
+.cw-f button.on{background:var(--ps);color:var(--p);border-color:var(--p)}
+.cw-f .n{color:var(--t3);font-weight:500}.cw-f button.on .n{color:var(--p)}
 .cw-th{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:var(--d)}
 .cw-th img{width:100%;height:100%;object-fit:cover;display:block}
 .cw-play{position:absolute;inset:0;margin:auto;width:56px;height:40px;border-radius:12px;background:rgba(220,0,0,.88);color:#fff;display:grid;place-items:center;font-size:18px}
