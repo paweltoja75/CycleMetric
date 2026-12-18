@@ -36,7 +36,7 @@ export const SHELL_KEYS = [
 ];
 
 /** Moduły, które żyją poza tą mapą: karty Startu, arkusze i moduły zagnieżdżone w innych. */
-export const OUTSIDE = ['update', 'alerts', 'morning', 'fng-gauge', 'quick', 'today', 'next-event', 'datacenter', 'backup', 'longcycles'];
+export const OUTSIDE = ['update', 'alerts', 'morning', 'fng-gauge', 'quick', 'today', 'next-event', 'datacenter', 'backup', 'longcycles', 'capit', 'holdadd', 'snowchart'];
 
 export const LAYOUT: Tab[] = [
   { page: 'analiza', id: 'kompas', label: 'Kompas', subs: [
@@ -63,7 +63,7 @@ export const LAYOUT: Tab[] = [
     ] },
     { id: 'sentyment', label: 'Sentyment', blocks: [
       { sw: 'rk-mood', title: 'Nastroje', items: [
-        ['Strach i chciwość', 'fng'], ['Uwaga i apatia', ['social', 'interest']], ['Ulica', 'street'], ['Kapitulacje', 'capit'],
+        ['Strach i chciwość', 'fng'], ['Uwaga i apatia', 'interest'], ['Ulica', 'street'],
       ] },
       { sw: 'rk-deriv', title: 'Dźwignia i opcje', items: [['Dźwignia', 'leverage'], ['Zmienność DVOL', 'dvol'], ['Wygasania', 'expiries']] },
     ] },
@@ -93,7 +93,7 @@ export const LAYOUT: Tab[] = [
     { id: 'btc', label: 'Cykle BTC', blocks: [
       { sw: 'cy-btc', title: 'Cykle BTC', items: [
         ['Porównywarka', 'cycles'], ['Obsunięcie', 'drawdown'], ['Rytm Loukasa', 'loukas'],
-        ['Cykl Fed', 'fedcycles'], ['Midterm i sezon', ['midterm', 'midtermmonths', 'season']],
+        ['Midterm i sezon', ['midterm', 'midtermmonths', 'season']],
       ] },
     ] },
     { id: 'mapa', label: 'Mapa cykli', blocks: ['waves', 'mapa'] },

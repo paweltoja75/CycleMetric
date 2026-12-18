@@ -48,7 +48,7 @@
         {
           "id": "watch",
           "nazwa": "Obserwacja dna i szczytu",
-          "co_pokazuje": "Lista warunków dna i szczytu (procedura Cowena) z potwierdzeniem."
+          "co_pokazuje": "Lista warunków dna i szczytu (procedura Cowena, apatia i euforia tłumu, kapitulacje) z potwierdzeniem; pod listą zwinięte „Kapitulacje i dryf”."
         }
       ]
     },
@@ -144,24 +144,14 @@
           "co_pokazuje": "Historia Fear & Greed na tle ceny."
         },
         {
-          "id": "social",
-          "nazwa": "Ryzyko społeczne i apatia",
-          "co_pokazuje": "Wskaźnik 0–1 z Wikipedii i obrotu Binance: tłum (wysokie) albo apatia (niskie)."
-        },
-        {
           "id": "interest",
           "nazwa": "Zainteresowanie publiczne",
-          "co_pokazuje": "Odsłony Wikipedii „Bitcoin” od 2015 jako miara zainteresowania."
+          "co_pokazuje": "Odsłony Wikipedii „Bitcoin” od 2015; przełącznik „Ryzyko społeczne” (0–1, apatia < 0,10) z Wikipedii i obrotu Binance."
         },
         {
           "id": "street",
           "nazwa": "Nastrój ulicy",
           "co_pokazuje": "Wskaźniki zainteresowania detalu (aplikacje, wyszukiwania) zebrane w jedną skalę."
-        },
-        {
-          "id": "capit",
-          "nazwa": "Świece kapitulacyjne i dryf",
-          "co_pokazuje": "Spadkowe świece z wolumenem ≥ 2σ i co cena robiła po nich (dryf do dołka)."
         }
       ]
     },
@@ -331,7 +321,7 @@
         {
           "id": "cycles",
           "nazwa": "Porównywarka cykli BTC",
-          "co_pokazuje": "Nałożone cykle BTC od dołka lub szczytu."
+          "co_pokazuje": "Nałożone cykle BTC od dołka, szczytu albo od początku cyklu Fed (pierwsza obniżka/podwyżka)."
         },
         {
           "id": "drawdown",
@@ -342,11 +332,6 @@
           "id": "loukas",
           "nazwa": "Rytm Loukasa",
           "co_pokazuje": "Cykle dzienny, tygodniowy i 4-letni z oknami dołków."
-        },
-        {
-          "id": "fedcycles",
-          "nazwa": "BTC od początku cyklu Fed",
-          "co_pokazuje": "Trajektorie ceny BTC od pierwszej obniżki lub podwyżki stóp."
         },
         {
           "id": "midterm",
