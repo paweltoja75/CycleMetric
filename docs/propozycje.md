@@ -41,6 +41,8 @@ cykle mają własną zakładkę Cykle (z obsunięciem i midterm z Kompasu), Rapo
 - Cykle czasowe w stylu Loukasa: dzienny, tygodniowy i 4-letni, okna dołków ±10%, translacja, cykle nieudane (szkic z DRAFT, teraz liczony z danych).
 - Usunięte przykładowe liczby z ekranów (Google Trends, „sentyment rynku”, mapa likwidacji, stałe kursy par na Starcie).
 
+Pomysły z 18.12.2026 (obligacje, syntezy, twórcy): `docs/pomysly-2026-12-18.md`.
+
 ## Najważniejsze (następne wydanie)
 1. **Powiadomienia** (Capacitor Local Notifications): przed CPI/FOMC, zmiana strefy ryzyka, cena przy linii, dzień DCA.
 2. **Rejestr DCA powiązany z Dynamic DCA**: przypomnienie o zakupie i podpowiedź kwoty z mnożnika.
