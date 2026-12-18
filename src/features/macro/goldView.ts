@@ -52,6 +52,45 @@ export function deflate(s: Point[], cpi: Point[]): Point[] {
   return out;
 }
 
+/** Siła nabywcza dolara (indeks, start = 100): odwrotność CPI. Sugestie #72, #89. */
+export function dollarPower(cpi: Point[]): Point[] {
+  if (!cpi.length) return [];
+  const c0 = cpi[0][1];
+  return cpi.map(([t, v]) => [t, (c0 / v) * 100] as Point);
+}
+
+/** Ile siły nabywczej stracił dolar od daty `from` (ułamek, 0,97 = −97%). */
+export function dollarLoss(cpi: Point[], from: number): number | null {
+  const a = cpi.find((p) => p[0] >= from), b = cpi[cpi.length - 1];
+  return a && b ? 1 - a[1] / b[1] : null;
+}
+
+/** Zmienność roczna z dziennych zmian logarytmicznych z ostatnich `n` notowań. */
+export function realizedVol(s: Point[], n = 30): number | null {
+  if (s.length < n + 1) return null;
+  const r: number[] = [];
+  for (let i = s.length - n; i < s.length; i++) r.push(Math.log(s[i][1] / s[i - 1][1]));
+  const m = r.reduce((a, b) => a + b, 0) / r.length;
+  return Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / (r.length - 1)) * Math.sqrt(252);
+}
+
+/** Sugestia #85 (McGlone): zmienność złota względem zmienności S&P 500. Powyżej 2 = rzadkie przesilenie płynności. */
+function volRatioHtml(spx: Point[]): string {
+  const gv = realizedVol(gold.filter((p) => new Date(p[0]).getUTCDay() % 6 !== 0)), sv = realizedVol(spx);
+  if (gv == null || sv == null || !sv) return '';
+  const r = gv / sv;
+  return `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>Zmienność złota / S&amp;P 500 (30 sesji)<br><span class="sm">złoto ${fx(gv * 100, 0)}% · S&amp;P ${fx(sv * 100, 0)}% rocznie. ${r >= 2 ? '<b>Złoto ponad 2× bardziej zmienne niż akcje: rzadki sygnał przesilenia płynności (McGlone).</b>' : r >= 1.3 ? 'Złoto wyraźnie nerwowsze niż akcje: ucieczka do bezpieczeństwa się rozpędza.' : 'Bez sygnału przesilenia.'}</span></span><b>${fx(r, 2)}×</b></div>`;
+}
+
+function powerHtml(): string {
+  const D = getData();
+  const cpi = D.macro?.CPIAUCNS?.pts ?? [];
+  const a = dollarLoss(cpi, Date.UTC(1913, 0, 1)), b = dollarLoss(cpi, Date.UTC(2009, 0, 1));
+  if (a == null) return '';
+  const btc09 = D.closes.find((p) => p[0] >= Date.UTC(2011, 0, 1));
+  return `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>Siła nabywcza dolara (CPI)<br><span class="sm">od 1913 (powstanie Fed): <b>−${fx(a * 100, 1)}%</b> · od 2009 (blok genezy): <b>−${fx((b ?? 0) * 100, 0)}%</b>${btc09 ? `. 1 USD włożony w BTC na początku 2011 r. to dziś ok. ${fx((D.price ?? D.closes.at(-1)![1]) / btc09[1], 0)} USD.` : ''}</span></span><b>${fx((1 - a) * 100, 1)} ¢</b></div>`;
+}
+
 function rows(): Row[] {
   const D = getData();
   const btc = D.closes;
@@ -64,11 +103,13 @@ function rows(): Row[] {
       { id: 'ndxr', name: 'Nasdaq realnie', color: '#38bdf8', unit: 'pkt', dec: 0, series: deflate(ndx, cpi) },
       { id: 'spxr', name: 'S&P 500 realnie', color: '#a78bfa', unit: 'pkt', dec: 0, series: deflate(spx, cpi) },
       { id: 'xaur', name: 'Złoto realnie', color: '#facc15', unit: 'USD', dec: 0, series: deflate(gold, cpi) },
+      { id: 'usdp', name: 'Siła nabywcza dolara', color: '#94a3b8', unit: 'pkt', dec: 1, series: dollarPower(cpi) },
     ];
   }
   if (base === 'stocks') return [
     { id: 'btcspx', name: 'BTC / S&P 500', color: '#f59e0b', unit: '×', dec: 2, series: ratioSeries(btc, spx, 4) },
     { id: 'btcndx', name: 'BTC / Nasdaq', color: '#38bdf8', unit: '×', dec: 2, series: ratioSeries(btc, ndx, 4) },
+    { id: 'btcdji', name: 'BTC / Dow Jones', color: '#22c55e', unit: '×', dec: 2, series: ratioSeries(btc, D.macro?.DJIA?.pts ?? [], 4) },
     { id: 'xauspx', name: 'Złoto / S&P 500', color: '#facc15', unit: '×', dec: 3, series: ratioSeries(gold, spx, 4) },
   ];
   return [
@@ -122,7 +163,7 @@ export function mountGold(el: HTMLElement): void {
       const color = v == null ? 'var(--t2)' : v >= 0 ? 'var(--ok,#22c55e)' : 'var(--er,#ef4444)';
       return `<div style="padding:8px 0;border-top:1px solid var(--d)"><div class="row"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${r.color};margin-right:6px"></i>${esc(r.name)}</span><span><b>${last ? fx(last[1], r.dec) + ' ' + r.unit : '—'}</b> <span class="sm" style="color:${color}">${v == null ? '—' : sgn(v, 1, '%')}</span></span></div>
       <div style="position:relative;height:8px;background:var(--d);border-radius:4px;margin-top:6px"><div style="position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--t2)"></div><div style="position:absolute;top:0;bottom:0;${v != null && v < 0 ? `right:50%` : `left:50%`};width:${w}%;background:${color};border-radius:4px"></div></div></div>`;
-    }).join('');
+    }).join('') + (base === 'real' ? powerHtml() : '') + volRatioHtml(getData().macro?.SP500?.pts ?? []);
     const from = Date.now() - win * DAY;
     const lines: LineSeries[] = R.filter((r) => r.id !== 'xau' && r.series.length)
       .map((r) => ({ name: r.name, color: r.color, axis: 'R' as const, pts: norm(r.series, from), fmt: (v: number) => fx(v, 1) }))

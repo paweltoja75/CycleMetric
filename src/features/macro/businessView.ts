@@ -1,7 +1,8 @@
 import { getData } from '../../core/store';
 import { loadPair } from '../../core/pairData';
 import { assetTurn, claimsSignal, clockTrail, curveState, PHASES, sahmSeries, type ClockPoint, type Phase } from '../../math/businessCycle';
-import type { Point } from '../../math/stats';
+import { valueAt, yoy, type Point } from '../../math/stats';
+import { realEstatePhase, yearNow } from '../../math/cycleWaves';
 import { dateUtc, esc, fx, live, navAttr, sgn } from '../ui';
 
 /**
@@ -50,6 +51,36 @@ export function housingSignal(h: Point[]): { now: number; yoy: number; fromPeak:
   return { now: last[1], yoy: (last[1] / prev[1] - 1) * 100, fromPeak: (last[1] / peak[1] - 1) * 100, peakYear: new Date(peak[0]).getUTCFullYear() };
 }
 
+/** Ceny domów Case-Shiller po inflacji (CPI) i odległość od szczytu realnego (sugestia #83, Pizzino: realny szczyt 2022). */
+export function realHomePrices(cs: Point[], cpi: Point[]): { series: Point[]; fromPeak: number; peakYear: number; nominalFromPeak: number } | null {
+  if (cs.length < 24 || !cpi.length) return null;
+  const lastCpi = cpi[cpi.length - 1][1];
+  const series: Point[] = [];
+  for (const [t, v] of cs) { const c = valueAt(cpi, t); if (c) series.push([t, (v * lastCpi) / c]); }
+  if (!series.length) return null;
+  const peak = series.reduce((m, p) => (p[1] > m[1] ? p : m), series[0]);
+  const nPeak = Math.max(...cs.map((p) => p[1]));
+  return { series, fromPeak: (series[series.length - 1][1] / peak[1] - 1) * 100, peakYear: new Date(peak[0]).getUTCFullYear(), nominalFromPeak: (cs[cs.length - 1][1] / nPeak - 1) * 100 };
+}
+
+/** Presja w łańcuchu cen (sugestie #123, #131): PPI (ceny producentów) r/r minus bazowa PCE r/r. PPI wyprzedza ceny konsumenta. */
+export function ppiPressure(ppi: Point[], pce: Point[]): { ppi: number; pce: number; gap: number; at: number } | null {
+  const a = yoy(ppi), b = yoy(pce);
+  const la = a[a.length - 1], lb = b[b.length - 1];
+  if (!la || !lb) return null;
+  return { ppi: la[1], pce: lb[1], gap: la[1] - lb[1], at: Math.min(la[0], lb[0]) };
+}
+
+function housingRows(M: Record<string, { pts: Point[] } | undefined>): string {
+  const h = housingSignal(M.HOUST?.pts ?? []);
+  const rh = realHomePrices(M.CSUSHPINSA?.pts ?? [], M.CPIAUCSL?.pts ?? []);
+  const ph = realEstatePhase(yearNow());
+  let out = h ? row('Rozpoczęte budowy (cykl nieruchomości)', `${Math.round(h.now)} tys.`, `r/r ${sgn(h.yoy, 0, '%')}, ${sgn(h.fromPeak, 0, '%')} od szczytu z ${h.peakYear}. Spadek o ponad 20% od szczytu poprzedzał recesje 2001, 2008 i 2020. ${h.fromPeak <= -20 ? '<b>Teraz ponad 20% pod szczytem.</b>' : ''}`, { page: 'analiza', feat: 'waves' }) : '';
+  if (rh) out += row('Ceny domów po inflacji (Case-Shiller)', sgn(rh.fromPeak, 0, '%'), `od realnego szczytu z ${rh.peakYear}; nominalnie ${sgn(rh.nominalFromPeak, 0, '%')} od szczytu. Gdy ceny rosną tylko nominalnie, a realnie spadają, rynek jest słabszy, niż wygląda (Pizzino: realny szczyt w 2022).`);
+  out += row('Cykl 18-letni: faza ' + ph.n + ' z 7', esc(ph.name), `${esc(ph.text)} Rok ${fx(ph.year, 1)} cyklu od dołka 2011. Następna faza: ${esc(ph.nextName)} za ok. ${fx(Math.max(0, ph.nextIn), 1)} roku. Model Harrisona i Pizzino, przybliżenie, nie data.`, { page: 'analiza', feat: 'waves' });
+  return out;
+}
+
 export function mountBusinessClock(el: HTMLElement): void {
   live(el, () => {
     const M = getData().macro ?? {};
@@ -74,7 +105,8 @@ export function mountBusinessClock(el: HTMLElement): void {
     ${row('Reguła Sahm', sh == null ? '—' : fx(sh, 2) + ' pp', 'Próg 0,50 pp. Od 1970 r. przekroczenie prawie zawsze oznaczało recesję. W 2024 r. dała pierwszy fałszywy alarm.', { page: 'analiza', an: 'macro', mc: 1 })}
     ${row('Wnioski o zasiłek (4 tyg.)', cl ? Math.round(cl.avg4 / 1000) + ' tys.' : '—', cl ? `${sgn(cl.vsLow, 0, '%')} nad dołkiem z roku, trend ${cl.trend === 'up' ? 'rosnący' : cl.trend === 'down' ? 'malejący' : 'płaski'}. Ostrzeżenie powyżej +20%.` : 'brak danych')}
     ${row('Krzywa 10Y–2Y', cs ? sgn(cs.now, 2, ' pp') : '—', cs ? (cs.phase === 'inverted' ? 'Odwrócona. Klasyczny sygnał wyprzedzający.' : cs.phase === 'steepening' ? `Wróciła nad zero po odwróceniu (ostatnio pod kreską ${dateUtc(cs.lastInverted!)}). Recesje zwykle zaczynały się w tej fazie.` : 'Normalna, bez niedawnego odwrócenia.') + ` Dni odwrócenia w 2 latach: ${cs.invertedDays}. Cała krzywa i ryzyko recesji: Krzywa rentowności.` : 'brak danych', { page: 'analiza', feat: 'curve' })}
-    ${(() => { const h = housingSignal(M.HOUST?.pts ?? []); return h ? row('Rozpoczęte budowy (cykl nieruchomości)', `${Math.round(h.now)} tys.`, `r/r ${sgn(h.yoy, 0, '%')}, ${sgn(h.fromPeak, 0, '%')} od szczytu z ${h.peakYear}. Spadek o ponad 20% od szczytu poprzedzał recesje 2001, 2008 i 2020. ${h.fromPeak <= -20 ? '<b>Teraz ponad 20% pod szczytem.</b>' : ''}`, { page: 'analiza', feat: 'waves' }) : ''; })()}
+    ${(() => { const p = ppiPressure(M.PPIFIS?.pts ?? [], M.PCEPILFE?.pts ?? []); return p ? row('Presja cen: PPI a bazowa PCE', sgn(p.gap, 1, ' pp'), `PPI r/r ${sgn(p.ppi, 1, '%')}, bazowa PCE r/r ${sgn(p.pce, 1, '%')} (${dateUtc(p.at)}). PPI wyprzedza ceny w sklepach: ${p.gap > 1 ? 'producenci drożeją szybciej, inflacja może wrócić.' : p.gap < -1 ? 'producenci tanieją, inflacja powinna dalej słabnąć (McGlone: ujemne PPI = deflacja).' : 'bez dużej różnicy.'}`) : ''; })()}
+    ${housingRows(M)}
     <details><summary class="sm">Skąd ten zegar</summary><p class="sm">To uproszczony „zegar inwestycyjny”: cztery fazy z kierunku wzrostu i inflacji. Wzrost liczymy z rynku pracy i produkcji przemysłowej, bo publikują się często (co tydzień i co miesiąc), a PKB jest kwartalny i późny. Podpis „najlepiej w tej fazie” pochodzi z „Investment Clock” Merrill Lynch (USA 1973–2004); podobnie reżimy opisuje 42 Macro. Reguła Sahm to metoda ekonomistki Claudii Sahm. To opis stanu, nie prognoza.</p></details></div>`;
   });
 }

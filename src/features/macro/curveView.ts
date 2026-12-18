@@ -41,6 +41,23 @@ const legend = (lines: Line[]): string => `<div class="sm" style="display:flex;f
 const row = (name: string, val: string, sub: string, sp = ''): string =>
   `<div class="row" style="min-height:50px;border-top:1px solid var(--d);gap:8px"><span style="flex:1">${esc(name)}<br><span class="sm">${sub}</span></span><span style="text-align:right;white-space:nowrap">${sp}<b>${val}</b></span></div>`;
 
+/**
+ * Krzywe głównych gospodarek (sugestia #127): spread 10Y minus stopa 3M w USA, Niemczech (strefa euro)
+ * i Wielkiej Brytanii, miesięcznie (dane OECD przez FRED). Jednoczesne odwrócenie w kilku krajach
+ * było silniejszym sygnałem globalnego spowolnienia niż odwrócenie w jednym.
+ */
+export function worldSpreads(get: (id: string) => Point[] | undefined): Array<{ name: string; now: number | null; at: number | null; invMonths: number }> {
+  const one = (name: string, l: string, sh: string) => {
+    const a = get(l) ?? [], b = new Map((get(sh) ?? []).map(([t, v]) => [t, v]));
+    const s = a.filter(([t]) => b.has(t)).map(([t, v]) => [t, v - b.get(t)!] as Point);
+    const lastP = s[s.length - 1];
+    let inv = 0;
+    for (const [, v] of s.slice(-24)) if (v < 0) inv++;
+    return { name, now: lastP ? lastP[1] : null, at: lastP ? lastP[0] : null, invMonths: inv };
+  };
+  return [one('Niemcy (Bundy)', 'IRLTLT01DEM156N', 'IR3TIB01DEM156N'), one('Wielka Brytania (gilty)', 'IRLTLT01GBM156N', 'IR3TIB01GBM156N')];
+}
+
 let pickDays = 0; // 0 = brak wybranej daty z suwaka
 
 export function mountCurve(el: HTMLElement): void {
@@ -90,6 +107,12 @@ export function mountCurve(el: HTMLElement): void {
     el.querySelector<HTMLElement>('[data-yc-rows]')!.innerHTML =
       row('10Y–3M (miara NY Fed)', inv ? fp(inv.now) : '—', invTxt, spark(s3, 730, '#a78bfa')) +
       row('10Y–2Y', s2.length ? fp(s2[s2.length - 1][1]) : '—', 'Najczęściej cytowana miara krzywej. Szczegóły w zegarze koniunktury.', spark(s2, 730, '#38bdf8')) +
+      (() => {
+        const w = worldSpreads(get).filter((x) => x.now != null);
+        if (!w.length) return '';
+        const invNow = w.filter((x) => x.now! < 0).length + (inv?.inverted ? 1 : 0);
+        return row('Krzywe na świecie: 10Y minus 3M', `${invNow}/${w.length + 1} odwr.`, w.map((x) => `${esc(x.name)} ${fp(x.now!)} (odwrócona ${x.invMonths} z 24 mies., ${dateUtc(x.at!)})`).join(' · ') + '. ' + (invNow >= 2 ? 'Kilka gospodarek naraz z odwróconą krzywą: sygnał globalnego spowolnienia.' : 'Odwrócenie nie jest zsynchronizowane między krajami.'));
+      })() +
       `<div style="border-top:1px solid var(--d);padding:8px 0"><div class="row"><span>Recesja w ciągu 12 mies. (model NY Fed)</span><b>${p == null ? '—' : Math.round(p * 100) + '%'}</b></div>
       <div style="height:6px;background:var(--d);border-radius:3px;margin:6px 0"><div style="height:6px;width:${(p ?? 0) * 100}%;background:${riskColor(Math.min(1, (p ?? 0) / 0.6))};border-radius:3px"></div></div>
       <div class="sm">Powyżej ok. 30% model w przeszłości wyprzedzał każdą recesję od lat 60., ale w 2022–24 dał fałszywy alarm (rekordowe odwrócenie bez recesji).</div></div>`;

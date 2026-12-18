@@ -78,6 +78,22 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'PCOPPUSDM', name: 'Miedź', unit: 'USD/t', freq: 'M', since: '1990-01-01' },
   { id: 'PNICKUSDM', name: 'Nikiel', unit: 'USD/t', freq: 'M', since: '1990-01-01' },
   { id: 'PALUMUSDM', name: 'Aluminium', unit: 'USD/t', freq: 'M', since: '1990-01-01' },
+  { id: 'DHOILNYH', name: 'Olej opałowy / diesel (NY Harbor)', unit: 'USD/gal', freq: 'D', since: '2005-01-01' },
+  // sugestie z odcinków 18.12.2026 (#84, #118, #126, #127, #142, #143, #144, #72, #83)
+  { id: 'NCBEILQ027S', name: 'Wartość akcji spółek USA (Z.1)', unit: 'mln USD', freq: 'Q', since: '1970-01-01' },
+  { id: 'GDP', name: 'PKB USA nominalny', unit: 'mld USD rocznie', freq: 'Q', since: '1970-01-01' },
+  { id: 'FDEFX', name: 'Wydatki obronne USA', unit: 'mld USD rocznie', freq: 'Q', since: '1970-01-01' },
+  { id: 'EPUTRADE', name: 'Niepewność polityki handlowej (cła)', unit: 'pkt', freq: 'M', since: '1985-01-01' },
+  { id: 'FEDTARMDLR', name: 'Stopa neutralna wg FOMC (długi okres)', unit: '%', freq: 'Q', since: '2012-01-01' },
+  { id: 'ECBDFR', name: 'Stopa depozytowa EBC', unit: '%', freq: 'D', since: '2015-01-01' },
+  { id: 'TREAST', name: 'Obligacje USA w portfelu Fed (SOMA)', unit: 'mln USD', freq: 'W', since: '2003-01-01' },
+  { id: 'DEXCHUS', name: 'Kurs CNY za 1 USD', unit: 'CNY', freq: 'D', since: '2015-01-01' },
+  { id: 'IRLTLT01DEM156N', name: 'Rentowność 10Y Niemcy', unit: '%', freq: 'M', since: '2000-01-01' },
+  { id: 'IR3TIB01DEM156N', name: 'Stopa 3M strefa euro', unit: '%', freq: 'M', since: '2000-01-01' },
+  { id: 'IRLTLT01GBM156N', name: 'Rentowność 10Y Wielka Brytania', unit: '%', freq: 'M', since: '2000-01-01' },
+  { id: 'IR3TIB01GBM156N', name: 'Stopa 3M Wielka Brytania', unit: '%', freq: 'M', since: '2000-01-01' },
+  { id: 'CSUSHPINSA', name: 'Ceny domów Case-Shiller', unit: 'indeks', freq: 'M', since: '1987-01-01' },
+  { id: 'CPIAUCNS', name: 'CPI od 1913 (bez korekty sezonowej)', unit: 'indeks', freq: 'M', since: '1913-01-01' },
 ];
 
 export interface SeriesData {

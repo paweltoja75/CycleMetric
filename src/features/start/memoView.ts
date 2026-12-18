@@ -1,5 +1,7 @@
 import { summaryNow } from '../risk/summaryNow';
 import { Capacitor } from '@capacitor/core';
+import { mriNow } from '../risk/mriNow';
+import { stressRows } from '../../math/macroStress';
 import { getData } from '../../core/store';
 import { cachedInterest, interestScore } from '../../core/interestData';
 import { bottomWatch, liquidityRisk, tideBoat, topWatch } from '../../math/compass';
@@ -101,7 +103,7 @@ function memoLines(): { head: string; cls: string; rows: Array<[string, string, 
   const zone = (r: number) => (r < 0.2 ? 'głęboka akumulacja' : r < 0.4 ? 'akumulacja' : r < 0.6 ? 'neutralnie' : r < 0.8 ? 'podwyższone' : 'wysokie');
   const rows: Array<[string, string, Record<string, unknown>]> = [
     ['Cena', `${Math.round(cur.price).toLocaleString('pl-PL')} USD${p7 ? `, 7 dni ${sgn((cur.price / p7 - 1) * 100, 1, '%')}` : ''}${ath ? `, ${sgn((cur.price / ath - 1) * 100, 0, '%')} od ATH` : ''}.`, { page: 'analiza', an: 'chart' }],
-    ['Łódka', cur.risk == null ? 'Brak ryzyka ceny.' : `Ryzyko ceny ${fx(cur.risk, 2)} (${zone(cur.risk)})${cur.sum == null ? '' : `, łączne ${fx(cur.sum, 2)}`}${cur.z == null ? '' : `, MVRV Z ${fx(cur.z, 2)}`}.`, { page: 'analiza', an: 'kompas' }],
+    ['Łódka', cur.risk == null ? 'Brak ryzyka ceny.' : `Ryzyko ceny ${fx(cur.risk, 2)} (${zone(cur.risk)})${cur.sum == null ? '' : `, łączne ${fx(cur.sum, 2)}`}${cur.z == null ? '' : `, MVRV Z ${fx(cur.z, 2)}`}${(() => { const m = mriNow(); return m ? `, Mean Reversion decyl ${m.decile}/10` : ''; })()}.`, { page: 'analiza', an: 'kompas' }],
     ['Przypływ', cur.liq == null ? 'Czekam na dane FRED.' : `Ryzyko płynności ${fx(cur.liq, 2)}${w.liquidity3mAgo != null ? `, 3 mies. temu ${fx(w.liquidity3mAgo, 2)}` : ''}: ${cur.liq < 0.45 ? 'warunki sprzyjają' : cur.liq > 0.6 ? 'warunki ciasne' : 'warunki mieszane'}.${(() => { const m = liqMover(); return m ? ' ' + m : ''; })()}`, { page: 'analiza', an: 'kompas' }],
     ['Cykl', w.daysFromTop == null ? '—' : `Dzień ${w.daysFromTop} od szczytu cyklu${w.bottomWindow ? `, dna poprzednich cykli w dniach ${w.bottomWindow[0]}–${w.bottomWindow[1]}` : ''}. Lista dna: ${b.met}/${b.known}, szczytu: ${t.met}/${t.known}.`, { page: 'analiza', an: 'kompas' }],
     ['Obligacje', (bondSentence((id) => D.macro?.[id]?.pts) ?? 'Czekam na dane FRED.') + (() => {
@@ -109,6 +111,11 @@ function memoLines(): { head: string; cls: string; rows: Array<[string, string, 
       if (!M.UNRATE?.pts?.length || !M.CPIAUCSL?.pts?.length) return '';
       const ph = clockTrail(M.UNRATE.pts, M.ICSA?.pts ?? [], M.CPIAUCSL.pts, 0, Date.now(), M.INDPRO?.pts ?? []).at(-1)?.phase;
       return ph ? ` Zegar koniunktury: ${PHASES[ph].name.toLowerCase()} (najlepiej: ${PHASES[ph].best.split(';')[0]}).` : '';
+    })() + (() => {
+      const st = stressRows((id) => D.macro?.[id]?.pts);
+      if (st.total == null) return '';
+      const top = st.rows.filter((r) => r.score != null).sort((x, y) => y.score! - x.score!)[0];
+      return ` Stres makro ${fx(st.total, 2)}${top ? ` (najwyżej: ${top.d.name.split(' (')[0].toLowerCase()})` : ''}.`;
     })(), { page: 'analiza', feat: 'curve' }],
     ['Nastroje', `${cur.fng == null ? 'F&G —' : `Fear & Greed ${cur.fng}`}${is ? `, zainteresowanie (Wikipedia) ${is.score}/100` : ''}.`, { page: 'analiza', an: 'risk', rk: 1 }],
     ['Makro 7 dni', ev.length ? ev.map((e) => `${e.short} ${new Date(e.t).toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric' })}`).join(', ') + '.' : 'Brak ważnych publikacji w tym tygodniu.', { page: 'analiza', an: 'macro', mc: 1 }],

@@ -1767,3 +1767,49 @@ Adres plików|File address
 Token tylko do odczytu (opcjonalnie, dla prywatnego źródła)|Read-only token (optional, for a private source)
 Zapisz i pobierz|Save and fetch
 Token zostaje tylko w tym telefonie i nie trafia do kopii zapasowej.|The token stays on this phone only and is not included in backups.
+# sugestie z odcinków 18.12.2026 (część 3)
+Hegemonia i waluta rezerwowa|Hegemony and reserve currency
+Mean Reversion|Mean Reversion
+Mean Reversion Index w dolnym decylu (Q10)|Mean Reversion Index in the bottom decile (Q10)
+Mean Reversion Index w górnym decylu (Q90)|Mean Reversion Index in the top decile (Q90)
+Fed względem neutralnej|Fed vs neutral rate
+EBC względem neutralnej|ECB vs neutral rate
+Obligacje a BTC i złoto (12 mies.)|Bonds vs BTC and gold (12 mo.)
+Krzywe na świecie: 10Y minus 3M|Curves worldwide: 10Y minus 3M
+Fed jako właściciel długu USA (SOMA)|Fed as holder of US debt (SOMA)
+Wschód vs dolar (juan, jen)|East vs dollar (yuan, yen)
+Presja cen: PPI a bazowa PCE|Price pressure: PPI vs core PCE
+Ceny domów po inflacji (Case-Shiller)|Home prices after inflation (Case-Shiller)
+Surowce przemysłowe (miedź + ropa)|Industrial commodities (copper + oil)
+Zmienność złota / S&P 500 (30 sesji)|Gold / S&P 500 volatility (30 sessions)
+Siła nabywcza dolara (CPI)|Dollar purchasing power (CPI)
+Siła nabywcza dolara|Dollar purchasing power
+Dominacja stablecoinów vs BTC|Stablecoin dominance vs BTC
+Odsetki od długu USA / wydatki obronne|US debt interest / defense spending
+Wycena akcji USA do PKB (wskaźnik Buffetta)|US stock valuation to GDP (Buffett indicator)
+Stopa Fed ponad neutralną (FOMC)|Fed rate above neutral (FOMC)
+Niepewność handlowa (cła, wojny handlowe)|Trade uncertainty (tariffs, trade wars)
+Diesel / olej opałowy|Diesel / heating oil
+Kawa: 5 USD dziennie|Coffee: 5 USD a day
+Student: 10 USD tygodniowo|Student: 10 USD a week
+20 USD tygodniowo|20 USD a week
+jeden cykl (4 lata)|one cycle (4 years)
+Bezpieczne przechowywanie: lista kontrolna|Safe storage: checklist
+Drabina: bitcoin a bank|The ladder: bitcoin vs the bank
+Pieniądz, waluta i stock-to-flow|Money, currency and stock-to-flow
+Dno bessy to proces, nie punkt|A bear-market bottom is a process, not a point
+Pieniądz to nie waluta|Money is not currency
+Wielka rewersja do średniej|The great reversion to the mean
+Trzy transakcje pokoleniowe|Three generational trades
+Liczy się, ile zatrzymasz|What counts is what you keep
+Gospodarka maszyn płaci stablecoinami|The machine economy pays in stablecoins
+Bitcoin jako drabina|Bitcoin as a ladder
+Po podatku Belki (19%) przy sprzedaży dziś|After 19% capital gains tax if sold today
+Odbicie|Recovery
+Ekspansja|Expansion
+Spowolnienie w połowie cyklu|Mid-cycle slowdown
+Boom|Boom
+Klątwa zwycięzcy|Winner's curse
+Krach|Crash
+Kac i dołek|Hangover and trough
+Pokaż w aplikacji|Show in app

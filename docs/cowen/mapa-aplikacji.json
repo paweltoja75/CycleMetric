@@ -48,7 +48,7 @@
         {
           "id": "watch",
           "nazwa": "Obserwacja dna i szczytu",
-          "co_pokazuje": "Lista warunków dna i szczytu (procedura Cowena, apatia i euforia tłumu, kapitulacje, dni pod ceną realizowaną na tle 2015/2018/2022) z potwierdzeniem; pod listą zwinięte „Kapitulacje i dryf”."
+          "co_pokazuje": "Lista warunków dna i szczytu (procedura Cowena, Mean Reversion Index w skrajnym decylu, True Market Mean, apatia i euforia tłumu, kapitulacje, dni pod ceną realizowaną na tle 2015/2018/2022) z potwierdzeniem; pod listą zwinięte „Kapitulacje i dryf”."
         }
       ]
     },
@@ -59,12 +59,12 @@
         {
           "id": "academy",
           "nazwa": "Akademia",
-          "co_pokazuje": "Poziom 0 dla początkujących (Bitcoin od zera) i 5 poziomów metody Cowena z quizami."
+          "co_pokazuje": "Poziom 0 dla początkujących (Bitcoin od zera, drabina, lista kontrolna bezpiecznego przechowywania) i 5 poziomów metody Cowena z quizami, w tym pieniądz i stock-to-flow."
         },
         {
           "id": "know",
           "nazwa": "Wnioski z ITC 2026",
-          "co_pokazuje": "Notatki z wystąpień konferencji ITC 2026 z odnośnikiem do miejsca w aplikacji."
+          "co_pokazuje": "Notatki z wystąpień ITC 2026 (Check, Yusko, McGlone, Pizzino, Wolff, Turner, Hipper, Cowen) z przyciskiem do miejsca w aplikacji."
         }
       ]
     },
@@ -94,7 +94,7 @@
         {
           "id": "riskdca",
           "nazwa": "DCA ważone ryzykiem",
-          "co_pokazuje": "Symulacja zakupów ważonych ryzykiem na tle zwykłego DCA."
+          "co_pokazuje": "Symulacja zakupów ważonych ryzykiem na tle zwykłego DCA; małe kwoty na start („Kawa: 5 USD dziennie”, student) przez jeden cykl."
         }
       ]
     },
@@ -105,7 +105,7 @@
         {
           "id": "riskchart",
           "nazwa": "Wykres ryzyka",
-          "co_pokazuje": "Cena kolorowana ryzykiem i linia ryzyka; wybór modelu i wygładzania."
+          "co_pokazuje": "Cena kolorowana ryzykiem i linia ryzyka; wybór modelu i wygładzania; seria Mean Reversion Index (9 kotwic ceny, decyle Q10/Q90)."
         },
         {
           "id": "sumhist",
@@ -198,7 +198,7 @@
         {
           "id": "costbasis",
           "nazwa": "Koszt nabycia holderów",
-          "co_pokazuje": "Koszt STH/LTH (James Check) i cena względem niego."
+          "co_pokazuje": "Koszt STH/LTH, cena realizowana i True Market Mean (James Check) oraz cena względem nich."
         },
         {
           "id": "hashribbons",
@@ -208,7 +208,7 @@
         {
           "id": "stables",
           "nazwa": "Podaż stablecoinów",
-          "co_pokazuje": "Podaż stablecoinów i SSR."
+          "co_pokazuje": "Podaż stablecoinów, SSR i dominacja stablecoinów względem BTC (przybliżenie USDT.D) z poziomem unieważnienia."
         },
         {
           "id": "etf",
@@ -238,7 +238,7 @@
         {
           "id": "liquidity",
           "nazwa": "Płynność netto Fed",
-          "co_pokazuje": "Bilans Fed − TGA − RRP, płynność globalna (Fed + EBC + BoJ, metoda Howella), składowe (M2, DXY, rentowności) i płynność a cena BTC."
+          "co_pokazuje": "Bilans Fed − TGA − RRP, płynność globalna (Fed + EBC + BoJ, metoda Howella), udział Fed w długu USA (SOMA), składowe (M2, juan i jen, DXY, rentowności) i płynność a cena BTC."
         }
       ]
     },
@@ -249,17 +249,17 @@
         {
           "id": "rates",
           "nazwa": "Stopy i spready",
-          "co_pokazuje": "Fed, 2Y, 10Y, realna 10Y (TIPS), premia terminowa, inflacja oczekiwana, różnica 2Y−Fed, czego rynek oczekuje od Fed (bony 3M–2Y), spready HY i CCC."
+          "co_pokazuje": "Fed, 2Y, 10Y, realna 10Y (TIPS), premia terminowa, inflacja oczekiwana, różnica 2Y−Fed, Fed i EBC względem stopy neutralnej, obligacje a zwrot BTC i złota, czego rynek oczekuje od Fed (bony 3M–2Y), spready HY i CCC."
         },
         {
           "id": "curve",
           "nazwa": "Krzywa rentowności USA",
-          "co_pokazuje": "Cała krzywa 1M–30Y dziś na tle roku i 3 lat temu (suwak czasu), reżim krzywej (bull/bear steepener/flattener), licznik odwrócenia 10Y–3M, prawdopodobieństwo recesji z modelu NY Fed."
+          "co_pokazuje": "Cała krzywa 1M–30Y dziś na tle roku i 3 lat temu (suwak czasu), reżim krzywej (bull/bear steepener/flattener), licznik odwrócenia 10Y–3M, krzywe Niemiec i Wielkiej Brytanii, prawdopodobieństwo recesji z modelu NY Fed."
         },
         {
           "id": "stress",
           "nazwa": "Stres finansowy i recesja",
-          "co_pokazuje": "Indeksy stresu, spready, Sahm, krzywa, kredyt, nastroje, odsetki od długu USA / podatki i wzrost długu federalnego."
+          "co_pokazuje": "Indeksy stresu, spready, Sahm, krzywa, kredyt, nastroje, odsetki od długu USA / podatki i / wydatki obronne, wzrost długu, wskaźnik Buffetta, Fed ponad neutralną, niepewność handlowa (cła)."
         }
       ]
     },
@@ -274,7 +274,7 @@
         {
           "id": "business",
           "nazwa": "Zegar koniunktury USA",
-          "co_pokazuje": "Reguła Sahm, wnioski o zasiłek, produkcja przemysłowa, krzywa 10Y–2Y, rozpoczęte budowy (cykl nieruchomości), faza koniunktury i co w niej historycznie działało."
+          "co_pokazuje": "Reguła Sahm, wnioski o zasiłek, produkcja przemysłowa, krzywa 10Y–2Y, presja cen PPI a PCE, rozpoczęte budowy, ceny domów po inflacji, faza 18-letniego cyklu nieruchomości (7 faz), faza koniunktury i co w niej historycznie działało."
         }
       ]
     },
@@ -290,12 +290,12 @@
         {
           "id": "gold",
           "nazwa": "Siła względem złota i akcji",
-          "co_pokazuje": "BTC, Nasdaq i S&P 500 w uncjach złota; przełączniki „W akcjach” (BTC/S&P 500, BTC/Nasdaq) i „Po inflacji” (ceny realne wg CPI)."
+          "co_pokazuje": "BTC, Nasdaq i S&P 500 w uncjach złota; przełączniki „W akcjach” (BTC/S&P 500, BTC/Nasdaq, BTC/Dow Jones, złoto/S&P 500) i „Po inflacji” (ceny realne wg CPI, siła nabywcza dolara od 1913); zmienność złota do akcji."
         },
         {
           "id": "commodities",
           "nazwa": "Surowce i energia",
-          "co_pokazuje": "Ropa, miedź, złoto/srebro i proporcje cyklu surowców; miedź/złoto jako „uczciwa” rentowność 10Y (Gundlach)."
+          "co_pokazuje": "Ropa, diesel, gaz, metale i złoto z ryzykiem 0–1; destrukcja popytu (miedź + ropa vs inflacja oczekiwana), kaskada BTC → miedź → ropa → akcje; proporcje cyklu; miedź/złoto jako „uczciwa” rentowność 10Y (Gundlach)."
         },
         {
           "id": "bottomorder",
@@ -361,7 +361,7 @@
         {
           "id": "waves",
           "nazwa": "Fale cykli",
-          "co_pokazuje": "Cykle w grupach (Bitcoin, polityczne, koniunkturalne z cyklem płynności Howella, długie i światowe, Benner A/B/C), średnia tylko w grupie, faza i opis każdego cyklu."
+          "co_pokazuje": "Cykle w grupach (Bitcoin, polityczne, koniunkturalne z cyklem płynności Howella i 18-letnim cyklem nieruchomości, długie i światowe z hegemonią i walutą rezerwową, Benner A/B/C), średnia tylko w grupie, faza i opis każdego cyklu."
         },
         {
           "id": "mapa",
@@ -418,7 +418,7 @@
         {
           "id": "snow",
           "nazwa": "Kula Śnieżna",
-          "co_pokazuje": "Wartość portfela, wynik i cel nominalny."
+          "co_pokazuje": "Wartość portfela, wynik (także po podatku Belki 19%) i cel nominalny."
         },
         {
           "id": "helpcard",

@@ -16,6 +16,30 @@ interface Lesson {
   task: string;
   now?: () => string | null;
   nav?: Record<string, unknown>;
+  /** dodatkowa treść (np. lista kontrolna) */
+  extra?: () => string;
+}
+
+/**
+ * Lista kontrolna bezpieczeństwa (sugestie #80, #96: Rob Wolff, ITC 2026). Stan zapisany tylko w telefonie.
+ */
+const SEC_KEY = 'cm_sec_v1';
+export const SECURITY: Array<[string, string]> = [
+  ['seed', 'Fraza odzyskiwania zapisana na papierze lub metalu, nigdy w telefonie, chmurze ani na zdjęciu.'],
+  ['auth', 'Kody 2FA bez synchronizacji w chmurze (np. Google Authenticator z wyłączoną kopią na koncie Google) albo klucz sprzętowy.'],
+  ['captcha', 'Wiem, że prawdziwa „weryfikacja reCAPTCHA” nigdy nie każe naciskać Win+R i wklejać polecenia.'],
+  ['device', 'Portfel sprzętowy kupiony tylko u producenta, nie z drugiej ręki ani z aukcji.'],
+  ['split', 'Większa kwota rozłożona: więcej niż jeden portfel (najlepiej różne marki), giełda tylko na bieżące zakupy.'],
+  ['email', 'Osobny e-mail do giełd, z silnym hasłem i 2FA, nieużywany nigdzie indziej.'],
+  ['test', 'Zrobiłem próbne odzyskanie portfela z frazy na drugim urządzeniu.'],
+  ['heir', 'Bliska osoba wie, jak w razie czego dostać się do monet (bez podawania frazy wprost).'],
+];
+function secState(): Set<string> {
+  try { return new Set(JSON.parse(localStorage.getItem(SEC_KEY) || '[]') as string[]); } catch { return new Set(); }
+}
+function securityHtml(): string {
+  const st = secState();
+  return `<div style="margin:6px 0"><div class="sm" style="margin-bottom:4px"><b>Twoja lista: ${st.size} z ${SECURITY.length}</b></div>${SECURITY.map(([id, t]) => `<button data-sec="${id}" class="row" style="width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--d);color:inherit;min-height:44px;gap:10px;padding:6px 0"><span style="width:18px;text-align:center">${st.has(id) ? '<b class="ok">✓</b>' : '○'}</span><span style="flex:1;font-size:14px">${esc(t)}</span></button>`).join('')}</div>`;
 }
 
 interface Level {
@@ -58,6 +82,18 @@ const LEVELS: Level[] = [
         text: 'Giełda to wygoda, ale monety na giełdzie należą do giełdy, dopóki ich nie wypłacisz (FTX, Mt. Gox). Większe kwoty trzymaj w portfelu, do którego tylko Ty masz frazę odzyskiwania. Nikomu jej nie podawaj i nie zapisuj w telefonie.',
         task: 'Zapisz w BRIEF, gdzie trzymasz monety i jak je odzyskasz, gdy zgubisz telefon.',
         nav: { page: 'raporty', feat: 'brief' },
+      },
+      {
+        id: 'b101-safe', title: 'Bezpieczne przechowywanie: lista kontrolna',
+        text: 'Najwięcej kapitału traci się nie przez złą cenę, tylko przez kradzież. Zdarzały się kradzieże milionów z portfeli sprzętowych: przez podrobione urządzenie, złośliwy program albo podstęp. Dwie świeże pułapki: synchronizacja kodów 2FA w chmurze (przejęte konto = dostęp do wszystkich giełd) i fałszywa „weryfikacja, że nie jesteś robotem”, która każe nacisnąć Win+R i wkleić polecenie. Zasada Roba Wolffa (ITC 2026): nie trzymaj wszystkiego w jednym miejscu.',
+        task: 'Odhacz punkty, które już spełniasz. Brakujące zrób przed kolejnym większym zakupem.',
+        extra: securityHtml,
+      },
+      {
+        id: 'b101-ladder', title: 'Drabina: bitcoin a bank',
+        text: 'Bank ma godziny otwarcia, limity, wiek od którego założysz konto i może zablokować przelew. Bitcoin działa 24 godziny na dobę, 7 dni w tygodniu, ma stały limit 21 mln monet i każdego traktuje tak samo. Dlatego Randi Hipper (ITC 2026) nazywa go drabiną dla pokolenia, które nie stać na mieszkanie: trzy szczeble to nauka, start od kwot wielkości kawy i własne klucze.',
+        task: 'Sprawdź w DCA ważonym ryzykiem przycisk „Kawa: 5 USD dziennie”: ile dałby jeden pełny cykl.',
+        nav: { page: 'analiza', feat: 'riskdca' },
       },
     ],
   },
@@ -163,6 +199,13 @@ const LEVELS: Level[] = [
           return y2 != null && fu != null ? `2Y ${fx(y2, 2)}% vs górna granica Fed ${fx(fu, 2)}%` : null;
         },
         nav: { page: 'analiza', an: 'macro', mc: 2 },
+      },
+      {
+        id: 'money', title: 'Pieniądz, waluta i stock-to-flow',
+        text: 'Pieniądz to aktywo, za którym nie stoi niczyje zobowiązanie (złoto, BTC). Waluta to dług banku centralnego lub banku: Twój depozyt jest pożyczką dla banku. Rzadkość mierzy stock-to-flow, czyli zapas podzielony przez roczną nową podaż: złoto ok. 60 lat, BTC po halvingu 2024 ponad 100. Waluty rezerwowe świata zmieniały się co ok. 80–110 lat, a dolar od 1913 r. stracił ok. 97% siły nabywczej (Mark Yusko, ITC 2026). Gotówka to gwarantowana realna strata, więc pytanie nie brzmi „czy ryzykować”, tylko „jakie ryzyko wybrać”.',
+        task: 'Zobacz w Złoto → Po inflacji, jak traciła siła nabywcza dolara i co działo się z BTC i złotem.',
+        nav: { page: 'analiza', feat: 'gold' },
+        now: () => { const c = macro('CPIAUCNS'); if (!c || c.length < 2) return null; const a = c.find((p) => p[0] >= Date.UTC(1913, 0, 1)); return a ? `1 USD z 1913 r. kupuje dziś tyle, co ok. ${fx((a[1] / c[c.length - 1][1]) * 100, 1)} centa wtedy` : null; },
       },
       {
         id: 'netliq', title: 'Płynność netto i dolar',
@@ -285,6 +328,7 @@ export function academyHtml(): string {
       const ok = d.has(l.id);
       return `<details class="rw" style="border-top:1px solid var(--d);padding:6px 0"><summary><span>${ok ? '<b class="ok">✓</b> ' : ''}${esc(l.title)}</span></summary>
         <p style="font-size:14px;line-height:1.5">${esc(l.text)}</p>
+        ${l.extra ? l.extra() : ''}
         ${now ? `<p class="sm"><b>Teraz w danych:</b> ${esc(now)}</p>` : ''}
         <p class="sm"><b>Zadanie:</b> ${esc(l.task)}</p>
         <div class="pills" style="padding-bottom:4px">${l.nav ? `<button ${navAttr(l.nav)}>Pokaż w aplikacji</button>` : ''}<button data-acad="${l.id}" class="${ok ? 'on' : ''}">${ok ? 'Zrozumiane ✓' : 'Rozumiem'}</button></div></details>`;
@@ -308,6 +352,15 @@ export function bindAcademy(el: HTMLElement, rerender: () => void): void {
       const st = quizState();
       st[`${li}.${qi}`] = oi;
       localStorage.setItem(QKEY, JSON.stringify(st));
+      keepOpen();
+    };
+  });
+  el.querySelectorAll<HTMLButtonElement>('[data-sec]').forEach((b) => {
+    b.onclick = () => {
+      const st = secState();
+      const id = b.dataset.sec!;
+      if (st.has(id)) st.delete(id); else st.add(id);
+      localStorage.setItem(SEC_KEY, JSON.stringify([...st]));
       keepOpen();
     };
   });
