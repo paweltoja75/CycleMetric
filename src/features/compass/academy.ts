@@ -31,6 +31,37 @@ const macro = (id: string) => getData().macro?.[id]?.pts;
 
 const LEVELS: Level[] = [
   {
+    title: 'Poziom 0: Bitcoin od zera',
+    era: 'dla początkujących (sugestia z ITC 2026: „Money For A New Generation”)',
+    lessons: [
+      {
+        id: 'b101-what', title: 'Czym jest bitcoin i dlaczego ma limit',
+        text: 'Bitcoin to pieniądz w sieci bez banku w środku: transakcje zatwierdzają tysiące komputerów, a zasady zna każdy. Monet będzie najwyżej 21 mln, a co 4 lata nowa podaż spada o połowę (halving). Dolar czy złoty tracą siłę nabywczą przez inflację, BTC nie ma kogoś, kto może go dodrukować.',
+        task: 'Zobacz w Makro → Rynki → Złoto przełącznik „Po inflacji”: ile realnie zyskały BTC, akcje i złoto.',
+        nav: { page: 'analiza', feat: 'gold' },
+        now: () => { const h = getData().ext?.chain?.height; return h ? `blok ${h.toLocaleString('pl-PL')}, wydobyto ok. ${fx((h >= 840000 ? 19.6875e6 + (h - 840000) * 3.125 : 0) / 1e6, 2)} mln z 21 mln` : null; },
+      },
+      {
+        id: 'b101-vol', title: 'Zmienność: spadki o 50–80% są normalne',
+        text: 'BTC w każdym cyklu tracił od szczytu 75–85%, a potem robił nowe szczyty. Kto kupuje za pieniądze potrzebne za rok, często sprzedaje w panice na dnie. Zasada nr 1: tylko kwoty, których nie będziesz potrzebować przez 4 lata.',
+        task: 'Porównaj spadki kolejnych cykli w Cykle → Cykle BTC → Obsunięcie.',
+        nav: { page: 'analiza', feat: 'drawdown' },
+      },
+      {
+        id: 'b101-small', title: 'Zacznij od małych kwot (DCA)',
+        text: 'Nie trzeba trafić w dołek. Stała, mała kwota co tydzień (DCA) uśrednia cenę i usuwa emocje. Lepiej zacząć od 10–50 USD tygodniowo i wytrwać latami, niż wejść całą kwotą na szczycie. Gdy ryzyko jest niskie, aplikacja podpowiada większą transzę.',
+        task: 'Ustaw kwotę bazową w Start → Dynamic DCA i dodaj pierwszy zakup w Kuli Śnieżnej.',
+        nav: { page: 'start', sheet: 'dca' },
+      },
+      {
+        id: 'b101-keys', title: 'Twoje klucze, twoje monety',
+        text: 'Giełda to wygoda, ale monety na giełdzie należą do giełdy, dopóki ich nie wypłacisz (FTX, Mt. Gox). Większe kwoty trzymaj w portfelu, do którego tylko Ty masz frazę odzyskiwania. Nikomu jej nie podawaj i nie zapisuj w telefonie.',
+        task: 'Zapisz w BRIEF, gdzie trzymasz monety i jak je odzyskasz, gdy zgubisz telefon.',
+        nav: { page: 'raporty', feat: 'brief' },
+      },
+    ],
+  },
+  {
     title: 'Poziom 1: Cena i czas',
     era: 'tak zaczynał (2018–2019)',
     lessons: [
@@ -246,7 +277,7 @@ export function academyHtml(): string {
   const n = all.filter((l) => d.has(l.id)).length;
   const head = `<div class="card"><div class="row"><h2>Akademia</h2><span class="chip">${n} z ${all.length}</span></div>
     <div style="height:8px;border-radius:5px;background:var(--d);margin:8px 0"><div style="width:${Math.round((n / all.length) * 100)}%;height:100%;border-radius:5px;background:var(--p)"></div></div>
-    <p class="sm">Pięć poziomów w kolejności, w jakiej rozwijała się metoda Benjamina Cowena: od samej ceny do przypływu makro i scenariuszy. Każda lekcja ma odczyt na żywo i zadanie w aplikacji. Odhacz, gdy rozumiesz.</p></div>`;
+    <p class="sm">Poziom 0 dla początkujących, a potem pięć poziomów w kolejności, w jakiej rozwijała się metoda Benjamina Cowena: od samej ceny do przypływu makro i scenariuszy. Każda lekcja ma odczyt na żywo i zadanie w aplikacji. Odhacz, gdy rozumiesz.</p></div>`;
   return head + LEVELS.map((lv, li) => {
     const lvDone = lv.lessons.filter((l) => d.has(l.id)).length;
     const lessons = lv.lessons.map((l) => {

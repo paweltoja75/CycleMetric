@@ -8,7 +8,7 @@ import { mountLiquidity } from './macro/liquidityView';
 import { mountCorrelation } from './macro/correlationView';
 import { mountCycles } from './cycles/cycleView';
 import { mountWhere } from './cycles/whereView';
-import { mountWaves } from './cycles/wavesView';
+import { mountWaves, phaseText } from './cycles/wavesView';
 import { mountToday, mountNextEvent } from './start/todayView';
 import { mountReplay } from './start/replayView';
 import { mountReplayGame } from './start/replayGame';
@@ -60,6 +60,8 @@ import { mountCapitulation } from './sentiment/capitView';
 import { initMorningOpen, mountMorning } from './start/morningView';
 import { mountDvol, mountExpiries } from './risk/optionsView';
 import { mountAltRisk, mountAltSeason } from './risk/altView';
+
+(window as unknown as { __CM_WAVEPH__: typeof phaseText }).__CM_WAVEPH__ = phaseText;
 
 const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   calendar: mountCalendar,

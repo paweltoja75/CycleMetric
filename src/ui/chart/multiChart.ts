@@ -100,6 +100,12 @@ export class MultiChart {
     this.draw();
   }
 
+  /** Podmienia pionowe linie (np. inne lata dla innej grupy cykli). */
+  setVlines(v: Array<{ x: number; label: string; color?: string }>): void {
+    this.o.vlines = v;
+    this.draw();
+  }
+
   setView(a: number, b: number): void {
     this.a = a;
     this.b = b;

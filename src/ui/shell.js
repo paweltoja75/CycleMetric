@@ -52,11 +52,7 @@ const startHTML=()=>`
  <div class="eb" style="margin-top:14px">Symulator „co jeśli” · ryzyko</div>
  <input type="range" id="sim" min="0" max="100" value="${R0()}" aria-label="Ryzyko w symulatorze">
  <div class="row"><span class="sm">To symulacja, nie zlecenie. Aplikacja nie wykonuje transakcji.</span><button class="chip" id="simreset" style="min-height:36px">Reset</button></div></section>
-<section data-w="avgs" data-lvl="s" class="card"><h2>Kluczowe średnie</h2><div class="row sm" style="margin-top:8px"><span>20W SMA</span><span>${LV.sma20?f0(LV.sma20)+" USD":"—"}</span></div><div class="row sm"><span>21W EMA</span><span>${LV.ema21?f0(LV.ema21)+" USD":"—"}</span></div><div class="row sm"><span>200W SMA</span><span>${LV.sma200?f0(LV.sma200)+" USD":"—"}</span></div></section>
-<section data-w="cycle" data-lvl="s" class="card"><div class="row"><h2>Analiza cyklu</h2><span class="chip ${rcls(LV.risk)}">${LV.regime}</span></div>
- <div class="row" style="margin-top:12px;justify-content:flex-start;gap:18px">
- <svg class="ring" viewBox="0 0 84 84"><circle cx="42" cy="42" r="34" stroke="var(--d)"/><circle cx="42" cy="42" r="34" stroke="var(--ok)" stroke-dasharray="160 214" transform="rotate(-90 42 42)" stroke-linecap="round"/></svg>
- <div class="mut" style="font-size:14px">Spadek od ATH: ${sg(LV.ath,0)}%<br>Pasmo: ${mstr(LV.risk)} (ryzyko ${fr(LV.risk)})<br>Dystans do 200W SMA: ${sg(LV.d200)}%</div></div></section>
+<section data-w="avgs" data-lvl="s" class="card"><div class="row"><h2>Cykl i średnie</h2><span class="chip ${rcls(LV.risk)}">${LV.regime}</span></div>${[['20W SMA',LV.sma20],['21W EMA',LV.ema21],['200W SMA',LV.sma200]].map(r=>`<div class="row sm" style="margin-top:8px"><span>${r[0]}</span><span>${r[1]?f0(r[1])+' USD · cena '+sg((PX.BTC/r[1]-1)*100,0)+'%':'—'}</span></div>`).join('')}<div class="row sm" style="margin-top:8px"><span>Spadek od ATH</span><span>${sg(LV.ath,0)}%</span></div><button class="sbtn" data-avgmore style="margin-top:10px;background:transparent">Historia ryzyka i średnie ›</button></section>
 <section data-w="today" data-lvl="s" class="card"><div class="row"><h2>Dziś w skrócie</h2><span class="chip">na żywo</span></div><div data-feat="today"></div><p class="sm" style="margin:8px 0 0">Każdy punkt prowadzi do metryki źródłowej. To nie jest prognoza ceny.</p></section>
 <button data-w="macro" class="card" data-macro="1" style="width:100%;text-align:left;display:block"><div data-feat="next-event"></div></button>
 <section data-w="snow" data-lvl="s" class="card"><div class="row"><div style="display:flex;gap:12px;align-items:center"><span style="color:var(--p)">${S('snow')}</span><div><h2>Kula Śnieżna</h2><span class="sm">Wartość portfela w USD</span></div></div><button class="ib" data-cfg="hold" aria-label="Ustawienia Kuli Śnieżnej"><svg class="gear" viewBox="0 0 24 24"><path d="M10.93 4.48 L10.80 1.87 L13.20 1.87 L13.07 4.48 L16.56 5.92 L18.31 3.99 L20.01 5.69 L18.08 7.44 L19.52 10.93 L22.13 10.80 L22.13 13.20 L19.52 13.07 L18.08 16.56 L20.01 18.31 L18.31 20.01 L16.56 18.08 L13.07 19.52 L13.20 22.13 L10.80 22.13 L10.93 19.52 L7.44 18.08 L5.69 20.01 L3.99 18.31 L5.92 16.56 L4.48 13.07 L1.87 13.20 L1.87 10.80 L4.48 10.93 L5.92 7.44 L3.99 5.69 L5.69 3.99 L7.44 5.92Z M15.3 12A3.3 3.3 0 1 0 8.7 12A3.3 3.3 0 1 0 15.3 12Z"/></svg></button></div>
@@ -169,8 +165,8 @@ function bindA(){
   el.onclick=e=>{if(tool!=='hl')return;const r=el.getBoundingClientRect();hl.push(g.hi-((e.clientY-r.top)/r.height*g.H-8)/(g.ph-8)*(g.hi-g.lo));hide=0;tool='cur';render()}}
 }
 let sn=0,ws=load('cm_ws',0);
-const WSP=[null,['morning','asset','metrics','quick','avgs','radar'],['morning','metrics','riskscale','fng','quick','dca','cycle','today'],['morning','asset','macro','today','quick','cycle','metrics'],null];
-const WSN=[['morning','Rano w 30 s'],['asset','Główne aktywo'],['metrics','Metryki'],['riskscale','Skala ryzyka'],['fng','Strach i chciwość'],['quick','Szybki podgląd'],['dca','Dynamic DCA'],['avgs','Kluczowe średnie'],['cycle','Analiza cyklu'],['today','Dziś w skrócie'],['macro','Wydarzenie makro'],['snow','Kula Śnieżna'],['radar','Radar strukturalny']];
+const WSP=[null,['morning','asset','metrics','quick','avgs','radar'],['morning','metrics','riskscale','fng','quick','dca','avgs','today'],['morning','asset','macro','today','quick','avgs','metrics'],null];
+const WSN=[['morning','Rano w 30 s'],['asset','Główne aktywo'],['metrics','Metryki'],['riskscale','Skala ryzyka'],['fng','Strach i chciwość'],['quick','Szybki podgląd'],['dca','Dynamic DCA'],['avgs','Cykl i średnie'],['today','Dziś w skrócie'],['macro','Wydarzenie makro'],['snow','Kula Śnieżna'],['radar','Radar strukturalny']];
 let WSC=load('cm_ws_custom',WSN.map(x=>x[0]));
 function applyWs(){const allow=ws===4?WSC:WSP[ws];document.querySelectorAll('#view [data-w]').forEach(el=>el.style.display=!allow||allow.includes(el.dataset.w)?'':'none')}
 const VOL=LV.weekly&&LV.weekly.length===C.length?(()=>{const m=Math.max(...LV.weekly.map(k=>k[5]))||1;return LV.weekly.map(k=>.08+.92*k[5]/m)})():C.map(()=>.25+rnd()*.75),E21=(()=>{let e=C[0][3];return C.map(k=>e+=(k[3]-e)*2/22)})();
@@ -200,6 +196,7 @@ function bindB(){drawAsset();applyWs();if(window.__CM_CHART__){const C2=window._
  document.querySelectorAll('[data-ws]').forEach(b=>b.onclick=()=>{ws=+b.dataset.ws;save('cm_ws',ws);render();toast('Układ pulpitu: '+b.textContent+'. Zobacz ekran Start.')});document.querySelectorAll('[data-wsc]').forEach(b=>b.onchange=()=>{const k=b.dataset.wsc;WSC=b.checked?[...new Set(WSC.concat(k))]:WSC.filter(x=>x!==k);save('cm_ws_custom',WSC)});
  document.querySelectorAll('[data-toast]').forEach(b=>b.onclick=()=>toast(b.dataset.toast));
  document.querySelectorAll('[data-cfg]').forEach(b=>b.onclick=()=>b.dataset.cfg==='dca'?cfgDca():cfgHold());
+ document.querySelectorAll('[data-avgmore]').forEach(b=>b.onclick=()=>window.__CM_NAV__({page:'analiza',feat:'riskhist'}));
  document.querySelectorAll('[data-macro]').forEach(b=>b.onclick=()=>window.__CM_NAV__({page:'analiza',feat:b.dataset.macro==='liq'?'liquidity':'calendar'}));
 }
 function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
@@ -298,11 +295,11 @@ window.__CM_NAV__=(t,quiet)=>{if(quiet){navSet(t);render();return}closeAll();nav
 const CYX=[
 ['Halving BTC','4 lata','Rynek','Obliczone',()=>(NOW()-new Date(2024,3,20))/(1461*DAY),()=>Math.round((NOW()-new Date(2024,3,20))/DAY)+' dni od halvingu (kwiecie\u0144 2024). Dno 2022 wypad\u0142o ok. 925 dni po poprzednim halvingu.','Kalendarz halving\u00f3w'],
 ['Zegar BTC od szczytu','52\u201358 tyg. bessy','Rynek','Obliczone',()=>(NOW()-new Date(2025,9,6))/(406*DAY),()=>Math.round((NOW()-new Date(2025,9,6))/DAY)+' dni od szczytu (pa\u017adziernik 2025). Trzy poprzednie dna: 363\u2013406 dni po szczycie. To okno, nie data.','Cena dzienna, data szczytu'],
-['Cykl prezydencki USA','4 lata','Kalendarz','Obliczone',()=>(NOW()-new Date(2025,0,20))/(1461*DAY),()=>'Rok 2 z 4 (midterm), wybory 3.11.2026 za nami. Historycznie najs\u0142abszy rok cyklu, po wyborach statystycznie lepiej.','Kalendarz wybor\u00f3w'],
+['Cykl prezydencki USA','4 lata','Kalendarz','Obliczone',()=>(NOW()-new Date(2025,0,20))/(1461*DAY),()=>'Rok midterm i rok po wyborach to historycznie najsłabsze lata, rok przedwyborczy najsilniejszy. '+(window.__CM_WAVEPH__?window.__CM_WAVEPH__('pres'):''),'Kalendarz wybor\u00f3w'],
 ['Sezonowo\u015b\u0107 12-mies.','12 miesi\u0119cy','Kalendarz','Obliczone',()=>(NOW()-new Date(NOW().getFullYear(),0,1))/(365*DAY),()=>'Koniec roku. Wzorce sezonowe s\u0105 s\u0142abe statystycznie, to kontekst.','Ceny miesi\u0119czne'],
 ['FOMC','8 posiedze\u0144 rocznie','Kalendarz','Dane',null,'Ostatnie posiedzenie 8\u20139.12.2026 (wg raportu Cowena). Okresy przed i po decyzji zwi\u0119kszaj\u0105 zmienno\u015b\u0107.','Kalendarz Fed'],
-['Kitchin (zapasy)','3\u20135 lat','Gospodarka','Dane',null,'Cykl zapas\u00f3w firm. Faza wymaga odczyt\u00f3w ISM i zapas\u00f3w.','ISM, zapasy (FRED)'],
-['Juglar (inwestycje)','7\u201311 lat','Gospodarka','Dane',null,'Cykl biznesowy. Cowen opisuje fazy p\u00f3\u017anego cyklu przy bezrobociu ok. 4,1%.','Inwestycje, PKB, bezrobocie'],
+['Kitchin (zapasy)','3\u20135 lat','Gospodarka','Dane',null,()=>'Cykl zapasów firm, dołki wg indeksu ISM. '+(window.__CM_WAVEPH__?window.__CM_WAVEPH__('kitchin'):''),'ISM, zapasy (FRED)'],
+['Juglar (inwestycje)','7\u201311 lat','Gospodarka','Dane',null,()=>'Cykl inwestycji firm, kończy się recesją (dołki wg NBER). '+(window.__CM_WAVEPH__?window.__CM_WAVEPH__('juglar'):''),'Inwestycje, PKB, bezrobocie'],
 ['Merrill Lynch Investment Clock','4 fazy','Gospodarka','Dane',null,'Odbicie, przegrzanie, stagflacja, reflacja wg wzrostu i inflacji. Energia podbija inflacj\u0119 przy s\u0142abn\u0105cym zatrudnieniu (hipoteza).','Wzrost vs inflacja'],
 ['Rotacja sektorowa','zale\u017cna od fazy','Sektory','Dane',null,'Kt\u00f3re sektory prowadz\u0105 w danej fazie cyklu. Wymaga ETF-\u00f3w sektorowych.','Indeksy sektorowe'],
 ['P\u00f3\u0142przewodniki i technologia','3\u20135 lat','Sektory','Dane',null,'Cykl popytu na uk\u0142ady scalone i inwestycji technologicznych.','Sprzeda\u017c, zam\u00f3wienia, SOX'],
@@ -319,7 +316,7 @@ const CYX=[
 ['Z\u0142oto i srebro','wiele lat','Rynek','Dane',null,'Z\u0142oto zwykle dochodzi do dna jako pierwsze po szoku st\u00f3p (wg raportu z wrze\u015bnia).','XAU, XAG, relacje'],
 ['IPO i emisje','falowy','Rynek','Dane',null,'Fale du\u017cych IPO bywaj\u0105 sygna\u0142em p\u00f3\u017anej fazy. Warto notowa\u0107 g\u0142o\u015bne debiuty.','Kalendarz IPO'],
 ['Sentyment i psychologia','kr\u00f3tki i d\u0142ugi','Rynek','Dane',null,'Fear & Greed, uwaga spo\u0142eczna. Szczyt apatyczny r\u00f3\u017cni si\u0119 od euforycznego.','Fear & Greed, Google'],
-['Kuznets (infrastruktura)','15\u201325 lat','D\u0142ugie','Hipoteza',null,'Cykl budownictwa, infrastruktury i demografii.','Budownictwo, demografia'],
+['Kuznets (infrastruktura)','15\u201325 lat','D\u0142ugie','Hipoteza',null,()=>'Cykl ziemi i budownictwa: ok. 14 lat wzrostu i ok. 4 lata krachu. '+(window.__CM_WAVEPH__?window.__CM_WAVEPH__('kuznets'):''),'Budownictwo, demografia'],
 ['D\u0142ug d\u0142ugoterminowy (Dalio)','50\u201375 lat','D\u0142ugie','Hipoteza',null,'D\u0142ug rz\u0105dowy ro\u015bnie, odsetki ok. 1 bln USD rocznie (wg panelu). P\u00f3\u017ana faza wg zwolennik\u00f3w.','D\u0142ug/PKB, odsetki'],
 ['Wielki cykl imperi\u00f3w (Dalio)','ok. 250 lat','D\u0142ugie','Hipoteza',null,'Rywalizacja USA\u2013Chiny, populizm, d\u0142ug.','Wska\u017aniki Dalio'],
 ['Demograficzny','dekady','D\u0142ugie','Dane',null,'Dywidenda demograficzna i starzenie. Bardzo wolna zmienna.','Dane ONZ']];

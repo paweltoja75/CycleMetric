@@ -1,3 +1,4 @@
+import { loadPair } from '../../core/pairData';
 /** Ryzyko → Altcoiny: indeks sezonu altów i panel ryzyka wielu monet (Binance + CoinGecko, bez klucza). */
 import { cachedAlt, loadAlt, type AltCache, type AltCoin } from '../../core/altData';
 import { getData } from '../../core/store';
@@ -8,9 +9,34 @@ import { DAY, dateStr, esc, fx, live, sgn } from '../ui';
 const rc = (r: number | null): string => (r == null ? 'var(--t3)' : r < 0.3 ? 'var(--ok)' : r < 0.6 ? 'var(--wa)' : 'var(--er)');
 const price = (p: number): string => (p >= 100 ? Math.round(p).toLocaleString('pl-PL') : p >= 1 ? fx(p, 2) : p.toPrecision(3).replace('.', ','));
 
+/**
+ * ETH: wieloletnie wsparcia (sugestia #33). Ostatnie zamknięcie tygodnia wobec najniższego zamknięcia
+ * z 2 i 4 lat (bez ostatnich 8 tygodni, żeby nie porównywać ceny z nią samą) i wobec 200W SMA.
+ */
+export function ethSupports(w: Array<[number, number]>): { last: number; lo2: number; lo4: number; sma200: number | null } | null {
+  if (w.length < 120) return null;
+  const last = w[w.length - 1][1];
+  const ref = (n: number) => Math.min(...w.slice(-n - 8, -8).map((p) => p[1]));
+  const s = w.length >= 200 ? w.slice(-200).reduce((a, p) => a + p[1], 0) / 200 : null;
+  return { last, lo2: ref(104), lo4: ref(Math.min(208, w.length - 9)), sma200: s };
+}
+
+function ethHtml(e: NonNullable<ReturnType<typeof ethSupports>>): string {
+  const r = (name: string, lvl: number | null) => lvl == null ? '' : `<div class="row sm" style="min-height:30px"><span>${name}</span><span>${Math.round(lvl).toLocaleString('pl-PL')} USD · <b class="${e.last < lvl ? 'er' : 'ok'}">${e.last < lvl ? 'pod' : 'nad'}</b> (${fx((e.last / lvl - 1) * 100, 0)}%)</span></div>`;
+  const broken = e.last < e.lo2;
+  return `<div style="border-top:1px solid var(--d);margin-top:8px;padding-top:6px"><div class="row"><b>ETH: wsparcia wieloletnie</b><span class="chip ${broken ? 'er' : 'ok'}">${broken ? 'wsparcie złamane' : 'wsparcia trzymają'}</span></div>
+  ${r('Dołek zamknięć z 2 lat', e.lo2)}${r('Dołek zamknięć z 4 lat', e.lo4)}${r('200W SMA', e.sma200)}
+  <p class="sm">Zamknięcie tygodnia ${Math.round(e.last).toLocaleString('pl-PL')} USD. Złamanie wsparcia z kilku lat to sygnał słabości całego rynku altów, który zwykle traci wtedy więcej niż BTC.</p></div>`;
+}
+
 export function mountAltSeason(el: HTMLElement): void {
+  void loadPair('ETH/USD', '1w').then((r) => {
+    const e = ethSupports(r.rows.filter((k) => k[0] + 7 * DAY <= Date.now()).map((k) => [k[0], k[4]] as [number, number]));
+    const box = el.querySelector<HTMLElement>('[data-as-eth]');
+    if (box && e) box.innerHTML = ethHtml(e);
+  }).catch(() => undefined);
   el.innerHTML = `<div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Sezon altów</h2><span class="chip">Binance · CoinGecko</span></div>
-  <div data-as-t style="padding:0 12px"></div><div data-as-ch style="padding:0 4px"></div><div class="sm" data-as-ro style="padding:4px 12px"></div>
+  <div data-as-t style="padding:0 12px"></div><div data-as-ch style="padding:0 4px"></div><div class="sm" data-as-ro style="padding:4px 12px"></div><div data-as-eth style="padding:0 12px"></div>
   <details style="padding:0 12px"><summary class="sm">Jak czytać</summary><p class="sm">Indeks pokazuje, jaki procent z 50 największych altcoinów (bez stablecoinów, złota i tokenów opakowanych) zarobił w ostatnich 90 dniach więcej niż bitcoin. 75 i więcej to sezon altów, 25 i mniej to sezon bitcoina. W cyklach BTC sezony altów były krótkie i zwykle pod koniec hossy, a przez większość czasu alty traciły względem BTC. Lista monet z CoinGecko według kapitalizacji, ceny z Binance, więc monety spoza Binance są pomijane. Definicja publiczna (jak Blockchaincenter), liczona tutaj samodzielnie.</p></details></div>`;
   const chart = new MultiChart(el.querySelector<HTMLElement>('[data-as-ch]')!, [], { height: 170, xMode: 'time', fixedL: [0, 100], fmtL: (v) => fx(v, 0), hlinesL: [{ y: 75, color: '#ef4444' }, { y: 25, color: '#22c55e' }], readout: el.querySelector<HTMLElement>('[data-as-ro]'), view: [Date.now() - 365 * DAY, Date.now() + 5 * DAY] });
   let d: AltCache | null = cachedAlt();
