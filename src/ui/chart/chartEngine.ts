@@ -42,6 +42,19 @@ export interface ChartMarker {
   label: string;
 }
 
+/** Znacznik zdarzenia w pasku nad osią czasu (jak w TradingView): wiadomości ⚡ albo dane makro z licznikiem. */
+export interface ChartEvent {
+  id: string;
+  t: number;
+  kind: 'news' | 'macro';
+  /** liczba wydarzeń w grupie (makro) */
+  count?: number;
+  /** kolor obwódki; brak = domyślny dla rodzaju */
+  color?: string;
+  /** wydarzenie już opublikowane (bledszy znacznik) */
+  past?: boolean;
+}
+
 import { hitGeometry, paintTool, toolPoints, TEXT_TOOLS, type View } from './drawTools';
 import { type ActiveIndicator, type IndOut, indicatorDef, runIndicator, visGroup, volumeProfile } from '../../math/indicators';
 
@@ -64,6 +77,10 @@ export interface ChartOptions {
   unit?: string;
   layers?: LayerFlags;
   markers?: ChartMarker[];
+  /** pasek zdarzeń nad osią czasu; ustawienie (nawet pustej listy) rezerwuje miejsce i odstęp w prawo na przyszłe terminy */
+  events?: ChartEvent[];
+  /** dotknięcie znacznika zdarzenia (null = dotknięcie gdzie indziej albo przewinięcie); x, y względem płótna */
+  onEvent?: (ev: ChartEvent | null, x: number, y: number) => void;
   onSelect?: (d: Drawing | null) => void;
   onToolDone?: () => void;
   /** narzędzie tekstowe zostało postawione: poproś o tekst */
@@ -77,6 +94,9 @@ const PANE_H = 92;
 const GENESIS = Date.UTC(2009, 0, 3);
 const AXIS_W = 62;
 const AXIS_H = 24;
+/** wysokość paska zdarzeń nad osią czasu */
+const EV_H = 26;
+const EV_R = 9;
 const HANDLE_R = 7;
 const HIT = 10;
 const MONTHS = (() => { try { if (JSON.parse(localStorage.getItem('cm_lang') ?? '"pl"') === 'en') return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; } catch { /* pl */ } return ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru']; })();
@@ -187,7 +207,7 @@ export class ChartEngine {
       const n = bars.length;
       const show = this.opts.mode === 'line' ? n : Math.min(n, 120);
       this.from = n - show;
-      this.to = n - 1 + (this.opts.mode === 'line' ? 0.5 : show * 0.08);
+      this.to = n - 1 + this.rightPad(show);
       this.auto = true;
     }
     this.draw();
@@ -197,7 +217,7 @@ export class ChartEngine {
     if (!this.bars.length) return;
     const i = this.indexOf(fromT);
     this.from = Math.max(0, i);
-    this.to = this.bars.length - 1 + (this.opts.mode === 'line' ? 0.5 : (this.bars.length - this.from) * 0.08);
+    this.to = this.bars.length - 1 + this.rightPad(this.bars.length - this.from);
     this.auto = true;
     this.draw();
   }
@@ -347,6 +367,57 @@ export class ChartEngine {
     this.draw();
   }
 
+  /** Lista zdarzeń w pasku nad osią czasu. undefined chowa pasek. */
+  setEvents(ev: ChartEvent[] | undefined): void {
+    const had = !!this.opts.events;
+    this.opts.events = ev;
+    if (!had && ev && this.bars.length && this.auto) {
+      // pierwsze włączenie: zrób miejsce na przyszłe terminy po prawej
+      const n = this.bars.length;
+      const right = n - 1 + this.rightPad(n - this.from);
+      if (right > this.to) this.to = right;
+    }
+    this.draw();
+  }
+
+  /** Środek znacznika zdarzenia na płótnie (do ustawienia okienka). */
+  eventPos(id: string): { x: number; y: number } | null {
+    const ev = this.opts.events?.find((k) => k.id === id);
+    if (!ev) return null;
+    return { x: this.evX(ev), y: this.plotH - EV_H / 2 };
+  }
+
+  private rightPad(show: number): number {
+    if (this.opts.mode === 'line' && !this.opts.events) return 0.5;
+    if (!this.opts.events) return show * 0.08;
+    // miejsce na najbliższe terminy makro: do ok. 10 dni, najwyżej 1/4 widoku
+    return Math.max(show * 0.08, Math.min(show * 0.25, (10 * 864e5) / this.barStep()));
+  }
+
+  private evX(ev: ChartEvent): number {
+    const n = this.bars.length;
+    // wiadomości nie wychodzą za ostatnią świecę (najnowsze są „teraz”)
+    const i = ev.kind === 'news' && n ? Math.min(n - 1, this.indexOf(ev.t)) : this.indexOf(ev.t);
+    return this.xOf(i);
+  }
+
+  private hitEvent(x: number, y: number): ChartEvent | null {
+    const evs = this.opts.events;
+    if (!evs?.length) return null;
+    const cy = this.plotH - EV_H / 2;
+    if (Math.abs(y - cy) > EV_H / 2 + 6) return null;
+    let best: ChartEvent | null = null;
+    let bd = EV_R + 8;
+    for (const ev of evs) {
+      const d = Math.abs(this.evX(ev) - x);
+      if (d < bd) {
+        bd = d;
+        best = ev;
+      }
+    }
+    return best;
+  }
+
   setHidden(h: boolean): void {
     this.hidden = h;
     if (h) this.select(null);
@@ -455,6 +526,10 @@ export class ChartEngine {
     return this.H - AXIS_H - this.paneTotal;
   }
 
+  private get evReserve(): number {
+    return this.opts.events ? EV_H : 0;
+  }
+
   private barStep(): number {
     const n = this.bars.length;
     if (n < 2) return 7 * 864e5;
@@ -507,13 +582,13 @@ export class ChartEngine {
   private yOf(p: number): number {
     const a = this.tr(this.yMin);
     const b = this.tr(this.yMax);
-    return 8 + ((b - this.tr(p)) / (b - a || 1)) * (this.plotH - 16);
+    return 8 + ((b - this.tr(p)) / (b - a || 1)) * (this.plotH - 16 - this.evReserve);
   }
 
   private pOf(y: number): number {
     const a = this.tr(this.yMin);
     const b = this.tr(this.yMax);
-    return this.untr(b - ((y - 8) / (this.plotH - 16)) * (b - a));
+    return this.untr(b - ((y - 8) / (this.plotH - 16 - this.evReserve)) * (b - a));
   }
 
   private autoscale(): void {
@@ -548,7 +623,7 @@ export class ChartEngine {
     if (this.opts.tools === false) {
       // mały wykres (Start): dane zawsze wypełniają widok, bez pustki po bokach
       const sp = Math.min(span, Math.max(8, n * 1.08));
-      from = Math.max(-sp * 0.02, Math.min(n - 1 - sp * 0.9, from));
+      from = Math.max(-sp * 0.02, Math.min(n - 1 - sp * (this.opts.events ? 0.7 : 0.9), from));
       this.from = from;
       this.to = from + sp;
       return;
@@ -832,6 +907,7 @@ export class ChartEngine {
       }
       case 'pan': {
         if (!moved && !g.moved) return;
+        if (!g.moved) this.opts.onEvent?.(null, x, y);
         g.moved = true;
         this.cross = null;
         const di = ((x - g.x0) / this.plotW) * (g.to0 - g.from0);
@@ -954,6 +1030,14 @@ export class ChartEngine {
         return;
       }
       if (tap) {
+        const ev = this.hitEvent(x, y);
+        if (ev) {
+          this.cross = null;
+          this.opts.onEvent?.(ev, x, y);
+          this.draw();
+          return;
+        }
+        this.opts.onEvent?.(null, x, y);
         this.select(null);
         this.cross = this.cross ? null : { x, y };
       }
@@ -1245,6 +1329,61 @@ export class ChartEngine {
     c.fillText(text, x, y);
   }
 
+  /** Pasek zdarzeń: ⚡ wiadomości i kółka z liczbą wydarzeń makro (jak w TradingView). */
+  private paintEvents(pw: number, ph: number, col: { grid: string; text: string; down: string }): void {
+    const c = this.ctx;
+    const top = ph - EV_H;
+    const cy = top + EV_H / 2;
+    c.strokeStyle = col.grid;
+    c.beginPath();
+    c.moveTo(0, top + 0.5);
+    c.lineTo(pw, top + 0.5);
+    c.stroke();
+    const bg = css('--s', '#111b2b');
+    // starsze najpierw, żeby najnowsze leżały na wierzchu
+    const list = [...(this.opts.events ?? [])].sort((a, b) => (a.kind === b.kind ? a.t - b.t : a.kind === 'news' ? 1 : -1));
+    for (const ev of list) {
+      const x = this.evX(ev);
+      if (x < -EV_R || x > pw + EV_R) continue;
+      const color = ev.color ?? (ev.kind === 'news' ? '#b05ce0' : col.down);
+      c.globalAlpha = ev.past ? 0.55 : 1;
+      c.fillStyle = bg;
+      c.beginPath();
+      c.arc(x, cy, EV_R, 0, Math.PI * 2);
+      c.fill();
+      c.lineWidth = 1.6;
+      c.strokeStyle = color;
+      c.stroke();
+      c.lineWidth = 1;
+      if (ev.kind === 'news') {
+        // błyskawica
+        c.fillStyle = color;
+        c.beginPath();
+        c.moveTo(x + 1.2, cy - 6);
+        c.lineTo(x - 3.6, cy + 1);
+        c.lineTo(x - 0.2, cy + 1);
+        c.lineTo(x - 1.4, cy + 6);
+        c.lineTo(x + 3.6, cy - 1.2);
+        c.lineTo(x + 0.2, cy - 1.2);
+        c.closePath();
+        c.fill();
+      } else {
+        if (!ev.past) {
+          c.fillStyle = color;
+          c.beginPath();
+          c.arc(x, cy, EV_R - 2.2, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.font = '700 10px Roboto, system-ui, sans-serif';
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        c.fillStyle = ev.past ? color : '#ffffff';
+        c.fillText(String(Math.min(ev.count ?? 1, 99)), x, cy + 0.5);
+      }
+      c.globalAlpha = 1;
+    }
+  }
+
   private pill(text: string, x: number, y: number, bg: string, align: 'right' | 'center' = 'right'): void {
     const c = this.ctx;
     c.font = '600 11px Roboto, system-ui, sans-serif';
@@ -1319,7 +1458,7 @@ export class ChartEngine {
       c.lineTo(x, ph);
       c.stroke();
       c.setLineDash([]);
-      this.pill(m.label, x, ph - 14, 'rgba(49,140,231,.55)', 'center');
+      this.pill(m.label, x, ph - 14 - this.evReserve, 'rgba(49,140,231,.55)', 'center');
     }
 
     const a = Math.max(0, Math.floor(this.from) - 1);
@@ -1363,7 +1502,7 @@ export class ChartEngine {
         const h = vmax ? (k.v / vmax) * ph * 0.16 : 0;
         c.fillStyle = k.c >= k.o ? col.up : col.down;
         c.globalAlpha = 0.25;
-        c.fillRect(this.xOf(i) - Math.max(0.5, bw * 0.35), ph - h, Math.max(1, bw * 0.7), h);
+        c.fillRect(this.xOf(i) - Math.max(0.5, bw * 0.35), ph - this.evReserve - h, Math.max(1, bw * 0.7), h);
       }
       c.globalAlpha = 1;
     }
@@ -1379,8 +1518,8 @@ export class ChartEngine {
       c.strokeStyle = col.p;
       c.lineWidth = 2;
       c.stroke();
-      c.lineTo(this.xOf(b), ph);
-      c.lineTo(this.xOf(a), ph);
+      c.lineTo(this.xOf(b), ph - this.evReserve);
+      c.lineTo(this.xOf(a), ph - this.evReserve);
       c.closePath();
       c.fillStyle = col.p;
       c.globalAlpha = 0.1;
@@ -1495,6 +1634,8 @@ export class ChartEngine {
       c.setLineDash([]);
     }
     c.restore();
+
+    if (this.opts.events) this.paintEvents(pw, ph, col);
 
     // oś cen
     c.fillStyle = col.bg;

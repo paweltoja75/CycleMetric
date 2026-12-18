@@ -7,6 +7,15 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '19.12.2026',
+    title: 'Wiadomości i dane makro na wykresie',
+    items: [
+      'Start i Chart Lab: pod wykresem pasek zdarzeń jak w TradingView. ⚡ to najnowsze wiadomości o kryptowalutach (GDELT i RSS, po polsku albo angielsku), kółko z liczbą to dane makro USA danego dnia.',
+      'Dotknij znacznika: wiadomość z czasem i źródłem albo lista publikacji z odczytem, Twoją prognozą i poprzednim wynikiem. Wiadomości odświeżają się co 5 minut, odczyty pojawiają się same, gdy FRED poda nowe dane.',
+      'Przycisk „⚡ Wydarzenia” na Starcie i pozycja w menu Oko w Chart Lab chowają pasek. Kalendarz: dopisany 23.12.2026 (PCE za listopad i PKB Q3).',
+    ],
+  },
+  {
+    date: '19.12.2026',
     title: 'Mean Reversion Index, True Market Mean i 60 sugestii w istniejących kartach',
     items: [
       'Ryzyko → Wykres ryzyka: przycisk „Mean Reversion”. Indeks z 9 kotwic ceny (średnie 200D, 50W, 200W, 2-letnia, Power Law, cena realizowana, True Market Mean, koszt STH i LTH) z progami Q10 i Q90. Wpięty w Dno i szczyt, alerty Startu i Memo dnia.',

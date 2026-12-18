@@ -1822,3 +1822,22 @@ Wszystkie odcinki są już przeanalizowane.|All episodes are already analysed.
 Żaden odcinek nie ma jeszcze analizy.|No episode has been analysed yet.
 Nie ma jeszcze zaakceptowanych sugestii.|No accepted suggestions yet.
 Wszystkie sugestie są zaakceptowane.|All suggestions are accepted.
+Wydarzenia ekonomiczne|Economic events
+Zobacz wszystkie wydarzenia ekonomiczne|See all economic events
+Najnowsze aktualizacje|Latest updates
+Najnowsze wiadomości|Latest news
+Zobacz wszystko ›|See all ›
+Rzeczywiste|Actual
+Poprzednio|Previous
+⚡ Wydarzenia|⚡ Events
+Wiadomości i dane makro na wykresie|News and macro data on the chart
+Ukryj wiadomości i wydarzenia makro|Hide news and macro events
+przed chwilą|just now
+godzinę temu|an hour ago
+wczoraj|yesterday
+Brak świeżych wiadomości. Sprawdzę ponownie za kilka minut.|No fresh news. I will check again in a few minutes.
+Źródła: GDELT (prasa światowa) i kanały RSS serwisów kryptowalutowych. Nagłówki prowadzą do oryginalnych artykułów.|Sources: GDELT (world press) and RSS feeds of crypto news sites. Headlines link to the original articles.
+# min temu|# min ago
+# godzin temu|# hours ago
+# godziny temu|# hours ago
+# dni temu|# days ago
