@@ -887,7 +887,6 @@ Wnioski o zasiłek (#tyg.)|Jobless claims (#wk)
 Normalna, bez niedawnego odwrócenia. Dni odwrócenia w #latach: #|Normal, no recent inversion. Inverted days in #years: #
 #= skrajny strach, #= skrajna chciwość|#= extreme fear, #= extreme greed
 Średnia #dni|#-day average
-Długie okresy strachu (poniżej #) często pokrywały się z dołkami, a skrajna chciwość z lokalnymi szczytami. Indeks bywa jednak w strachu tygodniami, więc to kontekst, a nie sygnał. Źródło: alternative.me.|Long periods of fear (below #) often matched bottoms, and extreme greed local tops. The index can stay in fear for weeks, so it is context, not a signal. Source: alternative.me.
 Ostatni pełny miesiąc vs rekord (sie #)|Last full month vs record (Aug #)
 #% podaży · blok #|#% of supply · block #
 opłata #min: #sat/vB|#min fee: #sat/vB
@@ -1597,3 +1596,35 @@ Apatia tłumu (ryzyko społeczne poniżej 0,10)|Crowd apathy (social risk below 
 Była kapitulacja z dużym wolumenem (ostatnie 8 tyg.)|High-volume capitulation in the last 8 weeks
 Euforia uwagi tłumu (ryzyko społeczne powyżej 0,8)|Crowd attention euphoria (social risk above 0.8)
 Bez nowych sekcji: nowe dane wpięte w to, co już było.|No new sections: new data is built into what was already there.
+Nastroje · #%|Sentiment · #%
+Średnia: Fear & Greed, uwaga tłumu (Wikipedia, obrót) i napięcie dźwigni. Strach, apatia i mało lewara = niskie ryzyko.|Average of Fear & Greed, crowd attention (Wikipedia, volume) and leverage tension. Fear, apathy and little leverage = low risk.
+cena #· on-chain #· nastroje #|price #· on-chain #· sentiment #
+#% cena · #% on-chain · #% nastroje (F&G i uwaga tłumu)|#% price · #% on-chain · #% sentiment (F&G and crowd attention)
+Każdego dnia bierzemy ryzyko ceny z wybranego modelu (#–#), ryzyko on-chain z pięciu wskaźników (#–#) i nastroje: średnią z Fear & Greed / #i miesięcznego ryzyka społecznego (uwaga tłumu). Napięcie dźwigni liczy się tylko w bieżącym odczycie, bo darmowa historia ma #dni. Wynik to średnia ważona #/#/#a brakujący składnik pomijamy i przeskalowujemy wagi. To ta sama liczba co „Ryzyko łączne” na Starcie i w Kompasie. Historia sięga tak daleko, jak darmowe dane on-chain (BGeometrics, ok. #lata) i nastrojów (alternative.me, ok. #lata). Podobną kartę „Historical Summary Risk” ma płatna aplikacja Cowena; jego wagi i składniki są zamknięte.|Each day we take price risk from the selected model (#–#), on-chain risk from five indicators (#–#) and sentiment: the average of Fear & Greed / #and the monthly social risk (crowd attention). Leverage tension only counts in the current reading, because the free history covers #days. The result is a #/#/#weighted average; a missing part is skipped and the weights rescaled. It is the same number as "Summary risk" on Start and in the Compass. History goes as far back as the free on-chain data (BGeometrics, about #years) and sentiment data (alternative.me, about #years). Cowen's paid app has a similar "Historical Summary Risk" card; its weights and parts are closed.
+Średnia ważona trzech składników: #% ryzyko ceny z modelu aplikacji, #% ryzyko on-chain (pięć wskaźników z karty „Ryzyko on-chain”, a gdy ich brak, MVRV Z przeliczony na #–#) i #% nastroje: średnia z Fear & Greed / #uwagi tłumu (ryzyko społeczne z Wikipedii i obrotu) i napięcia dźwigni / #Pomijamy brakujący składnik i przeskalowujemy wagi, potrzeba co najmniej dwóch. Historia w czasie: Analiza → Ryzyko. Cowen łączy ok. #wskaźników; my liczymy jawny odpowiednik z darmowych danych.|Weighted average of three parts: #% price risk from the app's model, #% on-chain risk (five indicators from the "On-chain risk" card, or MVRV Z mapped to #–#when they are missing) and #% sentiment: the average of Fear & Greed / #crowd attention (social risk from Wikipedia and volume) and leverage tension / #A missing part is skipped and the weights rescaled; at least two are needed. History over time: Analysis → Risk. Cowen combines about #indicators; we compute an open equivalent from free data.
+Każdy składnik to percentyl z ostatnich #lat: jaka część dni miała niższą wartość. Dla płynności netto bierzemy zmianę r/r i odwracamy (spadek płynności = wyższe ryzyko). Dla S&P #bierzemy odległość od #W SMA i też odwracamy (akcje nisko = risk-off). Wynik to średnia. Dane z FRED bez klucza.|Each part is a percentile over the last #years: what share of days had a lower value. For net liquidity we take the y/y change and invert it (falling liquidity = higher risk). For the S&P #we take the distance from the #W SMA and invert it too (stocks low = risk-off). The result is the average. FRED data, no key.
+S&P #względem #W SMA|S&P #vs #W SMA
+Akcje nisko względem #-tygodniowej średniej = reżim risk-off, który zwykle ciąży też BTC.|Stocks low versus the #-week average = risk-off regime, which usually weighs on BTC too.
+Siła względem złota i akcji|Strength vs gold and stocks
+W złocie|In gold
+W akcjach|In stocks
+Porównanie w akcjach|Priced in stocks
+BTC / S&P #|BTC / S&P #
+BTC / Nasdaq|BTC / Nasdaq
+Złoto / S&P #|Gold / S&P #
+Dzielimy cenę przez cenę uncji złota. Wynik pokazuje, ile uncji kosztuje #BTC albo jednostka indeksu. Gdy wszystkie trzy paski są czerwone, wygrywa samo złoto (ucieczka do bezpieczeństwa). Gdy BTC rośnie szybciej niż Nasdaq, kapitał woli ryzyko krypto. Rekordy S&P #w dolarach przy spadającym S&P/złoto to „ukryta bessa” realna. „W akcjach”: cena BTC podzielona przez S&P #albo Nasdaq. Rosnąca linia = BTC wygrywa z giełdą, spadająca = akcje są silniejsze (Cowen: w bessie BTC zwykle traci do akcji, zanim znajdzie dno). Złoto z tokenu PAXG (#token = #uncja), dane od #w weekend akcje biorą ostatnie zamknięcie z piątku.|We divide the price by the price of an ounce of gold. The result shows how many ounces #BTC or one index unit costs. When all three bars are red, gold alone wins (flight to safety). When BTC rises faster than the Nasdaq, capital prefers crypto risk. S&P #records in dollars while S&P/gold falls is a real "hidden bear market". "In stocks": the BTC price divided by the S&P #or Nasdaq. A rising line = BTC beats the stock market, a falling one = stocks are stronger (Cowen: in a bear market BTC usually loses to stocks before it finds a bottom). Gold from the PAXG token (#token = #ounce), data since #at weekends stocks use Friday's last close.
+Zielona linia #i zielone punkty: strefa ≤ #rzadka kapitulacja nastrojów, którą Cowen nazywa oknem największej okazji do akumulacji.|Green line #and green dots: the ≤ #zone, a rare sentiment capitulation that Cowen calls the window of greatest accumulation opportunity.
+Długie okresy strachu (poniżej #) często pokrywały się z dołkami, a skrajna chciwość z lokalnymi szczytami. Zielona linia #i zielone punkty: strefa ≤ #rzadka kapitulacja nastrojów, którą Cowen nazywa oknem największej okazji do akumulacji. Wiersz „BTC #dni po” pokazuje, jak to wyglądało w liczbach: dno często przychodziło dopiero później. Indeks bywa jednak w strachu tygodniami, więc to kontekst, a nie sygnał. Źródło: alternative.me.|Long periods of fear (below #) often matched bottoms, and extreme greed local tops. Green line #and green dots: the ≤ #zone, a rare sentiment capitulation that Cowen calls the window of greatest accumulation opportunity. The "BTC #days after" row shows how it looked in numbers: the bottom often came only later. The index can stay in fear for weeks, so it is context, not a signal. Source: alternative.me.
+Strefa ≤ #(okno okazji)|Zone ≤ #(opportunity window)
+jeszcze nie było|not yet
+BTC #dni po wejściu w ≤ #|BTC #days after entering ≤ #
+F&G ≤ #|F&G ≤ #
+S&P #a #-dniowa SMA|S&P #vs #-day SMA
+Ponad #% pod #-dniową średnią: kapitulacja na akcjach. Takie wyciągnięcie zwykle było blisko lokalnego dna.|More than #% below the #-day average: capitulation in stocks. Such a stretch was usually close to a local bottom.
+Kapitulacja akcji zaczyna się dopiero ponad #% pod #-dniową średnią (sygnał z odcinka ITC #).|Stock capitulation only starts more than #% below the #-day average (signal from an ITC #talk).
+Kapitulacja przy apatii tłumu (#dni temu)|Capitulation amid crowd apathy (#days ago)
+Ryzyko łączne z nastrojów tłumu i dźwigni, nowe sugestie z odcinków|Summary risk with crowd sentiment and leverage, new ideas from episodes
+Ryzyko on-chain: wykres znów rysuje historię|On-chain risk: the chart draws history again
+#sesji: fundusze|#sessions: funds
+oddały na rynek #×|released #×
+tyle BTC, ile w tym czasie wydobyto (ok. #BTC dziennie). Do podaży z kopalni dochodzi więc podaż z ETF.|as much BTC to the market as was mined in that time (about #BTC a day). So ETF supply adds to mining supply.

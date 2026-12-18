@@ -1,16 +1,16 @@
+import { summaryNow } from '../risk/summaryNow';
 /**
  * Start → „Rano w 30 s”: kilka zdań o rynku z przyciskiem „Posłuchaj”.
  * Ten sam tekst trafia do widgetu „Rano w 30 s”; stuknięcie widgetu otwiera aplikację tutaj i od razu czyta.
  */
 import { Capacitor } from '@capacitor/core';
-import { chainRiskNow } from '../../core/chainRisk';
 import { cachedAlt } from '../../core/altData';
 import { cachedDvol } from '../../core/deribit';
 import { CmWidgets } from '../../core/native';
 import { canSpeak, isSpeaking, speak, stopSpeaking } from '../../core/speech';
 import { getData } from '../../core/store';
 import { currentLang } from '../../i18n/i18n';
-import { summaryRisk, tideBoat, liquidityRisk } from '../../math/compass';
+import { tideBoat, liquidityRisk } from '../../math/compass';
 import { dcaSuggestion } from '../../math/dcaPlan';
 import { morningLines, morningSpeech, type MorningInput, type MorningLang } from '../../math/morning';
 import { liqInput } from '../compass/compassView';
@@ -35,11 +35,10 @@ export function morningInput(now = Date.now()): MorningInput {
   const price = D.price ?? null;
   const risk = D.risk ?? null;
   const fng = D.ext?.fng?.value ?? null;
-  const z = D.onchain?.series['mvrv-zscore']?.at(-1)?.[1] ?? null;
   let sum: number | null = null;
   let liq: number | null = null;
   try {
-    sum = summaryRisk(risk ?? undefined, z, fng, chainRiskNow()?.total).total;
+    sum = summaryNow(now).total;
     liq = liquidityRisk(liqInput()).total;
   } catch {
     /* brak danych */

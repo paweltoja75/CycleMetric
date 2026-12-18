@@ -59,6 +59,12 @@ export function levScore(d: LevData): ReturnType<typeof leverageTension> & { f7:
   return { ...leverageTension({ fundingAnnualPct: f7, oiChange30dPct: oiCh, longShortRatio: lsNow }), f7, oiNow, oiCh, lsNow };
 }
 
+/** Napięcie dźwigni 0–100 z pamięci (bez pobierania), gdy dane mają najwyżej 3 dni. Do ryzyka łącznego. */
+export function levNow(now = Date.now()): number | null {
+  const c = cached();
+  return c && now - c.at < 3 * 86_400_000 ? levScore(c).score : null;
+}
+
 export async function loadLev(): Promise<{ d: LevData; stale: boolean }> {
   const c = cached();
   if (c && Date.now() - c.at < TTL) return { d: c, stale: false };

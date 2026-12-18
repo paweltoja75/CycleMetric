@@ -2,6 +2,7 @@ import { getData } from '../../core/store';
 import { cachedHashrate } from '../../core/chainExtra';
 import { sahmSeries } from '../../math/businessCycle';
 import { hashRibbons } from '../../math/hashRibbons';
+import { crowdInputs } from '../sentiment/crowdSignals';
 import { esc, fx, live, navAttr } from '../ui';
 
 /**
@@ -10,12 +11,14 @@ import { esc, fx, live, navAttr } from '../ui';
  */
 export interface Alert { text: string; cls: 'ok' | 'wa' | 'er'; nav: Record<string, unknown> }
 
-export interface AlertInput { risk?: number | null; fng?: number | null; levHot?: boolean; hashCap?: boolean; sahm?: number | null; sthRatio?: number | null }
+export interface AlertInput { risk?: number | null; fng?: number | null; levHot?: boolean; hashCap?: boolean; sahm?: number | null; sthRatio?: number | null; social?: number | null; capitAgo?: number | null }
 
 export function buildAlerts(i: AlertInput): Alert[] {
   const a: Alert[] = [];
   if (i.risk != null && i.risk < 0.2) a.push({ text: `Ryzyko ${fx(i.risk, 2)}: strefa głębokiej akumulacji`, cls: 'ok', nav: { page: 'analiza', an: 'risk', rk: 0 } });
   if (i.risk != null && i.risk > 0.8) a.push({ text: `Ryzyko ${fx(i.risk, 2)}: strefa dystrybucji`, cls: 'er', nav: { page: 'analiza', an: 'risk', rk: 0 } });
+  // sugestia #40: kapitulacja z dużym wolumenem przy apatii tłumu (ryzyko społeczne < 0,10)
+  if (i.social != null && i.social < 0.1 && i.capitAgo != null && i.capitAgo <= 56) a.push({ text: `Kapitulacja przy apatii tłumu (${i.capitAgo} dni temu)`, cls: 'ok', nav: { page: 'analiza', feat: 'watch' } });
   if (i.fng != null && i.fng <= 20) a.push({ text: `Skrajny strach (${i.fng}/100)`, cls: 'ok', nav: { page: 'analiza', an: 'risk', rk: 1 } });
   if (i.fng != null && i.fng >= 80) a.push({ text: `Skrajna chciwość (${i.fng}/100)`, cls: 'er', nav: { page: 'analiza', an: 'risk', rk: 1 } });
   if (i.levHot) a.push({ text: 'Dźwignia przegrzana: ryzyko kaskady likwidacji', cls: 'wa', nav: { page: 'analiza', an: 'risk', rk: 0, find: 'Dźwignia' } });
@@ -38,6 +41,7 @@ export function mountAlerts(el: HTMLElement): void {
       levHot: localStorage.getItem('cm_ntf_lev') === '1',
       hashCap: h?.length ? hashRibbons(h)?.state === 'capitulation' : false,
       sahm,
+      ...(() => { try { return crowdInputs(); } catch { return {}; } })(),
       sthRatio: (() => { const s = D.onchain?.series['sth-realized-price']?.at(-1)?.[1]; const p = D.price ?? D.closes.at(-1)?.[1]; return s && p ? p / s : null; })(),
     });
     el.innerHTML = list.length

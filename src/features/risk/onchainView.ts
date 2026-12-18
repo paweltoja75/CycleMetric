@@ -78,7 +78,9 @@ export function mountEtf(el: HTMLElement): void {
     c.innerHTML = `<div class="card"><div class="row"><h2>ETF Spot BTC</h2>${freshChip(oc?.fetchedAt, oc?.ok, d1?.[0], 5)}</div>
     <div class="big" style="margin-top:6px">${tot ? Math.round(tot[1]).toLocaleString('pl-PL') + ' BTC' : '—'}</div><div class="sm">w funduszach${tot && price ? ' · ok. ' + fx((tot[1] * price) / 1e9, 1) + ' mld USD' : ''}${tot ? ' · ' + dateUtc(tot[0]) : ''}</div>
     ${d1 ? row('Ostatni dzień (' + dateUtc(d1[0]) + ')', d1[1]) : ''}${f.length >= 5 ? row('5 sesji', sum(5)) : ''}${f.length >= 20 ? row('20 sesji', sum(20)) : ''}
-    ${f.length >= 5 ? `<p class="sm">5 sesji ETF = <b>${fx((sum(5) / issuance5) * 100, 0)}%</b> nowej podaży z wydobycia w tym czasie (ok. 450 BTC dziennie). Powyżej 100% fundusze wchłaniają więcej, niż kopacze wydobywają.</p>` : ''}
+    ${f.length >= 5 ? (sum(5) >= 0
+      ? `<p class="sm">5 sesji ETF = <b>${fx((sum(5) / issuance5) * 100, 0)}%</b> nowej podaży z wydobycia w tym czasie (ok. 450 BTC dziennie). Powyżej 100% fundusze wchłaniają więcej, niż kopacze wydobywają.</p>`
+      : `<p class="sm">5 sesji: fundusze <b>oddały na rynek ${fx(-sum(5) / issuance5, 1)}×</b> tyle BTC, ile w tym czasie wydobyto (ok. 450 BTC dziennie). Do podaży z kopalni dochodzi więc podaż z ETF.</p>`) : ''}
     <p class="sm">Źródło: BGeometrics (bitcoin-data.com). Dane z dnia poprzedniego, sesje giełdowe USA.</p></div>`;
   };
   draw();

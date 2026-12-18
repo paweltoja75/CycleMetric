@@ -1,9 +1,9 @@
+import { summaryNow } from '../risk/summaryNow';
 import { crowdInputs } from '../sentiment/crowdSignals';
-import { chainRiskNow } from '../../core/chainRisk';
 import { getData } from '../../core/store';
 import { DAY, detectCycles, lastCompletedStats } from '../../math/cycleStats';
 import {
-  bottomWatch, drawdownPath, liquidityRisk, midtermMonths, summaryRisk, tideBoat, topWatch, weeklyStreak,
+  belowRealized, bottomWatch, drawdownPath, liquidityRisk, midtermMonths, tideBoat, topWatch, weeklyStreak,
   type CheckItem, type LiquidityInput, type RiskPart, type WatchInput,
 } from '../../math/compass';
 import { netLiquidity } from '../../math/liquidity';
@@ -29,6 +29,7 @@ export function liqInput(at = Infinity): LiquidityInput {
     net: cut(netLiquidity(macro('WALCL'), macro('WTREGEN'), macro('RRPONTSYD')), at),
     hy: cut(macro('BAMLH0A0HYM2'), at),
     y10: cut(macro('DGS10'), at),
+    spx: cut(macro('SP500'), at),
   };
 }
 
@@ -60,7 +61,7 @@ export function watchInput(): WatchInput {
   const price = D.price ?? lastV(closes);
   const fng = D.ext?.fng?.value ?? null;
   const z = lastV(chain('mvrv-zscore'));
-  const sum = summaryRisk(D.risk, z, fng, chainRiskNow()?.total).total;
+  const sum = summaryNow(now).total;
   const liq = liquidityRisk(liqInput(), now).total;
   const liq3 = liquidityRisk(liqInput(now - 91 * DAY), now - 91 * DAY).total;
   const cycles = detectCycles(closes, now);
@@ -78,14 +79,12 @@ export function watchInput(): WatchInput {
     lowToTop: lowToTop.length ? [Math.min(...lowToTop), Math.max(...lowToTop)] : null,
     streak50w: weeklyStreak(wk, 50), streakBmsb: weeklyStreak(wk, 20),
     ...crowdInputs(now),
+    belowRP: chain('realized-price').length ? belowRealized(closes, chain('realized-price')) : null,
   };
 }
 
 function compassHtml(): string {
-  const D = getData();
-  const fng = D.ext?.fng?.value ?? null;
-  const z = lastV(chain('mvrv-zscore'));
-  const sum = summaryRisk(D.risk, z, fng, chainRiskNow()?.total);
+  const sum = summaryNow();
   const liq = liquidityRisk(liqInput());
   const tb = tideBoat(liq.total, sum.total);
   const verdict = tb
@@ -95,9 +94,9 @@ function compassHtml(): string {
     : `<div class="card"><h2>Przypływ i łódka</h2><p class="sm">Czekam na dane makro (FRED) i on-chain. Bez nich nie pokazuję werdyktu.</p></div>`;
   return verdict +
     gauge('Ryzyko łączne (łódka)', sum.total, sum.parts, '0 tanio', '1 drogo',
-      'Średnia ważona trzech składników: 50% ryzyko ceny z modelu aplikacji, 30% ryzyko on-chain (pięć wskaźników z karty „Ryzyko on-chain”, a gdy ich brak, MVRV Z przeliczony na 0–1) i 20% Fear &amp; Greed / 100. Pomijamy brakujący składnik i przeskalowujemy wagi, potrzeba co najmniej dwóch. Historia w czasie: Analiza → Ryzyko. Cowen łączy ok. 40 wskaźników; my liczymy jawny odpowiednik z darmowych danych.') +
+      'Średnia ważona trzech składników: 50% ryzyko ceny z modelu aplikacji, 30% ryzyko on-chain (pięć wskaźników z karty „Ryzyko on-chain”, a gdy ich brak, MVRV Z przeliczony na 0–1) i 20% nastroje: średnia z Fear &amp; Greed / 100, uwagi tłumu (ryzyko społeczne z Wikipedii i obrotu) i napięcia dźwigni / 100. Pomijamy brakujący składnik i przeskalowujemy wagi, potrzeba co najmniej dwóch. Historia w czasie: Analiza → Ryzyko. Cowen łączy ok. 40 wskaźników; my liczymy jawny odpowiednik z darmowych danych.') +
     gauge('Ryzyko płynności (przypływ)', liq.total, liq.parts, '0 luźno', '1 ciasno',
-      'Każdy składnik to percentyl z ostatnich 10 lat: jaka część dni miała niższą wartość. Dla płynności netto bierzemy zmianę r/r i odwracamy (spadek płynności = wyższe ryzyko). Wynik to średnia. Dane z FRED bez klucza.') +
+      'Każdy składnik to percentyl z ostatnich 10 lat: jaka część dni miała niższą wartość. Dla płynności netto bierzemy zmianę r/r i odwracamy (spadek płynności = wyższe ryzyko). Dla S&amp;P 500 bierzemy odległość od 200W SMA i też odwracamy (akcje nisko = risk-off). Wynik to średnia. Dane z FRED bez klucza.') +
     `<div class="card"><h2>Gdzie dalej</h2><div class="pills" style="flex-wrap:wrap">
       <button ${navAttr({ page: 'analiza', feat: 'liquidity' })}>Płynność i stopy</button>
       <button ${navAttr({ page: 'analiza', feat: 'watch' })}>Dno i szczyt</button>

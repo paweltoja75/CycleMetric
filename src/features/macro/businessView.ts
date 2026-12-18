@@ -71,6 +71,14 @@ export function mountBusinessClock(el: HTMLElement): void {
 let gold: Point[] = [];
 let goldTried = false;
 
+/** Odległość S&P 500 od średniej z 50 ostatnich sesji (ułamek, −0,1 = 10% pod). Sugestia #31. */
+export function sma50Stretch(s: Point[]): number | null {
+  if (s.length < 50) return null;
+  const w = s.slice(-50);
+  const m = w.reduce((a, p) => a + p[1], 0) / 50;
+  return s[s.length - 1][1] / m - 1;
+}
+
 export function mountBottomOrder(el: HTMLElement): void {
   const draw = (): void => {
     const D = getData();
@@ -85,6 +93,7 @@ export function mountBottomOrder(el: HTMLElement): void {
     el.innerHTML = `<div class="card"><div class="row"><h2>Kolejność dołków</h2><span class="chip">złoto → akcje → BTC</span></div>
     <p class="sm" style="margin:4px 0 8px">W bessach 2018 i 2022 płynność wracała najpierw do złota, potem do akcji, a na końcu do BTC. To obserwacja z kilku cykli, nie prawo.</p>
     ${turns.map(([n, t]) => row(n, t ? (t.turned ? '<span class="chip ok" style="white-space:nowrap">odbiło</span>' : '<span class="chip wa" style="white-space:nowrap">czeka</span>') : '—', t ? `Dołek 2 lat ${dateUtc(t.low[0])} (${t.daysSinceLow} dni temu), cena ${sgn(t.offLow, 0, '%')} nad nim, ${sgn(t.fromHigh, 0, '%')} od szczytu.` : 'brak danych')).join('')}
+    ${(() => { const x = spx.length > 60 ? sma50Stretch(spx) : null; return x == null ? '' : row('S&P 500 a 50-dniowa SMA', `<span class="chip ${x <= -0.1 ? 'ok' : ''}" style="white-space:nowrap">${sgn(x * 100, 1, '%')}</span>`, x <= -0.1 ? 'Ponad 10% pod 50-dniową średnią: kapitulacja na akcjach. Takie wyciągnięcie zwykle było blisko lokalnego dna.' : 'Kapitulacja akcji zaczyna się dopiero ponad 10% pod 50-dniową średnią (sygnał z odcinka ITC 2026).'); })()}
     <div class="sm" style="margin-top:8px">${have.length === 3 ? `Kolejność dołków teraz: <b>${order.map(esc).join(' → ')}</b>. ` : ''}<b>${esc(verdict)}</b></div>
     <p class="sm">„Odbiło” = dołek z 2 lat jest starszy niż 60 dni i cena jest ponad 15% wyżej (albo aktywo rośnie przez całe 2 lata). „Czeka” = brak takiego potwierdzenia.</p></div>`;
   };

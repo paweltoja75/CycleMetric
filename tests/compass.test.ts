@@ -67,3 +67,20 @@ describe('interest', () => {
     expect(interestScore(ramp(10, () => 1))).toBeNull();
   });
 });
+
+import { moodRisk } from '../src/math/compass';
+import { summaryHistory } from '../src/math/riskTools';
+describe('nastroje w ryzyku łącznym', () => {
+  it('moodRisk uśrednia F&G, tłum i dźwignię', () => {
+    expect(moodRisk({}).risk).toBeNull();
+    expect(moodRisk({ fng: 40 }).risk).toBeCloseTo(0.4, 5);
+    expect(moodRisk({ fng: 40, social: 0.1, lev: 70 }).risk).toBeCloseTo((0.4 + 0.1 + 0.7) / 3, 5);
+    expect(summaryRisk(0.2, null, { fng: 40, social: 0.1 }).total).toBeCloseTo((0.2 * 0.5 + 0.25 * 0.2) / 0.7, 5);
+  });
+  it('historia bierze miesięczne ryzyko społeczne, także dla bieżącego miesiąca', () => {
+    const t1 = Date.UTC(2024, 0, 10), t2 = Date.UTC(2024, 1, 5);
+    const h = summaryHistory([[t1, 0.4], [t2, 0.4]], [], [[t1, 60], [t2, 60]], undefined, [[Date.UTC(2024, 0, 1), 0.2]]);
+    expect(h[0][1]).toBeCloseTo((0.4 * 0.5 + 0.4 * 0.2) / 0.7, 5);
+    expect(h[1][1]).toBeCloseTo(h[0][1], 5);
+  });
+});

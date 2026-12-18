@@ -32,15 +32,36 @@ const API = 'https://api.binance.com/api/v3';
 const CACHE_KEY = 'cm_market_cache_v1';
 export const TRACKED_ASSETS = ['BTC', 'ETH', 'SOL', 'LINK', 'XRP', 'ADA', 'DOGE', 'AVAX'];
 
-export async function fetchWithTimeout(url: string, timeoutMs = 8000): Promise<Response> {
+const SPOT = 'https://api.binance.com/api/v3/';
+/** Publiczny mirror danych rynkowych Binance: działa tam, gdzie api.binance.com jest zablokowane (np. USA, część sieci firmowych). */
+const SPOT_MIRROR = 'https://data-api.binance.vision/api/v3/';
+let spotBlocked = false;
+
+async function fetchOnce(url: string, timeoutMs: number): Promise<Response> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(url, { signal: controller.signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) throw Object.assign(new Error(`HTTP ${res.status}`), { status: res.status });
     return res;
   } finally {
     clearTimeout(timer);
+  }
+}
+
+/** fetch z limitem czasu; zapytania do Binance spot przy blokadzie (451/403/brak sieci) idą do mirrora. */
+export async function fetchWithTimeout(url: string, timeoutMs = 8000): Promise<Response> {
+  if (!url.startsWith(SPOT)) return fetchOnce(url, timeoutMs);
+  const alt = SPOT_MIRROR + url.slice(SPOT.length);
+  if (spotBlocked) return fetchOnce(alt, timeoutMs);
+  try {
+    return await fetchOnce(url, timeoutMs);
+  } catch (e) {
+    const st = (e as { status?: number }).status;
+    if (st != null && st !== 451 && st !== 403) throw e; // zwykły błąd zapytania, mirror nie pomoże
+    const r = await fetchOnce(alt, timeoutMs);
+    spotBlocked = true;
+    return r;
   }
 }
 

@@ -1,8 +1,8 @@
-import { chainRiskNow } from '../../core/chainRisk';
+import { summaryNow } from '../risk/summaryNow';
 import { Capacitor } from '@capacitor/core';
 import { getData } from '../../core/store';
 import { cachedInterest, interestScore } from '../../core/interestData';
-import { bottomWatch, liquidityRisk, summaryRisk, tideBoat, topWatch } from '../../math/compass';
+import { bottomWatch, liquidityRisk, tideBoat, topWatch } from '../../math/compass';
 import { dcaSuggestion } from '../../math/dcaPlan';
 import { liqInput, watchInput } from '../compass/compassView';
 import { upcoming } from '../macro/events';
@@ -38,7 +38,7 @@ export function current(): Day | null {
   if (!D.price) return null;
   const fng = D.ext?.fng?.value ?? null;
   const z = lastV('mvrv-zscore');
-  return { price: D.price, risk: D.risk ?? null, sum: summaryRisk(D.risk, z, fng, chainRiskNow()?.total).total, liq: liquidityRisk(liqInput()).total, fng, z };
+  return { price: D.price, risk: D.risk ?? null, sum: summaryNow().total, liq: liquidityRisk(liqInput()).total, fng, z };
 }
 
 function remember(d: Day): Day | null {
