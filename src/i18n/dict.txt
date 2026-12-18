@@ -1813,3 +1813,12 @@ Klątwa zwycięzcy|Winner's curse
 Krach|Crash
 Kac i dołek|Hangover and trough
 Pokaż w aplikacji|Show in app
+Przeanalizowane|Analysed
+Do analizy|To analyse
+Zaakceptowane|Accepted
+Niezaakceptowane|Not accepted
+Filtr|Filter
+Wszystkie odcinki są już przeanalizowane.|All episodes are already analysed.
+Żaden odcinek nie ma jeszcze analizy.|No episode has been analysed yet.
+Nie ma jeszcze zaakceptowanych sugestii.|No accepted suggestions yet.
+Wszystkie sugestie są zaakceptowane.|All suggestions are accepted.

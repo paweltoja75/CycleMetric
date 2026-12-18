@@ -47,10 +47,43 @@ const busyIds = new Set<string>();
 const errs = new Map<string, string>();
 let lastRefresh = 0;
 
+/** Filtry list: odcinki (wszystkie / przeanalizowane / do analizy) i sugestie (wszystkie / zaakceptowane / niezaakceptowane). Wybór zostaje w telefonie. */
+type EpF = 'all' | 'done' | 'todo';
+type SgF = 'all' | 'ok' | 'todo';
+const EPF = 'cm_cw_epf', SGF = 'cm_cw_sgf';
+const readF = <T extends string>(k: string, ok: readonly T[]): T => {
+  try { const v = localStorage.getItem(k) as T | null; return v && ok.includes(v) ? v : ok[0]; } catch { return ok[0]; }
+};
+let epF: EpF = readF<EpF>(EPF, ['all', 'done', 'todo']);
+let sgF: SgF = readF<SgF>(SGF, ['all', 'ok', 'todo']);
+const saveF = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* pełna pamięć */ } };
+
+/** Rząd przycisków filtra; liczba w osobnym elemencie, żeby etykieta tłumaczyła się słownikiem. */
+function filterRow(attr: string, cur: string, opts: Array<[string, string, number]>): string {
+  return `<div class="cw-f" role="group" aria-label="Filtr">${opts.map(([v, l, n]) => `<button ${attr}="${v}" class="${v === cur ? 'on' : ''}" aria-pressed="${v === cur}"><span>${l}</span> <span class="n">${n}</span></button>`).join('')}</div>`;
+}
+
+/** Odcinki zostają w kolejności od najnowszych; filtr tylko je przesiewa. */
+export function filterEpisodes(eps: Episode[], f: EpF): Episode[] {
+  return f === 'all' ? eps : eps.filter((e) => (f === 'todo' ? !!e.pending : !e.pending));
+}
+
+function episodesHtml(eps: Episode[]): string {
+  if (!eps.length) return '<p class="sm">Brak odcinków. Sprawdź połączenie z internetem.</p>';
+  const todo = eps.filter((e) => e.pending).length;
+  const shown = filterEpisodes(eps, epF);
+  const row = filterRow('data-ef', epF, [['all', 'Wszystkie', eps.length], ['done', 'Przeanalizowane', eps.length - todo], ['todo', 'Do analizy', todo]]);
+  const empty = epF === 'todo' ? 'Wszystkie odcinki są już przeanalizowane.' : 'Żaden odcinek nie ma jeszcze analizy.';
+  return row + (shown.length ? shown.map(episodeCard).join('') : `<p class="sm">${empty}</p>`);
+}
+
 function suggestionsHtml(eps: Episode[]): string {
   const g = suggestionsBySection(eps);
   if (!g.length) return '<p class="sm">Sugestie pojawią się po pierwszej analizie odcinka.</p>';
   const dec = decisions();
+  const all = g.flatMap(([, v]) => v.map((s) => dec[suggKey(s.ep.id, s.text)]));
+  const nOk = all.filter((d) => d === 'ok').length;
+  const row = filterRow('data-sf', sgF, [['all', 'Wszystkie', all.length], ['ok', 'Zaakceptowane', nOk], ['todo', 'Niezaakceptowane', all.length - nOk]]);
   const gh = creatorMode();
   const item = (sec: string, s: Sugg) => {
     const k = suggKey(s.ep.id, s.text), d = dec[k];
@@ -63,13 +96,15 @@ function suggestionsHtml(eps: Episode[]): string {
     return `<li>${esc(s.text)} <span class="sm">· ${esc(s.ep.date)}</span>${pl}<div class="cw-act">${btns}</div></li>`;
   };
   const open = g.map(([k, v]) => {
-    const todo = v.filter((s) => !dec[suggKey(s.ep.id, s.text)]);
-    const ok = v.filter((s) => dec[suggKey(s.ep.id, s.text)] === 'ok');
+    const todo = sgF === 'ok' ? [] : v.filter((s) => !dec[suggKey(s.ep.id, s.text)]);
+    const ok = sgF === 'todo' ? [] : v.filter((s) => dec[suggKey(s.ep.id, s.text)] === 'ok');
     if (!todo.length && !ok.length) return '';
-    return `<details open><summary>${esc(k)} <span class="sm">(${todo.length} do decyzji)</span></summary><ul class="cw-ul">${todo.map((s) => item(k, s)).join('')}${ok.map((s) => item(k, s)).join('')}</ul></details>`;
+    const cnt = sgF === 'ok' ? `<span class="sm">(${ok.length})</span>` : `<span class="sm">(${todo.length} do decyzji)</span>`;
+    return `<details open><summary>${esc(k)} ${cnt}</summary><ul class="cw-ul">${todo.map((s) => item(k, s)).join('')}${ok.map((s) => item(k, s)).join('')}</ul></details>`;
   }).join('');
-  const rej = g.flatMap(([k, v]) => v.filter((s) => dec[suggKey(s.ep.id, s.text)] === 'no').map((s) => item(k, s)));
-  return `<p class="sm">${gh ? 'Akceptuj otwiera gotowe zgłoszenie na GitHubie (kliknij tam „Create”). Nic nie zmienia się w aplikacji samo.' : 'Akceptuj zapisuje sugestię na Twojej liście. Nic nie zmienia się w aplikacji samo.'}</p>` + open +
+  const rej = sgF === 'ok' ? [] : g.flatMap(([k, v]) => v.filter((s) => dec[suggKey(s.ep.id, s.text)] === 'no').map((s) => item(k, s)));
+  const none = !open && !rej.length ? `<p class="sm">${sgF === 'ok' ? 'Nie ma jeszcze zaakceptowanych sugestii.' : 'Wszystkie sugestie są zaakceptowane.'}</p>` : '';
+  return row + `<p class="sm">${gh ? 'Akceptuj otwiera gotowe zgłoszenie na GitHubie (kliknij tam „Create”). Nic nie zmienia się w aplikacji samo.' : 'Akceptuj zapisuje sugestię na Twojej liście. Nic nie zmienia się w aplikacji samo.'}</p>` + open + none +
     (rej.length ? `<details><summary>Odrzucone <span class="sm">(${rej.length})</span></summary><ul class="cw-ul">${rej.join('')}</ul></details>` : '');
 }
 
@@ -102,7 +137,7 @@ function render(eps: Episode[], tab: Tab): string {
   const seg = `<div class="seg" id="cwSeg" style="grid-template-columns:1fr 1fr 1fr"><button data-cw="odc" class="${tab === 'odc' ? 'on' : ''}">Odcinki</button><button data-cw="sug" class="${tab === 'sug' ? 'on' : ''}">Sugestie${pendingSuggestions(eps) ? ` (${pendingSuggestions(eps)})` : ''}</button><button data-cw="tw" class="${tab === 'tw' ? 'on' : ''}">Obserwowani</button></div>`;
   const body = tab === 'tw' ? creatorsHtml() : tab === 'odc'
     ? `<div class="row" style="margin-bottom:8px"><span class="sm" id="cwUpd">${lastRefresh ? `Sprawdzone ${new Date(lastRefresh).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}` : ''}</span><button class="cw-b" id="cwRefresh" aria-label="Sprawdź nowe odcinki">⟳ Odśwież</button></div>` +
-      (eps.length ? eps.map(episodeCard).join('') : '<p class="sm">Brak odcinków. Sprawdź połączenie z internetem.</p>')
+      episodesHtml(eps)
     : suggestionsHtml(eps);
   return seg + `<div id="cwBody" style="margin-top:10px">${body}</div><p class="sm" style="margin-top:10px">Notatki robi AI, które ogląda cały film (obraz i dźwięk). Liczby z wykresów warto sprawdzić w odcinku.</p>`;
 }
@@ -142,6 +177,8 @@ function open(): void {
     window.__CM_SHEET2__?.('Wiadomości · twórcy', render(eps, tab));
     const $ = (id: string) => document.getElementById(id);
     document.querySelectorAll<HTMLElement>('#cwSeg [data-cw]').forEach((b) => (b.onclick = () => show(eps, b.dataset.cw as Tab)));
+    document.querySelectorAll<HTMLElement>('#cwBody [data-ef]').forEach((b) => (b.onclick = () => { epF = b.dataset.ef as EpF; saveF(EPF, epF); show(eps, 'odc'); }));
+    document.querySelectorAll<HTMLElement>('#cwBody [data-sf]').forEach((b) => (b.onclick = () => { sgF = b.dataset.sf as SgF; saveF(SGF, sgF); show(eps, 'sug'); }));
     document.querySelectorAll<HTMLElement>('#cwBody [data-dec]').forEach((b) => b.addEventListener('click', () => {
       decide(b.dataset.k!, (b.dataset.dec || null) as 'ok' | 'no' | null);
       setTimeout(() => show(eps, 'sug'), 50); // link „Akceptuj” zdąży otworzyć GitHuba

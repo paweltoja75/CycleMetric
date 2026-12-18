@@ -19,6 +19,14 @@ export const CHANGELOG: Release[] = [
   },
   {
     date: '18.12.2026',
+    title: 'Wiadomości: filtry odcinków i sugestii',
+    items: [
+      'Wiadomości → Odcinki: filtr Wszystkie / Przeanalizowane / Do analizy. Kolejność zostaje od najnowszych. W „Do analizy” szybko klikasz „Analizuj teraz”, w „Przeanalizowane” czytasz podsumowania.',
+      'Wiadomości → Sugestie: filtr Wszystkie / Zaakceptowane / Niezaakceptowane. Wybrany filtr zostaje zapamiętany.',
+    ],
+  },
+  {
+    date: '18.12.2026',
     title: 'Cykle w grupach, poprawiony Benner i kolejne sugestie',
     items: [
       'Cykle → Mapa cykli → Fale cykli: cykle w grupach (Bitcoin, polityczne, koniunkturalne, długie i światowe, Benner). Średnia liczy się tylko w jednej grupie. Przy każdym cyklu: co to jest, jak go używać, siła dowodów i najbliższy szczyt albo dołek.',
