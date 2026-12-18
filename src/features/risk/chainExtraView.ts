@@ -1,3 +1,4 @@
+import { stableDominance, stableDomSignal } from '../../math/stablecoins';
 import { getData } from '../../core/store';
 import { cachedHashrate, cachedStables, loadHashrate, loadStables } from '../../core/chainExtra';
 import { hashRibbons } from '../../math/hashRibbons';
@@ -56,6 +57,7 @@ export function mountStables(el: HTMLElement): void {
     const ssr = D.price ? (D.price * btcSupply) / (now * 1e9) : null;
     t.innerHTML = `<div class="row" style="min-height:44px"><span>Łącznie<br><span class="sm">30 dni ${c30 == null ? '—' : sgn(c30, 1, '%')} · 90 dni ${c90 == null ? '—' : sgn(c90, 1, '%')}</span></span><b>${fx(now, 0)} mld USD</b></div>
     <div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>SSR (BTC / stablecoiny)<br><span class="sm">niżej = więcej siły nabywczej</span></span><b>${ssr == null ? '—' : fx(ssr, 1)}</b></div>
+    ${(() => { const sg = stableDomSignal(stableDominance(pts, D.closes)); return sg ? `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>Dominacja stablecoinów vs BTC<br><span class="sm">przybliżenie USDT.D · zakres 90 dni ${fx(sg.lo, 2)}–${fx(sg.hi, 2)}%. ${sg.state === 'riskoff' ? '<b>Wybicie ponad maksimum 90 dni: kapitał ucieka do „gotówki krypto”, sygnał ostrożności.</b>' : sg.state === 'riskon' ? '<b>Spadek pod minimum 90 dni: kapitał wraca do BTC, apetyt na ryzyko.</b>' : 'W zakresie: poziomem unieważnienia jest wybicie ponad maksimum (ucieczka od ryzyka).'}</span></span><b>${fx(sg.now, 2)}%</b></div>` : ''; })()}
     <p class="sm" style="margin:4px 0">${c90 == null ? '' : c90 > 3 ? 'Podaż rośnie: płynność napływa do krypto.' : c90 < -1 ? 'Podaż maleje: płynność odpływa z krypto.' : 'Podaż stoi w miejscu.'}</p>`;
     const btc = D.closes.filter((p) => p[0] >= pts[0][0]);
     chart.setSeries([

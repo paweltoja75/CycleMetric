@@ -1,6 +1,6 @@
 import { getData } from '../../core/store';
 import { loadPair } from '../../core/pairData';
-import { assetRisk, COMMODITIES, fairYieldFromRatio, momentum, monthly, ratioMonthly } from '../../math/commodities';
+import { assetRisk, COMMODITIES, demandDestruction, dominoChain, fairYieldFromRatio, momentum, monthly, ratioMonthly } from '../../math/commodities';
 import type { Point } from '../../math/stats';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { esc, fx, live, sgn } from '../ui';
@@ -46,6 +46,17 @@ export function mountCommodities(el: HTMLElement): void {
     });
     const ranked = rows.filter((r) => r.mom != null).sort((a, b) => b.mom! - a.mom!);
     el.querySelector<HTMLElement>('[data-cm-lead]')!.innerHTML = ranked.length ? `Najsilniejszy w 12 mies.: <b>${esc(ranked[0].c.name)}</b> (${sgn(ranked[0].mom, 0, '%')}), najsłabszy: <b>${esc(ranked[ranked.length - 1].c.name)}</b> (${sgn(ranked[ranked.length - 1].mom, 0, '%')})` : 'Pobieram ceny surowców…';
+    const M = getData().macro ?? {};
+    const dd = demandDestruction(seriesOf('PCOPPUSDM'), seriesOf('DCOILWTICO'), M.T10YIE?.pts ?? []);
+    const dom = dominoChain([
+      { name: 'BTC', m: monthly(getData().closes) }, { name: 'miedź', m: seriesOf('PCOPPUSDM') },
+      { name: 'ropa', m: seriesOf('DCOILWTICO') }, { name: 'S&P 500', m: monthly(M.SP500?.pts ?? []) },
+    ]);
+    const nDown = dom.filter((d) => d.down).length;
+    const lead = el.querySelector<HTMLElement>('[data-cm-lead]')!;
+    if (dd.risk != null) lead.innerHTML += `<div style="margin-top:8px;padding-top:6px;border-top:1px solid var(--d)"><div class="row"><span>Surowce przemysłowe (miedź + ropa)</span><b style="color:${riskColor(dd.risk)}">ryzyko ${fx(dd.risk, 2)}</b></div>
+      <div class="sm">6 mies.: miedź ${sgn(dd.cu6, 0, '%')}, ropa ${sgn(dd.oil6, 0, '%')} · oczekiwana inflacja 3 mies. ${dd.be3 == null ? '—' : sgn(dd.be3, 2, ' pp')}. ${dd.state === 'destruction' ? '<b>Destrukcja popytu:</b> metale i paliwo tanieją razem z oczekiwaną inflacją, gospodarka hamuje.' : dd.state === 'reflation' ? 'Reflacja: popyt na surowce rośnie razem z oczekiwaną inflacją.' : 'Obraz mieszany, bez wyraźnej destrukcji popytu.'}</div>
+      <div class="sm" style="margin-top:4px">Kaskada (3 mies.): ${dom.map((d) => `${d.down ? '▼' : '▲'} ${esc(d.name)} ${sgn(d.mom, 0, '%')}`).join(' → ')}. ${nDown === 0 ? 'Żadna kostka nie upadła.' : dom.every((d, i) => i >= nDown ? !d.down : d.down) ? `Domino przewraca się po kolei (${nDown} z 4): BTC często prowadzi resztę.` : `${nDown} z 4 w trendzie spadkowym, nie po kolei.`}</div></div>`;
     el.querySelector<HTMLElement>('[data-cm-list]')!.innerHTML = ['energia', 'metale', 'szlachetne'].map((g) => `<div class="sm" style="margin:8px 0 2px;text-transform:uppercase;letter-spacing:.05em">${g}</div>` + rows.filter((r) => r.c.group === g).map((r) => `<div style="padding:6px 0;border-top:1px solid var(--d)"><div class="row"><span>${esc(r.c.name)}</span><span><b>${r.last ? fx(r.last[1], r.last[1] < 20 ? 2 : 0) : '—'}</b> <span class="sm">${esc(r.c.unit)}</span></span></div>
       <div style="height:6px;background:var(--d);border-radius:3px;margin:4px 0"><div style="height:6px;width:${(r.risk ?? 0) * 100}%;background:${riskColor(r.risk ?? 0)};border-radius:3px"></div></div>
       <div class="sm">ryzyko ${r.risk == null ? '—' : fx(r.risk, 2)} · 12 mies. ${sgn(r.mom, 0, '%')} · ${esc(r.c.note)}</div></div>`).join('')).join('');

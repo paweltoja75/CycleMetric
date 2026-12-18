@@ -1,5 +1,6 @@
 import { summaryNow } from '../risk/summaryNow';
 import { crowdInputs } from '../sentiment/crowdSignals';
+import { mriNow } from '../risk/mriNow';
 import { getData } from '../../core/store';
 import { DAY, detectCycles, lastCompletedStats } from '../../math/cycleStats';
 import {
@@ -101,6 +102,8 @@ export function watchInput(): WatchInput {
     streak50w: weeklyStreak(wk, 50), streakBmsb: weeklyStreak(wk, 20),
     ...crowdInputs(now),
     belowRP: chain('realized-price').length ? belowRealized(closes, chain('realized-price')) : null,
+    mri: (() => { const m = mriNow(); return m ? { last: m.last, q10: m.q10, q90: m.q90 } : null; })(),
+    tmm: lastV(chain('true-market-mean')),
   };
 }
 

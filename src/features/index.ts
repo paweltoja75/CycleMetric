@@ -58,6 +58,7 @@ import { mountSummaryHist } from './risk/summaryHistView';
 import { mountRiskDca } from './risk/riskDcaView';
 import { mountMidterm } from './cycles/midtermView';
 import { mountCowenButton } from './cowen/cowenInbox';
+import { mountKnow } from './compass/itcNotes';
 import { mountCapitulation } from './sentiment/capitView';
 import { initMorningOpen, mountMorning } from './start/morningView';
 import { mountDvol, mountExpiries } from './risk/optionsView';
@@ -111,6 +112,7 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   drawdown: mountDrawdown,
   midtermmonths: mountMidtermMonths,
   academy: mountAcademy,
+  know: mountKnow,
   'fng-gauge': mountFngGauge,
   quick: mountQuick,
   notify: mountNotify,

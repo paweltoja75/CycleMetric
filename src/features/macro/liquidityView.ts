@@ -1,6 +1,6 @@
 import { getData, subscribe } from '../../core/store';
 import { globalLiquidity, globalParts, netLiquidity, tgaBn } from '../../math/liquidity';
-import { changeOver, yoy, type Point } from '../../math/stats';
+import { changeOver, pctOver, valueAt, yoy, type Point } from '../../math/stats';
 import { MultiChart, compactNum, type LineSeries } from '../../ui/chart/multiChart';
 import { bnUsd, dateUtc, esc, freshChip, fx, sgn, spark } from '../ui';
 
@@ -59,6 +59,33 @@ function globalRow(net: Point[]): string {
   return rowHtml('Płynność globalna (Fed + EBC + BoJ)', bnUsd(g[g.length - 1][1]), `Fed netto ${bnUsd(p.fed)} · EBC ${bnUsd(p.ecb)} · BoJ ${bnUsd(p.boj)} · 13 tyg. ${ch == null ? '—' : sgn(ch, 0, ' mld')}. Metoda Michaela Howella: ok. 5–6-letni cykl płynności świata, który dobrze tłumaczył hossy BTC. Ten składnik liczy ryzyko płynności w Kompasie.`, g);
 }
 
+/** Sugestia #143: udział obligacji w portfelu Fed (SOMA) w całym długu USA, czyli skala „monetyzacji” długu. */
+export function somaShare(treast: Point[], debt: Point[]): Point[] {
+  const out: Point[] = [];
+  for (const [t, v] of debt) { const f = valueAt(treast, t); if (f != null && v > 0) out.push([t, (f / v) * 100]); }
+  const lt = treast[treast.length - 1], ld = debt[debt.length - 1];
+  if (lt && ld && lt[0] > ld[0]) out.push([lt[0], (lt[1] / ld[1]) * 100]);
+  return out;
+}
+
+function somaRow(): string {
+  const s = somaShare(pts('TREAST'), pts('GFDEBTN'));
+  const l = last(s);
+  if (!l) return '';
+  const y = valueAt(s, l[0] - 365 * DAY);
+  return rowHtml('Fed jako właściciel długu USA (SOMA)', fx(l[1], 1) + '%', `udział obligacji w portfelu Fed w całym długu federalnym · rok temu ${y == null ? '—' : fx(y, 1) + '%'}. Rośnie, gdy Fed kupuje dług (QE, „monetyzacja”), co historycznie sprzyjało złotu i BTC; spada przy QT.`, s);
+}
+
+/** Sugestie #126, #132: presja na waluty Wschodu (juan, jen) na tle dolara. Słabnące CNY i JPY = drożejący dolar, mniej płynności dla świata. */
+function eastWestRow(): string {
+  const cny = pts('DEXCHUS'), jpy = pts('DEXJPUS'), dx = pts('DTWEXBGS');
+  const c = pctOver(cny, 91), j = pctOver(jpy, 91), d = pctOver(dx, 91);
+  if (c == null && j == null) return '';
+  const weak = [c, j].filter((x) => x != null && x > 1.5).length;
+  const txt = weak === 2 ? 'Juan i jen słabną naraz: dolar drenuje płynność Azji, zwykle wiatr w oczy dla ryzyka.' : weak === 1 ? 'Jedna z walut Azji pod presją.' : [c, j].every((x) => x == null || x < -1.5) ? 'Juan i jen się umacniają: luzowanie dolara, sprzyja płynności świata.' : 'Kursy Azji bez dużej presji.';
+  return rowHtml('Wschód vs dolar (juan, jen)', `${weak}/2 słabnie`, `3 mies.: USD/CNY ${c == null ? '—' : sgn(c, 1, '%')} · USD/JPY ${j == null ? '—' : sgn(j, 1, '%')} · dolar szeroki ${d == null ? '—' : sgn(d, 1, '%')}. ${txt}`, jpy);
+}
+
 function summaryHtml(): string {
   const m = getData().macro ?? {};
   const net = netLiquidity(pts('WALCL'), pts('WTREGEN'), pts('RRPONTSYD'));
@@ -80,12 +107,14 @@ function summaryHtml(): string {
   ${rowHtml('− Konto Skarbu (TGA)', g ? bnUsd(tgaBn(g[1])) : '—', 'gotówka rządu w Fed, wzrost zabiera płynność · ' + d(g))}
   ${rowHtml('− Reverse repo (ON RRP)', r ? bnUsd(r[1]) : '—', 'nadwyżka gotówki parkowana w Fed · ' + d(r))}
   ${globalRow(net)}
+  ${somaRow()}
   <p class="sm">Płynność netto = bilans Fed − TGA − reverse repo. To przybliżenie płynności w systemie USA. Związek z BTC jest luźny i z opóźnieniem, nie działa liniowo.</p></div>
   <div class="card"><div class="row"><h2>Składowe makro</h2><span class="chip">FRED</span></div>
   ${rowHtml('Podaż pieniądza M2 (USA)', m2v ? bnUsd(m2v[1]) : '—', 'r/r ' + (m2l ? sgn(m2l[1], 1, '%') : '—') + ' · ' + d(m2v), m2)}
   ${rowHtml('Stopa Fed', fl && fu ? `${fx(fl[1], 2)}–${fx(fu[1], 2)}%` : '—', 'zmiana 12 mies. ' + (changeOver(pts('DFEDTARU'), 365) == null ? '—' : sgn(changeOver(pts('DFEDTARU'), 365)!, 2, ' pp')))}
   ${rowHtml('Rentowność 10Y / 2Y', y10 && y2 ? `${fx(y10[1], 2)}% / ${fx(y2[1], 2)}%` : '—', 'koszt pieniądza · ' + d(y10), pts('DGS10'))}
   ${rowHtml('Krzywa 10Y–2Y', cv ? sgn(cv[1], 2, ' pp') : '—', cv ? (cv[1] < 0 ? 'odwrócona: historycznie sygnał przedrecesyjny' : 'dodatnia: po długim odwróceniu normalizacja bywała przed recesją') : '—')}
+  ${eastWestRow()}
   ${rowHtml('Dolar (szeroki indeks)', dx ? fx(dx[1], 1) : '—', 'silny dolar zwykle ciąży BTC · 3 mies. ' + (changeOver(pts('DTWEXBGS'), 91) == null ? '—' : sgn(changeOver(pts('DTWEXBGS'), 91)!, 1)), pts('DTWEXBGS'))}
   ${rowHtml('Spread obligacji HY', hy ? fx(hy[1], 2) + ' pp' : '—', 'rosnący spread = stres kredytowy · 3 mies. ' + (changeOver(pts('BAMLH0A0HYM2'), 91) == null ? '—' : sgn(changeOver(pts('BAMLH0A0HYM2'), 91)!, 2, ' pp')), pts('BAMLH0A0HYM2'))}
   <p class="sm">Dane z FRED bez klucza, odświeżane co 3 godziny. Większość serii ma 1–7 dni opóźnienia publikacji.</p></div>`;

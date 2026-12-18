@@ -244,6 +244,10 @@ export interface WatchInput {
   social?: number | null;
   /** epizody ceny pod ceną realizowaną: bieżący (dni) i poprzednie [rok startu, dni] */
   belowRP?: { now: number | null; past: Array<[number, number]> } | null;
+  /** Mean Reversion Index i jego decyle Q10/Q90 (sugestia #107) */
+  mri?: { last: number; q10: number; q90: number } | null;
+  /** True Market Mean: koszt aktywnych inwestorów (sugestie #74, #107) */
+  tmm?: number | null;
 }
 
 /**
@@ -293,7 +297,8 @@ export function bottomWatch(i: WatchInput): { items: CheckItem[]; confirm: Check
   const items: CheckItem[] = [
     { label: 'Ryzyko łączne poniżej 0,2', ok: i.summary == null ? null : i.summary < 0.2, detail: `teraz ${n2(i.summary)} · co ok. 4 lata reset poniżej 0,2` },
     { label: 'Ryzyko ceny poniżej 0,3', ok: i.priceRisk == null ? null : i.priceRisk < 0.3, detail: `teraz ${n2(i.priceRisk)}` },
-    { label: 'MVRV Z poniżej 0 (cena pod realizowaną)', ok: i.mvrvZ == null ? null : i.mvrvZ < 0, detail: `MVRV Z ${n2(i.mvrvZ)}${i.realized && i.price ? ` · cena realizowana ${Math.round(i.realized).toLocaleString('pl-PL')} USD` : ''}${rpTxt(i.belowRP)}` },
+    { label: 'MVRV Z poniżej 0 (cena pod realizowaną)', ok: i.mvrvZ == null ? null : i.mvrvZ < 0, detail: `MVRV Z ${n2(i.mvrvZ)}${i.realized && i.price ? ` · cena realizowana ${Math.round(i.realized).toLocaleString('pl-PL')} USD` : ''}${i.tmm && i.price ? ` · True Market Mean ${Math.round(i.tmm).toLocaleString('pl-PL')} USD (cena ${i.price < i.tmm ? 'pod nią: kapitulacja aktywnych' : 'nad nią'})` : ''}${rpTxt(i.belowRP)}` },
+    { label: 'Mean Reversion Index w dolnym decylu (Q10)', ok: i.mri == null ? null : i.mri.last <= i.mri.q10, detail: i.mri == null ? 'brak danych' : `teraz ${n2(i.mri.last)} · próg Q10 ${n2(i.mri.q10)} · 9 kotwic ceny (Check): wyprzedanie trwało zwykle krótko` },
     { label: 'NUPL poniżej 0 (więcej monet na stracie)', ok: i.nupl == null ? null : i.nupl < 0, detail: `NUPL ${n2(i.nupl, 3)} · przybliżenie „podaż w stracie > w zysku”` },
     { label: 'Skrajny strach (F&G poniżej 25)', ok: i.fng == null ? null : i.fng < 25, detail: `F&G ${i.fng == null ? '—' : Math.round(i.fng)}` },
     { label: 'Apatia tłumu (ryzyko społeczne poniżej 0,10)', ok: i.social == null ? null : i.social < 0.1, detail: `teraz ${n2(i.social)} · Wikipedia i obrót, dna cykli wypadały przy niskiej uwadze` },
@@ -329,6 +334,7 @@ export function topWatch(i: WatchInput): { items: CheckItem[]; confirm: CheckIte
     { label: 'Ryzyko łączne powyżej 0,8', ok: i.summary == null ? null : i.summary > 0.8, detail: `teraz ${n2(i.summary)}` },
     { label: 'Ryzyko ceny powyżej 0,8', ok: i.priceRisk == null ? null : i.priceRisk > 0.8, detail: `teraz ${n2(i.priceRisk)}` },
     { label: 'MVRV Z powyżej 5', ok: i.mvrvZ == null ? null : i.mvrvZ > 5, detail: `MVRV Z ${n2(i.mvrvZ)} · szczyty kolejnych cykli były coraz niższe` },
+    { label: 'Mean Reversion Index w górnym decylu (Q90)', ok: i.mri == null ? null : i.mri.last >= i.mri.q90, detail: i.mri == null ? 'brak danych' : `teraz ${n2(i.mri.last)} · próg Q90 ${n2(i.mri.q90)}` },
     { label: 'NUPL powyżej 0,6 (wiara/euforia)', ok: i.nupl == null ? null : i.nupl > 0.6, detail: `NUPL ${n2(i.nupl, 3)}` },
     { label: 'Skrajna chciwość (F&G powyżej 80)', ok: i.fng == null ? null : i.fng > 80, detail: `F&G ${i.fng == null ? '—' : Math.round(i.fng)}` },
     { label: 'Euforia uwagi tłumu (ryzyko społeczne powyżej 0,8)', ok: i.social == null ? null : i.social > 0.8, detail: `teraz ${n2(i.social)}` },

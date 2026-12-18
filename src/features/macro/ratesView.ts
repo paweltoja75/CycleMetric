@@ -1,7 +1,9 @@
 import { getData } from '../../core/store';
-import { changeOver, type Point } from '../../math/stats';
+import { changeOver, pctOver, type Point } from '../../math/stats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { rateExpectations } from '../../math/fedCycles';
+import { fedVsNeutral } from '../../math/macroStress';
+import { loadPair } from '../../core/pairData';
 import { DAY, esc, fx, live, sgn, spark } from '../ui';
 
 /**
@@ -39,6 +41,35 @@ function extraPts(k: string, M: Record<string, { pts: Point[] } | undefined>): P
   return M.T10YIE?.pts ?? [];
 }
 
+let gold: Point[] = [];
+let goldTried = false;
+
+/**
+ * Stopy względem neutralnej (sugestie #118, #128): Fed względem mediany „longer run” z projekcji FOMC,
+ * EBC względem przedziału neutralnej z szacunków EBC (1,75–2,25%, publikacje 2024–2025).
+ */
+export const ECB_NEUTRAL: [number, number] = [1.75, 2.25];
+function neutralHtml(M: Record<string, { pts: Point[] } | undefined>): string {
+  const gap = fedVsNeutral(M.DFEDTARU?.pts ?? [], M.FEDTARMDLR?.pts ?? []);
+  const n = last(M.FEDTARMDLR?.pts), g = gap.length ? gap[gap.length - 1][1] : null;
+  const ecb = last(M.ECBDFR?.pts);
+  const word = (x: number): string => (x > 0.5 ? 'hamuje gospodarkę' : x < -0.5 ? 'luzuje, pobudza' : 'blisko neutralnej');
+  const ecbGap = ecb == null ? null : ecb > ECB_NEUTRAL[1] ? ecb - ECB_NEUTRAL[1] : ecb < ECB_NEUTRAL[0] ? ecb - ECB_NEUTRAL[0] : 0;
+  return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Fed względem neutralnej<br><span class="sm">${n == null ? 'brak projekcji FOMC' : `neutralna wg FOMC ${fx(n, 2)}% · ${g == null ? '' : word(g)}`}</span></span><b>${g == null ? '—' : sgn(g, 2, ' pp')}</b></div>
+  <div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>EBC względem neutralnej<br><span class="sm">depozytowa ${ecb == null ? '—' : fx(ecb, 2) + '%'} · neutralna wg EBC ${fx(ECB_NEUTRAL[0], 2)}–${fx(ECB_NEUTRAL[1], 2)}%${ecbGap == null ? '' : ' · ' + word(ecbGap)}</span></span><b>${ecbGap == null ? '—' : sgn(ecbGap, 2, ' pp')}</b></div>`;
+}
+
+/** Sugestia #92 (McGlone): czy obligacje płacą więcej niż dały BTC i złoto w ostatnim roku. */
+function riskFreeHtml(M: Record<string, { pts: Point[] } | undefined>, btc: Point[]): string {
+  const y5 = last(M.DGS5?.pts), y10 = last(M.DGS10?.pts);
+  const r = (s: Point[]): number | null => pctOver(s, 365);
+  const b = r(btc), g = gold.length ? r(gold) : null;
+  if (y10 == null || b == null) return '';
+  const beat = [b, g].filter((x): x is number => x != null && x < y10).length;
+  const txt = beat === 2 ? 'Obligacje dały więcej niż BTC i złoto: kapitał nie musi ryzykować, żeby zarobić. Tak wyglądały okresy odpływu z BTC.' : beat === 1 ? 'Obligacje wygrały z jednym z twardych aktywów.' : 'BTC i złoto wyprzedzają obligacje: premia za ryzyko się opłaca.';
+  return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Obligacje a BTC i złoto (12 mies.)<br><span class="sm">5Y ${y5 == null ? '—' : fx(y5, 2) + '%'} · 10Y ${fx(y10, 2)}% · BTC ${sgn(b, 0, '%')} · złoto ${g == null ? '—' : sgn(g, 0, '%')}. ${txt}</span></span><b>${beat}/2</b></div>`;
+}
+
 export function mountRates(el: HTMLElement): void {
   el.innerHTML = `<div class="card"><div class="row"><h2>Stopy procentowe</h2><span class="chip">FRED</span></div><div data-r-tiles></div>
   <details><summary class="row" style="min-height:44px;cursor:pointer"><span>Czego rynek oczekuje od Fed<br><span class="sm" data-r-exs>3, 6, 12 i 24 mies.</span></span><span class="chip">bony</span></summary><div data-r-exp></div>
@@ -54,6 +85,10 @@ export function mountRates(el: HTMLElement): void {
   const c2 = new MultiChart(el.querySelector<HTMLElement>('[data-r-ch2]')!, [], { height: 200, xMode: 'time', fmtR: (v) => fx(v, 1), readout: el.querySelector<HTMLElement>('[data-r-ro2]'), view });
   const tile = (name: string, v: number | null, ch: number | null, suf: string, d = 2, sp?: Array<[number, number]>): string =>
     `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>${esc(name)}</span><span style="text-align:right;white-space:nowrap">${spark(sp)}<span style="display:inline-block;vertical-align:middle"><b>${v == null ? '—' : fx(v, d) + suf}</b><br><span class="sm">3 mies.: ${ch == null ? '—' : sgn(ch, 2, ' pp')}</span></span></span></div>`;
+  if (!goldTried) {
+    goldTried = true;
+    loadPair('XAU/USD', '1d').then((r) => { gold = r.rows.map((k) => [k[0], k[4]] as Point); el.dispatchEvent(new Event('cm-redraw')); }).catch(() => undefined);
+  }
   const draw = (): void => {
     const M = getData().macro ?? {};
     const fed = M.DFEDTARU?.pts;
@@ -69,7 +104,7 @@ export function mountRates(el: HTMLElement): void {
       tile('Rentowność 10Y', last(y10), y10 ? changeOver(y10, 91) : null, '%', 2, y10) +
       tile('Realna 10Y (TIPS)', last(M.DFII10?.pts), M.DFII10?.pts ? changeOver(M.DFII10.pts, 91) : null, '%', 2, M.DFII10?.pts) +
       tile('Premia terminowa 10Y', last(M.THREEFYTP10?.pts), M.THREEFYTP10?.pts ? changeOver(M.THREEFYTP10.pts, 91) : null, ' pp', 2, M.THREEFYTP10?.pts) +
-      `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>2Y minus Fed<br><span class="sm">${gapText(gap)}</span></span><b>${gap == null ? '—' : sgn(gap, 2, ' pp')}</b></div>` + btcLine(M);
+      `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>2Y minus Fed<br><span class="sm">${gapText(gap)}</span></span><b>${gap == null ? '—' : sgn(gap, 2, ' pp')}</b></div>` + neutralHtml(M) + riskFreeHtml(M, getData().closes) + btcLine(M);
     const effr = last(M.DFF?.pts) ?? (last(fed) != null && last(M.DFEDTARL?.pts) != null ? ((last(fed) as number) + (last(M.DFEDTARL?.pts) as number)) / 2 : null);
     const ex = effr == null ? [] : rateExpectations(effr, [
       { label: '3 mies.', months: 3, v: last(M.DGS3MO?.pts) },

@@ -118,7 +118,7 @@ export const WAVES: Wave[] = [
     id: 'kuznets', name: 'Nieruchomości (Kuznets)', period: 'ok. 18 lat', color: '#14b8a6', group: 'koniunkturalne', evidence: 2,
     turns: [[1958, -1], [1973.9, 1], [1975.5, -1], [1989.6, 1], [1992.5, -1], [2006.5, 1], [2011.8, -1], [2026, 1], [2030, -1], [2044, 1], [2048, -1]],
     what: 'Cykl ziemi i budownictwa (Simon Kuznets, Fred Harrison): ok. 14 lat wzrostu cen ziemi i ok. 4 lata krachu. Szczyty w USA: 1973, 1989, 2006; dołki: 1975, 1992, 2011. Harrison przewidywał kolejny szczyt ok. 2026.',
-    use: 'Koniec cyklu nieruchomości zbiegał się z kryzysami bankowymi (1990, 2008). Wskaźniki: rozpoczęte budowy i kurs akcji deweloperów, które szczytują przed cenami domów.',
+    use: 'Koniec cyklu nieruchomości zbiegał się z kryzysami bankowymi (1990, 2008). Siedem faz (Pizzino, ITC 2026): odbicie, ekspansja, spowolnienie w połowie cyklu, boom, klątwa zwycięzcy, krach, kac. Inwestor potrzebuje w nim tylko trzech decyzji: kupić na dnie, dokupić po panice w połowie cyklu, chronić kapitał w klątwie zwycięzcy. Faza na żywo i dane (budowy, ceny domów po inflacji): Makro → Kalendarz i koniunktura → Zegar koniunktury.',
   },
   {
     id: 'kondratiew', name: 'Kondratiew (surowce)', period: '45–60 lat', color: '#3b82f6', group: 'dlugie', evidence: 1,
@@ -133,10 +133,10 @@ export const WAVES: Wave[] = [
     use: 'Teoria socjologiczna, nie finansowa. Mówi o nastroju społecznym i instytucjach, nie o cenach.',
   },
   {
-    id: 'modelski', name: 'Hegemonia (Modelski)', period: 'ok. 100–120 lat', color: '#d946ef', group: 'dlugie', evidence: 1,
+    id: 'modelski', name: 'Hegemonia i waluta rezerwowa', period: 'ok. 80–120 lat', color: '#d946ef', group: 'dlugie', evidence: 1,
     turns: [[1609, 1], [1661, -1], [1713, 1], [1764, -1], [1815, 1], [1880, -1], [1945, 1], [2005, -1], [2065, 1]],
-    what: 'Długi cykl przywództwa światowego (George Modelski): wojna globalna wyłania hegemona (Holandia 1609, Wielka Brytania 1714 i 1815, USA 1945), potem jego pozycja słabnie.',
-    use: 'Rama myślenia o dolarze i rywalizacji USA–Chiny. Nie ma dat do inwestowania.',
+    what: `Długi cykl przywództwa światowego (George Modelski): wojna globalna wyłania hegemona (Holandia 1609, Wielka Brytania 1714 i 1815, USA 1945), potem jego pozycja słabnie. Z nim idzie cykl waluty rezerwowej (Mark Yusko, Ray Dalio): Portugalia ok. 1450–1530, Hiszpania 1530–1640, Holandia 1640–1720, Francja 1720–1815, Wielka Brytania 1815–1920, USA od 1920 (formalnie od Bretton Woods 1944). Średnio ok. 94 lata. Dolar jest walutą rezerwową od ${new Date().getUTCFullYear() - 1944} lat (od 1944 r.). Resety pieniądza po drodze: 1914 (I wojna, koniec standardu złota), 1944 (Bretton Woods), 1971 (Nixon zamyka okno złota). Od powstania Fed w 1913 r. dolar stracił ok. 97% siły nabywczej.`,
+    use: 'Rama myślenia o dolarze, złocie i BTC jako „pieniądzu bez zobowiązania”. Nie ma dat do inwestowania: hegemonia może trwać dekady dłużej. Siła nabywcza dolara na żywo: Makro → Rynki → Złoto → Po inflacji. Relacja złota do akcji: tamże → W akcjach.',
   },
   {
     id: 'benner', name: 'Benner (B i C)', period: '8-9-10 i 7-11-9 lat', color: '#22c55e', group: 'benner', evidence: 1,
@@ -145,6 +145,30 @@ export const WAVES: Wave[] = [
     use: 'Ciekawostka historyczna i element narracji rynkowej. Trafienia (1999, 2007) mieszają się z pudłami (2008 to C, a był krach). Nie wyznacza momentu kupna ani sprzedaży.',
   },
 ];
+
+/**
+ * 18-letni cykl nieruchomości i gospodarki w 7 fazach (Fred Harrison, Phil Anderson, Akhil Patel; ITC 2026: Jason Pizzino).
+ * Własne, uproszczone przybliżenie: dołek 2011,8, szczyt ok. 2026–2027, dołek ok. 2030 (jak fala Kuznetsa wyżej).
+ * Sugestie #82, #100, #108. To model ilustracyjny, nie prognoza dat.
+ */
+export const RE_TROUGH = 2011.8;
+export const RE_PHASES: Array<[number, string, string]> = [
+  [4, 'Odbicie', 'ceny ziemi tanie po krachu, kredyt ostrożny. Pizzino: transakcja pokoleniowa nr 1, kupno na dnie.'],
+  [7, 'Ekspansja', 'budowy i ceny rosną, rynek odzyskuje wiarę.'],
+  [8.5, 'Spowolnienie w połowie cyklu', 'kryzys z zewnątrz (np. 2020), nie z nieruchomości. Transakcja nr 2: dokupienie po panice.'],
+  [12, 'Boom', 'tani kredyt, spekulacja ziemią, podwyżki stóp nie zatrzymują hossy.'],
+  [15.2, 'Klątwa zwycięzcy', 'euforia, łatwy kredyt, hedonistyczne wydatki, wąski rynek akcji. Transakcja nr 3: ochrona kapitału i realizacja zysków.'],
+  [17.2, 'Krach', 'ceny ziemi spadają, banki zaostrzają kredyt, kryzys bankowy.'],
+  [18.2, 'Kac i dołek', 'recesja i porządki w bilansach, przygotowanie do kolejnego cyklu.'],
+];
+export function realEstatePhase(t: number): { n: number; name: string; text: string; year: number; nextName: string; nextIn: number } {
+  const len = RE_PHASES[RE_PHASES.length - 1][0];
+  const y = ((t - RE_TROUGH) % len + len) % len;
+  const i = RE_PHASES.findIndex(([end]) => y < end);
+  const k = i < 0 ? RE_PHASES.length - 1 : i;
+  const nx = RE_PHASES[(k + 1) % RE_PHASES.length];
+  return { n: k + 1, name: RE_PHASES[k][1], text: RE_PHASES[k][2], year: y, nextName: nx[1], nextIn: RE_PHASES[k][0] - y };
+}
 
 /** Wartość fali w roku t: płynne (kosinusowe) przejście między punktami zwrotnymi. */
 export function waveValue(turns: Turn[], t: number): number {

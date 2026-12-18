@@ -78,6 +78,22 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'PCOPPUSDM', name: 'Miedź', unit: 'USD/t', freq: 'M', since: '1990-01-01' },
   { id: 'PNICKUSDM', name: 'Nikiel', unit: 'USD/t', freq: 'M', since: '1990-01-01' },
   { id: 'PALUMUSDM', name: 'Aluminium', unit: 'USD/t', freq: 'M', since: '1990-01-01' },
+  { id: 'DHOILNYH', name: 'Olej opałowy / diesel (NY Harbor)', unit: 'USD/gal', freq: 'D', since: '2005-01-01' },
+  // sugestie z odcinków 18.12.2026 (#84, #118, #126, #127, #142, #143, #144, #72, #83)
+  { id: 'NCBEILQ027S', name: 'Wartość akcji spółek USA (Z.1)', unit: 'mln USD', freq: 'Q', since: '1970-01-01' },
+  { id: 'GDP', name: 'PKB USA nominalny', unit: 'mld USD rocznie', freq: 'Q', since: '1970-01-01' },
+  { id: 'FDEFX', name: 'Wydatki obronne USA', unit: 'mld USD rocznie', freq: 'Q', since: '1970-01-01' },
+  { id: 'EPUTRADE', name: 'Niepewność polityki handlowej (cła)', unit: 'pkt', freq: 'M', since: '1985-01-01' },
+  { id: 'FEDTARMDLR', name: 'Stopa neutralna wg FOMC (długi okres)', unit: '%', freq: 'Q', since: '2012-01-01' },
+  { id: 'ECBDFR', name: 'Stopa depozytowa EBC', unit: '%', freq: 'D', since: '2015-01-01' },
+  { id: 'TREAST', name: 'Obligacje USA w portfelu Fed (SOMA)', unit: 'mln USD', freq: 'W', since: '2003-01-01' },
+  { id: 'DEXCHUS', name: 'Kurs CNY za 1 USD', unit: 'CNY', freq: 'D', since: '2015-01-01' },
+  { id: 'IRLTLT01DEM156N', name: 'Rentowność 10Y Niemcy', unit: '%', freq: 'M', since: '2000-01-01' },
+  { id: 'IR3TIB01DEM156N', name: 'Stopa 3M strefa euro', unit: '%', freq: 'M', since: '2000-01-01' },
+  { id: 'IRLTLT01GBM156N', name: 'Rentowność 10Y Wielka Brytania', unit: '%', freq: 'M', since: '2000-01-01' },
+  { id: 'IR3TIB01GBM156N', name: 'Stopa 3M Wielka Brytania', unit: '%', freq: 'M', since: '2000-01-01' },
+  { id: 'CSUSHPINSA', name: 'Ceny domów Case-Shiller', unit: 'indeks', freq: 'M', since: '1987-01-01' },
+  { id: 'CPIAUCNS', name: 'CPI od 1913 (bez korekty sezonowej)', unit: 'indeks', freq: 'M', since: '1913-01-01' },
 ];
 
 export interface SeriesData {
@@ -147,11 +163,24 @@ export function cachedMacro(): MacroBundle {
   return out;
 }
 
+/**
+ * Uruchamia zadania najwyżej po `limit` naraz. Przeglądarka i tak wysyła do jednego hosta ok. 6 zapytań
+ * jednocześnie, a reszta czeka w kolejce. Bez limitu czas oczekiwania wliczał się do 12-sekundowego
+ * limitu każdego zapytania, więc przy ~80 seriach FRED część (albo wszystkie) kończyła się błędem.
+ */
+export async function pool<T>(items: T[], limit: number, fn: (x: T) => Promise<void>): Promise<void> {
+  let i = 0;
+  const worker = async (): Promise<void> => { while (i < items.length) { const x = items[i++]; await fn(x); } };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+}
+
 /** Pobiera serie starsze niż 3 godziny. Błąd jednej serii nie psuje reszty. */
 export async function loadMacro(key: string, force = false): Promise<MacroBundle> {
   const out: MacroBundle = {};
-  await Promise.all(
-    MACRO_SERIES.map(async (m) => {
+  await pool(
+    MACRO_SERIES,
+    6,
+    async (m) => {
       const c = readCache(m.id);
       if (c && !force && Date.now() - c.fetchedAt < MAX_AGE_MS) {
         out[m.id] = { ...c, ok: true };
@@ -165,7 +194,7 @@ export async function loadMacro(key: string, force = false): Promise<MacroBundle
       } catch {
         if (c) out[m.id] = { ...c, ok: false };
       }
-    }),
+    },
   );
   return out;
 }

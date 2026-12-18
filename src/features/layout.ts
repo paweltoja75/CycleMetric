@@ -31,7 +31,7 @@ export const LIMITS = {
 
 /** Bloki rysowane przez powłokę (shell.js), a nie przez moduły TypeScript. */
 export const SHELL_KEYS = [
-  'wycena', 'poziomy', 'kalkulator', 'know', 'chartlab', 'markers', 'risknow', 'mapa', 'season',
+  'wycena', 'poziomy', 'kalkulator', 'chartlab', 'markers', 'risknow', 'mapa', 'season',
   'workspace', 'snow', 'datacard', 'helpcard',
 ];
 

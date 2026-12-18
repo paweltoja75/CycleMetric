@@ -10,6 +10,7 @@ export interface Commodity { id: string; name: string; group: 'energia' | 'metal
 export const COMMODITIES: Commodity[] = [
   { id: 'DCOILWTICO', name: 'Ropa WTI', group: 'energia', unit: 'USD/bbl', note: 'krew gospodarki, drogie paliwo często kończy hossy' },
   { id: 'DCOILBRENTEU', name: 'Ropa Brent', group: 'energia', unit: 'USD/bbl', note: 'cena światowa' },
+  { id: 'DHOILNYH', name: 'Diesel / olej opałowy', group: 'energia', unit: 'USD/gal', note: 'paliwo transportu i przemysłu; spadek bez spadku ropy = słabnący popyt (McGlone)' },
   { id: 'DHHNGSP', name: 'Gaz ziemny (Henry Hub)', group: 'energia', unit: 'USD/MMBtu', note: 'bardzo zmienny, zależy od pogody' },
   { id: 'PURANUSDM', name: 'Uran', group: 'energia', unit: 'USD/lb', note: 'energia jądrowa, długie kontrakty, cykle wieloletnie' },
   { id: 'PCOPPUSDM', name: 'Miedź', group: 'metale', unit: 'USD/t', note: '„dr Miedź”: barometr wzrostu i elektryfikacji' },
@@ -83,4 +84,31 @@ export function fairYieldFromRatio(ratio: Point[], y10m: Point[]): { fair: Point
   const lastY = y10m[y10m.length - 1];
   const fairAt = fair.find(([t]) => key(t) === key(lastY[0])) ?? fair[fair.length - 1];
   return { fair, gap: lastY[1] - fairAt[1], r2: (sxy * sxy) / (sxx * syy) };
+}
+
+/**
+ * „Destrukcja popytu” (sugestie #116, #137, #111): trend surowców przemysłowych (miedź + ropa WTI)
+ * przeliczony na ryzyko 0–1 i zestawiony z oczekiwaną inflacją (T10YIE). Spadek miedzi i ropy
+ * przy malejących oczekiwaniach inflacji = gospodarka hamuje, popyt znika (scenariusz McGlone'a).
+ */
+export function demandDestruction(copperM: Point[], oilM: Point[], breakevenDaily: Point[]): {
+  risk: number | null; cu6: number | null; oil6: number | null; be3: number | null; state: 'destruction' | 'reflation' | 'mixed';
+} {
+  const r = (m: Point[]): number | null => { const x = assetRisk(m, Math.max(12, Math.min(48, Math.floor(m.length / 3)))); return x.length ? x[x.length - 1][1] : null; };
+  const rs = [r(copperM), r(oilM)].filter((x): x is number => x != null);
+  const cu6 = momentum(copperM, 6), oil6 = momentum(oilM, 6);
+  const beM = monthly(breakevenDaily);
+  const be3 = beM.length > 3 ? beM[beM.length - 1][1] - beM[beM.length - 4][1] : null;
+  const down = cu6 != null && oil6 != null && cu6 < 0 && oil6 < 0;
+  const up = cu6 != null && oil6 != null && cu6 > 0 && oil6 > 0;
+  const state = down && (be3 == null || be3 <= 0) ? 'destruction' : up && (be3 == null || be3 >= 0) ? 'reflation' : 'mixed';
+  return { risk: rs.length ? rs.reduce((a, b) => a + b, 0) / rs.length : null, cu6, oil6, be3, state };
+}
+
+/**
+ * Kaskada wyprzedzająca (sugestia #86, McGlone: BTC prowadzi płynność): które aktywa mają ujemne
+ * 3-miesięczne momentum, w kolejności BTC → miedź → ropa → akcje. Domino przewraca się od lewej.
+ */
+export function dominoChain(items: Array<{ name: string; m: Point[] }>): Array<{ name: string; mom: number | null; down: boolean }> {
+  return items.map(({ name, m }) => { const mom = momentum(m, 3); return { name, mom, down: mom != null && mom < 0 }; });
 }

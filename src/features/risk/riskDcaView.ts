@@ -8,7 +8,10 @@ import { riskColor } from './riskChartView';
  * Kalkulator „DCA ważone ryzykiem” (sugestia z odcinka Cowena, zgłoszenie #13):
  * większa transza, gdy ryzyko schodzi poniżej 0,30 / 0,25 / 0,20, i porównanie ze zwykłym DCA na historii.
  */
-const FROM: Array<[string, number]> = [['od 2015', Date.UTC(2015, 0, 1)], ['od 2018', Date.UTC(2018, 0, 1)], ['od 2021', Date.UTC(2021, 0, 1)], ['od 2022', Date.UTC(2022, 0, 1)]];
+const FROM: Array<[string, number]> = [['od 2015', Date.UTC(2015, 0, 1)], ['od 2018', Date.UTC(2018, 0, 1)], ['od 2021', Date.UTC(2021, 0, 1)], ['jeden cykl (4 lata)', Date.now() - 4 * 365.25 * 86_400_000]];
+
+/** Małe kwoty na start (sugestie #78, #109, #62: „Kawa DCA”, Gen Z, „Start Small”): [etykieta, USD na tydzień]. */
+const PRESETS: Array<[string, number]> = [['Kawa: 5 USD dziennie', 35], ['Student: 10 USD tygodniowo', 10], ['20 USD tygodniowo', 20]];
 
 export function mountRiskDca(el: HTMLElement): void {
   let base = Number(localStorage.getItem('cm_base') ?? 100) || 100;
@@ -17,11 +20,12 @@ export function mountRiskDca(el: HTMLElement): void {
   el.innerHTML = `<div class="card"><div class="row"><h2>DCA ważone ryzykiem</h2><span class="chip" data-rd-now>…</span></div>
   <div class="sm">Stała kwota co tydzień, a gdy ryzyko jest niskie, większa transza. Progi z odcinka Cowena „The Bottoming Process”.</div>
   <label class="row" style="min-height:44px;gap:8px"><span>Kwota bazowa na tydzień (USD)</span><input data-rd-base type="number" inputmode="decimal" min="1" value="${base}" style="width:96px"></label>
+  <div class="pills" data-rd-pre style="padding:2px 0">${PRESETS.map(([l, v]) => `<button data-rdp="${v}">${l}</button>`).join('')}</div>
   <div data-rd-tiers></div>
   <div class="pills" data-rd-stop style="padding:4px 0"></div>
   <div class="pills" data-rd-from style="padding:4px 0"></div>
   <div data-rd-out></div>
-  <details style="margin-top:6px"><summary class="sm">Jak czytać</summary><p class="sm">Co 7 dni kupujemy kwotę bazową razy mnożnik z ryzyka tego dnia (model ryzyka z Ustawień). Poniżej 0,20 trzy razy więcej, poniżej 0,25 dwa razy, poniżej 0,30 półtora raza, wyżej zwykła kwota, a od wybranego progu nie kupujemy wcale. Obok liczymy zwykłe DCA tą samą kwotą co tydzień. Wynik pokazuje historię, nie gwarantuje przyszłości. Nic nie kupuje się samo.</p></details></div>`;
+  <details style="margin-top:6px"><summary class="sm">Jak czytać</summary><p class="sm">Co 7 dni kupujemy kwotę bazową razy mnożnik z ryzyka tego dnia (model ryzyka z Ustawień). Poniżej 0,20 trzy razy więcej, poniżej 0,25 dwa razy, poniżej 0,30 półtora raza, wyżej zwykła kwota, a od wybranego progu nie kupujemy wcale. Obok liczymy zwykłe DCA tą samą kwotą co tydzień. Wynik pokazuje historię, nie gwarantuje przyszłości. Nic nie kupuje się samo. Przyciski małych kwot (np. „Kawa: 5 USD dziennie”) liczą jeden pełny cykl, 4 lata wstecz: tak wygląda budowanie majątku z kwot, których nie odczuwasz w budżecie (Randi Hipper, ITC 2026).</p></details></div>`;
   const runHtml = (title: string, r: DcaRun): string => `<div style="flex:1;border:1px solid var(--b);border-radius:10px;padding:8px"><b>${title}</b>
     <div class="sm">wpłacone ${usd(r.invested)} · ${r.buys} zakupów</div><div class="sm">BTC ${fx(r.btc, 4)} · śr. cena ${usd(r.avg)}</div>
     <div>wartość <b>${usd(r.value)}</b> <span class="${r.roi >= 0 ? 'ok' : 'er'}">${sgn(r.roi, 0, '%')}</span></div></div>`;
@@ -46,5 +50,12 @@ export function mountRiskDca(el: HTMLElement): void {
   };
   const inp = el.querySelector<HTMLInputElement>('[data-rd-base]')!;
   inp.onchange = () => { const v = Number(inp.value); if (v > 0) { base = v; draw(); } };
+  el.querySelectorAll<HTMLButtonElement>('[data-rdp]').forEach((b) => (b.onclick = () => {
+    base = Number(b.dataset.rdp);
+    inp.value = String(base);
+    from = FROM[3][1];
+    el.querySelectorAll('[data-rdp]').forEach((x) => x.classList.toggle('on', x === b));
+    draw();
+  }));
   live(el, draw);
 }

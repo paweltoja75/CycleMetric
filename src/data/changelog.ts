@@ -6,6 +6,18 @@ export interface Release { date: string; title: string; items: string[] }
 
 export const CHANGELOG: Release[] = [
   {
+    date: '19.12.2026',
+    title: 'Mean Reversion Index, True Market Mean i 60 sugestii w istniejących kartach',
+    items: [
+      'Ryzyko → Wykres ryzyka: przycisk „Mean Reversion”. Indeks z 9 kotwic ceny (średnie 200D, 50W, 200W, 2-letnia, Power Law, cena realizowana, True Market Mean, koszt STH i LTH) z progami Q10 i Q90. Wpięty w Dno i szczyt, alerty Startu i Memo dnia.',
+      'On-chain → Koszt holderów: linia True Market Mean, czyli koszt aktywnych inwestorów (James Check). Alert, gdy cena zbliża się do niej na 3%.',
+      'Stres i recesja: wskaźnik Buffetta, odsetki od długu wobec wydatków obronnych, stopa Fed ponad neutralną i niepewność handlowa (cła). Stopy: Fed i EBC wobec neutralnej, obligacje a zwrot BTC i złota. Krzywa: Niemcy i Wielka Brytania.',
+      'Płynność: udział Fed w długu USA (SOMA) oraz juan i jen wobec dolara. Zegar koniunktury: PPI a bazowa PCE, ceny domów po inflacji i faza 18-letniego cyklu nieruchomości (7 faz).',
+      'Złoto: BTC/Dow Jones, siła nabywcza dolara od 1913 r. i zmienność złota wobec akcji. Surowce: diesel, destrukcja popytu i kaskada BTC → miedź → ropa → akcje. Stablecoiny: dominacja wobec BTC.',
+      'Akademia: lista kontrolna bezpiecznego przechowywania, „Drabina: bitcoin a bank”, „Pieniądz, waluta i stock-to-flow” i 7 nowych notatek z ITC 2026. DCA: małe kwoty („Kawa: 5 USD dziennie”). Kula Śnieżna: wynik po podatku Belki.',
+    ],
+  },
+  {
     date: '18.12.2026',
     title: 'Wiadomości: filtry odcinków i sugestii',
     items: [

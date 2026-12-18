@@ -1,5 +1,7 @@
 import { getData } from '../../core/store';
-import { cachedHashrate } from '../../core/chainExtra';
+import { cachedHashrate, cachedStables } from '../../core/chainExtra';
+import { stableDominance, stableDomSignal } from '../../math/stablecoins';
+import { mriNow } from '../risk/mriNow';
 import { sahmSeries } from '../../math/businessCycle';
 import { hashRibbons } from '../../math/hashRibbons';
 import { inversionClock, recessionProbNow } from '../../math/yieldCurve';
@@ -12,7 +14,7 @@ import { esc, fx, live, navAttr } from '../ui';
  */
 export interface Alert { text: string; cls: 'ok' | 'wa' | 'er'; nav: Record<string, unknown> }
 
-export interface AlertInput { risk?: number | null; fng?: number | null; levHot?: boolean; hashCap?: boolean; sahm?: number | null; sthRatio?: number | null; social?: number | null; capitAgo?: number | null; uninvDays?: number | null; recProb?: number | null }
+export interface AlertInput { risk?: number | null; fng?: number | null; levHot?: boolean; hashCap?: boolean; sahm?: number | null; sthRatio?: number | null; social?: number | null; capitAgo?: number | null; uninvDays?: number | null; recProb?: number | null; mri?: { last: number; q10: number; q90: number } | null; tmmGap?: number | null; stableOff?: boolean }
 
 export function buildAlerts(i: AlertInput): Alert[] {
   const a: Alert[] = [];
@@ -28,6 +30,13 @@ export function buildAlerts(i: AlertInput): Alert[] {
   // pomysł 18.12.2026: powrót krzywej nad zero po długim odwróceniu (recesje zaczynały się zwykle w tej fazie)
   if (i.uninvDays != null && i.uninvDays <= 90) a.push({ text: `Krzywa 10Y–3M wróciła nad zero ${i.uninvDays} dni temu: faza, w której zwykle zaczynały się recesje`, cls: 'wa', nav: { page: 'analiza', feat: 'curve' } });
   if (i.recProb != null && i.recProb >= 0.5) a.push({ text: `Model NY Fed: recesja w 12 mies. ${Math.round(i.recProb * 100)}%`, cls: 'wa', nav: { page: 'analiza', feat: 'curve' } });
+  // sugestie #76, #107: Mean Reversion Index w skrajnym decylu
+  if (i.mri && i.mri.last <= i.mri.q10) a.push({ text: `Mean Reversion Index ${fx(i.mri.last, 2)}: dolny decyl, statystyczne wyprzedanie`, cls: 'ok', nav: { page: 'analiza', feat: 'riskchart' } });
+  if (i.mri && i.mri.last >= i.mri.q90) a.push({ text: `Mean Reversion Index ${fx(i.mri.last, 2)}: górny decyl, cena wysoko nad kotwicami`, cls: 'er', nav: { page: 'analiza', feat: 'riskchart' } });
+  // sugestia #103: cena zbliża się do kosztu aktywnych inwestorów (True Market Mean)
+  if (i.tmmGap != null && Math.abs(i.tmmGap) <= 0.03) a.push({ text: `Cena przy True Market Mean (${i.tmmGap >= 0 ? '+' : '−'}${fx(Math.abs(i.tmmGap) * 100, 1)}%): test kosztu aktywnych inwestorów`, cls: 'wa', nav: { page: 'analiza', feat: 'costbasis' } });
+  // sugestia #119: dominacja stablecoinów wybija ponad maksimum 90 dni
+  if (i.stableOff) a.push({ text: 'Dominacja stablecoinów ponad maksimum 90 dni: ucieczka od ryzyka', cls: 'wa', nav: { page: 'analiza', feat: 'stables' } });
   if (i.sthRatio != null && i.sthRatio < 1) a.push({ text: `Cena pod kosztem nowych kupujących (STH ${fx(i.sthRatio, 2)}×): struktura bessy`, cls: i.sthRatio < 0.85 ? 'ok' : 'wa', nav: { page: 'analiza', an: 'risk', rk: 2, find: 'Koszt nabycia' } });
   if (i.sthRatio != null && i.sthRatio > 1.3) a.push({ text: `Cena ${fx((i.sthRatio - 1) * 100, 0)}% nad kosztem STH: przegrzanie`, cls: 'er', nav: { page: 'analiza', an: 'risk', rk: 2, find: 'Koszt nabycia' } });
   return a;
@@ -47,6 +56,9 @@ export function mountAlerts(el: HTMLElement): void {
       sahm,
       ...(() => { const s3 = D.macro?.T10Y3M?.pts ?? []; const inv = inversionClock(s3); return { uninvDays: inv?.uninvertedAt ? Math.round((Date.now() - inv.uninvertedAt) / 86_400_000) : null, recProb: recessionProbNow(s3) }; })(),
       ...(() => { try { return crowdInputs(); } catch { return {}; } })(),
+      mri: (() => { const m = mriNow(); return m ? { last: m.last, q10: m.q10, q90: m.q90 } : null; })(),
+      tmmGap: (() => { const t = D.onchain?.series['true-market-mean']?.at(-1)?.[1]; const p = D.price ?? D.closes.at(-1)?.[1]; return t && p ? p / t - 1 : null; })(),
+      stableOff: (() => { const st = cachedStables()?.pts; return st?.length ? stableDomSignal(stableDominance(st, D.closes))?.state === 'riskoff' : false; })(),
       sthRatio: (() => { const s = D.onchain?.series['sth-realized-price']?.at(-1)?.[1]; const p = D.price ?? D.closes.at(-1)?.[1]; return s && p ? p / s : null; })(),
     });
     el.innerHTML = list.length

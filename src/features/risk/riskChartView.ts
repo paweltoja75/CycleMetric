@@ -5,6 +5,8 @@ import { priceAtRisk, RISK_MODELS, type CowenRisk, type RiskModel } from '../../
 import { valueAt, type Point } from '../../math/stats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { DAY, esc, fx, live, usd } from '../ui';
+import { mriNow } from './mriNow';
+import { mriText } from '../../math/meanReversion';
 
 /**
  * Wykres ryzyka w stylu Benjamina Cowena: cena BTC (log) kolorowana ryzykiem od niebieskiego (0)
@@ -17,6 +19,7 @@ export function riskColor(r: number): string {
 
 let showPrice = true;
 let showLine = true;
+let showMri = false;
 
 export function mountRiskChart(el: HTMLElement): void {
   el.innerHTML = `<div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Wykres ryzyka</h2><span class="chip" data-rc-m></span></div>
@@ -39,30 +42,38 @@ export function mountRiskChart(el: HTMLElement): void {
     const m = riskModel(), sm = riskSmooth();
     el.querySelector<HTMLElement>('[data-rc-m]')!.textContent = ar ? `teraz ${fx(ar.last, 2)}` : '…';
     el.querySelector<HTMLElement>('[data-rc-model]')!.innerHTML = RISK_MODELS.map(([id, l]) => `<button data-rcm="${id}" class="${m === id ? 'on' : ''}">${esc(l.split(' (')[0])}</button>`).join('') +
-      `<button data-rct="p" class="${showPrice ? 'on' : ''}">Cena kolorem</button><button data-rct="l" class="${showLine ? 'on' : ''}">Linia ryzyka</button>`;
+      `<button data-rct="p" class="${showPrice ? 'on' : ''}">Cena kolorem</button><button data-rct="l" class="${showLine ? 'on' : ''}">Linia ryzyka</button><button data-rct="m" class="${showMri ? 'on' : ''}">Mean Reversion</button>`;
     el.querySelector<HTMLElement>('[data-rc-opt]')!.innerHTML =
       '<span class="sm" style="align-self:center;flex:none">Wygładzanie:</span>' + [0, 7, 14, 30].map((d) => `<button data-rcs="${d}" class="${sm === d ? 'on' : ''}">${d ? `${d} dni` : 'brak'}</button>`).join('');
     if (!ar) {
       el.querySelector<HTMLElement>('[data-rc-lv]')!.innerHTML = '<p class="sm">Czekam na pełną historię BTC…</p>';
       return;
     }
-    const k = `${m}|${sm}|${ar.series.length}|${ar.last}|${showPrice}|${showLine}`;
+    const mri = mriNow();
+    const k = `${m}|${sm}|${ar.series.length}|${ar.last}|${showPrice}|${showLine}|${showMri}|${mri?.series.length ?? 0}`;
     if (k !== key) {
       key = k;
       const price: Point[] = D.closes.filter(([t]) => t >= ar.series[0][0]);
       const ls: LineSeries[] = [];
       if (showPrice) ls.push({ name: 'BTC', color: '#94a3b8', pts: price, axis: 'R', fmt: (v) => usd(v), colors: price.map(([t]) => riskColor(valueAt(ar.series, t) ?? 0.5)) });
       if (showLine) ls.push({ name: 'Ryzyko', color: '#f2f5fa', pts: ar.series, axis: 'L', width: 1.4, fmt: (v) => fx(v, 2) });
+      if (showMri && mri) {
+        ls.push({ name: 'Mean Reversion', color: '#22d3ee', pts: mri.series, axis: 'L', width: 1.2, fmt: (v) => fx(v, 2) });
+        const span: [number, number] = [mri.series[0][0], mri.series[mri.series.length - 1][0]];
+        ls.push({ name: 'Q10', color: '#22d3ee', pts: span.map((t) => [t, mri.q10] as Point), axis: 'L', dash: [3, 4], width: 1, fmt: (v) => fx(v, 2) });
+        ls.push({ name: 'Q90', color: '#22d3ee', pts: span.map((t) => [t, mri.q90] as Point), axis: 'L', dash: [3, 4], width: 1, fmt: (v) => fx(v, 2) });
+      }
       chart.setSeries(ls);
     }
     const cw = ar.cowen;
-    el.querySelector<HTMLElement>('[data-rc-lv]')!.innerHTML = cw && m === 'cowen'
+    el.querySelector<HTMLElement>('[data-rc-lv]')!.innerHTML = (mri ? mriHtml(mri) : '') + (cw && m === 'cowen'
       ? keyRisksHtml(cw, ar.last, D.price ?? D.closes.at(-1)?.[1] ?? 0)
-      : '<p class="sm" style="margin-top:8px">Tabela cen dla poziomów ryzyka jest dostępna w modelu „Cowen”.</p>';
+      : '<p class="sm" style="margin-top:8px">Tabela cen dla poziomów ryzyka jest dostępna w modelu „Cowen”.</p>');
     el.querySelectorAll<HTMLButtonElement>('[data-rcm]').forEach((b) => (b.onclick = () => apply(b.dataset.rcm as RiskModel, riskSmooth())));
     el.querySelectorAll<HTMLButtonElement>('[data-rcs]').forEach((b) => (b.onclick = () => apply(riskModel(), Number(b.dataset.rcs))));
     el.querySelectorAll<HTMLButtonElement>('[data-rct]').forEach((b) => (b.onclick = () => {
-      if (b.dataset.rct === 'p') showPrice = !showPrice || !showLine;
+      if (b.dataset.rct === 'm') showMri = !showMri;
+      else if (b.dataset.rct === 'p') showPrice = !showPrice || !showLine;
       else showLine = !showLine || !showPrice;
       draw();
     }));
@@ -80,6 +91,14 @@ export function mountRiskChart(el: HTMLElement): void {
     draw();
   };
   live(el, draw);
+}
+
+/** Odczyt Mean Reversion Index pod wykresem: wartość, decyl i kotwice (sugestie #76, #105). */
+function mriHtml(r: NonNullable<ReturnType<typeof mriNow>>): string {
+  const tone = r.last <= r.q10 ? 'ok' : r.last >= r.q90 ? 'er' : '';
+  return `<details class="rw" style="margin-top:8px;border-top:1px solid var(--d);padding-top:6px"><summary><span>Mean Reversion Index <span class="chip ${tone}">${fx(r.last, 2)} · decyl ${r.decile}/10</span></span></summary>
+  <p class="sm">${esc(mriText(r))} Progi: Q10 ${fx(r.q10, 2)}, Q90 ${fx(r.q90, 2)}. Średnia z ${r.parts.length} kotwic, każda jako percentyl odchylenia ceny od kotwicy w jej własnej historii (metoda Jamesa Checka, własne wykonanie). Włącz „Mean Reversion”, by zobaczyć linię na wykresie.</p>
+  ${r.parts.map((p) => `<div class="row sm" style="min-height:28px"><span>${esc(p.name)} <span style="color:var(--t2)">(cena ${p.dev >= 0 ? '+' : '−'}${fx(Math.abs(Math.exp(p.dev) - 1) * 100, 0)}%)</span></span><b style="color:${riskColor(p.score)}">${fx(p.score, 2)}</b></div>`).join('')}</details>`;
 }
 
 /** Tabela „Key Risks”: cena BTC dla każdego poziomu ryzyka co 0,05 przy dzisiejszej średniej i mnożniku czasu. */
