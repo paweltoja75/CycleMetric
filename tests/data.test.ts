@@ -67,3 +67,44 @@ describe('aktywa Startu: CoinGecko global', () => {
   });
   it('zły JSON = null', () => expect(parseGlobal({})).toBeNull());
 });
+
+import { chunks, globalSeries, mergeRows, parseCmcCoin, parseCmcGlobal, rowValue, type GlobalRow } from '../src/core/globalHistory';
+describe('historia dominacji: CoinMarketCap', () => {
+  const D = 86_400_000;
+  const t0 = Date.UTC(2026, 0, 1);
+  const glob = parseCmcGlobal({
+    data: {
+      quotes: [
+        { timestamp: '2026-01-01T00:00:00.000Z', btcDominance: 60, ethDominance: 10, quote: [{ totalMarketCap: 3e12 }] },
+        { timestamp: '2026-01-02T00:00:00.000Z', btcDominance: 61, ethDominance: 9, quote: [{ totalMarketCap: 3.1e12 }] },
+        { timestamp: 'zły', btcDominance: 1, quote: [{ totalMarketCap: 1 }] },
+      ],
+    },
+  });
+  const usdt = parseCmcCoin({ data: { quotes: [{ timeOpen: '2026-01-01T00:00:00.000Z', quote: { marketCap: 1.5e11 } }] } });
+  it('parsowanie odrzuca złe wiersze', () => {
+    expect(glob).toEqual([[t0, 3e12, 60, 10], [t0 + D, 3.1e12, 61, 9]]);
+    expect(usdt).toEqual([[t0, 1.5e11]]);
+    expect(parseCmcGlobal({ status: { error_code: '500' } })).toEqual([]);
+  });
+  it('łączenie: USDT przenoszone do przodu, nowe wiersze wygrywają', () => {
+    const rows = mergeRows([[t0, 1, 1, 1, 0]], glob, usdt);
+    expect(rows.length).toBe(2);
+    expect(rows[0][1]).toBe(3e12);
+    expect(rows[1][4]).toBe(1.5e11);
+  });
+  it('wartości wskaźników', () => {
+    const r: GlobalRow = [t0, 3e12, 60, 10, 1.5e11];
+    expect(rowValue('BTC.D', r)).toBe(60);
+    expect(rowValue('USDT.D', r)).toBeCloseTo(5);
+    expect(rowValue('TOTAL', r)).toBe(3000);
+    expect(rowValue('TOTAL2', r)).toBeCloseTo(1200);
+    expect(rowValue('TOTAL3', r)).toBeCloseTo(900);
+    expect(globalSeries('USDT.D', [[t0, 3e12, 60, 10, 0]])).toEqual([]);
+  });
+  it('podział na zapytania', () => {
+    const c = chunks(t0, t0 + 2500 * D, 2000);
+    expect(c.length).toBe(2);
+    expect(c[1][1]).toBe((t0 + 2500 * D) / 1000);
+  });
+});

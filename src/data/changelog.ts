@@ -7,6 +7,14 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '19.12.2026',
+    title: 'Dominacje i TOTAL z pełną historią',
+    items: [
+      'Start → Główne aktywo: BTC.D, ETH.D, USDT.D, TOTAL i TOTAL3 mają teraz wykres od 2013 r. (USDT od 2015 r.), z darmowych danych CoinMarketCap. Wcześniej był tylko jeden punkt dziennie.',
+      'Chart Lab, wzory: działają symbole TOTAL, TOTAL2, TOTAL3, BTC.D, ETH.D i USDT.D, np. TOTAL3/TOTAL.',
+    ],
+  },
+  {
+    date: '19.12.2026',
     title: 'Mean Reversion Index, True Market Mean i 60 sugestii w istniejących kartach',
     items: [
       'Ryzyko → Wykres ryzyka: przycisk „Mean Reversion”. Indeks z 9 kotwic ceny (średnie 200D, 50W, 200W, 2-letnia, Power Law, cena realizowana, True Market Mean, koszt STH i LTH) z progami Q10 i Q90. Wpięty w Dno i szczyt, alerty Startu i Memo dnia.',
