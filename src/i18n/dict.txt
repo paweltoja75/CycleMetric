@@ -1625,3 +1625,6 @@ Kapitulacja akcji zaczyna się dopiero ponad #% pod #-dniową średnią (sygnał
 Kapitulacja przy apatii tłumu (#dni temu)|Capitulation amid crowd apathy (#days ago)
 Ryzyko łączne z nastrojów tłumu i dźwigni, nowe sugestie z odcinków|Summary risk with crowd sentiment and leverage, new ideas from episodes
 Ryzyko on-chain: wykres znów rysuje historię|On-chain risk: the chart draws history again
+#sesji: fundusze|#sessions: funds
+oddały na rynek #×|released #×
+tyle BTC, ile w tym czasie wydobyto (ok. #BTC dziennie). Do podaży z kopalni dochodzi więc podaż z ETF.|as much BTC to the market as was mined in that time (about #BTC a day). So ETF supply adds to mining supply.
