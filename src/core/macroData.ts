@@ -58,9 +58,6 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'JPNASSETS', name: 'Bilans Banku Japonii', unit: '100 mln JPY', freq: 'M', since: '2015-01-01' },
   { id: 'DEXUSEU', name: 'Kurs USD za 1 EUR', unit: 'USD', freq: 'D', since: '2015-01-01' },
   { id: 'DEXJPUS', name: 'Kurs JPY za 1 USD', unit: 'JPY', freq: 'D', since: '2015-01-01' },
-  // koszt długu USA (Lyn Alden, dominacja fiskalna)
-  { id: 'A091RC1Q027SBEA', name: 'Odsetki od długu federalnego', unit: 'mld USD', freq: 'Q', since: '1990-01-01' },
-  { id: 'W006RC1Q027SBEA', name: 'Wpływy podatkowe rządu federalnego', unit: 'mld USD', freq: 'Q', since: '1990-01-01' },
   // stres finansowy i ryzyko recesji (panel w stylu ITC)
   { id: 'NFCI', name: 'Warunki finansowe NFCI', unit: 'pkt', freq: 'W', since: '1990-01-01' },
   { id: 'A091RC1Q027SBEA', name: 'Odsetki od długu federalnego', unit: 'mld USD rocznie', freq: 'Q', since: '1970-01-01' },

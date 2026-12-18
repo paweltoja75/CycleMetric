@@ -109,6 +109,12 @@ export const WAVES: Wave[] = [
     use: 'To „cykl biznesowy”, który Cowen śledzi przez bezrobocie i regułę Sahm. Faza na żywo: Makro → Kalendarz i koniunktura → Zegar koniunktury. Kolejna recesja w modelu to projekcja co 9 lat.',
   },
   {
+    id: 'howell', name: 'Płynność globalna (Howell)', period: 'ok. 5–6 lat', color: '#22d3ee', group: 'koniunkturalne', evidence: 1,
+    turns: periodic(65 / 12, 2022.8, 65 / 24, 2000, 2040),
+    what: 'Cykl płynności świata wg Michaela Howella (CrossBorder Capital, „Capital Wars”, 2020): ilość pieniądza i kredytu w systemie rośnie i maleje w rytmie ok. 65 miesięcy. Zakotwiczony w dołku z października 2022 r., wcześniejsze i dalsze punkty to rzut co 65 miesięcy, więc mogą odbiegać od rzeczywistych.',
+    use: 'Hossy BTC zbiegały się ze wzrostem płynności świata. Dane na żywo zamiast modelu: Makro → Płynność → „Świat (Fed+EBC+BoJ)” i składnik płynności w Kompasie.',
+  },
+  {
     id: 'kuznets', name: 'Nieruchomości (Kuznets)', period: 'ok. 18 lat', color: '#14b8a6', group: 'koniunkturalne', evidence: 2,
     turns: [[1958, -1], [1973.9, 1], [1975.5, -1], [1989.6, 1], [1992.5, -1], [2006.5, 1], [2011.8, -1], [2026, 1], [2030, -1], [2044, 1], [2048, -1]],
     what: 'Cykl ziemi i budownictwa (Simon Kuznets, Fred Harrison): ok. 14 lat wzrostu cen ziemi i ok. 4 lata krachu. Szczyty w USA: 1973, 1989, 2006; dołki: 1975, 1992, 2011. Harrison przewidywał kolejny szczyt ok. 2026.',

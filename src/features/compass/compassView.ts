@@ -14,6 +14,8 @@ import { chainRiskNow } from '../../core/chainRisk';
 import { SUM_WEIGHTS, summaryHistory } from '../../math/riskTools';
 import { valueAt } from '../../math/stats';
 import { loadFng } from '../sentiment/fngView';
+// jedna skala kolorów ryzyka w całej aplikacji (ta sama co na wykresach ryzyka, w stresie i surowcach)
+import { riskColor } from '../risk/riskChartView';
 import { socialSeries } from '../sentiment/crowdSignals';
 import { esc, fx, live, navAttr, sgn } from '../ui';
 import { academyHtml, bindAcademy } from './academy';
@@ -46,9 +48,7 @@ export function liqInput(at = Infinity): LiquidityInput {
   };
 }
 
-function riskColor(r: number): string {
-  return r < 0.35 ? 'var(--ok)' : r < 0.65 ? 'var(--wa)' : 'var(--er)';
-}
+
 
 /** Strzałka zmiany składnika w 30 dni (pomysł 18.12.2026: widać, co przesuwa werdykt). */
 function arrow(now: number | null, prev: number | undefined): string {

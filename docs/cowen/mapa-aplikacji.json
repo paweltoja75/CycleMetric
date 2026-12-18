@@ -12,12 +12,12 @@
         {
           "id": "compass",
           "nazwa": "Przypływ i łódka",
-          "co_pokazuje": "Werdykt: ryzyko płynności (przypływ: dolar, płynność netto, HY, 10Y, S&P a 200W) i ryzyko łączne BTC (łódka: cena 50%, on-chain 30%, nastroje 20% = F&G, uwaga tłumu, dźwignia)."
+          "co_pokazuje": "Werdykt: ryzyko płynności (przypływ: dolar, płynność globalna Fed+EBC+BoJ, HY, 10Y nominalna i realna, S&P a 200W) i ryzyko łączne BTC (łódka: cena 50%, on-chain 30%, nastroje 20% = F&G, uwaga tłumu, dźwignia). Ślad przypływ × łódka z 18 miesięcy i strzałki zmian składników w 30 dni."
         },
         {
           "id": "memo",
           "nazwa": "Memo dnia",
-          "co_pokazuje": "Krótkie podsumowanie dnia: cena, łódka, przypływ, cykl, nastroje, makro 7 dni."
+          "co_pokazuje": "Krótkie podsumowanie dnia: cena, łódka, przypływ (z największą zmianą w 30 dni), cykl, obligacje (reżim krzywej, recesja NY Fed, faza zegara koniunktury), nastroje, makro 7 dni."
         }
       ]
     },
@@ -238,7 +238,7 @@
         {
           "id": "liquidity",
           "nazwa": "Płynność netto Fed",
-          "co_pokazuje": "Bilans Fed − TGA − RRP, składowe (M2, DXY, rentowności) i płynność a cena BTC."
+          "co_pokazuje": "Bilans Fed − TGA − RRP, płynność globalna (Fed + EBC + BoJ, metoda Howella), składowe (M2, DXY, rentowności) i płynność a cena BTC."
         }
       ]
     },
@@ -249,7 +249,7 @@
         {
           "id": "rates",
           "nazwa": "Stopy i spready",
-          "co_pokazuje": "Fed, 2Y, 10Y, różnica 2Y−Fed, czego rynek oczekuje od Fed (bony 3M–2Y), spready HY i CCC."
+          "co_pokazuje": "Fed, 2Y, 10Y, realna 10Y (TIPS), premia terminowa, inflacja oczekiwana, różnica 2Y−Fed, czego rynek oczekuje od Fed (bony 3M–2Y), spready HY i CCC."
         },
         {
           "id": "curve",
@@ -274,7 +274,7 @@
         {
           "id": "business",
           "nazwa": "Zegar koniunktury USA",
-          "co_pokazuje": "Reguła Sahm, wnioski o zasiłek, krzywa 10Y–2Y, rozpoczęte budowy (cykl nieruchomości), faza koniunktury."
+          "co_pokazuje": "Reguła Sahm, wnioski o zasiłek, produkcja przemysłowa, krzywa 10Y–2Y, rozpoczęte budowy (cykl nieruchomości), faza koniunktury i co w niej historycznie działało."
         }
       ]
     },
@@ -295,7 +295,7 @@
         {
           "id": "commodities",
           "nazwa": "Surowce i energia",
-          "co_pokazuje": "Ropa, miedź, złoto/srebro i proporcje cyklu surowców."
+          "co_pokazuje": "Ropa, miedź, złoto/srebro i proporcje cyklu surowców; miedź/złoto jako „uczciwa” rentowność 10Y (Gundlach)."
         },
         {
           "id": "bottomorder",
@@ -361,7 +361,7 @@
         {
           "id": "waves",
           "nazwa": "Fale cykli",
-          "co_pokazuje": "Cykle w grupach (Bitcoin, polityczne, koniunkturalne, długie i światowe, Benner A/B/C), średnia tylko w grupie, faza i opis każdego cyklu."
+          "co_pokazuje": "Cykle w grupach (Bitcoin, polityczne, koniunkturalne z cyklem płynności Howella, długie i światowe, Benner A/B/C), średnia tylko w grupie, faza i opis każdego cyklu."
         },
         {
           "id": "mapa",

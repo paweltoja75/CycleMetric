@@ -79,11 +79,15 @@ export function curveState(curve: Point[], now = curve.length ? curve[curve.leng
 
 export type Phase = 'recovery' | 'overheat' | 'stagflation' | 'reflation';
 
-export const PHASES: Record<Phase, { name: string; text: string; btc: string }> = {
-  recovery: { name: 'Ożywienie', text: 'Gospodarka przyspiesza, inflacja słabnie.', btc: 'Historycznie najlepsza faza dla akcji i aktywów ryzykownych.' },
-  overheat: { name: 'Przegrzanie', text: 'Gospodarka przyspiesza, inflacja rośnie.', btc: 'Banki centralne zaczynają hamować. Surowce silne, ryzyko rośnie.' },
-  stagflation: { name: 'Stagflacja', text: 'Gospodarka zwalnia, inflacja rośnie.', btc: 'Najtrudniejsza faza: Fed nie może łatwo pomóc. Gotówka i ostrożność.' },
-  reflation: { name: 'Spowolnienie', text: 'Gospodarka zwalnia, inflacja słabnie.', btc: 'Fed zwykle tnie stopy. Obligacje silne, aktywa ryzykowne szukają dna.' },
+/**
+ * `best`: co w tej fazie historycznie radziło sobie najlepiej, wg „Investment Clock” (Merrill Lynch, 2004,
+ * dane USA 1973–2004) i podobnych modeli reżimów (np. GRID w 42 Macro). Średnie z dekad, nie reguła na każdy rok.
+ */
+export const PHASES: Record<Phase, { name: string; text: string; btc: string; best: string }> = {
+  recovery: { name: 'Ożywienie', text: 'Gospodarka przyspiesza, inflacja słabnie.', btc: 'Historycznie najlepsza faza dla akcji i aktywów ryzykownych.', best: 'akcje (zwłaszcza wzrostowe i technologiczne), BTC; najsłabiej surowce' },
+  overheat: { name: 'Przegrzanie', text: 'Gospodarka przyspiesza, inflacja rośnie.', btc: 'Banki centralne zaczynają hamować. Surowce silne, ryzyko rośnie.', best: 'surowce i energia, akcje cykliczne; najsłabiej obligacje' },
+  stagflation: { name: 'Stagflacja', text: 'Gospodarka zwalnia, inflacja rośnie.', btc: 'Najtrudniejsza faza: Fed nie może łatwo pomóc. Gotówka i ostrożność.', best: 'gotówka i krótkie bony, złoto; najsłabiej akcje' },
+  reflation: { name: 'Spowolnienie', text: 'Gospodarka zwalnia, inflacja słabnie.', btc: 'Fed zwykle tnie stopy. Obligacje silne, aktywa ryzykowne szukają dna.', best: 'długie obligacje, potem akcje defensywne; najsłabiej surowce' },
 };
 
 export interface ClockPoint { t: number; growth: number; infl: number; phase: Phase }
@@ -91,10 +95,11 @@ export interface ClockPoint { t: number; growth: number; infl: number; phase: Ph
 /**
  * Punkt na zegarze w chwili t.
  * Wzrost: spadek bezrobocia (3-mies. średnia vs 6 mies. wcześniej, w pp, odwrócony)
- *   plus spadek wniosków o zasiłek (13-tyg. średnia vs 26 tyg. wcześniej, w %/10).
+ *   plus spadek wniosków o zasiłek (13-tyg. średnia vs 26 tyg. wcześniej, w %/10)
+ *   plus wzrost produkcji przemysłowej (3-mies. średnia vs 6 mies. wcześniej, w %/2), gdy jest.
  * Inflacja: zmiana CPI r/r względem odczytu sprzed 6 miesięcy (pp).
  */
-export function clockAt(t: number, unrate: Point[], icsa: Point[], cpi: Point[]): ClockPoint | null {
+export function clockAt(t: number, unrate: Point[], icsa: Point[], cpi: Point[], indpro: Point[] = []): ClockPoint | null {
   const ur = unrate.filter((p) => p[0] <= t);
   const ic = icsa.filter((p) => p[0] <= t);
   const cy = yoy(cpi.filter((p) => p[0] <= t));
@@ -108,7 +113,15 @@ export function clockAt(t: number, unrate: Point[], icsa: Point[], cpi: Point[])
     const c6 = avgBack(ic, ic.length - 27, 13);
     if (c6) claims = (c0 / c6 - 1) * 100;
   }
-  const growth = -(u0 - u6) * 2 - claims / 10;
+  // pomysł 18.12.2026: produkcja przemysłowa (INDPRO) jako trzecia miara wzrostu, 3-mies. średnia vs 6 mies. wcześniej, w %/2
+  let prod = 0;
+  const ip = indpro.filter((p) => p[0] <= t);
+  if (ip.length >= 10) {
+    const p0 = avgBack(ip, ip.length - 1, 3)!;
+    const p6 = avgBack(ip, ip.length - 7, 3);
+    if (p6) prod = (p0 / p6 - 1) * 100;
+  }
+  const growth = -(u0 - u6) * 2 - claims / 10 + prod / 2;
   const i0 = cy[cy.length - 1][1];
   const i6 = valueAt(cy, cy[cy.length - 1][0] - 182 * DAY);
   if (i6 == null) return null;
@@ -118,15 +131,15 @@ export function clockAt(t: number, unrate: Point[], icsa: Point[], cpi: Point[])
 }
 
 /** Ślad zegara: punkt na koniec każdego z ostatnich `months` miesięcy plus teraz. */
-export function clockTrail(unrate: Point[], icsa: Point[], cpi: Point[], months = 12, now = Date.now()): ClockPoint[] {
+export function clockTrail(unrate: Point[], icsa: Point[], cpi: Point[], months = 12, now = Date.now(), indpro: Point[] = []): ClockPoint[] {
   const out: ClockPoint[] = [];
   for (let m = months; m >= 1; m--) {
     const d = new Date(now);
     const t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - m + 1, 1) - 1;
-    const p = clockAt(t, unrate, icsa, cpi);
+    const p = clockAt(t, unrate, icsa, cpi, indpro);
     if (p) out.push(p);
   }
-  const p = clockAt(now, unrate, icsa, cpi);
+  const p = clockAt(now, unrate, icsa, cpi, indpro);
   if (p) out.push(p);
   return out;
 }

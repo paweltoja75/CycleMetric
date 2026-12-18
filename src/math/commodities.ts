@@ -61,3 +61,26 @@ export function ratioMonthly(a: Point[], b: Point[]): Point[] {
   for (const [t, v] of a) { const d = mb.get(key(t)); if (d && d > 0) out.push([t, v / d]); }
   return out;
 }
+
+/**
+ * „Uczciwa” rentowność 10Y z proporcji miedź/złoto (metoda Jeffreya Gundlacha, DoubleLine):
+ * regresja liniowa miesięcznej 10Y na proporcji z tych samych miesięcy. Zwraca linię dopasowania
+ * dla każdego miesiąca proporcji i ostatnią lukę (10Y − wartość z modelu, w pp).
+ * Dodatnia luka = obligacje „tanie” względem gospodarki, ujemna = „drogie”.
+ */
+export function fairYieldFromRatio(ratio: Point[], y10m: Point[]): { fair: Point[]; gap: number | null; r2: number | null } {
+  const key = (t: number): string => { const d = new Date(t); return `${d.getUTCFullYear()}-${d.getUTCMonth()}`; };
+  const my = new Map(y10m.map(([t, v]) => [key(t), v]));
+  const xs: number[] = [], ys: number[] = [];
+  for (const [t, v] of ratio) { const y = my.get(key(t)); if (y != null) { xs.push(v); ys.push(y); } }
+  if (xs.length < 24) return { fair: [], gap: null, r2: null };
+  const n = xs.length, mx = xs.reduce((a, b) => a + b, 0) / n, myy = ys.reduce((a, b) => a + b, 0) / n;
+  let sxy = 0, sxx = 0, syy = 0;
+  for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - myy); sxx += (xs[i] - mx) ** 2; syy += (ys[i] - myy) ** 2; }
+  if (!sxx || !syy) return { fair: [], gap: null, r2: null };
+  const b = sxy / sxx, a = myy - b * mx;
+  const fair = ratio.map(([t, v]) => [t, a + b * v] as Point);
+  const lastY = y10m[y10m.length - 1];
+  const fairAt = fair.find(([t]) => key(t) === key(lastY[0])) ?? fair[fair.length - 1];
+  return { fair, gap: lastY[1] - fairAt[1], r2: (sxy * sxy) / (sxx * syy) };
+}
