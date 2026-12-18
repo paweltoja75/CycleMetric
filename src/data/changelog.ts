@@ -6,6 +6,14 @@ export interface Release { date: string; title: string; items: string[] }
 
 export const CHANGELOG: Release[] = [
   {
+    date: '18.12.2026',
+    title: 'Ryzyko on-chain: wykres znów rysuje historię',
+    items: [
+      'Analiza → Ryzyko on-chain: wykres pokazywał tylko przerywane linie i rok 1970, bo po pobraniu danych zostawał na pustym zakresie. Teraz rysuje historię ryzyka i cenę BTC (poprawka działa też w innych wykresach tego typu).',
+      'Ta sama poprawka naprawia wykres „Ryzyko łączne w czasie”. Oba wykresy mają pod spodem legendę: co znaczą kolorowe kropki, szara linia ceny i przerywane progi.',
+    ],
+  },
+  {
     date: '17.12.2026',
     title: 'Porządki: mniej ekranów, wszystko w jednym miejscu',
     items: [

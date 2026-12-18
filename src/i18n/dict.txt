@@ -1543,3 +1543,8 @@ Kapitulacje|Capitulations
 Cykl Fed|Fed cycle
 Sugestie z odcinków wskazują miejsce w aplikacji|Episode suggestions show where they belong in the app
 łączy z:|links to:
+Kolorowe kropki: ryzyko on-chain (lewa oś). 0 = BTC tani, 1 = drogi.|Coloured dots: on-chain risk (left axis). 0 = BTC cheap, 1 = expensive.
+Szara linia: cena BTC (prawa oś).|Grey line: BTC price (right axis).
+Zielona przerywana 0,10: strefa dna, zielone kropki to dni pod nią.|Green dashed 0.10: bottom zone, green dots are days below it.
+Szare przerywane 0,2 / 0,5 / 0,8: tanio / środek / drogo.|Grey dashed 0.2 / 0.5 / 0.8: cheap / middle / expensive.
+Kolorowe kropki: ryzyko łączne (lewa oś). 0 = BTC tani, 1 = drogi.|Coloured dots: combined risk (left axis). 0 = BTC cheap, 1 = expensive.
