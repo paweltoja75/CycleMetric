@@ -22,7 +22,9 @@ describe('wykresy syntetyczne', () => {
     expect(resolveSymbol('BINANCE:SOLUSDT')).toEqual({ kind: 'binance', symbol: 'SOLUSDT' });
     expect(resolveSymbol('ETHBTC')).toEqual({ kind: 'binance', symbol: 'ETHBTC' });
     expect(resolveSymbol('BTCUSD')).toEqual({ kind: 'btc' });
-    expect(resolveSymbol('CRYPTOCAP:TOTAL3').kind).toBe('none');
+    expect(resolveSymbol('CRYPTOCAP:TOTAL3')).toEqual({ kind: 'global', id: 'TOTAL3' });
+    expect(resolveSymbol('CRYPTOCAP:BTC.D')).toEqual({ kind: 'global', id: 'BTC.D' });
+    expect(resolveSymbol('OTHERS').kind).toBe('none');
     expect(resolveSymbol('FRED:DGS5')).toEqual({ kind: 'fred', id: 'DGS5' });
   });
 

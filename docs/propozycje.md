@@ -51,7 +51,7 @@ Pomysły z 18.12.2026 (obligacje, syntezy, twórcy): `docs/pomysly-2026-12-18.md
 5. **Dolny panel wskaźnika w Chart Lab** (ryzyko 0–1, mnożnik 200W) zsynchronizowany z wykresem.
 
 ## Dane
-6. Dominacja BTC w czasie i bez stablecoinów (CoinGecko ma tylko bieżącą wartość, historia do sprawdzenia).
+6. Dominacja BTC w czasie i bez stablecoinów. Historia jest od 19.12.2026 (CoinMarketCap data-api, `src/core/globalHistory.ts`); wariant bez stablecoinów do zrobienia jako przełącznik.
 7. Globalna płynność: bilanse EBC, BoJ, PBoC + kursy walut.
 8. Górnicy: hashprice, udział opłat, rezerwy (źródło bez klucza do sprawdzenia).
 

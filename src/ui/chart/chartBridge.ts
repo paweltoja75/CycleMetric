@@ -4,6 +4,7 @@ import { ChartEngine, type Bar, type ChartMarker, type Drawing, type LayerFlags,
 import type { Kline } from '../../core/dataClient';
 import { getData } from '../../core/store';
 import { INTERVALS, PAIRS, aggregate, loadInterval, loadPair, monthlyFromDaily, pairDef, quickQuote, refreshEvery, type PairId } from '../../core/pairData';
+import { loadGlobalRows } from '../../core/globalHistory';
 import { START_ASSETS, globalBars, loadFredAsset, loadGlobal, startAsset, startQuote } from '../../core/startAssets';
 import { SYN_EXAMPLES, FRED_ALIASES, loadSynthetic, parseFormula } from '../../core/synthetic';
 import { getCvddKey, loadCvdd, loadOnchain, setCvddKey } from '../../core/cvddData';
@@ -273,10 +274,10 @@ export function mountAsset(root: HTMLElement | null, pair: string, readout: HTML
     else {
       const show = (): void => {
         const rows = globalBars(pair);
-        fill(rows, rows.length < 30 ? `CoinGecko nie daje darmowej historii. Zapisuję jeden odczyt dziennie: ${rows.length} ${rows.length === 1 ? 'dzień' : 'dni'} na wykresie.` : undefined);
+        fill(rows, rows.length < 30 ? 'Pobieram historię z CoinMarketCap…' : undefined);
       };
       show();
-      void loadGlobal().then(show);
+      void loadGlobalRows().then((r) => (r.length ? show() : loadGlobal().then(show)));
     }
   } else if (pair !== 'BTC/USD') {
     const def = pairDef(pair);

@@ -6,6 +6,7 @@
 import { fetchWithTimeout, type Kline } from './dataClient';
 import { parseFredCsv } from './macroData';
 import { klinesPaged, monthlyFromDaily } from './pairData';
+import { GLOBAL_IDS, globalSeries, loadGlobalRows } from './globalHistory';
 
 // ------------------------------------------------------------------ parser
 
@@ -99,7 +100,7 @@ export function evalNode(n: Node, env: (s: string) => number): number {
 
 // ------------------------------------------------------------------ symbole
 
-type Source = { kind: 'binance'; symbol: string } | { kind: 'fred'; id: string; yoy?: boolean } | { kind: 'btc' } | { kind: 'none'; why: string };
+type Source = { kind: 'binance'; symbol: string } | { kind: 'global'; id: string } | { kind: 'fred'; id: string; yoy?: boolean } | { kind: 'btc' } | { kind: 'none'; why: string };
 
 /** Symbole FRED dostępne pod nazwami z TradingView. */
 export const FRED_ALIASES: Record<string, [string, string]> = {
@@ -134,12 +135,6 @@ export const FRED_ALIASES: Record<string, [string, string]> = {
 };
 
 const UNSUPPORTED: Record<string, string> = {
-  TOTAL: 'kapitalizacja całego rynku krypto',
-  TOTAL2: 'kapitalizacja krypto bez BTC',
-  TOTAL3: 'kapitalizacja krypto bez BTC i ETH',
-  'BTC.D': 'dominacja BTC',
-  'ETH.D': 'dominacja ETH',
-  'USDT.D': 'dominacja USDT',
   'USDC.D': 'dominacja USDC',
   OTHERS: 'altcoiny poza top 10',
   RUT: 'Russell 2000',
@@ -148,6 +143,7 @@ const UNSUPPORTED: Record<string, string> = {
 export function resolveSymbol(raw: string): Source {
   const s = raw.replace(/^[A-Z_]+:/, '').replace(/\.P$/, '');
   if (raw.startsWith('FRED:')) return { kind: 'fred', id: s };
+  if ((GLOBAL_IDS as readonly string[]).includes(s)) return { kind: 'global', id: s };
   if (UNSUPPORTED[s]) return { kind: 'none', why: `${s} (${UNSUPPORTED[s]}): brak darmowej historii` };
   if (s === 'BTCUSD' || s === 'BTCUSDT' || s === 'BTC') return { kind: 'btc' };
   if (s === 'XAUUSD' || s === 'GOLD' || s === 'PAXG') return { kind: 'binance', symbol: 'PAXGUSDT' };
@@ -221,6 +217,11 @@ async function loadSymbol(raw: string, btcDaily: () => Kline[]): Promise<Daily> 
     return fromKlines(await klinesPaged('BTCUSDT', '1d', 4));
   }
   if (src.kind === 'fred') return fredDaily(src.id, !!src.yoy);
+  if (src.kind === 'global') {
+    const rows = globalSeries(src.id, await loadGlobalRows());
+    if (!rows.length) throw new Error(`${src.id}: CoinMarketCap nie odpowiada`);
+    return fromKlines(rows);
+  }
   const key = `cm_syn_bn_${src.symbol}`;
   try {
     const raw2 = localStorage.getItem(key);
@@ -304,7 +305,7 @@ export async function loadSynthetic(formula: string, tf: string, btcDaily: () =>
   const src = syms
     .map((s) => {
       const r = resolveSymbol(s);
-      return r.kind === 'fred' ? `${s}=FRED ${r.id}${r.yoy ? ' r/r' : ''}` : r.kind === 'binance' ? `${s}=Binance ${r.symbol}` : r.kind === 'btc' ? `${s}=BTC/USD` : s;
+      return r.kind === 'fred' ? `${s}=FRED ${r.id}${r.yoy ? ' r/r' : ''}` : r.kind === 'binance' ? `${s}=Binance ${r.symbol}` : r.kind === 'btc' ? `${s}=BTC/USD` : r.kind === 'global' ? `${s}=CoinMarketCap` : s;
     })
     .join(', ');
   const rows = tf === '1W' ? weeklyFromDaily(daily) : ['1M', '3M', '6M', '12M'].includes(tf) ? monthlyFromDaily(daily) : daily;
