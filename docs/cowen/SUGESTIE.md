@@ -3,12 +3,16 @@
 Generowane automatycznie.
 
 ## Akademia
+- Dodać notatkę i wnioski z tego wystąpienia do dedykowanej karty podsumowującej konferencję. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
 - Wprowadzenie dedykowanej lekcji wprowadzającej dla początkujących 'Dlaczego Bitcoin to drabina (The Ladder)' z notatką z ITC 2026. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-17](odcinki/2026-12-17_ztH9dYneQUc.md))
 - Dodać pełne podsumowanie prezentacji Roba Wolffa jako dedykowaną notatkę edukacyjną z listą kontrolną weryfikacji bezpieczeństwa (audyt 2FA, ochrona przed złośliwym CAPTCHA) oraz kalkulatorem oszczędności podatkowej. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-15](odcinki/2026-12-15_Fky5pOl-lsc.md))
 
 ## Cykle
 - Dodać nakładkę znormalizowanego wykresu ROI po podwyżkach stóp w latach midterm (wrzesień 2018 vs wrzesień 2022 vs obecny cykl). ([2026-12-17](odcinki/2026-12-17_-3PlpRFHHnY.md))
 - Wdrożenie modułu 'Benner Cycle Overlay' oraz wizualizacji kanału 100-letniego log-channel dla głównych indeksów. ([2026-12-16](odcinki/2026-12-16_3dueKjG3bXo.md))
+
+## Kompas
+- W karcie 'Obserwacja dna i szczytu' dodać warunki weryfikacji dna: 1) Skupienie ≥25% Realized Cap w paśmie 200WMA na URPD, 2) Wystąpienie kapitulacji czasowej LTH (Time-Pain), 3) Mean Reversion Index < Q10. · gdzie: Analiza → Kompas → Dno i szczyt: Obserwacja dna i szczytu · łączy z: Obserwacja dna i szczytu · forma: rozbudowa istniejącej karty ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
 
 ## Makro
 - Zaimplementować panel korelacji kroczącej BTC z indeksem DXY oraz rentownościami obligacji w interwałach tygodniowych. ([2026-12-17](odcinki/2026-12-17_-3PlpRFHHnY.md))
@@ -21,9 +25,13 @@ Generowane automatycznie.
 - Implementacja wskaźnika dywergencji nastrojów opartego na 'information for the classes' (analiza techniczna/struktura) vs 'masses' (sentyment w mediach). ([2026-12-16](odcinki/2026-12-16_3dueKjG3bXo.md))
 
 ## On-chain
+- Rozbudować kartę 'Koszt nabycia holderów' oraz 'MVRV Z-Score i cena' o linię 'True Market Mean' (Realized Price / Liveliness) oraz dodać przełącznik filtrujący monety uśpione (>7-10 lat). · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Koszt nabycia holderów · łączy z: Koszt nabycia holderów · forma: nowa seria na istniejącym wykresie ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
 - Dodać automatyczny alert i oznaczenie wizualne na wykresie on-chain w momencie, gdy zagregowane ryzyko on-chain spada poniżej 0,10. ([2026-12-17](odcinki/2026-12-17_oGzMA9J2Qr0.md))
 
 ## Pomysły ogólne
+- [wysoki] Implementacja wskaźnika True Market Mean (Realized Price podzielony przez Liveliness) obok klasycznego Realized Price i kosztu STH/LTH. · dane: skąd wziąć dane: Glassnode (darmowe metryki Realized Price i Liveliness) lub CoinMetrics Community Data ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
+- [sredni] Wskaźnik koncentracji kapitału URPD przy 200WMA mierzący, czy w paśmie wokół 200-tygodniowej średniej skumulowało się co najmniej 25% Realized Cap. · dane: skąd wziąć dane: Glassnode URPD lub publiczne API on-chain Checkonchain/CryptoQuant ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
+- [wysoki] Wykres Mean Reversion Index (agregacja 9 modeli cenowych znormalizowana do pasm decylowych Q10-Q90). · dane: skąd wziąć dane: kalkulacja własna z istniejących w aplikacji serii cenowych i średnich (200DMA, 200WMA, Power Law, Realized Price) ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
 - [sredni] Karta edukacyjno-analityczna 'The Ladder: Bitcoin vs Tradycyjne Finanse', podsumowująca kluczowe różnice infrastrukturalne (24/7 vs godziny bankowe, 21M limit vs dodruk fiat, self-custody vs ryzyko de-bankingu). · dane: dane statyczne protokołu BTC i wskaźniki podaży z węzła / mempool.space ([2026-12-17](odcinki/2026-12-17_ztH9dYneQUc.md))
 - [wysoki] Tryb symulacji 'Micro-DCA dla studenta / Gen Z' w kalkulatorze wejścia, uwzględniający zakupy o wartości 5–20 USD miesięcznie/tygodniowo w oparciu o strefy niskiego ryzyka (Risk Band 0.0–0.3). · dane: darmowe dane historyczne cen BTC (CoinGecko / Binance API) ([2026-12-17](odcinki/2026-12-17_ztH9dYneQUc.md))
 - [wysoki] Wskaźnik Post-Capitulation Drift: mierzenie średniego czasu trwania (2-4 tygodnie) i głębokości osuwania się ceny po świecy o wolumenie przekraczającym 2 odchylenia standardowe. · dane: TradingView / Yahoo Finance / CoinGecko (darmowe dane OHLCV) ([2026-12-17](odcinki/2026-12-17_-3PlpRFHHnY.md))
@@ -42,6 +50,7 @@ Generowane automatycznie.
 - Wprowadzić przełącznik 'Wartość netto po podatku' (domyślnie np. 19% w Polsce lub konfigurowalna stawka 0-30%) oraz wskaźnik dywersyfikacji nośników (ile % w cold walletach, ile w ETF/giełdach). · gdzie: Więcej: Kula Śnieżna · łączy z: Kula Śnieżna · forma: przełącznik/opcja w karcie ([2026-12-15](odcinki/2026-12-15_Fky5pOl-lsc.md))
 
 ## Ryzyko
+- Dodać 'Mean Reversion Index' jako opcjonalny model w karcie 'Wykres ryzyka' lub dedykowaną serię kwantylową w 'Wachlarz kwantylowy'. · gdzie: Analiza → Ryzyko → Ryzyko → Ryzyko w czasie: Wykres ryzyka · łączy z: Wykres ryzyka · forma: przełącznik/opcja w karcie ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
 - Wprowadzić tabelę Key Risks z automatycznym przeliczaniem cen BTC odpowiadających krokom ryzyka co 0,05. ([2026-12-17](odcinki/2026-12-17_oGzMA9J2Qr0.md))
 - Stworzenie wskaźnika 'Liquidity Flush Risk Index' mierzącego prawdopodobieństwo wymuszonego delewarowania Bitcoina. ([2026-12-16](odcinki/2026-12-16_3dueKjG3bXo.md))
 

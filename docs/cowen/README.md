@@ -4,6 +4,11 @@ Lista kanałów: [kanaly.json](kanaly.json).
 
 Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odcinki/`, zbiór wskaźników w [WSKAZNIKI.md](WSKAZNIKI.md), surowe dane w `odcinki/*.json`.
 
+## 2026-12-18 · Benjamin Cowen · [James Check: Rethinking Bear Markets - ITC Conference 2026](odcinki/2026-12-18_z2m14KL9KEk.md)
+- mieszany: Dno bessy na Bitcoinie to proces redystrybucji monet i wyczerpania sprzedających, w którym ponad 25% kapitału sieci akumuluje się w wąskim paśmie cenowym po przejściu podwójnej kapitulacji: cenowej i czasowej.
+- 💡 Implementacja wskaźnika True Market Mean (Realized Price podzielony przez Liveliness) obok klasycznego Realized Price i kosztu STH/LTH.
+- 💡 Wykres Mean Reversion Index (agregacja 9 modeli cenowych znormalizowana do pasm decylowych Q10-Q90).
+
 ## 2026-12-17 · Benjamin Cowen · [Randi Hipper: Money For A New Generation - ITC Conference 2026](odcinki/2026-12-17_ztH9dYneQUc.md)
 - byczy: Tradycyjny system finansowy i edukacyjny zawodzi pokolenie Gen Z, a Bitcoin stanowi neutralną, dostępną dla każdego 'drabinę' do budowy niezależności i suwerenności finansowej w erze cyfrowej.
 - 💡 Tryb symulacji 'Micro-DCA dla studenta / Gen Z' w kalkulatorze wejścia, uwzględniający zakupy o wartości 5–20 USD miesięcznie/tygodniowo w oparciu o strefy niskiego ryzyka (Risk Band 0.0–0.3).

@@ -4,6 +4,11 @@ Generowane automatycznie z odcinków.
 
 | Wskaźnik | Ile razy | Ostatnio | Ostatni odczyt | Definicja | Odcinki |
 |---|---|---|---|---|---|
+| True Market Mean | 1 | 2026-12-18 | ok. $76,000 | Średni koszt nabycia Bitcoina liczony wyłącznie dla aktywnych inwestorów, z wyłączeniem monet uśpionych/zagubionych (oparty na metryce Liveliness: Realized Price / Liveliness). | [2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md) |
+| Mean Reversion Index | 1 | 2026-12-18 | W pobliżu decyla Q10 (skrajne wyprzedanie) | Złożony model oscylatora oparty na 9 kotwicach cenowych: technicznych (200DMA, 200WMA), on-chain (Realized Price, True Market Mean, STH Cost Basis) oraz matematycznych (Power Law). | [2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md) |
+| Zasada 25% Realized Cap w URPD | 1 | 2026-12-18 | 26.2% kapitału ulokowane w paśmie $58,000 - $70,000 | Odsetek całkowitej zrealizowanej kapitalizacji sieci Bitcoin (w USD) skoncentrowany w wąskim przedziale cenowym w rejonie 200-tygodniowej średniej kroczącej. | [2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md) |
+| Percent Supply in Profit | 1 | 2026-12-18 | Poniżej 45% (ponad 55% podaży pod wodą) | Procent dostępnej podaży BTC, którego obecna cena rynkowa jest wyższa niż cena ostatniego transferu on-chain. | [2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md) |
+| AVIV Z-Score | 1 | 2026-12-18 | Strefa ujemna / skrajne niedowartościowanie | Standaryzowane odchylenie zrealizowanego zysku/straty aktywnej wartości do wartości rynkowej (Active Value to Investor Value). | [2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md) |
 | Hard Cap 21M | 1 | 2026-12-17 | 21 milionów monet | Maksymalna podaż monet w sieci Bitcoin zakodowana w protokole (21 000 000 BTC). | [2026-12-17](odcinki/2026-12-17_ztH9dYneQUc.md) |
 | Wskaźnik edukacji finansowej młodzieży (13% Stat) | 1 | 2026-12-17 | 13% | Odsetek młodzieży szkolnej, który deklaruje formalną naukę o pieniądzu i podstawach finansów w programie szkolnym. | [2026-12-17](odcinki/2026-12-17_ztH9dYneQUc.md) |
 | Social Risk (ITC Historical Risk) | 1 | 2026-12-17 | 0.098 - 0.099 (poniżej 0.10) | Zagregowany model mierzący zainteresowanie społeczności (Google Trends, YouTube, Twitter/X, wolumeny aplikacji giełdowych) znormalizowany w skali od 0 do 1. | [2026-12-17](odcinki/2026-12-17_-3PlpRFHHnY.md) |
@@ -19,6 +24,17 @@ Generowane automatycznie z odcinków.
 | Act 60 Capital Gain Rate (Stawka podatku od zysków kapitałowych w Portoryko) | 1 | 2026-12-15 | 0% (dla wniosków do 31 grudnia 2026 r.) / 4% (od 1 stycznia 2027 r.) | Preferencyjna stawka podatkowa dla rezydentów Portoryko spełniających wymóg min. 183 dni pobytu w roku | [2026-12-15](odcinki/2026-12-15_Fky5pOl-lsc.md) |
 
 ## Wykresy
+- Bitcoin Index Performance Since Cycle ATH (1×)
+- Bitcoin Market Drawdowns [%] (1×)
+- Market Cap vs Realised Cap Drawdown (1×)
+- Percent Supply in Profit (1×)
+- Percent of Realised Cap in Profit (1×)
+- Onchain Originals Price Models (1×)
+- The MVRV Ratio and Realised Price (1×)
+- URPD Invested Value Distribution by Cohort (ATH vs Bottom) (1×)
+- Long/Short - Term Holder Realised Profit & Loss (1×)
+- True Market Mean & AVIV Z-Score (1×)
+- Bitcoin Mean Reversion Index (1×)
 - Bitcoin / US Dollar Weekly Chart (1×)
 - Indicator Dashboard - Historical Social Risk (1×)
 - U.S. Dollar Index (DXY) (1×)

@@ -1,6 +1,129 @@
 {
-"updated": "2026-12-17T21:26:46Z",
+"updated": "2026-12-18T01:45:35Z",
 "episodes": [
+{
+"id": "z2m14KL9KEk",
+"title": "James Check: Rethinking Bear Markets - ITC Conference 2026",
+"date": "2026-12-18",
+"pub": "2026-12-18T00:43:37+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=z2m14KL9KEk",
+"thumb": "https://i.ytimg.com/vi/z2m14KL9KEk/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-18_z2m14KL9KEk.md",
+"teza": "Dno bessy na Bitcoinie to proces redystrybucji monet i wyczerpania sprzedających, w którym ponad 25% kapitału sieci akumuluje się w wąskim paśmie cenowym po przejściu podwójnej kapitulacji: cenowej i czasowej.",
+"nastawienie": "mieszany",
+"horyzont": "cykl",
+"streszczenie": "Wystąpienie Jamesa Checka (Checkmate) na konferencji 'Investing through the cycles' poświęcone jest dogłębnej rewizji mechaniki rynków niedźwiedzia na Bitcoinie z perspektywy danych on-chain. Prelegent analizuje dynamikę kapitulacji cenowej oraz kapitulacji w czasie, wskazując, że dna cykli formują się w procesie wyczerpania sprzedających (seller exhaustion), a nie w pojedynczym punkcie czasowym. Podkreśla, że tradycyjne metryki, takie jak Realized Price czy MVRV poniżej 1.0, wymagają kalibracji, ponieważ ogromna część niezrealizowanego zysku (ponad 50%) spoczywa w tzw. uśpionych monetach (trzymanych >10 lat), które zniekształcają średni koszt nabycia. Lepszym narzędziem do wyznaczania realnego kosztu dla aktywnych uczestników rynku staje się True Market Mean (reprezentujący poziom fair value w okolicach $76k-$82k). Checkmate prezentuje również Mean Reversion Index (złożony z 9 modeli cenowych) oraz analizę profilu dystrybucji zrealizowanej kapitalizacji (URPD), dowodząc, że skupienie ponad 25% kapitału sieci w wąskim przedziale cenowym w okolicach 200-tygodniowej średniej kroczącej historycznie wyznaczało makro dno bessy. Podsumowuje, że inwestorzy powinni odrzucić próby trafienia w sam dołek i stosować zdyscyplinowaną strategię DCA w strefach wyprzedania, eliminując destrukcyjne emocje.",
+"punkty": [
+"Bessy nie biorą się znikąd – rodzą się z euforii hossy, gdy na szczycie powstaje niestabilna struktura kapitału krótkoterminowego (Top Heavy Market).",
+"Tradycyjna cena realizowana (Realized Price) i wskaźnik MVRV są zniekształcone przez starożytne, uśpione monety (>10 lat), które trzymają ponad 50% niezrealizowanego zysku sieci.",
+"True Market Mean (~$76k) jest znacznie lepszą miarą kosztu bazowego aktywnych inwestorów i prawdziwej 'wartości godziwej' niż klasyczny Realized Price ($54k).",
+"Dno cyklu to proces składający się z kapitulacji cenowej (panika i potężne straty STH) oraz kapitulacji czasowej (wielomiesięczny marazm, który łamie wiarę LTH).",
+"Hossę kończą nie manipulacje instytucji, lecz potężna realizacja zysków przez inwestorów długoterminowych (LTH), która zalewa rynek podażą nie do udźwignięcia przez popyt.",
+"Największy ból psychologiczny w bessie nie wynika ze zrealizowanych strat, lecz z wyparowania setek miliardów dolarów niezrealizowanego zysku papierowego.",
+"Wyczerpanie sprzedających (seller exhaustion) następuje, gdy około 25% kapitału sieci (Realized Cap) akumuluje się w wąskim paśmie cenowym przy 200WMA.",
+"Mean Reversion Index poniżej 10. decyla (Q10) wyznacza statystyczne ekstrema wyprzedania, w których cena rzadko przebywa dłużej niż 7 dni.",
+"Próba trafienia w idealny dołek knota jest błędem psychologicznym; skuteczną strategią jest systematyczne DCA w strefie akumulacji dna."
+],
+"wskazniki": [
+{
+"n": "True Market Mean",
+"o": "ok. $76,000",
+"i": "Reprezentuje fundamentalny poziom 'fair value' dla aktywnych uczestników rynku; spadek poniżej niego oznacza wejście w głęboką fazę kapitulacji.",
+"nowy": true
+},
+{
+"n": "Mean Reversion Index",
+"o": "W pobliżu decyla Q10 (skrajne wyprzedanie)",
+"i": "Historycznie Bitcoin spędzał mniej niż 7 dni poniżej strefy Q10; jest to statystyczne okno formowania makro dna.",
+"nowy": true
+},
+{
+"n": "Zasada 25% Realized Cap w URPD",
+"o": "26.2% kapitału ulokowane w paśmie $58,000 - $70,000",
+"i": "Sygnał wyczerpania sprzedających (seller exhaustion); transfer 1/4 bogactwa sieci ze słabych rąk do akumulatorów wyznacza makro dno bessy.",
+"nowy": true
+},
+{
+"n": "Percent Supply in Profit",
+"o": "Poniżej 45% (ponad 55% podaży pod wodą)",
+"i": "Strefa skrajnej kapitulacji odpowiadająca makro dołkom z 2015, 2018 i 2022 roku.",
+"nowy": false
+},
+{
+"n": "AVIV Z-Score",
+"o": "Strefa ujemna / skrajne niedowartościowanie",
+"i": "Potwierdza zaawansowaną kapitulację cenową i czasową.",
+"nowy": true
+}
+],
+"scenariusze": [
+"Jeśli Cena Bitcoina znajduje się poniżej True Market Mean (~$76k) → Rynek znajduje się w reżimie kapitulacji cenowej i wyprzedania aktywnego kapitału",
+"Jeśli Ponad 25% Realized Cap skumuluje się w wąskim paśmie cenowym przy 200WMA po przejściu fazy Price-Pain i Time-Pain → Następuje wyczerpanie sprzedających (seller exhaustion) i formuje się makro dno bessy",
+"Jeśli Mean Reversion Index spada poniżej decyla Q10 → Czas przebywania na tych poziomach jest statystycznie ograniczony do mniej niż 7 dni i stanowi optymalną strefę zakupów DCA"
+],
+"sekcje": [
+{
+"sekcja": "On-chain",
+"co_wyjasnia": "Wykład Jamesa Checka precyzyjnie wyjaśnia, dlaczego klasyczny Realized Price i MVRV nie sprawdziły się w obecnym cyklu (wpływ 50% zysków uwięzionych w monetach >10 lat) oraz wprowadza True Market Mean jako właściwy koszt aktywnych inwestorów.",
+"sugestia": "Rozbudować kartę 'Koszt nabycia holderów' oraz 'MVRV Z-Score i cena' o linię 'True Market Mean' (Realized Price / Liveliness) oraz dodać przełącznik filtrujący monety uśpione (>7-10 lat).",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Koszt nabycia holderów",
+"laczy_z": "Koszt nabycia holderów",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"sekcja": "Kompas",
+"co_wyjasnia": "Przedstawia kryteria formowania makro dna w procedurze on-chain: podwójna kapitulacja (Price-Pain i Time-Pain) oraz koncentracja ≥25% Realized Cap w rejonie 200WMA.",
+"sugestia": "W karcie 'Obserwacja dna i szczytu' dodać warunki weryfikacji dna: 1) Skupienie ≥25% Realized Cap w paśmie 200WMA na URPD, 2) Wystąpienie kapitulacji czasowej LTH (Time-Pain), 3) Mean Reversion Index < Q10.",
+"gdzie": "Analiza → Kompas → Dno i szczyt: Obserwacja dna i szczytu",
+"laczy_z": "Obserwacja dna i szczytu",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Ryzyko",
+"co_wyjasnia": "Prezentuje zintegrowany model 'Mean Reversion Index' oparty na 9 kotwicach cenowych i kwantylach statystycznych, idealnie wpisujący się w wielomodelowe podejście do ryzyka.",
+"sugestia": "Dodać 'Mean Reversion Index' jako opcjonalny model w karcie 'Wykres ryzyka' lub dedykowaną serię kwantylową w 'Wachlarz kwantylowy'.",
+"gdzie": "Analiza → Ryzyko → Ryzyko → Ryzyko w czasie: Wykres ryzyka",
+"laczy_z": "Wykres ryzyka",
+"forma": "przełącznik/opcja w karcie"
+},
+{
+"sekcja": "Akademia",
+"co_wyjasnia": "Wystąpienie Checkmate'a z konferencji ITC 2026 stanowi kompletny wykład z psychologii kapitulacji, mechaniki URPD i nowej definicji kosztu bazowego w dojrzałym rynku Bitcoina.",
+"sugestia": "Dodać notatkę i wnioski z tego wystąpienia do dedykowanej karty podsumowującej konferencję.",
+"gdzie": "Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026",
+"laczy_z": "Wnioski z ITC 2026",
+"forma": "rozbudowa istniejącej karty"
+}
+],
+"pomysly": [
+{
+"pomysl": "Implementacja wskaźnika True Market Mean (Realized Price podzielony przez Liveliness) obok klasycznego Realized Price i kosztu STH/LTH.",
+"dane_darmowe": "skąd wziąć dane: Glassnode (darmowe metryki Realized Price i Liveliness) lub CoinMetrics Community Data",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Koszt nabycia holderów",
+"laczy_z": "Koszt nabycia holderów",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"pomysl": "Wskaźnik koncentracji kapitału URPD przy 200WMA mierzący, czy w paśmie wokół 200-tygodniowej średniej skumulowało się co najmniej 25% Realized Cap.",
+"dane_darmowe": "skąd wziąć dane: Glassnode URPD lub publiczne API on-chain Checkonchain/CryptoQuant",
+"priorytet": "sredni",
+"gdzie": "Analiza → Kompas → Dno i szczyt: Obserwacja dna i szczytu",
+"laczy_z": "Obserwacja dna i szczytu",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"pomysl": "Wykres Mean Reversion Index (agregacja 9 modeli cenowych znormalizowana do pasm decylowych Q10-Q90).",
+"dane_darmowe": "skąd wziąć dane: kalkulacja własna z istniejących w aplikacji serii cenowych i średnich (200DMA, 200WMA, Power Law, Realized Price)",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Ryzyko → Ryzyko → Ryzyko w czasie: Wykres ryzyka",
+"laczy_z": "Wykres ryzyka",
+"forma": "nowa seria na istniejącym wykresie"
+}
+]
+},
 {
 "id": "ztH9dYneQUc",
 "title": "Randi Hipper: Money For A New Generation - ITC Conference 2026",
