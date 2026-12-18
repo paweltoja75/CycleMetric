@@ -10,22 +10,25 @@
   "kPUa6jnTyts",
   "r1f74qZpqYc",
   "zihquczEXAY",
-  "kq2iR-wKU7k"
+  "kq2iR-wKU7k",
+  "rL70pnGc0uA"
  ],
- "bledy": {},
+ "bledy": {
+  "kv-m8EFYvi8": "2026-12-18: gemini-3.5-flash-lite: zła odpowiedź Expecting property name enclosed in double quotes: line 16 column 4 (char 1545)"
+ },
  "proby": {
   "oGzMA9J2Qr0": 1797504059.4322722,
-  "kPUa6jnTyts": 1797558335.973075
+  "kPUa6jnTyts": 1797558335.973075,
+  "kv-m8EFYvi8": 1797624650.8878431
  },
  "dzis": [
-  1797525442.5045626,
-  1797526027.4599679,
   1797541952.6097703,
   1797542806.802705,
   1797557766.6005328,
   1797582620.3923266,
   1797583189.3540113,
   1797606977.0433424,
-  1797607554.4732246
+  1797607554.4732246,
+  1797623899.4749415
  ]
 }

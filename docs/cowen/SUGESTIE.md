@@ -8,6 +8,10 @@ Generowane automatycznie.
 - Wprowadzenie dedykowanej lekcji wprowadzającej dla początkujących 'Dlaczego Bitcoin to drabina (The Ladder)' z notatką z ITC 2026. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-17](odcinki/2026-12-17_ztH9dYneQUc.md))
 - Dodać pełne podsumowanie prezentacji Roba Wolffa jako dedykowaną notatkę edukacyjną z listą kontrolną weryfikacji bezpieczeństwa (audyt 2FA, ochrona przed złośliwym CAPTCHA) oraz kalkulatorem oszczędności podatkowej. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-15](odcinki/2026-12-15_Fky5pOl-lsc.md))
 - Dodać notatkę i podsumowanie tez McGlone'a do bazy wiedzy konferencyjnej. · gdzie: Analiza → Kompas → Akademia → Nauka · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md))
+- Dodać pełne opracowanie prelekcji Guya Turnera z ITC Miami 2026 z interaktywnymi wykresami wskaźnika Crawl Ratio (Google vs OpenAI vs Anthropic) oraz studium przypadku x402 na Base. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md))
+
+## BRIEF
+- Wprowadzić notatkę makro-technologiczną w BRIEF podsumowującą implikacje wzrostu agentów AI dla wyceny sieci L2, stablecoinów oraz infrastruktury płatniczej crypto rails. · gdzie: Raporty → Notatki → Notatki: BRIEF · łączy z: BRIEF · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md))
 
 ## Cykle
 - Wzbogacenie katalogu długich cykli o 'Cykl Walut Rezerwowych' (Reserve Currency Cycle 80-100 lat) z osią czasu imperiów. · gdzie: Analiza → Cykle → Mapa cykli · łączy z: Mapa cykli · forma: rozbudowa istniejącej karty ([2026-12-18](odcinki/2026-12-18_zihquczEXAY.md))
@@ -37,6 +41,7 @@ Generowane automatycznie.
 - Rozbudować kartę 'Koszt nabycia holderów' oraz 'MVRV Z-Score i cena' o linię 'True Market Mean' (Realized Price / Liveliness) oraz dodać przełącznik filtrujący monety uśpione (>7-10 lat). · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Koszt nabycia holderów · łączy z: Koszt nabycia holderów · forma: nowa seria na istniejącym wykresie ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
 - Dodać automatyczny alert i oznaczenie wizualne na wykresie on-chain w momencie, gdy zagregowane ryzyko on-chain spada poniżej 0,10. ([2026-12-17](odcinki/2026-12-17_oGzMA9J2Qr0.md))
 - Dodanie powiadomienia o zbliżaniu się ceny do ceny zbalansowanej. · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Koszt nabycia holderów · łączy z: Koszt nabycia holderów (James Check) · forma: rozbudowa istniejącej karty ([2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md))
+- Wzbogacić analizę podaży stablecoinów o metrykę wolumenu transakcji mikropłatności M2M/AI na L2 (Base, Arbitrum, Solana) obok tradycyjnego wskaźnika SSR i podaży. · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Podaż stablecoinów · łączy z: Podaż stablecoinów · forma: nowa seria na istniejącym wykresie ([2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md))
 
 ## Pomysły ogólne
 - [sredni] Kalkulator / wykres 'Realna Siła Nabywcza Gotówki vs BTC' pokazujący historyczną utratę siły nabywczej USD (od 1913 r. i od 2009 r.) względem koszyka dóbr, złota i Bitcoina. · dane: FRED (CPIAUCNS, M2SL) ([2026-12-18](odcinki/2026-12-18_zihquczEXAY.md))
@@ -63,6 +68,8 @@ Generowane automatycznie.
 - [sredni] Wskaźnik wyceny giełdy USA do PKB (Wskaźnik Buffetta / S&P 500 to GDP) jako makroekonomiczny filtr ryzyka dla Bitcoina. · dane: FRED (Federal Reserve Bank of St. Louis) - serie GDP oraz Wilshire 5000 / S&P 500 ([2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md))
 - [sredni] Wskaźnik relacji zmienności złota do zmienności S&P 500 (Gold/SPX Volatility Ratio) sygnalizujący przegrzanie rynku 'bezpiecznych przystani' i zbliżający się kryzys płynności. · dane: Yahoo Finance (darmowe dzienne ceny złota i S&P 500) ([2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md))
 - [niski] Wskaźnik kaskady wyprzedzającej (Lead Indicator Domino: BTC -> Miedź -> Ropa -> Akcje) śledzący ujemne momentum pomiędzy kluczowymi klasami aktywów. · dane: Yahoo Finance / FRED ([2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md))
+- [sredni] Wskaźnik Adopcji Mikropłatności Machine-to-Machine (x402 & AI Agent Transactions) na czołowych blockchainach L2 · dane: Dune Analytics / BaseScan / Cloudflare Radar API ([2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md))
+- [wysoki] Interaktywny moduł edukacyjny 'Machine-to-Machine Economy i standard HTTP 402' w sekcji wniosków z konferencji ITC 2026 · dane: Materiały konferencyjne ITC 2026 / prezentacja Guya Turnera ([2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md))
 
 ## Pulpit
 - Wprowadzić przełącznik 'Wartość netto po podatku' (domyślnie np. 19% w Polsce lub konfigurowalna stawka 0-30%) oraz wskaźnik dywersyfikacji nośników (ile % w cold walletach, ile w ETF/giełdach). · gdzie: Więcej: Kula Śnieżna · łączy z: Kula Śnieżna · forma: przełącznik/opcja w karcie ([2026-12-15](odcinki/2026-12-15_Fky5pOl-lsc.md))

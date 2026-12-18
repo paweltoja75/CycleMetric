@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-18T15:25:54Z",
+"updated": "2026-12-18T20:10:50Z",
 "episodes": [
 {
 "id": "zihquczEXAY",
@@ -942,6 +942,100 @@
 "priorytet": "niski",
 "gdzie": "Analiza → Makro → Rynki → BTC na tle rynków",
 "laczy_z": "Kolejność dołków",
+"forma": "rozbudowa istniejącej karty"
+}
+]
+},
+{
+"id": "rL70pnGc0uA",
+"title": "Guy Turner: Machine-to-Machine Economy - ITC Conference 2026",
+"date": "2026-12-14",
+"pub": "2026-12-14T01:07:43+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=rL70pnGc0uA",
+"thumb": "https://i.ytimg.com/vi/rL70pnGc0uA/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-14_rL70pnGc0uA.md",
+"teza": "Tradycyjny model biznesowy internetu oparty na reklamach i ruchu ludzkim upada pod naporem agentów AI, co wymusza przejście na natywne mikropłatności machine-to-machine oparte na standardzie HTTP 402 i technologii blockchain.",
+"nastawienie": "byczy",
+"horyzont": "cykl / wieloletni (2026–2030+)",
+"streszczenie": "Podczas konferencji Investing Through the Cycles (Miami, listopad 2026) Guy Turner (współzałożyciel Coin Bureau) przedstawił prezentację 'Machine-to-Machine Economy', omawiającą fundamentalną zmianę w architekturze ekonomicznej internetu wywołaną przez sztuczną inteligencję. Ponad 57% ruchu w sieci generują obecnie boty i agenci AI, podczas gdy tradycyjny model finansowania serwisów oparty na wyświetlaniu reklam ludziom (Google SEO / CTR) załamuje się – spadek liczby przejść na strony wydawców wynosi od -40% do -58%. Agenci AI masowo czytają i przetwarzają dane (np. 4,1 mln zapytań bota przypada na zaledwie 4200 odesłanych ludzi w tygodniu dla Digital Trends), nie oglądając reklam ani nie generując przychodów wydawcom. Odpowiedzią na ten kryzys jest odkurzenie standardu protokołu HTTP 402 'Payment Required' z 1997 roku i wykorzystanie mikropłatności krypto w stablecoinach (np. USDC na sieci Base). Turner zaprezentował projekt Turnpike (turnpike402.ai) – bramkę płatniczą egzekwującą mikropłatności (ułamki centa) bezpośrednio od botów AI za dostęp do treści, jednocześnie pozostawiając darmowy dostęp dla tradycyjnych czytelników. Wniosek: przyszłość ekonomii internetu to gospodarka machine-to-machine, w której stablecoiny i szyny blockchain stają się natywną warstwą rozliczeniową sieci.",
+"punkty": [
+"Liczba maszyn w sieci przekroczyła liczbę ludzi: w 2026 roku 57,5% zapytań generują boty i agenci AI, a ruch ludzki spadł do 42,5%.",
+"Dwudziestoletni pakt internetowy (treść w zamian za odesłany ruch z Google monetyzowany reklamami) przestał istnieć z winy AI Overviews i chatbotów.",
+"Współczynnik skanowania do odesłania wizytora (Crawl Ratio) dla AI jest katastrofalny: OpenAI pobiera 251 stron na 1 użytkownika, a Anthropic aż 1917 stron na 1 użytkownika (wobec 4,7:1 w Google).",
+"Modele AI nie klikają w reklamy ani nie kupują towarów z banerów, co wywołało załamanie rynku programmatic ads w USA o -44%.",
+"Mali i niszowi wydawcy tracą najwięcej (-60% ruchu organicznego), mimo że to ich unikalne treści bazowe są niezbędne do prawidłowego działania AI bez halucynacji.",
+"Blokowanie przez robots.txt jest nieskuteczne (30-42% botów je omija) i samobójcze wizerunkowo (utrata widoczności w Answer Engine Optimization).",
+"Rozwiązaniem kryzysu jest standard HTTP 402 Payment Required wdrożony jako bramka mikropłatności krypto w stablecoinach (x402 na Base / Turnpike).",
+"W nowym modelu ludzie wchodzą na strony bezpłatnie, a boty AI płacą ułamki centów za każde zapytanie do bazy danych, ratując ekonomię twórców."
+],
+"wskazniki": [
+{
+"n": "The Crawl Ratio (Wskaźnik skanowania do wizytora)",
+"o": "Google: 4,7:1; OpenAI: 251:1; Anthropic: 1917:1 (wcześniej 71 000:1)",
+"i": "Dla AI wskaźnik jest o 2-3 rzędy wielkości gorszy niż dla tradycyjnych wyszukiwarek, co oznacza eksploatację treści bez wynagrodzenia ruchem.",
+"nowy": true
+},
+{
+"n": "Zero-Click Search Rate (Wskaźnik wyszukiwań bez kliknięcia)",
+"o": "69% (wzrost z 56% przed wdrożeniem AI Overviews)",
+"i": "Użytkownicy otrzymują syntezę odpowiedzi bezpośrednio w interfejsie wyszukiwarki/chatbota, co niszczy monetyzację wydawców.",
+"nowy": true
+},
+{
+"n": "x402 Micropayment Rails on Base",
+"o": "Ponad 138 mln transakcji w Q3 2026, z czego 87% ma wartość poniżej 10 centów.",
+"i": "Potwierdzenie, że L2 i stablecoiny stały się funkcjonalną szyną płatniczą dla gospodarki autonomicznych agentów AI.",
+"nowy": true
+}
+],
+"scenariusze": [
+"Jeśli Wydawcy całkowicie zablokują boty AI (np. poprzez robots.txt lub firewall) → Tracą widoczność w silnikach Answer Engine Optimization (AEO), ich treści nie będą cytowane ani rekomendowane przez modele LLM, co prowadzi do cyfrowego niebytu.",
+"Jeśli Wydawcy pozwolą botom AI skanować strony za darmo bez zmian modelu → Nastąpi bankructwo serwisów internetowych z powodu -40% spadku przychodów z reklam i braku monetyzacji 99,9% zapytań generowanych przez scrapery AI.",
+"Jeśli Zostanie powszechnie wdrożony protokół x402 (Turnpike) z opłatami rzędu ułamka centa w stablecoinach → Wydawcy odzyskają przychody wprost proporcjonalnie do wartości swoich unikalnych danych, modele AI zachowają legalny dostęp do świeżych informacji, a stablecoiny zyskają gigantyczny organiczny wolumen transakcyjny M2M."
+],
+"sekcje": [
+{
+"sekcja": "Akademia",
+"co_wyjasnia": "Wystąpienie Guya Turnera na konferencji ITC 2026 Benjamina Cowena dotyczące Machine-to-Machine Economy, protokołu HTTP 402 oraz wpływu agentów AI na adopcję stablecoinów i blockchainów L2.",
+"sugestia": "Dodać pełne opracowanie prelekcji Guya Turnera z ITC Miami 2026 z interaktywnymi wykresami wskaźnika Crawl Ratio (Google vs OpenAI vs Anthropic) oraz studium przypadku x402 na Base.",
+"gdzie": "Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026",
+"laczy_z": "Wnioski z ITC 2026",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "On-chain",
+"co_wyjasnia": "Prezentacja wskazuje, że mikropłatności botów AI (protokół x402) wygenerowały ponad 138 mln transakcji na sieci Base w stablecoinach w Q3 2026, stając się nowym, potężnym motorem organicznego popytu na stablecoiny poza spekulacją.",
+"sugestia": "Wzbogacić analizę podaży stablecoinów o metrykę wolumenu transakcji mikropłatności M2M/AI na L2 (Base, Arbitrum, Solana) obok tradycyjnego wskaźnika SSR i podaży.",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Podaż stablecoinów",
+"laczy_z": "Podaż stablecoinów",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"sekcja": "BRIEF",
+"co_wyjasnia": "Strukturalna zmiana architektury webu z 'human-first' na 'machine-first' oraz przejście z monetyzacji reklamowej na monetyzację API/mikropłatności stablecoinowych.",
+"sugestia": "Wprowadzić notatkę makro-technologiczną w BRIEF podsumowującą implikacje wzrostu agentów AI dla wyceny sieci L2, stablecoinów oraz infrastruktury płatniczej crypto rails.",
+"gdzie": "Raporty → Notatki → Notatki: BRIEF",
+"laczy_z": "BRIEF",
+"forma": "rozbudowa istniejącej karty"
+}
+],
+"pomysly": [
+{
+"pomysl": "Wskaźnik Adopcji Mikropłatności Machine-to-Machine (x402 & AI Agent Transactions) na czołowych blockchainach L2",
+"dane_darmowe": "Dune Analytics / BaseScan / Cloudflare Radar API",
+"priorytet": "sredni",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Podaż stablecoinów",
+"laczy_z": "Podaż stablecoinów",
+"forma": "przełącznik/opcja w karcie"
+},
+{
+"pomysl": "Interaktywny moduł edukacyjny 'Machine-to-Machine Economy i standard HTTP 402' w sekcji wniosków z konferencji ITC 2026",
+"dane_darmowe": "Materiały konferencyjne ITC 2026 / prezentacja Guya Turnera",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026",
+"laczy_z": "Wnioski z ITC 2026",
 "forma": "rozbudowa istniejącej karty"
 }
 ]

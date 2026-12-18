@@ -37,6 +37,9 @@ Generowane automatycznie z odcinków.
 | Gold / 60-Month Moving Average Stretch | 1 | 2026-12-14 | 2.2x | Stosunek ceny spot złota do jego 60-miesięcznej (5-letniej) średniej kroczącej. | [2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md) |
 | Gold Volatility vs. S&P 500 Volatility Ratio | 1 | 2026-12-14 | > 2.0x | Stosunek 200-dniowej zmienności złota do 200-dniowej zmienności indeksu S&P 500. | [2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md) |
 | Bloomberg Heating Oil (Diesel) YoY Change | 1 | 2026-12-14 | Załamanie z +180% w kierunku ujemnym | Roczna dynamika zmian cen kontraktów terminowych na olej opałowy/diesel. | [2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md) |
+| The Crawl Ratio (Wskaźnik skanowania do wizytora) | 1 | 2026-12-14 | Google: 4,7:1; OpenAI: 251:1; Anthropic: 1917:1 (wcześniej 71 000:1) | Liczba podstron zeskanowanych przez roboty sieciowe (crawlers) przypadająca na 1 unikalnego użytkownika ludzkiego odesłanego na stronę. | [2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md) |
+| Zero-Click Search Rate (Wskaźnik wyszukiwań bez kliknięcia) | 1 | 2026-12-14 | 69% (wzrost z 56% przed wdrożeniem AI Overviews) | Odsetek zapytań w wyszukiwarkach, które kończą się bez przejścia użytkownika na zewnętrzny link wydawcy. | [2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md) |
+| x402 Micropayment Rails on Base | 1 | 2026-12-14 | Ponad 138 mln transakcji w Q3 2026, z czego 87% ma wartość poniżej 10 centów. | Liczba i struktura wartościowa mikropłatności machine-to-machine realizowanych na warstwie L2 (Base) w standardzie HTTP 402. | [2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md) |
 
 ## Wykresy
 - Bitcoin Index Performance Since Cycle ATH (1×)
@@ -89,3 +92,11 @@ Generowane automatycznie z odcinków.
 - Parabolic Gold vs. 60-Month Moving Average (1×)
 - Bitcoin Bear Market vs. 50-Week SMA (1×)
 - Gold Volatility vs. S&P 500 Volatility (1×)
+- Who reads the web now? Bot vs Human Web Requests Share (1×)
+- From Crawlers to Agents: Traffic Growth & Action Metrics (1×)
+- ChatGPT Weekly Active Users & Adoption (1×)
+- AI Crawl-to-Visitor Referral Ratio (1×)
+- Zero-Click Search & Publisher Referrals Decline (1×)
+- Organic Search Visits to News Sites & Loss by Publisher Size (1×)
+- Digital Trends Scrapes vs Human Visitors Ratio (1×)
+- x402 Protocol Payments on Base (1×)

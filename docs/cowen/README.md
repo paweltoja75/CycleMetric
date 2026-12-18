@@ -42,3 +42,7 @@ Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odci
 
 ## 2026-12-14 · Benjamin Cowen · [Mike McGlone: The Great Reversion: A Macro Outlook - ITC Conference 2026](odcinki/2026-12-14_kq2iR-wKU7k.md)
 - niedzwiedzi: Świat wchodzi w fazę postinflacyjnej deflacji i wielkiej rewersji do średniej, w której spadające surowce, spadek PPI do ujemnych wartości oraz rekordowo wysokie rentowności obligacji skarbowych ściągną w dół wyceny akcji, złota i Bitcoina.
+
+## 2026-12-14 · Benjamin Cowen · [Guy Turner: Machine-to-Machine Economy - ITC Conference 2026](odcinki/2026-12-14_rL70pnGc0uA.md)
+- byczy: Tradycyjny model biznesowy internetu oparty na reklamach i ruchu ludzkim upada pod naporem agentów AI, co wymusza przejście na natywne mikropłatności machine-to-machine oparte na standardzie HTTP 402 i technologii blockchain.
+- 💡 Interaktywny moduł edukacyjny 'Machine-to-Machine Economy i standard HTTP 402' w sekcji wniosków z konferencji ITC 2026
