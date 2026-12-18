@@ -111,7 +111,7 @@ export interface Inversion {
   inverted: boolean;
   /** początek obecnego odwrócenia (gdy trwa) */
   since: number | null;
-  /** data powrotu nad zero po odwróceniu dłuższym niż 60 dni (gdy już nie trwa) */
+  /** data powrotu nad zero po odwróceniu dłuższym niż 180 dni (krótkie epizody pomijamy) (gdy już nie trwa) */
   uninvertedAt: number | null;
   /** ile dni trwało ostatnie zakończone odwrócenie */
   lastLength: number | null;
@@ -140,7 +140,7 @@ export function inversionClock(spread: Point[]): Inversion | null {
     if (now < 0 || nowT - lastNeg <= 10 * DAY) return { now, inverted: now < 0, since: start, uninvertedAt: null, lastLength: runs.length ? Math.round((runs[runs.length - 1][1] - runs[runs.length - 1][0]) / DAY) : null };
     runs.push([start, lastNeg]);
   }
-  const long = [...runs].reverse().find(([a, b]) => b - a > 60 * DAY);
+  const long = [...runs].reverse().find(([a, b]) => b - a > 180 * DAY);
   const after = long ? spread.find(([t, v]) => t > long[1] && v >= 0) : undefined;
   return { now, inverted: false, since: null, uninvertedAt: after ? after[0] : null, lastLength: long ? Math.round((long[1] - long[0]) / DAY) : null };
 }

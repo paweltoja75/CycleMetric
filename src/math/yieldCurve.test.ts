@@ -32,10 +32,13 @@ describe('krzywa rentowności', () => {
     const inv = inversionClock(line(200, (i) => (i < 50 ? 0.5 : -0.3)));
     expect(inv?.inverted).toBe(true);
     expect(inv?.since).toBe(T0 + 50 * DAY);
-    const back = inversionClock(line(300, (i) => (i < 50 ? 0.5 : i < 200 ? -0.3 : 0.2)));
+    const back = inversionClock(line(400, (i) => (i < 50 ? 0.5 : i < 300 ? -0.3 : 0.2)));
     expect(back?.inverted).toBe(false);
-    expect(back?.uninvertedAt).toBe(T0 + 200 * DAY);
-    expect(back?.lastLength).toBe(149);
+    expect(back?.uninvertedAt).toBe(T0 + 300 * DAY);
+    expect(back?.lastLength).toBe(249);
+    // krótki epizod (70 dni) po długim odwróceniu nie przesuwa daty powrotu
+    const short = inversionClock(line(600, (i) => (i < 50 ? 0.5 : i < 300 ? -0.3 : i < 450 ? 0.2 : i < 520 ? -0.1 : 0.3)));
+    expect(short?.uninvertedAt).toBe(T0 + 300 * DAY);
   });
 
   it('krzywa w dniu i historia prawdopodobieństwa', () => {
