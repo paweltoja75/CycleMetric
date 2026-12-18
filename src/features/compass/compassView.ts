@@ -6,9 +6,15 @@ import {
   belowRealized, bottomWatch, drawdownPath, liquidityRisk, midtermMonths, tideBoat, topWatch, weeklyStreak,
   type CheckItem, type LiquidityInput, type RiskPart, type WatchInput,
 } from '../../math/compass';
-import { netLiquidity } from '../../math/liquidity';
+import { globalLiquidity, netLiquidity } from '../../math/liquidity';
 import type { Point } from '../../math/stats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
+import { activeRisk } from '../../core/riskSelect';
+import { chainRiskNow } from '../../core/chainRisk';
+import { SUM_WEIGHTS, summaryHistory } from '../../math/riskTools';
+import { valueAt } from '../../math/stats';
+import { loadFng } from '../sentiment/fngView';
+import { socialSeries } from '../sentiment/crowdSignals';
 import { esc, fx, live, navAttr, sgn } from '../ui';
 import { academyHtml, bindAcademy } from './academy';
 
@@ -23,6 +29,11 @@ const chain = (id: string): Point[] => getData().onchain?.series[id] ?? [];
 const lastV = (p: Point[]): number | null => (p.length ? p[p.length - 1][1] : null);
 const cut = (p: Point[], t: number): Point[] => p.filter(([x]) => x <= t);
 
+/** Płynność globalna (Fed + EBC + BoJ) z danych FRED, pusta lista, gdy brakuje którejś serii. */
+export function globalNow(): Point[] {
+  return globalLiquidity(netLiquidity(macro('WALCL'), macro('WTREGEN'), macro('RRPONTSYD')), macro('ECBASSETSW'), macro('DEXUSEU'), macro('JPNASSETS'), macro('DEXJPUS'));
+}
+
 export function liqInput(at = Infinity): LiquidityInput {
   return {
     dxy: cut(macro('DTWEXBGS'), at),
@@ -30,6 +41,8 @@ export function liqInput(at = Infinity): LiquidityInput {
     hy: cut(macro('BAMLH0A0HYM2'), at),
     y10: cut(macro('DGS10'), at),
     spx: cut(macro('SP500'), at),
+    real10: cut(macro('DFII10'), at),
+    global: cut(globalNow(), at),
   };
 }
 
@@ -37,8 +50,16 @@ function riskColor(r: number): string {
   return r < 0.35 ? 'var(--ok)' : r < 0.65 ? 'var(--wa)' : 'var(--er)';
 }
 
-function gauge(title: string, total: number | null, parts: RiskPart[], lowTxt: string, highTxt: string, info: string): string {
-  const rows = parts.map((p) => `<div style="border-top:1px solid var(--d);padding:8px 0"><div class="row"><span>${esc(p.name)}</span><b>${p.value}</b></div>
+/** Strzałka zmiany składnika w 30 dni (pomysł 18.12.2026: widać, co przesuwa werdykt). */
+function arrow(now: number | null, prev: number | undefined): string {
+  if (now == null || prev == null) return '';
+  const d = now - prev;
+  if (Math.abs(d) < 0.05) return '<span class="sm" title="30 dni: bez większej zmiany">· 30 dni ≈</span>';
+  return `<span class="sm ${d > 0 ? 'er' : 'ok'}" title="zmiana w 30 dni">${d > 0 ? '▲' : '▼'} ${fx(Math.abs(d), 2)} w 30 dni</span>`;
+}
+
+function gauge(title: string, total: number | null, parts: RiskPart[], lowTxt: string, highTxt: string, info: string, prev: Record<string, number> = {}): string {
+  const rows = parts.map((p) => `<div style="border-top:1px solid var(--d);padding:8px 0"><div class="row"><span>${esc(p.name)} ${arrow(p.risk, prev[p.id])}</span><b>${p.value}</b></div>
     <div style="height:6px;border-radius:4px;background:var(--d);margin:6px 0"><div style="width:${p.risk == null ? 0 : Math.round(p.risk * 100)}%;height:100%;border-radius:4px;background:${p.risk == null ? 'var(--d)' : riskColor(p.risk)}"></div></div>
     <div class="sm">${p.risk == null ? 'brak danych' : 'ryzyko ' + fx(p.risk, 2)} · ${esc(p.note)}</div></div>`).join('');
   return `<div class="card"><div class="row"><h2>${esc(title)}</h2><span class="chip">obliczone</span></div>
@@ -83,6 +104,83 @@ export function watchInput(): WatchInput {
   };
 }
 
+/** Składniki ryzyka płynności sprzed 30 dni (id → ryzyko). */
+export function liqPrev(days = 30): Record<string, number> {
+  const t = Date.now() - days * DAY;
+  const out: Record<string, number> = {};
+  for (const p of liquidityRisk(liqInput(t), t).parts) if (p.risk != null) out[p.id] = p.risk;
+  return out;
+}
+
+/** Zdanie do Memo: który składnik przypływu najbardziej się zmienił w 30 dni. */
+export function liqMover(): string | null {
+  const prev = liqPrev();
+  const now = liquidityRisk(liqInput()).parts;
+  let best: RiskPart | null = null, bd = 0;
+  for (const p of now) if (p.risk != null && prev[p.id] != null && Math.abs(p.risk - prev[p.id]) > Math.abs(bd)) { best = p; bd = p.risk - prev[p.id]; }
+  if (!best || Math.abs(bd) < 0.05) return null;
+  return `W 30 dni najbardziej ${bd > 0 ? 'pogorszył się' : 'poprawił się'}: ${best.name.toLowerCase()} (${bd > 0 ? '+' : '−'}${fx(Math.abs(bd), 2)}).`;
+}
+
+let trailOpen = false;
+let fngHist: Point[] = [];
+let fngAsked = false;
+let trailMemo: { key: string; pts: Array<{ t: number; liq: number; sum: number }> } | null = null;
+
+/** Punkty śladu: koniec każdego z ostatnich 18 miesięcy plus teraz (ryzyko płynności, ryzyko łączne). */
+function trailPoints(): Array<{ t: number; liq: number; sum: number }> {
+  const D = getData();
+  const key = `${D.closes.length}|${D.closes.at(-1)?.[1]}|${Object.keys(D.macro ?? {}).length}|${D.macro?.WALCL?.fetchedAt}|${D.onchain?.fetchedAt}|${fngHist.length}`;
+  if (trailMemo?.key === key) return trailMemo.pts;
+  const ar = D.daily.length ? activeRisk(D.daily, D.weekly, D.price) : null;
+  const ch = chainRiskNow();
+  const soc = socialSeries();
+  const hist = ar ? summaryHistory(ar.series, ch?.series ?? [], fngHist, SUM_WEIGHTS, soc.parts === 3 ? soc.s : []) : [];
+  const out: Array<{ t: number; liq: number; sum: number }> = [];
+  const now = Date.now();
+  for (let m = 18; m >= 1; m--) {
+    const d = new Date(now);
+    const t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - m + 1, 1) - 1;
+    const liq = liquidityRisk(liqInput(t), t).total;
+    const sum = hist.length && hist[0][0] <= t ? valueAt(hist, t) : null;
+    if (liq != null && sum != null) out.push({ t, liq, sum });
+  }
+  const ln = liquidityRisk(liqInput()).total, sn = summaryNow().total;
+  if (ln != null && sn != null) out.push({ t: now, liq: ln, sum: sn });
+  trailMemo = { key, pts: out };
+  return out;
+}
+
+function trailHtml(): string {
+  if (!fngAsked) { fngAsked = true; loadFng().then((r) => { fngHist = r.pts; document.querySelectorAll<HTMLElement>('[data-feat="compass"]').forEach((x) => x.dispatchEvent(new Event('cm-redraw'))); }).catch(() => undefined); }
+  const pts = trailPoints();
+  if (pts.length < 2) return '<p class="sm">Za mało historii, żeby narysować ślad (potrzebne dane FRED i on-chain z kilku miesięcy).</p>';
+  const W = 300, H = 220, P = 8;
+  const X = (v: number) => P + v * (W - 2 * P);
+  const Y = (v: number) => H - P - v * (H - 2 * P);
+  const q = (x: number, y: number, w: number, h: number, c: string, label: string, ax: 'start' | 'end', ay: number) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/><text x="${ax === 'start' ? x + 6 : x + w - 6}" y="${ay}" text-anchor="${ax}" font-size="10" fill="#9aa3b2">${label}</text>`;
+  const mx = X(0.5), my = Y(0.5);
+  const quads = q(P, my, mx - P, H - P - my, 'rgba(34,197,94,.10)', 'sprzyja + tani', 'start', H - P - 6) +
+    q(mx, my, W - P - mx, H - P - my, 'rgba(234,179,8,.08)', 'przeciw + tani', 'end', H - P - 6) +
+    q(P, P, mx - P, my - P, 'rgba(234,179,8,.08)', 'sprzyja + drogi', 'start', P + 12) +
+    q(mx, P, W - P - mx, my - P, 'rgba(239,68,68,.10)', 'przeciw + drogi', 'end', P + 12);
+  const path = pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.liq).toFixed(1)},${Y(p.sum).toFixed(1)}`).join('');
+  const n = pts.length;
+  const dots = pts.map((p, i) => {
+    const last = i === n - 1;
+    const lab = i === 0 || (!last && new Date(p.t).getUTCMonth() === 11) ? `<text x="${(X(p.liq) + 5).toFixed(1)}" y="${(Y(p.sum) - 5).toFixed(1)}" font-size="9" fill="#7d8799">${new Date(p.t).toLocaleDateString('pl-PL', { month: 'short', year: '2-digit', timeZone: 'UTC' })}</text>` : '';
+    return `<circle cx="${X(p.liq).toFixed(1)}" cy="${Y(p.sum).toFixed(1)}" r="${last ? 6 : 2.6}" fill="${last ? '#f2f5fa' : `rgba(56,189,248,${(0.25 + (0.6 * i) / n).toFixed(2)})`}"/>${lab}`;
+  }).join('');
+  const a = pts[0], b = pts[n - 1];
+  const dl = b.liq - a.liq, ds = b.sum - a.sum;
+  const dir = `${Math.abs(dl) < 0.05 ? 'przypływ bez większej zmiany' : dl > 0 ? 'przypływ coraz bardziej przeciw' : 'przypływ coraz bardziej sprzyja'}, ${Math.abs(ds) < 0.05 ? 'łódka podobnie wyceniona' : ds > 0 ? 'BTC drożeje względem cyklu' : 'BTC tanieje względem cyklu'}`;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;max-width:420px;margin:6px auto" role="img" aria-label="Ślad Kompasu w czasie">
+    ${quads}<line x1="${mx}" y1="${P}" x2="${mx}" y2="${H - P}" stroke="#2a3140"/><line x1="${P}" y1="${my}" x2="${W - P}" y2="${my}" stroke="#2a3140"/>
+    <path d="${path}" fill="none" stroke="rgba(56,189,248,.45)" stroke-width="1.5"/>${dots}</svg>
+    <p class="sm">Oś pozioma: przypływ (lewo luźno, prawo ciasno). Oś pionowa: łódka (dół tanio, góra drogo). Kropki to koniec każdego miesiąca (18 mies.), biała to dziś. Od ${new Date(a.t).toLocaleDateString('pl-PL', { month: 'long', year: 'numeric', timeZone: 'UTC' })}: <b>${dir}</b>.</p>`;
+}
+
 function compassHtml(): string {
   const sum = summaryNow();
   const liq = liquidityRisk(liqInput());
@@ -90,13 +188,14 @@ function compassHtml(): string {
   const verdict = tb
     ? `<div class="card"><div class="row"><h2>Przypływ i łódka</h2><span class="chip ${tb.cls}">teraz</span></div><div class="big ${tb.cls}" style="margin-top:6px;font-size:20px">${esc(tb.title)}</div><p class="sm">${esc(tb.text)}</p>
       <div class="row sm" style="margin-top:6px"><span>Przypływ (płynność): <b>${fx(liq.total, 2)}</b></span><span>Łódka (ryzyko łączne): <b>${fx(sum.total, 2)}</b></span></div>
+      <details class="rw" data-cp-trail-d ${trailOpen ? 'open' : ''}><summary><span class="sm">Ślad w czasie: skąd przyszliśmy i dokąd idziemy</span></summary><div data-cp-trail>${trailHtml()}</div></details>
       <p class="sm">„Czytaj przypływ, nie łódkę”: ten sam wykres BTC znaczy co innego przy luźnych i przy ciasnych warunkach. To kompas, nie prognoza ceny.</p></div>`
     : `<div class="card"><h2>Przypływ i łódka</h2><p class="sm">Czekam na dane makro (FRED) i on-chain. Bez nich nie pokazuję werdyktu.</p></div>`;
   return verdict +
     gauge('Ryzyko łączne (łódka)', sum.total, sum.parts, '0 tanio', '1 drogo',
       'Średnia ważona trzech składników: 50% ryzyko ceny z modelu aplikacji, 30% ryzyko on-chain (pięć wskaźników z karty „Ryzyko on-chain”, a gdy ich brak, MVRV Z przeliczony na 0–1) i 20% nastroje: średnia z Fear &amp; Greed / 100, uwagi tłumu (ryzyko społeczne z Wikipedii i obrotu) i napięcia dźwigni / 100. Pomijamy brakujący składnik i przeskalowujemy wagi, potrzeba co najmniej dwóch. Historia w czasie: Analiza → Ryzyko. Cowen łączy ok. 40 wskaźników; my liczymy jawny odpowiednik z darmowych danych.') +
     gauge('Ryzyko płynności (przypływ)', liq.total, liq.parts, '0 luźno', '1 ciasno',
-      'Każdy składnik to percentyl z ostatnich 10 lat: jaka część dni miała niższą wartość. Dla płynności netto bierzemy zmianę r/r i odwracamy (spadek płynności = wyższe ryzyko). Dla S&amp;P 500 bierzemy odległość od 200W SMA i też odwracamy (akcje nisko = risk-off). Wynik to średnia. Dane z FRED bez klucza.') +
+      'Każdy składnik to percentyl z ostatnich 10 lat: jaka część dni miała niższą wartość. Dla płynności bierzemy zmianę r/r (globalnej: Fed + EBC + BoJ, a gdy brak danych, samej Fed) i odwracamy (spadek płynności = wyższe ryzyko). Rentowność to średnia percentyli nominalnej i realnej 10Y. Dla S&amp;P 500 bierzemy odległość od 200W SMA i też odwracamy (akcje nisko = risk-off). Wynik to średnia. Strzałki pokazują zmianę składnika w 30 dni. Dane z FRED bez klucza.', liqPrev()) +
     `<div class="card"><h2>Gdzie dalej</h2><div class="pills" style="flex-wrap:wrap">
       <button ${navAttr({ page: 'analiza', feat: 'liquidity' })}>Płynność i stopy</button>
       <button ${navAttr({ page: 'analiza', feat: 'watch' })}>Dno i szczyt</button>
@@ -172,7 +271,10 @@ function ddSeries(): LineSeries[] {
 
 /** Moduły Kompasu montowane osobno, żeby każdy miał swoje miejsce w układzie (features/layout.ts). */
 export function mountCompass(el: HTMLElement): void {
-  live(el, () => { el.innerHTML = compassHtml(); });
+  live(el, () => {
+    el.innerHTML = compassHtml();
+    el.querySelector<HTMLDetailsElement>('[data-cp-trail-d]')?.addEventListener('toggle', (e) => { trailOpen = (e.currentTarget as HTMLDetailsElement).open; });
+  });
 }
 
 export function mountWatch(el: HTMLElement): void {

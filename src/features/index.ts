@@ -16,6 +16,7 @@ import { mountEtf, mountOnchain } from './risk/onchainView';
 import { mountBackup } from './settings/backupView';
 import { mountGold } from './macro/goldView';
 import { mountRates } from './macro/ratesView';
+import { mountCurve } from './macro/curveView';
 import { mountInterest } from './sentiment/interestView';
 import { mountStreet } from './sentiment/streetView';
 import { mountMonthly } from './brief/monthlyView';
@@ -83,6 +84,7 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   strategy: mountStrategy,
   gold: mountGold,
   rates: mountRates,
+  curve: mountCurve,
   business: mountBusinessClock,
   bottomorder: mountBottomOrder,
   riskhist: mountRiskHistory,

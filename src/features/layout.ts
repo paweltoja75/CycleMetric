@@ -79,7 +79,7 @@ export const LAYOUT: Tab[] = [
   { page: 'analiza', id: 'macro', label: 'Makro', subs: [
     { id: 'plynnosc', label: 'Płynność', blocks: [
       'liquidity',
-      { sw: 'mc-rates', title: 'Stopy i stres', items: [['Stopy i spready', 'rates'], ['Stres i recesja', 'stress']] },
+      { sw: 'mc-rates', title: 'Stopy i stres', items: [['Stopy i spready', 'rates'], ['Krzywa rentowności', 'curve'], ['Stres i recesja', 'stress']] },
     ] },
     { id: 'kalendarz', label: 'Kalendarz i koniunktura', blocks: ['calendar', 'business'] },
     { id: 'rynki', label: 'Rynki', blocks: [

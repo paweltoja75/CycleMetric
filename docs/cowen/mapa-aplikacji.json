@@ -252,6 +252,11 @@
           "co_pokazuje": "Fed, 2Y, 10Y, różnica 2Y−Fed, czego rynek oczekuje od Fed (bony 3M–2Y), spready HY i CCC."
         },
         {
+          "id": "curve",
+          "nazwa": "Krzywa rentowności USA",
+          "co_pokazuje": "Cała krzywa 1M–30Y dziś na tle roku i 3 lat temu (suwak czasu), reżim krzywej (bull/bear steepener/flattener), licznik odwrócenia 10Y–3M, prawdopodobieństwo recesji z modelu NY Fed."
+        },
+        {
           "id": "stress",
           "nazwa": "Stres finansowy i recesja",
           "co_pokazuje": "Indeksy stresu, spready, Sahm, krzywa, kredyt, nastroje, odsetki od długu USA / podatki i wzrost długu federalnego."

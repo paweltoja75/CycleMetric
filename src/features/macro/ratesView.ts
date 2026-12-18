@@ -2,7 +2,7 @@ import { getData } from '../../core/store';
 import { changeOver, type Point } from '../../math/stats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { rateExpectations } from '../../math/fedCycles';
-import { DAY, esc, fx, live, sgn } from '../ui';
+import { DAY, esc, fx, live, sgn, spark } from '../ui';
 
 /**
  * Stopy i kredyt. Fed zwykle podąża za rentownością 2Y (rynek wycenia przyszłą stopę),
@@ -18,20 +18,42 @@ function gapText(gap: number | null): string {
   return 'rynek nie oczekuje dużych zmian stóp';
 }
 
+/** Jedno zdanie „co to znaczy dla BTC” z 3-mies. zmiany realnej 10Y (albo nominalnej, gdy brak TIPS). */
+function btcLine(M: Record<string, { pts: Point[] } | undefined>): string {
+  const real = M.DFII10?.pts, nom = M.DGS10?.pts;
+  const s = real?.length ? real : nom;
+  const ch = s?.length ? changeOver(s, 91) : null;
+  if (ch == null) return '';
+  const what = real?.length ? 'Realna 10Y' : 'Rentowność 10Y';
+  const txt = ch <= -0.25 ? 'spada: tańszy pieniądz zwykle pomaga BTC i złotu.' : ch >= 0.25 ? 'rośnie: droższy pieniądz zwykle ciąży BTC.' : 'stoi w miejscu: obligacje nie wysyłają dziś mocnego sygnału.';
+  return `<p class="sm" style="margin-top:8px"><b>Dla BTC:</b> ${what} w 3 mies. ${sgn(ch, 2, ' pp')}, ${txt}</p>`;
+}
+
+/** Serie dokładane na wykres stóp (pomysł 18.12.2026: realne stopy i premia terminowa). */
+const EXTRA: Array<[string, string, string]> = [['real', 'Realna 10Y', '#22c55e'], ['tp', 'Premia terminowa', '#f472b6'], ['be', 'Inflacja oczek.', '#eab308']];
+const extra = new Set<string>(['real']);
+
+function extraPts(k: string, M: Record<string, { pts: Point[] } | undefined>): Point[] {
+  if (k === 'real') return M.DFII10?.pts ?? [];
+  if (k === 'tp') return M.THREEFYTP10?.pts ?? [];
+  return M.T10YIE?.pts ?? [];
+}
+
 export function mountRates(el: HTMLElement): void {
   el.innerHTML = `<div class="card"><div class="row"><h2>Stopy procentowe</h2><span class="chip">FRED</span></div><div data-r-tiles></div>
   <details><summary class="row" style="min-height:44px;cursor:pointer"><span>Czego rynek oczekuje od Fed<br><span class="sm" data-r-exs>3, 6, 12 i 24 mies.</span></span><span class="chip">bony</span></summary><div data-r-exp></div>
   <p class="sm">Rentowność bonu na 3, 6, 12 i 24 miesiące to mniej więcej średnia stopa, jakiej rynek oczekuje do tego terminu. Porównuję ją z dzisiejszą efektywną stopą Fed (EFFR). Zakładam, że stopa zmienia się równomiernie, więc stopa na końcu terminu ≈ EFFR + 2 × różnica. Liczba ruchów to ta zmiana w krokach po 0,25 pp (minus = obniżki). To przybliżenie z darmowych danych FRED, nie CME FedWatch (ono jest płatne), i nie uwzględnia premii terminowej.</p></details>
   <details><summary class="sm">Jak czytać</summary><p class="sm">Rentowność 2-letnich obligacji to dobre przybliżenie, gdzie rynek widzi stopę Fed za rok. Gdy 2Y jest wyraźnie nad stopą Fed, rynek wycenia podwyżki. Fed historycznie podąża za 2Y. Wysoka i rosnąca 10Y dyskontuje przyszłe zyski wszystkich aktywów, co zwykle szkodzi BTC i akcjom wzrostowym. Szczyt jastrzębiego tonu Fed często zbiegał się z dołkiem BTC.</p></details></div>
-  <div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Fed, 2Y i 10Y</h2><span class="chip">pinch-zoom</span></div><div data-r-ch1 style="padding:0 4px"></div><div class="sm" data-r-ro1 style="padding:4px 12px"></div></div>
+  <div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Fed, 2Y i 10Y</h2><span class="chip">pinch-zoom</span></div><div class="pills" style="padding:6px 12px 0" data-r-extra></div><div data-r-ch1 style="padding:0 4px"></div><div class="sm" data-r-ro1 style="padding:4px 12px"></div>
+  <p class="sm" style="padding:0 12px">Dodatkowe serie: <b>realna 10Y</b> (rentowność obligacji chronionych przed inflacją, TIPS) to prawdziwy koszt pieniądza: złoto i BTC zwykle rosną, gdy spada. <b>Premia terminowa</b> (model Kim–Wright, Fed) to dopłata za ryzyko trzymania długu przez 10 lat: rośnie, gdy rynek boi się deficytów i inflacji. <b>Inflacja oczekiwana</b> = 10Y − realna 10Y.</p></div>
   <div class="card"><div class="row"><h2>Stres kredytowy</h2><span class="chip">spready</span></div><div data-r-cr></div>
   <p class="sm">Różnica oprocentowania obligacji śmieciowych i rządowych. Rosnący spread = rynek boi się bankructw, ryzyko ucieka. Najpierw zwykle rośnie CCC (najsłabsze firmy).</p></div>
   <div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Spready HY i CCC</h2><span class="chip">pinch-zoom</span></div><div data-r-ch2 style="padding:0 4px"></div><div class="sm" data-r-ro2 style="padding:4px 12px"></div></div>`;
   const view: [number, number] = [Date.now() - 5 * 365 * DAY, Date.now() + 20 * DAY];
   const c1 = new MultiChart(el.querySelector<HTMLElement>('[data-r-ch1]')!, [], { height: 220, xMode: 'time', fmtR: (v) => fx(v, 1) + '%', readout: el.querySelector<HTMLElement>('[data-r-ro1]'), view });
   const c2 = new MultiChart(el.querySelector<HTMLElement>('[data-r-ch2]')!, [], { height: 200, xMode: 'time', fmtR: (v) => fx(v, 1), readout: el.querySelector<HTMLElement>('[data-r-ro2]'), view });
-  const tile = (name: string, v: number | null, ch: number | null, suf: string, d = 2): string =>
-    `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>${esc(name)}</span><span style="text-align:right"><b>${v == null ? '—' : fx(v, d) + suf}</b><br><span class="sm">3 mies.: ${ch == null ? '—' : sgn(ch, 2, ' pp')}</span></span></div>`;
+  const tile = (name: string, v: number | null, ch: number | null, suf: string, d = 2, sp?: Array<[number, number]>): string =>
+    `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>${esc(name)}</span><span style="text-align:right;white-space:nowrap">${spark(sp)}<span style="display:inline-block;vertical-align:middle"><b>${v == null ? '—' : fx(v, d) + suf}</b><br><span class="sm">3 mies.: ${ch == null ? '—' : sgn(ch, 2, ' pp')}</span></span></span></div>`;
   const draw = (): void => {
     const M = getData().macro ?? {};
     const fed = M.DFEDTARU?.pts;
@@ -42,10 +64,12 @@ export function mountRates(el: HTMLElement): void {
     const ccc = M.BAMLH0A3HYC?.pts;
     const gap = last(y2) != null && last(fed) != null ? (last(y2) as number) - (last(fed) as number) : null;
     el.querySelector<HTMLElement>('[data-r-tiles]')!.innerHTML =
-      tile('Stopa Fed (górna granica)', last(fed), fed ? changeOver(fed, 91) : null, '%') +
-      tile('Rentowność 2Y', last(y2), y2 ? changeOver(y2, 91) : null, '%') +
-      tile('Rentowność 10Y', last(y10), y10 ? changeOver(y10, 91) : null, '%') +
-      `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>2Y minus Fed<br><span class="sm">${gapText(gap)}</span></span><b>${gap == null ? '—' : sgn(gap, 2, ' pp')}</b></div>`;
+      tile('Stopa Fed (górna granica)', last(fed), fed ? changeOver(fed, 91) : null, '%', 2, fed) +
+      tile('Rentowność 2Y', last(y2), y2 ? changeOver(y2, 91) : null, '%', 2, y2) +
+      tile('Rentowność 10Y', last(y10), y10 ? changeOver(y10, 91) : null, '%', 2, y10) +
+      tile('Realna 10Y (TIPS)', last(M.DFII10?.pts), M.DFII10?.pts ? changeOver(M.DFII10.pts, 91) : null, '%', 2, M.DFII10?.pts) +
+      tile('Premia terminowa 10Y', last(M.THREEFYTP10?.pts), M.THREEFYTP10?.pts ? changeOver(M.THREEFYTP10.pts, 91) : null, ' pp', 2, M.THREEFYTP10?.pts) +
+      `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>2Y minus Fed<br><span class="sm">${gapText(gap)}</span></span><b>${gap == null ? '—' : sgn(gap, 2, ' pp')}</b></div>` + btcLine(M);
     const effr = last(M.DFF?.pts) ?? (last(fed) != null && last(M.DFEDTARL?.pts) != null ? ((last(fed) as number) + (last(M.DFEDTARL?.pts) as number)) / 2 : null);
     const ex = effr == null ? [] : rateExpectations(effr, [
       { label: '3 mies.', months: 3, v: last(M.DGS3MO?.pts) },
@@ -60,12 +84,15 @@ export function mountRates(el: HTMLElement): void {
       `<div class="row sm" style="min-height:32px"><span>EFFR dziś: <b>${fx(effr, 2)}%</b></span></div>` +
       ex.map((e) => `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>Za ${esc(e.label)}<br><span class="sm">bon ${fx(e.yield, 2)}% · ${sgn(e.diff, 2, ' pp')} vs EFFR</span></span><span style="text-align:right"><b>≈ ${fx(effr + 2 * e.diff, 2)}%</b><br><span class="sm">${mv(e.moves)}</span></span></div>`).join('');
     el.querySelector<HTMLElement>('[data-r-cr]')!.innerHTML =
-      tile('Spread HY', last(hy), hy ? changeOver(hy, 91) : null, ' pp') + tile('Spread CCC i niżej', last(ccc), ccc ? changeOver(ccc, 91) : null, ' pp');
+      tile('Spread HY', last(hy), hy ? changeOver(hy, 91) : null, ' pp', 2, hy) + tile('Spread CCC i niżej', last(ccc), ccc ? changeOver(ccc, 91) : null, ' pp', 2, ccc);
     const l1: LineSeries[] = [
       { name: 'Fed', color: '#f2f5fa', pts: fed ?? [], axis: 'R', width: 2, fmt: (v) => fx(v, 2) + '%' },
       { name: '2Y', color: '#f59e0b', pts: y2 ?? [], axis: 'R', fmt: (v) => fx(v, 2) + '%' },
       { name: '10Y', color: '#38bdf8', pts: y10 ?? [], axis: 'R', fmt: (v) => fx(v, 2) + '%' },
+      ...EXTRA.filter(([k]) => extra.has(k)).map(([k, n, c]): LineSeries => ({ name: n, color: c, pts: extraPts(k, M), axis: 'R', dash: [4, 3], fmt: (v) => fx(v, 2) + (k === 'tp' ? ' pp' : '%') })),
     ];
+    el.querySelector<HTMLElement>('[data-r-extra]')!.innerHTML = EXTRA.map(([k, n]) => `<button data-rx="${k}" class="${extra.has(k) ? 'on' : ''}">${n}</button>`).join('');
+    el.querySelectorAll<HTMLElement>('[data-rx]').forEach((b) => (b.onclick = () => { const k = b.dataset.rx!; if (extra.has(k)) extra.delete(k); else extra.add(k); draw(); }));
     const l2: LineSeries[] = [
       { name: 'HY', color: '#a78bfa', pts: hy ?? [], axis: 'R', fmt: (v) => fx(v, 2) },
       { name: 'CCC', color: '#ef4444', pts: ccc ?? [], axis: 'R', fmt: (v) => fx(v, 2) },

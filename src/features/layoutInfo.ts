@@ -41,6 +41,7 @@ export const INFO: Record<string, [nazwa: string, coPokazuje: string]> = {
   altrisk: ['Ryzyko altcoinów', 'Ryzyko 0–1 dla 50 altcoinów.'],
   liquidity: ['Płynność netto Fed', 'Bilans Fed − TGA − RRP, składowe (M2, DXY, rentowności) i płynność a cena BTC.'],
   rates: ['Stopy i spready', 'Fed, 2Y, 10Y, różnica 2Y−Fed, czego rynek oczekuje od Fed (bony 3M–2Y), spready HY i CCC.'],
+  curve: ['Krzywa rentowności USA', 'Cała krzywa 1M–30Y dziś na tle roku i 3 lat temu (suwak czasu), reżim krzywej (bull/bear steepener/flattener), licznik odwrócenia 10Y–3M, prawdopodobieństwo recesji z modelu NY Fed.'],
   stress: ['Stres finansowy i recesja', 'Indeksy stresu, spready, Sahm, krzywa, kredyt, nastroje, odsetki od długu USA / podatki i wzrost długu federalnego.'],
   calendar: ['Kalendarz makro', 'Najbliższe publikacje (CPI, FOMC, NFP…), ostatnie odczyty i znaczenie dla BTC.'],
   business: ['Zegar koniunktury USA', 'Reguła Sahm, wnioski o zasiłek, krzywa 10Y–2Y, rozpoczęte budowy (cykl nieruchomości), faza koniunktury.'],

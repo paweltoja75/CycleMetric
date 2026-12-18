@@ -1,5 +1,5 @@
 import { getData, subscribe } from '../../core/store';
-import { netLiquidity, tgaBn } from '../../math/liquidity';
+import { globalLiquidity, globalParts, netLiquidity, tgaBn } from '../../math/liquidity';
 import { changeOver, yoy, type Point } from '../../math/stats';
 import { MultiChart, compactNum, type LineSeries } from '../../ui/chart/multiChart';
 import { bnUsd, dateUtc, esc, freshChip, fx, sgn } from '../ui';
@@ -7,6 +7,7 @@ import { bnUsd, dateUtc, esc, freshChip, fx, sgn } from '../ui';
 const DAY = 86_400_000;
 const OVERLAYS: Array<[string, string]> = [
   ['net', 'Płynność netto'],
+  ['global', 'Świat (Fed+EBC+BoJ)'],
   ['m2', 'M2 r/r'],
   ['dxy', 'Dolar'],
   ['y10', 'Rentowność 10Y'],
@@ -27,6 +28,7 @@ function overlaySeries(): LineSeries | null {
   const net = netLiquidity(pts('WALCL'), pts('WTREGEN'), pts('RRPONTSYD'));
   switch (overlay) {
     case 'net': return net.length ? { name: 'Płynność netto', color: '#38bdf8', axis: 'L', pts: net, fmt: (v) => fx(v / 1000, 2) + ' bln' } : null;
+    case 'global': { const g = globalLiquidity(net, pts('ECBASSETSW'), pts('DEXUSEU'), pts('JPNASSETS'), pts('DEXJPUS')); return g.length ? { name: 'Płynność globalna', color: '#22c55e', axis: 'L', pts: g, fmt: (v) => fx(v / 1000, 2) + ' bln' } : null; }
     case 'm2': { const s = yoy(pts('M2SL')); return s.length ? { name: 'M2 r/r', color: '#38bdf8', axis: 'L', pts: s, fmt: (v) => sgn(v, 1, '%') } : null; }
     case 'dxy': return pts('DTWEXBGS').length ? { name: 'Dolar', color: '#38bdf8', axis: 'L', pts: pts('DTWEXBGS') } : null;
     case 'y10': return pts('DGS10').length ? { name: '10Y', color: '#38bdf8', axis: 'L', pts: pts('DGS10'), fmt: (v) => fx(v, 2) + '%' } : null;
@@ -49,6 +51,14 @@ function rowHtml(name: string, val: string, sub: string, id?: string): string {
   return `<div class="row" style="min-height:48px;gap:8px;border-top:1px solid var(--d)"><span style="flex:1">${esc(name)}<br><span class="sm">${sub}</span></span><b style="text-align:right">${val}</b>${id ? '' : ''}</div>`;
 }
 
+function globalRow(net: Point[]): string {
+  const g = globalLiquidity(net, pts('ECBASSETSW'), pts('DEXUSEU'), pts('JPNASSETS'), pts('DEXJPUS'));
+  const p = globalParts(net, pts('ECBASSETSW'), pts('DEXUSEU'), pts('JPNASSETS'), pts('DEXJPUS'));
+  if (!g.length || !p) return '';
+  const ch = changeOver(g, 91);
+  return rowHtml('Płynność globalna (Fed + EBC + BoJ)', bnUsd(g[g.length - 1][1]), `Fed netto ${bnUsd(p.fed)} · EBC ${bnUsd(p.ecb)} · BoJ ${bnUsd(p.boj)} · 13 tyg. ${ch == null ? '—' : sgn(ch, 0, ' mld')}. Metoda Michaela Howella: ok. 5–6-letni cykl płynności świata, który dobrze tłumaczył hossy BTC. Ten składnik liczy ryzyko płynności w Kompasie.`);
+}
+
 function summaryHtml(): string {
   const m = getData().macro ?? {};
   const net = netLiquidity(pts('WALCL'), pts('WTREGEN'), pts('RRPONTSYD'));
@@ -69,6 +79,7 @@ function summaryHtml(): string {
   ${rowHtml('Bilans Fed (WALCL)', w ? bnUsd(w[1] / 1000) : '—', 'aktywa Fed · ' + d(w) + ' · 4 tyg. ' + (changeOver(pts('WALCL'), 28) == null ? '—' : sgn(changeOver(pts('WALCL'), 28)! / 1000, 0, ' mld')))}
   ${rowHtml('− Konto Skarbu (TGA)', g ? bnUsd(tgaBn(g[1])) : '—', 'gotówka rządu w Fed, wzrost zabiera płynność · ' + d(g))}
   ${rowHtml('− Reverse repo (ON RRP)', r ? bnUsd(r[1]) : '—', 'nadwyżka gotówki parkowana w Fed · ' + d(r))}
+  ${globalRow(net)}
   <p class="sm">Płynność netto = bilans Fed − TGA − reverse repo. To przybliżenie płynności w systemie USA. Związek z BTC jest luźny i z opóźnieniem, nie działa liniowo.</p></div>
   <div class="card"><div class="row"><h2>Składowe makro</h2><span class="chip">FRED</span></div>
   ${rowHtml('Podaż pieniądza M2 (USA)', m2v ? bnUsd(m2v[1]) : '—', 'r/r ' + (m2l ? sgn(m2l[1], 1, '%') : '—') + ' · ' + d(m2v))}
