@@ -163,11 +163,24 @@ export function cachedMacro(): MacroBundle {
   return out;
 }
 
+/**
+ * Uruchamia zadania najwyżej po `limit` naraz. Przeglądarka i tak wysyła do jednego hosta ok. 6 zapytań
+ * jednocześnie, a reszta czeka w kolejce. Bez limitu czas oczekiwania wliczał się do 12-sekundowego
+ * limitu każdego zapytania, więc przy ~80 seriach FRED część (albo wszystkie) kończyła się błędem.
+ */
+export async function pool<T>(items: T[], limit: number, fn: (x: T) => Promise<void>): Promise<void> {
+  let i = 0;
+  const worker = async (): Promise<void> => { while (i < items.length) { const x = items[i++]; await fn(x); } };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+}
+
 /** Pobiera serie starsze niż 3 godziny. Błąd jednej serii nie psuje reszty. */
 export async function loadMacro(key: string, force = false): Promise<MacroBundle> {
   const out: MacroBundle = {};
-  await Promise.all(
-    MACRO_SERIES.map(async (m) => {
+  await pool(
+    MACRO_SERIES,
+    6,
+    async (m) => {
       const c = readCache(m.id);
       if (c && !force && Date.now() - c.fetchedAt < MAX_AGE_MS) {
         out[m.id] = { ...c, ok: true };
@@ -181,7 +194,7 @@ export async function loadMacro(key: string, force = false): Promise<MacroBundle
       } catch {
         if (c) out[m.id] = { ...c, ok: false };
       }
-    }),
+    },
   );
   return out;
 }

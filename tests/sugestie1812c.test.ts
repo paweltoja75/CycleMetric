@@ -172,3 +172,17 @@ describe('Dno i szczyt oraz alerty: nowe warunki', () => {
     expect(a.map((x) => x.text).join(' ')).toMatch(/Mean Reversion.*True Market Mean.*stablecoinów/);
   });
 });
+
+describe('pobieranie FRED partiami', () => {
+  it('pool nie przekracza limitu równoległych zadań i wykonuje wszystkie', async () => {
+    const { pool } = await import('../src/core/macroData');
+    let now = 0, max = 0, done = 0;
+    await pool(Array.from({ length: 20 }, (_, i) => i), 6, async () => {
+      now++; max = Math.max(max, now);
+      await new Promise((r) => setTimeout(r, 2));
+      now--; done++;
+    });
+    expect(max).toBeLessThanOrEqual(6);
+    expect(done).toBe(20);
+  });
+});
