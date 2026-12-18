@@ -4,6 +4,9 @@ Generowane automatycznie z odcinków.
 
 | Wskaźnik | Ile razy | Ostatnio | Ostatni odczyt | Definicja | Odcinki |
 |---|---|---|---|---|---|
+| Stock-to-Flow Ratio (S2F) | 1 | 2026-12-18 | Wysoki dla złota i Bitcoina; niski/zerowy dla walut fiducjarnych. | Stosunek istniejących zasobów aktywa (stock) do jego rocznej nowej produkcji/wydobycia (flow). Wskaźnik rzadkości twardego pieniądza. | [2026-12-18](odcinki/2026-12-18_zihquczEXAY.md) |
+| Utrata siły nabywczej USD od 1913 r. | 1 | 2026-12-18 | Spadek o 97,5% (dolar z 1913 r. jest dziś warty 2,5 centa). | Skumulowany spadek realnej wartości nabywczej dolara amerykańskiego od momentu powołania Fed i odejścia od parytetu kruszcowego. | [2026-12-18](odcinki/2026-12-18_zihquczEXAY.md) |
+| US Dollar Index (DXY) jako miara względna | 1 | 2026-12-18 | Wysoki nominalnie, ale oparty na porównaniu z walutami słabszymi. | Indeks porównujący wartość dolara do koszyka innych walut fiducjarnych (głównie EUR, JPY, GBP). | [2026-12-18](odcinki/2026-12-18_zihquczEXAY.md) |
 | True Market Mean | 1 | 2026-12-18 | ok. $76,000 | Średni koszt nabycia Bitcoina liczony wyłącznie dla aktywnych inwestorów, z wyłączeniem monet uśpionych/zagubionych (oparty na metryce Liveliness: Realized Price / Liveliness). | [2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md) |
 | Mean Reversion Index | 1 | 2026-12-18 | W pobliżu decyla Q10 (skrajne wyprzedanie) | Złożony model oscylatora oparty na 9 kotwicach cenowych: technicznych (200DMA, 200WMA), on-chain (Realized Price, True Market Mean, STH Cost Basis) oraz matematycznych (Power Law). | [2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md) |
 | Zasada 25% Realized Cap w URPD | 1 | 2026-12-18 | 26.2% kapitału ulokowane w paśmie $58,000 - $70,000 | Odsetek całkowitej zrealizowanej kapitalizacji sieci Bitcoin (w USD) skoncentrowany w wąskim przedziale cenowym w rejonie 200-tygodniowej średniej kroczącej. | [2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md) |
@@ -28,6 +31,12 @@ Generowane automatycznie z odcinków.
 | 18-Year Real Estate & Economic Cycle | 1 | 2026-12-14 | Faza 5: Winner's Curse (około 16-17 rok cyklu) | Makroekonomiczny model cyklu nieruchomościowego trwającego średnio 18,2 roku, składający się z 14 lat wzrostu (podzielonych na dwie 7-letnie fazy rozdzielone spowolnieniem śródcyklowym) oraz 4-letniego załamania/recesji. | [2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md) |
 | Homebuilder Stocks Peak (Lennar / ITB leading indicator) | 1 | 2026-12-14 | Szczyt zanotowany w 2024 roku | Szczyt notowań wiodących spółek deweloperskich (np. Lennar Corp LEN) jako wskaźnik wyprzedzający o 1-2 lata szczyt cen nieruchomości i główny krach rynkowy. | [2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md) |
 | Real vs Nominal Case-Shiller Home Price | 1 | 2026-12-14 | Ceny realne uformowały szczyt w 2022 r. i testują podwójny szczyt w 2024 r., podczas gdy nominalne rosną. | Krajowy indeks cen nieruchomości Case-Shiller skorygowany o inflację CPI w relacji do wartości nominalnej. | [2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md) |
+| US Treasury 5Y / 10Y Yield | 1 | 2026-12-14 | > 5.0% (5.32% dla długiego końca) | Rentowność 5-letnich i 10-letnich obligacji skarbowych rządu Stanów Zjednoczonych. | [2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md) |
+| 50-Week Simple Moving Average (50W SMA) na BTC | 1 | 2026-12-14 | Cena poniżej opadającej średniej | Średnia arytmetyczna cen zamknięcia Bitcoina z ostatnich 50 tygodni. | [2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md) |
+| S&P 500 Market Cap to US GDP (Wskaźnik Buffetta) | 1 | 2026-12-14 | > 2.0x (rekord stulecia) | Stosunek kapitalizacji rynkowej indeksu S&P 500 do nominalnego PKB Stanów Zjednoczonych. | [2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md) |
+| Gold / 60-Month Moving Average Stretch | 1 | 2026-12-14 | 2.2x | Stosunek ceny spot złota do jego 60-miesięcznej (5-letniej) średniej kroczącej. | [2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md) |
+| Gold Volatility vs. S&P 500 Volatility Ratio | 1 | 2026-12-14 | > 2.0x | Stosunek 200-dniowej zmienności złota do 200-dniowej zmienności indeksu S&P 500. | [2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md) |
+| Bloomberg Heating Oil (Diesel) YoY Change | 1 | 2026-12-14 | Załamanie z +180% w kierunku ujemnym | Roczna dynamika zmian cen kontraktów terminowych na olej opałowy/diesel. | [2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md) |
 
 ## Wykresy
 - Bitcoin Index Performance Since Cycle ATH (1×)
@@ -70,3 +79,13 @@ Generowane automatycznie z odcinków.
 - Dow Jones vs Federal Funds Rate (1×)
 - Lennar Corporation (LEN) Log Scale Cycle Tops (1×)
 - Case-Shiller US National Home Price Index: Real vs Nominal (1×)
+- S&P 500 Total Return vs Gold (100 Years) (1×)
+- Hoover 1929 vs. 2026: S&P 500 / GDP (1×)
+- Bitcoin $10,000, Crude $40: Low-Price Cure Paths (1×)
+- PPI vs. Heating Oil (Diesel) (1×)
+- Copper Futures vs. China 10Y Bond Yield & QQQ (1×)
+- Silver Crash & Contagion Risk (1×)
+- 5% UST 5-Year - GLD Peaked vs. TLT (1×)
+- Parabolic Gold vs. 60-Month Moving Average (1×)
+- Bitcoin Bear Market vs. 50-Week SMA (1×)
+- Gold Volatility vs. S&P 500 Volatility (1×)

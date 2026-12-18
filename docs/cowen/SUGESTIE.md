@@ -3,11 +3,14 @@
 Generowane automatycznie.
 
 ## Akademia
+- Dodanie modułu edukacyjnego na temat historii pieniądza, wskaźnika Stock-to-Flow oraz hierarchii ryzyka inwestycyjnego według Marka Yusko. · gdzie: Analiza → Kompas → Akademia → Nauka · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-18](odcinki/2026-12-18_zihquczEXAY.md))
 - Dodać notatkę i wnioski z tego wystąpienia do dedykowanej karty podsumowującej konferencję. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
 - Wprowadzenie dedykowanej lekcji wprowadzającej dla początkujących 'Dlaczego Bitcoin to drabina (The Ladder)' z notatką z ITC 2026. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-17](odcinki/2026-12-17_ztH9dYneQUc.md))
 - Dodać pełne podsumowanie prezentacji Roba Wolffa jako dedykowaną notatkę edukacyjną z listą kontrolną weryfikacji bezpieczeństwa (audyt 2FA, ochrona przed złośliwym CAPTCHA) oraz kalkulatorem oszczędności podatkowej. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-15](odcinki/2026-12-15_Fky5pOl-lsc.md))
+- Dodać notatkę i podsumowanie tez McGlone'a do bazy wiedzy konferencyjnej. · gdzie: Analiza → Kompas → Akademia → Nauka · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md))
 
 ## Cykle
+- Wzbogacenie katalogu długich cykli o 'Cykl Walut Rezerwowych' (Reserve Currency Cycle 80-100 lat) z osią czasu imperiów. · gdzie: Analiza → Cykle → Mapa cykli · łączy z: Mapa cykli · forma: rozbudowa istniejącej karty ([2026-12-18](odcinki/2026-12-18_zihquczEXAY.md))
 - Dodać nakładkę znormalizowanego wykresu ROI po podwyżkach stóp w latach midterm (wrzesień 2018 vs wrzesień 2022 vs obecny cykl). ([2026-12-17](odcinki/2026-12-17_-3PlpRFHHnY.md))
 - Wdrożenie modułu 'Benner Cycle Overlay' oraz wizualizacji kanału 100-letniego log-channel dla głównych indeksów. ([2026-12-16](odcinki/2026-12-16_3dueKjG3bXo.md))
 - Dodanie modelu 18-letniego cyklu nieruchomościowego (Harrison/Patel) z podziałem na 7 faz makro oraz oznaczeniem aktualnego etapu (Winner's Curse). · gdzie: Analiza → Cykle → Mapa cykli: Mapa cykli · łączy z: Mapa cykli (Katalog cykli z filtrami i zgodnością długich cykli) · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md))
@@ -17,10 +20,12 @@ Generowane automatycznie.
 - Uzupełnienie notatek konferencyjnych o podsumowanie 7 faz 18-letniego cyklu i kryteriów trzech transakcji pokoleniowych. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 (Notatki z wystąpień konferencji ITC 2026) · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md))
 
 ## Makro
+- Dodanie wskaźnika siły nabywczej dolara (Purchasing Power of USD) oraz wyceny BTC w ujęciu realnym (oczyszczonym o M2/inflację) obok DXY. · gdzie: Analiza → Makro → Rynki → BTC na tle rynków · łączy z: Siła względem złota · forma: nowa seria na istniejącym wykresie ([2026-12-18](odcinki/2026-12-18_zihquczEXAY.md))
 - Zaimplementować panel korelacji kroczącej BTC z indeksem DXY oraz rentownościami obligacji w interwałach tygodniowych. ([2026-12-17](odcinki/2026-12-17_-3PlpRFHHnY.md))
 - Dodanie wykresu 'US Interest vs Tax Revenue' oraz wskaźnika rozbieżności rentowności obligacji względem rynku akcji. ([2026-12-16](odcinki/2026-12-16_3dueKjG3bXo.md))
 - Wprowadzenie nakładki lat historycznych na wykresach rocznego ROI indeksów. · gdzie: Analiza → Makro → Rynki → BTC na tle rynków: Korelacje · łączy z: Korelacja z S&P 500 i Nasdaq · forma: przełącznik/opcja w karcie ([2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md))
 - Wprowadzenie wskaźnika relatywnej siły sektora deweloperskiego (ITB/SPY lub akcji LEN) z zaznaczonymi historycznymi punktami zwrotnymi wyprzedzającymi recesje. · gdzie: Analiza → Makro → Rynki → BTC na tle rynków: Korelacje · łączy z: Korelacje (Korelacja BTC z Nasdaq, S&P, złotem, DXY) · forma: nowa seria na istniejącym wykresie ([2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md))
+- Dodać do wykresu korelacji i rentowności serię porównującą rentowność UST 5Y/10Y z stopą zwrotu z Bitcoina i złota, aby pokazać opłacalność kapitału wolnego od ryzyka. · gdzie: Analiza → Makro → Płynność → Stopy i spready · łączy z: Stopy i spready · forma: nowa seria na istniejącym wykresie ([2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md))
 
 ## Nastroje
 - Rozszerzenie wskaźnika nastroju ulicy o metryki zaangażowania Gen Z w mediach społecznościowych i wyszukiwaniach. · gdzie: Analiza → Ryzyko → Sentyment → Nastroje: Nastrój ulicy · łączy z: Nastrój ulicy · forma: rozbudowa istniejącej karty ([2026-12-17](odcinki/2026-12-17_ztH9dYneQUc.md))
@@ -34,6 +39,8 @@ Generowane automatycznie.
 - Dodanie powiadomienia o zbliżaniu się ceny do ceny zbalansowanej. · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Koszt nabycia holderów · łączy z: Koszt nabycia holderów (James Check) · forma: rozbudowa istniejącej karty ([2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md))
 
 ## Pomysły ogólne
+- [sredni] Kalkulator / wykres 'Realna Siła Nabywcza Gotówki vs BTC' pokazujący historyczną utratę siły nabywczej USD (od 1913 r. i od 2009 r.) względem koszyka dóbr, złota i Bitcoina. · dane: FRED (CPIAUCNS, M2SL) ([2026-12-18](odcinki/2026-12-18_zihquczEXAY.md))
+- [niski] Karta 'Cykle Hegemonii Walutowej' przedstawiająca historyczną długość życia walut rezerwowych świata oraz obecny wiek rezerwowego dolara amerykańskiego (od 1944 r.). · dane: Dane historyczne publiczne / domena publiczna ([2026-12-18](odcinki/2026-12-18_zihquczEXAY.md))
 - [wysoki] Implementacja wskaźnika True Market Mean (Realized Price podzielony przez Liveliness) obok klasycznego Realized Price i kosztu STH/LTH. · dane: skąd wziąć dane: Glassnode (darmowe metryki Realized Price i Liveliness) lub CoinMetrics Community Data ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
 - [sredni] Wskaźnik koncentracji kapitału URPD przy 200WMA mierzący, czy w paśmie wokół 200-tygodniowej średniej skumulowało się co najmniej 25% Realized Cap. · dane: skąd wziąć dane: Glassnode URPD lub publiczne API on-chain Checkonchain/CryptoQuant ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
 - [wysoki] Wykres Mean Reversion Index (agregacja 9 modeli cenowych znormalizowana do pasm decylowych Q10-Q90). · dane: skąd wziąć dane: kalkulacja własna z istniejących w aplikacji serii cenowych i średnich (200DMA, 200WMA, Power Law, Realized Price) ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
@@ -53,6 +60,9 @@ Generowane automatycznie.
 - [sredni] Automatyczne porównywanie aktualnego roku midterm z analogicznymi latami (2018, 2014) dla rynków akcji i krypto · dane: Yahoo Finance / FRED / On-chain ([2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md))
 - [sredni] Wskaźnik fazy 18-letniego cyklu nieruchomościowego z zegarem odliczającym czas do okna szczytu (Winner's Curse) i okna kryzysu (Major Recession) · dane: FRED (dane Case-Shiller, Housing Starts, Fed Funds Rate) oraz Yahoo Finance (indeks ITB / akcje LEN) ([2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md))
 - [niski] Wykres realnego indeksu cen nieruchomości (Case-Shiller skorygowany o CPI) nałożony na nominalny indeks cen mieszkań w USA dla wykrywania dywergencji inflacyjnych · dane: FRED (seria CSUSHPINSA oraz CPIAUCSL) ([2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md))
+- [sredni] Wskaźnik wyceny giełdy USA do PKB (Wskaźnik Buffetta / S&P 500 to GDP) jako makroekonomiczny filtr ryzyka dla Bitcoina. · dane: FRED (Federal Reserve Bank of St. Louis) - serie GDP oraz Wilshire 5000 / S&P 500 ([2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md))
+- [sredni] Wskaźnik relacji zmienności złota do zmienności S&P 500 (Gold/SPX Volatility Ratio) sygnalizujący przegrzanie rynku 'bezpiecznych przystani' i zbliżający się kryzys płynności. · dane: Yahoo Finance (darmowe dzienne ceny złota i S&P 500) ([2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md))
+- [niski] Wskaźnik kaskady wyprzedzającej (Lead Indicator Domino: BTC -> Miedź -> Ropa -> Akcje) śledzący ujemne momentum pomiędzy kluczowymi klasami aktywów. · dane: Yahoo Finance / FRED ([2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md))
 
 ## Pulpit
 - Wprowadzić przełącznik 'Wartość netto po podatku' (domyślnie np. 19% w Polsce lub konfigurowalna stawka 0-30%) oraz wskaźnik dywersyfikacji nośników (ile % w cold walletach, ile w ETF/giełdach). · gdzie: Więcej: Kula Śnieżna · łączy z: Kula Śnieżna · forma: przełącznik/opcja w karcie ([2026-12-15](odcinki/2026-12-15_Fky5pOl-lsc.md))
@@ -61,6 +71,10 @@ Generowane automatycznie.
 - Dodać 'Mean Reversion Index' jako opcjonalny model w karcie 'Wykres ryzyka' lub dedykowaną serię kwantylową w 'Wachlarz kwantylowy'. · gdzie: Analiza → Ryzyko → Ryzyko → Ryzyko w czasie: Wykres ryzyka · łączy z: Wykres ryzyka · forma: przełącznik/opcja w karcie ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
 - Wprowadzić tabelę Key Risks z automatycznym przeliczaniem cen BTC odpowiadających krokom ryzyka co 0,05. ([2026-12-17](odcinki/2026-12-17_oGzMA9J2Qr0.md))
 - Stworzenie wskaźnika 'Liquidity Flush Risk Index' mierzącego prawdopodobieństwo wymuszonego delewarowania Bitcoina. ([2026-12-16](odcinki/2026-12-16_3dueKjG3bXo.md))
+- Dodać 50W SMA jako opcjonalną średnią referencyjną obok istniejących średnich (20W/21W/200W) w sekcji historii średnich. · gdzie: Analiza → Ryzyko → Ryzyko → Ryzyko w czasie · łączy z: Historia ryzyka i średnie · forma: przełącznik/opcja w karcie ([2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md))
+
+## Surowce
+- Rozbudować kartę o przełącznik relacji miedź/złoto oraz wskaźnik dynamiki cen diesla/heating oil jako wiodący indykator cyklu surowcowego. · gdzie: Analiza → Makro → Rynki → BTC na tle rynków · łączy z: Surowce i energia · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md))
 
 ## Terminal/DCA
 - Dodanie w kalkulatorze predefiniowanego trybu 'Kawa DCA' ($5-$10 dziennie) pokazującego symulację budowania majątku w BTC przez 4-letni cykl. · gdzie: Analiza → Kompas → Teraz → Szczegóły: Szybki kalkulator · łączy z: Szybki kalkulator · forma: przełącznik/opcja w karcie ([2026-12-17](odcinki/2026-12-17_ztH9dYneQUc.md))

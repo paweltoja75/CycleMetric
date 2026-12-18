@@ -4,6 +4,9 @@ Lista kanałów: [kanaly.json](kanaly.json).
 
 Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odcinki/`, zbiór wskaźników w [WSKAZNIKI.md](WSKAZNIKI.md), surowe dane w `odcinki/*.json`.
 
+## 2026-12-18 · Benjamin Cowen · [Mark Yusko: The Three M’s of Macro: Money, Markets & Mayhem - ITC Conference 2026](odcinki/2026-12-18_zihquczEXAY.md)
+- byczy: Waluty fiducjarne nie są pieniądzem, lecz podlegającym stałej dewaluacji narzędziem redystrybucji bogactwa, a jedyną ochroną przed upadkiem obecnego ładu walutowego i dominacji dolara jest rzadki, niezależny pieniądz – złoto i przede wszystkim Bitcoin.
+
 ## 2026-12-18 · Benjamin Cowen · [James Check: Rethinking Bear Markets - ITC Conference 2026](odcinki/2026-12-18_z2m14KL9KEk.md)
 - mieszany: Dno bessy na Bitcoinie to proces redystrybucji monet i wyczerpania sprzedających, w którym ponad 25% kapitału sieci akumuluje się w wąskim paśmie cenowym po przejściu podwójnej kapitulacji: cenowej i czasowej.
 - 💡 Implementacja wskaźnika True Market Mean (Realized Price podzielony przez Liveliness) obok klasycznego Realized Price i kosztu STH/LTH.
@@ -36,3 +39,6 @@ Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odci
 
 ## 2026-12-14 · Benjamin Cowen · [Jason Pizzino: Three Generational Trades - ITC Conference 2026](odcinki/2026-12-14_r1f74qZpqYc.md)
 - mieszany: 18-letni cyklu ekonomiczno-nieruchomościowy pozwala zidentyfikować trzy kluczowe transakcje pokoleniowe (kupno na dnie, dokupienie po dołku śródcyklowym i ochrona kapitału na szczycie), a obecny rynek wszedł w późną fazę euforii (Winner's Curse), która historycznie poprzedza załamanie rynkowe w ciągu 1–3 lat.
+
+## 2026-12-14 · Benjamin Cowen · [Mike McGlone: The Great Reversion: A Macro Outlook - ITC Conference 2026](odcinki/2026-12-14_kq2iR-wKU7k.md)
+- niedzwiedzi: Świat wchodzi w fazę postinflacyjnej deflacji i wielkiej rewersji do średniej, w której spadające surowce, spadek PPI do ujemnych wartości oraz rekordowo wysokie rentowności obligacji skarbowych ściągną w dół wyceny akcji, złota i Bitcoina.

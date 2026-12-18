@@ -1,6 +1,101 @@
 {
-"updated": "2026-12-18T08:39:49Z",
+"updated": "2026-12-18T15:25:54Z",
 "episodes": [
+{
+"id": "zihquczEXAY",
+"title": "Mark Yusko: The Three M’s of Macro: Money, Markets & Mayhem - ITC Conference 2026",
+"date": "2026-12-18",
+"pub": "2026-12-18T12:10:09+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=zihquczEXAY",
+"thumb": "https://i.ytimg.com/vi/zihquczEXAY/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-18_zihquczEXAY.md",
+"teza": "Waluty fiducjarne nie są pieniądzem, lecz podlegającym stałej dewaluacji narzędziem redystrybucji bogactwa, a jedyną ochroną przed upadkiem obecnego ładu walutowego i dominacji dolara jest rzadki, niezależny pieniądz – złoto i przede wszystkim Bitcoin.",
+"nastawienie": "byczy",
+"horyzont": "cykl",
+"streszczenie": "Podczas wystąpienia na konferencji 'Investing through the cycles' Mark Yusko przedstawia ewolucję pojęcia pieniądza, rynków oraz mechanizmów stojących za kryzysami finansowymi. Prelegent odróżnia prawdziwy pieniądz (aktywo bez powiązanego zobowiązania, jak złoto i Bitcoin) od waluty fiducjarnej (medium wymiany obarczone ryzykiem strony trzeciej). Przedstawia 1000-letnią historię walut rezerwowych świata (Portugalia, Hiszpania, Holandia, Wielka Brytania, USA) i wskazuje, że każdy cykl hegemoniczny trwa średnio ok. 80–110 lat i kończy się dewaluacją waluty przez dodruk. Yusko demaskuje mechanizm inflacji jako ukryty podatek obniżający siłę nabywczą dolara o ponad 97,5% od momentu powołania Rezerwy Federalnej w 1913 roku. Wskazuje, że trwająca rywalizacja geopolityczna przenosi się z przewagi militarnej (floty morskie) na technologiczną (półprzewodniki, sztuczna inteligencja, 5G), gdzie Chiny konsekwentnie gromadzą rezerwy złota i realizują 30-letnie plany strategiczne. W podsumowaniu prelegent dowodzi, że jedyną długoterminową ochroną przed nieuchronnym upadkiem systemu walut fiducjarnych jest posiadanie twardego, rzadkiego pieniądza opartego na wysokim wskaźniku stock-to-flow, jakim jest Bitcoin.",
+"punkty": [
+"Różnica między pieniądzem a walutą: pieniądz to aktywo bez ryzyka strony trzeciej (np. złoto, BTC), a waluta to nośnik wymiany oparty na długu.",
+"Historia uczy, że status waluty rezerwowej trwa zazwyczaj 80–110 lat; cykl dominacji dolara zbliża się do naturalnego końca.",
+"79% z 775 historycznych walut papierowych przestało istnieć, osiągając wartość zero, a pozostałe zmierzają w tym samym kierunku.",
+"Od powołania Rezerwy Federalnej w 1913 r. dolar utracił ponad 97,5% swojej siły nabywczej.",
+"Inflacja to ukryty podatek obniżający poziom życia obywateli i transferujący realne aktywa do wąskiej elity.",
+"Depozyt w banku komercyjnym nie jest własnością klienta, lecz pożyczką (IOU) wpisaną w pasywa instytucji finansowej.",
+"Inwestowanie wymaga selekcji ryzyka; gotówka gwarantuje realną stratę ze względu na inflację.",
+"Bitcoin posiada najwyższy wskaźnik rzadkości (stock-to-flow) i stanowi cyfrowy odpowiednik złota na kolejne tysiąclecia.",
+"Globalna rywalizacja mocarstw przeniosła się z mórz do domeny cyfrowej – o pozycji decydują chipy, AI oraz kontrola twardych rezerw (złoto)."
+],
+"wskazniki": [
+{
+"n": "Stock-to-Flow Ratio (S2F)",
+"o": "Wysoki dla złota i Bitcoina; niski/zerowy dla walut fiducjarnych.",
+"i": "Aktywa o wysokim wskaźniku S2F utrzymują siłę nabywczą przez stulecia, ponieważ ich podaż nie może zostać łatwo rozwodniona.",
+"nowy": false
+},
+{
+"n": "Utrata siły nabywczej USD od 1913 r.",
+"o": "Spadek o 97,5% (dolar z 1913 r. jest dziś warty 2,5 centa).",
+"i": "Dolar nie jest stabilnym nośnikiem wartości, lecz ulega ciągłej dewaluacji przez inflację i dodruk.",
+"nowy": true
+},
+{
+"n": "US Dollar Index (DXY) jako miara względna",
+"o": "Wysoki nominalnie, ale oparty na porównaniu z walutami słabszymi.",
+"i": "Silny DXY to iluzja – dolar jest 'najczystszą brudną koszulą w praniu'; porównuje się go do jeszcze szybciej dewaluowanych walut (jena i euro).",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli Rząd zwiększa zadłużenie i nie ma środków na jego obsługę, → Zawsze wybiera dewaluację waluty i dodruk zamiast otwartego bankructwa (powtórka z Rzymu i Republiki Weimarskiej).",
+"Jeśli Inwestor trzyma wyłącznie gotówkę na rachunku bankowym, → Jego realna stopa zwrotu wynosi zero lub jest ujemna, a środki stanowią zobowiązanie w bilansie banku, a nie jego własność.",
+"Jeśli Dominacja technologiczna (AI, półprzewodniki, 5G) definitywnie przesunie się w stronę Azji, → Dolar przestanie pełnić rolę nadrzędnej waluty rozliczeniowej handlu światowego."
+],
+"sekcje": [
+{
+"sekcja": "Makro",
+"co_wyjasnia": "Wystąpienie szczegółowo tłumaczy mechanizm dewaluacji walut fiducjarnych względem twardych aktywów oraz względną naturę indeksu DXY.",
+"sugestia": "Dodanie wskaźnika siły nabywczej dolara (Purchasing Power of USD) oraz wyceny BTC w ujęciu realnym (oczyszczonym o M2/inflację) obok DXY.",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków",
+"laczy_z": "Siła względem złota",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"sekcja": "Cykle",
+"co_wyjasnia": "Yusko omawia makrocykle hegemoniczne i walutowe trwające ok. 80-100 lat (cykle rezerwowe Portugalii, Hiszpanii, Holandii, Anglii, USA).",
+"sugestia": "Wzbogacenie katalogu długich cykli o 'Cykl Walut Rezerwowych' (Reserve Currency Cycle 80-100 lat) z osią czasu imperiów.",
+"gdzie": "Analiza → Cykle → Mapa cykli",
+"laczy_z": "Mapa cykli",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Akademia",
+"co_wyjasnia": "Koncepcja różnicy pomiędzy pieniądzem (money) a walutą (currency) oraz 4 źródła generowania zysków z ryzyka.",
+"sugestia": "Dodanie modułu edukacyjnego na temat historii pieniądza, wskaźnika Stock-to-Flow oraz hierarchii ryzyka inwestycyjnego według Marka Yusko.",
+"gdzie": "Analiza → Kompas → Akademia → Nauka",
+"laczy_z": "Wnioski z ITC 2026",
+"forma": "rozbudowa istniejącej karty"
+}
+],
+"pomysly": [
+{
+"pomysl": "Kalkulator / wykres 'Realna Siła Nabywcza Gotówki vs BTC' pokazujący historyczną utratę siły nabywczej USD (od 1913 r. i od 2009 r.) względem koszyka dóbr, złota i Bitcoina.",
+"dane_darmowe": "FRED (CPIAUCNS, M2SL)",
+"priorytet": "sredni",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków",
+"laczy_z": "Siła względem złota",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"pomysl": "Karta 'Cykle Hegemonii Walutowej' przedstawiająca historyczną długość życia walut rezerwowych świata oraz obecny wiek rezerwowego dolara amerykańskiego (od 1944 r.).",
+"dane_darmowe": "Dane historyczne publiczne / domena publiczna",
+"priorytet": "niski",
+"gdzie": "Analiza → Cykle → Mapa cykli",
+"laczy_z": "Mapa cykli",
+"forma": "rozbudowa istniejącej karty"
+}
+]
+},
 {
 "id": "z2m14KL9KEk",
 "title": "James Check: Rethinking Bear Markets - ITC Conference 2026",
@@ -720,6 +815,134 @@
 "gdzie": "Analiza → Makro → Kalendarz i koniunktura: Zegar koniunktury USA",
 "laczy_z": "Zegar koniunktury USA (Reguła Sahm, krzywa 10Y–2Y, faza koniunktury)",
 "forma": "nowa seria na istniejącym wykresie"
+}
+]
+},
+{
+"id": "kq2iR-wKU7k",
+"title": "Mike McGlone: The Great Reversion: A Macro Outlook - ITC Conference 2026",
+"date": "2026-12-14",
+"pub": "2026-12-14T13:46:50+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=kq2iR-wKU7k",
+"thumb": "https://i.ytimg.com/vi/kq2iR-wKU7k/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-14_kq2iR-wKU7k.md",
+"teza": "Świat wchodzi w fazę postinflacyjnej deflacji i wielkiej rewersji do średniej, w której spadające surowce, spadek PPI do ujemnych wartości oraz rekordowo wysokie rentowności obligacji skarbowych ściągną w dół wyceny akcji, złota i Bitcoina.",
+"nastawienie": "niedzwiedzi",
+"horyzont": "cykl / wieloletni (2024–2027)",
+"streszczenie": "Wystąpienie Mike'a McGlone'a (głównego stratega ds. surowców w Bloomberg Intelligence) na konferencji Benjamina Cowena 'Investing Through the Cycles'. McGlone przedstawia skrajnie ostrożną, deflacyjną prognozę makroekonomiczną na nadchodzące lata, nazywaną 'Wielką Rewersją' (The Great Reversion). Argumentuje, że po bezprecedensowym skoku inflacji i wycen aktywów w latach 2020-2022 rynek wchodzi w okres gwałtownego schłodzenia napędzanego rekordowymi rentownościami amerykańskich obligacji skarbowych (przekraczającymi 5%), które wysysają płynność z ryzykownych aktywów. Zwraca uwagę na sygnały deflacyjne z Chin, załamanie cen surowców przemysłowych (miedź, srebro) oraz ropy naftowej i diesla, co jego zdaniem doprowadzi do ujemnego wskaźnika PPI (-5%) i CPI poniżej zera. Ostrzega, że Bitcoin jako wiodący wskaźnik płynności rynkowej rozpoczął trend spadkowy i może powrócić w okolice 10 000 USD, a wyceny giełdowe w USA w relacji do PKB osiągnęły poziomy bańki z 1929 roku. Podsumowuje, że inwestorzy powinni szanować powrót do średniej (mean reversion) i docenić bezprecedensową okazję, jaką dają rentowności obligacji skarbowych.",
+"punkty": [
+"Rynki wkraczają w fazę postinflacyjnej deflacji, w której wysokie stopy procentowe doprowadzą do gwałtownego powrotu wycen aktywów do wieloletnich średnich.",
+"Rentowności amerykańskich obligacji skarbowych na poziomie 5% stanowią bezkonkurencyjną alternatywę inwestycyjną, wysysając kapitał z aktywów bez dywidendy i odsetek (złoto, Bitcoin).",
+"Wskaźnik wyceny giełdy w USA do PKB osiągnął najwyższe poziomy od 1929 roku, tworząc ryzyko załamania rynku akcji na wzór Wielkiego Kryzysu.",
+"Załamanie cen paliw (diesel, olej opałowy) oraz deflacja w Chinach doprowadzą do spadku wskaźnika PPI do poziomu -5% oraz zepchną CPI poniżej 2%.",
+"Metale przemysłowe i szlachetne (miedź, srebro, złoto) wykonały klasyczne szczyty euforyczne ('blow-off tops') i wchodzą w fazę głębokiej korekty w kierunku swoich średnich wieloletnich.",
+"Bitcoin jest wiodącym indykatorem płynności globalnej; jego przełamanie poniżej 50-tygodniowej średniej kroczącej zwiastuje spadek pozostałych rynków ryzyka.",
+"USA osiągnęły niezależność energetyczną i są eksporterem netto surowców, co trwale obniża presję na strukturalną inflację w świecie zachodnim.",
+"Wzrost zmienności złota powyżej dwukrotności zmienności akcji jest rzadkim sygnałem ostrzegawczym oznaczającym przesilenie cyklu płynnościowego."
+],
+"wskazniki": [
+{
+"n": "US Treasury 5Y / 10Y Yield",
+"o": "> 5.0% (5.32% dla długiego końca)",
+"i": "Najwyższy poziom od 25 lat; poziom drenujący kapitał z aktywów bezdochodowych (krypto, złoto) i akcji o wysokich wycenach.",
+"nowy": false
+},
+{
+"n": "50-Week Simple Moving Average (50W SMA) na BTC",
+"o": "Cena poniżej opadającej średniej",
+"i": "Sygnał strukturalnego rynku niedźwiedzia; potwierdzenie, że Bitcoin prowadzi rynki w dół.",
+"nowy": false
+},
+{
+"n": "S&P 500 Market Cap to US GDP (Wskaźnik Buffetta)",
+"o": "> 2.0x (rekord stulecia)",
+"i": "Ekstremalne przewartościowanie rynku akcji równe lub wyższe niż przed krachem w 1929 roku.",
+"nowy": false
+},
+{
+"n": "Gold / 60-Month Moving Average Stretch",
+"o": "2.2x",
+"i": "Rzadko spotykane wykupienie; historycznie poziom zwiastujący gwałtowne załamanie w kierunku średniej (ok. 2300 USD).",
+"nowy": true
+},
+{
+"n": "Gold Volatility vs. S&P 500 Volatility Ratio",
+"o": "> 2.0x",
+"i": "Klasyczny sygnał ostrzegawczy – gdy 'bezpieczna przystań' staje się dwukrotnie bardziej zmienna niż akcje, kapitał ucieka do gotówki i obligacji skarbowych.",
+"nowy": true
+},
+{
+"n": "Bloomberg Heating Oil (Diesel) YoY Change",
+"o": "Załamanie z +180% w kierunku ujemnym",
+"i": "Wiodący wskaźnik dla globalnego PPI; zwiastuje gwałtowny spadek inflacji producenckiej do -5%.",
+"nowy": true
+}
+],
+"scenariusze": [
+"Jeśli Rynek akcji (S&P 500) wejdzie w głęboką bessę i rewersję do PKB → Bitcoin jako aktywo o wysokiej becie może spaść w kierunku 10 000 USD, a ropa naftowa do 40 USD.",
+"Jeśli Rentowności obligacji USA utrzymają się w okolicach 5% → Kapitał będzie systematycznie opuszczał bezdochodowe aktywa, takie jak złoto, srebro i kryptowaluty.",
+"Jeśli Ceny energii (diesel, heating oil) powrócą do średnich z ubiegłych lat (ok. 2 USD) → Wskaźnik PPI zanurkuje do -5%, a inflacja CPI w USA może spaść poniżej 0%."
+],
+"sekcje": [
+{
+"sekcja": "Makro",
+"co_wyjasnia": "Wystąpienie szczegółowo omawia wpływ 25-letnich maksimów rentowności obligacji USA (5-latki i 10-latki powyżej 5%) na wysysanie płynności z aktywów ryzykownych oraz deflację cen energii (diesel) wpływającą na PPI/CPI.",
+"sugestia": "Dodać do wykresu korelacji i rentowności serię porównującą rentowność UST 5Y/10Y z stopą zwrotu z Bitcoina i złota, aby pokazać opłacalność kapitału wolnego od ryzyka.",
+"gdzie": "Analiza → Makro → Płynność → Stopy i spready",
+"laczy_z": "Stopy i spready",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"sekcja": "Surowce",
+"co_wyjasnia": "McGlone przedstawia sekwencję domina surowcowego: diesel -> miedź -> srebro -> złoto -> rynki akcji, wskazując na deflację w Chinach i nadpodaż energii.",
+"sugestia": "Rozbudować kartę o przełącznik relacji miedź/złoto oraz wskaźnik dynamiki cen diesla/heating oil jako wiodący indykator cyklu surowcowego.",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków",
+"laczy_z": "Surowce i energia",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Ryzyko",
+"co_wyjasnia": "Wskazuje na przełamanie przez BTC kluczowej średniej 50-tygodniowej (50W SMA) oraz spadek jako wiodący sygnał dla S&P 500.",
+"sugestia": "Dodać 50W SMA jako opcjonalną średnią referencyjną obok istniejących średnich (20W/21W/200W) w sekcji historii średnich.",
+"gdzie": "Analiza → Ryzyko → Ryzyko → Ryzyko w czasie",
+"laczy_z": "Historia ryzyka i średnie",
+"forma": "przełącznik/opcja w karcie"
+},
+{
+"sekcja": "Akademia",
+"co_wyjasnia": "Prezentacja Mike'a McGlone'a z konferencji ITC Benjamina Cowena na temat Wielkiej Rewersji i postinflacyjnej deflacji.",
+"sugestia": "Dodać notatkę i podsumowanie tez McGlone'a do bazy wiedzy konferencyjnej.",
+"gdzie": "Analiza → Kompas → Akademia → Nauka",
+"laczy_z": "Wnioski z ITC 2026",
+"forma": "rozbudowa istniejącej karty"
+}
+],
+"pomysly": [
+{
+"pomysl": "Wskaźnik wyceny giełdy USA do PKB (Wskaźnik Buffetta / S&P 500 to GDP) jako makroekonomiczny filtr ryzyka dla Bitcoina.",
+"dane_darmowe": "FRED (Federal Reserve Bank of St. Louis) - serie GDP oraz Wilshire 5000 / S&P 500",
+"priorytet": "sredni",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków",
+"laczy_z": "Korelacje",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"pomysl": "Wskaźnik relacji zmienności złota do zmienności S&P 500 (Gold/SPX Volatility Ratio) sygnalizujący przegrzanie rynku 'bezpiecznych przystani' i zbliżający się kryzys płynności.",
+"dane_darmowe": "Yahoo Finance (darmowe dzienne ceny złota i S&P 500)",
+"priorytet": "sredni",
+"gdzie": "Analiza → Ryzyko → Sentyment → Dźwignia i opcje",
+"laczy_z": "Zmienność opcji (DVOL)",
+"forma": "nowa karta obok wskazanej"
+},
+{
+"pomysl": "Wskaźnik kaskady wyprzedzającej (Lead Indicator Domino: BTC -> Miedź -> Ropa -> Akcje) śledzący ujemne momentum pomiędzy kluczowymi klasami aktywów.",
+"dane_darmowe": "Yahoo Finance / FRED",
+"priorytet": "niski",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków",
+"laczy_z": "Kolejność dołków",
+"forma": "rozbudowa istniejącej karty"
 }
 ]
 }
