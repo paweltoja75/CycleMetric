@@ -7,6 +7,15 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '19.12.2026',
+    title: 'Wiadomości i dane makro na wykresie',
+    items: [
+      'Start i Chart Lab: pod wykresem pasek zdarzeń jak w TradingView. ⚡ to najnowsze wiadomości o kryptowalutach (GDELT i RSS, po polsku albo angielsku), kółko z liczbą to dane makro USA danego dnia.',
+      'Dotknij znacznika: wiadomość z czasem i źródłem albo lista publikacji z odczytem, Twoją prognozą i poprzednim wynikiem. Wiadomości odświeżają się co 5 minut, odczyty pojawiają się same, gdy FRED poda nowe dane.',
+      'Przycisk „⚡ Wydarzenia” na Starcie i pozycja w menu Oko w Chart Lab chowają pasek. Kalendarz: dopisany 23.12.2026 (PCE za listopad i PKB Q3).',
+    ],
+  },
+  {
+    date: '19.12.2026',
     title: 'Dominacje i TOTAL z pełną historią',
     items: [
       'Start → Główne aktywo: BTC.D, ETH.D, USDT.D, TOTAL i TOTAL3 mają teraz wykres od 2013 r. (USDT od 2015 r.), z darmowych danych CoinMarketCap. Wcześniej był tylko jeden punkt dziennie.',

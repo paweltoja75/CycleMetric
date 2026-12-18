@@ -139,3 +139,14 @@ html,body{overscroll-behavior-y:contain}
 .swh .pills.sw button{min-height:34px;padding:0 11px;font-size:12px;border-style:dashed}
 .swh .pills.sw button.on{border-style:solid}
 .pills.antop{gap:6px}.pills.antop button{padding:0 11px;flex:1 0 auto}
+/* znaczniki zdarzeń na wykresach (⚡ wiadomości, dane makro) */
+.ce-pop{position:absolute;z-index:5;background:var(--s2);border:1px solid var(--b);border-left:3px solid var(--er);border-radius:10px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.35);overflow-y:auto;overscroll-behavior:contain;font-size:13px}
+.ce-pop .ce-h{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.ce-pop .ce-bolt{color:#b05ce0}
+.ce-pop .ce-row{padding:8px 0;border-top:1px solid var(--d)}
+.ce-pop .ce-row:first-of-type{border-top:0}
+.ce-pop .ce-tt{display:block;margin:2px 0 4px}
+.ce-pop .ce-g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.ce-pop .ce-g>span{display:flex;flex-direction:column}
+.ce-pop .ce-news{display:block;color:var(--t);text-decoration:none;margin:4px 0 6px;line-height:1.35}
+.ce-pop .ce-all{display:block;width:100%;margin-top:8px;min-height:36px;border:1px solid var(--b);border-radius:8px;background:transparent;color:var(--t);font:inherit;text-align:center}

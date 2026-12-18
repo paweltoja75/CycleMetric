@@ -8,6 +8,7 @@ import { loadGlobalRows } from '../../core/globalHistory';
 import { START_ASSETS, globalBars, loadFredAsset, loadGlobal, startAsset, startQuote } from '../../core/startAssets';
 import { SYN_EXAMPLES, FRED_ALIASES, loadSynthetic, parseFormula } from '../../core/synthetic';
 import { getCvddKey, loadCvdd, loadOnchain, setCvddKey } from '../../core/cvddData';
+import { attachChartEvents } from '../../features/start/chartEvents';
 import { EXTRAS, INDICATORS, VIS_GROUPS, defaultParams, indicatorDef, type ActiveIndicator, type IndicatorDef, type LineStyle, type ParamDef } from '../../math/indicators';
 
 /** Most między powłoką interfejsu (shell.js) a silnikiem wykresu. */
@@ -57,6 +58,17 @@ const DEFAULT_MARKERS: MarkerEntry[] = [
 let daily: Bar[] = [];
 let weekly: Bar[] = [];
 const engines = new Map<string, ChartEngine>();
+type EvCtl = ReturnType<typeof attachChartEvents>;
+const evCtls = new Map<string, EvCtl>();
+
+/** Włącza albo wyłącza znaczniki wiadomości i wydarzeń makro na danym wykresie. */
+function setChartEvents(slot: string, e: ChartEngine, wrap: HTMLElement, on: boolean): void {
+  evCtls.get(slot)?.detach();
+  evCtls.delete(slot);
+  if (on) evCtls.set(slot, attachChartEvents(e, wrap));
+}
+const evTap = (slot: string) => (ev: Parameters<EvCtl['onTap']>[0]) => evCtls.get(slot)?.onTap(ev);
+const AS_EV_KEY = 'cm_as_events';
 
 function toBars(rows: Kline[] | undefined | null): Bar[] {
   return (rows ?? []).map((k) => ({ t: k[0], o: k[1], h: k[2], l: k[3], c: k[4], v: k[5] }));
@@ -135,6 +147,8 @@ async function barsFor(pair: PairId, tf: string): Promise<{ bars: Bar[]; note: s
 }
 
 function mount(slot: string, create: () => ChartEngine): ChartEngine {
+  evCtls.get(slot)?.detach();
+  evCtls.delete(slot);
   engines.get(slot)?.destroy();
   const e = create();
   engines.set(slot, e);
@@ -202,9 +216,9 @@ const PERIODS: [string, number][] = [
 
 export function mountAsset(root: HTMLElement | null, pair: string, readout: HTMLElement | null): void {
   if (!root) return;
-  root.innerHTML = `<div class="as-host" style="height:230px;margin-top:8px"></div><div class="pills as-per" style="padding:6px 0 0;flex-wrap:wrap">${PERIODS.map(
+  root.innerHTML = `<div class="as-wrap" style="position:relative"><div class="as-host" style="height:250px;margin-top:8px"></div></div><div class="pills as-per" style="padding:6px 0 0;flex-wrap:wrap">${PERIODS.map(
     ([l, d]) => `<button data-per="${d}" class="${l === '1R' ? 'on' : ''}">${l}</button>`,
-  ).join('')}<button data-astype aria-label="Typ wykresu" title="Linia albo świece">${load<string>('cm_as_type', 'line') === 'candles' ? 'Świece' : 'Linia'}</button><button data-aslog class="${load<boolean>('cm_as_log', false) ? 'on' : ''}" aria-pressed="${load<boolean>('cm_as_log', false)}" title="Skala logarytmiczna">LOG</button></div><div class="sm">Przesuń palcem, aby przewijać. Dwa palce: powiększenie. Przytrzymaj: kursor. Oś cen: przeciągnij, aby skalować.</div>`;
+  ).join('')}<button data-astype aria-label="Typ wykresu" title="Linia albo świece">${load<string>('cm_as_type', 'line') === 'candles' ? 'Świece' : 'Linia'}</button><button data-aslog class="${load<boolean>('cm_as_log', false) ? 'on' : ''}" aria-pressed="${load<boolean>('cm_as_log', false)}" title="Skala logarytmiczna">LOG</button><button data-asev class="${load<boolean>(AS_EV_KEY, true) ? 'on' : ''}" aria-pressed="${load<boolean>(AS_EV_KEY, true)}" title="Wiadomości i dane makro na wykresie">⚡ Wydarzenia</button></div><div class="sm">Przesuń palcem, aby przewijać. Dwa palce: powiększenie. Przytrzymaj: kursor. Oś cen: przeciągnij, aby skalować.</div>`;
   const host = root.querySelector<HTMLElement>('.as-host') as HTMLElement;
   let bars = pair === 'BTC/USD' ? daily : [];
   const e = mount('asset', () =>
@@ -212,6 +226,7 @@ export function mountAsset(root: HTMLElement | null, pair: string, readout: HTML
       mode: 'line',
       tools: false,
       timeframe: '1D',
+      onEvent: evTap('asset'),
       onRange: (a, b) => {
         if (!readout || !bars.length) return;
         const first = bars.find((k) => k.t >= a) ?? bars[0];
@@ -224,6 +239,17 @@ export function mountAsset(root: HTMLElement | null, pair: string, readout: HTML
   );
   e.setData(bars);
   e.setLog(load<boolean>('cm_as_log', false));
+  const wrap = root.querySelector<HTMLElement>('.as-wrap') as HTMLElement;
+  setChartEvents('asset', e, wrap, load<boolean>(AS_EV_KEY, true));
+  const evBtn = root.querySelector<HTMLButtonElement>('[data-asev]');
+  if (evBtn)
+    evBtn.onclick = () => {
+      const on = !load<boolean>(AS_EV_KEY, true);
+      save(AS_EV_KEY, on);
+      evBtn.classList.toggle('on', on);
+      evBtn.setAttribute('aria-pressed', String(on));
+      setChartEvents('asset', e, wrap, on);
+    };
   const logBtn = root.querySelector<HTMLButtonElement>('[data-aslog]');
   if (logBtn)
     logBtn.onclick = () => {
@@ -339,6 +365,7 @@ const lastTool = (g: string): string => {
 
 const IND_KEY = 'cm_ind_v1';
 const MARKS_KEY = 'cm_lab_marks';
+const LAB_EV_KEY = 'cm_lab_events';
 const QUICK_TF = ['1D', '1W', '1M'];
 const timers = new Map<string, number>();
 
@@ -482,12 +509,15 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
       decimals: defOf(pair).decimals,
       layers: layers(),
       markers: labMarkers(),
+      onEvent: evTap(slot),
       indicators: inds,
       onSelect: showSel,
       onToolDone: () => refreshTools(),
       onText: () => window.setTimeout(askText, 30),
     }),
   );
+  const evWrap = host.parentElement as HTMLElement;
+  setChartEvents(slot, e, evWrap, load<boolean>(LAB_EV_KEY, true));
   const noteEl = root.querySelector<HTMLElement>('.cl-note') as HTMLElement;
   const pairSel = root.querySelector<HTMLSelectElement>('.cl-pair') as HTMLSelectElement;
   pairSel.value = pair;
@@ -770,11 +800,13 @@ ${atEnd(rep) ? '<div class="sm" style="margin-top:4px">Koniec historii: to już 
   // ---------------------------------------------------- oko i blokada
   const showEye = (): void => {
     const marks = load<boolean>(MARKS_KEY, true);
+    const evs = load<boolean>(LAB_EV_KEY, true);
     const opts: Array<[string, string, boolean]> = [
       ['draw', 'Ukryj rysunki', e.isHidden()],
       ['ind', 'Ukryj wskaźniki', e.isIndicatorsHidden()],
       ['marks', 'Ukryj znaczniki (szczyty, dna, halvingi)', !marks],
-      ['all', 'Ukryj wszystko', e.isHidden() && e.isIndicatorsHidden() && !marks],
+      ['ev', 'Ukryj wiadomości i wydarzenia makro', !evs],
+      ['all', 'Ukryj wszystko', e.isHidden() && e.isIndicatorsHidden() && !marks && !evs],
     ];
     openPanel(
       'eye',
@@ -788,14 +820,20 @@ ${atEnd(rep) ? '<div class="sm" style="margin-top:4px">Koniec historii: to już 
           save(MARKS_KEY, on);
           engines.forEach((x, key) => key.startsWith('lab') && x.setMarkers(labMarkers()));
         };
+        const setEv = (on: boolean) => {
+          save(LAB_EV_KEY, on);
+          setChartEvents(slot, e, evWrap, on);
+        };
         if (k === 'draw') e.setHidden(!e.isHidden());
         else if (k === 'ind') e.setIndicatorsHidden(!e.isIndicatorsHidden());
         else if (k === 'marks') setMarks(!load<boolean>(MARKS_KEY, true));
+        else if (k === 'ev') setEv(!load<boolean>(LAB_EV_KEY, true));
         else {
-          const hideAll = !(e.isHidden() && e.isIndicatorsHidden() && !load<boolean>(MARKS_KEY, true));
+          const hideAll = !(e.isHidden() && e.isIndicatorsHidden() && !load<boolean>(MARKS_KEY, true) && !load<boolean>(LAB_EV_KEY, true));
           e.setHidden(hideAll);
           e.setIndicatorsHidden(hideAll);
           setMarks(!hideAll);
+          setEv(!hideAll);
         }
         showEye();
       };

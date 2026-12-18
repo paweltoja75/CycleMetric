@@ -74,7 +74,7 @@
         {
           "id": "chartlab",
           "nazwa": "Chart Lab",
-          "co_pokazuje": "Wykres świecowy z interwałami, wskaźnikami, rysunkami, nakładką cykli i replayem."
+          "co_pokazuje": "Wykres świecowy z interwałami, wskaźnikami, rysunkami, nakładką cykli, replayem i paskiem zdarzeń (⚡ wiadomości, dane makro z odczytem)."
         },
         {
           "id": "markers",
@@ -269,7 +269,7 @@
         {
           "id": "calendar",
           "nazwa": "Kalendarz makro",
-          "co_pokazuje": "Najbliższe publikacje (CPI, FOMC, NFP…), ostatnie odczyty i znaczenie dla BTC."
+          "co_pokazuje": "Najbliższe publikacje (CPI, FOMC, NFP…), ostatnie odczyty i znaczenie dla BTC. Te same terminy widać jako kółka z liczbą na wykresach Startu i Chart Lab."
         },
         {
           "id": "business",
