@@ -30,3 +30,9 @@ Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odci
 ## 2026-12-15 · Benjamin Cowen · [Rob Wolff: It’s Not How Much You Make, It’s How Much You Keep - ITC Conference 2026](odcinki/2026-12-15_Fky5pOl-lsc.md)
 - neutralny: Prawdziwy sukces inwestora w kryptowalutach zależy od ochrony wypracowanego kapitału przed cyberprzestępczością poprzez dywersyfikację metod przechowywania oraz przed podatkami poprzez legalne strategie odpisu (analiza separacji kosztów nieruchomości) lub relokację jurysdykcyjną.
 - 💡 Interaktywny audyt cyberbezpieczeństwa przechowywania BTC: checklist sprawdzająca podatności (czy włączona jest chmura w Google Authenticator, dywersyfikacja urządzeń Ledger/Trezor/Coldcard/ETF, test świadomości fałszywych weryfikacji reCAPTCHA).
+
+## 2026-12-15 · Benjamin Cowen · [Bitcoin: Dubious Speculation](odcinki/2026-12-15_kPUa6jnTyts.md)
+- niedzwiedzi: Bitcoin może powtórzyć schemat z poprzednich lat midterm, gdzie słabość na tradycyjnych rynkach w Q4 pociągała go poniżej ceny realizowanej.
+
+## 2026-12-14 · Benjamin Cowen · [Jason Pizzino: Three Generational Trades - ITC Conference 2026](odcinki/2026-12-14_r1f74qZpqYc.md)
+- mieszany: 18-letni cyklu ekonomiczno-nieruchomościowy pozwala zidentyfikować trzy kluczowe transakcje pokoleniowe (kupno na dnie, dokupienie po dołku śródcyklowym i ochrona kapitału na szczycie), a obecny rynek wszedł w późną fazę euforii (Winner's Curse), która historycznie poprzedza załamanie rynkowe w ciągu 1–3 lat.

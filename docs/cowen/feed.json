@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-18T01:45:35Z",
+"updated": "2026-12-18T08:39:49Z",
 "episodes": [
 {
 "id": "z2m14KL9KEk",
@@ -549,6 +549,177 @@
 "gdzie": "Analiza → Kompas → Akademia → Nauka: Akademia",
 "laczy_z": "Akademia",
 "forma": "rozbudowa istniejącej karty"
+}
+]
+},
+{
+"id": "kPUa6jnTyts",
+"title": "Bitcoin: Dubious Speculation",
+"date": "2026-12-15",
+"pub": "2026-12-15T11:30:09+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=kPUa6jnTyts",
+"thumb": "https://i.ytimg.com/vi/kPUa6jnTyts/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-15_kPUa6jnTyts.md",
+"teza": "Bitcoin może powtórzyć schemat z poprzednich lat midterm, gdzie słabość na tradycyjnych rynkach w Q4 pociągała go poniżej ceny realizowanej.",
+"nastawienie": "niedzwiedzi",
+"horyzont": "miesiące / cykl",
+"streszczenie": "W dzisiejszym materiale Benjamin Cowen analizuje obecną sytuację Bitcoina w kontekście spekulacji o potencjalnych spadkach poniżej ceny realizowanej (realized price). Autor przygląda się historycznym analogiom do lat 2018 i 2022, wskazując na podobieństwa w zachowaniu rynku akcji, polityce Fedu oraz rosnącej inflacji. Zwraca uwagę na ryzyko związane z bessą na tradycyjnych rynkach w czwartym kwartale mid-term years. Omawiane są również wskaźniki on-chain, takie jak ryzyko on-chain oraz cena zbalansowana. Cowen podkreśla, że narracje rynkowe są wtórne wobec twardych danych i cykli makroekonomicznych.",
+"punkty": [
+"Bitcoin znajduje się poniżej ceny realizowanej, co historycznie zdarzało się w okresach konsolidacji bessy.",
+"Rok 2026 wykazuje niemal identyczną dynamikę S&P 500 i Nasdaq jak rok 2018.",
+"Wskaźnik ryzyka on-chain spadł do poziomu 0.09, zbliżając się do historycznych dołków.",
+"Wzrost indeksu DXY w kierunku 106-107 wywiera presję na aktywa ryzykowne.",
+"Ethereum przebiło wieloletni poziom wsparcia na wykresie tygodniowym.",
+"Narracje rynkowe są wtórne – kluczowe są dane on-chain i makroekonomiczne.",
+"Strategia DCA przy wskaźnikach ryzyka poniżej 0.3 jest preferowanym podejściem autora."
+],
+"wskazniki": [
+{
+"n": "Realized Price",
+"o": "Poniżej ceny rynkowej",
+"i": "Wskazuje na okresy niedowartościowania lub konsolidacji poniżej średniego kosztu bazy.",
+"nowy": false
+},
+{
+"n": "On-Chain Risk",
+"o": "0.09",
+"i": "Niski poziom ryzyka, choć historycznie w dołkach spadał jeszcze niżej.",
+"nowy": false
+},
+{
+"n": "Balanced Price",
+"o": "W pobliżu aktualnych poziomów",
+"i": "Historycznie wyznacza ostateczne strefy dołków bessy.",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli rynki akcji w USA zanotują silną wyprzedaż w Q4 → Bitcoin może spędzić więcej czasu poniżej ceny realizowanej",
+"Jeśli Ethereum utrzyma przebite wieloletnie wsparcie jako opór → altcoiny czeka dalszy powolny zwrot w dół"
+],
+"sekcje": [
+{
+"sekcja": "On-chain",
+"co_wyjasnia": "Analiza ceny realizowanej i ceny zbalansowanej w odniesieniu do obecnych poziomów Bitcoina.",
+"sugestia": "Dodanie powiadomienia o zbliżaniu się ceny do ceny zbalansowanej.",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Koszt nabycia holderów",
+"laczy_z": "Koszt nabycia holderów (James Check)",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Makro",
+"co_wyjasnia": "Porównanie stóp zwrotu S&P 500 rok do roku (2018 vs 2026) oraz zachowanie indeksu DXY.",
+"sugestia": "Wprowadzenie nakładki lat historycznych na wykresach rocznego ROI indeksów.",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Korelacje",
+"laczy_z": "Korelacja z S&P 500 i Nasdaq",
+"forma": "przełącznik/opcja w karcie"
+}
+],
+"pomysly": [
+{
+"pomysl": "Automatyczne porównywanie aktualnego roku midterm z analogicznymi latami (2018, 2014) dla rynków akcji i krypto",
+"dane_darmowe": "Yahoo Finance / FRED / On-chain",
+"priorytet": "sredni",
+"gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC",
+"laczy_z": "Porównywarka cykli BTC",
+"forma": "nowa seria na istniejącym wykresie"
+}
+]
+},
+{
+"id": "r1f74qZpqYc",
+"title": "Jason Pizzino: Three Generational Trades - ITC Conference 2026",
+"date": "2026-12-14",
+"pub": "2026-12-14T23:13:05+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=r1f74qZpqYc",
+"thumb": "https://i.ytimg.com/vi/r1f74qZpqYc/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-14_r1f74qZpqYc.md",
+"teza": "18-letni cyklu ekonomiczno-nieruchomościowy pozwala zidentyfikować trzy kluczowe transakcje pokoleniowe (kupno na dnie, dokupienie po dołku śródcyklowym i ochrona kapitału na szczycie), a obecny rynek wszedł w późną fazę euforii (Winner's Curse), która historycznie poprzedza załamanie rynkowe w ciągu 1–3 lat.",
+"nastawienie": "mieszany",
+"horyzont": "lata / cykl 18-letni (perspektywa 2024–2027/2030)",
+"streszczenie": "W prezentacji na konferencji 'Investing through the cycles' analityk i inwestor Jason Pizzino przedstawia koncepcję 18-letniego cyklu nieruchomościowo-ekonomicznego oraz strategię 'trzech pokoleniowych transakcji' (Three Generational Trades). Model cyklu zakłada około 14 lat wzrostów i 4 lata spadków, przedzielonych spowolnieniem w połowie cyklu (Mid-Cycle Slowdown) oraz podzielonych na 7 faz makroekonomicznych. Pizzino argumentuje, że sukces inwestycyjny nie wymaga ciągłego tradingu, lecz wykonania zaledwie trzech kluczowych decyzji w całym cyklu: kupna na dołku pokoleniowym (Trade 1), dokupienia po zakończeniu spowolnienia śródcyklowego (Trade 2) oraz ochrony kapitału i realizacji zysków w fazie euforii zwanej 'klątwą zwycięzcy' (Trade 3). Prelegent analizuje historyczne zachowanie dolara amerykańskiego (DXY), indeksu Dow Jones oraz spółek budowlanych (m.in. Lennar Corp), wskazując, że akcje deweloperów osiągają szczyt 1–2 lata przed załamaniem rynku nieruchomości. Wskazuje, że obecnie rynek znajduje się głęboko w drugiej połowie cyklu, w fazie Klątwy Zwycięzcy (Phase 5), a czynnikiem zaburzającym klasyczny przebieg jest uporczywa inflacja. Podczas sesji Q&A Pizzino odnosi się m.in. do roli Bitcoina w cyklu, zachowania DXY oraz perspektyw stóp procentowych w warunkach potencjalnej korekty.",
+"punkty": [
+"Cykl ekonomiczny i nieruchomościowy w USA trwa średnio ok. 18 lat (14 lat wzrostu, 4 lata spadku).",
+"Inwestor długoterminowy potrzebuje podjąć tylko 3 główne decyzje w cyklu: Kupno na dnie pokoleniowym, Dokupienie po panice śródcyklowej, Ochrona kapitału na szczycie.",
+"Spowolnienie w połowie cyklu (Mid-Cycle Slowdown) nie jest wywoływane przez rynek nieruchomości, lecz przez zewnętrzne kryzysy finansowe i stanowi doskonałą okazję do zakupów.",
+"Wbrew powszechnemu przekonaniu, podwyżki stóp procentowych w drugiej połowie cyklu towarzyszą hossie i nie zatrzymują jej aż do końcowej euforii.",
+"Akcje amerykańskich deweloperów (np. Lennar) osiągają szczyt 1–2 lata przed szczytem cen domów i krachem giełdowym; w 2024 roku odnotowały one potencjalny szczyt.",
+"Aktualnie gospodarka znajduje się w fazie 'Winner's Curse' (Klątwa Zwycięzcy), charakteryzującej się łatwym kredytem, hedonistycznymi wydatkami i wąską szerokością rynku akcji.",
+"Krzywa Case-Shiller skorygowana o inflację pokazuje, że realne ceny nieruchomości osiągnęły szczyt już w 2022 roku, co sugeruje ukrytą słabość rynku.",
+"Dolar amerykański w fazie dna cyklu konsoliduje przez 3 do 6 lat, co stanowi przeciwwagę dla narracji o natychmiastowej dedolaryzacji.",
+"Ewentualny kryzys makroekonomiczny w latach 2026–2027 może zaburzyć 4-letni cykl Bitcoina, wymuszając lewostronnie przesunięty szczyt i głębszą korektę."
+],
+"wskazniki": [
+{
+"n": "18-Year Real Estate & Economic Cycle",
+"o": "Faza 5: Winner's Curse (około 16-17 rok cyklu)",
+"i": "Zbliżamy się do szczytu cyklu; należy przygotowywać kapitał, unikać lewara i realizować zyski przed potencjalnym kryzysem 2026-2028.",
+"nowy": true
+},
+{
+"n": "Homebuilder Stocks Peak (Lennar / ITB leading indicator)",
+"o": "Szczyt zanotowany w 2024 roku",
+"i": "Zegar zaczął tykać – zegar wyprzedzający wskazuje na prawdopodobne załamanie rynku w perspektywie 2025–2027.",
+"nowy": true
+},
+{
+"n": "Real vs Nominal Case-Shiller Home Price",
+"o": "Ceny realne uformowały szczyt w 2022 r. i testują podwójny szczyt w 2024 r., podczas gdy nominalne rosną.",
+"i": "Ukryte osłabienie siły nabywczej na rynku nieruchomości maskowane iluzją monetarną.",
+"nowy": true
+}
+],
+"scenariusze": [
+"Jeśli Akcje deweloperów (Lennar) osiągnęły szczyt w 2024 roku, zgodnie z 55-letnią tradycją → Szczyt rynku nieruchomości i wejście w recesję/krach nastąpi około 1-2 lata później (przełom 2025/2026 lub 2027).",
+"Jeśli Dolar amerykański utrzyma wsparcie i zacznie wybijać w górę z 3-6 letniej konsolidacji → Narracje o upadku dolara i dominacji BRICS poniosą porażkę, a globalna płynność ulegnie silnemu zassaniu.",
+"Jeśli Główny rynek akcji wejdzie w recesyjny krach w latach 2026-2027 → Bitcoin jako aktywo ryzyka zostanie wciągnięty w wieloletnią bessę, nawet jeśli krótkoterminowo uformuje lokalny szczyt."
+],
+"sekcje": [
+{
+"sekcja": "Cykle",
+"co_wyjasnia": "Prezentacja 18-letniego cyklu ekonomicznego i nieruchomościowego jako nadrzędnej ramy czasowej dla 4-letnich cykli Bitcoina i cykli płynności.",
+"sugestia": "Dodanie modelu 18-letniego cyklu nieruchomościowego (Harrison/Patel) z podziałem na 7 faz makro oraz oznaczeniem aktualnego etapu (Winner's Curse).",
+"gdzie": "Analiza → Cykle → Mapa cykli: Mapa cykli",
+"laczy_z": "Mapa cykli (Katalog cykli z filtrami i zgodnością długich cykli)",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Makro",
+"co_wyjasnia": "Rola akcji deweloperów (Homebuilders, np. Lennar / ITB) jako wskaźnika wyprzedzającego szczyt gospodarki i odwrócenie trendu na akcjach o 1-2 lata.",
+"sugestia": "Wprowadzenie wskaźnika relatywnej siły sektora deweloperskiego (ITB/SPY lub akcji LEN) z zaznaczonymi historycznymi punktami zwrotnymi wyprzedzającymi recesje.",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Korelacje",
+"laczy_z": "Korelacje (Korelacja BTC z Nasdaq, S&P, złotem, DXY)",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"sekcja": "Kompas",
+"co_wyjasnia": "Podsumowanie wystąpienia Jasona Pizzino z konferencji 'Investing through the cycles' dotyczące strategii Three Generational Trades.",
+"sugestia": "Uzupełnienie notatek konferencyjnych o podsumowanie 7 faz 18-letniego cyklu i kryteriów trzech transakcji pokoleniowych.",
+"gdzie": "Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026",
+"laczy_z": "Wnioski z ITC 2026 (Notatki z wystąpień konferencji ITC 2026)",
+"forma": "rozbudowa istniejącej karty"
+}
+],
+"pomysly": [
+{
+"pomysl": "Wskaźnik fazy 18-letniego cyklu nieruchomościowego z zegarem odliczającym czas do okna szczytu (Winner's Curse) i okna kryzysu (Major Recession)",
+"dane_darmowe": "FRED (dane Case-Shiller, Housing Starts, Fed Funds Rate) oraz Yahoo Finance (indeks ITB / akcje LEN)",
+"priorytet": "sredni",
+"gdzie": "Analiza → Cykle → Gdzie jesteśmy: Gdzie jesteśmy",
+"laczy_z": "Gdzie jesteśmy (Zegary cykli na żywych danych: halving, szczyt, okno dna, Fed)",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"pomysl": "Wykres realnego indeksu cen nieruchomości (Case-Shiller skorygowany o CPI) nałożony na nominalny indeks cen mieszkań w USA dla wykrywania dywergencji inflacyjnych",
+"dane_darmowe": "FRED (seria CSUSHPINSA oraz CPIAUCSL)",
+"priorytet": "niski",
+"gdzie": "Analiza → Makro → Kalendarz i koniunktura: Zegar koniunktury USA",
+"laczy_z": "Zegar koniunktury USA (Reguła Sahm, krzywa 10Y–2Y, faza koniunktury)",
+"forma": "nowa seria na istniejącym wykresie"
 }
 ]
 }

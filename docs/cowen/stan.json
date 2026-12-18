@@ -6,11 +6,11 @@
   "3dueKjG3bXo",
   "ztH9dYneQUc",
   "Fky5pOl-lsc",
-  "z2m14KL9KEk"
+  "z2m14KL9KEk",
+  "kPUa6jnTyts",
+  "r1f74qZpqYc"
  ],
- "bledy": {
-  "kPUa6jnTyts": "2026-12-18: gemini-3.5-flash-lite: zła odpowiedź Unterminated string starting at: line 247 column 18 (char 10635)"
- },
+ "bledy": {},
  "proby": {
   "oGzMA9J2Qr0": 1797504059.4322722,
   "kPUa6jnTyts": 1797558335.973075
@@ -20,6 +20,8 @@
   1797526027.4599679,
   1797541952.6097703,
   1797542806.802705,
-  1797557766.6005328
+  1797557766.6005328,
+  1797582620.3923266,
+  1797583189.3540113
  ]
 }

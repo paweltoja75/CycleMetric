@@ -1,0 +1,479 @@
+{
+ "streszczenie": "W prezentacji na konferencji 'Investing through the cycles' analityk i inwestor Jason Pizzino przedstawia koncepcję 18-letniego cyklu nieruchomościowo-ekonomicznego oraz strategię 'trzech pokoleniowych transakcji' (Three Generational Trades). Model cyklu zakłada około 14 lat wzrostów i 4 lata spadków, przedzielonych spowolnieniem w połowie cyklu (Mid-Cycle Slowdown) oraz podzielonych na 7 faz makroekonomicznych. Pizzino argumentuje, że sukces inwestycyjny nie wymaga ciągłego tradingu, lecz wykonania zaledwie trzech kluczowych decyzji w całym cyklu: kupna na dołku pokoleniowym (Trade 1), dokupienia po zakończeniu spowolnienia śródcyklowego (Trade 2) oraz ochrony kapitału i realizacji zysków w fazie euforii zwanej 'klątwą zwycięzcy' (Trade 3). Prelegent analizuje historyczne zachowanie dolara amerykańskiego (DXY), indeksu Dow Jones oraz spółek budowlanych (m.in. Lennar Corp), wskazując, że akcje deweloperów osiągają szczyt 1–2 lata przed załamaniem rynku nieruchomości. Wskazuje, że obecnie rynek znajduje się głęboko w drugiej połowie cyklu, w fazie Klątwy Zwycięzcy (Phase 5), a czynnikiem zaburzającym klasyczny przebieg jest uporczywa inflacja. Podczas sesji Q&A Pizzino odnosi się m.in. do roli Bitcoina w cyklu, zachowania DXY oraz perspektyw stóp procentowych w warunkach potencjalnej korekty.",
+ "teza_glowna": "18-letni cyklu ekonomiczno-nieruchomościowy pozwala zidentyfikować trzy kluczowe transakcje pokoleniowe (kupno na dnie, dokupienie po dołku śródcyklowym i ochrona kapitału na szczycie), a obecny rynek wszedł w późną fazę euforii (Winner's Curse), która historycznie poprzedza załamanie rynkowe w ciągu 1–3 lat.",
+ "nastawienie": "mieszany",
+ "horyzont": "lata / cykl 18-letni (perspektywa 2024–2027/2030)",
+ "os_czasu": [
+  {
+   "czas": "00:00",
+   "co_mowi": "Prowadząca zapowiada Jasona Pizzino, współzałożyciela TIA Investor, który wystąpi z prelekcją na temat 'Three Generational Trades' i nawigacji po 18-letnim cyklu ekonomicznym.",
+   "co_widac": "Scena konferencyjna, plansza tytułowa 'Investing through the cycles', następnie slajd 'Jason Pizzino - Three Generational Trades'.",
+   "wniosek": "Wprowadzenie do wystąpienia skupionego na 18-letnim cyklu nieruchomości i gospodarki."
+  },
+  {
+   "czas": "00:30",
+   "co_mowi": "Pizzino zaczyna od żartobliwego porównania do Donalda Trumpa: obaj mają żony cudzoziemki, nie piją alkoholu, a inwestycje w nieruchomości niemal doprowadziły ich do bankructwa.",
+   "co_widac": "Pizzino na scenie z pilotem i smartfonem w ręku.",
+   "wniosek": "Wstęp narracyjny pokazujący, że błędy lewarowania na rynku nieruchomości zdarzają się każdemu, a powtarzają się w regularnym rytmie 18 lat."
+  },
+  {
+   "czas": "01:46",
+   "co_mowi": "Przedstawienie głównego slajdu: 'The Three Generational Trades: Navigating the 18-Year Real Estate and Economic Cycle'. Opis osobistych doświadczeń ze stratą kapitału 15 lat temu i poszukiwaniem powtarzalnych wzorców.",
+   "co_widac": "Slajd 02: Wykres teoretyczny 18-letniego cyklu nieruchomości: 14 lat w górę, 4 lata w dół, podział na 1st Half, Mid-Cycle Slowdown, 2nd Half, Peak & Collapse.",
+   "wniosek": "Punkt wyjścia modelu: błędy inwestorów wynikają z nadmiernej dźwigni w niewłaściwej fazie cyklu."
+  },
+  {
+   "czas": "02:52",
+   "co_mowi": "Definicja koncepcji trzech transakcji pokoleniowych: 1. Kupuj, gdy formuje się dołek pokoleniowy; 2. Dokupuj, gdy spowolnienie w połowie cyklu ulega rozwiązaniu; 3. Chroń zyski, gdy cykl zbliża się do szczytu; 4. Powtórz.",
+   "co_widac": "Slajd 03: 'The Three Generational Trades Idea' z czterema punktami działania.",
+   "wniosek": "Strategia upraszcza zarządzanie majątkiem do trzech kluczowych decyzji w ciągu ok. 18 lat."
+  },
+  {
+   "czas": "04:15",
+   "co_mowi": "Omówienie teorii stojącej za cyklem: rynki zawsze wydają się zmienne i pełne złych wiadomości, cykl nieruchomości rozwija się w sposób przewidywalny, emocje ludzkie tworzą powtarzalne wzorce na wykresach.",
+   "co_widac": "Slajd 04: 'How does this happen and repeat? The theory'.",
+   "wniosek": "Psychologia tłumu i struktura kredytowa wymuszają cykliczne powtórzenia zachowań rynkowych."
+  },
+  {
+   "czas": "05:40",
+   "co_mowi": "Wyjaśnienie struktury 18-letniego cyklu: 14 lat wzrostów, 4 lata spadków, 1 spowolnienie śródcyklowe (Mid-Cycle), 7 faz makro. Rytm jest ważniejszy niż dokładne daty co do dnia.",
+   "co_widac": "Slajd 06: Model graficzny cen nieruchomości z podziałem na lata: 7 lat, 7 lat, 4 lata (razem 18 lat), z zaznaczonym 'Winner's Curse' (1-2 lata przed szczytem).",
+   "wniosek": "Cykl dzieli się na dwie połówki (po ok. 7 lat) oraz 4-letnią fazę spadkową/kryzysową."
+  },
+  {
+   "czas": "06:05",
+   "co_mowi": "Historyczne daty cyklu w USA: dołki 1955, 1975, 1991/92, 2011/12; Mid-Cycle: 1965, 1981, 2000, 2020; Szczyty: 1973, 1989, 2006/07, prognoza 2025/26; Dna kryzysu: 1975, 1993, 2010, prognoza 2028/30.",
+   "co_widac": "Slajd 07: Ten sam wykres z naniesionymi konkretnymi historycznymi rocznikami dla poszczególnych faz cyklu w USA.",
+   "wniosek": "Powtarzalność dat wskazuje, że obecny cykl zmierza ku szczytowi ok. 2025/2026 i dołkowi ok. 2028/2030."
+  },
+  {
+   "czas": "06:58",
+   "co_mowi": "Prezentacja dwóch stuleci danych sprzedaży ziemi publicznej w USA (1800–1923). Rytm 18-letni istniał na długo przed powstaniem współczesnej bankowości centralnej i QE.",
+   "co_widac": "Slajd 09: Wykres 'Two centuries of data: US public land sales, Acres '000, 1800 to 1923' autorstwa Phillipa J. Andersona na bazie badań Homera Hoyta.",
+   "wniosek": "Cykl nieruchomości ma charakter fundamentalny i wynika z mechaniki rynku ziemi i kredytu, a nie tylko z polityki Fedu."
+  },
+  {
+   "czas": "07:54",
+   "co_mowi": "Mechanizm napędzający cykl: Ekspansja kredytu + wzrost płac -> wzrost cen ziemi -> pęknięcie dostępności (affordability breaks), kurczenie kredytu -> załamanie cen ziemi. Ceny rosną, dopóki uczestnicy rynku się licytują, a rentowności spadają.",
+   "co_widac": "Slajd 10: Formuła przyczynowo-skutkowa wzrostu i załamania cen ziemi.",
+   "wniosek": "Kluczem do cyklu jest dostępność kredytu i rentowność kapitału na rynku nieruchomości."
+  },
+  {
+   "czas": "08:50",
+   "co_mowi": "Czy cykl kiedykolwiek się nie powtórzył? Tak, w latach 30. XX wieku (Wielki Kryzys i II wojna światowa przerwały normalny rytm). Rytm powrócił od dołka w 1955 roku.",
+   "co_widac": "Slajd 11: Pytanie 'Has it ever NOT repeated? Yes. The 1930s Great Depression leading into WW2. It starts again ~1955 (low)'.",
+   "wniosek": "Wojny globalne i katastrofy systemowe mogą zresetować lub wydłużyć cykl."
+  },
+  {
+   "czas": "09:43",
+   "co_mowi": "Omówienie Fazy 1 (Recovery): rynek akcji tworzy dołek przed dołkiem nieruchomości, kredyt powoli się rozluźnia, strach pozostaje wysoki, a dolar amerykański konsoliduje.",
+   "co_widac": "Slajd 14: Schemat cyklu z zaznaczoną Fazą 1 (P1) w czerwonym okręgu u podstawy cyklu.",
+   "wniosek": "Dno na akcjach wyprzedza dno na nieruchomościach, co stanowi pierwszy sygnał powrotu płynności."
+  },
+  {
+   "czas": "10:22",
+   "co_mowi": "Wykres DXY pokazujący zachowanie dolara w Fazie 1 i kolejnych: po dołku cyklu dolar kończy konsolidację i rozpoczyna hossę (1H – pierwsza połowa cyklu). Przykłady: późne lata 70., połowa lat 90., początek lat 2010.",
+   "co_widac": "Slajd 15: Wykres DXY (US Dollar Index) od lat 70. do 2024 roku z naniesionymi falami 1H i 2H oraz zaznaczonymi dołkami cyklu.",
+   "wniosek": "Dolar rośnie w pierwszej połowie cyklu nieruchomości, a osłabia się w drugiej."
+  },
+  {
+   "czas": "10:55",
+   "co_mowi": "Faza 2 (Ekspansja): rynek akcji potwierdza wyższy dołek (higher low), kredyt ulega dalszemu rozluźnieniu, realny wzrost przyspiesza, strach ustępuje sceptycyzmowi, dolar kontynuuje rajd.",
+   "co_widac": "Slajd 16: Zaznaczona Faza 2 (P2) na schemacie cyklu nieruchomości.",
+   "wniosek": "Wyższy dołek na akcjach to sygnał 'smart money', potwierdzający wejście w stabilny wzrost gospodarczy."
+  },
+  {
+   "czas": "11:23",
+   "co_mowi": "Wykres Dow Jones Industrial Average pokazujący wyższe dołki potwierdzające Fazę 2: koniec lat 50., koniec lat 70., początek lat 90., początek lat 2010.",
+   "co_widac": "Slajd 17: Wykres logarytmiczny DJIA od lat 50. z czerwonymi strzałkami wskazującymi wyższe dołki.",
+   "wniosek": "Potwierdzenie techniczne wyższego dołka na indeksie akcyjnym daje zielone światło do budowy ekspozycji."
+  },
+  {
+   "czas": "12:07",
+   "co_mowi": "Faza 3 (Mid-Cycle Slowdown): wzrost wyhamowuje, pojawiają się problemy finansowe niezwiązane z gruntami (np. 1980-82 kryzys zadłużenia, 2000-02 pęknięcie bańki dot-comów, 2020-22 Covid i banki regionalne), katalizator rozbudza strach przed powtórką kryzysu, dolar osiąga szczyt.",
+   "co_widac": "Slajd 18: Zaznaczona Faza 3 w połowie wykresu cyklu.",
+   "wniosek": "Korekta w połowie cyklu nie wynika z nieruchomości; to panika finansowa, która stanowi okazję do dokupienia (Trade 2)."
+  },
+  {
+   "czas": "12:52",
+   "co_mowi": "Przykłady spowolnień w połowie cyklu na indeksie Dow Jones (1980–82, 2000–02, 2020–22). Po nich następuje powrót do trendu wzrostowego.",
+   "co_widac": "Slajd 19: Wykres DJIA z zaznaczonymi okresami spowolnienia śródcyklowego czerwonymi strzałkami.",
+   "wniosek": "Rynki nie załamują się całkowicie podczas Mid-Cycle, lecz tworzą bazę pod drugą połowę cyklu."
+  },
+  {
+   "czas": "13:44",
+   "co_mowi": "Faza 4 (Speculative Boom): stopy procentowe rosną, kolejny wyższy dołek potwierdza cykl (np. marzec 2023 po kryzysie banków regionalnych, 2003 po wojnie w Iraku), dolar amerykański spada.",
+   "co_widac": "Slajd 20: Schemat z zaznaczoną Fazą 4 w drugiej połowie cyklu (2nd Half).",
+   "wniosek": "Wbrew powszechnym obawom rosnące stopy procentowe w tej fazie nie zabijają hossy natychmiast."
+  },
+  {
+   "czas": "15:08",
+   "co_mowi": "Wykres stóp procentowych i cen akcji: w drugiej połowie cyklu stopy procentowe rosną równolegle z rynkiem akcji i nieruchomościami (lata 80., lata 2000., lata 2020.). Dopiero na końcu cyklu dochodzi do recesji.",
+   "co_widac": "Slajd 21: Wykres DJIA nałożony na efektywną stopę Fed Funds (Fed Funds Rate) z zielonymi prostokątami pokazującymi okresy jednoczesnego wzrostu stóp i akcji.",
+   "wniosek": "Inwestorzy błędnie zakładają, że podwyżki stóp od razu oznaczają krach; w drugiej połowie cyklu hossa trwa mimo wyższych stóp."
+  },
+  {
+   "czas": "15:45",
+   "co_mowi": "Faza 5 (Peak / Winner's Curse): akcje spółek deweloperskich (homebuilders) osiągają szczyt, kredyt jest banalnie łatwo dostępny (np. wkład własny 5%, dźwignia 20x), surowce i energia rosną jako ostatnie aktywa.",
+   "co_widac": "Slajd 22: Zaznaczona Faza 5 (P5) na szczycie krzywej ('Winner's Curse ~1-2 years').",
+   "wniosek": "Sektor budowlany to 'kanarek w kopalni' wyprzedzający właściwy szczyt rynku nieruchomości."
+  },
+  {
+   "czas": "17:09",
+   "co_mowi": "Analiza wykresu spółki Lennar Corp (LEN): szczyty w 1971, 1987, 2005 i 2024. Wzorce te powtarzają się z niezwykłą dokładnością od 55 lat – deweloperzy osiągają szczyt 1–2 lata przed załamaniem rynku nieruchomości.",
+   "co_widac": "Slajd 23: Wykres logarytmiczny Lennar Corp. (LEN) od 1971 do 2024 roku z czerwoną linią trendu i zaznaczonymi szczytami.",
+   "wniosek": "Osiągnięcie szczytu przez LEN w 2024 roku sugeruje, że rynek znajduje się w fazie Winner's Curse."
+  },
+  {
+   "czas": "18:24",
+   "co_mowi": "Zestawienie największych spółek deweloperskich w USA pod względem kapitalizacji rynkowej (D.R. Horton, Lennar, PulteGroup itd.).",
+   "co_widac": "Slajd 24: Tabela 'Public U.S. Homebuilders Ranked by Market Cap'.",
+   "wniosek": "Skala branży i jej wyniki finansowe odzwierciedlają apogeum cyklu budowlanego."
+  },
+  {
+   "czas": "18:32",
+   "co_mowi": "Faza 6 (Collapse / Crash): drastyczne kurczenie się kredytu, spadki większości aktywów, giełda osiąga szczyt PO cenach ziemi, katalizator krachu ujawnia się późno w trakcie ruchu (np. upadek Lehman Brothers pod koniec 2008 roku).",
+   "co_widac": "Slajd 25: Zaznaczona Faza 6 (P6) na spadkowym ramieniu cyklu ('Peak & Collapse / Major Recession').",
+   "wniosek": "Główny kryzys następuje z opóźnieniem względem szczytu gruntów, a katalizator medialny pojawia się dopiero przy dnie paniki."
+  },
+  {
+   "czas": "19:40",
+   "co_mowi": "Wykres Dow Jones i szczyty cyklu poprzedzające recesje: 1973, 1990, 2007, potencjalnie 2026/2027. Model nie podaje dokładnego miesiąca, lecz wskazuje okno czasowe.",
+   "co_widac": "Slajd 26: Wykres DJIA z zaznaczonymi szczytami i pytajnikiem przy 2027?",
+   "wniosek": "Przygotowanie kapitałowe i redukcja lewara są kluczowe przed nadejściem recesji w okolicach 2026–2027."
+  },
+  {
+   "czas": "20:30",
+   "co_mowi": "Faza 7 (Stagnation): rynki osiągają dno, skrajny strach, dolar tworzy dno i konsoliduje, ceny ziemi mogą wydrukować wyższy dołek (np. 2012).",
+   "co_widac": "Slajd 27: Zaznaczona Faza 7 (P7) w dołku po załamaniu.",
+   "wniosek": "Faza stagnacji to czas ostatecznego oczyszczenia rynku i przygotowania pod kolejny 18-letni cykl."
+  },
+  {
+   "czas": "20:49",
+   "co_mowi": "Ponowna analiza dolara: konsolidacja DXY po dołku trwa zazwyczaj 3 do 6 lat (lata 70., 90., 2000/2010). Jeśli dolar utrzyma obecne poziomy, będzie to skrajnie kontrariański sygnał wobec narracji o upadku dolara (BRICS).",
+   "co_widac": "Slajd 28: Wykres DXY z zaznaczonymi okresami konsolidacji 3–6 lat po dołkach cyklu.",
+   "wniosek": "Narracja o 'śmierci dolara' jest typowa dla drugiej połowy cyklu, podczas gdy struktura techniczna może wskazywać na budowę bazy."
+  },
+  {
+   "czas": "22:04",
+   "co_mowi": "Gdzie jesteśmy teraz? Większość wskaźników wskazuje, że jesteśmy głęboko w drugiej połowie cyklu, w fazie Winner's Curse (Faza 5), która historycznie kończy się krachem giełdowym o co najmniej 22% (a często ponad 40-50%).",
+   "co_widac": "Slajd 29: 'Where are we now? We are in the Winner's Curse phase which always ends in a major stock market crash of 22% or greater'.",
+   "wniosek": "Aktualna pozycja cyklu wymaga ostrożności, realizacji części zysków i unikania lewara, a nie agresywnego gonienia cen."
+  },
+  {
+   "czas": "23:37",
+   "co_mowi": "Podsumowanie trzech decyzji inwestora: Decyzja 1: Kupuj (stagnacja/dno); Decyzja 2: Dokupuj (po Mid-Cycle); Decyzja 3: Chroń kapitał (szczyt/Winner's Curse). Należy zapisać plan działania przed nadejściem presji.",
+   "co_widac": "Slajd 32: 'Three decisions: 1 BUY, 2 ADD, 3 PROTECT' naniesione na wykres cyklu.",
+   "wniosek": "Systematyczne podejście polega na zdefiniowaniu reguł wejścia i wyjścia z wyprzedzeniem."
+  },
+  {
+   "czas": "23:53",
+   "co_mowi": "Szczegóły Trade 1 (Kupuj na dnie): sygnały to wyczerpanie wyprzedaży, poprawa struktury cenowej, konsolidacja USD, wyższy dołek na spółkach budowlanych i na szerokim rynku akcji.",
+   "co_widac": "Slajd 33: 'Trade 1: Buy during the cycle low and higher low' z wykresem Homebuilders, S&P 500 i USD.",
+   "wniosek": "Kombinacja wyższego dołka na deweloperach i akcjach przy stabilnym dolarze wyznacza idealny punkt zakupu."
+  },
+  {
+   "czas": "24:50",
+   "co_mowi": "Szczegóły Trade 2 (Dokupuj po rozwiązaniu spowolnienia): sygnały to przetrwanie paniki Mid-Cycle, liderująca rola spółek budowlanych, szczyt dolara, ekspansja kredytowa banków i rządu.",
+   "co_widac": "Slajd 34: 'Trade 2: Add as the slowdown resolves' z ramką zaznaczającą wybicie po dołku 2020–2022.",
+   "wniosek": "Trade 2 wykorzystuje panikę śródcyklową do powiększenia zwycięskich pozycji przed końcową fazą euforii."
+  },
+  {
+   "czas": "25:30",
+   "co_mowi": "Szczegóły Trade 3 (Chroń zyski w pobliżu szczytu): sygnały to hedonistyczne wydatki w społeczeństwie (luksusowe zegarki, podróże, wystawne kolacje), szczyt deweloperów, wzrost giełdy przy pogarszającej się szerokości rynku (breadth), nieprzewidywalny 'curveball'.",
+   "co_widac": "Slajd 35: 'Trade 3: Protect gains near the peak - Take Profits, Don't Over Leverage'.",
+   "wniosek": "Symptomy euforii społecznej i dywergencje rynkowe nakazują redukcję ryzyka i przygotowanie gotówki."
+  },
+  {
+   "czas": "26:38",
+   "co_mowi": "Curveball obecnego cyklu: Inflacja. Wykres Case-Shiller skorygowany o inflację pokazuje szczyt już w 2022 roku i podwójny szczyt w 2024/25, podczas gdy ceny nominalne wciąż rosną.",
+   "co_widac": "Slajd 36 i 37: Wykresy FRED: 'Case-Shiller U.S. National Home Price Index: REAL Price (Inflation Adjusted)' oraz 'Nominal Price'.",
+   "wniosek": "W ujęciu realnym rynek nieruchomości może już tracić impet, co maskowane jest przez inflację."
+  },
+  {
+   "czas": "27:30",
+   "co_mowi": "Pytanie do widowni: która decyzja jest najtrudniejsza? Kupowanie strachu, dokupowanie w niepewności czy ochrona zysków w euforii? Otwarcie sesji Q&A.",
+   "co_widac": "Slajd 38: 'Which decision is hardest? BUYING FEAR / ADDING DURING UNCERTAINTY / PROTECTING GAINS IN EUPHORIA' oraz plansza Q&A.",
+   "wniosek": "Psychologia inwestora sprawia, że najtrudniej zrealizować zyski w czasie powszechnej euforii."
+  },
+  {
+   "czas": "28:38",
+   "co_mowi": "Pytanie 1 z sali: Jak siła dolara wpisuje się w cykl, skoro w drugiej połowie cyklu dolar powinien spadać, a obecnie trzyma się mocno? Pizzino wyjaśnia, że dołek dolara w 2H następuje zazwyczaj wokół dołka cyklu, po czym następuje 3-6 lat konsolidacji.",
+   "co_widac": "Pizzino odpowiada na pytanie uczestnika konferencji.",
+   "wniosek": "Konsolidacja dolara po spadkach w 2H jest normalnym elementem procesu budowania bazy pod kolejny cykl."
+  },
+  {
+   "czas": "30:37",
+   "co_mowi": "Pytanie 2 z sali: Czy w 18-letnim cyklu wystąpiły jakieś niespodzianki od 2020 roku? Pizzino wskazuje na inflację, która wybiła znacznie mocniej niż w poprzednim cyklu i wpłynęła na realne ceny domów.",
+   "co_widac": "Pizzino gestykuluje i tłumaczy wpływ inflacji na dynamikę cen.",
+   "wniosek": "Inflacja jest głównym czynnikiem zniekształcającym nominalny obraz obecnego cyklu."
+  },
+  {
+   "czas": "31:38",
+   "co_mowi": "Pytanie 3 z sali: Jak pogodzić potencjalny szczyt cyklu 4-letniego Bitcoina z 18-letnim cyklem nieruchomości i możliwym kryzysem w 2025/2026? Pizzino odpowiada, że Bitcoin może mieć lewostronnie przesunięty cykl (left-translated cycle), wzrosnąć w krótkim terminie, a następnie wejść w wieloletni rynek niedźwiedzia razem z resztą rynków.",
+   "co_widac": "Pizzino na scenie omawia relację Bitcoina do cykli makro.",
+   "wniosek": "Krypto nie jest odizolowane od cyklu makro; załamanie gospodarcze wciągnie Bitcoina w dół niezależnie od 4-letniego cyklu halvingowego."
+  },
+  {
+   "czas": "33:33",
+   "co_mowi": "Pytanie 4 z sali: Jak stopy procentowe w USA zareagują na ewentualne załamanie cen nieruchomości w obliczu walki z inflacją? Pizzino uważa, że Fed może obniżyć stopy o 1-2%, ale nie wrócimy do ery zerowych stóp procentowych (0-2%).",
+   "co_widac": "Pizzino podsumowuje swoje spojrzenie na stopy procentowe i kończy prezentację.",
+   "wniosek": "Era darmowego pieniądza się skończyła; ewentualne cięcia stóp będą ograniczone przez ryzyko inflacyjne."
+  }
+ ],
+ "wykresy": [
+  {
+   "nazwa": "18-Year Real Estate and Economic Cycle Model",
+   "zrodlo": "TIA Investor / Akhil Patel / Fred Harrison",
+   "symbol": "Model teoretyczny",
+   "interwal": "Roczny / Wieloroczny (18 lat)",
+   "wskazniki": [
+    "Podział 14 lat wzrostu / 4 lata spadku",
+    "7 Macro Phases",
+    "Winner's Curse"
+   ],
+   "co_pokazuje": "Teoretyczny przebieg cen nieruchomości w cyklu 18-letnim z podziałem na fazy i punkty zwrotne.",
+   "czas": "05:40"
+  },
+  {
+   "nazwa": "US Public Land Sales (1800-1923)",
+   "zrodlo": "Phillip J. Anderson / Homer Hoyt / US Dept of Interior",
+   "symbol": "Public Land Sales Acres",
+   "interwal": "Roczny",
+   "wskazniki": [
+    "Interwały 18-letnie: 1818, 1836, 1854, 1869, 1888, 1908"
+   ],
+   "co_pokazuje": "Historyczny rytm sprzedaży gruntów w USA powtarzający się co ok. 18 lat przez ponad wiek.",
+   "czas": "06:58"
+  },
+  {
+   "nazwa": "US Dollar Index (DXY) 1H vs 2H Phases",
+   "zrodlo": "TradingView / TIA Investor",
+   "symbol": "DXY",
+   "interwal": "Miesięczny (1970–2024)",
+   "wskazniki": [
+    "Fale 1H (wzrostowe) i 2H (spadkowe)",
+    "Cycle Lows"
+   ],
+   "co_pokazuje": "Cykliczność kursu dolara: umocnienie w pierwszej połowie cyklu nieruchomości i osłabienie w drugiej połowie.",
+   "czas": "10:22"
+  },
+  {
+   "nazwa": "Dow Jones Industrial Average - Higher Lows",
+   "zrodlo": "TradingView",
+   "symbol": "DJI",
+   "interwal": "Miesięczny logarytmiczny (1950–2024)",
+   "wskazniki": [
+    "Wyższe dołki Fazy 2 (late 1950s, late 1970s, early 1990s, early 2010s)"
+   ],
+   "co_pokazuje": "Potwierdzenie ekspansji gospodarczej poprzez formowanie struktury wyższych dołków na głównym indeksie akcji.",
+   "czas": "11:23"
+  },
+  {
+   "nazwa": "Dow Jones vs Federal Funds Rate",
+   "zrodlo": "TradingView / FRED",
+   "symbol": "DJI vs FEDFUNDS",
+   "interwal": "Miesięczny (1980–2024)",
+   "wskazniki": [
+    "Stopy procentowe na tle indeksu giełdowego"
+   ],
+   "co_pokazuje": "Współwzrost stóp procentowych i indeksu akcji w drugiej połowie cyklu (faza boomu spekulacyjnego).",
+   "czas": "15:08"
+  },
+  {
+   "nazwa": "Lennar Corporation (LEN) Log Scale Cycle Tops",
+   "zrodlo": "TradingView / TIA Investor",
+   "symbol": "LEN",
+   "interwal": "Miesięczny logarytmiczny (1971–2024)",
+   "wskazniki": [
+    "Szczyty cyklu: 1971, 1987, 2005, 2024",
+    "Linia trendu szczytów"
+   ],
+   "co_pokazuje": "Akcje deweloperów osiągają szczyt na 1–2 lata przed krachem na rynku nieruchomości i całej gospodarce.",
+   "czas": "17:09"
+  },
+  {
+   "nazwa": "Case-Shiller US National Home Price Index: Real vs Nominal",
+   "zrodlo": "FRED / S&P Dow Jones Indices",
+   "symbol": "CSUSHPINSA / CPI-adjusted",
+   "interwal": "Miesięczny (1975–2024)",
+   "wskazniki": [
+    "Wskaźnik cen realnych vs nominalnych"
+   ],
+   "co_pokazuje": "Dywersyfikację między nominalnymi a realnymi cenami nieruchomości – realny szczyt uformował się w 2022 r.",
+   "czas": "26:38"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "18-Year Real Estate & Economic Cycle",
+   "definicja": "Makroekonomiczny model cyklu nieruchomościowego trwającego średnio 18,2 roku, składający się z 14 lat wzrostu (podzielonych na dwie 7-letnie fazy rozdzielone spowolnieniem śródcyklowym) oraz 4-letniego załamania/recesji.",
+   "odczyt_teraz": "Faza 5: Winner's Curse (około 16-17 rok cyklu)",
+   "interpretacja": "Zbliżamy się do szczytu cyklu; należy przygotowywać kapitał, unikać lewara i realizować zyski przed potencjalnym kryzysem 2026-2028.",
+   "nowy": true
+  },
+  {
+   "nazwa": "Homebuilder Stocks Peak (Lennar / ITB leading indicator)",
+   "definicja": "Szczyt notowań wiodących spółek deweloperskich (np. Lennar Corp LEN) jako wskaźnik wyprzedzający o 1-2 lata szczyt cen nieruchomości i główny krach rynkowy.",
+   "odczyt_teraz": "Szczyt zanotowany w 2024 roku",
+   "interpretacja": "Zegar zaczął tykać – zegar wyprzedzający wskazuje na prawdopodobne załamanie rynku w perspektywie 2025–2027.",
+   "nowy": true
+  },
+  {
+   "nazwa": "Real vs Nominal Case-Shiller Home Price",
+   "definicja": "Krajowy indeks cen nieruchomości Case-Shiller skorygowany o inflację CPI w relacji do wartości nominalnej.",
+   "odczyt_teraz": "Ceny realne uformowały szczyt w 2022 r. i testują podwójny szczyt w 2024 r., podczas gdy nominalne rosną.",
+   "interpretacja": "Ukryte osłabienie siły nabywczej na rynku nieruchomości maskowane iluzją monetarną.",
+   "nowy": true
+  }
+ ],
+ "poziomy_cenowe": [
+  {
+   "aktywo": "DXY (US Dollar Index)",
+   "poziom": "90 - 100",
+   "rola": "strefa długoterminowej konsolidacji / wsparcia budującego bazę pod kolejną falę 1H"
+  },
+  {
+   "aktywo": "Dow Jones Industrial Average",
+   "poziom": "-22% do -40%+",
+   "rola": "historyczna skala minimalnej korekty po zakończeniu fazy Winner's Curse"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "30000 - 50000",
+   "rola": "potencjalny wieloletni zakres konsolidacji w przypadku przedłużonej bessy makro"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "80000 - 100000",
+   "rola": "potencjalny cel rajdu ulgi (left-translated cycle) przed głębszym załamaniem z rynkiem akcji"
+  }
+ ],
+ "daty_i_analogie": [
+  "1800-1923: 18-letnie cykle sprzedaży gruntów publicznych w USA (1818, 1836, 1854, 1869, 1888, 1908)",
+  "1971, 1987, 2005, 2024: szczyty akcji dewelopera Lennar Corp wyprzedzające krachy o 1-2 lata",
+  "1973, 1990, 2007: szczyty Dow Jones poprzedzające recesje i załamanie gospodarcze",
+  "1980-82, 2000-02, 2020-22: spowolnienia w połowie cyklu (Mid-Cycle Slowdowns) wywołane kryzysami finansowymi/zewnętrznymi, a nie rynkiem gruntów",
+  "2011/2012: dołek Fazy 1/7 poprzedniego cyklu; 2020: dołek Mid-Cycle; 2025/2026: prognozowany szczyt Winner's Curse; 2028/2030: prognozowany dołek kryzysu"
+ ],
+ "makro": [
+  "Dolar amerykański (DXY): umacnia się w pierwszej połowie cyklu (1H), spada w drugiej połowie (2H), a na dnie cyklu konsoliduje przez 3-6 lat.",
+  "Stopy procentowe Fed: w drugiej połowie cyklu rosną razem z rynkiem akcji i gospodarką; ich wzrost nie zatrzymuje natychmiast hossy.",
+  "Przyszłość stóp procentowych: Fed może obniżyć stopy o 1-2% w razie załamania rynku domów, ale powrót do 0% jest mało prawdopodobny ze względu na inflację.",
+  "Kredyt bankowy: skrajnie luźny na szczycie cyklu (5% wkładu, 20x lewar), gwałtownie zacieśniający się podczas krachu (wymóg 20% wkładu, max 5x lewar).",
+  "Szerokość rynku (market breadth): giełda rośnie na coraz mniejszej liczbie spółek w końcówce hossy, co zapowiada odwrócenie trendu."
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "Akcje deweloperów (Lennar) osiągnęły szczyt w 2024 roku, zgodnie z 55-letnią tradycją",
+   "to": "Szczyt rynku nieruchomości i wejście w recesję/krach nastąpi około 1-2 lata później (przełom 2025/2026 lub 2027).",
+   "prawdopodobienstwo": "wysokie (zgodnie z powtarzalnością cyklu)"
+  },
+  {
+   "jesli": "Dolar amerykański utrzyma wsparcie i zacznie wybijać w górę z 3-6 letniej konsolidacji",
+   "to": "Narracje o upadku dolara i dominacji BRICS poniosą porażkę, a globalna płynność ulegnie silnemu zassaniu.",
+   "prawdopodobienstwo": "średnie"
+  },
+  {
+   "jesli": "Główny rynek akcji wejdzie w recesyjny krach w latach 2026-2027",
+   "to": "Bitcoin jako aktywo ryzyka zostanie wciągnięty w wieloletnią bessę, nawet jeśli krótkoterminowo uformuje lokalny szczyt.",
+   "prawdopodobienstwo": "wysokie w razie recesji makro"
+  }
+ ],
+ "cytaty": [
+  {
+   "czas": "02:52",
+   "tekst": "Most of an investor's long-term result can be shaped by three major trades: 1. Buy when a generational low is forming. 2. Add when the mid-cycle slowdown resolves. 3. Protect gains as the cycle approaches its peak. 4. Repeat (if you're paying attention!)."
+  },
+  {
+   "czas": "10:57",
+   "tekst": "Stock market bottom confirms a higher low, credit loosens further, real growth improves, fear begins to die off in favor of skepticism."
+  },
+  {
+   "czas": "17:21",
+   "tekst": "This one's amazing because it's just been so consistent over the last 55 years... the tops of the real estate cycle happened about a year or two after these tops."
+  },
+  {
+   "czas": "22:04",
+   "tekst": "We are in the 'Winner's Curse' phase which always ends in a major stock market crash of 22% or greater."
+  },
+  {
+   "czas": "28:07",
+   "tekst": "You don't get a medal for buying the low... but you get the signals on the way out: the consolidation, the breakout, and then the strength."
+  }
+ ],
+ "co_nowego": [
+  "Szczegółowa prezentacja 18-letniego cyklu nieruchomościowego (model Freda Harrisona / Akhila Patela) w ujęciu 7 faz makroekonomicznych na scenie Cowena.",
+  "Zastosowanie akcji dewelopera Lennar Corp (LEN) jako wskaźnika wyprzedzającego szczyt gospodarczy o 12–24 miesiące.",
+  "Analiza danych sprzedaży ziemi publicznej w USA z lat 1800–1923 jako dowód na istnienie cyklu przed powstaniem Fedu.",
+  "Zestawienie nominalnego i realnego (skorygowanego o CPI) indeksu Case-Shiller jako wyjaśnienie obecnego 'curveballa' inflacyjnego."
+ ],
+ "kluczowe_punkty": [
+  "Cykl ekonomiczny i nieruchomościowy w USA trwa średnio ok. 18 lat (14 lat wzrostu, 4 lata spadku).",
+  "Inwestor długoterminowy potrzebuje podjąć tylko 3 główne decyzje w cyklu: Kupno na dnie pokoleniowym, Dokupienie po panice śródcyklowej, Ochrona kapitału na szczycie.",
+  "Spowolnienie w połowie cyklu (Mid-Cycle Slowdown) nie jest wywoływane przez rynek nieruchomości, lecz przez zewnętrzne kryzysy finansowe i stanowi doskonałą okazję do zakupów.",
+  "Wbrew powszechnemu przekonaniu, podwyżki stóp procentowych w drugiej połowie cyklu towarzyszą hossie i nie zatrzymują jej aż do końcowej euforii.",
+  "Akcje amerykańskich deweloperów (np. Lennar) osiągają szczyt 1–2 lata przed szczytem cen domów i krachem giełdowym; w 2024 roku odnotowały one potencjalny szczyt.",
+  "Aktualnie gospodarka znajduje się w fazie 'Winner's Curse' (Klątwa Zwycięzcy), charakteryzującej się łatwym kredytem, hedonistycznymi wydatkami i wąską szerokością rynku akcji.",
+  "Krzywa Case-Shiller skorygowana o inflację pokazuje, że realne ceny nieruchomości osiągnęły szczyt już w 2022 roku, co sugeruje ukrytą słabość rynku.",
+  "Dolar amerykański w fazie dna cyklu konsoliduje przez 3 do 6 lat, co stanowi przeciwwagę dla narracji o natychmiastowej dedolaryzacji.",
+  "Ewentualny kryzys makroekonomiczny w latach 2026–2027 może zaburzyć 4-letni cykl Bitcoina, wymuszając lewostronnie przesunięty szczyt i głębszą korektę."
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Cykle",
+   "co_wyjasnia": "Prezentacja 18-letniego cyklu ekonomicznego i nieruchomościowego jako nadrzędnej ramy czasowej dla 4-letnich cykli Bitcoina i cykli płynności.",
+   "sugestia": "Dodanie modelu 18-letniego cyklu nieruchomościowego (Harrison/Patel) z podziałem na 7 faz makro oraz oznaczeniem aktualnego etapu (Winner's Curse).",
+   "gdzie": "Analiza → Cykle → Mapa cykli: Mapa cykli",
+   "laczy_z": "Mapa cykli (Katalog cykli z filtrami i zgodnością długich cykli)",
+   "forma": "rozbudowa istniejącej karty"
+  },
+  {
+   "sekcja": "Makro",
+   "co_wyjasnia": "Rola akcji deweloperów (Homebuilders, np. Lennar / ITB) jako wskaźnika wyprzedzającego szczyt gospodarki i odwrócenie trendu na akcjach o 1-2 lata.",
+   "sugestia": "Wprowadzenie wskaźnika relatywnej siły sektora deweloperskiego (ITB/SPY lub akcji LEN) z zaznaczonymi historycznymi punktami zwrotnymi wyprzedzającymi recesje.",
+   "gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Korelacje",
+   "laczy_z": "Korelacje (Korelacja BTC z Nasdaq, S&P, złotem, DXY)",
+   "forma": "nowa seria na istniejącym wykresie"
+  },
+  {
+   "sekcja": "Kompas",
+   "co_wyjasnia": "Podsumowanie wystąpienia Jasona Pizzino z konferencji 'Investing through the cycles' dotyczące strategii Three Generational Trades.",
+   "sugestia": "Uzupełnienie notatek konferencyjnych o podsumowanie 7 faz 18-letniego cyklu i kryteriów trzech transakcji pokoleniowych.",
+   "gdzie": "Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026",
+   "laczy_z": "Wnioski z ITC 2026 (Notatki z wystąpień konferencji ITC 2026)",
+   "forma": "rozbudowa istniejącej karty"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Wskaźnik fazy 18-letniego cyklu nieruchomościowego z zegarem odliczającym czas do okna szczytu (Winner's Curse) i okna kryzysu (Major Recession)",
+   "dane_darmowe": "FRED (dane Case-Shiller, Housing Starts, Fed Funds Rate) oraz Yahoo Finance (indeks ITB / akcje LEN)",
+   "priorytet": "sredni",
+   "gdzie": "Analiza → Cykle → Gdzie jesteśmy: Gdzie jesteśmy",
+   "laczy_z": "Gdzie jesteśmy (Zegary cykli na żywych danych: halving, szczyt, okno dna, Fed)",
+   "forma": "rozbudowa istniejącej karty"
+  },
+  {
+   "pomysl": "Wykres realnego indeksu cen nieruchomości (Case-Shiller skorygowany o CPI) nałożony na nominalny indeks cen mieszkań w USA dla wykrywania dywergencji inflacyjnych",
+   "dane_darmowe": "FRED (seria CSUSHPINSA oraz CPIAUCSL)",
+   "priorytet": "niski",
+   "gdzie": "Analiza → Makro → Kalendarz i koniunktura: Zegar koniunktury USA",
+   "laczy_z": "Zegar koniunktury USA (Reguła Sahm, krzywa 10Y–2Y, faza koniunktury)",
+   "forma": "nowa seria na istniejącym wykresie"
+  }
+ ],
+ "transkrypcja": "[00:00] Jason Pizzino, a market analyst and investor known for his work on market cycles. Please give him a round of applause. He'll be speaking on investing with the cycle. [00:13] So, the talk today I'm doing is on three generational trades, looking at economic cycles. And I thought what better way to start this in the US than mention something about politics? It's not very big back home, but here... [00:30] So I've got three things in common with Trump, and if I can... I had to change it a bit because... Three things in common with Trump, right? First, we both have foreign wives. My wife's from California, so my kids are half American. [00:46] The second, we don't like to drink alcohol. It's not good for the mind, it's not good for the body. But we're in the land of the free, and it's cheap here, so do whatever the hell you want to do. Back home, taxes go up every six months on alcohol, so it's extremely expensive in Australia. [01:00] The third is that real estate investing has almost ruined both of us. But the difference is, Trump's pattern seems to repeat every 18 years. You remember back in the late 80s, early 90s, he nearly went bust with his casinos, had to get bailed out. [01:22] 2008, nearly went bust again. I mean, what the story is, he got bailed out by Russia or something else. And now he's using all of your money to leverage up whatever it is he wants to do and put it into his family's trusts and meme coins and so on. Whether we believe it or not, you know, we'll see what happens in the next few years. [01:42] But we see the pattern every, every 18 or so years. So, it's the three generational trades. So basically, the fall down of real estate, basically losing money in real estate. That's been the big problem that I've found over the years. [02:00] And as I said earlier, with Trump almost losing, and I'm almost losing that cash, you kind of get to a point where you want to search, you're trying to search for answers here. Well, at least I hope that if you do go through some difficult times in your investing, you're looking for some answers. [02:16] And I guess to get to the point of the 18-year cycle, I started looking for answers when I got through this point of almost losing everything. Fortunately, I was able to negotiate with the banks and got myself out of the situation, I guess similar to what Trump's doing here. [02:31] And so that led me to the path of learning about how can I not fall into this trap again of making the mistake of leveraging up too much at the wrong times in the cycle. [02:45] And of course, you know, through catastrophes, you learn from those mistakes, or at least we hope we do, and this is where the cycle comes from. So, the three generational trades idea. [03:15] So with this 18-year cycle that I'm going to talk about today and look at the signals and the ways to take action on it with the three generational trades, what I've seen at least is it's similar to... You know, to me, it seems like a cheat code to investing, if there's anything I've ever found that was close to a cheat code. [03:19] But unfortunately for us, the cycle never repeats. It never repeats exactly the same. We'll have a look at this particular cycle and how it doesn't repeat the same in this cycle. [03:30] So for the three generational trades: most of an investor's long-term results can be shaped by three major trades. At least from what I've seen over the years, and you may have already actioned these in your own investment portfolios without knowing it, or maybe you've got some idea about it. [03:48] One: super simple, buy when a generational low is forming. And we'll talk about that today. Two: we're going to add to the position at the mid-cycle slowdown, or when that begins to resolve. And I'll talk about what that means as well. [04:02] Three: we're going to protect the gains as the cycle approaches its peak, and we'll be able to identify roughly where that peak is and how it repeats over the course of 18 to 20 years. And like I said there, four: that's the repeat. [04:16] Okay, so how does this happen? And these are sort of the questions that I went through as I was looking at the cycle. You know, you first hear about it and it just seems too good to be true. And as I said earlier, there are some other curveballs that come up during the cycle. [04:31] How does this happen and repeat? One: markets always seem volatile and noisy with bad news. I think we've all seen that before, especially if you're trading crypto. It's like that wall of worry through the stock market: noisy, volatile, dips, back up again. [04:46] Two: the real estate cycle unfolds in a predictable way. But as I said, there are curveballs, it's not straightforward, otherwise everyone's going to see it. Number three: the real estate cycle is a roadmap to finding trading opportunities. So it's not just about the real estate and the economic cycle, and this is for the US. [05:04] There are trading opportunities that you can see through the cycle, because at certain stages you'll see, like Ben talked about with energy running in the late stage of the cycle. Early in the cycle, it's going to be land. As you get towards the end of the cycle, apartments start to go off because they're cheaper, and you just see the sort of spread further out. [05:26] Number three, the real estate cycle is a roadmap to trading opportunities. Four: human emotion creates repeatable chart patterns. So if you follow charts, you can see these things happen over time, and it goes through all cycles as well. [05:40] So, what is this thing that I'm talking about? This is what it looks like just as a general overlay: 14 years up, 4 years down, one mid-cycle, and what I've done is just break it into seven macro phases, which is what we'll go through, and then have a look at where those signals unfold so that you can then take the plan and then look to where these next trades come up for you. [06:06] So this is the US real estate and economic cycle. I know I've got an Aussie accent, but we focus on that because the US leads the world. The time frames there, the years are roughly when the bottom is, the mid-cycle is, the top of the market, and as you can see in the brackets, that's kind of where we sit now at this peak and the correction. [06:28] Now, I don't know if anyone's been following my channel or whatever, I've been putting this up since 2020. I think I've got some videos going back to 2018, and the dates haven't changed there. I mean, 2020 we thought would be late 2019. Okay, spare us two months. The stock market peaked in, was it February or January 2020? But we saw things slow down around that mid-cycle at that time. [06:53] So, what's the evidence of the 18-year cycle repeating? Let's take a look at a few. This one is the US public land sales data going back to 1800. So 1800, this is... you guys would have studied your US history, I assume. [07:11] Came in on the east coast, over the years went across to the west coast. Land sales were... the government was selling off land, and this is where that data comes from. 1800 to 1818 was where that next peak in land sales happened, so you see that flurry of activity around the 18-year mark. [07:30] 1818 to 1836, 18 years. 1836 to 1854, 18 years. 1854 to 1869 is 15 years, and then it extends a little, so that's why we look at it in terms of an average. 69 to 88, 88 to 1908. I think the next one after that was around 1925, 1926 for the land market. Remember the stock market was 1929. [07:54] All right, so further to this: why does it keep happening? Really simply: credit expands, wages increase, more of that money goes straight into the land prices. How does it then break down? Affordability breaks, credit contracts, land prices collapse. [08:11] So we just keep going through these long-term cycles, and like we talked about, credit cycles might be every 4 years or so, and then you sort of build these together and you get one longer cycle. Land values will continue to rise until every last person and business have basically outbid each other. [08:28] And you see that across residential, commercial, industrial, farming. It's basically looking at the yields, and once the yields get too slim, well then it's no longer viable. And they basically all continue to outbid each other like we do in residential as well. We outbid each other till we get to the peak, and there's no one left to buy, and then things start to come down. But it just happens over a much longer period of time. [08:50] Has it ever not repeated? As I said, these are sort of the questions I was going through when I was learning about it. I think it was 2012 I found out, so about 14 or 15 years ago, right? When did it not repeat? Through the Great Depression and World War II. [09:05] There was a bit of a pause, and things started to go again in 1955. If the world is distracted with a world war, then there's not going to be as much speculation on land. And if you're going through a Great Depression, well then there's still not going to be that much money going into land values either. [09:23] And through the 1930s, the government and the Fed, they didn't really print money like they do these days either. They basically let it tank and tried to let it sort itself out. So, now let's get into the signals. How do we see this happen in real time? [09:38] What I think is that the cycle has distinct characteristics at each phase. So we're going to cover those phases now, starting with Phase 1. We'll start from the bottom, this is a recovery phase. And I'll go through each of these signals and then have a look at an example as well. If we've got time, we'll do some Q&A at the end. [09:58] The stock market bottoms before the real estate cycle bottoms. We can go back through each of those cycles. You know, in 2009, March 2009 the stock market bottomed; real estate was bottoming around 2009 to 2012. [10:11] Credit loosens around that time, they need to let that money flow back into the system. Fear remains high, that's often the case at lows, and the US dollar consolidates. This is a chart of the US dollar, and it completes its consolidation and then begins that next bull market. [10:30] So look at the area where it's got cycle low and 1H, so that's the first half of the real estate cycle. You can see the US dollar taking off. Second half comes down, but we're just looking at the cycle low and then the first half now. Late 70s, it happened, we got the signal. Mid-90s, cycle low, moves higher. Early 2010s, cycle low, then moves higher. [10:55] We go to Phase 2: stock market bottom confirms a higher low. Credit loosens further, real growth improves, fear begins to die off in favor of skepticism. Some of the examples of the last higher low was around Europe and Greece defaulting to Germany and so on, they thought that was going to collapse the system. [11:16] So you've got this fear, but it's dying off in favor of skepticism. And the US dollar rallies, as we just looked at in that last chart. So this is a look at the stock market higher lows: late 1950s with the first red arrow, late 1970s with the second red arrow. See, it's a higher low and it doesn't go below the prior low, so this is giving you a signal that the smart money, the market, is telling you that they think there is value to come and we're not seeing lower prices, even though there is extreme fear in the market at those times. [11:46] Early 1990s, we had a minor higher low, but 1987 we had a huge crash and then 1990 we also had a crash, so there was a 40% and a 20%. So you're not going to see huge corrections a year or two after major corrections, but there was a higher low to give the signal. [12:07] So Phase 3, this is the mid-cycle. So this is what most of us will probably remember back to the pandemic. Growth accelerates then stalls. We had a little bit of acceleration into 2019, we got to the peak, and then things started to slow. Problems arise from finance-related issues, and it is not a land-led recession. Basically, land prices coming down first. [12:28] This was stock market coming down, we had the pandemic, it exposed a lot of leverage in the system, those things were coming down. And I'll get to a few examples in a sec. The catalyst event reignites fears of the last crash. Remember through the pandemic, it was all thrown back to: Global Financial Crisis is coming, the banks are going to collapse, yada yada, and none of that actually happened. [12:51] All right, the US dollar peaks in the second half. So here's the example of the issues, the problems that come up in that mid-cycle: 1980s was a debt crisis, the US was looking to default on their debts to Mexico, that was feared, but you can see where it is on the chart. 2000, 2002 was a dot-com bust, overleveraged, exposing the system, not land-led, so land prices weren't coming down then. [13:15] And this gives you that insight that the market isn't going to collapse like what the media is talking about, like we saw in 2022 and 2023 where there was just recession fears everywhere. 2020, 2022, Covid, regional banks, March 2023, Silicon Valley Bank collapsed, regional banks going down. That wasn't land-led, so we weren't going to see the market collapse. [13:44] Okay, Phase 4: speculative boom. So now we've gotten through all of this fear in the market, we can start to head up again. We've gone up once, we've had some fear, time to go up again. Interest rates rise. We saw that this time again in the second half, and the fears were that that was going to collapse the market again. [14:02] I don't know if you guys recall that, 2022, 2023: inflation is high, interest rates are going to come up, no one's going to be able to afford property, this is going to collapse the market... and it didn't. Another major higher low confirms the cycle, so we had the crash, higher low, we get going. [14:16] So we're seeing these signals, we tick them off to give us an idea of what phase of the cycle we're in, which then allows us to deploy capital in a risk-adjusted way. You know, if we're at the earlier stages or the mid stages, we've got some time left in the cycle, we can afford to put more in. [14:34] If we're towards the end and we start to see those signals come up at the end, maybe it would be time to either take some profits or not go in as heavy. You can still invest, just in case it goes on a little longer, but you look at your risk. [14:48] Rates rise, another major higher low, and the examples there: 2023 March regional banking crisis with the higher low in March, and 2003 after the low in October 2002. There was the start of the Iraq War, rising oil prices, dot-com fears were lingering, US dollar declines in the second half. [15:08] The example I've got here is the interest rates rising. It's just about the pattern of the interest rates: 1980s interest rates were rising, and this was in the second half of the real estate cycle. They don't have to go above the prior tops or anything like that, it's just about where you're at in the economy at that time and interest rates rising. [15:29] 2000s, interest rates rising again towards the end of the cycle, second half. 2020s, interest rates rising again. Obviously, we don't have confirmation of a stock market peak, but continue to check off the signals. [15:44] Phase 5: Winner's Curse phase. So this is at a point where most people are overleveraged at the peak. They're exposed to so much credit or so much leverage, whether it's real estate, it's usually the biggest purchase of everyone's lives, and that happens towards the peak with the lowest amount of deposit, so you got the biggest exposure to the market there. [16:09] So the next thing we see is homebuilder stocks peak, and this gives you a signal that we might be on borrowed time towards the end of the cycle. Homebuilder stocks are important, they're a bit of a canary because if those start to go down, then that sort of affects the rest of the market, values on properties and the land that they're holding, and then that flows through to the economy. [16:28] Credit is very easy at the top. It's all in relation to that period. The banks are more willing to give out more money towards the peak. I mean, we see it, 5% deposits, you basically 20x leverage if you're doing a 5% deposit on a property. It's just huge, whereas at the bottom, at the huge recessions, they want to have 20% deposits, so you're only allowed 5x leverage to purchase a property. [17:01] Credit is very easy. Commodity and energy, last assets to move higher. I think we've seen that now. And the example I've got here is with the homebuilder stock Lennar, Lennar Corp, LEN. It's on a log scale so you can get an idea of the peaks and troughs and get all the data in. [17:20] But this one's amazing because it's just been so consistent over the last 55 years: 1971 top, the tops of the real estate cycle happened about a year or two after these tops. 1971, I think the real estate top was around 1973. 1987, 2005, Lennar is at top at the moment, 2024. [17:45] Interestingly, these corrections are about 93% or 95% down in 71, and from 2005 down was again 95%. But the 1987 one was about 73%. We're currently at about 64%. I think even Buffett's buying this, or Berkshire Hathaway's buying it, however, it's still tanking. [18:12] The rebound is pretty cool, so that could be a trading opportunity which happens before the real estate cycle bottoms. So we're looking at trading opportunities through each stage of the cycle. Just got a quick screenshot here of the market caps, Lennar number three there. [18:32] Phase 6: the collapse and crash. Major credit contracts, declines in most assets. So we kind of have seen that now: gold coming down, silver coming down, stock markets coming down. I'm not saying the top is in, but you start to see this unfold. And even through 2008, gold came down, silver came down, all these sort of safe-haven assets. [19:05] Stock markets peak after the land values. Market crash catalyst will be exposed late in the move. So for example, 2008, the catalyst was the banking collapse, Lehman Brothers 2008, September-October, which was basically a month away from the November low, right at the end of the move. Stock market peaked 12 months earlier, real estate peaked 2 years earlier. [19:30] There's like all these signals that continue to line up until you get to the catalyst, and often the catalyst is a good signal for that low. Dow Jones cycle tops followed by a recession: 1973 recession, 1990 recession, 2007 recession. Is the top 2027? Is it 2026? We don't know yet, but usually followed by a recession. [20:00] One thing it doesn't give you is the exact time of when that recession is going to be. Is it going to be 3 months later or 6 months later? That's not really the purpose of it because it is a moving target, but you've just got to follow those signals that come through so that you can better position yourselves and don't get too overleveraged, or you've got some cash ready to go for these events. [20:18] There's no point in having all this cash ready, say, at Phase 4. In Phase 4, people were sort of concerned about a recession coming. Phase 7: stagnation. This is after the crash and we start to work things out through the system. Markets bottom, fear is extreme, US dollar bottoms and consolidates, and land values may print a higher low. 2012, higher low. [20:49] All right, that's a re-look at the US dollar chart: cycle low, first half, second half. You can see the pattern of the US dollar through these stages of the cycle, which then again tells you where we're going. This second half has been one of the shortest declines, and at first I was thinking lower highs, lower lows, US dollar is in trouble, all the things that the media talks about. [21:15] Now, it hasn't happened yet. If we do happen to hold here, or maybe at 90, this is on the DXY, if the US dollar continues its climb over the years, that would be a complete contrarian view to what the market thinks. Everyone's talked about how bad cash is, US dollar is inflating, it's not worth anything, BRICS, everyone's buying gold... [21:48] Meanwhile, the chart is holding up relatively well. It's not looking too bad if it's able to hold these levels. Hasn't proven itself yet, but that would be to me an incredibly contrarian move for the US dollar. [22:04] Okay, so where are we now? Hopefully, we've got a bit of an idea. Do you think we're roughly around the peak, Phase 5? Show of hands. No? Phase 6, we're on the crash? Phase 4, on the way up? Anyway, you can see here what I think: second half of the real estate cycle, I think we're at the Winner's Curse and starting to head down. [22:26] Now, we don't have all those confirmations, so we don't have to get extremely bearish or anything like that, and of course there's opportunity. The opportunities that come during those recessions too, some of the things bottom during that recession when everyone's freaked out. And if that's one or two years away, hopefully you've got what you need to be able to deploy that. Cash is a really good thing when it's getting tighter, when it's getting more expensive to get. [22:54] Winner's Curse: 1990 was the shallowest correction, 1987 40% drop, 1990 20% drop. Whereas you might point to 2000 down to 2002, 50% and a 50% again, but that's over the span of 9 or 10 years, whereas this is much more contracted. [23:34] All right, so let's look at the three generational trades. When do I buy? 1, 2, and then protect. 1, we're looking at the phase at the stagnation at the lows there; 2 is looking at the mid-cycle; and 3 is where you want to protect. [23:51] Trade 1: buy during the cycle low and higher low. Signals to watch: confirm exhaustion, improving price structure, USD consolidates, homebuilders higher low, stock market higher low lining up with the above indicators. It was similar in 2022, June 2022 low for homebuilders, and then it had a higher low. The smart money is buying up before the public sees it. [24:49] Trade 2: add as the slowdown resolves. Signals to watch: everything from Trade 1, mid-cycle event, homebuilders leading, US dollar tops (that happened in September 2022), credit expands by banks and governments, government spending increases. [25:29] Trade 3: protect gains near the peak. Take profits, don't overleverage. If you don't want to take profits, just don't overleverage and have something for when a correction does come. Signals to watch: hedonistic spending (luxury watches, shoes, bags, business class flights, dinner events), homebuilders top, stock market advancing on weaker breadth, don't try and time the exact top because there's always a curveball. [26:38] This cycle's curveball: inflation! When you adjust for inflation with the Case-Shiller index, you got a top in 2022 and kind of a double top in 2024/25. But if you look at it on the nominal value, it's going higher, grinding higher. So there's often a curveball through each cycle. [27:28] That leaves us with a couple of minutes left. Which decision is hardest? Buying fear, adding during uncertainty, or protecting gains in euphoria? And should we get this correction, then we're set up in that opportunity for that next phase of the cycle. [28:06] You don't get a medal for buying the low, but you get the signals on the way out: the consolidation, the breakout, and then the strength. So that's it for the discussion on the three generational trades. We've got a minute if you want to ask a few questions. [28:38] Question from audience: In your presentation, you mentioned very briefly about the dollar, that the dollar was holding up pretty well, BRICS is rising, dollar is going to collapse, but the dollar was looking strong. How does that fit in with this 18-year cycle? In this downturn phase coming up, should we be seeing the dollar going down rather than going up? [29:02] Pizzino: So the second half goes down, and we've gone down into a low roughly around 2024/2025. There's no confirmation of a breakout or a breakdown yet. What you see in the previous cycle lows is a 3 to 6-year consolidation. If 2025 was the low and we have 6 years to 2031, which then lines up with the bottom of the next real estate cycle, and then begins to take off. It's many years. [29:55] Audience follow-up: Hypothetically, if the dollar broke higher, what would that mean for this 18-year cycle? [30:05] Pizzino: Do you mean like from today? If it was to break the 2022 top, it would fundamentally mean something we'll have to look at with what's going on with the US. We're not there yet, and there's a lot to do to get to that point, so let's wait and see. [30:37] Question 2 from audience: On that chart, have there been any surprises since 2020? [31:08] Pizzino: There's always surprises. Like I said with the curveball, inflation is much hotter than it was last cycle, and so that's affected the peak of the national US home prices. Normally we would see a clear top like 2006. This time it's continued to grind higher, but when you adjust for inflation, now it's started to head down. So yeah, there's always a curveball in it. [31:38] Question 3 from audience: Assuming we're heading into the final declining phase of this current 18-year cycle, at the same time there's a good chance that Bitcoin is close to a bottom pretty soon, likely starting a bull market for the next 4-year cycle. If the general market drops for the next year, and Bitcoin is a risk asset that amplifies these losses, how do you reconcile the overlap of this conflicting cycle timing? Do you think Bitcoin is near its cycle bottom or would it become a prolonged bear market? [32:17] Pizzino: I think it could be near its cycle bottom and then rallies up for 6 months, 12 months. Maybe it's not anything significant, and we have to wait for the next 4-year cycle. It could be a left-translated cycle, where you get this bottom now, and then rallies for 6 months to 80, 90, 100 grand, and then fades out again with the rest of the market that might be on a decline with a recession, stocks heading down. [32:44] Maybe it goes between 30 and 50 for a few more years, maybe some slow selling to unwind certain positions that have been held for a long time. Honestly, we don't know, but my view is that it's probably in the midst of a multi-year bear market. But it's important not to stay focused on just that view. [33:33] Question 4 from audience: How do you think the US interest rates will react to a collapse in housing prices? Because we're fighting inflation, but typically when you see a drop in housing prices, they respond with an interest rate decrease. Do you see that happening? [34:00] Pizzino: There is that potential. Honestly, I don't know. I like to watch what the bond market's doing. If there is a decline in real estate values, quite a substantial one, then yeah, they usually start to lower it, but that's not the Fed's job to make sure real estate prices are high. It's to do with employment and so on. [34:20] If that does happen, maybe there's another one or two interest rate rises, or the interest rate goes to 4.5% and then comes back a few percent, but I don't see interest rates going back towards zero or back towards 1 or 2%. With inflation, I don't know, but I'm leaning more towards it's not going to be like going back to 0, 1, or 2%. [34:49] I think that's my time. Thank you very much, everyone. Cheers.",
+ "_model": "gemini-3.8-flash",
+ "_video": {
+  "id": "r1f74qZpqYc",
+  "title": "Jason Pizzino: Three Generational Trades - ITC Conference 2026",
+  "published": "2026-12-14",
+  "published_at": "2026-12-14T23:13:05+00:00",
+  "url": "https://www.youtube.com/watch?v=r1f74qZpqYc",
+  "short": false,
+  "ch": "Benjamin Cowen",
+  "chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+  "file": "odcinki/2026-12-14_r1f74qZpqYc.md"
+ }
+}

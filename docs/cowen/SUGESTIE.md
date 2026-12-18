@@ -10,13 +10,17 @@ Generowane automatycznie.
 ## Cykle
 - Dodać nakładkę znormalizowanego wykresu ROI po podwyżkach stóp w latach midterm (wrzesień 2018 vs wrzesień 2022 vs obecny cykl). ([2026-12-17](odcinki/2026-12-17_-3PlpRFHHnY.md))
 - Wdrożenie modułu 'Benner Cycle Overlay' oraz wizualizacji kanału 100-letniego log-channel dla głównych indeksów. ([2026-12-16](odcinki/2026-12-16_3dueKjG3bXo.md))
+- Dodanie modelu 18-letniego cyklu nieruchomościowego (Harrison/Patel) z podziałem na 7 faz makro oraz oznaczeniem aktualnego etapu (Winner's Curse). · gdzie: Analiza → Cykle → Mapa cykli: Mapa cykli · łączy z: Mapa cykli (Katalog cykli z filtrami i zgodnością długich cykli) · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md))
 
 ## Kompas
 - W karcie 'Obserwacja dna i szczytu' dodać warunki weryfikacji dna: 1) Skupienie ≥25% Realized Cap w paśmie 200WMA na URPD, 2) Wystąpienie kapitulacji czasowej LTH (Time-Pain), 3) Mean Reversion Index < Q10. · gdzie: Analiza → Kompas → Dno i szczyt: Obserwacja dna i szczytu · łączy z: Obserwacja dna i szczytu · forma: rozbudowa istniejącej karty ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
+- Uzupełnienie notatek konferencyjnych o podsumowanie 7 faz 18-letniego cyklu i kryteriów trzech transakcji pokoleniowych. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 (Notatki z wystąpień konferencji ITC 2026) · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md))
 
 ## Makro
 - Zaimplementować panel korelacji kroczącej BTC z indeksem DXY oraz rentownościami obligacji w interwałach tygodniowych. ([2026-12-17](odcinki/2026-12-17_-3PlpRFHHnY.md))
 - Dodanie wykresu 'US Interest vs Tax Revenue' oraz wskaźnika rozbieżności rentowności obligacji względem rynku akcji. ([2026-12-16](odcinki/2026-12-16_3dueKjG3bXo.md))
+- Wprowadzenie nakładki lat historycznych na wykresach rocznego ROI indeksów. · gdzie: Analiza → Makro → Rynki → BTC na tle rynków: Korelacje · łączy z: Korelacja z S&P 500 i Nasdaq · forma: przełącznik/opcja w karcie ([2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md))
+- Wprowadzenie wskaźnika relatywnej siły sektora deweloperskiego (ITB/SPY lub akcji LEN) z zaznaczonymi historycznymi punktami zwrotnymi wyprzedzającymi recesje. · gdzie: Analiza → Makro → Rynki → BTC na tle rynków: Korelacje · łączy z: Korelacje (Korelacja BTC z Nasdaq, S&P, złotem, DXY) · forma: nowa seria na istniejącym wykresie ([2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md))
 
 ## Nastroje
 - Rozszerzenie wskaźnika nastroju ulicy o metryki zaangażowania Gen Z w mediach społecznościowych i wyszukiwaniach. · gdzie: Analiza → Ryzyko → Sentyment → Nastroje: Nastrój ulicy · łączy z: Nastrój ulicy · forma: rozbudowa istniejącej karty ([2026-12-17](odcinki/2026-12-17_ztH9dYneQUc.md))
@@ -27,6 +31,7 @@ Generowane automatycznie.
 ## On-chain
 - Rozbudować kartę 'Koszt nabycia holderów' oraz 'MVRV Z-Score i cena' o linię 'True Market Mean' (Realized Price / Liveliness) oraz dodać przełącznik filtrujący monety uśpione (>7-10 lat). · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Koszt nabycia holderów · łączy z: Koszt nabycia holderów · forma: nowa seria na istniejącym wykresie ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
 - Dodać automatyczny alert i oznaczenie wizualne na wykresie on-chain w momencie, gdy zagregowane ryzyko on-chain spada poniżej 0,10. ([2026-12-17](odcinki/2026-12-17_oGzMA9J2Qr0.md))
+- Dodanie powiadomienia o zbliżaniu się ceny do ceny zbalansowanej. · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Koszt nabycia holderów · łączy z: Koszt nabycia holderów (James Check) · forma: rozbudowa istniejącej karty ([2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md))
 
 ## Pomysły ogólne
 - [wysoki] Implementacja wskaźnika True Market Mean (Realized Price podzielony przez Liveliness) obok klasycznego Realized Price i kosztu STH/LTH. · dane: skąd wziąć dane: Glassnode (darmowe metryki Realized Price i Liveliness) lub CoinMetrics Community Data ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
@@ -45,6 +50,9 @@ Generowane automatycznie.
 - [sredni] Pulpit 'Hard Money vs Fiat Debt' monitorujący relację złota, srebra i BTC do podaży M2 i długu USA · dane: FRED API ([2026-12-16](odcinki/2026-12-16_3dueKjG3bXo.md))
 - [sredni] Kalkulator podatkowy exit-planu cyklu (Crypto-to-Real Estate Offset): symulacja ile podatku inwestor zaoszczędzi reinwestując zyski z BTC w nieruchomości lub zmieniając rezydencję podatkową na koniec cyklu hossy. · dane: brak (własny model kalkulacyjny na podstawie stawek podatkowych) ([2026-12-15](odcinki/2026-12-15_Fky5pOl-lsc.md))
 - [wysoki] Interaktywny audyt cyberbezpieczeństwa przechowywania BTC: checklist sprawdzająca podatności (czy włączona jest chmura w Google Authenticator, dywersyfikacja urządzeń Ledger/Trezor/Coldcard/ETF, test świadomości fałszywych weryfikacji reCAPTCHA). · dane: brak ([2026-12-15](odcinki/2026-12-15_Fky5pOl-lsc.md))
+- [sredni] Automatyczne porównywanie aktualnego roku midterm z analogicznymi latami (2018, 2014) dla rynków akcji i krypto · dane: Yahoo Finance / FRED / On-chain ([2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md))
+- [sredni] Wskaźnik fazy 18-letniego cyklu nieruchomościowego z zegarem odliczającym czas do okna szczytu (Winner's Curse) i okna kryzysu (Major Recession) · dane: FRED (dane Case-Shiller, Housing Starts, Fed Funds Rate) oraz Yahoo Finance (indeks ITB / akcje LEN) ([2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md))
+- [niski] Wykres realnego indeksu cen nieruchomości (Case-Shiller skorygowany o CPI) nałożony na nominalny indeks cen mieszkań w USA dla wykrywania dywergencji inflacyjnych · dane: FRED (seria CSUSHPINSA oraz CPIAUCSL) ([2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md))
 
 ## Pulpit
 - Wprowadzić przełącznik 'Wartość netto po podatku' (domyślnie np. 19% w Polsce lub konfigurowalna stawka 0-30%) oraz wskaźnik dywersyfikacji nośników (ile % w cold walletach, ile w ETF/giełdach). · gdzie: Więcej: Kula Śnieżna · łączy z: Kula Śnieżna · forma: przełącznik/opcja w karcie ([2026-12-15](odcinki/2026-12-15_Fky5pOl-lsc.md))

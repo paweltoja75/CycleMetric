@@ -22,6 +22,12 @@ Generowane automatycznie z odcinków.
 | Benner Cycle Formula | 1 | 2026-12-16 | Zbliżanie się do punktu zwrotnego B (High Prices / Time to Sell) wyznaczonego na 2026 r. | XIX-wieczny model cykli paniki (16-18-20 lat) i dobrych czasów (8-9-10 lat) Samuela Bennera. | [2026-12-16](odcinki/2026-12-16_3dueKjG3bXo.md) |
 | Cost Segregation Write-off (Odpis separacji kosztów) | 1 | 2026-12-15 | 20-25% wartości zakupu nieruchomości (np. 120k USD przy cenie 600k USD) | Rekwalifikacja elementów wyposażenia (meble, sprzęt AGD, podłogi - 5 lat) i ulepszeń terenu (ogrodzenia, chodniki - 15 lat) z 27,5-letniego standardowego okresu amortyzacji nieruchomości na natychmiastowy odpis w roku zakupu | [2026-12-15](odcinki/2026-12-15_Fky5pOl-lsc.md) |
 | Act 60 Capital Gain Rate (Stawka podatku od zysków kapitałowych w Portoryko) | 1 | 2026-12-15 | 0% (dla wniosków do 31 grudnia 2026 r.) / 4% (od 1 stycznia 2027 r.) | Preferencyjna stawka podatkowa dla rezydentów Portoryko spełniających wymóg min. 183 dni pobytu w roku | [2026-12-15](odcinki/2026-12-15_Fky5pOl-lsc.md) |
+| Realized Price | 1 | 2026-12-15 | Poniżej ceny rynkowej | Średnia cena zakupu każdego Bitcoina w oparciu o ostatni ruch na łańcuchu. | [2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md) |
+| On-Chain Risk | 1 | 2026-12-15 | 0.09 | Zagregowany wskaźnik ryzyka oparty na metrykach on-chain (0-1). | [2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md) |
+| Balanced Price | 1 | 2026-12-15 | W pobliżu aktualnych poziomów | Cena wyznaczona jako różnica między zrealizowaną a zdyskontowaną ceną. | [2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md) |
+| 18-Year Real Estate & Economic Cycle | 1 | 2026-12-14 | Faza 5: Winner's Curse (około 16-17 rok cyklu) | Makroekonomiczny model cyklu nieruchomościowego trwającego średnio 18,2 roku, składający się z 14 lat wzrostu (podzielonych na dwie 7-letnie fazy rozdzielone spowolnieniem śródcyklowym) oraz 4-letniego załamania/recesji. | [2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md) |
+| Homebuilder Stocks Peak (Lennar / ITB leading indicator) | 1 | 2026-12-14 | Szczyt zanotowany w 2024 roku | Szczyt notowań wiodących spółek deweloperskich (np. Lennar Corp LEN) jako wskaźnik wyprzedzający o 1-2 lata szczyt cen nieruchomości i główny krach rynkowy. | [2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md) |
+| Real vs Nominal Case-Shiller Home Price | 1 | 2026-12-14 | Ceny realne uformowały szczyt w 2022 r. i testują podwójny szczyt w 2024 r., podczas gdy nominalne rosną. | Krajowy indeks cen nieruchomości Case-Shiller skorygowany o inflację CPI w relacji do wartości nominalnej. | [2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md) |
 
 ## Wykresy
 - Bitcoin Index Performance Since Cycle ATH (1×)
@@ -53,3 +59,14 @@ Generowane automatycznie z odcinków.
 - The Interest Snowball (1×)
 - Symulacja podatkowa: Zysk krypto vs odpis amortyzacyjny nieruchomości (Cost Segregation) (1×)
 - Porównanie rocznego podatku od nieruchomości (dom o wartości 1,5 mln USD) (1×)
+- Bitcoin Realized Price (1×)
+- S&P 500 Year-To-Date ROI (1×)
+- On-Chain Metrics Historical Risk (1×)
+- Bitcoin Balanced Price (1×)
+- 18-Year Real Estate and Economic Cycle Model (1×)
+- US Public Land Sales (1800-1923) (1×)
+- US Dollar Index (DXY) 1H vs 2H Phases (1×)
+- Dow Jones Industrial Average - Higher Lows (1×)
+- Dow Jones vs Federal Funds Rate (1×)
+- Lennar Corporation (LEN) Log Scale Cycle Tops (1×)
+- Case-Shiller US National Home Price Index: Real vs Nominal (1×)
