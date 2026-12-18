@@ -7,6 +7,18 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '18.12.2026',
+    title: 'Ryzyko łączne z nastrojów tłumu i dźwigni, nowe sugestie z odcinków',
+    items: [
+      'Ryzyko łączne (łódka w Kompasie, Start, Memo, Rano w 30 s): składnik nastrojów (20%) to teraz średnia z Fear & Greed, uwagi tłumu (Wikipedia i obrót) i napięcia dźwigni. Wszystkie ekrany liczą tę liczbę z jednego miejsca.',
+      'Kompas → Przypływ: nowy składnik „S&P 500 względem 200W SMA”. Akcje nisko = reżim risk-off.',
+      'Kompas → Dno i szczyt: przy MVRV Z widać, od ilu dni cena jest pod ceną realizowaną, na tle 2015, 2018 i 2022. Pod listą są „Kapitulacje i dryf”, ryzyko społeczne jest przełącznikiem w „Zainteresowaniu publicznym”, a cykl Fed trybem Porównywarki cykli.',
+      'Sentyment → Strach i chciwość: zielona strefa ≤ 10 (okno okazji) i co BTC robił 180 dni po wejściu w nią.',
+      'Makro → Rynki → Złoto: przełącznik „W akcjach” (BTC/S&P 500, BTC/Nasdaq, złoto/S&P 500). Kolejność dołków pokazuje S&P 500 względem 50-dniowej SMA.',
+      'Start: alert „Kapitulacja przy apatii tłumu”, gdy świeca z dużym wolumenem trafia na apatię (ryzyko społeczne < 0,10).',
+    ],
+  },
+  {
+    date: '18.12.2026',
     title: 'Ryzyko on-chain: wykres znów rysuje historię',
     items: [
       'Analiza → Ryzyko on-chain: wykres pokazywał tylko przerywane linie i rok 1970, bo po pobraniu danych zostawał na pustym zakresie. Teraz rysuje historię ryzyka i cenę BTC (poprawka działa też w innych wykresach tego typu).',

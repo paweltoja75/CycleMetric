@@ -50,6 +50,22 @@ export interface LiquidityInput {
   net: Point[]; // płynność netto (mld USD)
   hy: Point[]; // spread HY (pp)
   y10: Point[]; // rentowność 10Y (%)
+  spx?: Point[]; // S&P 500 dziennie (pkt)
+}
+
+/** Odległość od średniej z `days` dni kalendarzowych (w ułamku: −0,1 = 10% pod średnią), liczona dla każdego punktu. */
+export function smaDistance(s: Point[], days: number): Point[] {
+  const out: Point[] = [];
+  let j = 0;
+  let sum = 0;
+  for (let i = 0; i < s.length; i++) {
+    sum += s[i][1];
+    while (s[j][0] < s[i][0] - days * DAY) { sum -= s[j][1]; j++; }
+    if (s[0][0] > s[i][0] - days * DAY * 0.97) continue;
+    const m = sum / (i - j + 1);
+    out.push([s[i][0], s[i][1] / m - 1]);
+  }
+  return out;
 }
 
 const lastPt = (p: Point[]): Point | null => (p.length ? p[p.length - 1] : null);
@@ -84,6 +100,16 @@ export function liquidityRisk(inp: LiquidityInput, now = Date.now()): { total: n
     id: 'y10', name: 'Rentowność 10Y', risk: y ? percentileRank(inp.y10, y[1], 10, now) : null,
     value: y ? f(y[1]) + '%' : '—', note: '„Obligacje to grawitacja”: wyższa rentowność ciąży aktywom długiego trwania, jak BTC.',
   });
+  if (inp.spx) {
+    // sugestia #49: S&P 500 względem 200W SMA = reżim risk-on / risk-off na giełdzie
+    const dd = smaDistance(inp.spx, 1400);
+    const x = lastPt(dd);
+    const r = x ? percentileRank(dd, x[1], 10, now) : null;
+    parts.push({
+      id: 'spx', name: 'S&P 500 względem 200W SMA', risk: r == null ? null : 1 - r,
+      value: x ? (x[1] >= 0 ? '+' : '') + f(x[1] * 100, 0) + '%' : '—', note: 'Akcje nisko względem 200-tygodniowej średniej = reżim risk-off, który zwykle ciąży też BTC.',
+    });
+  }
   const ok = parts.map((p) => p.risk).filter((v): v is number => v != null);
   return { total: ok.length >= 2 ? ok.reduce((a, b) => a + b, 0) / ok.length : null, parts };
 }
@@ -92,16 +118,34 @@ export function liquidityRisk(inp: LiquidityInput, now = Date.now()): { total: n
 export const mvrvRisk = (z: number): number => clamp01((z + 0.5) / 7.5);
 
 /**
+ * Nastroje jako jedna liczba 0–1 (składnik 20% ryzyka łącznego, od 18.12.2026).
+ * Łączy podobne dane, które wcześniej stały osobno: Fear &amp; Greed (0–100), ryzyko społeczne
+ * (uwaga tłumu z Wikipedii i obrotu, 0–1) i napięcie dźwigni (0–100). Średnia dostępnych.
+ */
+export interface MoodInput { fng?: number | null; social?: number | null; lev?: number | null }
+
+export function moodRisk(m: MoodInput): { risk: number | null; value: string; n: number } {
+  const parts: Array<[string, number]> = [];
+  if (m.fng != null) parts.push(['F&G ' + Math.round(m.fng), clamp01(m.fng / 100)]);
+  if (m.social != null) parts.push(['tłum ' + f(m.social), clamp01(m.social)]);
+  if (m.lev != null) parts.push(['dźwignia ' + Math.round(m.lev), clamp01(m.lev / 100)]);
+  if (!parts.length) return { risk: null, value: '—', n: 0 };
+  return { risk: parts.reduce((a, p) => a + p[1], 0) / parts.length, value: parts.map((p) => p[0]).join(' · '), n: parts.length };
+}
+
+/**
  * Ryzyko łączne (od 17.12.2026 wagi 50/30/20, jak „Historical Summary Risk” z sugestii odcinka Cowena):
  * 50% ryzyko ceny (model w aplikacji), 30% ryzyko on-chain (pięć wskaźników; bez nich MVRV Z),
- * 20% nastroje (Fear & Greed). Brakujący składnik pomijamy i przeskalowujemy wagi, potrzeba co najmniej dwóch.
+ * 20% nastroje (F&amp;G, uwaga tłumu, dźwignia, zob. moodRisk). Brakujący składnik pomijamy
+ * i przeskalowujemy wagi, potrzeba co najmniej dwóch. `mood` jako liczba = sam Fear &amp; Greed.
  */
-export function summaryRisk(price?: number | null, mvrvZ?: number | null, fng?: number | null, chainRisk?: number | null): { total: number | null; parts: RiskPart[] } {
+export function summaryRisk(price?: number | null, mvrvZ?: number | null, mood?: number | MoodInput | null, chainRisk?: number | null): { total: number | null; parts: RiskPart[] } {
   const chain = chainRisk != null ? clamp01(chainRisk) : mvrvZ == null ? null : mvrvRisk(mvrvZ);
+  const md = moodRisk(typeof mood === 'number' ? { fng: mood } : mood ?? {});
   const parts: RiskPart[] = [
     { id: 'price', name: 'Ryzyko ceny · 50%', risk: price == null ? null : clamp01(price), value: price == null ? '—' : f(price), note: 'Położenie ceny w modelu ryzyka: czas, średnia i zmienność.' },
     { id: 'chain', name: chainRisk != null ? 'Ryzyko on-chain · 30%' : 'Ryzyko on-chain (MVRV Z) · 30%', risk: chain, value: chainRisk != null ? f(chainRisk) : mvrvZ == null ? '—' : f(mvrvZ), note: chainRisk != null ? 'MVRV Z, MVRV, NUPL, Puell i koszt STH przeliczone na 0–1.' : 'Jak daleko wycena odjechała od średniego kosztu monet.' },
-    { id: 'social', name: 'Ryzyko nastrojów (F&G) · 20%', risk: fng == null ? null : clamp01(fng / 100), value: fng == null ? '—' : String(Math.round(fng)), note: 'Strach = niskie ryzyko, chciwość = wysokie.' },
+    { id: 'social', name: 'Nastroje · 20%', risk: md.risk, value: md.value, note: 'Średnia: Fear & Greed, uwaga tłumu (Wikipedia, obrót) i napięcie dźwigni. Strach, apatia i mało lewara = niskie ryzyko.' },
   ];
   return { total: weightedSummary(parts[0].risk, parts[1].risk, parts[2].risk), parts };
 }
@@ -187,6 +231,43 @@ export interface WatchInput {
   capitAgo?: number | null;
   /** ryzyko społeczne 0–1 (Wikipedia + obrót) */
   social?: number | null;
+  /** epizody ceny pod ceną realizowaną: bieżący (dni) i poprzednie [rok startu, dni] */
+  belowRP?: { now: number | null; past: Array<[number, number]> } | null;
+}
+
+/**
+ * Okresy, w których dzienne zamknięcie było pod ceną realizowaną (sugestia #52).
+ * Przerwy do `gap` dni łączymy w jeden epizod; krótsze niż `min` dni pomijamy (szum).
+ */
+export function belowRealized(closes: Point[], realized: Point[], gap = 14, min = 7): { now: number | null; past: Array<[number, number]> } {
+  const eps: Array<[number, number]> = [];
+  let j = 0;
+  let cur: [number, number] | null = null;
+  for (const [t, p] of closes) {
+    while (j + 1 < realized.length && realized[j + 1][0] <= t) j++;
+    if (!realized.length || realized[j][0] > t || t - realized[j][0] > 5 * DAY) continue;
+    if (p < realized[j][1]) {
+      if (cur && t - cur[1] <= gap * DAY) cur[1] = t;
+      else { if (cur) eps.push(cur); cur = [t, t]; }
+    }
+  }
+  if (cur) eps.push(cur);
+  const lastT = closes.length ? closes[closes.length - 1][0] : 0;
+  const long = eps.filter(([a, b]) => (b - a) / DAY + 1 >= min);
+  const open = long.length && lastT - long[long.length - 1][1] <= 2 * DAY ? long[long.length - 1] : null;
+  const days = ([a, b]: [number, number]) => Math.round((b - a) / DAY) + 1;
+  return {
+    now: open ? days(open) : null,
+    past: long.filter((e) => e !== open).map((e) => [new Date(e[0]).getUTCFullYear(), days(e)] as [number, number]),
+  };
+}
+
+/** „pod realizowaną od N dni · wcześniej: 2015 120 d, 2018 130 d” (najdłuższe 3 epizody). */
+function rpTxt(b?: WatchInput['belowRP']): string {
+  if (!b) return '';
+  const past = [...b.past].sort((x, y) => y[1] - x[1]).slice(0, 3).sort((x, y) => x[0] - y[0]);
+  const p = past.length ? ` · wcześniej: ${past.map(([y, d]) => `${y} ${d} d`).join(', ')}` : '';
+  return (b.now != null ? ` · pod realizowaną od ${b.now} d` : '') + p;
 }
 
 const yes = (c: boolean | null | undefined): boolean | null => (c == null ? null : c);
@@ -201,7 +282,7 @@ export function bottomWatch(i: WatchInput): { items: CheckItem[]; confirm: Check
   const items: CheckItem[] = [
     { label: 'Ryzyko łączne poniżej 0,2', ok: i.summary == null ? null : i.summary < 0.2, detail: `teraz ${n2(i.summary)} · co ok. 4 lata reset poniżej 0,2` },
     { label: 'Ryzyko ceny poniżej 0,3', ok: i.priceRisk == null ? null : i.priceRisk < 0.3, detail: `teraz ${n2(i.priceRisk)}` },
-    { label: 'MVRV Z poniżej 0 (cena pod realizowaną)', ok: i.mvrvZ == null ? null : i.mvrvZ < 0, detail: `MVRV Z ${n2(i.mvrvZ)}${i.realized && i.price ? ` · cena realizowana ${Math.round(i.realized).toLocaleString('pl-PL')} USD` : ''}` },
+    { label: 'MVRV Z poniżej 0 (cena pod realizowaną)', ok: i.mvrvZ == null ? null : i.mvrvZ < 0, detail: `MVRV Z ${n2(i.mvrvZ)}${i.realized && i.price ? ` · cena realizowana ${Math.round(i.realized).toLocaleString('pl-PL')} USD` : ''}${rpTxt(i.belowRP)}` },
     { label: 'NUPL poniżej 0 (więcej monet na stracie)', ok: i.nupl == null ? null : i.nupl < 0, detail: `NUPL ${n2(i.nupl, 3)} · przybliżenie „podaż w stracie > w zysku”` },
     { label: 'Skrajny strach (F&G poniżej 25)', ok: i.fng == null ? null : i.fng < 25, detail: `F&G ${i.fng == null ? '—' : Math.round(i.fng)}` },
     { label: 'Apatia tłumu (ryzyko społeczne poniżej 0,10)', ok: i.social == null ? null : i.social < 0.1, detail: `teraz ${n2(i.social)} · Wikipedia i obrót, dna cykli wypadały przy niskiej uwadze` },

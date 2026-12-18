@@ -12,7 +12,7 @@
         {
           "id": "compass",
           "nazwa": "Przypływ i łódka",
-          "co_pokazuje": "Werdykt: ryzyko płynności (przypływ) i ryzyko łączne BTC (łódka) ze składnikami."
+          "co_pokazuje": "Werdykt: ryzyko płynności (przypływ: dolar, płynność netto, HY, 10Y, S&P a 200W) i ryzyko łączne BTC (łódka: cena 50%, on-chain 30%, nastroje 20% = F&G, uwaga tłumu, dźwignia)."
         },
         {
           "id": "memo",
@@ -48,7 +48,7 @@
         {
           "id": "watch",
           "nazwa": "Obserwacja dna i szczytu",
-          "co_pokazuje": "Lista warunków dna i szczytu (procedura Cowena, apatia i euforia tłumu, kapitulacje) z potwierdzeniem; pod listą zwinięte „Kapitulacje i dryf”."
+          "co_pokazuje": "Lista warunków dna i szczytu (procedura Cowena, apatia i euforia tłumu, kapitulacje, dni pod ceną realizowaną na tle 2015/2018/2022) z potwierdzeniem; pod listą zwinięte „Kapitulacje i dryf”."
         }
       ]
     },
@@ -110,7 +110,7 @@
         {
           "id": "sumhist",
           "nazwa": "Ryzyko łączne w czasie",
-          "co_pokazuje": "Historia ryzyka łącznego (cena 50%, on-chain 30%, F&G 20%)."
+          "co_pokazuje": "Historia ryzyka łącznego (cena 50%, on-chain 30%, nastroje 20%: F&G i uwaga tłumu)."
         },
         {
           "id": "riskhist",
@@ -141,7 +141,7 @@
         {
           "id": "fng",
           "nazwa": "Strach i chciwość w czasie",
-          "co_pokazuje": "Historia Fear & Greed na tle ceny."
+          "co_pokazuje": "Historia Fear & Greed na tle ceny, strefa ≤ 10 (okno okazji) i co BTC robił 180 dni po niej."
         },
         {
           "id": "interest",
@@ -284,8 +284,8 @@
         },
         {
           "id": "gold",
-          "nazwa": "Siła względem złota",
-          "co_pokazuje": "BTC, Nasdaq i S&P 500 w uncjach złota."
+          "nazwa": "Siła względem złota i akcji",
+          "co_pokazuje": "BTC, Nasdaq i S&P 500 w uncjach złota; przełącznik „W akcjach”: BTC/S&P 500, BTC/Nasdaq, złoto/S&P 500."
         },
         {
           "id": "commodities",
@@ -295,7 +295,7 @@
         {
           "id": "bottomorder",
           "nazwa": "Kolejność dołków",
-          "co_pokazuje": "Kolejność dołków: złoto → akcje → BTC."
+          "co_pokazuje": "Kolejność dołków: złoto → akcje → BTC; S&P 500 a 50-dniowa SMA (kapitulacja akcji poniżej −10%)."
         }
       ]
     },

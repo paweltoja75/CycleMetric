@@ -88,16 +88,27 @@ export function weightedSummary(price: number | null, chain: number | null, soci
   return ok.reduce((a, [v, ww]) => a + v * ww, 0) / ws;
 }
 
-/** Historia ryzyka łącznego: dzień po dniu z serii ceny (0–1), on-chain (0–1) i nastrojów (F&G 0–100). */
-export function summaryHistory(price: Point[], chain: Point[], fng: Point[], w: SumWeights = SUM_WEIGHTS): Point[] {
+/**
+ * Historia ryzyka łącznego: dzień po dniu z serii ceny (0–1), on-chain (0–1) i nastrojów.
+ * Nastroje = średnia z F&G (0–100) i, gdy jest, miesięcznego ryzyka społecznego (0–1, `social`).
+ * Dla bieżącego, niepełnego miesiąca bierzemy ostatni pełny miesiąc.
+ */
+export function summaryHistory(price: Point[], chain: Point[], fng: Point[], w: SumWeights = SUM_WEIGHTS, social: Point[] = []): Point[] {
   const day = (t: number) => Math.floor(t / DAY);
+  const mon = (t: number) => { const d = new Date(t); return d.getUTCFullYear() * 12 + d.getUTCMonth(); };
   const cm = new Map(chain.map(([t, v]) => [day(t), v]));
   const fm = new Map(fng.map(([t, v]) => [day(t), v / 100]));
+  const sm = new Map(social.map(([t, v]) => [mon(t), v]));
+  const lastSoc = social.length ? mon(social[social.length - 1][0]) : -1;
   const start = Math.min(chain[0]?.[0] ?? Infinity, fng[0]?.[0] ?? Infinity);
   const out: Point[] = [];
   for (const [t, v] of price) {
     if (t < start) continue;
-    const s = weightedSummary(v, cm.get(day(t)) ?? null, fm.get(day(t)) ?? null, w);
+    const f = fm.get(day(t)) ?? null;
+    const m = mon(t);
+    const so = sm.get(m) ?? (m === lastSoc + 1 ? sm.get(lastSoc) ?? null : null);
+    const mood = f != null && so != null ? (f + so) / 2 : f ?? so;
+    const s = weightedSummary(v, cm.get(day(t)) ?? null, mood, w);
     if (s != null) out.push([t, s]);
   }
   return out;

@@ -40,11 +40,19 @@ interface Row {
   series: Point[];
 }
 
+/** W czym mierzymy: w złocie (domyślnie) albo w akcjach (BTC/S&P 500, BTC/Nasdaq, sugestia z odcinka #58/#64). */
+let base: 'gold' | 'stocks' = 'gold';
+
 function rows(): Row[] {
   const D = getData();
   const btc = D.closes;
   const spx = D.macro?.SP500?.pts ?? [];
   const ndx = D.macro?.NASDAQCOM?.pts ?? [];
+  if (base === 'stocks') return [
+    { id: 'btcspx', name: 'BTC / S&P 500', color: '#f59e0b', unit: '×', dec: 2, series: ratioSeries(btc, spx, 4) },
+    { id: 'btcndx', name: 'BTC / Nasdaq', color: '#38bdf8', unit: '×', dec: 2, series: ratioSeries(btc, ndx, 4) },
+    { id: 'xauspx', name: 'Złoto / S&P 500', color: '#facc15', unit: '×', dec: 3, series: ratioSeries(gold, spx, 4) },
+  ];
   return [
     { id: 'btc', name: 'BTC / złoto', color: '#f59e0b', unit: 'oz', dec: 2, series: ratioSeries(btc, gold, 2) },
     { id: 'ndx', name: 'Nasdaq / złoto', color: '#38bdf8', unit: 'oz', dec: 2, series: ratioSeries(ndx, gold, 3) },
@@ -61,11 +69,12 @@ function norm(s: Point[], from: number): Point[] {
 }
 
 export function mountGold(el: HTMLElement): void {
-  el.innerHTML = `<div class="card"><div class="row"><h2>Siła względem złota</h2><span class="chip" data-g-src>PAXG · FRED</span></div>
-  <div class="pills" style="padding:6px 0 4px">${[[90, '90 dni'], [365, '1 rok'], [730, '2 lata']].map(([d, l], i) => `<button data-gw="${d}" class="${i === 1 ? 'on' : ''}">${l}</button>`).join('')}</div>
+  el.innerHTML = `<div class="card"><div class="row"><h2>Siła względem złota i akcji</h2><span class="chip" data-g-src>PAXG · FRED</span></div>
+  <div class="pills" style="padding:6px 0 0">${[['gold', 'W złocie'], ['stocks', 'W akcjach']].map(([k, l]) => `<button data-gb="${k}" class="${k === base ? 'on' : ''}">${l}</button>`).join('')}</div>
+  <div class="pills" style="padding:4px 0 4px">${[[90, '90 dni'], [365, '1 rok'], [730, '2 lata']].map(([d, l], i) => `<button data-gw="${d}" class="${i === 1 ? 'on' : ''}">${l}</button>`).join('')}</div>
   <div data-g-list></div>
-  <details style="margin-top:8px"><summary class="sm">Jak czytać</summary><p class="sm">Dzielimy cenę przez cenę uncji złota. Wynik pokazuje, ile uncji kosztuje 1 BTC albo jednostka indeksu. Gdy wszystkie trzy paski są czerwone, wygrywa samo złoto (ucieczka do bezpieczeństwa). Gdy BTC rośnie szybciej niż Nasdaq, kapitał woli ryzyko krypto. Rekordy S&amp;P 500 w dolarach przy spadającym S&amp;P/złoto to „ukryta bessa” realna. Złoto z tokenu PAXG (1 token = 1 uncja), dane od 09.2019, w weekend akcje biorą ostatnie zamknięcie z piątku.</p></details></div>
-  <div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Porównanie w złocie</h2><span class="chip">start = 100</span></div>
+  <details style="margin-top:8px"><summary class="sm">Jak czytać</summary><p class="sm">Dzielimy cenę przez cenę uncji złota. Wynik pokazuje, ile uncji kosztuje 1 BTC albo jednostka indeksu. Gdy wszystkie trzy paski są czerwone, wygrywa samo złoto (ucieczka do bezpieczeństwa). Gdy BTC rośnie szybciej niż Nasdaq, kapitał woli ryzyko krypto. Rekordy S&amp;P 500 w dolarach przy spadającym S&amp;P/złoto to „ukryta bessa” realna. „W akcjach”: cena BTC podzielona przez S&amp;P 500 albo Nasdaq. Rosnąca linia = BTC wygrywa z giełdą, spadająca = akcje są silniejsze (Cowen: w bessie BTC zwykle traci do akcji, zanim znajdzie dno). Złoto z tokenu PAXG (1 token = 1 uncja), dane od 09.2019, w weekend akcje biorą ostatnie zamknięcie z piątku.</p></details></div>
+  <div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2 data-g-ct>${base === 'stocks' ? 'Porównanie w akcjach' : 'Porównanie w złocie'}</h2><span class="chip">start = 100</span></div>
   <div data-g-ch style="padding:0 4px"></div><div class="sm" data-g-ro style="padding:4px 12px"></div></div>`;
   let win = 365;
   let viewFor = 0;
@@ -108,6 +117,16 @@ export function mountGold(el: HTMLElement): void {
     const age = Math.round((Date.now() - goldAt) / 60000);
     el.querySelector<HTMLElement>('[data-g-src]')!.textContent = `złoto: ${age < 2 ? 'na żywo' : `${age} min temu`}`;
   };
+  el.querySelectorAll<HTMLElement>('[data-gb]').forEach(
+    (b) =>
+      (b.onclick = () => {
+        base = b.dataset.gb === 'stocks' ? 'stocks' : 'gold';
+        el.querySelectorAll('[data-gb]').forEach((x) => x.classList.toggle('on', x === b));
+        el.querySelector<HTMLElement>('[data-g-ct]')!.textContent = base === 'stocks' ? 'Porównanie w akcjach' : 'Porównanie w złocie';
+        viewFor = 0;
+        draw();
+      }),
+  );
   el.querySelectorAll<HTMLElement>('[data-gw]').forEach(
     (b) =>
       (b.onclick = () => {
