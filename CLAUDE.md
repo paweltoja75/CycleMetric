@@ -32,4 +32,6 @@ znajdzie zakładkę, podzakładkę i pozycję przełącznika. Stare adresy (`rk`
 ## Inne stałe zasady
 
 - Odpowiadaj Saz po polsku, krótko. Nowy tekst w UI potrzebuje wiersza EN w `src/i18n/dict.txt`.
-- Tylko darmowe źródła danych. Bot handlowy żyje w osobnym repo i nie wchodzi do aplikacji.
+- Tylko darmowe źródła danych. Bot handlowy żyje w osobnym repo; jego kod nie wchodzi do aplikacji.
+  Aplikacja ma tylko podgląd jego publicznych wyników (Raporty → Trening i bot, `src/core/botData.ts`).
+  Bot korzysta z danych aplikacji, ale niczego w niej nie zmienia ani nie sugeruje (Saz, 18.12.2026).

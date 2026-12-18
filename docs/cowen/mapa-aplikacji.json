@@ -392,7 +392,7 @@
       ]
     },
     {
-      "sciezka": "Raporty → Trening → Trening",
+      "sciezka": "Raporty → Trening i bot → Trening i bot",
       "przelacznik": "rp-train",
       "karty": [
         {
@@ -404,6 +404,11 @@
           "id": "replay",
           "nazwa": "Market Replay",
           "co_pokazuje": "Odtwarzanie historii rynku."
+        },
+        {
+          "id": "bot",
+          "nazwa": "Bot CycleMetric (podgląd)",
+          "co_pokazuje": "Tylko do oglądania: wykres BTC z kropkami decyzji bota (kupno, dopłata, sprzedaż z zyskiem lub stratą, czekanie), wartość i wpłaty, turniej strategii, historia od 2019, kontrole zasad. Bot żyje w osobnym repo, korzysta z danych aplikacji i niczego w niej nie zmienia ani nie sugeruje. Tu nie trafiają sugestie z odcinków."
         }
       ]
     },

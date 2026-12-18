@@ -12,6 +12,7 @@ import { mountWaves, phaseText } from './cycles/wavesView';
 import { mountToday, mountNextEvent } from './start/todayView';
 import { mountReplay } from './start/replayView';
 import { mountReplayGame } from './start/replayGame';
+import { mountBot } from './bot/botView';
 import { mountEtf, mountOnchain } from './risk/onchainView';
 import { mountBackup } from './settings/backupView';
 import { mountGold } from './macro/goldView';
@@ -75,6 +76,7 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   'next-event': mountNextEvent,
   replay: mountReplay,
   replaygame: mountReplayGame,
+  bot: mountBot,
   onchain: mountOnchain,
   etf: mountEtf,
   backup: mountBackup,
