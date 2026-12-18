@@ -11,7 +11,16 @@ let fedKind: FedKind = 'cut';
 const YEARS_KEY = 'cm_cy_years';
 // paleta dla wielu lat (kolejne lata dostają kolejne kolory)
 const YCOL = ['#64748b', '#f472b6', '#22d3ee', '#a3e635', '#fb923c', '#a78bfa', '#38bdf8', '#facc15', '#f87171', '#34d399', '#e879f9', '#94a3b8', '#fbbf24', '#60a5fa', '#4ade80', '#f97316', '#c084fc', '#2dd4bf'];
-const ycol = (y: number) => YCOL[(y - 2011) % YCOL.length];
+const ycol = (y: number) => YCOL[(((y - 2011) % YCOL.length) + YCOL.length) % YCOL.length];
+
+/** Aktywo w trybie „Rok do roku” (sugestie #57, #61): BTC albo indeksy z FRED. */
+type YAsset = 'btc' | 'spx' | 'ndx';
+let yAsset: YAsset = 'btc';
+const YASSETS: Array<[YAsset, string]> = [['btc', 'BTC'], ['spx', 'S&P 500'], ['ndx', 'Nasdaq']];
+const ySeries = () => (yAsset === 'btc' ? getData().closes : getData().macro?.[yAsset === 'spx' ? 'SP500' : 'NASDAQCOM']?.pts ?? []);
+/** Rok w cyklu prezydenckim USA: 1 po wyborach, 2 midterm, 3 przedwyborczy, 4 wyborczy. */
+export const presYear = (y: number): number => ((((y - 2021) % 4) + 4) % 4) + 1;
+const PRESETS: Array<[number, string]> = [[2, 'Midterm'], [3, 'Przedwyborcze'], [4, 'Wyborcze'], [1, 'Po wyborach']];
 function selYears(all: number[]): number[] {
   try {
     const raw = localStorage.getItem(YEARS_KEY);
@@ -50,7 +59,7 @@ const dayLabel = (d: number) => {
 const pctM = (m: number) => sgn((m - 1) * 100, Math.abs(m - 1) >= 1 ? 0 : 1, '%');
 
 function buildYears(): { lines: LineSeries[]; today: number; all: number[]; html: string } {
-  const ys = yearSeries(getData().closes);
+  const ys = yearSeries(ySeries());
   const all = ys.map((y) => y.year);
   const sel = selYears(all);
   const cur = new Date().getUTCFullYear();
@@ -87,7 +96,7 @@ function buildYears(): { lines: LineSeries[]; today: number; all: number[]; html
     })
     .join('');
   const html = `<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px" class="ctab"><thead><tr class="sm"><th align="left">Rok</th><th align="left">Cały rok</th><th align="left">Maks. / min.</th><th align="left">Do ${dayLabel(today)}*</th></tr></thead><tbody>${rows}</tbody></table>
-  <p class="sm">* zmiana od 1 stycznia do tego samego dnia roku co dziś. Rok 2011 zaczyna się w sierpniu (początek historii Bitstamp).</p>
+  <p class="sm">* zmiana od 1 stycznia do tego samego dnia roku co dziś. ${yAsset === 'btc' ? 'Rok 2011 zaczyna się w sierpniu (początek historii Bitstamp).' : yAsset === 'spx' ? 'S&amp;P 500 z FRED: darmowa licencja daje tylko ostatnie 10 lat.' : 'Nasdaq Composite z FRED od 1985 r.'}</p>
   <p class="sm">Biała linia to średnia z zaznaczonych, zamkniętych lat (bez bieżącego roku, żeby było z czym go porównać). Liczymy ją na skali logarytmicznej, czyli rok +100% i rok −50% dają razem zero. Przerywany pas to średnia ± jedno odchylenie standardowe: w nim mieściła się mniej więcej co druga ścieżka. Potrzeba co najmniej dwóch zamkniętych lat.</p>`;
   return { lines, today, all, html };
 }
@@ -153,7 +162,16 @@ export function mountCycles(el: HTMLElement): void {
       yBox.innerHTML =
         y.all.map((yr) => `<button class="chip" data-yr="${yr}" style="min-height:34px;${sel.includes(yr) ? `border-color:${ycol(yr)};color:${ycol(yr)};font-weight:700` : 'opacity:.55'}">${yr}</button>`).join('') +
         `<button class="chip" data-yr="all" style="min-height:34px">Wszystkie</button><button class="chip" data-yr="none" style="min-height:34px">Wyczyść</button>` +
+        `<div class="pills" style="width:100%;padding:2px 0">${YASSETS.map(([k, l]) => `<button data-yas="${k}" class="${k === yAsset ? 'on' : ''}">${l}</button>`).join('')}</div>` +
+        `<div class="pills" style="width:100%;padding:2px 0"><span class="sm" style="align-self:center;flex:none">Cykl prezydencki:</span>${PRESETS.map(([k, l]) => `<button data-ypre="${k}">${l}</button>`).join('')}</div>` +
         `<div class="pills" style="width:100%;padding:2px 0"><span class="sm" style="align-self:center;flex:none">Średnia:</span>${([['off', 'brak'], ['avg', 'linia'], ['band', 'linia + pas']] as const).map(([k, l]) => `<button data-cyavg="${k}" class="${avgMode() === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+      yBox.querySelectorAll<HTMLButtonElement>('[data-yas]').forEach((bt) => {
+        bt.onclick = () => { yAsset = bt.dataset.yas as YAsset; refresh(false); };
+      });
+      yBox.querySelectorAll<HTMLButtonElement>('[data-ypre]').forEach((bt) => {
+        // lata tego samego roku kadencji co wybrany + bieżący rok, żeby porównać go ze średnią
+        bt.onclick = () => { const k = Number(bt.dataset.ypre); const cur = new Date().getUTCFullYear(); saveYears(y.all.filter((v) => presYear(v) === k || v === cur)); refresh(); };
+      });
       yBox.querySelectorAll<HTMLButtonElement>('[data-cyavg]').forEach((bt) => {
         bt.onclick = () => { localStorage.setItem(AVG_KEY, bt.dataset.cyavg!); refresh(); };
       });

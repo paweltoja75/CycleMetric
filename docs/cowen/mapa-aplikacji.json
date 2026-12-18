@@ -59,7 +59,7 @@
         {
           "id": "academy",
           "nazwa": "Akademia",
-          "co_pokazuje": "Lekcje w 5 poziomach (cena, ryzyko, on-chain, makro, scenariusze) z quizami."
+          "co_pokazuje": "Poziom 0 dla początkujących (Bitcoin od zera) i 5 poziomów metody Cowena z quizami."
         },
         {
           "id": "know",
@@ -223,7 +223,7 @@
         {
           "id": "altseason",
           "nazwa": "Sezon altów",
-          "co_pokazuje": "Indeks sezonu altcoinów i dominacja."
+          "co_pokazuje": "Indeks sezonu altcoinów i wieloletnie wsparcia ETH (dołki z 2 i 4 lat, 200W SMA)."
         },
         {
           "id": "altrisk",
@@ -254,7 +254,7 @@
         {
           "id": "stress",
           "nazwa": "Stres finansowy i recesja",
-          "co_pokazuje": "Indeksy stresu finansowego i sygnały recesji."
+          "co_pokazuje": "Indeksy stresu, spready, Sahm, krzywa, kredyt, nastroje, odsetki od długu USA / podatki i wzrost długu federalnego."
         }
       ]
     },
@@ -269,7 +269,7 @@
         {
           "id": "business",
           "nazwa": "Zegar koniunktury USA",
-          "co_pokazuje": "Reguła Sahm, wnioski o zasiłek, krzywa 10Y–2Y, faza koniunktury."
+          "co_pokazuje": "Reguła Sahm, wnioski o zasiłek, krzywa 10Y–2Y, rozpoczęte budowy (cykl nieruchomości), faza koniunktury."
         }
       ]
     },
@@ -285,7 +285,7 @@
         {
           "id": "gold",
           "nazwa": "Siła względem złota i akcji",
-          "co_pokazuje": "BTC, Nasdaq i S&P 500 w uncjach złota; przełącznik „W akcjach”: BTC/S&P 500, BTC/Nasdaq, złoto/S&P 500."
+          "co_pokazuje": "BTC, Nasdaq i S&P 500 w uncjach złota; przełączniki „W akcjach” (BTC/S&P 500, BTC/Nasdaq) i „Po inflacji” (ceny realne wg CPI)."
         },
         {
           "id": "commodities",
@@ -295,7 +295,7 @@
         {
           "id": "bottomorder",
           "nazwa": "Kolejność dołków",
-          "co_pokazuje": "Kolejność dołków: złoto → akcje → BTC; S&P 500 a 50-dniowa SMA (kapitulacja akcji poniżej −10%)."
+          "co_pokazuje": "Kolejność dołków: złoto → akcje → BTC; S&P 500 a 50-dniowa SMA (kapitulacja akcji) i uproszczona teoria Dowa."
         }
       ]
     },
@@ -321,7 +321,7 @@
         {
           "id": "cycles",
           "nazwa": "Porównywarka cykli BTC",
-          "co_pokazuje": "Nałożone cykle BTC od dołka, szczytu albo od początku cyklu Fed (pierwsza obniżka/podwyżka)."
+          "co_pokazuje": "Nałożone cykle BTC od dołka, szczytu, cyklu Fed albo rok do roku (BTC, S&P 500, Nasdaq) z wyborem lat cyklu prezydenckiego: midterm, przedwyborcze, wyborcze, po wyborach."
         },
         {
           "id": "drawdown",
