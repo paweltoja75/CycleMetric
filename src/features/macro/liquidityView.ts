@@ -1,5 +1,5 @@
 import { getData, subscribe } from '../../core/store';
-import { netLiquidity } from '../../math/liquidity';
+import { netLiquidity, tgaBn } from '../../math/liquidity';
 import { changeOver, yoy, type Point } from '../../math/stats';
 import { MultiChart, compactNum, type LineSeries } from '../../ui/chart/multiChart';
 import { bnUsd, dateUtc, esc, freshChip, fx, sgn } from '../ui';
@@ -67,7 +67,7 @@ function summaryHtml(): string {
   <div class="sm">4 tyg.: <b>${ch(28) == null ? '—' : sgn(ch(28)!, 0, ' mld')}</b> · 13 tyg.: <b>${trend == null ? '—' : sgn(trend, 0, ' mld')}</b> · 52 tyg.: <b>${ch(364) == null ? '—' : sgn(ch(364)!, 0, ' mld')}</b></div>
   <div class="sm" style="margin-top:4px">Trend kwartalny: <b>${tTxt}</b> · odczyt ${d(n)}</div>
   ${rowHtml('Bilans Fed (WALCL)', w ? bnUsd(w[1] / 1000) : '—', 'aktywa Fed · ' + d(w) + ' · 4 tyg. ' + (changeOver(pts('WALCL'), 28) == null ? '—' : sgn(changeOver(pts('WALCL'), 28)! / 1000, 0, ' mld')))}
-  ${rowHtml('− Konto Skarbu (TGA)', g ? bnUsd(g[1]) : '—', 'gotówka rządu w Fed, wzrost zabiera płynność · ' + d(g))}
+  ${rowHtml('− Konto Skarbu (TGA)', g ? bnUsd(tgaBn(g[1])) : '—', 'gotówka rządu w Fed, wzrost zabiera płynność · ' + d(g))}
   ${rowHtml('− Reverse repo (ON RRP)', r ? bnUsd(r[1]) : '—', 'nadwyżka gotówki parkowana w Fed · ' + d(r))}
   <p class="sm">Płynność netto = bilans Fed − TGA − reverse repo. To przybliżenie płynności w systemie USA. Związek z BTC jest luźny i z opóźnieniem, nie działa liniowo.</p></div>
   <div class="card"><div class="row"><h2>Składowe makro</h2><span class="chip">FRED</span></div>

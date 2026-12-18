@@ -40,3 +40,14 @@ describe('sugestie z 18.12', () => {
     expect(buildAlerts({ social: 0.3, capitAgo: 10 }).length).toBe(0);
   });
 });
+
+import { netLiquidity } from '../src/math/liquidity';
+describe('płynność netto', () => {
+  it('TGA w mln i w mld daje ten sam wynik', () => {
+    const t = Date.UTC(2026, 11, 16);
+    const a = netLiquidity([[t, 6_750_000]], [[t, 849_000]], [[t, 5]]);
+    const b = netLiquidity([[t, 6_750_000]], [[t, 849]], [[t, 5]]);
+    expect(a[0][1]).toBeCloseTo(5896, 3);
+    expect(b[0][1]).toBeCloseTo(a[0][1], 3);
+  });
+});
