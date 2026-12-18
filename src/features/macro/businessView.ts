@@ -40,6 +40,16 @@ function clockSvg(trail: ClockPoint[]): string {
 const row = (name: string, val: string, sub: string, nav?: Record<string, unknown>): string =>
   `<${nav ? 'button ' + navAttr(nav) : 'div'} class="row" style="width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--d);color:inherit;min-height:52px;padding:8px 0"><span>${esc(name)}<br><span class="sm">${sub}</span></span><b style="text-align:right">${val}</b></${nav ? 'button' : 'div'}>`;
 
+/** Rozpoczęte budowy (HOUST, tys. rocznie): teraz, zmiana r/r i odległość od szczytu z 6 lat. Sugestie #34, #38, #46. */
+export function housingSignal(h: Point[]): { now: number; yoy: number; fromPeak: number; peakYear: number } | null {
+  if (h.length < 80) return null;
+  const last = h[h.length - 1];
+  const prev = h[h.length - 13];
+  const win = h.filter(([t]) => t >= last[0] - 6 * 365 * 86_400_000);
+  const peak = win.reduce((m, p) => (p[1] > m[1] ? p : m), win[0]);
+  return { now: last[1], yoy: (last[1] / prev[1] - 1) * 100, fromPeak: (last[1] / peak[1] - 1) * 100, peakYear: new Date(peak[0]).getUTCFullYear() };
+}
+
 export function mountBusinessClock(el: HTMLElement): void {
   live(el, () => {
     const M = getData().macro ?? {};
@@ -64,6 +74,7 @@ export function mountBusinessClock(el: HTMLElement): void {
     ${row('Reguła Sahm', sh == null ? '—' : fx(sh, 2) + ' pp', 'Próg 0,50 pp. Od 1970 r. przekroczenie prawie zawsze oznaczało recesję. W 2024 r. dała pierwszy fałszywy alarm.', { page: 'analiza', an: 'macro', mc: 1 })}
     ${row('Wnioski o zasiłek (4 tyg.)', cl ? Math.round(cl.avg4 / 1000) + ' tys.' : '—', cl ? `${sgn(cl.vsLow, 0, '%')} nad dołkiem z roku, trend ${cl.trend === 'up' ? 'rosnący' : cl.trend === 'down' ? 'malejący' : 'płaski'}. Ostrzeżenie powyżej +20%.` : 'brak danych')}
     ${row('Krzywa 10Y–2Y', cs ? sgn(cs.now, 2, ' pp') : '—', cs ? (cs.phase === 'inverted' ? 'Odwrócona. Klasyczny sygnał wyprzedzający.' : cs.phase === 'steepening' ? `Wróciła nad zero po odwróceniu (ostatnio pod kreską ${dateUtc(cs.lastInverted!)}). Recesje zwykle zaczynały się w tej fazie.` : 'Normalna, bez niedawnego odwrócenia.') + ` Dni odwrócenia w 2 latach: ${cs.invertedDays}.` : 'brak danych', { page: 'analiza', an: 'macro', mc: 2 })}
+    ${(() => { const h = housingSignal(M.HOUST?.pts ?? []); return h ? row('Rozpoczęte budowy (cykl nieruchomości)', `${Math.round(h.now)} tys.`, `r/r ${sgn(h.yoy, 0, '%')}, ${sgn(h.fromPeak, 0, '%')} od szczytu z ${h.peakYear}. Spadek o ponad 20% od szczytu poprzedzał recesje 2001, 2008 i 2020. ${h.fromPeak <= -20 ? '<b>Teraz ponad 20% pod szczytem.</b>' : ''}`, { page: 'analiza', feat: 'waves' }) : ''; })()}
     <details><summary class="sm">Skąd ten zegar</summary><p class="sm">To uproszczony „zegar inwestycyjny”: cztery fazy z kierunku wzrostu i inflacji. Wzrost liczymy z rynku pracy, bo publikuje się najczęściej (co tydzień i co miesiąc), a PKB jest kwartalny i późny. Reguła Sahm to metoda ekonomistki Claudii Sahm. To opis stanu, nie prognoza.</p></details></div>`;
   });
 }
@@ -77,6 +88,23 @@ export function sma50Stretch(s: Point[]): number | null {
   const w = s.slice(-50);
   const m = w.reduce((a, p) => a + p[1], 0) / 50;
   return s[s.length - 1][1] / m - 1;
+}
+
+/**
+ * Uproszczona teoria Dowa (sugestia #36): sygnał spadkowy, gdy oba indeksy Dow Jones (przemysł i transport)
+ * zamknęły się poniżej najniższego zamknięcia z poprzednich 3 miesięcy; wzrostowy, gdy oba nad najwyższym.
+ * Jeden indeks bez drugiego = brak potwierdzenia.
+ */
+export function dowSignal(a: Point[], b: Point[]): { state: 'bear' | 'bull' | 'none'; a: number; b: number } | null {
+  const pos = (s: Point[]): number | null => {
+    if (s.length < 70) return null;
+    const ref = s.slice(-68, -5).map((p) => p[1]);
+    const lo = Math.min(...ref), hi = Math.max(...ref), x = s[s.length - 1][1];
+    return x < lo ? -1 : x > hi ? 1 : 0;
+  };
+  const pa = pos(a), pb = pos(b);
+  if (pa == null || pb == null) return null;
+  return { state: pa === -1 && pb === -1 ? 'bear' : pa === 1 && pb === 1 ? 'bull' : 'none', a: pa, b: pb };
 }
 
 export function mountBottomOrder(el: HTMLElement): void {
@@ -94,6 +122,7 @@ export function mountBottomOrder(el: HTMLElement): void {
     <p class="sm" style="margin:4px 0 8px">W bessach 2018 i 2022 płynność wracała najpierw do złota, potem do akcji, a na końcu do BTC. To obserwacja z kilku cykli, nie prawo.</p>
     ${turns.map(([n, t]) => row(n, t ? (t.turned ? '<span class="chip ok" style="white-space:nowrap">odbiło</span>' : '<span class="chip wa" style="white-space:nowrap">czeka</span>') : '—', t ? `Dołek 2 lat ${dateUtc(t.low[0])} (${t.daysSinceLow} dni temu), cena ${sgn(t.offLow, 0, '%')} nad nim, ${sgn(t.fromHigh, 0, '%')} od szczytu.` : 'brak danych')).join('')}
     ${(() => { const x = spx.length > 60 ? sma50Stretch(spx) : null; return x == null ? '' : row('S&P 500 a 50-dniowa SMA', `<span class="chip ${x <= -0.1 ? 'ok' : ''}" style="white-space:nowrap">${sgn(x * 100, 1, '%')}</span>`, x <= -0.1 ? 'Ponad 10% pod 50-dniową średnią: kapitulacja na akcjach. Takie wyciągnięcie zwykle było blisko lokalnego dna.' : 'Kapitulacja akcji zaczyna się dopiero ponad 10% pod 50-dniową średnią (sygnał z odcinka ITC 2026).'); })()}
+    ${(() => { const M = D.macro ?? {}; const d = dowSignal(M.DJIA?.pts ?? [], M.DJTA?.pts ?? []); if (!d) return ''; const w = (v: number) => (v < 0 ? 'pod dołkiem 3 mies.' : v > 0 ? 'nad szczytem 3 mies.' : 'w zakresie'); return row('Teoria Dowa (Dow przemysł i transport)', `<span class="chip ${d.state === 'bear' ? 'er' : d.state === 'bull' ? 'ok' : ''}" style="white-space:nowrap">${d.state === 'bear' ? 'sygnał spadkowy' : d.state === 'bull' ? 'sygnał wzrostowy' : 'brak sygnału'}</span>`, `Przemysł: ${w(d.a)}, transport: ${w(d.b)}. Sygnał liczy się tylko, gdy oba indeksy potwierdzają się nawzajem. Uproszczona wersja klasycznej reguły.`); })()}
     <div class="sm" style="margin-top:8px">${have.length === 3 ? `Kolejność dołków teraz: <b>${order.map(esc).join(' → ')}</b>. ` : ''}<b>${esc(verdict)}</b></div>
     <p class="sm">„Odbiło” = dołek z 2 lat jest starszy niż 60 dni i cena jest ponad 15% wyżej (albo aktywo rośnie przez całe 2 lata). „Czeka” = brak takiego potwierdzenia.</p></div>`;
   };

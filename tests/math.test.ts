@@ -104,3 +104,24 @@ describe('fale cykli', () => {
     expect(c.lows.every(([t]) => t > 2026.9)).toBe(true);
   });
 });
+
+import { BENNER, GROUPS, inGroup, phase, WAVES as W2 } from '../src/math/cycleWaves';
+describe('cykle pogrupowane i Benner', () => {
+  it('Benner A/B/C zgodne z tablicą Bennera', () => {
+    expect(BENNER.A.filter((y) => y >= 1927 && y <= 2053)).toEqual([1927, 1945, 1965, 1981, 1999, 2019, 2035, 2053]);
+    expect(BENNER.B.filter((y) => y >= 1926 && y <= 2034)).toEqual([1926, 1935, 1945, 1953, 1962, 1972, 1980, 1989, 1999, 2007, 2016, 2026, 2034]);
+    expect(BENNER.C.filter((y) => y >= 1924 && y <= 2032)).toEqual([1924, 1931, 1942, 1951, 1958, 1969, 1978, 1985, 1996, 2005, 2012, 2023, 2032]);
+  });
+  it('każda fala przeplata szczyty i dołki, każda grupa ma cykle', () => {
+    for (const w of W2) for (let i = 1; i < w.turns.length; i++) {
+      expect(w.turns[i][0]).toBeGreaterThan(w.turns[i - 1][0]);
+      expect(w.turns[i][1]).toBe(-w.turns[i - 1][1]);
+    }
+    for (const [g] of GROUPS) expect(inGroup(g).length).toBeGreaterThan(0);
+  });
+  it('faza: prezydencki ma dołek w październiku roku midterm', () => {
+    const p = W2.find((w) => w.id === 'pres')!;
+    expect(phase(p, 2026.5).next).toEqual([2026.8, -1]);
+    expect(phase(p, 2026.9).dir).toBe(1);
+  });
+});
