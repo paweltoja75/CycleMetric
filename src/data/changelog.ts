@@ -6,6 +6,14 @@ export interface Release { date: string; title: string; items: string[] }
 
 export const CHANGELOG: Release[] = [
   {
+    date: '18.12.2026',
+    title: 'Ryzyko on-chain: wykres znów rysuje historię',
+    items: [
+      'Analiza → Ryzyko on-chain: wykres pokazywał tylko przerywane linie i rok 1970, bo po pobraniu danych zostawał na pustym zakresie. Teraz rysuje historię ryzyka i cenę BTC (poprawka działa też w innych wykresach tego typu).',
+      'Ta sama poprawka naprawia wykres „Ryzyko łączne w czasie”. Oba wykresy mają pod spodem legendę: co znaczą kolorowe kropki, szara linia ceny i przerywane progi.',
+    ],
+  },
+  {
     date: '17.12.2026',
     title: 'Porządki: mniej ekranów, wszystko w jednym miejscu',
     items: [
@@ -44,6 +52,16 @@ export const CHANGELOG: Release[] = [
       'Chart Lab → „▶ Replay”: stuknij świecę i odtwarzaj wykres świeca po świecy, z ukrytą przyszłością, prędkością 1–10× i ćwiczebną pozycją long/short.',
       'Ryzyko → Opcje: zmienność opcji DVOL z Deribit na tle zmienności zrealizowanej oraz najbliższe wygasania opcji (otwarte pozycje, put/call, max pain).',
       'Ryzyko → Altcoiny: indeks sezonu altów (50 największych altów względem BTC w 90 dni) i panel ryzyka monet z siłą względem BTC i znakiem 🩸 „krwawi”.',
+    ],
+  },
+  {
+    date: '17.12.2026',
+    title: 'Kula Śnieżna: zakupy wpisujesz w jednym miejscu',
+    items: [
+      'Kula Śnieżna → Edytuj aktywa i cel: dodajesz zakup lub sprzedaż (co, kiedy, ile, po ile). Po wyborze dnia cena ustawia się sama z historii, a jeśli pamiętasz swoją, wpisujesz ją. Wpis trafia do rejestru, a ilość i średnia cena w Kuli liczą się same.',
+      'Lista „Twoje zakupy”: każdy zakup osobno z wynikiem na dziś, plus pasek, jaka część portfela jest w zysku, a jaka pod kreską. Pomaga przy wychodzeniu z rynku.',
+      'Start → Kula Śnieżna: wykres wartości całego portfela w czasie i wpłaconego kapitału, ze średnią 30/90/200 dni i pasem średniej wartości. Przybliżanie dwoma palcami, przełącznik LOG.',
+      'Rejestr zakupów w Więcej tylko pokazuje historię. Usunięcie wpisu cofa go też w Kuli, a import z Binance od razu dolicza się do aktywów.',
     ],
   },
   {

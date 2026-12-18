@@ -1,3 +1,4 @@
+import { buildFed, type FedKind } from './fedCycleView';
 import { getData, subscribe } from '../../core/store';
 import { DAY, anchorOf, cycleSeries, detectCycles, lastCompletedStats, type Anchor, type Cycle } from '../../math/cycleStats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
@@ -5,7 +6,8 @@ import { dateUtc, fx, sgn } from '../ui';
 import { valueAtDay, yearAverage, yearSeries } from '../../math/yearCompare';
 import { valueAt } from '../../math/stats';
 
-type Mode = Anchor | 'year';
+type Mode = Anchor | 'year' | 'fed';
+let fedKind: FedKind = 'cut';
 const YEARS_KEY = 'cm_cy_years';
 // paleta dla wielu lat (kolejne lata dostają kolejne kolory)
 const YCOL = ['#64748b', '#f472b6', '#22d3ee', '#a3e635', '#fb923c', '#a78bfa', '#38bdf8', '#facc15', '#f87171', '#34d399', '#e879f9', '#94a3b8', '#fbbf24', '#60a5fa', '#4ade80', '#f97316', '#c084fc', '#2dd4bf'];
@@ -93,7 +95,7 @@ function buildYears(): { lines: LineSeries[]; today: number; all: number[]; html
 const mult = (v: number) => (v >= 10 ? fx(v, 1) : fx(v, 2)) + '×';
 
 function build(): { cycles: Cycle[]; lines: LineSeries[]; today: number | null } {
-  if (anchor === 'year') return { cycles: [], lines: [], today: null };
+  if (anchor === 'year' || anchor === 'fed') return { cycles: [], lines: [], today: null };
   const a: Anchor = anchor;
   const closes = getData().closes;
   const cycles = detectCycles(closes);
@@ -131,7 +133,7 @@ function tableHtml(cycles: Cycle[], today: number | null): string {
 
 export function mountCycles(el: HTMLElement): void {
   el.innerHTML = `<div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Porównywarka cykli BTC</h2><span class="chip">dane rynkowe</span></div>
-  <div class="pills" style="padding:0 12px">${ANCHORS.map(([k, n]) => `<button data-cya="${k}" class="${k === anchor ? 'on' : ''}">${n}</button>`).join('')}<button data-cya="year" class="${anchor === 'year' ? 'on' : ''}">Rok do roku</button></div>
+  <div class="pills" style="padding:0 12px">${ANCHORS.map(([k, n]) => `<button data-cya="${k}" class="${k === anchor ? 'on' : ''}">${n}</button>`).join('')}<button data-cya="year" class="${anchor === 'year' ? 'on' : ''}">Rok do roku</button><button data-cya="fed" class="${anchor === 'fed' ? 'on' : ''}">Od cyklu Fed</button></div>
   <div data-cy-years style="padding:4px 12px;display:none;flex-wrap:wrap;gap:6px"></div>
   <div data-cy-ch style="padding:0 4px"></div><div class="sm" data-cy-ro style="padding:4px 12px"></div>
   <div style="padding:0 12px" data-cy-tab></div>
@@ -167,6 +169,17 @@ export function mountCycles(el: HTMLElement): void {
       chart.setSeries(y.lines, keep);
       if (!keep) chart.setView(0, 366);
       tab.innerHTML = y.lines.length ? y.html : '<p class="sm">Wybierz lata powyżej.</p>';
+      return;
+    }
+    if (anchor === 'fed') {
+      yBox.style.display = 'flex';
+      yBox.innerHTML = `<div class="pills" style="width:100%;padding:2px 0">${(['cut', 'hike'] as const).map((k) => `<button data-fck="${k}" class="${k === fedKind ? 'on' : ''}">${k === 'cut' ? 'Od pierwszej obniżki' : 'Od pierwszej podwyżki'}</button>`).join('')}</div>`;
+      yBox.querySelectorAll<HTMLButtonElement>('[data-fck]').forEach((bt) => { bt.onclick = () => { fedKind = bt.dataset.fck as FedKind; refresh(false); }; });
+      const f = buildFed(fedKind, mult);
+      chart.setOptions({ vlines: [{ x: 0, label: 'Fed', color: '#facc15' }, ...(f.today != null && f.today <= 720 ? [{ x: f.today, label: 'dziś: dzień ' + f.today, color: '#94a3b8' }] : [])], readoutAt: f.today != null && f.today <= 720 ? f.today : undefined, xLabel: (x) => String(Math.round(x)), fmtR: mult });
+      chart.setSeries(f.lines, keep);
+      if (!keep) chart.setView(-90, 720);
+      tab.innerHTML = f.html;
       return;
     }
     yBox.style.display = 'none';

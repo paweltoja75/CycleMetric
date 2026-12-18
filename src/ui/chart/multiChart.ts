@@ -84,10 +84,14 @@ export class MultiChart {
   }
 
   setSeries(series: LineSeries[], keepView = true): void {
-    this.series = series;
+    // Widok zachowujemy tylko, gdy wcześniej były dane i ktoś go przesunął lub powiększył.
+    // Bez tego wykres utworzony bez danych zostawał na zakresie 0–1 ms (oś „1970”, brak serii).
+    const hadData = this.series.some((s) => s.pts.length > 0);
     const prev: [number, number] = [this.a, this.b];
+    const wasFull = prev[0] === this.full[0] && prev[1] === this.full[1];
+    this.series = series;
     this.computeFull();
-    if (keepView && prev[1] > prev[0]) [this.a, this.b] = prev;
+    if (keepView && hadData && !wasFull && prev[1] > prev[0]) [this.a, this.b] = prev;
     this.draw();
   }
 

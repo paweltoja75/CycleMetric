@@ -1,3 +1,4 @@
+import { crowdInputs } from '../sentiment/crowdSignals';
 import { chainRiskNow } from '../../core/chainRisk';
 import { getData } from '../../core/store';
 import { DAY, detectCycles, lastCompletedStats } from '../../math/cycleStats';
@@ -76,6 +77,7 @@ export function watchInput(): WatchInput {
     daysFromLow: lowT ? Math.floor((now - lowT) / DAY) : null,
     lowToTop: lowToTop.length ? [Math.min(...lowToTop), Math.max(...lowToTop)] : null,
     streak50w: weeklyStreak(wk, 50), streakBmsb: weeklyStreak(wk, 20),
+    ...crowdInputs(now),
   };
 }
 
@@ -116,9 +118,14 @@ function watchCard(title: string, w: ReturnType<typeof bottomWatch>, note: strin
 }
 
 function watchHtml(): string {
+  const [b, t] = watchCards();
+  return `<div data-cw>${b}</div><div data-feat='capit'></div><div data-cw2>${t}</div>`;
+}
+
+function watchCards(): [string, string] {
   const i = watchInput();
-  return watchCard('Obserwacja dna', bottomWatch(i), 'Warunki z procedury, którą Cowen opisał w memo z 2026 r. Im więcej spełnionych, tym bliżej strefy akumulacji. Potwierdzenie przychodzi po fakcie: samo odzyskanie 200W SMA w 2022 r. było fałszywym sygnałem.') +
-    watchCard('Obserwacja szczytu', topWatch(i), 'Szczyty kolejnych cykli były niższe w MVRV Z i ryzyku (malejące zwroty), więc nie czekaj, aż wszystko zaświeci się na czerwono. Sprzedawaj w krokach.');
+  return [watchCard('Obserwacja dna', bottomWatch(i), 'Warunki z procedury, którą Cowen opisał w memo z 2026 r. Im więcej spełnionych, tym bliżej strefy akumulacji. Potwierdzenie przychodzi po fakcie: samo odzyskanie 200W SMA w 2022 r. było fałszywym sygnałem.'),
+    watchCard('Obserwacja szczytu', topWatch(i), 'Szczyty kolejnych cykli były niższe w MVRV Z i ryzyku (malejące zwroty), więc nie czekaj, aż wszystko zaświeci się na czerwono. Sprzedawaj w krokach.')];
 }
 
 const CYCLE_COLORS = ['#7f8ca1', '#a78bfa', '#38bdf8', '#f59e0b'];
@@ -170,7 +177,13 @@ export function mountCompass(el: HTMLElement): void {
 }
 
 export function mountWatch(el: HTMLElement): void {
-  live(el, () => { el.innerHTML = watchHtml(); });
+  live(el, () => {
+    // Listy odświeżamy w miejscu, żeby zagnieżdżone „Kapitulacje i dryf” nie traciły stanu.
+    const cw = el.querySelector<HTMLElement>('[data-cw]'), cw2 = el.querySelector<HTMLElement>('[data-cw2]');
+    if (cw && cw2) { const [b, t] = watchCards(); cw.innerHTML = b; cw2.innerHTML = t; return; }
+    el.innerHTML = watchHtml();
+    window.__CM_FEAT__?.(el);
+  });
 }
 
 export function mountMidtermMonths(el: HTMLElement): void {

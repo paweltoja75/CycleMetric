@@ -146,3 +146,165 @@ export function parseBinanceCsv(text: string): { entries: LedgerEntry[]; skipped
 
 /** Klucz do pomijania duplikatów przy ponownym imporcie. */
 export const entryKey = (e: LedgerEntry): string => `${e.d}|${e.a}|${e.side}|${e.q}|${e.p}`;
+
+/** Otwarta partia zakupu (to, co z danego kupna jeszcze zostało po sprzedażach). */
+export interface OpenLot {
+  id: string;
+  d: string;
+  a: string;
+  /** ilość, która z tej partii jeszcze została */
+  q: number;
+  /** cena zakupu za sztukę (USD, z opłatą rozłożoną na sztuki) */
+  p: number;
+  note?: string;
+}
+
+/**
+ * Otwarte partie zakupów: każde kupno osobno, a sprzedaże zdejmują najstarsze partie (FIFO).
+ * Służy do pokazania, które zakupy są dziś na plusie, a które pod kreską.
+ */
+export function openLots(entries: LedgerEntry[]): OpenLot[] {
+  const sorted = [...entries].sort((x, y) => (x.d < y.d ? -1 : x.d > y.d ? 1 : 0));
+  const lots: OpenLot[] = [];
+  for (const e of sorted) {
+    if (!(e.q > 0) || !(e.p >= 0)) continue;
+    if (e.side === 'buy') {
+      lots.push({ id: e.id, d: e.d, a: e.a, q: e.q, p: e.p + (e.fee ?? 0) / e.q, ...(e.note ? { note: e.note } : {}) });
+    } else {
+      let left = e.q;
+      for (const l of lots) {
+        if (left <= 1e-12) break;
+        if (l.a !== e.a || l.q <= 1e-12) continue;
+        const take = Math.min(l.q, left);
+        l.q -= take;
+        left -= take;
+      }
+    }
+  }
+  return lots.filter((l) => l.q > 1e-12);
+}
+
+export interface LotSplit {
+  /** wartość rynkowa partii na plusie / na minusie */
+  upVal: number;
+  downVal: number;
+  /** wynik (USD) partii na plusie / na minusie */
+  upPnl: number;
+  downPnl: number;
+  upCount: number;
+  downCount: number;
+  /** udział wartości partii na plusie w wycenionej całości, 0–100; null gdy brak wyceny */
+  upShare: number | null;
+}
+
+/** Jaka część rejestru jest dziś w zysku, a jaka pod kreską (po aktualnych cenach). */
+export function lotSplit(lots: OpenLot[], price: (a: string) => number | null): LotSplit {
+  const s: LotSplit = { upVal: 0, downVal: 0, upPnl: 0, downPnl: 0, upCount: 0, downCount: 0, upShare: null };
+  for (const l of lots) {
+    const px = price(l.a);
+    if (px == null) continue;
+    const val = l.q * px;
+    const pnl = val - l.q * l.p;
+    if (px >= l.p) {
+      s.upVal += val;
+      s.upPnl += pnl;
+      s.upCount++;
+    } else {
+      s.downVal += val;
+      s.downPnl += pnl;
+      s.downCount++;
+    }
+  }
+  const tot = s.upVal + s.downVal;
+  s.upShare = tot > 0 ? (s.upVal / tot) * 100 : null;
+  return s;
+}
+
+/**
+ * Dopisanie zakupu do pozycji w Kuli Śnieżnej: nowa ilość i średnia ważona cena.
+ * Gdy dotychczasowa ilość nie ma ceny zakupu, średniej nie da się policzyć (zostaje bez ceny),
+ * chyba że pozycja była pusta.
+ */
+export function addBuyToHolding(h: { a: number; c?: number }, q: number, p: number): { a: number; c?: number } {
+  const a = (h.a > 0 ? h.a : 0) + q;
+  if (!(h.a > 0)) return { a, c: p };
+  if (!(h.c && h.c > 0)) return { a };
+  return { a, c: (h.a * h.c + q * p) / a };
+}
+
+/**
+ * Wartość całego portfela z rejestru w czasie (dzień po dniu, UTC):
+ * [czas, wartość rynkowa wszystkich aktywów, wpłacony kapitał netto].
+ * Ceny aktywów są przenoszone do przodu, gdy w danym dniu brakuje świecy.
+ * Aktywo bez żadnej ceny z historii jest liczone po koszcie zakupu (nie zero).
+ */
+export function portfolioHistory(entries: LedgerEntry[], closes: Record<string, Array<[number, number]>>, now = Date.now()): Array<[number, number, number]> {
+  const DAY = 86_400_000;
+  const es = [...entries].filter((e) => e.q > 0 && e.p >= 0).sort((x, y) => (x.d < y.d ? -1 : x.d > y.d ? 1 : 0));
+  if (!es.length) return [];
+  const start = Date.parse(es[0].d + 'T00:00:00Z');
+  const end = Math.floor(now / DAY) * DAY;
+  const qty: Record<string, number> = {};
+  const cost: Record<string, number> = {};
+  const last: Record<string, number> = {};
+  const ptr: Record<string, number> = {};
+  let i = 0;
+  const out: Array<[number, number, number]> = [];
+  for (let t = start; t <= end; t += DAY) {
+    while (i < es.length && Date.parse(es[i].d + 'T00:00:00Z') <= t) {
+      const e = es[i++];
+      const a = e.a;
+      qty[a] ??= 0;
+      cost[a] ??= 0;
+      if (e.side === 'buy') {
+        qty[a] += e.q;
+        cost[a] += e.q * e.p + (e.fee ?? 0);
+      } else {
+        const q = Math.min(e.q, qty[a]);
+        cost[a] -= qty[a] > 0 ? (cost[a] / qty[a]) * q : 0;
+        qty[a] -= q;
+      }
+      if (last[a] == null || !closes[a]?.length) last[a] = e.p;
+    }
+    let val = 0;
+    let inv = 0;
+    for (const a of Object.keys(qty)) {
+      const c = closes[a] ?? [];
+      let k = ptr[a] ?? 0;
+      while (k < c.length && c[k][0] < t + DAY) last[a] = c[k++][1];
+      ptr[a] = k;
+      val += qty[a] * (last[a] ?? 0);
+      inv += cost[a];
+    }
+    out.push([t, val, inv]);
+  }
+  return out;
+}
+
+/**
+ * Średnia krocząca wartości z pasem ±k odchyleń standardowych (okno w dniach).
+ * Na początku historii okno rośnie od 7 punktów, żeby linia nie zaczynała się dopiero po N dniach.
+ */
+export function valueBand(pts: Array<[number, number]>, win: number, k = 1): { mid: Array<[number, number]>; lo: Array<[number, number]>; hi: Array<[number, number]> } {
+  const mid: Array<[number, number]> = [];
+  const lo: Array<[number, number]> = [];
+  const hi: Array<[number, number]> = [];
+  let s = 0;
+  let s2 = 0;
+  for (let i = 0; i < pts.length; i++) {
+    s += pts[i][1];
+    s2 += pts[i][1] ** 2;
+    if (i >= win) {
+      s -= pts[i - win][1];
+      s2 -= pts[i - win][1] ** 2;
+    }
+    const n = Math.min(i + 1, win);
+    if (n < Math.min(7, win)) continue;
+    const m = s / n;
+    const sd = Math.sqrt(Math.max(0, s2 / n - m * m));
+    mid.push([pts[i][0], m]);
+    lo.push([pts[i][0], Math.max(0, m - k * sd)]);
+    hi.push([pts[i][0], m + k * sd]);
+  }
+  return { mid, lo, hi };
+}
