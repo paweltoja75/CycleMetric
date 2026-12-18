@@ -58,7 +58,7 @@ export function mountBusinessClock(el: HTMLElement): void {
       el.innerHTML = `<div class="card"><h2>Zegar koniunktury</h2><p class="sm">Czekam na dane FRED (bezrobocie, CPI, wnioski o zasiłek).</p></div>`;
       return;
     }
-    const trail = clockTrail(ur, ic, cpi, 12);
+    const trail = clockTrail(ur, ic, cpi, 12, Date.now(), M.INDPRO?.pts ?? []);
     const now = trail[trail.length - 1];
     const sahm = sahmSeries(ur);
     const sh = sahm.length ? sahm[sahm.length - 1][1] : null;
@@ -67,15 +67,15 @@ export function mountBusinessClock(el: HTMLElement): void {
     const warn = [sh != null && sh >= 0.5, sh != null && sh >= 0.3 && sh < 0.5, cl != null && cl.vsLow > 20, cs?.phase === 'steepening'].filter(Boolean).length;
     const verdict = sh != null && sh >= 0.5 ? 'Reguła Sahm wyzwolona: historycznie recesja już trwała.' : warn >= 2 ? 'Kilka sygnałów ostrzegawczych naraz. Rynek pracy słabnie.' : warn === 1 ? 'Jeden sygnał ostrzegawczy. Obserwuj rynek pracy.' : 'Brak sygnałów recesji w rynku pracy.';
     el.innerHTML = `<div class="card"><div class="row"><h2>Zegar koniunktury USA</h2><span class="chip">FRED</span></div>
-    ${now ? `<div class="big" style="margin-top:4px">${PHASES[now.phase].name}</div><p class="sm" style="margin:2px 0 6px">${PHASES[now.phase].text} ${PHASES[now.phase].btc}</p>` : '<p class="sm">Za mało danych na punkt zegara.</p>'}
+    ${now ? `<div class="big" style="margin-top:4px">${PHASES[now.phase].name}</div><p class="sm" style="margin:2px 0 6px">${PHASES[now.phase].text} ${PHASES[now.phase].btc}</p><p class="sm" style="margin:0 0 6px">Historycznie w tej fazie najlepiej: <b>${esc(PHASES[now.phase].best)}</b>.</p>` : '<p class="sm">Za mało danych na punkt zegara.</p>'}
     ${trail.length ? clockSvg(trail) : ''}
-    <p class="sm">Kropki to ostatnie 12 miesięcy, duża kropka to teraz. Oś pozioma: kierunek rynku pracy (bezrobocie i wnioski o zasiłek). Oś pionowa: czy inflacja r/r przyspiesza.</p>
+    <p class="sm">Kropki to ostatnie 12 miesięcy, duża kropka to teraz. Oś pozioma: kierunek wzrostu (bezrobocie, wnioski o zasiłek i produkcja przemysłowa). Oś pionowa: czy inflacja r/r przyspiesza.</p>
     <div class="sm" style="margin:6px 0;color:var(--t1)"><b>${esc(verdict)}</b></div>
     ${row('Reguła Sahm', sh == null ? '—' : fx(sh, 2) + ' pp', 'Próg 0,50 pp. Od 1970 r. przekroczenie prawie zawsze oznaczało recesję. W 2024 r. dała pierwszy fałszywy alarm.', { page: 'analiza', an: 'macro', mc: 1 })}
     ${row('Wnioski o zasiłek (4 tyg.)', cl ? Math.round(cl.avg4 / 1000) + ' tys.' : '—', cl ? `${sgn(cl.vsLow, 0, '%')} nad dołkiem z roku, trend ${cl.trend === 'up' ? 'rosnący' : cl.trend === 'down' ? 'malejący' : 'płaski'}. Ostrzeżenie powyżej +20%.` : 'brak danych')}
-    ${row('Krzywa 10Y–2Y', cs ? sgn(cs.now, 2, ' pp') : '—', cs ? (cs.phase === 'inverted' ? 'Odwrócona. Klasyczny sygnał wyprzedzający.' : cs.phase === 'steepening' ? `Wróciła nad zero po odwróceniu (ostatnio pod kreską ${dateUtc(cs.lastInverted!)}). Recesje zwykle zaczynały się w tej fazie.` : 'Normalna, bez niedawnego odwrócenia.') + ` Dni odwrócenia w 2 latach: ${cs.invertedDays}.` : 'brak danych', { page: 'analiza', an: 'macro', mc: 2 })}
+    ${row('Krzywa 10Y–2Y', cs ? sgn(cs.now, 2, ' pp') : '—', cs ? (cs.phase === 'inverted' ? 'Odwrócona. Klasyczny sygnał wyprzedzający.' : cs.phase === 'steepening' ? `Wróciła nad zero po odwróceniu (ostatnio pod kreską ${dateUtc(cs.lastInverted!)}). Recesje zwykle zaczynały się w tej fazie.` : 'Normalna, bez niedawnego odwrócenia.') + ` Dni odwrócenia w 2 latach: ${cs.invertedDays}. Cała krzywa i ryzyko recesji: Krzywa rentowności.` : 'brak danych', { page: 'analiza', feat: 'curve' })}
     ${(() => { const h = housingSignal(M.HOUST?.pts ?? []); return h ? row('Rozpoczęte budowy (cykl nieruchomości)', `${Math.round(h.now)} tys.`, `r/r ${sgn(h.yoy, 0, '%')}, ${sgn(h.fromPeak, 0, '%')} od szczytu z ${h.peakYear}. Spadek o ponad 20% od szczytu poprzedzał recesje 2001, 2008 i 2020. ${h.fromPeak <= -20 ? '<b>Teraz ponad 20% pod szczytem.</b>' : ''}`, { page: 'analiza', feat: 'waves' }) : ''; })()}
-    <details><summary class="sm">Skąd ten zegar</summary><p class="sm">To uproszczony „zegar inwestycyjny”: cztery fazy z kierunku wzrostu i inflacji. Wzrost liczymy z rynku pracy, bo publikuje się najczęściej (co tydzień i co miesiąc), a PKB jest kwartalny i późny. Reguła Sahm to metoda ekonomistki Claudii Sahm. To opis stanu, nie prognoza.</p></details></div>`;
+    <details><summary class="sm">Skąd ten zegar</summary><p class="sm">To uproszczony „zegar inwestycyjny”: cztery fazy z kierunku wzrostu i inflacji. Wzrost liczymy z rynku pracy i produkcji przemysłowej, bo publikują się często (co tydzień i co miesiąc), a PKB jest kwartalny i późny. Podpis „najlepiej w tej fazie” pochodzi z „Investment Clock” Merrill Lynch (USA 1973–2004); podobnie reżimy opisuje 42 Macro. Reguła Sahm to metoda ekonomistki Claudii Sahm. To opis stanu, nie prognoza.</p></details></div>`;
   });
 }
 

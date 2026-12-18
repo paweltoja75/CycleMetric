@@ -27,6 +27,12 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'DGS1', name: 'Rentowność 1Y', unit: '%', freq: 'D', since: '2015-01-01' },
   { id: 'DFF', name: 'Efektywna stopa Fed (EFFR)', unit: '%', freq: 'D', since: '2015-01-01' },
   { id: 'DGS2', name: 'Rentowność 2Y', unit: '%', freq: 'D', since: '2015-01-01' },
+  // pełna krzywa rentowności i realne stopy (pomysły 18.12.2026)
+  { id: 'DGS1MO', name: 'Rentowność bonu 1M', unit: '%', freq: 'D', since: '2015-01-01' },
+  { id: 'DGS5', name: 'Rentowność 5Y', unit: '%', freq: 'D', since: '2015-01-01' },
+  { id: 'DGS30', name: 'Rentowność 30Y', unit: '%', freq: 'D', since: '2015-01-01' },
+  { id: 'DFII10', name: 'Realna rentowność 10Y (TIPS)', unit: '%', freq: 'D', since: '2015-01-01' },
+  { id: 'THREEFYTP10', name: 'Premia terminowa 10Y (Kim–Wright)', unit: 'pp', freq: 'D', since: '2015-01-01' },
   { id: 'T10Y2Y', name: 'Krzywa 10Y–2Y', unit: 'pp', freq: 'D', since: '2015-01-01' },
   { id: 'BAMLH0A0HYM2', name: 'Spread obligacji HY', unit: 'pp', freq: 'D', since: '2015-01-01' },
   { id: 'BAMLH0A3HYC', name: 'Spread obligacji CCC i niżej', unit: 'pp', freq: 'D', since: '2015-01-01' },
@@ -46,6 +52,12 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'JTSJOL', name: 'Wolne etaty (JOLTS)', unit: 'tys.', freq: 'M', since: '2018-01-01' },
   { id: 'A191RL1Q225SBEA', name: 'PKB USA (kw/kw, zannualizowany)', unit: '%', freq: 'Q', since: '2018-01-01' },
   { id: 'ICSA', name: 'Wnioski o zasiłek', unit: 'osób', freq: 'W', since: '2018-01-01' },
+  { id: 'INDPRO', name: 'Produkcja przemysłowa', unit: 'indeks', freq: 'M', since: '2016-01-01' },
+  // globalna płynność (metoda Michaela Howella): bilanse EBC i BoJ, kursy do dolara
+  { id: 'ECBASSETSW', name: 'Bilans EBC', unit: 'mln EUR', freq: 'W', since: '2015-01-01' },
+  { id: 'JPNASSETS', name: 'Bilans Banku Japonii', unit: '100 mln JPY', freq: 'M', since: '2015-01-01' },
+  { id: 'DEXUSEU', name: 'Kurs USD za 1 EUR', unit: 'USD', freq: 'D', since: '2015-01-01' },
+  { id: 'DEXJPUS', name: 'Kurs JPY za 1 USD', unit: 'JPY', freq: 'D', since: '2015-01-01' },
   // stres finansowy i ryzyko recesji (panel w stylu ITC)
   { id: 'NFCI', name: 'Warunki finansowe NFCI', unit: 'pkt', freq: 'W', since: '1990-01-01' },
   { id: 'A091RC1Q027SBEA', name: 'Odsetki od długu federalnego', unit: 'mld USD rocznie', freq: 'Q', since: '1970-01-01' },

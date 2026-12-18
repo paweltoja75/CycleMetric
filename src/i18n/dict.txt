@@ -1693,3 +1693,50 @@ Zmienność: spadki o #–#% są normalne|Volatility: #–#% drops are normal
 Zacznij od małych kwot (DCA)|Start with small amounts (DCA)
 Twoje klucze, twoje monety|Your keys, your coins
 Cykle w grupach, poprawiony Benner i kolejne sugestie|Cycles in groups, fixed Benner and more suggestions
+Krzywa rentowności|Yield curve
+Krzywa rentowności USA|US yield curve
+przewiń w czasie|scroll through time
+dziś|today
+rok temu|a year ago
+3 lata temu|3 years ago
+Spready i ryzyko recesji|Spreads and recession risk
+10Y–3M (miara NY Fed)|10Y–3M (NY Fed measure)
+Recesja w ciągu 12 mies. (model NY Fed)|Recession within 12 mo. (NY Fed model)
+Najczęściej cytowana miara krzywej. Szczegóły w zegarze koniunktury.|The most quoted curve measure. Details in the business cycle clock.
+Bull steepener|Bull steepener
+Bear steepener|Bear steepener
+Bull flattener|Bull flattener
+Bear flattener|Bear flattener
+Równoległy wzrost|Parallel rise
+Równoległy spadek|Parallel fall
+Spokój|Calm
+Krótkie stopy spadają szybciej niż długie: rynek wycenia cięcia Fed.|Short rates fall faster than long ones: the market prices Fed cuts.
+Długie stopy rosną szybciej niż krótkie: rynek boi się długu i inflacji.|Long rates rise faster than short ones: the market fears debt and inflation.
+Długie stopy spadają szybciej: kapitał ucieka do bezpiecznych obligacji.|Long rates fall faster: capital flees to safe bonds.
+Krótkie stopy rosną szybciej: Fed zaciska albo rynek wycenia podwyżki.|Short rates rise faster: the Fed tightens or the market prices hikes.
+Cała krzywa idzie w górę o podobną wartość.|The whole curve moves up by a similar amount.
+Cała krzywa idzie w dół o podobną wartość.|The whole curve moves down by a similar amount.
+Krzywa prawie się nie zmieniła.|The curve barely changed.
+Czekam na rentowności 2Y i 10Y.|Waiting for 2Y and 10Y yields.
+Czekam na dane FRED (rentowności 1M–30Y).|Waiting for FRED data (1M–30Y yields).
+Realna 10Y|Real 10Y
+Realna 10Y (TIPS)|Real 10Y (TIPS)
+Premia terminowa|Term premium
+Premia terminowa 10Y|10Y term premium
+Inflacja oczek.|Expected inflation
+Dla BTC:|For BTC:
+Świat (Fed+EBC+BoJ)|World (Fed+ECB+BoJ)
+Płynność globalna|Global liquidity
+Płynność globalna (Fed + EBC + BoJ)|Global liquidity (Fed + ECB + BoJ)
+Płynność globalna (Fed + EBC + BoJ), zmiana r/r|Global liquidity (Fed + ECB + BoJ), y/y change
+Rentowność 10Y (nominalna i realna)|10Y yield (nominal and real)
+Ślad w czasie: skąd przyszliśmy i dokąd idziemy|Trail over time: where we came from and where we are heading
+sprzyja + tani|tailwind + cheap
+przeciw + tani|headwind + cheap
+sprzyja + drogi|tailwind + expensive
+przeciw + drogi|headwind + expensive
+Obligacje|Bonds
+Historycznie w tej fazie najlepiej:|Historically best in this phase:
+10Y wg miedź/złoto:|10Y implied by copper/gold:
+10Y z modelu|10Y from model
+Płynność globalna (Howell)|Global liquidity (Howell)

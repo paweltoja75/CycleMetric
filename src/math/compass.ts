@@ -51,6 +51,8 @@ export interface LiquidityInput {
   hy: Point[]; // spread HY (pp)
   y10: Point[]; // rentowność 10Y (%)
   spx?: Point[]; // S&P 500 dziennie (pkt)
+  real10?: Point[]; // realna rentowność 10Y, TIPS (%)
+  global?: Point[]; // płynność globalna Fed + EBC + BoJ (mld USD)
 }
 
 /** Odległość od średniej z `days` dni kalendarzowych (w ułamku: −0,1 = 10% pod średnią), liczona dla każdego punktu. */
@@ -83,22 +85,31 @@ export function liquidityRisk(inp: LiquidityInput, now = Date.now()): { total: n
     id: 'dxy', name: 'Dolar (szeroki indeks)', risk: d ? percentileRank(inp.dxy, d[1], 10, now) : null,
     value: d ? f(d[1], 1) : '—', note: 'Silny dolar zaciska płynność na świecie.',
   });
-  const ny = yoyDiff(inp.net);
+  // pomysł 18.12.2026 (Michael Howell): gdy są bilanse EBC i BoJ, liczymy płynność globalną zamiast samej Fed
+  const useGlobal = (inp.global?.length ?? 0) > 104;
+  const ny = yoyDiff(useGlobal ? inp.global! : inp.net);
   const n = lastPt(ny);
   const nr = n ? percentileRank(ny, n[1], 10, now) : null;
   parts.push({
-    id: 'net', name: 'Płynność netto Fed, zmiana r/r', risk: nr == null ? null : 1 - nr,
-    value: n ? (n[1] >= 0 ? '+' : '') + f(n[1], 0) + ' mld' : '—', note: 'Bilans Fed − TGA − reverse repo. Spadek = mniej pieniądza w systemie.',
+    id: 'net', name: useGlobal ? 'Płynność globalna (Fed + EBC + BoJ), zmiana r/r' : 'Płynność netto Fed, zmiana r/r', risk: nr == null ? null : 1 - nr,
+    value: n ? (n[1] >= 0 ? '+' : '') + f(n[1], 0) + ' mld' : '—',
+    note: useGlobal ? 'Płynność netto Fed plus bilanse EBC i Banku Japonii w dolarach. Spadek = mniej pieniądza na świecie.' : 'Bilans Fed − TGA − reverse repo. Spadek = mniej pieniądza w systemie.',
   });
   const h = lastPt(inp.hy);
   parts.push({
     id: 'hy', name: 'Spread obligacji HY', risk: h ? percentileRank(inp.hy, h[1], 10, now) : null,
     value: h ? f(h[1]) + ' pp' : '—', note: 'Wyższy spread = stres kredytowy.',
   });
+  // pomysł 18.12.2026: nominalna i realna 10Y to podobne dane, więc jeden składnik (średnia percentyli), nie dwa
   const y = lastPt(inp.y10);
+  const rl = inp.real10?.length ? lastPt(inp.real10) : null;
+  const yr = y ? percentileRank(inp.y10, y[1], 10, now) : null;
+  const rr = rl ? percentileRank(inp.real10!, rl[1], 10, now) : null;
+  const yAll = [yr, rr].filter((v): v is number => v != null);
   parts.push({
-    id: 'y10', name: 'Rentowność 10Y', risk: y ? percentileRank(inp.y10, y[1], 10, now) : null,
-    value: y ? f(y[1]) + '%' : '—', note: '„Obligacje to grawitacja”: wyższa rentowność ciąży aktywom długiego trwania, jak BTC.',
+    id: 'y10', name: rl ? 'Rentowność 10Y (nominalna i realna)' : 'Rentowność 10Y', risk: yAll.length ? yAll.reduce((a, b) => a + b, 0) / yAll.length : null,
+    value: y ? f(y[1]) + '%' + (rl ? ` / ${f(rl[1])}%` : '') : '—',
+    note: '„Obligacje to grawitacja”: wyższa rentowność ciąży aktywom długiego trwania, jak BTC. Realna (TIPS) to koszt pieniądza po inflacji.',
   });
   if (inp.spx) {
     // sugestia #49: S&P 500 względem 200W SMA = reżim risk-on / risk-off na giełdzie

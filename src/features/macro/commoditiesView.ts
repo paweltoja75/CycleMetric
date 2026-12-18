@@ -1,6 +1,6 @@
 import { getData } from '../../core/store';
 import { loadPair } from '../../core/pairData';
-import { assetRisk, COMMODITIES, momentum, monthly, ratioMonthly } from '../../math/commodities';
+import { assetRisk, COMMODITIES, fairYieldFromRatio, momentum, monthly, ratioMonthly } from '../../math/commodities';
 import type { Point } from '../../math/stats';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { esc, fx, live, sgn } from '../ui';
@@ -54,9 +54,23 @@ export function mountCommodities(el: HTMLElement): void {
     const def = RATIOS.find((r) => r[0] === ratio)!;
     const num = def[2] === 'BTC' ? monthly(getData().closes) : seriesOf(def[2]);
     const pts = ratioMonthly(num, monthly(gold));
-    el.querySelector<HTMLElement>('[data-cm-rn]')!.textContent = def[3];
-    const k = `${ratio}|${pts.length}`;
-    if (k !== key && pts.length) { key = k; chart.setSeries([{ name: def[1], color: '#f59e0b', pts, axis: 'R', width: 1.5, fmt: (v) => fx(v, v < 10 ? 3 : 1) }]); chart.setView(pts[0][0], pts[pts.length - 1][0] + 40 * 86_400_000); }
+    // pomysł 18.12.2026 (Jeffrey Gundlach): miedź/złoto jako „uczciwa” rentowność 10Y, na wspólnym wykresie
+    const y10m = ratio === 'cu-au' ? monthly(getData().macro?.DGS10?.pts ?? []) : [];
+    const fy = ratio === 'cu-au' ? fairYieldFromRatio(pts, y10m) : { fair: [], gap: null, r2: null };
+    el.querySelector<HTMLElement>('[data-cm-rn]')!.innerHTML = esc(def[3]) + (fy.gap == null ? '' :
+      `<br><b>10Y wg miedź/złoto:</b> rentowność jest ${sgn(fy.gap, 2, ' pp')} ${fy.gap >= 0 ? 'powyżej' : 'poniżej'} wartości z modelu (${fy.gap >= 0.5 ? 'obligacje tanie względem gospodarki, rynek boi się długu lub inflacji' : fy.gap <= -0.5 ? 'obligacje drogie: rynek gra spowolnienie mocniej niż surowce' : 'zgodnie z gospodarką'}). Dopasowanie R² ${fx(fy.r2, 2)}. Metoda Jeffreya Gundlacha (DoubleLine); linie: 10Y i 10Y z modelu (lewa oś).`);
+    const k = `${ratio}|${pts.length}|${y10m.length}`;
+    if (k !== key && pts.length) {
+      key = k;
+      chart.setSeries([
+        { name: def[1], color: '#f59e0b', pts, axis: 'R', width: 1.5, fmt: (v) => fx(v, v < 10 ? 3 : 1) },
+        ...(fy.fair.length ? [
+          { name: '10Y', color: '#38bdf8', pts: y10m.filter(([t]) => t >= pts[0][0]), axis: 'L' as const, fmt: (v: number) => fx(v, 2) + '%' },
+          { name: '10Y z modelu', color: '#38bdf8', pts: fy.fair, axis: 'L' as const, dash: [4, 3], fmt: (v: number) => fx(v, 2) + '%' },
+        ] : []),
+      ]);
+      chart.setView(pts[0][0], pts[pts.length - 1][0] + 40 * 86_400_000);
+    }
   };
   live(el, draw);
 }

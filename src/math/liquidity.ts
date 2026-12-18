@@ -20,3 +20,32 @@ export function netLiquidity(walcl: Point[], tga: Point[], rrp: Point[]): Point[
   }
   return out;
 }
+
+/**
+ * Płynność globalna w mld USD (uproszczenie metody Michaela Howella, CrossBorder Capital):
+ * płynność netto Fed + bilans EBC (ECBASSETSW, mln EUR × USD/EUR) + bilans BoJ (JPNASSETS, 100 mln JPY ÷ JPY/USD).
+ * Liczona w datach płynności netto (co tydzień); bilans BoJ jest miesięczny, więc bierzemy ostatni znany.
+ * Zmiany kursów też zmieniają wynik i to jest zamierzone: silny dolar zaciska płynność na świecie.
+ */
+export function globalLiquidity(net: Point[], ecb: Point[], eurusd: Point[], boj: Point[], usdjpy: Point[]): Point[] {
+  const out: Point[] = [];
+  const DAY = 86_400_000;
+  for (const [t, n] of net) {
+    const e = valueAt(ecb, t), fx1 = valueAt(eurusd, t), j = valueAt(boj, t), fx2 = valueAt(usdjpy, t);
+    if (e == null || fx1 == null || j == null || fx2 == null) continue;
+    // nie mieszamy z odczytem BoJ starszym niż 75 dni (opóźniona publikacja)
+    const lastBoj = boj.filter(([x]) => x <= t).at(-1);
+    if (!lastBoj || t - lastBoj[0] > 75 * DAY) continue;
+    out.push([t, n + (e / 1000) * fx1 + j / (10 * fx2)]);
+  }
+  return out;
+}
+
+/** Składniki płynności globalnej w ostatnim punkcie (mld USD). */
+export function globalParts(net: Point[], ecb: Point[], eurusd: Point[], boj: Point[], usdjpy: Point[]): { fed: number; ecb: number; boj: number } | null {
+  const n = net.at(-1);
+  if (!n) return null;
+  const e = valueAt(ecb, n[0]), f1 = valueAt(eurusd, n[0]), j = valueAt(boj, n[0]), f2 = valueAt(usdjpy, n[0]);
+  if (e == null || f1 == null || j == null || f2 == null) return null;
+  return { fed: n[1], ecb: (e / 1000) * f1, boj: j / (10 * f2) };
+}

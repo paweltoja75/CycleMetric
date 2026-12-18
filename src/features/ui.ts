@@ -67,3 +67,24 @@ export function live(el: HTMLElement, draw: () => void, tickMs = 0): void {
     }, tickMs);
   }
 }
+
+/**
+ * Mini-wykres (sparkline) ostatnich `days` dni serii, do kafelków z liczbą.
+ * Spokojna, cienka linia bez osi; kropka na końcu pokazuje dzisiejszy odczyt.
+ */
+export function spark(pts: Array<[number, number]> | undefined, days = 365, color = '#38bdf8', w = 64, h = 20): string {
+  if (!pts || pts.length < 3) return '';
+  const from = pts[pts.length - 1][0] - days * DAY;
+  let s = pts.filter(([t]) => t >= from);
+  if (s.length < 3) return '';
+  if (s.length > 120) { const k = Math.ceil(s.length / 120); s = s.filter((_, i) => i % k === 0 || i === s.length - 1); }
+  let lo = Infinity, hi = -Infinity;
+  for (const [, v] of s) { if (v < lo) lo = v; if (v > hi) hi = v; }
+  const span = hi - lo || 1;
+  const t0 = s[0][0], t1 = s[s.length - 1][0] || t0 + 1;
+  const X = (t: number) => (1 + ((t - t0) / (t1 - t0 || 1)) * (w - 4)).toFixed(1);
+  const Y = (v: number) => (h - 2 - ((v - lo) / span) * (h - 4)).toFixed(1);
+  const d = s.map(([t, v], i) => `${i ? 'L' : 'M'}${X(t)},${Y(v)}`).join('');
+  const [lt, lv] = s[s.length - 1];
+  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="display:inline-block;vertical-align:middle;margin-right:6px" aria-hidden="true"><path d="${d}" fill="none" stroke="${color}" stroke-opacity=".55" stroke-width="1.2"/><circle cx="${X(lt)}" cy="${Y(lv)}" r="2" fill="${color}"/></svg>`;
+}
