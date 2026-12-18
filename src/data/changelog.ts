@@ -7,6 +7,18 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '18.12.2026',
+    title: 'Cykle w grupach, poprawiony Benner i kolejne sugestie',
+    items: [
+      'Cykle → Mapa cykli → Fale cykli: cykle w grupach (Bitcoin, polityczne, koniunkturalne, długie i światowe, Benner). Średnia liczy się tylko w jednej grupie. Przy każdym cyklu: co to jest, jak go używać, siła dowodów i najbliższy szczyt albo dołek.',
+      'Benner: trzy linie jak w oryginale z 1875 r. A lata paniki (co 16, 18, 20 lat), B dobre czasy (co 9, 10, 8), C ciężkie czasy (co 7, 11, 9). Poprawione lata 1996 i 2039.',
+      'Start: „Kluczowe średnie” i „Analiza cyklu” to teraz jedna karta „Cykl i średnie”.',
+      'Porównywarka → Rok do roku: także S&P 500 i Nasdaq oraz szybki wybór lat cyklu prezydenckiego (midterm, przedwyborcze, wyborcze, po wyborach).',
+      'Zegar koniunktury: rozpoczęte budowy domów. Złoto: przełącznik „Po inflacji”. Stres i recesja: odsetki od długu USA wobec podatków i wzrost długu. Kolejność dołków: teoria Dowa. Altcoiny: wsparcia wieloletnie ETH.',
+      'Akademia: Poziom 0 „Bitcoin od zera” dla początkujących.',
+    ],
+  },
+  {
+    date: '18.12.2026',
     title: 'Ryzyko łączne z nastrojów tłumu i dźwigni, nowe sugestie z odcinków',
     items: [
       'Ryzyko łączne (łódka w Kompasie, Start, Memo, Rano w 30 s): składnik nastrojów (20%) to teraz średnia z Fear & Greed, uwagi tłumu (Wikipedia i obrót) i napięcia dźwigni. Wszystkie ekrany liczą tę liczbę z jednego miejsca.',

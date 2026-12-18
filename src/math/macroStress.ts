@@ -18,6 +18,8 @@ export const STRESS: StressDef[] = [
   { id: 'UMCSENT', name: 'Nastroje konsumentów (Michigan)', badHigh: false, note: 'nisko = słaby popyt', unit: 'pkt', dec: 1 },
   { id: 'USEPUINDXD', name: 'Niepewność polityki gosp. (EPU)', badHigh: true, note: 'indeks z artykułów prasowych', unit: 'pkt', dec: 0 },
   { id: 'T10YIE', name: 'Oczekiwana inflacja 10 lat', badHigh: true, note: 'wysoka = mniej miejsca na obniżki', unit: '%', dec: 2 },
+  { id: 'INT_TAX', name: 'Odsetki od długu USA / wpływy z podatków', badHigh: true, note: 'ile z każdego dolara podatków idzie na odsetki; wysoko = presja na dodruk i słabszy dolar', unit: '%', dec: 1 },
+  { id: 'DEBT_YOY', name: 'Dług federalny USA, wzrost r/r', badHigh: true, note: 'szybki wzrost długu to argument za twardymi aktywami (złoto, BTC)', unit: '%', dec: 1 },
 ];
 
 /** Percentyl ostatniej wartości w całej historii serii (0–1). */
@@ -31,9 +33,23 @@ export function percentileLast(pts: Point[]): number | null {
 
 export interface StressRow { d: StressDef; value: number | null; at: number | null; score: number | null }
 
+/** Serie liczone z dwóch innych (sugestie #48 i #37). */
+export function derived(id: string, get: (id: string) => Point[] | undefined): Point[] | undefined {
+  if (id === 'INT_TAX') {
+    const a = get('A091RC1Q027SBEA') ?? [], b = get('W006RC1Q027SBEA') ?? [];
+    const m = new Map(b.map(([t, v]) => [t, v]));
+    return a.filter(([t]) => m.get(t)).map(([t, v]) => [t, (v / m.get(t)!) * 100] as Point);
+  }
+  if (id === 'DEBT_YOY') {
+    const d = get('GFDEBTN') ?? [];
+    return d.slice(4).map(([t, v], i) => [t, (v / d[i][1] - 1) * 100] as Point);
+  }
+  return get(id);
+}
+
 export function stressRows(get: (id: string) => Point[] | undefined): { rows: StressRow[]; total: number | null } {
   const rows = STRESS.map((d) => {
-    const pts = get(d.id) ?? [];
+    const pts = derived(d.id, get) ?? [];
     const last = pts[pts.length - 1];
     const p = percentileLast(pts);
     return { d, value: last ? last[1] : null, at: last ? last[0] : null, score: p == null ? null : d.badHigh ? p : 1 - p };

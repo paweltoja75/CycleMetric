@@ -32,7 +32,7 @@ const [, , url = 'http://localhost:4173/', out = 'smoke-out'] = process.argv;
     await p.waitForTimeout(2500);
     const txt = await p.evaluate((k) => {
       const el = document.querySelector(`[data-feat='${k}']`);
-      return el ? el.innerText.replace(/\s+/g, ' ').slice(0, 260) : '(karta powłoki)';
+      return el ? el.innerText.replace(/\s+/g, ' ').slice(0, 1500) : '(karta powłoki)';
     }, k);
     const bad = /czekam|niedostępn|nie udało|brak danych|NaN|undefined|Infinity|1970/i.test(txt);
     report.push(`${bad ? '⚠' : '✓'} ${k}: ${txt}`);

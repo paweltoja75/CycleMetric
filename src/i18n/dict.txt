@@ -1628,3 +1628,68 @@ Ryzyko on-chain: wykres znów rysuje historię|On-chain risk: the chart draws hi
 #sesji: fundusze|#sessions: funds
 oddały na rynek #×|released #×
 tyle BTC, ile w tym czasie wydobyto (ok. #BTC dziennie). Do podaży z kopalni dochodzi więc podaż z ETF.|as much BTC to the market as was mined in that time (about #BTC a day). So ETF supply adds to mining supply.
+Cykl i średnie|Cycle and averages
+Historia ryzyka i średnie ›|Risk history and averages ›
+Bitcoin|Bitcoin
+Polityczne|Political
+Koniunkturalne|Business cycles
+Długie i światowe|Long and global
+Benner|Benner
+Średnia grupy|Group average
+Średnia grupy teraz|Group average now
+Zbieżne dołki|Converging lows
+Zbieżne szczyty|Converging highs
+rośnie|rising
+spada|falling
+Co to jest.|What it is.
+Jak używać.|How to use it.
+słabe dowody|weak evidence
+umiarkowane dowody|moderate evidence
+mocne dowody (dane)|strong evidence (data)
+Pokaż na wykresie|Show on chart
+Ukryj z wykresu|Hide from chart
+A panika|A panic
+B dobre czasy|B good times
+C ciężkie czasy|C hard times
+Szczyt fali = hossa (+#%), dołek = bessa (−#%). Daty punktów zwrotnych pochodzą z literatury i danych, a przyszłe to projekcja rytmu. Cykle są nieregularne i część jest kwestionowana, dlatego każdy ma opis siły dowodów. Dwa palce: powiększenie, podwójne dotknięcie: cały zakres.|Wave top = bull market (+#%), bottom = bear market (−#%). Turning-point dates come from the literature and data; future ones are a projection of the rhythm. Cycles are irregular and some are disputed, so each has a note on the strength of evidence. Two fingers: zoom, double tap: full range.
+Cykl #-letni BTC|#-year BTC cycle
+Nieruchomości (Kuznets)|Real estate (Kuznets)
+Kondratiew (surowce)|Kondratiev (commodities)
+Benner (B i C)|Benner (B and C)
+Cykl prezydencki:|Presidential cycle:
+Midterm|Midterm
+Przedwyborcze|Pre-election
+Wyborcze|Election
+Po wyborach|Post-election
+S&P #z FRED: darmowa licencja daje tylko ostatnie #lat.|S&P #from FRED: the free licence only covers the last #years.
+Nasdaq Composite z FRED od #r.|Nasdaq Composite from FRED since #
+Rozpoczęte budowy (cykl nieruchomości)|Housing starts (real estate cycle)
+Spadek o ponad #% od szczytu poprzedzał recesje #i #|A drop of more than #% from the peak preceded the #and #recessions.
+Teraz ponad #% pod szczytem.|Now more than #% below the peak.
+Po inflacji|After inflation
+Porównanie po inflacji|Compared after inflation
+BTC realnie|BTC real
+Nasdaq realnie|Nasdaq real
+S&P #realnie|S&P #real
+Złoto realnie|Gold real
+Odsetki od długu USA / wpływy z podatków|US interest on debt / tax receipts
+ile z każdego dolara podatków idzie na odsetki; wysoko = presja na dodruk i słabszy dolar|how much of each tax dollar goes to interest; high = pressure to print and a weaker dollar
+Dług federalny USA, wzrost r/r|US federal debt, y/y growth
+szybki wzrost długu to argument za twardymi aktywami (złoto, BTC)|fast debt growth is an argument for hard assets (gold, BTC)
+Teoria Dowa (Dow przemysł i transport)|Dow theory (Dow industrials and transports)
+sygnał spadkowy|bearish signal
+sygnał wzrostowy|bullish signal
+brak sygnału|no signal
+Sygnał liczy się tylko, gdy oba indeksy potwierdzają się nawzajem. Uproszczona wersja klasycznej reguły.|The signal only counts when both indices confirm each other. A simplified version of the classic rule.
+ETH: wsparcia wieloletnie|ETH: multi-year supports
+wsparcie złamane|support broken
+wsparcia trzymają|supports hold
+Dołek zamknięć z #lat|#-year closing low
+Dołek zamknięć z #lat|#-year closing low
+Złamanie wsparcia z kilku lat to sygnał słabości całego rynku altów, który zwykle traci wtedy więcej niż BTC.|Breaking a multi-year support signals weakness across the alt market, which then usually loses more than BTC.
+Poziom #Bitcoin od zera|Level #Bitcoin from scratch
+Czym jest bitcoin i dlaczego ma limit|What bitcoin is and why it has a cap
+Zmienność: spadki o #–#% są normalne|Volatility: #–#% drops are normal
+Zacznij od małych kwot (DCA)|Start with small amounts (DCA)
+Twoje klucze, twoje monety|Your keys, your coins
+Cykle w grupach, poprawiony Benner i kolejne sugestie|Cycles in groups, fixed Benner and more suggestions
