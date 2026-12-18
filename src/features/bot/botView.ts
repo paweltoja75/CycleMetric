@@ -1,4 +1,4 @@
-import { BOT_DATA_BASE, BOT_SOURCES, BOT_TYPES, botSummary, cachedBot, dayT, loadBot, typeColor, type BotBundle, type BotDecision } from '../../core/botData';
+import { BOT_SOURCES, BOT_TYPES, BotNotPublished, botBase, botSummary, botToken, cachedBot, dayT, loadBot, setBotSource, typeColor, type BotBundle, type BotDecision } from '../../core/botData';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { dateUtc, esc, fx, sgn, usd } from '../ui';
 
@@ -10,7 +10,7 @@ import { dateUtc, esc, fx, sgn, usd } from '../ui';
 
 let src = 'symulacja';
 let bundle: BotBundle | null = cachedBot();
-let state: 'idle' | 'loading' | 'error' = 'idle';
+let state: 'idle' | 'loading' | 'error' | 'unpublished' = 'idle';
 
 const usdS = (v: number | null | undefined): string => (v == null ? '—' : usd(v));
 
@@ -19,12 +19,20 @@ function decisionRow(r: BotDecision): string {
     <p class="sm" style="margin:4px 0 0">${esc(r.uzasadnienie)}${r.zasady ? ` <span class="mut">(${esc(r.zasady)})</span>` : ''}${r.ryzyko != null ? ` · ryzyko ${fx(r.ryzyko, 2)}` : ''}${r.faza ? ` · faza: ${esc(r.faza)}` : ''}</p></details>`;
 }
 
+/** Źródło danych bota: adres i opcjonalny token tylko do odczytu (zostaje w telefonie, jak klucz FRED). */
+function sourceHtml(): string {
+  return `<details style="margin-top:6px"><summary class="sm">Źródło danych bota</summary>
+    <label class="sm">Adres plików<input data-bot-base value="${esc(botBase())}" style="width:100%;margin:4px 0"></label>
+    <label class="sm">Token tylko do odczytu (opcjonalnie, dla prywatnego źródła)<input data-bot-tok type="password" value="${esc(botToken())}" style="width:100%;margin:4px 0" autocomplete="off"></label>
+    <button data-bot-save>Zapisz i pobierz</button><p class="sm">Token zostaje tylko w tym telefonie i nie trafia do kopii zapasowej.</p></details>`;
+}
+
 function emptyHtml(): string {
-  const why = !BOT_DATA_BASE
-    ? 'Bot jeszcze nie publikuje swoich wyników. Gdy powstanie publiczny plik z jego decyzjami, zobaczysz tu wykres z kropkami kupna, sprzedaży i czekania oraz jego wynik.'
-    : state === 'loading' ? 'Pobieram wyniki bota…' : 'Nie udało się pobrać wyników bota. Spróbuję ponownie przy następnym otwarciu.';
+  const why = state === 'loading' ? 'Pobieram wyniki bota…'
+    : state === 'error' ? 'Nie udało się pobrać wyników bota. Spróbuję ponownie przy następnym otwarciu.'
+    : 'Bot jeszcze nie publikuje swoich wyników. Gdy powstanie publiczny plik z jego decyzjami, zobaczysz tu wykres z kropkami kupna, sprzedaży i czekania oraz jego wynik.';
   return `<div class="card"><div class="row"><h2>Bot CycleMetric</h2><span class="chip">tylko podgląd</span></div><p class="sm" style="margin-top:6px">${why}</p>
-    <p class="sm">Bot działa osobno, korzysta z danych tej aplikacji (ryzyko, fazy cyklu) i niczego w niej nie zmienia ani nie podpowiada.</p></div>`;
+    <p class="sm">Bot działa osobno, korzysta z danych tej aplikacji (ryzyko, fazy cyklu) i niczego w niej nie zmienia ani nie podpowiada.</p>${sourceHtml()}</div>`;
 }
 
 export function mountBot(el: HTMLElement): void {
@@ -42,7 +50,7 @@ export function mountBot(el: HTMLElement): void {
       <div class="pills" style="margin-top:6px">${have.map(([k, n]) => `<button data-bs="${k}" class="${k === src ? 'on' : ''}">${esc(n)}</button>`).join('')}</div>
       <div class="row" style="margin-top:8px;align-items:flex-end"><span><span class="sm">wartość</span><div class="big">${usdS(sum.value)}</div></span><span style="text-align:right"><span class="sm">wpłaty ${usdS(sum.paid)}</span><br><b class="${(sum.gainPct ?? 0) >= 0 ? 'ok' : 'er'}">${sgn(sum.gainPct, 1, '%')}</b></span></div>
       ${last ? `<p class="sm" style="margin:6px 0 0">Ostatnia decyzja ${esc(dateUtc(dayT(last.data)))}: <b>${esc(last.akcja || last.typ)}</b>. ${esc(last.uzasadnienie)}</p>` : ''}
-      <p class="sm">Bot działa osobno i korzysta z danych tej aplikacji. Niczego w niej nie zmienia ani nie podpowiada. Dane z ${esc(dateUtc(b.fetchedAt))}.</p></div>
+      <p class="sm">Bot działa osobno i korzysta z danych tej aplikacji. Niczego w niej nie zmienia ani nie podpowiada. Dane z ${esc(dateUtc(b.fetchedAt))}.</p>${sourceHtml()}</div>
       <div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Decyzje na wykresie</h2><span class="chip">pinch-zoom</span></div>
       <div data-bot-ch style="padding:0 4px"></div><div class="sm" data-bot-ro style="padding:4px 12px"></div>
       <div class="sm" style="padding:2px 12px;display:flex;flex-wrap:wrap;gap:4px 12px">${BOT_TYPES.filter((t) => sum.counts[t.typ]).map((t) => `<span><span style="display:inline-block;width:10px;height:10px;border-radius:5px;background:${t.color};margin-right:4px;vertical-align:middle"></span>${esc(t.label)} (${sum.counts[t.typ]})</span>`).join('')}</div></div>
@@ -53,7 +61,7 @@ export function mountBot(el: HTMLElement): void {
         ${b.arena.map((r) => `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>${esc(r.bot)}<br><span class="sm">${r.transakcje} transakcji · koszty ${usdS(r.koszty)} · największy spadek ${fx(r.spadek_proc, 0)}%</span></span><span style="text-align:right"><b>${usdS(r.wartosc)}</b><br><span class="sm ${r.zysk >= 0 ? 'ok' : 'er'}">zysk ${usdS(r.zysk)}</span></span></div>`).join('')}</div>` : ''}
       ${b.checks.length ? `<div class="card"><h2>Kontrole zasad</h2>${b.checks.map((k) => `<div class="row" style="min-height:44px;border-top:1px solid var(--d);gap:8px"><span>${esc(k.kontrola)}<br><span class="sm">${esc(k.opis)}</span></span><span class="chip ${k.stan === 'ok' ? 'ok' : 'wa'}">${esc(k.stan)}</span></div>`).join('')}</div>` : ''}
       <div class="card"><h2>Ostatnie decyzje</h2>${rows.slice(-12).reverse().map(decisionRow).join('')}</div>`;
-    el.querySelectorAll<HTMLElement>('[data-bs]').forEach((x) => (x.onclick = () => { src = x.dataset.bs!; render(); }));
+    el.querySelectorAll<HTMLElement>('[data-bs]').forEach((x) => (x.onclick = () => { src = x.dataset.bs!; render(); el.dispatchEvent(new Event('cm-bot-bind')); }));
     const host = el.querySelector<HTMLElement>('[data-bot-ch]')!;
     const price = b.candles.map((c) => [dayT(c.data), c.zamkniecie] as [number, number]);
     const ser: LineSeries[] = [{ name: 'BTC', color: '#7d8799', pts: price, axis: 'R', width: 1.2, fmt: (v) => usd(v) }];
@@ -63,10 +71,22 @@ export function mountBot(el: HTMLElement): void {
     }
     chart = new MultiChart(host, ser, { height: 240, xMode: 'time', logR: true, fmtR: (v) => usd(v), readout: el.querySelector<HTMLElement>('[data-bot-ro]') });
   };
-  render();
-  if (BOT_DATA_BASE && state !== 'loading') {
+  const fetchNow = (force = false): void => {
+    if (state === 'loading') return;
     state = 'loading';
     if (!bundle) render();
-    loadBot().then((b) => { bundle = b ?? bundle; state = 'idle'; }).catch(() => { state = 'error'; }).finally(() => { if (el.isConnected) render(); });
-  }
+    loadBot(undefined, force).then((b) => { bundle = b ?? bundle; state = 'idle'; })
+      .catch((e) => { state = e instanceof BotNotPublished ? 'unpublished' : 'error'; })
+      .finally(() => { if (el.isConnected) { render(); bind(); } });
+  };
+  const bind = (): void => {
+    const save = el.querySelector<HTMLElement>('[data-bot-save]');
+    if (save) save.onclick = () => {
+      setBotSource(el.querySelector<HTMLInputElement>('[data-bot-base]')!.value, el.querySelector<HTMLInputElement>('[data-bot-tok]')!.value);
+      bundle = null; fetchNow(true);
+    };
+  };
+  el.addEventListener('cm-bot-bind', bind);
+  render(); bind();
+  fetchNow();
 }

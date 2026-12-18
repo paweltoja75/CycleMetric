@@ -6,7 +6,7 @@ const d = (data: string, typ: string, wartosc: number, wplaty: number, zrodlo = 
 
 describe('dane bota', () => {
   it('bez adresu publicznych danych nic nie pobiera', async () => {
-    expect(await loadBot('')).toBeNull();
+    expect(await loadBot('', true, '')).toBeNull();
   });
   it('podsumowanie liczy typy, ostatnią decyzję i wynik', () => {
     const s = botSummary([d('2024-01-08', 'kupno', 210, 200), d('2024-01-01', 'kupno', 100, 100), d('2024-01-15', 'czekaj', 220, 200), d('2024-01-02', 'kupno', 5, 5, 'swing')], 'symulacja');

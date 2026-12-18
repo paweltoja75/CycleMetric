@@ -1761,3 +1761,9 @@ czeka / trzyma|waits / holds
 weto danych|data veto
 Bot działa osobno, korzysta z danych tej aplikacji (ryzyko, fazy cyklu) i niczego w niej nie zmienia ani nie podpowiada.|The bot runs separately, uses this app's data (risk, cycle phases) and never changes or suggests anything in it.
 Bot jeszcze nie publikuje swoich wyników. Gdy powstanie publiczny plik z jego decyzjami, zobaczysz tu wykres z kropkami kupna, sprzedaży i czekania oraz jego wynik.|The bot does not publish its results yet. Once a public file with its decisions exists, you will see a chart with buy, sell and wait dots and its result here.
+odkup po sprzedaży|buy-back after a sale
+Źródło danych bota|Bot data source
+Adres plików|File address
+Token tylko do odczytu (opcjonalnie, dla prywatnego źródła)|Read-only token (optional, for a private source)
+Zapisz i pobierz|Save and fetch
+Token zostaje tylko w tym telefonie i nie trafia do kopii zapasowej.|The token stays on this phone only and is not included in backups.

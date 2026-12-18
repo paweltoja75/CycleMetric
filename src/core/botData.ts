@@ -6,10 +6,29 @@
  */
 import { fetchWithTimeout } from './dataClient';
 
-/** Adres bazowy publicznych danych bota. Pusty = bot jeszcze nie publikuje (ustawiony, gdy powstanie publiczne repo). */
-export const BOT_DATA_BASE = '';
+/**
+ * Domyślny adres publicznych danych bota (repo cyclemetric-bot-dane). Dopóki repo jest prywatne, zwraca 404
+ * i karta mówi, że bot jeszcze nie publikuje. Adres i token można zmienić w karcie bota (np. prywatne
+ * źródło z tokenem tylko do odczytu, gdy bot zacznie grać prawdziwymi pieniędzmi). Token zostaje w telefonie.
+ */
+export const BOT_DATA_BASE = 'https://raw.githubusercontent.com/paweltoja75/cyclemetric-bot-dane/main/panel/';
+const BASE_KEY = 'cm_bot_base';
+const TOKEN_KEY = 'cm_bot_token';
 
-export type BotDecisionType = 'kupno' | 'dopłata z rezerwy' | 'czekaj' | 'sprzedaż zysku' | 'sprzedaż ze stratą' | 'weto danych' | string;
+export const botBase = (): string => { try { return localStorage.getItem(BASE_KEY) || BOT_DATA_BASE; } catch { return BOT_DATA_BASE; } };
+export const botToken = (): string => { try { return localStorage.getItem(TOKEN_KEY) || ''; } catch { return ''; } };
+export function setBotSource(base: string, token: string): void {
+  try {
+    if (base.trim() && base.trim() !== BOT_DATA_BASE) localStorage.setItem(BASE_KEY, base.trim()); else localStorage.removeItem(BASE_KEY);
+    if (token.trim()) localStorage.setItem(TOKEN_KEY, token.trim()); else localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(KEY);
+  } catch { /* brak miejsca */ }
+}
+
+/** Błąd „brak publikacji” (404): repo z danymi jeszcze nie jest publiczne albo plik nie istnieje. */
+export class BotNotPublished extends Error {}
+
+export type BotDecisionType = 'kupno' | 'dopłata z rezerwy' | 'czekaj' | 'sprzedaż zysku' | 'sprzedaż ze stratą' | 'odkup' | 'weto danych' | string;
 
 export interface BotDecision {
   zrodlo: string; data: string; cena: number; ryzyko: number | null; faza: string | null;
@@ -36,8 +55,20 @@ const TTL = 3 * 3600_000;
 
 interface Table<T> { rows: T[]; meta?: BotMeta[] }
 
-async function table<T>(base: string, name: string): Promise<Table<T>> {
-  const r = await fetchWithTimeout(base.replace(/\/?$/, '/') + name, 12000);
+async function table<T>(base: string, name: string, token: string): Promise<Table<T>> {
+  const url = base.replace(/\/?$/, '/') + name;
+  let r: Response;
+  if (token) {
+    const ac = new AbortController();
+    const tm = setTimeout(() => ac.abort(), 12000);
+    try { r = await fetch(url, { signal: ac.signal, headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github.raw' } }); } finally { clearTimeout(tm); }
+  } else {
+    try { r = await fetchWithTimeout(url, 12000); } catch (e) {
+      if ((e as { status?: number }).status === 404) throw new BotNotPublished(name);
+      throw e;
+    }
+  }
+  if (r.status === 404) throw new BotNotPublished(name);
   if (!r.ok) throw new Error(`${name}: ${r.status}`);
   const j = (await r.json()) as Table<T>;
   if (!Array.isArray(j.rows)) throw new Error(`${name}: brak rows`);
@@ -49,13 +80,13 @@ export function cachedBot(): BotBundle | null {
 }
 
 /** Pobiera wszystkie pliki bota. Bez adresu bazowego zwraca null (bot jeszcze nie publikuje). */
-export async function loadBot(base = BOT_DATA_BASE, force = false): Promise<BotBundle | null> {
+export async function loadBot(base = botBase(), force = false, token = botToken()): Promise<BotBundle | null> {
   if (!base) return null;
   const c = cachedBot();
   if (c && !force && Date.now() - c.fetchedAt < TTL) return c;
   const [d, s, t, a, k] = await Promise.all([
-    table<BotDecision>(base, 'decyzje.json'), table<BotCandle>(base, 'swiece.json'), table<BotRank>(base, 'turniej.json'),
-    table<BotArena>(base, 'arena.json').catch(() => ({ rows: [] as BotArena[] })), table<BotCheck>(base, 'kontrola.json').catch(() => ({ rows: [] as BotCheck[] })),
+    table<BotDecision>(base, 'decyzje.json', token), table<BotCandle>(base, 'swiece.json', token), table<BotRank>(base, 'turniej.json', token),
+    table<BotArena>(base, 'arena.json', token).catch(() => ({ rows: [] as BotArena[] })), table<BotCheck>(base, 'kontrola.json', token).catch(() => ({ rows: [] as BotCheck[] })),
   ]);
   const out: BotBundle = { decisions: d.rows, candles: s.rows, ranking: t.rows, rankingMeta: t.meta ?? [], arena: a.rows, checks: k.rows, fetchedAt: Date.now() };
   try { localStorage.setItem(KEY, JSON.stringify(out)); } catch { /* brak miejsca: pokażemy bez cache */ }
@@ -68,6 +99,7 @@ export const BOT_TYPES: Array<{ typ: string; label: string; color: string }> = [
   { typ: 'dopłata z rezerwy', label: 'dopłata z rezerwy', color: '#86efac' },
   { typ: 'sprzedaż zysku', label: 'sprzedaż z zyskiem', color: '#38bdf8' },
   { typ: 'sprzedaż ze stratą', label: 'sprzedaż ze stratą', color: '#ef4444' },
+  { typ: 'odkup', label: 'odkup po sprzedaży', color: '#facc15' },
   { typ: 'czekaj', label: 'czeka / trzyma', color: '#94a3b8' },
   { typ: 'weto danych', label: 'weto danych', color: '#a78bfa' },
 ];
