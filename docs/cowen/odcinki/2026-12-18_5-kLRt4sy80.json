@@ -1,0 +1,257 @@
+{
+ "streszczenie": "Nagranie przedstawia panel dyskusyjny z konferencji 'Investing through the cycles' zatytułowany 'Conviction vs. Flexibility: Investing Through Uncertainty'. W dyskusji udział biorą Cem Karsan, Mark Yusko oraz Benjamin Cowen, a moderatorką jest Leah Thompson. Prelegenci analizują psychologię inwestowania, radzenie sobie z błędnymi prognozami oraz balans pomiędzy trzymaniem się tezy rynkowej a elastycznością przy napływie nowych danych. Ben Cowen opisuje swoje doświadczenia z rewizją prognoz na Q4, powołując się na analizę dominacji Bitcoina i historyczne cykle wyborcze (midterm). Cem Karsan przedstawia podejście oparte na strukturze rynku, modelowaniu rozkładu prawdopodobieństwa (forward distribution) oraz płynności rynkowej, ostrzegając przed pułapką kosztów utopionych (sunk cost fallacy). Mark Yusko definiuje fazy 4-letniego cyklu opartego na prawie Metcalfe'a, podziale na cztery pory roku i czterech typach uczestników rynku (inwestorzy, spekulanci, hazardziści, hedgery), wskazując na koncepcję trzech koszyków kapitałowych (liquidity, stay-rich, get-rich).",
+ "teza_glowna": "Skuteczne inwestowanie w warunkach niepewności wymaga łączenia głębokiego przekonania opartego na fundamentach matematycznych z elastycznością procesową i brakiem emocjonalnego przywiązania do pozycji przy zmianie faktów.",
+ "nastawienie": "mieszany",
+ "horyzont": "cykl",
+ "os_czasu": [
+  {
+   "czas": "00:00",
+   "co_mowi": "Plansza tytułowa panelu: Conviction vs. Flexibility: Investing Through Uncertainty z udziałem Cema Karsana, Marka Yusko, Bena Cowena i Leah Thompson.",
+   "co_widac": "Plansza tytułowa konferencji 'Investing through the cycles' ze zdjęciami prelegentów.",
+   "wniosek": "Wprowadzenie do debaty panelowej."
+  },
+  {
+   "czas": "01:07",
+   "co_mowi": "Ben Cowen tłumaczy, że w bessie można być niedźwiedziem, a w hossie bykiem, ale błędem jest trwanie przy spadkach podczas hossy. Podkreśla konieczność szybkiego piwotu i przyznania się do błędu.",
+   "co_widac": "Scena konferencyjna, czterech prelegentów na fotelach: Leah Thompson, Ben Cowen, Cem Karsan, Mark Yusko.",
+   "wniosek": "Elastyczność wymaga odrzucenia uporu i natychmiastowej reakcji na zachowanie ceny niezgodne z założeniami."
+  },
+  {
+   "czas": "03:10",
+   "co_mowi": "Cem Karsan wskazuje na konieczność budowy asymetrycznych pozycji, które z założenia dają elastyczność i ograniczają ryzyko w przypadku zmiany warunków rynkowych.",
+   "co_widac": "Cem Karsan z mikrofonem wypowiadający się na scenie.",
+   "wniosek": "Asymetria wypłaty chroni kapitał i pozwala przetrwać zmiany rynkowe bez konieczności zgadywania każdego ruchu."
+  },
+  {
+   "czas": "05:25",
+   "co_mowi": "Mark Yusko omawia zasadę 'strong convictions loosely held' oraz regułę RALF (Recognize, Admit, Learn, Forget) trenera Deana Smitha w procesie radzenia sobie z błędnymi decyzjami.",
+   "co_widac": "Mark Yusko wypowiadający się na scenie.",
+   "wniosek": "Błędy są nieuniknione; kluczem jest szybkie ich rozpoznanie, wyciągnięcie wniosków i przejście do kolejnej transakcji."
+  },
+  {
+   "czas": "08:48",
+   "co_mowi": "Ben Cowen omawia dominację Bitcoina (BTC.D) jako fundament swojej tezy od 2021 roku, tłumacząc wyższe dołki na wykresie dominacji w kontekście zacieśniania monetarnego.",
+   "co_widac": "Ben Cowen na scenie odpowiada na pytanie moderatorki.",
+   "wniosek": "Dopóki fundamentalne założenie makroekonomiczne i płynnościowe pozostaje nienaruszone, krótkoterminowy szum nie neguje długoterminowej tezy."
+  },
+  {
+   "czas": "10:30",
+   "co_mowi": "Cem Karsan opisuje podejście oparte na forward distribution – ciągłej aktualizacji rozkładu prawdopodobieństw pod wpływem nowych napływających informacji rynkowych.",
+   "co_widac": "Cem Karsan tłumaczący matematyczno-ilościowe podejście do tradingu.",
+   "wniosek": "Rynek to proces stochastyczny; odrzucenie określonych scenariuszy automatycznie zmienia wagi pozostałych wyników."
+  },
+  {
+   "czas": "13:46",
+   "co_mowi": "Mark Yusko tłumaczy mechanikę halvingu Bitcoina, koszt wydobycia jako dolną barierę cenową oraz prawo Metcalfe'a wyznaczające wartość godziwą sieci (fair value).",
+   "co_widac": "Mark Yusko gestykulujący i omawiający 4-letni cykl.",
+   "wniosek": "Cena w cyklu porusza się wokół wartości godziwej wyznaczanej przez prawo Metcalfe'a, wspierana przez koszty produkcji górników."
+  },
+  {
+   "czas": "17:30",
+   "co_mowi": "Ben Cowen porównuje 4-letni cykl Bitcoina do cykli wyborczych (midterm) na S&P 500 od 1957 roku, wskazując na regularność dołków w latach midterm.",
+   "co_widac": "Ben Cowen z mikrofonem omawia analogie historyczne S&P 500 i korelacje z krypto.",
+   "wniosek": "Czteroletnia cykliczność nie ogranicza się do halvingu Bitcoina, lecz odzwierciedla szersze zjawisko cyklu midterm na rynkach tradycyjnych."
+  },
+  {
+   "czas": "21:18",
+   "co_mowi": "Mark Yusko precyzuje, że cykl trwa 3 lata i 11 miesięcy (ok. 210 000 bloków), dzieląc go na cztery pory roku i klasyfikując uczestników rynku na 4 grupy.",
+   "co_widac": "Mark Yusko tłumaczy dynamikę rynku i poziomy cenowe względem fair value.",
+   "wniosek": "Bańki spekulacyjne powstają, gdy dźwignia finansowa odrywa cenę od fundamentalnej wartości sieci, po czym następuje czyszczenie lewara."
+  },
+  {
+   "czas": "27:05",
+   "co_mowi": "Ben Cowen odpowiada na pytanie z widowni dotyczące wskaźników ryzyka, stosunku BTC do złota i srebra oraz sekwencji dołków aktywów.",
+   "co_widac": "Uczestnik konferencji zadaje pytanie, następnie Ben Cowen odpowiada na scenie.",
+   "wniosek": "Metale szlachetne zazwyczaj osiągają dno przed akcjami i Bitcoinem, co stanowi wskaźnik wyprzedzający dla krypto."
+  },
+  {
+   "czas": "29:25",
+   "co_mowi": "Cem Karsan w rundzie podsumowującej ostrzega przed 'sunk cost fallacy' (pułapką utopionych kosztów) i radzi odrzucić myślenie 'muszę odrobić tę stratę'.",
+   "co_widac": "Cem Karsan podsumowujący swoje rady dla inwestorów.",
+   "wniosek": "Brak dyscypliny w zamykaniu nietrafionych pozycji prowadzi do kumulacji strat."
+  },
+  {
+   "czas": "31:00",
+   "co_mowi": "Mark Yusko przedstawia podział kapitału na 3 koszyki: Liquidity (10-15%), Get-Rich (10-15%) i Stay-Rich (70-80%), radząc inwestować bez emocji.",
+   "co_widac": "Mark Yusko podsumowujący ramy zarządzania portfelem.",
+   "wniosek": "Dywersyfikacja i kontrola wielkości pozycji są fundamentem ochrony bogactwa w warunkach zmienności."
+  },
+  {
+   "czas": "33:23",
+   "co_mowi": "Ben Cowen podsumowuje panel maksymą: 'Bears sound smart, bulls make money', wskazując na przewagę długoterminowego podejścia byczego.",
+   "co_widac": "Ben Cowen podsumowujący debatę, oklaski publiczności.",
+   "wniosek": "W długim horyzoncie czasowym gospodarka i innowacje rosną, premiując cierpliwych inwestorów."
+  }
+ ],
+ "wykresy": [],
+ "wskazniki": [
+  {
+   "nazwa": "Metcalfe's Law Fair Value Model",
+   "definicja": "Model wyceny sieci oparty na kwadracie liczby aktywnych użytkowników/uczestników sieci powiązany z modelem Tima Petersona (N-squared)",
+   "odczyt_teraz": "Wartość godziwa w okolicach 81 000 - 82 000 USD wg Marka Yusko",
+   "interpretacja": "Cena rynkowa poniżej fair value stanowi okazję dla inwestorów; powrót powyżej przyciąga spekulantów i traderów",
+   "nowy": false
+  },
+  {
+   "nazwa": "Bitcoin Dominance (BTC.D)",
+   "definicja": "Udział kapitalizacji rynkowej Bitcoina w całym rynku kryptowalut",
+   "odczyt_teraz": "Omawiane wybicie z dołka na poziomie 38%",
+   "interpretacja": "Wyższe dołki na BTC.D w reżimie zacieśniania monetarnego sygnalizują przepływ kapitału z altcoinów do Bitcoina",
+   "nowy": false
+  },
+  {
+   "nazwa": "BTC / Gold Ratio",
+   "definicja": "Stosunek ceny Bitcoina do ceny uncji złota",
+   "odczyt_teraz": "Około 17,5 uncji złota za BTC w momencie nagrania",
+   "interpretacja": "Wskaźnik wyceny względnej; dno w poprzednich cyklach wypadało w rejonie 10",
+   "nowy": false
+  },
+  {
+   "nazwa": "Risk Metric (Cowen)",
+   "definicja": "Znormalizowany wskaźnik ryzyka w skali 0-1 oparty na odchyleniach logarytmicznych",
+   "odczyt_teraz": "Około 0,15 (strefa niskiego ryzyka)",
+   "interpretacja": "Poziomy poniżej 0,20 historycznie wyznaczają strefy akumulacji i formowania dołka cyklu",
+   "nowy": false
+  }
+ ],
+ "poziomy_cenowe": [
+  {
+   "aktywo": "BTC",
+   "poziom": "81000 - 82000",
+   "rola": "cel/fair value wg modelu prawa Metcalfe'a (Yusko)"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "58000",
+   "rola": "aktualna cena rynkowa w trakcie dyskusji (poniżej fair value)"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "140000 - 170000",
+   "rola": "potencjalny cel w szczycie cyklu bez ekstremalnej dźwigni"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "220000 - 250000",
+   "rola": "ekstremalny cel hossy przy powrocie wysokiej dźwigni finansowej"
+  }
+ ],
+ "daty_i_analogie": [
+  "Cykle midterm na S&P 500: dołki w latach 1957, 1962, 1966, 1970, 1974, 1978, 1982, 2014, 2018, 2022",
+  "Czteroletni cykl wyborczy w USA jako główny motor płynności i regulacji",
+  "Analogia dołków aktywów: najpierw dno na złocie (np. 2007/2008), następnie akcje, a na końcu aktywa wysokiego ryzyka / krypto"
+ ],
+ "makro": [
+  "Zacieśnianie monetarne banków centralnych wypłukuje płynność i spekulację z rynku altcoinów do BTC",
+  "Korelacja rynków tradycyjnych z krypto: tąpnięcie na Nasdaq (-5% w jeden dzień) rzutuje na natychmiastową presję podażową na Bitcoinie",
+  "Otoczenie polityczno-regulacyjne po wyborach midterm wyznacza punkty zwrotne płynności rynkowej",
+  "Działania Fedu i Skarbu Państwa USA jako decydujące czynniki interwencji słownej w momentach skrajnego stresu rynkowego"
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "Złoto i srebro uformują trwałe dno cykliczne i zaczną rosnąć, a BTC/Gold spadnie w okolice 10",
+   "to": "Bitcoin uformuje ostateczne dno bessy przed silną średnioterminową rewersją do średniej",
+   "prawdopodobienstwo": "wysokie"
+  },
+  {
+   "jesli": "Rynek nie zareaguje odbiciem na poziomie fair value z modelu Metcalfe'a i spadnie poniżej kosztu krańcowego energii",
+   "to": "Górnicy ograniczą sprzedaż, wymuszając powrót ceny do równowagi rynkowej",
+   "prawdopodobienstwo": "bardzo wysokie"
+  }
+ ],
+ "cytaty": [
+  {
+   "czas": "01:10",
+   "tekst": "It's okay to be a bear in a bear market, it's okay to be a bull in a bull market, but it's not okay to be a bear in a bull market."
+  },
+  {
+   "czas": "05:48",
+   "tekst": "Strong convictions loosely held."
+  },
+  {
+   "czas": "07:33",
+   "tekst": "With every investment we get richer or wiser, never both."
+  },
+  {
+   "czas": "29:25",
+   "tekst": "Sunk costs are sunk costs."
+  },
+  {
+   "czas": "33:23",
+   "tekst": "The bears sound smart, the bulls make money."
+  }
+ ],
+ "co_nowego": [
+  "Prezentacja struktury portfela opartej na trzech koszykach: Liquidity, Get-Rich i Stay-Rich według Marka Yusko",
+  "Zastosowanie reguły RALF (Recognize, Admit, Learn, Forget) trenera Deana Smitha do zarządzania błędami tradingowymi",
+  "Podejście Cema Karsana do dystrybucji prawdopodobieństw (forward distribution) jako metody dynamicznej rewizji założeń rynkowych"
+ ],
+ "kluczowe_punkty": [
+  "Elastyczność inwestycyjna polega na natychmiastowej rewizji założeń przy pojawieniu się faktów sprzecznych z tezą rynkową.",
+  "Upór i próba udowodnienia racji rynkowi to najczęstsze źródło dotkliwych strat kapitałowych.",
+  "Pozycje powinny być strukturyzowane w sposób asymetryczny, aby chronić portfel przed niespodziewanymi ruchami przeciwnymi.",
+  "Cykl 4-letni Bitcoina odpowiada 3 latom i 11 miesiącom (210 tys. bloków) i idealnie współgra z cyklami wyborczymi midterm w USA.",
+  "Prawo Metcalfe'a wyznacza obiektywną wartość godziwą sieci Bitcoin, wokół której oscyluje cena rynkowa.",
+  "Uczestnicy rynku dzielą się na inwestorów, spekulantów, hedgerów i hazardzistów, z których ci ostatni napędzają szczytowe bańki na dźwigni.",
+  "Metale szlachetne stanowią wskaźnik wyprzedzający i zazwyczaj osiągają dno cyklu przed akcjami i Bitcoinem.",
+  "Psychologia inwestora: decyzje podejmowane w stanie największego dyskomfortu psychicznego historycznie przynoszą najwyższe zyski."
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Cykle",
+   "co_wyjasnia": "Wyjaśnia powiązanie 4-letniego cyklu Bitcoina z makroekonomicznym cyklem wyborczym midterm w USA oraz analogię dołków w latach midterm od 1957 roku.",
+   "sugestia": "Wzbogacenie tabeli lat midterm o adnotację dotyczącą fazy cyklu wyborczego i analogii do lat 1962, 1974, 1982.",
+   "gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC: Miesiące w latach midterm",
+   "laczy_z": "Miesiące w latach midterm",
+   "forma": "rozbudowa istniejącej karty"
+  },
+  {
+   "sekcja": "Makro",
+   "co_wyjasnia": "Wyjaśnia zjawisko sekwencji formowania dołków: najpierw złoto, następnie akcje, a na końcu Bitcoin.",
+   "sugestia": "Dodanie wskaźnika relacji BTC/Gold z zaznaczeniem historycznego poziomu dna cyklu (rejon 10 uncji).",
+   "gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Kolejność dołków",
+   "laczy_z": "Kolejność dołków",
+   "forma": "nowa seria na istniejącym wykresie"
+  },
+  {
+   "sekcja": "Kompas",
+   "co_wyjasnia": "Zawiera koncepcję wartości godziwej według prawa Metcalfe'a omawianą przez Marka Yusko.",
+   "sugestia": "Uzupełnienie notatek konferencyjnych ITC o wystąpienie Marka Yusko, Cema Karsana i Bena Cowena na temat elastyczności i 3 koszyków.",
+   "gdzie": "Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026",
+   "laczy_z": "Wnioski z ITC 2026",
+   "forma": "rozbudowa istniejącej karty"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Kalkulator trzech koszyków kapitałowych Marka Yusko (Płynność 10-15%, Stay-Rich 70-80%, Get-Rich 10-15%) wspomagający alokację aktywów i zarządzanie ryzykiem",
+   "dane_darmowe": "brak (kalkulator wewnętrzny na danych wprowadzanych przez użytkownika)",
+   "priorytet": "sredni",
+   "gdzie": "Więcej → Plan i zakupy: Moje cele",
+   "laczy_z": "Strategia",
+   "forma": "nowa karta obok wskazanej"
+  },
+  {
+   "pomysl": "Wskaźnik wyceny sieci oparty na Prawie Metcalfe'a (Metcalfe Fair Value Band) prezentujący odchylenie ceny BTC od wartości fundamentalnej sieci",
+   "dane_darmowe": "Liczba aktywnych adresów on-chain z darmowych API (np. CoinMetrics / Blockchain.info)",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Kompas → Teraz → Szczegóły: Poziomy do obserwacji",
+   "laczy_z": "Koszt nabycia holderów",
+   "forma": "rozbudowa istniejącej karty"
+  }
+ ],
+ "transkrypcja": "[00:00] All right. Well, hey everyone, and welcome to the final block of the ITC conference. What a great couple days it's been. So, today on this panel, we are talking\n[00:15] about conviction versus flexibility, which is a pretty perfect day to be talking about that. So, I know a lot of people say that conviction is easier on green days, but you know, then I don't know it might might be a little easier for you on a red day.\n[00:30] Um, so, actually, to kick things off, Ben, because I know we have a lot of ground to cover on this topic. Um, even when things turned more bullish in September, you stayed true to your projection that we could have a weak Q4.\n[00:54] And so, when we're talking about conviction versus uncertainty versus being willing to be flexible, at what point do you say, yes, this is still my conviction. What are the factors that actually go into evaluating if you're going to stick to your thesis, or if it's time to re-evaluate based on what the market is doing?\n[01:07] Yeah, that's a great question, and as I said this earlier, it's okay to be a bear in a bear market, it's okay to be a bull in a bull market, but it's not okay to be a bear in a bull market, right? So, when the market starts to show you things that are different than what you think, I think it's\n[01:21] worthwhile being able to pivot and pivot quickly. One of the biggest mistakes I have made as an investor is sometimes being too stubborn, right? You guys know me, I'm really stubborn about some of my views. So, when I am wrong, one of the things that I've\n[01:36] struggled with the most is coming to terms with that and saying, \"You know what? I'm wrong.\" And I was actually talking, I think, with with Mark about this uh not too long ago, and it it's one of the best things you can do, is to to admit that, because then you can start seeing the market in a in a different way. So,\n[01:51] you know, when we when we took out the September high, um oh sorry, when we took out the May high, I was, honestly, very perplexed at the time. And I put out the tweet that ended up being seen way more than I thought it was going to be.\n[02:05] Uh, and I said I was wrong. And that, you know, I I thought we would still see weakness in Q4, and I I think that you know, if we had started Q4 and we had continued higher, right, into October,\n[02:22] I would have said, \"You know what? Like, I'm also wrong about that, too.\" But, as it turns out, the weakness started almost exactly when Q4 started. And so then, what I decided to do is just lean into the to the view, right? And and\n[02:37] um actually, there is another speaker here earlier, uh it might have might have been Mark again. I'm not I'm not sure, but uh, but basically, what what the idea was was when you're when you're right about something, you know, it's like doubling up on it, right? And what people often do is when they're wrong, they double down.\n[02:49] But when you're when you when you see the market in a certain way, and it starts playing out in that way, it can often make sense to sort of double double up on it and really lean into it, because it's those highest-conviction trades that that pay off in the end. Mhm.\n[03:03] You have something to say, Cem? I got a few things to say. So, first of all, um this is not going to surprise anybody, but I think it's important to set up your trades\n[03:19] um to allow you to be flexible. So, a lot of this conviction versus flexibility comes down to positioning flexibly.\n[03:38] Uh and to do that, you need to really structure positions that are asymmetric. And so, I I really try and boil down my my trades to a much more detailed level of conviction.\n[03:56] What am I convicted in? What do I believe in? What is, where is the risk? Because every bet is a distributional probability of outcomes.\n[04:16] Where do do I have that that real fat pitch? And then, isolating the trade to take advantage of that. And if it's not working, that'll give you a much\n[04:33] less downside and an ability to turn quickly. Um, you also have to be, so that's one. Two, you also have to be incredibly not like flexible, like ready for new information. You need to be looking for what information, and know ahead of the time,\n[04:54] what would change my view. Like, when you go into the trade, it's not just structured flexibly, but knowing that if a or b happens, what is my out?\n[05:10] Right now, for example, I'm listening incredibly closely to the administration.\n[05:25] Market's down big. Normally, you would expect the Fed or the Treasury to come in and say something to calm the markets.\n[05:43] That's normal. Right? That's what we would expect. If it doesn't happen, that's very important. So, what are you listening for? What are you looking for? What's your signal?\n[05:59] And what would allow you to change your opinion? What would force you to change your opinion and to step back? Third thing: it's okay to not be in the market.\n[06:21] It's okay if you don't have conviction, or if there isn't a fat pitch, or there's not an asymmetric opportunity, to wait for that asymmetry. That's, that's kind of how I think about how I approach\n[06:36] my trading. Yeah, so I I look, I think to that point, you should never do anything if you don't have conviction, and conviction can only come from doing the work. Most people\n[06:55] actually don't do the work. They hear somebody talk about something, \"Oh, that sounds good. I'll do that.\" You should never act like that. You should actually do the work, make the decision yourself. And having conviction is important, but I always say strong convictions loosely held.\n[07:15] You know, Lord Keynes gave a speech and was very convicted about a bunch of things. A guy was in the front row, gave the same speech a week later, but he changed something. The guy said, \"Lord Keynes, last week, you said exactly the opposite.\" He said, \"Why yes, sir, when the facts change, I change my mind. What do you do?\" So, yeah, strong convictions loosely held.\n[07:36] But, without conviction, you won't act, and that's the really funny thing. Like, I joke all the time, which is not a joke, it's true, my wife's only seen me speak one time. She came to Vegas once because I used to speak a lot, and she finally said, \"All right, I'll come listen.\" And at the end,\n[07:51] you know, like the deeds, she says, \"Oh, my god, you can't say things like that.\" I'm like, \"Well, what did I say?\" She's, \"No, no. Not what you said, how you say it.\" Like, \"What do you mean?\" She says, \"Well, you say things so forcefully.\" Like, \"Well, what's wrong with that?\" She says, \"Well, people will believe you.\" I'm like, \"That's kind of the idea.\"\n[08:10] She says, \"Well, what if you're wrong?\" Like, \"I'm wrong all the time, I just change my mind.\" So, part of being wrong is, I think that is, it's going to be most of the time\n[08:29] if you're average. If you're above average, maybe it's a little less than most of the time. But the thing about it is, Dean Smith, the famous basketball coach said, \"You got to learn to RALPH.\" When you make a mistake, or you're wrong, you got to RALPH. You got to recognize it.\n[08:49] Hardest thing, because we're all egomaniacs and we're never wrong. Like Fonzie, you guys, who's Fonzie? Okay, he's the guy on TV, \"I'm r-r-r-r, I can't even say the word, wrong.\" So you got to recognize it, then you got to admit it.\n[09:05] That's even harder, because now you got to tell people that you were wrong. Then you got to learn from it. My favorite manager out in the West Coast has a sign, a little paper sign when you walk into his office, has this uh saying, says, \"With every investment, we get richer\n[09:28] or wiser, never both.\" You don't learn shit when you're right, because, \"Oh, how smart am I?\" You're breaking your arm patting yourself on the back, you don't evaluate what you did right, what you did wrong. When you're wrong,\n[09:44] you learn from it. But then the most important thing is F: forget it. You got to totally forget it and go to the next conviction.\n[09:59] So speaking of being wrong, Ben, a moment ago, you also said that a lot of people tend to double down when they're wrong. So, there's a fine line, right, between being early and being wrong. It's the euphemism for wrong.\n[10:14] So, sometimes when you're early, you're just maybe right before everyone else knew, and sometimes, are you so early that it is actually wrong? Like when do you know when you're on that line?\n[10:29] So, one of the things I say a lot is, you know, there's, and I this is a common saying, right, there's a difference between being right and making money. I've been right a lot in the past on certain things, but I didn't make a dime off of it, and there've been times where I was wrong,\n[10:44] where I made money, because I went and bought the thing anyways, even though I thought it was going to go down, and then when it went up, I was like, \"Well, I didn't buy as much as I wanted to, but at least I bought something.\" Um what I what I usually do is I I ask myself like, \"Has anything fundamentally changed?\"\n[11:00] I'll give you an example, and and this is something that I'm sure many people have heard me talk on end about, is Bitcoin dominance, right? I've made multi-hour videos on this for years, and in 2021,\n[11:17] when I first really got on the Bitcoin dominance train, when I saw sort of tighter monetary policy coming, I was bullish on Bitcoin dominance, right? I'm like, \"Guys, this thing's at 38%, and it was a higher low in 2021\n[11:34] than 2017, despite all the money printing, and despite the fact that the stable coin market cap, stable coin dominance, was way above where it was in 2017.\" So, what it showed me was that altcoins were already bleeding\n[11:51] to Bitcoin. And what I thought back then was that tighter monetary policy would basically allow for a lot of the froth in the industry to sort of just bleed out to Bitcoin, which is actually a good thing long-term, right? Like it's a good thing long-term for the for the sake of the asset class.\n[12:08] But then, in 2022, Ethereum had the merge, right? We had the eighth Bitcoin ratio rally back up. Everyone's like, \"Well, you're wrong about Bitcoin dominance.\" So I just kept asking myself, \"Has anything fundamentally changed?\" Right? Is the reason that I was bullish on it, has that actually changed?\n[12:28] And it hadn't, right? And then when you when you look at it, you can kind of zoom out now and be like, \"You know what? It was actually always printing higher lows for the last 5 or 6 years. It's just at the time, we couldn't see it.\" Right? It wasn't obvious back then. So, I just asked myself, \"Has anything fundamentally changed in what made me bullish on it in the first place?\" And if it hasn't, then I I tend to stick with the view.\n[12:47] Mhm. So, probably won't surprise the people that kind of follow me and what I do, but I think about everything\n[13:06] as a forward distribution. And that forward distribution, whether if it's a week or 2 weeks um so, people will ask for my view today.\n[13:25] And if a day goes by and nothing happens, that distribution has changed, because a certain number of outcomes have already come off the table for that day. If the market goes down,\n[13:42] or what whatever I'm looking at, one thing happens, a bunch of other things have changed in that distribution. Every day, you're collecting information\n[14:00] um that then changes the path. And so, one change is simply monitoring as that happens day forward, or move forward,\n[14:26] what has changed in the view. And so, and redefining what the new distribution probabilities look like. That big decline on Friday dramatically changed the forward distribution for things.\n[14:48] Um, and so, I think that's one. Two, in terms of change, but that's a structural change, and that's kind of modeled into how we look forward. Every day, we change our view. That's kind of, the facts change,\n[15:08] right? Change your mind. But there's another part, which is if the model itself is not working. If the assumptions you make, and that you model in your forward distribution, x happens, probabilities have changed,\n[15:28] but then y happens. That's, and again and again, you keep hitting low-probability events, at some point you have to say, \"Wait a second, what's wrong?\" Right? Or something is really uh an incredibly, you know, six sigma relative to your distribution, okay.\n[15:47] Something was wrong, right? Let's re-evaluate. And so, I try and approach it in a very quantitative way, and um that allows me to go back to to the books and rethink about\n[16:07] what's broken, if and when that ever happens. But I think again, time day forward, you are always changing your view. If you're not, then you're not being analytical, or thinking about the the outcomes ahead of you. Every day, we have more information. Even if nothing happens, that's information.\n[16:29] Um, so, I yeah, constantly changing our view, trying to watch and see if it's within sample to the model, and then what is, is the model working? You always have to be testing it that way. So, I want to dive a little more into that, because obviously, the\n[16:47] four-year cycle is a big topic. Right now, we have a whole panel on it, um and people are asking, \"Is this model broken?\" And so, how do you actually evaluate, you know, obviously beyond even just the Bitcoin four-year cycle, but any model in any investment thesis you're looking at, how would you actually evaluate if it is broken, and what does that mean?\n[17:16] Well, I I I mean, the four-year cycle is not not really a model. I mean, the four-year cycle is um I've heard a lot of people talk about it, and a lot of people debate about it, and what I think it is is what I said yesterday, which is humans are going to human,\n[17:34] and it's it's a reaction to what I think is the most brilliant piece of coding ever done by Satoshi Nakamoto, whoever he, she, they, he's he self-identified once as a he, so maybe it's a he.\n[17:53] Um, it's in the code. Every 4 years, the block rewards get cut in half. So on that day, in theory, half the miners will go out of business.\n[18:07] That doesn't happen. So what happens is the price is forced to adjust. And the price, as it adjusts, attracts attention. Look around the room. It's 90% guys.\n[18:24] Guys are hunter-gatherers, right? We are trained to see movement. We are trained, so when it's just flat, we don't care. When it moves, okay, now, and there are four types of market participants.\n[18:47] There are investors, people who buy assets below their fair value, or buy them at fair value, because they understand growth better than other people. Okay? That's an investor. And when the price, right after the halving, is down below fair value, and what is fair value? Fair value is that curve you keep seeing, right? The Metcalfe's law curve.\n[19:10] Networks are entirely valuable. Metcalfe's law gives us a perfect model, and it has since 2013, of what the network value is, and it's related to the inverse of the square of the number of participants.\n[19:30] And Metcalfe's an MIT guy, very smart, figured that out. And if you want to know the exact fair value, just go to Tim Peterson's website at N-Squared, my first of three shout outs. So that's my first shout out. The second is I'm wearing Mount Sock, Mount Got, Mount Socks socks, which I do every day. So today, I have the Genesis block socks, because I talked about money earlier, and that's why Bitcoin was created.\n[19:54] And then, the third shout out is you know, I'm a venture capitalist during most of my life, and one of our portfolio companies is Arch, so talk to them. Um, but the the the Metcalfe's law model\n[20:14] is the determination of value. So, when we're below the fair value, the investors start to move it, and it starts to come back up. Well, then what happens? As the price starts to move, the traders come in. Traders don't give a crud about fair value. They just want movement,\n[20:34] long or short. As we hit fair value, now the hedgers, okay, what is a speculator? A speculator is just the opposite side of a hedger. Whether you're producing oil, gold, Bitcoin,\n[20:53] if you produce it, and we trade below your cost of production, you will not sell. Bitcoin's never traded below the cost of electricity. It never will.\n[21:07] Everybody's thinking it's going to go back to 10,000, it's just just not. Unless all of a sudden electricity is free, which is not, we're just not going there, because it's never traded below the cost of electricity, because the miner won't sell it\n[21:23] at a loss. So, as it become, the speculators then come in, and the price moves more. Well, now the market gets wrecked, because now as price starts to go parabolic, the gamblers come in, the fourth market participants.\n[21:47] They're stupid, they use leverage, they don't pay attention, and they get wrecked, because they human, they buy what they wish they would have bought, and they do it with leverage, and they're my brother. They get wrecked\n[22:04] on the other side, and I shouldn't throw my brother under the bus, but whatever. Um, and then we start over. And that happens over 4 years, and it happens in four cycles, equal, about 365-ish days,\n[22:27] winter, spring, summer, and fall. And it is written into the code, and it's not going away. And everyone says, \"Oh, but the block rewards keep getting smaller.\" It doesn't matter.\n[22:42] The miners still have to protect the network. I'd like to just add too, you know, I mean people talk about the four-year cycle as it relates to Bitcoin, um and you know we don't know if it's if it's because of the halving, exactly what is it\n[22:58] related to. I know a lot of people think that, but there's this cyclical nature that exists in all markets. Uh again, and I've mentioned this many times, if you look at the S&P 500, there were major lows in kind of like the end of 1957,\n[23:19] '62, '66, '70, '74, '78, and '82. These were all midterm years. Sometimes, the market bottom occurred kind of near the end of the midterm year. Sometimes, it was more like in May,\n[23:36] but it it it went on for decades. And even in the last decade, we saw the stock market sort of sell off at the end of 2014, after the midterms, right? Cem was talking about this earlier, too, uh for this year.\n[23:54] End of 2018, right, the final sell-off was after the midterms. In 2022, it was sort of going into the midterms. But, this cyclical behavior has existed outside of Bitcoin\n[24:12] before. So, has it failed in other markets? Yes, right? Like in 1982, we had a low, and then the next major low wasn't until 1987, so it was 5 years. So, for me to look to say, \"You know what? It's broken,\"\n[24:28] I would either need to see the market go up during a year that it normally doesn't, like the midterm year, or to see it go down a lot during a year that it doesn't normally go down. We sort of almost got a taste of that in 2020,\n[24:46] but then they just printed money, right? And and things ended up just being kind of the same thing. So, I'd I'd have to see something break, and this is why I say it's tempting to want to bet against it, and it will be wrong at some point, but I I think there's more money to be made in betting that will continue to play out,\n[25:06] then constantly saying it's going to it's going to be over. Well, add just a little bit here uh You stole my thunder. I was going to say talk about four-year cycles. Um\n[25:27] What happens every 4 years? Elections happen every 4 years. What really matters to crypto? Regulation, the dollar. Uh I think that's the biggest driver. We've seen, we've done a lot of studies on midterms and other assets.\n[25:52] Um this effect is dramatically like bigger in the '60s and particularly the '70s, uh but '60s and '70s, and it's exactly the period where we see much more political turnover and upheaval.\n[26:10] Um when we go into populist periods like that, which we are entering now, uh the transition politically is more violent and more disruptive, and the regulatory, as you're going to see here as we go through the midterms, becomes more violent as well. So, it's a pressure. It's not\n[26:35] a law, um, but I think that's the core driver. We can look at patterns, and a lot of technicals outside of this is um all have core drivers, and what I challenge and encourage people to do is not just follow patterns, you get gets you 70, 65, 70% of the way there,\n[26:56] but to dig deeper and ask why, and try and connect the dots, cuz then you can find when it doesn't work as well. It becomes a better signal. So, that's my kind of two cents. The last thing I'll say, kind of touching on Mark's kind of points earlier, I wouldn't split into necessarily four, I really think of it as the old school,\n[27:19] you know, there's uh where the rubber meets the road, buyers and sellers. In the short term, markets are a voting machine, don't ever forget that. Uh so many people try and draw magical conclusions off so many other things. Uh at the end of the day, you know,\n[27:37] how many buyers are there and how many sellers, and what's driving it? In the short-term flows, structural versus from options, from liquidity, from all these other sources are uh much bigger, much more dominant, much more important than any fundamental driver.\n[27:59] Um, but at the end of the day, markets are a weighing machine, and uh structural realities do win in the long term. Well, no, and that that's the biggest point, Cem, in in that it's the duration mismatch. People say, \"Well, how can someone in the same firm be long and short the same\n[28:18] security?\" Well, it's just different time frames. So, but I I'm going to push a little harder on this, that I actually think it is a law. It's Metcalfe's law, and it's not 4 years, it's 3 years and 11 months, because it has to do with the number of blocks, not a calendar, and that's why we had the weird fourth quarter last year.\n[28:38] So, 3 years and 11 months, 40,000 blocks, and what's going to happen is we we went through winter, right? The price today is below fair value. Fair value is up towards 81, 82,000, where it's 58, right around the cost, a little higher than the cost of electricity. So, who's going to buy today?\n[28:59] Is it going to be the speculators? Nope. Is it going to be the gamblers? Nope. Is it going to be the traders? Nope. It's going to be the investors. People like Michael Saylor, right? People like myself, we started on Monday a dollar-cost averaging for the rest of the year. We're just going to buy a certain amount every Monday,\n[29:19] and that's what happens. And as we go through spring, and spring is choppy, and think about spring. It's not like awesome, per se. It's windy, it's rainy. Okay? So, we're going to spend a year-ish in this chop, and then we're going to get to summer, and we're going to start to approach fair value again.\n[29:43] And as we approach fair value, that's when the traders come back, and they'll start to push it faster. Then we get to crypto summer. Crypto summer is where we transition from the hedgers selling again, the miners selling again, and then the gamblers will come back. If they get a lot of leverage, we'll go super parabolic,\n[30:04] and if you look at Metcalfe's law, it says we should be around 140 to 170. Okay, we could get to 220, 250, if we get a lot of leverage back. If we don't get a lot of leverage back, we won't go that high, because the leverage is what pushes you\n[30:26] beyond fair value. If you look at any asset, you've seen a bunch of charts, right? They look like this, but then there's some other line like this, and that's humans are going to human. They're going to buy what they wish they would have bought, they're going to sell what they're about to need, they're going to buy what they wish they'd run. Think about this: 20 years,\n[30:46] if you bought bonds and held them, you made 6 and 1/2. Awesome. If you bought equities, you made 10 and 1/2. More awesome. Bought a 60/40, you made 8 and 1/2. What did the average individual investor make over that last 20 years?\n[31:07] 2.9% because they can't help themselves. They can't help themselves to buy the top and then sell the bottom.\n[31:22] So, I know as we were walking on stage, we had quite a few people come up asking if they could ask questions, and so do we have a runner with a microphone? Cuz if not, I do have a final question for you guys, but if we do, we'll save time for a little bit. I think we can. Can we get someone uh to do?\n[31:40] Okay. Here, you can just take this one and then we can pass that. Yep. Perfect. Yeah, so if you have a question for anyone on stage, we just uh we're just discussing that on the way up, because so many people came up asking. So, there you go.\n[32:00] Hi, thank you very much. Um, in particular, uh Mark Yusko, it's just been really impressive listening to you speak. Um it's like the level of knowledge that you have, or or any of you, is is difficult to imagine. But,\n[32:19] um I was wondering if you had any recommendations on books that I should read or how I should educate myself. I mean, I've done Gareth Soloway's Master Trading Course, but if I want to achieve a high level of expertise as a trader, um are there books that I should be reading, particular economic geniuses that we should be studying or knowing to get to this level?\n[32:46] Well, trading is is is a different level of of of knowledge. I mean, I'm I don't I'm I'm a shitty trader, actually. I'm a I'm better investor, I think. I mean, immodestly, I guess.\n[32:59] Listen to these guys, if you if you want trading, and and all the people who have spoken, you know, watch their stuff. But in terms of books, um there's a guy, Jack Schwager, who has written New Market Wizards and a bunch of things, and he's got books specializing on traders,\n[33:17] uh the Turtle Traders, uh that that's like the legendary group of traders out of Chicago, uh and just emulating them. You know, the thing about learning is and mentors, they don't have to be a physical person, right? You can learn from a book. And so, reading real-life stories and biographies\n[33:38] about people you admire, people like great traders or, you know, Peter Brandt. I don't know if he's written a book, but reading anything about Peter Brandt will teach you a lot about trading.\n[33:55] All right, we'll take maybe one more question, then we'll do a final wrap up before we Yep. Uh thank you so much for the panel, guys. It was uh really amazing. Uh I have a question, um Ben, it's for you. Um\n[34:16] So, I guess I I I saw your video that you uh uh uploaded I think just yesterday. Um and then uh it's about like Bitcoin uh when measured against gold,\n[34:39] um it's at around 17 and 1/2, um and and you have compared that to the past couple uh bottom of the bear markets, where it touched the ratio of 10. Um and also like when when you had the chance to uh\n[35:01] uh say that you know like all the uh bottom of the uh Bitcoin bear markets, they went below uh the balance price. Um so, I guess like also you said it was following the silver path from 15k to 126, and then uh it's at 40, 41, right now.\n[35:25] Um um given that the risk level is around 1.49 or 1.5, um which of these three metrics do you bank on strongly?\n[35:46] I mean, I normally just stick to the risk metrics. I don't think it's not 1.1, it's like it's it's um like 0.15, I think, is what you is what you're saying. But uh I'm using them to look for confluence. Um I mentioned this during my talk, I think actually Jim talked about it too, as well, and that's that normally\n[36:09] like assets like gold, during cycles like this, they tend to bottom before assets like stocks and Bitcoin. We saw that in 2018, we saw that in 2022, and if you want to look at it outside of the lens of the four-year cycle, we also saw it in 2007 and 2008. I mean, gold bottomed in\n[36:30] I think October of 2007, and then star or something like that, and then or maybe October 2008, and stocks didn't bottom for half a year after that. So, it's hard to get super bullish on assets like Bitcoin immediately\n[36:51] when gold and silver just keep basically kicking the bucket every single day, right? Especially when we see them, they tend to bottom out. Those assets tend to bottom out first. So, when you look at the valuation of Bitcoin against gold, you know, Bitcoin, if when you value it in silver, it already swept the lows from last cycle.\n[37:12] It hasn't done that against gold yet, and I think it probably will, and that is still lower from here. So the way that happens, theoretically, right, is if gold bottoms before Bitcoin, gold starts going up, while Bitcoin is still going down, that ratio can quickly get to that that that level,\n[37:32] and then when it reaches that, just like it did when it on its silver valuation, you'd likely see some type of a large mean reversion back up to the upside. And what's interesting is it kind of all lines up. I mean, if if you listen to uh Jim's presentation earlier, it all lines up. I mean, it it really does. Like, we're in the we're kind of going into a crisis right now, potentially. I mean, it's already the the Nasdaq was down 5% on Friday\n[37:55] alone. It's potentially happening all like as we speak. All right. So, just to wrap things up, we're going to do a very quick lightning round um for each of you. And so, since this is about investing through uncertainty, if someone here is feeling very uncertain in the market right now, what's something you would tell them?\n[38:21] Let me start. So so, um first of all, sunk costs are sunk costs.\n[38:39] People have such a hard time letting go of, \"Oh, I got to make this back,\" or \"I got to, you know, uh every day is a new day, and every day has a new forward distribution. Just make sure you're not being emotional.\n[39:03] Right? Be very qual-, you know, quantitative in what you're deciding. Be very process-oriented, that allows you to look forward where you are. Like I said, every day something happens, you move forward,\n[39:27] and if what you were betting on has now become less likely, then if as long as you're following a process, and it's not an emotional response, you need to be decisive and\n[39:49] make that trade. That doesn't mean you can't re-enter that trade if the facts change, and that's okay. Often you're better off, from a probability perspective, of cutting a position if you don't believe it's working, and then re-entering sometime higher,\n[40:12] if the probability is now favor the the outcome again. That's hard for people to process, right? Don't get caught feeling like, \"Oh, I got to make x back.\"\n[40:32] That is the the way to you know, lots of lost money over time. Um be process-oriented and not emotional. I think if you follow those two things, you'll end up in a better spot in the long run. Yeah. So, I I'd echo that completely. You don't have to make the money back the same way you lost it.\n[40:53] Um, first company I worked for, our cups, our coffee cups, said \"Invest without emotion.\" You know, most people are are too emotional. So, following a plan, as Cem said, is is really important. Look, the ability to make decisions in uncertainty\n[41:17] is a superpower. So, you know, aspiring to superpower is good, but it's hard, you know? And and the more uncertainty, the harder it is. But, it is the superpower, and it's where all the great returns come from.\n[41:35] The the challenge for investors that I would say, when you're feeling, you know, that emotion, is, look, if you feel really good about or if you feel good about an investment, you're probably going to lose money. If you feel really good,\n[41:54] you're going to get your ass kicked. Okay? If you feel bad, you'll probably make some money. If you feel super sick to your stomach, like it just, \"Oh, my god, I can't believe I'm going to do this,\"\n[42:12] you'll probably make a lot of money. And at the end of the day, when No, I'm serious, deadly serious, and I can give you lots and lots of examples. Um He's not wrong. And the the real key here is pay attention to your buckets. All of us have three buckets. We have our liquidity bucket,\n[42:33] funds our lifestyle. You need to immunize that, it's 10 to 15%, make sure it's safe and secure. Use things like STRC, Stretch, you're going to hear from Michael later, okay? Then you got your get-rich bucket, 10 to 15%, okay? That's you're going to do the friend's condo deal, the brother-in-law's venture, you're going to lose all that, so keep it small. No, I'm just kidding around.\n[42:53] Um, and then 70 to 80% in the middle is the stay-rich bucket. So, the stay-rich bucket needs to be diversified, and when you have uncertainty, you need to be more diversified.\n[43:10] Now, you say, \"Wait, you said, Mark, yesterday, you said concentration makes you rich, diversification keeps you rich.\" Yes, I did. And so, the get-rich bucket can make you rich, can also make you poor. So, make sure you're paying attention to how you feel when you're managing that stay-rich bucket.\n[43:33] I think the the one piece of advice I would say, and this is, you know, someone who has been pretty bearish on Bitcoin, you know, since last year, is, and I I tell I've told myself this every day this year,\n[43:53] is the bears sound smart, the bulls make money. That's what I tell myself. Over a long enough period of time, the bears sound smart, the bulls make money. I've been bearish, right? There's been reasons to be bearish, and we could still see the markets go down for a little bit. But over the long haul, I think that's the advice I would tell a young person, like\n[44:13] in 50 years, like if you're just buying stocks, or buying Bitcoin, and you're buying it for the long haul, you have to ask yourself, are you buying it for tomorrow? Like if I go buy Bitcoin tomorrow, am I going to sell it the next day? No, it it would be a longer-term it'd be a longer-term view. So, try to keep the long term in mind, because if you look at a at a chart of the S&P, I mean, even\n[44:31] even with the 2000s, the 1970s, yes, there was long periods of time where we didn't go anywhere, but over a long enough period of time, the bulls are are right. And can I double tap on that? Cuz that's what Ben says is so important is that liquidity bucket, cash, things like Stretch,\n[44:53] equities have to dominate the get-rich bucket, right? You got to beat inflation, you got to have equities, and then you got to take the illiquidity premium. In that last 15%, okay, that is the multigenerational asset, there's only two things: gold and Bitcoin.\n[45:10] That's it. And so, to not be super bullish on those assets over the long term, in the face of everything I talked about during money markets and mayhem, that's the real key, is on that long-term focus,\n[45:29] you can't be anything but wildly optimistic and happy. All right, everyone, this was conviction versus flexibility. Thank you, Ben, Cem, and Mark so much.",
+ "_model": "gemini-3.8-flash",
+ "_model_transkrypcji": "gemini-3.7-flash",
+ "_video": {
+  "id": "5-kLRt4sy80",
+  "title": "Conviction vs. Flexibility: Investing Through Uncertainty - ITC Conference 2026",
+  "published": "2026-12-18",
+  "published_at": "2026-12-18T21:54:16+00:00",
+  "url": "https://www.youtube.com/watch?v=5-kLRt4sy80",
+  "short": false,
+  "ch": "Benjamin Cowen",
+  "chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+  "file": "odcinki/2026-12-18_5-kLRt4sy80.md"
+ }
+}

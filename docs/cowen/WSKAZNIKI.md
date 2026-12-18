@@ -4,6 +4,10 @@ Generowane automatycznie z odcinków.
 
 | Wskaźnik | Ile razy | Ostatnio | Ostatni odczyt | Definicja | Odcinki |
 |---|---|---|---|---|---|
+| Metcalfe's Law Fair Value Model | 1 | 2026-12-18 | Wartość godziwa w okolicach 81 000 - 82 000 USD wg Marka Yusko | Model wyceny sieci oparty na kwadracie liczby aktywnych użytkowników/uczestników sieci powiązany z modelem Tima Petersona (N-squared) | [2026-12-18](odcinki/2026-12-18_5-kLRt4sy80.md) |
+| Bitcoin Dominance (BTC.D) | 1 | 2026-12-18 | Omawiane wybicie z dołka na poziomie 38% | Udział kapitalizacji rynkowej Bitcoina w całym rynku kryptowalut | [2026-12-18](odcinki/2026-12-18_5-kLRt4sy80.md) |
+| BTC / Gold Ratio | 1 | 2026-12-18 | Około 17,5 uncji złota za BTC w momencie nagrania | Stosunek ceny Bitcoina do ceny uncji złota | [2026-12-18](odcinki/2026-12-18_5-kLRt4sy80.md) |
+| Risk Metric (Cowen) | 1 | 2026-12-18 | Około 0,15 (strefa niskiego ryzyka) | Znormalizowany wskaźnik ryzyka w skali 0-1 oparty na odchyleniach logarytmicznych | [2026-12-18](odcinki/2026-12-18_5-kLRt4sy80.md) |
 | Stock-to-Flow Ratio (S2F) | 1 | 2026-12-18 | Wysoki dla złota i Bitcoina; niski/zerowy dla walut fiducjarnych. | Stosunek istniejących zasobów aktywa (stock) do jego rocznej nowej produkcji/wydobycia (flow). Wskaźnik rzadkości twardego pieniądza. | [2026-12-18](odcinki/2026-12-18_zihquczEXAY.md) |
 | Utrata siły nabywczej USD od 1913 r. | 1 | 2026-12-18 | Spadek o 97,5% (dolar z 1913 r. jest dziś warty 2,5 centa). | Skumulowany spadek realnej wartości nabywczej dolara amerykańskiego od momentu powołania Fed i odejścia od parytetu kruszcowego. | [2026-12-18](odcinki/2026-12-18_zihquczEXAY.md) |
 | US Dollar Index (DXY) jako miara względna | 1 | 2026-12-18 | Wysoki nominalnie, ale oparty na porównaniu z walutami słabszymi. | Indeks porównujący wartość dolara do koszyka innych walut fiducjarnych (głównie EUR, JPY, GBP). | [2026-12-18](odcinki/2026-12-18_zihquczEXAY.md) |

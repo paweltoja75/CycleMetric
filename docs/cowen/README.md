@@ -4,6 +4,10 @@ Lista kanałów: [kanaly.json](kanaly.json).
 
 Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odcinki/`, zbiór wskaźników w [WSKAZNIKI.md](WSKAZNIKI.md), surowe dane w `odcinki/*.json`.
 
+## 2026-12-18 · Benjamin Cowen · [Conviction vs. Flexibility: Investing Through Uncertainty - ITC Conference 2026](odcinki/2026-12-18_5-kLRt4sy80.md)
+- mieszany: Skuteczne inwestowanie w warunkach niepewności wymaga łączenia głębokiego przekonania opartego na fundamentach matematycznych z elastycznością procesową i brakiem emocjonalnego przywiązania do pozycji przy zmianie faktów.
+- 💡 Wskaźnik wyceny sieci oparty na Prawie Metcalfe'a (Metcalfe Fair Value Band) prezentujący odchylenie ceny BTC od wartości fundamentalnej sieci
+
 ## 2026-12-18 · Benjamin Cowen · [Mark Yusko: The Three M’s of Macro: Money, Markets & Mayhem - ITC Conference 2026](odcinki/2026-12-18_zihquczEXAY.md)
 - byczy: Waluty fiducjarne nie są pieniądzem, lecz podlegającym stałej dewaluacji narzędziem redystrybucji bogactwa, a jedyną ochroną przed upadkiem obecnego ładu walutowego i dominacji dolara jest rzadki, niezależny pieniądz – złoto i przede wszystkim Bitcoin.
 

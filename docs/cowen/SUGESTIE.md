@@ -14,16 +14,19 @@ Generowane automatycznie.
 - Wprowadzić notatkę makro-technologiczną w BRIEF podsumowującą implikacje wzrostu agentów AI dla wyceny sieci L2, stablecoinów oraz infrastruktury płatniczej crypto rails. · gdzie: Raporty → Notatki → Notatki: BRIEF · łączy z: BRIEF · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md))
 
 ## Cykle
+- Wzbogacenie tabeli lat midterm o adnotację dotyczącą fazy cyklu wyborczego i analogii do lat 1962, 1974, 1982. · gdzie: Analiza → Cykle → Cykle BTC → Cykle BTC: Miesiące w latach midterm · łączy z: Miesiące w latach midterm · forma: rozbudowa istniejącej karty ([2026-12-18](odcinki/2026-12-18_5-kLRt4sy80.md))
 - Wzbogacenie katalogu długich cykli o 'Cykl Walut Rezerwowych' (Reserve Currency Cycle 80-100 lat) z osią czasu imperiów. · gdzie: Analiza → Cykle → Mapa cykli · łączy z: Mapa cykli · forma: rozbudowa istniejącej karty ([2026-12-18](odcinki/2026-12-18_zihquczEXAY.md))
 - Dodać nakładkę znormalizowanego wykresu ROI po podwyżkach stóp w latach midterm (wrzesień 2018 vs wrzesień 2022 vs obecny cykl). ([2026-12-17](odcinki/2026-12-17_-3PlpRFHHnY.md))
 - Wdrożenie modułu 'Benner Cycle Overlay' oraz wizualizacji kanału 100-letniego log-channel dla głównych indeksów. ([2026-12-16](odcinki/2026-12-16_3dueKjG3bXo.md))
 - Dodanie modelu 18-letniego cyklu nieruchomościowego (Harrison/Patel) z podziałem na 7 faz makro oraz oznaczeniem aktualnego etapu (Winner's Curse). · gdzie: Analiza → Cykle → Mapa cykli: Mapa cykli · łączy z: Mapa cykli (Katalog cykli z filtrami i zgodnością długich cykli) · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md))
 
 ## Kompas
+- Uzupełnienie notatek konferencyjnych ITC o wystąpienie Marka Yusko, Cema Karsana i Bena Cowena na temat elastyczności i 3 koszyków. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-18](odcinki/2026-12-18_5-kLRt4sy80.md))
 - W karcie 'Obserwacja dna i szczytu' dodać warunki weryfikacji dna: 1) Skupienie ≥25% Realized Cap w paśmie 200WMA na URPD, 2) Wystąpienie kapitulacji czasowej LTH (Time-Pain), 3) Mean Reversion Index < Q10. · gdzie: Analiza → Kompas → Dno i szczyt: Obserwacja dna i szczytu · łączy z: Obserwacja dna i szczytu · forma: rozbudowa istniejącej karty ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
 - Uzupełnienie notatek konferencyjnych o podsumowanie 7 faz 18-letniego cyklu i kryteriów trzech transakcji pokoleniowych. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 (Notatki z wystąpień konferencji ITC 2026) · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md))
 
 ## Makro
+- Dodanie wskaźnika relacji BTC/Gold z zaznaczeniem historycznego poziomu dna cyklu (rejon 10 uncji). · gdzie: Analiza → Makro → Rynki → BTC na tle rynków: Kolejność dołków · łączy z: Kolejność dołków · forma: nowa seria na istniejącym wykresie ([2026-12-18](odcinki/2026-12-18_5-kLRt4sy80.md))
 - Dodanie wskaźnika siły nabywczej dolara (Purchasing Power of USD) oraz wyceny BTC w ujęciu realnym (oczyszczonym o M2/inflację) obok DXY. · gdzie: Analiza → Makro → Rynki → BTC na tle rynków · łączy z: Siła względem złota · forma: nowa seria na istniejącym wykresie ([2026-12-18](odcinki/2026-12-18_zihquczEXAY.md))
 - Zaimplementować panel korelacji kroczącej BTC z indeksem DXY oraz rentownościami obligacji w interwałach tygodniowych. ([2026-12-17](odcinki/2026-12-17_-3PlpRFHHnY.md))
 - Dodanie wykresu 'US Interest vs Tax Revenue' oraz wskaźnika rozbieżności rentowności obligacji względem rynku akcji. ([2026-12-16](odcinki/2026-12-16_3dueKjG3bXo.md))
@@ -44,6 +47,8 @@ Generowane automatycznie.
 - Wzbogacić analizę podaży stablecoinów o metrykę wolumenu transakcji mikropłatności M2M/AI na L2 (Base, Arbitrum, Solana) obok tradycyjnego wskaźnika SSR i podaży. · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Podaż stablecoinów · łączy z: Podaż stablecoinów · forma: nowa seria na istniejącym wykresie ([2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md))
 
 ## Pomysły ogólne
+- [sredni] Kalkulator trzech koszyków kapitałowych Marka Yusko (Płynność 10-15%, Stay-Rich 70-80%, Get-Rich 10-15%) wspomagający alokację aktywów i zarządzanie ryzykiem · dane: brak (kalkulator wewnętrzny na danych wprowadzanych przez użytkownika) ([2026-12-18](odcinki/2026-12-18_5-kLRt4sy80.md))
+- [wysoki] Wskaźnik wyceny sieci oparty na Prawie Metcalfe'a (Metcalfe Fair Value Band) prezentujący odchylenie ceny BTC od wartości fundamentalnej sieci · dane: Liczba aktywnych adresów on-chain z darmowych API (np. CoinMetrics / Blockchain.info) ([2026-12-18](odcinki/2026-12-18_5-kLRt4sy80.md))
 - [sredni] Kalkulator / wykres 'Realna Siła Nabywcza Gotówki vs BTC' pokazujący historyczną utratę siły nabywczej USD (od 1913 r. i od 2009 r.) względem koszyka dóbr, złota i Bitcoina. · dane: FRED (CPIAUCNS, M2SL) ([2026-12-18](odcinki/2026-12-18_zihquczEXAY.md))
 - [niski] Karta 'Cykle Hegemonii Walutowej' przedstawiająca historyczną długość życia walut rezerwowych świata oraz obecny wiek rezerwowego dolara amerykańskiego (od 1944 r.). · dane: Dane historyczne publiczne / domena publiczna ([2026-12-18](odcinki/2026-12-18_zihquczEXAY.md))
 - [wysoki] Implementacja wskaźnika True Market Mean (Realized Price podzielony przez Liveliness) obok klasycznego Realized Price i kosztu STH/LTH. · dane: skąd wziąć dane: Glassnode (darmowe metryki Realized Price i Liveliness) lub CoinMetrics Community Data ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))

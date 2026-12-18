@@ -1,6 +1,105 @@
 {
-"updated": "2026-12-18T20:10:50Z",
+"updated": "2026-12-18T23:54:50Z",
 "episodes": [
+{
+"id": "5-kLRt4sy80",
+"title": "Conviction vs. Flexibility: Investing Through Uncertainty - ITC Conference 2026",
+"date": "2026-12-18",
+"pub": "2026-12-18T21:54:16+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=5-kLRt4sy80",
+"thumb": "https://i.ytimg.com/vi/5-kLRt4sy80/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-18_5-kLRt4sy80.md",
+"teza": "Skuteczne inwestowanie w warunkach niepewności wymaga łączenia głębokiego przekonania opartego na fundamentach matematycznych z elastycznością procesową i brakiem emocjonalnego przywiązania do pozycji przy zmianie faktów.",
+"nastawienie": "mieszany",
+"horyzont": "cykl",
+"streszczenie": "Nagranie przedstawia panel dyskusyjny z konferencji 'Investing through the cycles' zatytułowany 'Conviction vs. Flexibility: Investing Through Uncertainty'. W dyskusji udział biorą Cem Karsan, Mark Yusko oraz Benjamin Cowen, a moderatorką jest Leah Thompson. Prelegenci analizują psychologię inwestowania, radzenie sobie z błędnymi prognozami oraz balans pomiędzy trzymaniem się tezy rynkowej a elastycznością przy napływie nowych danych. Ben Cowen opisuje swoje doświadczenia z rewizją prognoz na Q4, powołując się na analizę dominacji Bitcoina i historyczne cykle wyborcze (midterm). Cem Karsan przedstawia podejście oparte na strukturze rynku, modelowaniu rozkładu prawdopodobieństwa (forward distribution) oraz płynności rynkowej, ostrzegając przed pułapką kosztów utopionych (sunk cost fallacy). Mark Yusko definiuje fazy 4-letniego cyklu opartego na prawie Metcalfe'a, podziale na cztery pory roku i czterech typach uczestników rynku (inwestorzy, spekulanci, hazardziści, hedgery), wskazując na koncepcję trzech koszyków kapitałowych (liquidity, stay-rich, get-rich).",
+"punkty": [
+"Elastyczność inwestycyjna polega na natychmiastowej rewizji założeń przy pojawieniu się faktów sprzecznych z tezą rynkową.",
+"Upór i próba udowodnienia racji rynkowi to najczęstsze źródło dotkliwych strat kapitałowych.",
+"Pozycje powinny być strukturyzowane w sposób asymetryczny, aby chronić portfel przed niespodziewanymi ruchami przeciwnymi.",
+"Cykl 4-letni Bitcoina odpowiada 3 latom i 11 miesiącom (210 tys. bloków) i idealnie współgra z cyklami wyborczymi midterm w USA.",
+"Prawo Metcalfe'a wyznacza obiektywną wartość godziwą sieci Bitcoin, wokół której oscyluje cena rynkowa.",
+"Uczestnicy rynku dzielą się na inwestorów, spekulantów, hedgerów i hazardzistów, z których ci ostatni napędzają szczytowe bańki na dźwigni.",
+"Metale szlachetne stanowią wskaźnik wyprzedzający i zazwyczaj osiągają dno cyklu przed akcjami i Bitcoinem.",
+"Psychologia inwestora: decyzje podejmowane w stanie największego dyskomfortu psychicznego historycznie przynoszą najwyższe zyski."
+],
+"wskazniki": [
+{
+"n": "Metcalfe's Law Fair Value Model",
+"o": "Wartość godziwa w okolicach 81 000 - 82 000 USD wg Marka Yusko",
+"i": "Cena rynkowa poniżej fair value stanowi okazję dla inwestorów; powrót powyżej przyciąga spekulantów i traderów",
+"nowy": false
+},
+{
+"n": "Bitcoin Dominance (BTC.D)",
+"o": "Omawiane wybicie z dołka na poziomie 38%",
+"i": "Wyższe dołki na BTC.D w reżimie zacieśniania monetarnego sygnalizują przepływ kapitału z altcoinów do Bitcoina",
+"nowy": false
+},
+{
+"n": "BTC / Gold Ratio",
+"o": "Około 17,5 uncji złota za BTC w momencie nagrania",
+"i": "Wskaźnik wyceny względnej; dno w poprzednich cyklach wypadało w rejonie 10",
+"nowy": false
+},
+{
+"n": "Risk Metric (Cowen)",
+"o": "Około 0,15 (strefa niskiego ryzyka)",
+"i": "Poziomy poniżej 0,20 historycznie wyznaczają strefy akumulacji i formowania dołka cyklu",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli Złoto i srebro uformują trwałe dno cykliczne i zaczną rosnąć, a BTC/Gold spadnie w okolice 10 → Bitcoin uformuje ostateczne dno bessy przed silną średnioterminową rewersją do średniej",
+"Jeśli Rynek nie zareaguje odbiciem na poziomie fair value z modelu Metcalfe'a i spadnie poniżej kosztu krańcowego energii → Górnicy ograniczą sprzedaż, wymuszając powrót ceny do równowagi rynkowej"
+],
+"sekcje": [
+{
+"sekcja": "Cykle",
+"co_wyjasnia": "Wyjaśnia powiązanie 4-letniego cyklu Bitcoina z makroekonomicznym cyklem wyborczym midterm w USA oraz analogię dołków w latach midterm od 1957 roku.",
+"sugestia": "Wzbogacenie tabeli lat midterm o adnotację dotyczącą fazy cyklu wyborczego i analogii do lat 1962, 1974, 1982.",
+"gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC: Miesiące w latach midterm",
+"laczy_z": "Miesiące w latach midterm",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Makro",
+"co_wyjasnia": "Wyjaśnia zjawisko sekwencji formowania dołków: najpierw złoto, następnie akcje, a na końcu Bitcoin.",
+"sugestia": "Dodanie wskaźnika relacji BTC/Gold z zaznaczeniem historycznego poziomu dna cyklu (rejon 10 uncji).",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Kolejność dołków",
+"laczy_z": "Kolejność dołków",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"sekcja": "Kompas",
+"co_wyjasnia": "Zawiera koncepcję wartości godziwej według prawa Metcalfe'a omawianą przez Marka Yusko.",
+"sugestia": "Uzupełnienie notatek konferencyjnych ITC o wystąpienie Marka Yusko, Cema Karsana i Bena Cowena na temat elastyczności i 3 koszyków.",
+"gdzie": "Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026",
+"laczy_z": "Wnioski z ITC 2026",
+"forma": "rozbudowa istniejącej karty"
+}
+],
+"pomysly": [
+{
+"pomysl": "Kalkulator trzech koszyków kapitałowych Marka Yusko (Płynność 10-15%, Stay-Rich 70-80%, Get-Rich 10-15%) wspomagający alokację aktywów i zarządzanie ryzykiem",
+"dane_darmowe": "brak (kalkulator wewnętrzny na danych wprowadzanych przez użytkownika)",
+"priorytet": "sredni",
+"gdzie": "Więcej → Plan i zakupy: Moje cele",
+"laczy_z": "Strategia",
+"forma": "nowa karta obok wskazanej"
+},
+{
+"pomysl": "Wskaźnik wyceny sieci oparty na Prawie Metcalfe'a (Metcalfe Fair Value Band) prezentujący odchylenie ceny BTC od wartości fundamentalnej sieci",
+"dane_darmowe": "Liczba aktywnych adresów on-chain z darmowych API (np. CoinMetrics / Blockchain.info)",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Kompas → Teraz → Szczegóły: Poziomy do obserwacji",
+"laczy_z": "Koszt nabycia holderów",
+"forma": "rozbudowa istniejącej karty"
+}
+]
+},
 {
 "id": "zihquczEXAY",
 "title": "Mark Yusko: The Three M’s of Macro: Money, Markets & Mayhem - ITC Conference 2026",
