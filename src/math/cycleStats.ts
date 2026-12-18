@@ -1,5 +1,6 @@
 /** Cykle BTC i kalendarze cykli. Czyste funkcje, bez DOM. */
 import type { Point } from './stats';
+import { BENNER as BA } from './cycleWaves';
 
 export const DAY = 86_400_000;
 
@@ -94,11 +95,8 @@ export function lastCompletedStats(cycles: Cycle[]): { halvingToTop: number[]; t
 // ---------------------------------------------------------------- Benner
 
 /** Lata z karty Samuela Bennera (1875), w wersji powszechnie przedrukowywanej. Hipoteza, nie prognoza. */
-export const BENNER = {
-  panic: [1927, 1945, 1965, 1981, 1999, 2019, 2035, 2053],
-  good: [1926, 1935, 1945, 1953, 1962, 1972, 1980, 1989, 1999, 2007, 2016, 2026, 2034, 2043, 2053],
-  hard: [1924, 1931, 1942, 1951, 1958, 1969, 1978, 1985, 1995, 2005, 2012, 2023, 2032, 2040, 2050],
-};
+/** Lata z karty Bennera, z jednego źródła (cycleWaves): A panika, B dobre czasy, C ciężkie czasy. */
+export const BENNER = { panic: BA.A, good: BA.B, hard: BA.C };
 
 export function bennerPosition(year: number): { now: string; nextGood: number; nextHard: number; nextPanic: number } {
   const nx = (a: number[]) => a.find((y) => y > year) ?? NaN;

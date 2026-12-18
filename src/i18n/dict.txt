@@ -1628,3 +1628,31 @@ Ryzyko on-chain: wykres znów rysuje historię|On-chain risk: the chart draws hi
 #sesji: fundusze|#sessions: funds
 oddały na rynek #×|released #×
 tyle BTC, ile w tym czasie wydobyto (ok. #BTC dziennie). Do podaży z kopalni dochodzi więc podaż z ETF.|as much BTC to the market as was mined in that time (about #BTC a day). So ETF supply adds to mining supply.
+Cykl i średnie|Cycle and averages
+Historia ryzyka i średnie ›|Risk history and averages ›
+Bitcoin|Bitcoin
+Polityczne|Political
+Koniunkturalne|Business cycles
+Długie i światowe|Long and global
+Benner|Benner
+Średnia grupy|Group average
+Średnia grupy teraz|Group average now
+Zbieżne dołki|Converging lows
+Zbieżne szczyty|Converging highs
+rośnie|rising
+spada|falling
+Co to jest.|What it is.
+Jak używać.|How to use it.
+słabe dowody|weak evidence
+umiarkowane dowody|moderate evidence
+mocne dowody (dane)|strong evidence (data)
+Pokaż na wykresie|Show on chart
+Ukryj z wykresu|Hide from chart
+A panika|A panic
+B dobre czasy|B good times
+C ciężkie czasy|C hard times
+Szczyt fali = hossa (+#%), dołek = bessa (−#%). Daty punktów zwrotnych pochodzą z literatury i danych, a przyszłe to projekcja rytmu. Cykle są nieregularne i część jest kwestionowana, dlatego każdy ma opis siły dowodów. Dwa palce: powiększenie, podwójne dotknięcie: cały zakres.|Wave top = bull market (+#%), bottom = bear market (−#%). Turning-point dates come from the literature and data; future ones are a projection of the rhythm. Cycles are irregular and some are disputed, so each has a note on the strength of evidence. Two fingers: zoom, double tap: full range.
+Cykl #-letni BTC|#-year BTC cycle
+Nieruchomości (Kuznets)|Real estate (Kuznets)
+Kondratiew (surowce)|Kondratiev (commodities)
+Benner (B i C)|Benner (B and C)

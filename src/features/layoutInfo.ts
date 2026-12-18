@@ -56,7 +56,7 @@ export const INFO: Record<string, [nazwa: string, coPokazuje: string]> = {
   midterm: ['Zakupy pod koniec roku midterm', 'Wyniki zakupów w Q4 lat midterm.'],
   midtermmonths: ['Miesiące w latach midterm', 'Tabela zwrotów miesięcznych BTC w latach midterm.'],
   season: ['Kontekst sezonowy', 'Lato, Q4, szczyt apatyczny, rok midterm: wzorce jako tło.'],
-  waves: ['Fale cykli', 'Hossy i bessy BTC jako fale.'],
+  waves: ['Fale cykli', 'Cykle w grupach (Bitcoin, polityczne, koniunkturalne, długie i światowe, Benner A/B/C), średnia tylko w grupie, faza i opis każdego cyklu.'],
   mapa: ['Mapa cykli', 'Katalog cykli (Kitchin, Juglar, Kondratiew, Benner…) z filtrami i zgodnością długich cykli.'],
   brief: ['BRIEF', 'Dziennik tez i migawek z tagami, archiwum i oceną po czasie.'],
   monthly: ['Raport miesięczny', 'Podsumowanie miesiąca do udostępnienia.'],
