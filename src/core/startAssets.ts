@@ -3,13 +3,14 @@
  * wszystkie z darmowych źródeł bez klucza.
  * - pary krypto i złoto: Binance (jak w Chart Lab),
  * - indeksy i ropa: FRED (dzienne zamknięcia sesji),
- * - dominacje i kapitalizacje (BTC.D, ETH.D, USDT.D, TOTAL, TOTAL3): CoinGecko /global.
- *   CoinGecko za darmo nie daje historii tych wartości, więc aplikacja zapisuje jeden odczyt dziennie
- *   i wykres rośnie od pierwszego uruchomienia. Nie dorysowujemy niczego.
+ * - dominacje i kapitalizacje (BTC.D, ETH.D, USDT.D, TOTAL, TOTAL3): historia dzienna od 2013
+ *   z bezkluczowego data-api CoinMarketCap (globalHistory.ts). Gdy CMC nie odpowiada, zapasowo
+ *   CoinGecko /global: tylko bieżący odczyt, zapisywany raz dziennie. Nie dorysowujemy niczego.
  */
 import type { Kline } from './dataClient';
 import { fetchWithTimeout } from './dataClient';
 import { loadSynthetic } from './synthetic';
+import { cachedGlobalRows, globalSeries, loadGlobalRows, rowValue } from './globalHistory';
 
 export type StartKind = 'pair' | 'fred' | 'global';
 export interface StartAsset { id: string; label: string; kind: StartKind; dec: number; unit: string }
@@ -103,8 +104,10 @@ export function loadGlobal(): Promise<GlobalSnap | null> {
   return gLoading;
 }
 
-/** Historia dzienna z zapisanych odczytów jako płaskie świece. */
+/** Historia dzienna: CoinMarketCap, a gdy jej brak, zapisane odczyty CoinGecko (płaskie świece). */
 export function globalBars(id: string): Kline[] {
+  const cmc = globalSeries(id);
+  if (cmc.length) return cmc;
   return readJson<GlobalSnap[]>(GHIST, []).map((g) => {
     const v = globalValue(id, g);
     return [Math.floor(g.at / DAY) * DAY, v, v, v, v, 0] as Kline;
@@ -128,6 +131,16 @@ export function startQuote(id: string, onReady?: () => void): { v: number; ch: n
   const a = startAsset(id);
   if (!a) return null;
   if (a.kind === 'global') {
+    const rows = cachedGlobalRows();
+    const sig = (r: typeof rows): string => `${r.length}:${r[r.length - 1]?.join() ?? ''}`;
+    void loadGlobalRows().then((r) => r.length && sig(r) !== sig(rows) && onReady?.());
+    const last = rows[rows.length - 1];
+    if (last && Date.now() - last[0] < 3 * DAY) {
+      const v = rowValue(id, last);
+      const prev = rows[rows.length - 2];
+      const ch = prev ? (v / rowValue(id, prev) - 1) * 100 : NaN;
+      return { v, ch, dec: a.dec, unit: a.unit };
+    }
     const g = cachedGlobal();
     if (!g || Date.now() - g.at > 10 * 60_000) void loadGlobal().then((x) => x && onReady?.());
     if (!g) return null;

@@ -1822,3 +1822,4 @@ Wszystkie odcinki są już przeanalizowane.|All episodes are already analysed.
 Żaden odcinek nie ma jeszcze analizy.|No episode has been analysed yet.
 Nie ma jeszcze zaakceptowanych sugestii.|No accepted suggestions yet.
 Wszystkie sugestie są zaakceptowane.|All suggestions are accepted.
+Pobieram historię z CoinMarketCap…|Loading history from CoinMarketCap…|Lade Verlauf von CoinMarketCap…|Cargando historial de CoinMarketCap…|Chargement de l’historique depuis CoinMarketCap…|Carico lo storico da CoinMarketCap…|Carregando histórico do CoinMarketCap…
