@@ -50,7 +50,7 @@ export function extremeFear(f: Point[], closes: Point[], lvl = 10): { last: numb
 
 export function mountFng(el: HTMLElement): void {
   el.innerHTML = `<div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Strach i chciwość w czasie</h2><span class="chip" data-fg-st>…</span></div><div data-fg-s style="padding:0 12px"></div><div data-fg-ch style="padding:0 4px"></div><div class="sm" data-fg-ro style="padding:4px 12px"></div>
-  <p class="sm" style="padding:0 12px">Długie okresy strachu (poniżej 25) często pokrywały się z dołkami, a skrajna chciwość z lokalnymi szczytami. Zielona linia 10 i zielone punkty: strefa ≤ 10, rzadka kapitulacja nastrojów, którą Cowen nazywa oknem największej okazji do akumulacji. Indeks bywa jednak w strachu tygodniami, więc to kontekst, a nie sygnał. Źródło: alternative.me.</p></div>`;
+  <p class="sm" style="padding:0 12px">Długie okresy strachu (poniżej 25) często pokrywały się z dołkami, a skrajna chciwość z lokalnymi szczytami. Zielona linia 10 i zielone punkty: strefa ≤ 10, rzadka kapitulacja nastrojów, którą Cowen nazywa oknem największej okazji do akumulacji. Wiersz „BTC 180 dni po” pokazuje, jak to wyglądało w liczbach: dno często przychodziło dopiero później. Indeks bywa jednak w strachu tygodniami, więc to kontekst, a nie sygnał. Źródło: alternative.me.</p></div>`;
   loadFng()
     .then((r) => {
       const now = Date.now();

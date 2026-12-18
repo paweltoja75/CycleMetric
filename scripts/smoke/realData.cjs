@@ -8,7 +8,8 @@ const fs = require('fs');
 const [, , url = 'http://localhost:4173/', out = 'smoke-out'] = process.argv;
 (async () => {
   fs.mkdirSync(out, { recursive: true });
-  const b = await chromium.launch();
+  // Na Androidzie zapytania idą natywnym HTTP (bez CORS), więc tu wyłączamy CORS, żeby FRED działał jak w telefonie.
+  const b = await chromium.launch({ args: ['--disable-web-security'] });
   const p = await b.newPage({ viewport: { width: 400, height: 860 } });
   const errs = [];
   p.on('pageerror', (e) => errs.push('JS: ' + e.message));
