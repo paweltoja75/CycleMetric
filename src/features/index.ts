@@ -35,6 +35,8 @@ import { mountLeverage } from './sentiment/leverageView';
 import { mountFng } from './sentiment/fngView';
 import { mountLedger } from './portfolio/ledgerView';
 import { mountAcademy, mountCompass, mountDrawdown, mountMidtermMonths, mountWatch } from './compass/compassView';
+import { mountHoldAdd } from './portfolio/holdAddView';
+import { mountSnowChart } from './portfolio/snowChartView';
 import { mountFngGauge, mountQuick } from './start/quickView';
 import { mountNotify } from './notify/notifyView';
 import { mountBrief, mountScenarios } from './brief/briefView';
@@ -97,6 +99,8 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   leverage: mountLeverage,
   fng: mountFng,
   ledger: mountLedger,
+  holdadd: mountHoldAdd,
+  snowchart: mountSnowChart,
   loukas: mountLoukas,
   compass: mountCompass,
   watch: mountWatch,
