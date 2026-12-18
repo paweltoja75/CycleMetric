@@ -62,6 +62,7 @@ export const INFO: Record<string, [nazwa: string, coPokazuje: string]> = {
   brief: ['BRIEF', 'Dziennik tez i migawek z tagami, archiwum i oceną po czasie.'],
   monthly: ['Raport miesięczny', 'Podsumowanie miesiąca do udostępnienia.'],
   scenarios: ['Scenariusze', 'Scenariusze z prawdopodobieństwami.'],
+  bot: ['Bot CycleMetric (podgląd)', 'Tylko do oglądania: wykres BTC z kropkami decyzji bota (kupno, dopłata, sprzedaż z zyskiem lub stratą, czekanie), wartość i wpłaty, turniej strategii, historia od 2019, kontrole zasad. Bot żyje w osobnym repo, korzysta z danych aplikacji i niczego w niej nie zmienia ani nie sugeruje. Tu nie trafiają sugestie z odcinków.'],
   replaygame: ['Decyzja w ciemno', 'Gra: decyzja na ukrytym fragmencie historii.'],
   replay: ['Market Replay', 'Odtwarzanie historii rynku.'],
   snow: ['Kula Śnieżna', 'Wartość portfela, wynik i cel nominalny.'],

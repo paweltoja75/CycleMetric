@@ -102,8 +102,8 @@ export const LAYOUT: Tab[] = [
     { id: 'notatki', label: 'Notatki', blocks: [
       { sw: 'rp-notes', title: 'Notatki', items: [['BRIEF', 'brief'], ['Raport miesięczny', 'monthly'], ['Scenariusze', 'scenarios']] },
     ] },
-    { id: 'trening', label: 'Trening', blocks: [
-      { sw: 'rp-train', title: 'Trening', items: [['Decyzja w ciemno', 'replaygame'], ['Market Replay', 'replay']] },
+    { id: 'trening', label: 'Trening i bot', blocks: [
+      { sw: 'rp-train', title: 'Trening i bot', items: [['Decyzja w ciemno', 'replaygame'], ['Market Replay', 'replay'], ['Bot', 'bot']] },
     ] },
   ] },
   { page: 'wiecej', id: 'wiecej', label: 'Więcej', subs: [

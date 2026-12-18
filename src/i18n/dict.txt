@@ -1740,3 +1740,24 @@ Historycznie w tej fazie najlepiej:|Historically best in this phase:
 10Y wg miedź/złoto:|10Y implied by copper/gold:
 10Y z modelu|10Y from model
 Płynność globalna (Howell)|Global liquidity (Howell)
+Trening i bot|Training and bot
+Bot|Bot
+Bot CycleMetric|CycleMetric bot
+tylko podgląd|view only
+Nasz bot|Our bot
+Bot swingowy|Swing bot
+Na sucho|Dry run
+Decyzje na wykresie|Decisions on the chart
+Turniej strategii|Strategy tournament
+Historia od 2019 (symulacja)|History since 2019 (simulation)
+te same wpłaty|same deposits
+Kontrole zasad|Rule checks
+Ostatnie decyzje|Latest decisions
+kupno|buy
+dopłata z rezerwy|top-up from reserve
+sprzedaż z zyskiem|sale at a profit
+sprzedaż ze stratą|sale at a loss
+czeka / trzyma|waits / holds
+weto danych|data veto
+Bot działa osobno, korzysta z danych tej aplikacji (ryzyko, fazy cyklu) i niczego w niej nie zmienia ani nie podpowiada.|The bot runs separately, uses this app's data (risk, cycle phases) and never changes or suggests anything in it.
+Bot jeszcze nie publikuje swoich wyników. Gdy powstanie publiczny plik z jego decyzjami, zobaczysz tu wykres z kropkami kupna, sprzedaży i czekania oraz jego wynik.|The bot does not publish its results yet. Once a public file with its decisions exists, you will see a chart with buy, sell and wait dots and its result here.

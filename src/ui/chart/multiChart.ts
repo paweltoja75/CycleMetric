@@ -14,6 +14,8 @@ export interface LineSeries {
   fmt?: (v: number) => string;
   /** kolor każdego punktu: seria rysowana kropkami (np. cena kolorowana ryzykiem) */
   colors?: string[];
+  /** promień kropek dla serii z `colors` (domyślnie 2,4, przy gęstych danych 1,6) */
+  dotR?: number;
 }
 
 export interface MultiChartOptions {
@@ -330,7 +332,7 @@ export class MultiChart {
       if (s.colors) {
         const vis = s.pts.filter(([x]) => x >= this.a && x <= this.b).length;
         const step = Math.max(1, Math.floor(vis / (plotW * 1.2)));
-        const r = vis > plotW ? 1.6 : 2.4;
+        const r = s.dotR ?? (vis > plotW ? 1.6 : 2.4);
         for (let i = 0; i < s.pts.length; i += step) {
           const [x, y] = s.pts[i];
           if (x < this.a || x > this.b) continue;
