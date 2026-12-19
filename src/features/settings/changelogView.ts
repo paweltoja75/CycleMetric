@@ -1,4 +1,4 @@
-import { CHANGELOG, releaseKind } from '../../data/changelog';
+import { CHANGELOG, changesLabel } from '../../data/changelog';
 import { versionLabel } from '../../core/updateCheck';
 import { esc } from '../ui';
 import { bindUpdateRow, updateRowHTML } from './updateView';
@@ -12,10 +12,8 @@ export const APP_BUILD: number | null = Number(ENV?.VITE_APP_BUILD) || null;
 export const APP_LABEL: string = APP_BUILD ? versionLabel(APP_VERSION, APP_BUILD) : `${APP_VERSION} (lokalna)`;
 const SEEN = 'cm_seen_version';
 
-const kindLabel = (v: string): string => ({ major: 'duża zmiana', minor: 'nowości', patch: 'poprawki' })[releaseKind(v)];
-
 const list = (n = CHANGELOG.length): string =>
-  CHANGELOG.slice(0, n).map((r, i) => `<div style="border-top:1px solid var(--d);padding:8px 0"><div class="row"><b>${esc(r.title)}</b>${i === 0 ? '<span class="chip ok">nowe</span>' : ''}</div><div class="sm">${esc(r.version)} · <span>${kindLabel(r.version)}</span> · ${esc(r.date)}</div>
+  CHANGELOG.slice(0, n).map((r, i) => `<div style="border-top:1px solid var(--d);padding:8px 0"><div class="row"><b>${esc(r.title)}</b>${i === 0 ? '<span class="chip ok">nowe</span>' : ''}</div><div class="sm">${esc(r.version)} · <span>${changesLabel(r.changes)}</span> · ${esc(r.date)}</div>
     <ul style="margin:6px 0 0 18px;padding:0">${r.items.map((x) => `<li class="sm" style="margin:3px 0;color:var(--t1)">${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
 /** Karta w Więcej: numer wersji i pełna lista zmian. */

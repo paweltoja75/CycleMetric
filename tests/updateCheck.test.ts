@@ -10,6 +10,8 @@ describe('sprawdzanie aktualizacji', () => {
     expect(isNewer('1.0.60', 'lokalna')).toBe(false);
     // stara numeracja 1.0.N (do buildu 92) musi widzieć nową jako nowszą
     expect(isNewer('1.27.1', '1.0.92')).toBe(true);
+    expect(isNewer('1.28.10', '1.27.1')).toBe(true);
+    expect(isNewer('1.28.10', '1.28.9')).toBe(true);
     expect(isNewer('1.28.0', '1.27.9')).toBe(true);
   });
   it('ta sama wersja z wyższym buildem to też aktualizacja', () => {
