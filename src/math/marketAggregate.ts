@@ -186,3 +186,71 @@ export function pillarAgreement(now: PillarNow, wide = 0.4): { spread: number; s
   const spread = (now[hot.id] as number) - (now[cold.id] as number);
   return { spread, split: spread >= wide, cold, hot };
 }
+
+/**
+ * Linia agregatu na Pulpicie (Saz, 19.12.2026): „bliżej kryzysu czy dalej od kryzysu”.
+ * Te same sześć filarów, ale ułożone w jedną oś koniunktury: 0 = kryzys (tanio, strach, ciasna
+ * płynność, wysoki stres), 1 = dodruk i pompowanie (drogo, chciwość, luźna płynność, spokój).
+ * Płynność i stres liczą się odwrotnie niż w ryzyku, bo ciasno i nerwowo = bliżej kryzysu.
+ */
+export const PULSE_FLIP: ReadonlySet<PillarId> = new Set<PillarId>(['liq', 'stress']);
+
+const flip = (id: PillarId, v: number): number => (PULSE_FLIP.has(id) ? 1 - v : v);
+
+/** Filary przeliczone na oś kryzys (0) – pompowanie (1). */
+export function pulseParts(now: PillarNow): PillarNow {
+  const out: PillarNow = {};
+  for (const d of PILLARS) { const v = now[d.id]; out[d.id] = v == null || !Number.isFinite(v) ? null : flip(d.id, v); }
+  return out;
+}
+
+export function pulseNow(now: PillarNow, min = 3): { total: number | null; n: number } {
+  return aggregateNow(pulseParts(now), min);
+}
+
+export function pulseSeries(p: PillarSeries, grid: number[], min = 3): Point[] {
+  const q: PillarSeries = {};
+  for (const d of PILLARS) { const s = p[d.id]; if (s) q[d.id] = s.map(([t, v]) => [t, flip(d.id, v)] as Point); }
+  return aggregateSeries(q, grid, min);
+}
+
+/** Strefy linii: dół czerwony (kryzys), góra zielona (pompowanie). */
+export const PULSE_ZONES: Array<{ to: number; name: string; color: string }> = [
+  { to: 0.3, name: 'Blisko kryzysu', color: '#ef4444' },
+  { to: 0.45, name: 'Słabnie', color: '#f59e0b' },
+  { to: 0.55, name: 'Środek', color: '#94a3b8' },
+  { to: 0.7, name: 'Ożywienie', color: '#84cc16' },
+  { to: 1.01, name: 'Pompowanie', color: '#22c55e' },
+];
+
+export const pulseZone = (v: number): { name: string; color: string } => PULSE_ZONES.find((z) => v < z.to) ?? PULSE_ZONES[PULSE_ZONES.length - 1];
+
+/** Kierunek w ostatnich dniach: góra / dół / bok (próg 0,03 na 30 dni). */
+export function pulseTrend(now: number | null, before: number | null, eps = 0.03): 'up' | 'down' | 'flat' | null {
+  if (now == null || before == null) return null;
+  const d = now - before;
+  return d > eps ? 'up' : d < -eps ? 'down' : 'flat';
+}
+
+/** Który filar najmocniej pchnął linię w górę i który w dół (zmiana na osi kryzys–pompowanie). */
+export function pulseMovers(now: PillarNow, before: PillarNow): { up: PillarDef | null; down: PillarDef | null } {
+  const a = pulseParts(now), b = pulseParts(before);
+  let up: PillarDef | null = null, down: PillarDef | null = null, du = 0.02, dd = -0.02;
+  for (const d of PILLARS) {
+    const x = a[d.id], y = b[d.id];
+    if (x == null || y == null) continue;
+    if (x - y > du) { du = x - y; up = d; }
+    if (x - y < dd) { dd = x - y; down = d; }
+  }
+  return { up, down };
+}
+
+/** Jedno zdanie, które uczy: gdzie jesteśmy i co to historycznie znaczyło (bez prognozy ceny). */
+export function pulseLesson(v: number | null): string {
+  if (v == null) return 'Czekam na co najmniej trzy filary.';
+  if (v < 0.3) return 'Tak wyglądał rynek w kryzysach i na dnach (2015, 2018, 2022): strach, tanio, ciasno. Dla cierpliwych to był czas spokojnego kupowania.';
+  if (v < 0.45) return 'Rynek chłodnieje: ceny i nastroje słabną albo płynność się zacieśnia. Warto patrzeć, czy linia dalej schodzi ku czerwieni.';
+  if (v < 0.55) return 'Ani kryzys, ani hossa. Kierunek linii mówi teraz więcej niż jej poziom.';
+  if (v < 0.7) return 'Rynek się rozgrzewa: płynność pomaga, ceny i nastroje rosną. Tak zwykle wygląda środek hossy.';
+  return 'Tak wyglądały szczyty dodruku i euforii (2013, 2017, 2021). Im wyżej, tym bliżej końca imprezy, a nie początku.';
+}

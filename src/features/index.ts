@@ -64,7 +64,6 @@ import { initMorningOpen, mountMorning } from './start/morningView';
 import { mountDvol, mountExpiries } from './risk/optionsView';
 import { mountAltRisk, mountAltSeason } from './risk/altView';
 import { mountAggregate } from './start/aggregateView';
-import { mountAggTile } from './start/aggTileView';
 
 (window as unknown as { __CM_WAVEPH__: typeof phaseText }).__CM_WAVEPH__ = phaseText;
 
@@ -138,7 +137,6 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   altseason: mountAltSeason,
   altrisk: mountAltRisk,
   aggregate: mountAggregate,
-  aggtile: mountAggTile,
 };
 
 export function mountFeatures(root: ParentNode = document): void {

@@ -12,8 +12,8 @@ import { upcoming } from '../macro/events';
 import { bondSentence } from '../../math/yieldCurve';
 import { clockTrail, PHASES } from '../../math/businessCycle';
 import { esc, fx, live, navAttr, sgn } from '../ui';
-import { aggregateNowValue } from './aggregateView';
-import { aggregateVerdict } from '../../math/marketAggregate';
+import { aggregate30dAgo, aggregateNowValue } from './aggregateView';
+import { pulseTrend, pulseZone } from '../../math/marketAggregate';
 
 /**
  * Memo dnia (Analiza → Terminal): podsumowanie jak krótki raport analityka, liczone z danych,
@@ -115,7 +115,7 @@ function memoLines(): { head: string; cls: string; rows: Array<[string, string, 
   const is = wi ? interestScore(wi.pts) : null;
   const zone = zoneName;
   const rows: Array<[string, string, Record<string, unknown>]> = [
-    ['Agregat', (() => { const a = aggregateNowValue(); const v = aggregateVerdict(a.total); return a.total == null || !v ? 'Czekam na co najmniej 3 filary.' : `${fx(a.total, 2)} z ${a.n} filarów: ${v.title.toLowerCase()}.`; })(), { page: 'start', sheet: 'agg' }],
+    ['Agregat', (() => { const a = aggregateNowValue(); if (a.total == null) return 'Czekam na co najmniej 3 filary.'; const tr = pulseTrend(a.total, aggregate30dAgo()); return `${pulseZone(a.total).name} (${fx(a.total, 2)} na osi kryzys 0 – pompowanie 1)${tr === 'up' ? ', od 30 dni dalej od kryzysu' : tr === 'down' ? ', od 30 dni bliżej kryzysu' : ''}.`; })(), { page: 'start', sheet: 'agg' }],
     ['Cena', `${Math.round(cur.price).toLocaleString('pl-PL')} USD${p7 ? `, 7 dni ${sgn((cur.price / p7 - 1) * 100, 1, '%')}` : ''}${ath ? `, ${sgn((cur.price / ath - 1) * 100, 0, '%')} od ATH` : ''}${band}.`, { page: 'analiza', an: 'chart' }],
     ['Łódka', cur.risk == null ? 'Brak ryzyka ceny.' : `Ryzyko ceny ${fx(cur.risk, 2)} (${zone(cur.risk)})${cur.sum == null ? '' : `, łączne ${fx(cur.sum, 2)}`}${cur.z == null ? '' : `, MVRV Z ${fx(cur.z, 2)}`}${(() => { const m = mriNow(); return m ? `, Mean Reversion decyl ${m.decile}/10` : ''; })()}.`, { page: 'analiza', an: 'kompas' }],
     ['Przypływ', cur.liq == null ? 'Czekam na dane FRED.' : `Ryzyko płynności ${fx(cur.liq, 2)}${w.liquidity3mAgo != null ? `, 3 mies. temu ${fx(w.liquidity3mAgo, 2)}` : ''}: ${cur.liq < 0.45 ? 'warunki sprzyjają' : cur.liq > 0.6 ? 'warunki ciasne' : 'warunki mieszane'}.${(() => { const m = liqMover(); return m ? ' ' + m : ''; })()}`, { page: 'analiza', an: 'kompas' }],
