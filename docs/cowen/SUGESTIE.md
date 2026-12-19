@@ -9,6 +9,7 @@ Generowane automatycznie.
 - Dodać pełne podsumowanie prezentacji Roba Wolffa jako dedykowaną notatkę edukacyjną z listą kontrolną weryfikacji bezpieczeństwa (audyt 2FA, ochrona przed złośliwym CAPTCHA) oraz kalkulatorem oszczędności podatkowej. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-15](odcinki/2026-12-15_Fky5pOl-lsc.md))
 - Dodać notatkę i podsumowanie tez McGlone'a do bazy wiedzy konferencyjnej. · gdzie: Analiza → Kompas → Akademia → Nauka · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md))
 - Dodać pełne opracowanie prelekcji Guya Turnera z ITC Miami 2026 z interaktywnymi wykresami wskaźnika Crawl Ratio (Google vs OpenAI vs Anthropic) oraz studium przypadku x402 na Base. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md))
+- Dodanie podsumowania i kluczowych tez wystąpienia Granta Cardone do bazy wiedzy konferencyjnej ITC. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Notatki z wystąpień ITC 2026 (Check, Yusko, McGlone, Pizzino, Wolff, Turner, Hipper, Cowen) · forma: rozbudowa istniejącej karty ([2026-12-13](odcinki/2026-12-13_kv-m8EFYvi8.md))
 
 ## BRIEF
 - Wprowadzić notatkę makro-technologiczną w BRIEF podsumowującą implikacje wzrostu agentów AI dla wyceny sieci L2, stablecoinów oraz infrastruktury płatniczej crypto rails. · gdzie: Raporty → Notatki → Notatki: BRIEF · łączy z: BRIEF · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md))
@@ -24,6 +25,7 @@ Generowane automatycznie.
 - Uzupełnienie notatek konferencyjnych ITC o wystąpienie Marka Yusko, Cema Karsana i Bena Cowena na temat elastyczności i 3 koszyków. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-18](odcinki/2026-12-18_5-kLRt4sy80.md))
 - W karcie 'Obserwacja dna i szczytu' dodać warunki weryfikacji dna: 1) Skupienie ≥25% Realized Cap w paśmie 200WMA na URPD, 2) Wystąpienie kapitulacji czasowej LTH (Time-Pain), 3) Mean Reversion Index < Q10. · gdzie: Analiza → Kompas → Dno i szczyt: Obserwacja dna i szczytu · łączy z: Obserwacja dna i szczytu · forma: rozbudowa istniejącej karty ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
 - Uzupełnienie notatek konferencyjnych o podsumowanie 7 faz 18-letniego cyklu i kryteriów trzech transakcji pokoleniowych. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 (Notatki z wystąpień konferencji ITC 2026) · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md))
+- Dodanie wskaźnika 'Bufor Cash Flow / Koszt Utrzymania' w kalkulatorze DCA, pokazującego ile miesięcy inwestor może utrzymać pozycję BTC bez sięgania po oszczędności krypto. · gdzie: Analiza → Kompas → Teraz → Szczegóły: Szczegóły wyceny · łączy z: Wycena cyklu, dystans do średnich, tempo DCA · forma: przełącznik/opcja w karcie ([2026-12-13](odcinki/2026-12-13_kv-m8EFYvi8.md))
 
 ## Makro
 - Dodanie wskaźnika relacji BTC/Gold z zaznaczeniem historycznego poziomu dna cyklu (rejon 10 uncji). · gdzie: Analiza → Makro → Rynki → BTC na tle rynków: Kolejność dołków · łączy z: Kolejność dołków · forma: nowa seria na istniejącym wykresie ([2026-12-18](odcinki/2026-12-18_5-kLRt4sy80.md))
@@ -75,6 +77,8 @@ Generowane automatycznie.
 - [niski] Wskaźnik kaskady wyprzedzającej (Lead Indicator Domino: BTC -> Miedź -> Ropa -> Akcje) śledzący ujemne momentum pomiędzy kluczowymi klasami aktywów. · dane: Yahoo Finance / FRED ([2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md))
 - [sredni] Wskaźnik Adopcji Mikropłatności Machine-to-Machine (x402 & AI Agent Transactions) na czołowych blockchainach L2 · dane: Dune Analytics / BaseScan / Cloudflare Radar API ([2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md))
 - [wysoki] Interaktywny moduł edukacyjny 'Machine-to-Machine Economy i standard HTTP 402' w sekcji wniosków z konferencji ITC 2026 · dane: Materiały konferencyjne ITC 2026 / prezentacja Guya Turnera ([2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md))
+- [sredni] Kalkulator Hybrydowy BTC + Cash Flow (Nieruchomości / Dywidendy / Wynajem) symulujący zakupy DCA z generowanego dochodu pasywnego. · dane: brak (kalkulator matematyczny w oparciu o parametry użytkownika) ([2026-12-13](odcinki/2026-12-13_kv-m8EFYvi8.md))
+- [wysoki] Moduł 'Wnioski z konferencji Cowena: Grant Cardone' syntetyzujący podejście inwestorów private equity do wejścia w Bitcoina. · dane: Treść wystąpienia publicznego ([2026-12-13](odcinki/2026-12-13_kv-m8EFYvi8.md))
 
 ## Pulpit
 - Wprowadzić przełącznik 'Wartość netto po podatku' (domyślnie np. 19% w Polsce lub konfigurowalna stawka 0-30%) oraz wskaźnik dywersyfikacji nośników (ile % w cold walletach, ile w ETF/giełdach). · gdzie: Więcej: Kula Śnieżna · łączy z: Kula Śnieżna · forma: przełącznik/opcja w karcie ([2026-12-15](odcinki/2026-12-15_Fky5pOl-lsc.md))
@@ -87,6 +91,7 @@ Generowane automatycznie.
 
 ## Surowce
 - Rozbudować kartę o przełącznik relacji miedź/złoto oraz wskaźnik dynamiki cen diesla/heating oil jako wiodący indykator cyklu surowcowego. · gdzie: Analiza → Makro → Rynki → BTC na tle rynków · łączy z: Surowce i energia · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md))
+- Dodanie bezpośredniego porównania stóp zwrotu i Sharpe Ratio: BTC vs Złoto vs Nieruchomości komercyjne (REIT). · gdzie: Analiza → Makro → Rynki → BTC na tle rynków: Siła względem złota i akcji · łączy z: BTC, Nasdaq i S&P 500 w uncjach złota · forma: nowa seria na istniejącym wykresie ([2026-12-13](odcinki/2026-12-13_kv-m8EFYvi8.md))
 
 ## Terminal/DCA
 - Dodanie w kalkulatorze predefiniowanego trybu 'Kawa DCA' ($5-$10 dziennie) pokazującego symulację budowania majątku w BTC przez 4-letni cykl. · gdzie: Analiza → Kompas → Teraz → Szczegóły: Szybki kalkulator · łączy z: Szybki kalkulator · forma: przełącznik/opcja w karcie ([2026-12-17](odcinki/2026-12-17_ztH9dYneQUc.md))

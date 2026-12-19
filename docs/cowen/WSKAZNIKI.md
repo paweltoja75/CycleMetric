@@ -44,6 +44,8 @@ Generowane automatycznie z odcinków.
 | The Crawl Ratio (Wskaźnik skanowania do wizytora) | 1 | 2026-12-14 | Google: 4,7:1; OpenAI: 251:1; Anthropic: 1917:1 (wcześniej 71 000:1) | Liczba podstron zeskanowanych przez roboty sieciowe (crawlers) przypadająca na 1 unikalnego użytkownika ludzkiego odesłanego na stronę. | [2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md) |
 | Zero-Click Search Rate (Wskaźnik wyszukiwań bez kliknięcia) | 1 | 2026-12-14 | 69% (wzrost z 56% przed wdrożeniem AI Overviews) | Odsetek zapytań w wyszukiwarkach, które kończą się bez przejścia użytkownika na zewnętrzny link wydawcy. | [2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md) |
 | x402 Micropayment Rails on Base | 1 | 2026-12-14 | Ponad 138 mln transakcji w Q3 2026, z czego 87% ma wartość poniżej 10 centów. | Liczba i struktura wartościowa mikropłatności machine-to-machine realizowanych na warstwie L2 (Base) w standardzie HTTP 402. | [2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md) |
+| Replacement Cost (Koszt odtworzenia) | 1 | 2026-12-13 | 220 mln USD dla kompleksu 350 mieszkań w Fort Lauderdale | Szacowany łączny koszt zakupu ziemi, materiałów, robocizny i pozwoleń niezbędny do postawienia identycznego budynku od zera w dzisiejszych cenach. | [2026-12-13](odcinki/2026-12-13_kv-m8EFYvi8.md) |
+| Loan-to-Value (LTV) w finansowaniu hybrydowym | 1 | 2026-12-13 | Maksymalnie 20% na Bitcoinie; ok. 50-60% na nieruchomościach | Stosunek wartości zaciągniętego długu do wartości zabezpieczenia. | [2026-12-13](odcinki/2026-12-13_kv-m8EFYvi8.md) |
 
 ## Wykresy
 - Bitcoin Index Performance Since Cycle ATH (1×)
@@ -104,3 +106,5 @@ Generowane automatycznie z odcinków.
 - Organic Search Visits to News Sites & Loss by Publisher Size (1×)
 - Digital Trends Scrapes vs Human Visitors Ratio (1×)
 - x402 Protocol Payments on Base (1×)
+- Real Estate Bitcoin Hybrid - Financial Projection 2026-2033 (1×)
+- Exit 4: Finance the Bitcoin - 5-Year Bitcoin Growth Projection (1×)

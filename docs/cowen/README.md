@@ -50,3 +50,7 @@ Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odci
 ## 2026-12-14 · Benjamin Cowen · [Guy Turner: Machine-to-Machine Economy - ITC Conference 2026](odcinki/2026-12-14_rL70pnGc0uA.md)
 - byczy: Tradycyjny model biznesowy internetu oparty na reklamach i ruchu ludzkim upada pod naporem agentów AI, co wymusza przejście na natywne mikropłatności machine-to-machine oparte na standardzie HTTP 402 i technologii blockchain.
 - 💡 Interaktywny moduł edukacyjny 'Machine-to-Machine Economy i standard HTTP 402' w sekcji wniosków z konferencji ITC 2026
+
+## 2026-12-13 · Benjamin Cowen · [Grant Cardone: Real Estate Bitcoin Hybrid - ITC Conference 2026](odcinki/2026-12-13_kv-m8EFYvi8.md)
+- byczy: Połączenie generujących przepływy pieniężne nieruchomości instytucjonalnych kupowanych ze zniżką poniżej kosztu odtworzenia z Bitcoinem tworzy optymalny wehikuł inwestycyjny, który chroni przed inflacją i pozwala akumulować BTC bez ryzyka wymuszonej sprzedaży.
+- 💡 Moduł 'Wnioski z konferencji Cowena: Grant Cardone' syntetyzujący podejście inwestorów private equity do wejścia w Bitcoina.

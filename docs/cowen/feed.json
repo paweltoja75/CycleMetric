@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-18T23:54:50Z",
+"updated": "2026-12-19T05:03:23Z",
 "episodes": [
 {
 "id": "5-kLRt4sy80",
@@ -1132,6 +1132,93 @@
 {
 "pomysl": "Interaktywny moduł edukacyjny 'Machine-to-Machine Economy i standard HTTP 402' w sekcji wniosków z konferencji ITC 2026",
 "dane_darmowe": "Materiały konferencyjne ITC 2026 / prezentacja Guya Turnera",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026",
+"laczy_z": "Wnioski z ITC 2026",
+"forma": "rozbudowa istniejącej karty"
+}
+]
+},
+{
+"id": "kv-m8EFYvi8",
+"title": "Grant Cardone: Real Estate Bitcoin Hybrid - ITC Conference 2026",
+"date": "2026-12-13",
+"pub": "2026-12-13T15:38:26+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=kv-m8EFYvi8",
+"thumb": "https://i.ytimg.com/vi/kv-m8EFYvi8/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-13_kv-m8EFYvi8.md",
+"teza": "Połączenie generujących przepływy pieniężne nieruchomości instytucjonalnych kupowanych ze zniżką poniżej kosztu odtworzenia z Bitcoinem tworzy optymalny wehikuł inwestycyjny, który chroni przed inflacją i pozwala akumulować BTC bez ryzyka wymuszonej sprzedaży.",
+"nastawienie": "byczy",
+"horyzont": "cykl / 5-10 lat (horyzont do 2030-2033)",
+"streszczenie": "Wystąpienie gościnne Granta Cardone na konferencji zorganizowanej przez Benjamina Cowena ('Investing through the cycles'). Cardone, zarządzający Cardone Capital o wartości aktywów ponad 6 mld USD, prezentuje koncepcję hybrydowego funduszu łączącego nieruchomości komercyjne (multifamily/apartamentowce) z Bitcoinem. Prelegent wyjaśnia, dlaczego uważa waluty fiducjarne (gotówkę) za 'śmieć' podlegający stałej dewaluacji, a jednocześnie nie wierzy w inwestowanie w samo złoto ani nie spekuluje na altcoinach. Cardone omawia obecny kryzys na rynku nieruchomości instytucjonalnych, gdzie ogromne fundusze (np. Blackstone, Starwood, Brookfield) oddają klucze z powodu refinansowania długu zaciągniętego przy niskich stopach, co stwarza historyczną okazję do zakupu aktywów ze zniżką 30-40% poniżej kosztu odtworzenia. Proponuje 6 scenariuszy wyjścia z funduszu hybrydowego, w tym refinansowanie nieruchomości i spłatę inwestorów z zachowaniem darmowej ekspozycji na Bitcoina. Wskazuje, że przepływy pieniężne (cash flow) z czynszów eliminują presję na sprzedaż BTC podczas bessy, a aprecjacja Bitcoina zapewnia wielokrotnie wyższe stopy zwrotu niż tradycyjne fundusze REIT.",
+"punkty": [
+"Gotówka fiat gwarantuje stałą utratę siły nabywczej; trzymanie kapitału w walucie papierowej jest błędem.",
+"Sam Bitcoin jest zmienny i nie generuje bieżącego dochodu, co w trudnych momentach zmusza inwestorów do sprzedaży na dołkach.",
+"Nieruchomości wielorodzinne (multifamily) zapewniają stabilny cash flow z czynszów, chroniąc inwestora w fazach bessy.",
+"Na rynku nieruchomości instytucjonalnych trwa potężny kryzys zapadalności 3 bln USD długu, co umożliwia zakupy 30-40% poniżej kosztu odtworzenia.",
+"Połączenie nieruchomości i Bitcoina w funduszu tworzy synergię: nieruchomość daje twarde zabezpieczenie i dochód, Bitcoin daje wielokrotnie wyższy wzrost kapitału.",
+"Istnieje 6 dróg wyjścia z inwestycji hybrydowej, w tym nieopodatkowane refinansowanie lub wejście na giełdę (IPO).",
+"Fundusze REIT nie mogą konkurować z tym modelem ze względu na wymogi prawne nakazujące dystrybucję 90% zysków i zakaz akumulacji BTC.",
+"Złoto jest nieefektywną, przestarzałą formą kapitału, która nie produkuje przepływów pieniężnych ani nie ma dynamiki adopcji Bitcoina."
+],
+"wskazniki": [
+{
+"n": "Replacement Cost (Koszt odtworzenia)",
+"o": "220 mln USD dla kompleksu 350 mieszkań w Fort Lauderdale",
+"i": "Kupno nieruchomości za 160 mln USD oznacza natychmiastowy dyskont 60 mln USD (ok. 27-30%) poniżej kosztu budowy, co eliminuje ryzyko konkurencji nową podażą.",
+"nowy": true
+},
+{
+"n": "Loan-to-Value (LTV) w finansowaniu hybrydowym",
+"o": "Maksymalnie 20% na Bitcoinie; ok. 50-60% na nieruchomościach",
+"i": "Utrzymywanie LTV na BTC poniżej 20% zabezpiecza przed zmiennością i likwidacją pozycji nawet podczas 80% krachu na rynku kryptowalut.",
+"nowy": true
+}
+],
+"scenariusze": [
+"Jeśli Cena Bitcoina osiągnie 1 000 000 USD w ciągu kilku lat → Fundusz może sprzedać część BTC lub pożyczyć pod jego zastaw środki na całkowitą spłatę długu i inwestorów, pozostawiając nieruchomości z darmowym, czystym cash flow.",
+"Jeśli Stopy procentowe pozostaną wysokie, a dług komercyjny zapadnie → Kolejne instytucje (Brookfield, Starwood) będą zmuszone oddawać klucze do budynków bankom, co pogłębi przecenę i da okazje zakupu z dyskontem 30-40%."
+],
+"sekcje": [
+{
+"sekcja": "Kompas",
+"co_wyjasnia": "Cardone omawia powiązanie między generowaniem bieżącego dochodu (cash flow) a zdolnością do bezpiecznego przetrwania bessy na Bitcoinie bez kapitulacji.",
+"sugestia": "Dodanie wskaźnika 'Bufor Cash Flow / Koszt Utrzymania' w kalkulatorze DCA, pokazującego ile miesięcy inwestor może utrzymać pozycję BTC bez sięgania po oszczędności krypto.",
+"gdzie": "Analiza → Kompas → Teraz → Szczegóły: Szczegóły wyceny",
+"laczy_z": "Wycena cyklu, dystans do średnich, tempo DCA",
+"forma": "przełącznik/opcja w karcie"
+},
+{
+"sekcja": "Akademia",
+"co_wyjasnia": "Wykład Granta Cardone wygłoszony na konferencji ITC Benjamina Cowena na temat hybrydowych modeli łączenia tradycyjnych aktywów z Bitcoinem.",
+"sugestia": "Dodanie podsumowania i kluczowych tez wystąpienia Granta Cardone do bazy wiedzy konferencyjnej ITC.",
+"gdzie": "Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026",
+"laczy_z": "Notatki z wystąpień ITC 2026 (Check, Yusko, McGlone, Pizzino, Wolff, Turner, Hipper, Cowen)",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Surowce",
+"co_wyjasnia": "Prelegent ostro kontrastuje Bitcoina ze złotem, argumentując za bezużytecznością złota w nowoczesnych strukturach finansowych nastawionych na wzrost i płynność.",
+"sugestia": "Dodanie bezpośredniego porównania stóp zwrotu i Sharpe Ratio: BTC vs Złoto vs Nieruchomości komercyjne (REIT).",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Siła względem złota i akcji",
+"laczy_z": "BTC, Nasdaq i S&P 500 w uncjach złota",
+"forma": "nowa seria na istniejącym wykresie"
+}
+],
+"pomysly": [
+{
+"pomysl": "Kalkulator Hybrydowy BTC + Cash Flow (Nieruchomości / Dywidendy / Wynajem) symulujący zakupy DCA z generowanego dochodu pasywnego.",
+"dane_darmowe": "brak (kalkulator matematyczny w oparciu o parametry użytkownika)",
+"priorytet": "sredni",
+"gdzie": "Analiza → Ryzyko → Ryzyko: DCA ważone ryzykiem",
+"laczy_z": "DCA ważone ryzykiem",
+"forma": "przełącznik/opcja w karcie"
+},
+{
+"pomysl": "Moduł 'Wnioski z konferencji Cowena: Grant Cardone' syntetyzujący podejście inwestorów private equity do wejścia w Bitcoina.",
+"dane_darmowe": "Treść wystąpienia publicznego",
 "priorytet": "wysoki",
 "gdzie": "Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026",
 "laczy_z": "Wnioski z ITC 2026",
