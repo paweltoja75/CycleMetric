@@ -4,14 +4,18 @@
   "a-f0fa14918c44",
   "a-221ac630ba93"
  ],
- "bledy": {},
+ "bledy": {
+  "a-994927734899": "2026-12-19: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens reached before generating a valid docum"
+ },
  "dzis": [
   1797644189.8843803,
   1797644201.7280822,
   1797644231.364324,
   1797644243.9752276
  ],
- "proby": {},
+ "proby": {
+  "a-994927734899": 1797644799.9623845
+ },
  "rss_bledy": {
   "Ecoinometrics": "2026-12-19: HTTP Error 403: Forbidden",
   "CoinDesk": "2026-12-19: HTTP Error 429: Too Many Requests"
