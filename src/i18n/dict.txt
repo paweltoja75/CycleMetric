@@ -553,7 +553,6 @@ Cena przy Twoich liniach|Price at your lines
 Przegrzana dźwignia|Overheated leverage
 Zapisz i zaplanuj|Save and schedule
 Samouczek|Tutorial
-Podpowiedzi grupami tematycznymi|Tips grouped by topic
 Pomoc i aktualizacje|Help and updates
 O aplikacji|About the app
 BTC/złoto|BTC/gold
@@ -1842,3 +1841,31 @@ Brak świeżych wiadomości. Sprawdzę ponownie za kilka minut.|No fresh news. I
 # godziny temu|# hours ago
 # dni temu|# days ago
 Pobieram historię z CoinMarketCap…|Loading history from CoinMarketCap…|Lade Verlauf von CoinMarketCap…|Cargando historial de CoinMarketCap…|Chargement de l’historique depuis CoinMarketCap…|Carico lo storico da CoinMarketCap…|Carregando histórico do CoinMarketCap…
+Głęboka akumulacja|Deep accumulation
+Podwyższone|Elevated
+Wysokie|High
+Ryzyko ceny (model)|Price risk (model)
+Ryzyko (Cowen) #głęboka akumulacja|Risk (Cowen) #deep accumulation
+Ryzyko (Cowen) #akumulacja|Risk (Cowen) #accumulation
+Ryzyko (Cowen) #neutralnie|Risk (Cowen) #neutral
+Ryzyko (Cowen) #podwyższone|Risk (Cowen) #elevated
+Ryzyko (Cowen) #wysokie|Risk (Cowen) #high
+Ryzyko (Power Law) #głęboka akumulacja|Risk (Power Law) #deep accumulation
+Ryzyko (Power Law) #akumulacja|Risk (Power Law) #accumulation
+Ryzyko (Power Law) #neutralnie|Risk (Power Law) #neutral
+Ryzyko (Power Law) #podwyższone|Risk (Power Law) #elevated
+Ryzyko (Power Law) #wysokie|Risk (Power Law) #high
+Ryzyko (Średnia obu modeli) #głęboka akumulacja|Risk (Average of both models) #deep accumulation
+Ryzyko (Średnia obu modeli) #akumulacja|Risk (Average of both models) #accumulation
+Ryzyko (Średnia obu modeli) #neutralnie|Risk (Average of both models) #neutral
+Ryzyko (Średnia obu modeli) #podwyższone|Risk (Average of both models) #elevated
+Ryzyko (Średnia obu modeli) #wysokie|Risk (Average of both models) #high
+Strefa: głęboka akumulacja. Wybrany model ryzyka (Ustawienia). #= dna cykli, #= szczyty.|Zone: deep accumulation. Selected risk model (Settings). #= cycle bottoms, #= tops.
+Strefa: akumulacja. Wybrany model ryzyka (Ustawienia). #= dna cykli, #= szczyty.|Zone: accumulation. Selected risk model (Settings). #= cycle bottoms, #= tops.
+Strefa: neutralnie. Wybrany model ryzyka (Ustawienia). #= dna cykli, #= szczyty.|Zone: neutral. Selected risk model (Settings). #= cycle bottoms, #= tops.
+Strefa: podwyższone. Wybrany model ryzyka (Ustawienia). #= dna cykli, #= szczyty.|Zone: elevated. Selected risk model (Settings). #= cycle bottoms, #= tops.
+Strefa: wysokie. Wybrany model ryzyka (Ustawienia). #= dna cykli, #= szczyty.|Zone: high. Selected risk model (Settings). #= cycle bottoms, #= tops.
+Brak danych o cenie: radar pokaże się po pobraniu świec. To kontekst do obserwacji, nie sygnał transakcji.|No price data: the radar appears once candles are loaded. This is context to watch, not a trade signal.
+Czekam na dane FRED (stres, spready, recesja). Pokażą się same, gdy przyjdą. Stan źródeł: Więcej → Ustawienia → Dane.|Waiting for FRED data (stress, spreads, recession). It will appear on its own when it arrives. Source status: More → Settings → Data.
+Czekam na dane FRED (stopa Fed, rentowności). Pokażą się same, gdy przyjdą. Stan źródeł: Więcej → Ustawienia → Dane.|Waiting for FRED data (Fed rate, yields). It will appear on its own when it arrives. Source status: More → Settings → Data.
+Czekam na dane FRED (bilans Fed, TGA, reverse repo, M2). Pokażą się same, gdy przyjdą. Stan źródeł: Więcej → Ustawienia → Dane.|Waiting for FRED data (Fed balance sheet, TGA, reverse repo, M2). It will appear on its own when it arrives. Source status: More → Settings → Data.

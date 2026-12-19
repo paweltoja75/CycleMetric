@@ -3,6 +3,9 @@ import { detectCycles } from '../../math/cycleStats';
 import { netLiquidity } from '../../math/liquidity';
 import { changeOver, rollingCorrelation } from '../../math/stats';
 import { reading, upcoming } from '../macro/events';
+import { riskModel } from '../../core/riskSelect';
+import { RISK_MODELS } from '../../math/cowenRisk';
+import { zoneColor, zoneName } from '../../math/riskZones';
 import { countdown, dateStr, esc, fx, live, navAttr, sgn } from '../ui';
 
 interface Point2 { dot: string; text: string; nav: Record<string, unknown> }
@@ -15,6 +18,9 @@ function ema(values: number[], n: number): number | null {
   return e;
 }
 
+/** Krótka nazwa wybranego modelu ryzyka, np. „Cowen”, „Power Law”. */
+const modelShort = (): string => (RISK_MODELS.find(([m]) => m === riskModel())?.[1] ?? 'Cowen').replace(/ \(.*\)$/, '');
+
 export function todayPoints(): Point2[] {
   const D = getData();
   const out: Point2[] = [];
@@ -25,7 +31,7 @@ export function todayPoints(): Point2[] {
     const above = price > e21;
     out.push({ dot: above ? 'var(--ok)' : 'var(--er)', text: `Cena ${above ? 'powyżej' : 'poniżej'} 21W EMA (${Math.round(e21).toLocaleString('pl-PL')} USD, ${sgn((price / e21 - 1) * 100, 1, '%')})`, nav: { page: 'analiza', an: 'chart' } });
   }
-  if (D.risk != null) out.push({ dot: D.risk < 0.3 ? 'var(--ok)' : D.risk < 0.6 ? 'var(--wa)' : 'var(--er)', text: `Ryzyko Power Law ${fx(D.risk, 2)}: ${D.risk < 0.3 ? 'niskie' : D.risk < 0.6 ? 'umiarkowane' : 'podwyższone'}`, nav: { page: 'analiza', an: 'risk', rk: 0 } });
+  if (D.risk != null) out.push({ dot: zoneColor(D.risk), text: `Ryzyko (${modelShort()}) ${fx(D.risk, 2)}: ${zoneName(D.risk)}`, nav: { page: 'analiza', an: 'risk', rk: 0 } });
   const cyc = detectCycles(D.closes);
   const top = cyc[cyc.length - 1]?.top;
   if (top && price) out.push({ dot: 'var(--wa)', text: `${Math.floor((Date.now() - top.t) / 86_400_000)} dni od szczytu cyklu, cena ${sgn((price / top.p - 1) * 100, 0, '%')} od niego`, nav: { page: 'analiza', an: 'macro', mc: 0 } });

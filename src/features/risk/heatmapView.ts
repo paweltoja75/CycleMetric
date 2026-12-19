@@ -5,7 +5,7 @@ import type { Point } from '../../math/stats';
 import { fx, live } from '../ui';
 
 /**
- * Mapa cieplna rok × miesiąc: średnie ryzyko Power Law albo zwrot BTC w miesiącu.
+ * Mapa cieplna rok × miesiąc: średnie ryzyko z wybranego modelu albo zwrot BTC w miesiącu.
  * Pozwala jednym rzutem oka zobaczyć, kiedy rynek był tani i drogi, i jak wyglądały poprzednie cykle.
  */
 const MON = ['S', 'L', 'M', 'K', 'M', 'C', 'L', 'S', 'W', 'P', 'L', 'G'];

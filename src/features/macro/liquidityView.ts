@@ -2,7 +2,7 @@ import { getData, subscribe } from '../../core/store';
 import { globalLiquidity, globalParts, netLiquidity, tgaBn } from '../../math/liquidity';
 import { changeOver, pctOver, valueAt, yoy, type Point } from '../../math/stats';
 import { MultiChart, compactNum, type LineSeries } from '../../ui/chart/multiChart';
-import { bnUsd, dateUtc, esc, freshChip, fx, sgn, spark } from '../ui';
+import { bnUsd, dateUtc, esc, fredWait, freshChip, fx, sgn, spark } from '../ui';
 
 const DAY = 86_400_000;
 const OVERLAYS: Array<[string, string]> = [
@@ -99,6 +99,7 @@ function summaryHtml(): string {
   const fu = last(pts('DFEDTARU')), fl = last(pts('DFEDTARL'));
   const chip = freshChip(m.WALCL?.fetchedAt, m.WALCL?.ok, w?.[0], 14);
   const d = (p: Point | null) => (p ? dateUtc(p[0]) : '—');
+  if (n == null && w == null && m2l == null && dx == null) return `<div class="card"><div class="row"><h2>Płynność netto Fed</h2>${chip}</div>${fredWait('bilans Fed, TGA, reverse repo, M2')}</div>`;
   return `<div class="card"><div class="row"><h2>Płynność netto Fed</h2>${chip}</div>
   <div class="big" style="margin-top:6px">${n ? bnUsd(n[1]) : '—'}</div>
   <div class="sm">4 tyg.: <b>${ch(28) == null ? '—' : sgn(ch(28)!, 0, ' mld')}</b> · 13 tyg.: <b>${trend == null ? '—' : sgn(trend, 0, ' mld')}</b> · 52 tyg.: <b>${ch(364) == null ? '—' : sgn(ch(364)!, 0, ' mld')}</b></div>

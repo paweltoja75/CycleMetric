@@ -1,4 +1,5 @@
 import { summaryNow } from '../risk/summaryNow';
+import { zoneCls } from '../../math/riskZones';
 import { getData } from '../../core/store';
 import { liquidityRisk, bottomWatch, topWatch } from '../../math/compass';
 import { HALVINGS, nextHalvingEta, DAY } from '../../math/cycleStats';
@@ -16,7 +17,7 @@ import { esc, fx, live, navAttr, sgn } from '../ui';
 const fngLabelPl = (v: number): string =>
   v < 25 ? 'Skrajny strach' : v < 45 ? 'Strach' : v <= 55 ? 'Neutralnie' : v <= 75 ? 'Chciwość' : 'Skrajna chciwość';
 const fngCls = (v: number): string => (v < 45 ? 'ok' : v <= 55 ? '' : v <= 75 ? 'wa' : 'er');
-const rCls = (r: number): string => (r < 0.35 ? 'ok' : r < 0.65 ? 'wa' : 'er');
+const rCls = zoneCls;
 const lastV = (id: string): number | null => {
   const s = getData().onchain?.series[id];
   return s && s.length ? s[s.length - 1][1] : null;

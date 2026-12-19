@@ -4,7 +4,7 @@ import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { rateExpectations } from '../../math/fedCycles';
 import { fedVsNeutral } from '../../math/macroStress';
 import { loadPair } from '../../core/pairData';
-import { DAY, esc, fx, live, sgn, spark } from '../ui';
+import { DAY, esc, fredWait, fx, live, sgn, spark } from '../ui';
 
 /**
  * Stopy i kredyt. Fed zwykle podąża za rentownością 2Y (rynek wycenia przyszłą stopę),
@@ -98,7 +98,7 @@ export function mountRates(el: HTMLElement): void {
     const hy = M.BAMLH0A0HYM2?.pts;
     const ccc = M.BAMLH0A3HYC?.pts;
     const gap = last(y2) != null && last(fed) != null ? (last(y2) as number) - (last(fed) as number) : null;
-    el.querySelector<HTMLElement>('[data-r-tiles]')!.innerHTML =
+    el.querySelector<HTMLElement>('[data-r-tiles]')!.innerHTML = last(fed) == null && last(y2) == null && last(y10) == null ? fredWait('stopa Fed, rentowności') :
       tile('Stopa Fed (górna granica)', last(fed), fed ? changeOver(fed, 91) : null, '%', 2, fed) +
       tile('Rentowność 2Y', last(y2), y2 ? changeOver(y2, 91) : null, '%', 2, y2) +
       tile('Rentowność 10Y', last(y10), y10 ? changeOver(y10, 91) : null, '%', 2, y10) +

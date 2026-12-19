@@ -53,6 +53,13 @@ export const navAttr = (t: Record<string, unknown>): string => `data-nav='${esc(
  * Montuje moduł w elemencie i odświeża go przy każdej zmianie danych (oraz co `tickMs`, np. odliczanie),
  * dopóki element jest w dokumencie.
  */
+/**
+ * Jedno zdanie zamiast ściany „—”, gdy FRED jeszcze nic nie dał (np. świeża instalacja bez cache albo FRED nie odpowiada).
+ * Dane pokazują się same, gdy przyjdą.
+ */
+export const fredWait = (what: string): string =>
+  `<p class="sm" style="margin:8px 0">Czekam na dane FRED (${what}). Pokażą się same, gdy przyjdą. Stan źródeł: Więcej → Ustawienia → Dane.</p>`;
+
 export function live(el: HTMLElement, draw: () => void, tickMs = 0): void {
   draw();
   el.addEventListener('cm-redraw', draw);

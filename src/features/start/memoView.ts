@@ -1,4 +1,5 @@
 import { summaryNow } from '../risk/summaryNow';
+import { zoneName } from '../../math/riskZones';
 import { Capacitor } from '@capacitor/core';
 import { mriNow } from '../risk/mriNow';
 import { stressRows } from '../../math/macroStress';
@@ -100,7 +101,7 @@ function memoLines(): { head: string; cls: string; rows: Array<[string, string, 
   const sg = cur.risk == null ? null : dcaSuggestion(cur.risk, cur.price, { base: Number(localStorage.getItem('cm_base') ?? 100) || 100, sellBase: Number(localStorage.getItem('cm_sb') ?? 100) || 100, sellPct: Number(localStorage.getItem('cm_sp') ?? 0) || 0, hold: 0 });
   const wi = cachedInterest();
   const is = wi ? interestScore(wi.pts) : null;
-  const zone = (r: number) => (r < 0.2 ? 'głęboka akumulacja' : r < 0.4 ? 'akumulacja' : r < 0.6 ? 'neutralnie' : r < 0.8 ? 'podwyższone' : 'wysokie');
+  const zone = zoneName;
   const rows: Array<[string, string, Record<string, unknown>]> = [
     ['Cena', `${Math.round(cur.price).toLocaleString('pl-PL')} USD${p7 ? `, 7 dni ${sgn((cur.price / p7 - 1) * 100, 1, '%')}` : ''}${ath ? `, ${sgn((cur.price / ath - 1) * 100, 0, '%')} od ATH` : ''}.`, { page: 'analiza', an: 'chart' }],
     ['Łódka', cur.risk == null ? 'Brak ryzyka ceny.' : `Ryzyko ceny ${fx(cur.risk, 2)} (${zone(cur.risk)})${cur.sum == null ? '' : `, łączne ${fx(cur.sum, 2)}`}${cur.z == null ? '' : `, MVRV Z ${fx(cur.z, 2)}`}${(() => { const m = mriNow(); return m ? `, Mean Reversion decyl ${m.decile}/10` : ''; })()}.`, { page: 'analiza', an: 'kompas' }],
