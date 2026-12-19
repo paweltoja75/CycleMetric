@@ -2061,3 +2061,9 @@ Artykuły: przycisk Odśwież i raporty Cowena|Articles: Refresh button and Cowe
 W Wiadomości → Artykuły jest przycisk Odśwież z godziną sprawdzenia: od razu widać, czy przyszły nowe notatki.|Messages → Articles has a Refresh button with the check time: you see right away whether new notes arrived.
 Automat czyta darmowe raporty Benjamina Cowena (z PDF) i porównuje każdy tekst z bieżącymi danymi aplikacji.|The bot reads Benjamin Cowen's free reports (from PDF) and compares each text with the app's current data.
 Poprawka: raporty Cowena mają krótkie tytuły zamiast całego opisu.|Fix: Cowen reports have short titles instead of the whole description.
+Serwery Google są przeciążone. Ponawiam za #s (próba #z #)…|Google's servers are overloaded. Retrying in #s (attempt #of #)…
+Serwery Google są przeciążone mimo #prób. Spróbuję sam ponownie ok. #gdy aplikacja będzie otwarta.|Google's servers are overloaded despite #attempts. I'll retry by myself at about #while the app is open.
+Serwery Google są przeciążone od kilku godzin. Spróbuj ręcznie później.|Google's servers have been overloaded for hours. Try again manually later.
+Serwery Google były przeciążone. Spróbuję sam ponownie ok. #gdy aplikacja będzie otwarta. Możesz też kliknąć teraz.|Google's servers were overloaded. I'll retry by myself at about #while the app is open. You can also tap now.
+Przy przeciążeniu serwerów Google telefon sam ponawia analizę: #próby w ciągu minuty na kilku modelach, a potem w tle po #i #minutach, gdy aplikacja jest otwarta. Na karcie widać, kiedy będzie następna próba.|When Google's servers are overloaded, the phone retries by itself: #attempts within a minute on several models, then in the background after #and #minutes while the app is open. The card shows when the next attempt is.
+Wiadomości: analiza sama ponawia przy przeciążeniu Google|Messages: analysis retries by itself when Google is overloaded

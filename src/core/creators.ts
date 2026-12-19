@@ -216,6 +216,38 @@ export const isAnalyzing = (id: string): boolean => inflight.has(id);
 const runListeners = new Set<() => void>();
 export function onRunChange(f: () => void): () => void { runListeners.add(f); return () => runListeners.delete(f); }
 const emitRun = () => runListeners.forEach((f) => { try { f(); } catch { /* widok zamknięty */ } });
+export const notifyRun = emitRun;
+/** Co się teraz dzieje z analizą (np. odliczanie do ponowienia przy przeciążeniu Google). */
+const statusMap = new Map<string, string>();
+export const runStatus = (id: string): string => statusMap.get(id) ?? '';
+const statusListeners = new Set<(id: string, t: string) => void>();
+/** Zmiana samego napisu (odliczanie) bez przerysowania całej listy. */
+export function onRunStatus(f: (id: string, t: string) => void): () => void { statusListeners.add(f); return () => statusListeners.delete(f); }
+function setStatus(id: string, t: string): void {
+  if (t) statusMap.set(id, t); else statusMap.delete(id);
+  statusListeners.forEach((f) => { try { f(id, t); } catch { /* widok zamknięty */ } });
+}
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Odcinki, których nie dało się przeanalizować przez przeciążenie Google: telefon sam ponawia później (15, 30, 60, 120 min). */
+const RETRY_KEY = 'cm_yt_retry';
+type Retry = { at: number; n: number; v: Video };
+const RETRY_STEPS = [15, 30, 60, 120];
+export function retryInfo(id: string): number { return ls.get<Record<string, Retry>>(RETRY_KEY, {})[id]?.at ?? 0; }
+export function scheduleRetry(v: Video, now = Date.now()): number | null {
+  const all = ls.get<Record<string, Retry>>(RETRY_KEY, {});
+  const n = (all[v.id]?.n ?? -1) + 1;
+  if (n >= RETRY_STEPS.length) { delete all[v.id]; ls.set(RETRY_KEY, all); return null; }
+  all[v.id] = { at: now + RETRY_STEPS[n] * 60_000, n, v };
+  ls.set(RETRY_KEY, all);
+  return all[v.id].at;
+}
+function dropRetry(id: string): void { const all = ls.get<Record<string, Retry>>(RETRY_KEY, {}); if (all[id]) { delete all[id]; ls.set(RETRY_KEY, all); } }
+/** Pierwszy odcinek, którego ponowienie już minęło (najstarszy termin). */
+export function dueRetry(now = Date.now()): Video | null {
+  const r = Object.values(ls.get<Record<string, Retry>>(RETRY_KEY, {})).filter((x) => x.at <= now).sort((a, b) => a.at - b.at)[0];
+  return r?.v ?? null;
+}
 /** Ekran nie gaśnie w trakcie analizy (Android usypia aplikację w tle i zrywa połączenie). */
 async function keepAwake(): Promise<() => void> {
   try {
@@ -294,7 +326,10 @@ async function models(key: string): Promise<string[]> {
   try {
     const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': key } });
     const j = (await r.json()) as { models?: Array<{ name: string; supportedGenerationMethods?: string[] }> };
-    const list = rankModels((j.models ?? []).filter((m) => m.supportedGenerationMethods?.includes('generateContent')).map((m) => m.name.split('/').pop()!)).slice(0, 3);
+    const all = rankModels((j.models ?? []).filter((m) => m.supportedGenerationMethods?.includes('generateContent')).map((m) => m.name.split('/').pop()!));
+    // lżejszy model „flash-lite” zwykle jest mniej obciążony, więc zawsze jest na końcu listy jako zapas
+    const lite = all.find((n) => n.includes('flash-lite'));
+    const list = [...all.slice(0, 3).filter((n) => n !== lite), ...(lite ? [lite] : [])];
     if (list.length) { ls.set(MODEL_KEY, { at: Date.now(), list }); return list; }
   } catch { /* zapas niżej */ }
   return ['gemini-3.5-flash', 'gemini-3.5-flash-lite'];
@@ -308,15 +343,29 @@ export function analyzeOnPhone(v: Video, key = geminiKey()): Promise<Episode> {
     ls.set(RUN_KEY, { id: v.id, at: Date.now() });
     const release = await keepAwake();
     try {
+      // Przeciążenie Google (500/503) zwykle mija w ciągu minuty: 3 rundy po wszystkich modelach, z przerwą 20 s i 60 s.
       let last: unknown;
-      for (const m of await models(key)) {
-        // 503 „duże obciążenie” i 500 też zdarzają się tylko jednemu modelowi, więc próbujemy następnego
-        try { return await analyzeWith(v, key, m); } catch (e) { last = e; if (!/HTTP (400|403|404|429|500|503)/.test(String(e))) break; }
+      const list = await models(key);
+      for (const [round, wait] of [0, 20, 60].entries()) {
+        if (wait) {
+          for (let t = wait; t > 0; t -= 5) { setStatus(v.id, `Serwery Google są przeciążone. Ponawiam za ${t} s (próba ${round + 1} z 3)…`); await sleep(5000); }
+          setStatus(v.id, '');
+        }
+        let busyOnly = true;
+        for (const m of list) {
+          try { return await analyzeWith(v, key, m); } catch (e) {
+            last = e;
+            if (!/HTTP (500|503)/.test(String(e))) busyOnly = false;
+            if (!/HTTP (400|403|404|429|500|503)/.test(String(e))) break;
+          }
+        }
+        if (!busyOnly) break; // inny błąd niż przeciążenie: czekanie nic nie da
       }
       throw last instanceof Error ? last : new Error('Gemini niedostępny');
     } finally {
       release();
       inflight.delete(v.id);
+      setStatus(v.id, '');
       try { localStorage.removeItem(RUN_KEY); } catch { /* brak dostępu */ }
     }
   })();
@@ -403,6 +452,7 @@ export async function analyzeNext(videos: Video[], skip: Set<string>): Promise<E
  * Analiza na żądanie (przycisk na karcie odcinka): bez kolejki i odstępu 3 h, ale liczy się do limitu dnia,
  * a po „limit wyczerpany” (429) robi przerwę jak analiza automatyczna. Błędy po polsku dla użytkownika.
  */
+const hhmm = (t: number) => new Date(t).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
 export async function analyzeManual(v: Video): Promise<Episode> {
   const key = geminiKey();
   if (!key) throw new Error('Najpierw dodaj darmowy klucz Gemini w zakładce Obserwowani.');
@@ -414,14 +464,21 @@ export async function analyzeManual(v: Video): Promise<Episode> {
   tries[v.id] = Date.now();
   ls.set(TRY_KEY, tries);
   try {
-    return await analyzeOnPhone(v, key);
+    const e = await analyzeOnPhone(v, key);
+    dropRetry(v.id);
+    return e;
   } catch (err) {
     const m = String(err);
+    if (!/HTTP 50[03]/.test(m)) dropRetry(v.id);
     if (/HTTP 429/.test(m) && /PerMinute/.test(m) && !/PerDay/.test(m)) { delete tries[v.id]; ls.set(TRY_KEY, tries); throw new Error('Google ogranicza liczbę analiz na minutę (długi film zużywa dużo). Poczekaj 1–2 minuty i kliknij ponownie.'); }
     if (/HTTP 429/.test(m)) { delete tries[v.id]; ls.set(TRY_KEY, tries); onQuotaHit(today + 1); throw new Error('Wyczerpany dzienny limit Gemini. Spróbuj jutro.'); }
     if (/HTTP 40[03]/.test(m)) throw new Error('Google nie przyjął klucza albo tego filmu (np. prywatny, „Members first” lub transmisja na żywo).');
     if (/abort/i.test(m)) throw new Error('Analiza trwała za długo (ponad 5 min). Spróbuj ponownie.');
-    if (/HTTP 50[03]/.test(m)) throw new Error('Serwery Google są teraz przeciążone. Spróbuj za kilka minut.');
+    if (/HTTP 50[03]/.test(m)) {
+      delete tries[v.id]; ls.set(TRY_KEY, tries); // odrzucone przez przeciążenie nie liczymy do dziennego limitu telefonu
+      const at = scheduleRetry(v);
+      throw new Error(at ? `Serwery Google są przeciążone mimo 3 prób. Spróbuję sam ponownie ok. ${hhmm(at)}, gdy aplikacja będzie otwarta.` : 'Serwery Google są przeciążone od kilku godzin. Spróbuj ręcznie później.');
+    }
     if (/JSON/i.test(m)) throw new Error('Gemini zwrócił niepełną odpowiedź. Spróbuj ponownie.');
     throw new Error('Nie udało się przeanalizować. Sprawdź internet i spróbuj ponownie.');
   }

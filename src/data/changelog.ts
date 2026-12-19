@@ -20,6 +20,15 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.33.13',
+    changes: ['fix'],
+    date: '19.12.2026',
+    title: 'Wiadomości: analiza sama ponawia przy przeciążeniu Google',
+    items: [
+      'Przy przeciążeniu serwerów Google telefon sam ponawia analizę: 3 próby w ciągu minuty na kilku modelach, a potem w tle po 15, 30, 60 i 120 minutach, gdy aplikacja jest otwarta. Na karcie widać, kiedy będzie następna próba.',
+    ],
+  },
+  {
     version: '1.33.12',
     changes: ['new'],
     date: '19.12.2026',
