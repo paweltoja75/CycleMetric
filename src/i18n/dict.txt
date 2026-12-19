@@ -2015,6 +2015,46 @@ CBBI · colintalkscrypto.com|CBBI · colintalkscrypto.com
 Willy Woo: gotowe CVDD (darmowe; zapas CoinMetrics)|Willy Woo: ready CVDD (free; CoinMetrics fallback)
 CoinMetrics: realized cap / 22 mln (przybliżenie)|CoinMetrics: realized cap / 22M (approximation)
 pobiera się po otwarciu Obserwacji dna albo Memo dnia|loads when you open Bottom watch or Daily memo
+Eksperci|Experts
+Moje notatki|My notes
+Głos ekspertów|Experts' voice
+30 dni|30 days
+Źródło|Source
+Pełna notatka|Full note
+Śledź tezę|Track thesis
+film|video
+artykuł|article
+przegląd newsów|news digest
+Przewaga byczych głosów|Bullish voices prevail
+Przewaga niedźwiedzich głosów|Bearish voices prevail
+Eksperci podzieleni|Experts are split
+Brak tez z ostatnich tygodni|No theses from recent weeks
+Brak nowych tez ekspertów z ostatnich tygodni.|No new expert theses from recent weeks.
+Tezy zbierają automaty z filmów i artykułów (te same co w Wiadomościach). „Śledź tezę” zapisze ją w Moich notatkach z terminem oceny, żeby po czasie sprawdzić, kto miał rację.|Theses are collected by the video and article bots (the same as in News). "Track thesis" saves it in My notes with a review date, so later you can check who was right.
+Czekam na tezy z filmów i artykułów. Lista ładuje się z tych samych automatów co Wiadomości.|Waiting for theses from videos and articles. The list loads from the same bots as News.
+Najważniejsze punkty · #|Key points · #
+Horyzont: #|Horizon: #
+Skuteczność śledzonych: #|Hit rate of tracked: #
+Śledzisz tezę. Ocena za # mies. w Moich notatkach.|Tracking the thesis. Review in # mo. in My notes.
+Scenariusze ekspertów|Expert scenarios
+Moje scenariusze|My scenarios
+Tezy ekspertów w BRIEF ›|Expert theses in BRIEF ›
+Jeśli|If
+warunki spełnione|conditions met
+blisko|close
+w połowie drogi|halfway
+daleko|far
+zbliża się|getting closer
+oddala się|moving away
+czekam|waiting
+Dane bliżej scenariuszy byczych|Data closer to bullish scenarios
+Dane bliżej scenariuszy niedźwiedzich|Data closer to bearish scenarios
+Dane pośrodku między scenariuszami|Data halfway between scenarios
+Za mało scenariuszy z mierzalnymi warunkami|Too few scenarios with measurable conditions
+Automaty zapisują z filmów i artykułów scenariusze „jeśli → to” z mierzalnymi warunkami. Procent mówi, jak blisko nasze dane są tych warunków (100% = spełnione). To nie jest prawdopodobieństwo statystyczne; skuteczność sprawdzisz, śledząc tezy w BRIEF-ie.|The bots save "if → then" scenarios with measurable conditions from videos and articles. The percentage shows how close our data is to those conditions (100% = met). It is not a statistical probability; check the hit rate by tracking theses in BRIEF.
+Brak scenariuszy z mierzalnymi warunkami albo czekam na dane makro i on-chain.|No scenarios with measurable conditions yet, or waiting for macro and on-chain data.
+# z 90 dni|# from 90 days
+Bycze #% · niedźwiedzie #% (udział w bliskości warunków).|Bullish #% · bearish #% (share of closeness to conditions).
 Brak nowych artykułów|No new articles
 Nowe artykuły: #|New articles: #
 Artykuły: przycisk Odśwież i raporty Cowena|Articles: Refresh button and Cowen reports

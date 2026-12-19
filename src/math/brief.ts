@@ -14,6 +14,9 @@ export interface NoteMeta {
   verdict?: 'hit' | 'partial' | 'miss';
   vnote?: string;
   vt?: number;
+  /** teza eksperta śledzona w BRIEF-ie: id filmu/artykułu i autor */
+  src?: string;
+  who?: string;
 }
 export type NoteRow = [string, string, string, string, number, Snap | null | undefined, NoteMeta?];
 

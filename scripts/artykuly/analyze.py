@@ -26,6 +26,45 @@ ENTRY_DIR = OUT / "wpisy"
 STATE = OUT / "stan.json"
 SOURCES = OUT / "zrodla.json"
 MAP_FILE = ROOT / "docs" / "cowen" / "mapa-aplikacji.json"  # tylko do odczytu: wspólna mapa aplikacji
+
+METRICS_FILE = ROOT / "src" / "data" / "scenarioMetrics.json"  # wspólna lista mierników z aplikacją
+
+
+def metric_keys():
+    try:
+        return [x for x in json.loads(METRICS_FILE.read_text())["mierniki"] if x.get("m")]
+    except Exception:
+        return []
+
+
+def metrics_text():
+    """Lista mierników do warunków scenariuszy (aplikacja liczy, jak blisko są spełnienia)."""
+    ms = metric_keys()
+    if not ms:
+        return ""
+    return ("MIERNIKI SCENARIUSZY (klucz: co to, jednostka). Przy każdym scenariuszu w \"mierniki\" podaj 1-3 warunki "
+            "z tej listy, które musiałyby zajść, żeby scenariusz się spełnił, z progiem liczbowym w podanej jednostce "
+            "(np. cpi_rr > 3.5, btc_cena < 60000, plynnosc_ryzyko < 0.4). Bierz progi z wypowiedzi autora, a gdy ich nie podał, "
+            "z jego logiki. Gdy żaden miernik nie pasuje, zostaw \"mierniki\": [].\n" +
+            "\n".join(f"- {x['m']}: {x['n']} ({x['u']})" for x in ms))
+
+
+def scen_feed(d):
+    """Scenariusze dla aplikacji: jeśli → to, kierunek i tylko poprawne warunki ze znanych mierników."""
+    keys = {x["m"] for x in metric_keys()}
+    out = []
+    for x in d.get("warunki_scenariusze") or []:
+        if not isinstance(x, dict):
+            continue
+        conds = []
+        for c in x.get("mierniki") or []:
+            try:
+                if isinstance(c, dict) and c.get("m") in keys and c.get("op") in (">", "<"):
+                    conds.append({"m": c["m"], "op": c["op"], "prog": float(c.get("prog"))})
+            except (TypeError, ValueError):
+                pass
+        out.append({"jesli": x.get("jesli", ""), "to": x.get("to", ""), "kierunek": x.get("kierunek", ""), "mierniki": conds[:4]})
+    return out[:6]
 REPO_BLOB = "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/"
 API = "https://api.groq.com/openai/v1"
 DAILY_MAX = int(os.environ.get("ART_DAILY_MAX", "12"))  # zapytań do Groq na dobę (darmowy limit to ok. 100+)
@@ -51,7 +90,7 @@ SCHEMA = """{
  "kluczowe_punkty": ["3-8 najważniejszych rzeczy, każda 1-2 zdania"],
  "liczby": [{"co":"np. realized price STH, napływy do ETF, stopa Fed","wartosc":"liczba z jednostką i datą, dokładnie jak w tekście"}],
  "wskazniki": [{"nazwa":"...","definicja":"jak liczony, jeśli podano","odczyt_teraz":"wartość/strefa","interpretacja":"co z tego wynika wg autora","nowy":false}],
- "warunki_scenariusze": [{"jesli":"...","to":"..."}],
+ "warunki_scenariusze": [{"jesli":"...","to":"...","kierunek":"byczy|niedzwiedzi|neutralny (dla ceny BTC)","mierniki":[{"m":"klucz z MIERNIKÓW SCENARIUSZY","op":">|<","prog":0}]}],
  "sekcje_aplikacji": [{"sekcja":"jedna z: Pulpit, Terminal/DCA, Chart Lab, Ryzyko, Nastroje, On-chain, Makro, Cykle, Kompas, Akademia, BRIEF, Surowce","co_wyjasnia":"co z tekstu wyjaśnia lub uzupełnia tę sekcję","sugestia":"konkretne usprawnienie tej sekcji",%s}],
  "pomysly_dla_cyclemetric": [{"pomysl":"...","dane_darmowe":"skąd wziąć dane za darmo albo 'brak'","priorytet":"wysoki|sredni|niski",%s}],
  "zgodnosc_z_aplikacja": "1-2 zdania: czy tezy tekstu zgadzają się ze STANEM RYNKU WG CYCLEMETRIC, a jeśli nie, w czym się różnią",
@@ -75,6 +114,7 @@ Przeczytaj artykuł z: {src} ({opis}). Tytuł: {title}. Data: {date}.
 Schemat odpowiedzi:
 {schema}
 {rules}
+{mierniki}
 {rynek}
 {mapa}
 
@@ -89,6 +129,7 @@ kupujący, górnicy, on-chain), pomiń szum i powtórki. Do schematu dodaj pole
 Schemat odpowiedzi:
 {schema}
 {rules}
+{mierniki}
 {rynek}
 {mapa}
 
@@ -439,7 +480,7 @@ def analyze_article(it, key, models, mapa):
         except Exception as ex:
             print("  strona niedostępna, zostaje zajawka:", ex, file=sys.stderr)
     prompt = ARTICLE_PROMPT.format(src=it["src"], opis=it.get("opis", ""), title=it["title"], date=it["pub"][:10],
-                                   schema=SCHEMA, rules=RULES, rynek=RYNEK, mapa=mapa, text=text[:ARTICLE_CHARS])
+                                   schema=SCHEMA, rules=RULES, mierniki=metrics_text(), rynek=RYNEK, mapa=mapa, text=text[:ARTICLE_CHARS])
     d = groq(prompt, key, models)
     save({"id": it["id"], "kind": "art", "title": it["title"], "ch": it["src"], "date": it["pub"][:10], "pub": it["pub"], "url": it["url"]}, d)
 
@@ -449,7 +490,7 @@ def analyze_digest(news, key, models, mapa):
     for x in sorted(news, key=lambda x: x["pub"], reverse=True)[:60]:
         lines.append(f"- [{x['src']}] {x['title']} :: {x['text'][:220]} :: {x['url']}")
     today = time.strftime("%Y-%m-%d")
-    d = groq(DIGEST_PROMPT.format(schema=SCHEMA, rules=RULES, rynek=RYNEK, mapa=mapa, text="\n".join(lines)[:ARTICLE_CHARS]), key, models)
+    d = groq(DIGEST_PROMPT.format(schema=SCHEMA, rules=RULES, mierniki=metrics_text(), rynek=RYNEK, mapa=mapa, text="\n".join(lines)[:ARTICLE_CHARS]), key, models)
     srcs = sorted({x["src"] for x in news})
     save({"id": "a-news-" + today, "kind": "digest", "title": f"Przegląd newsów o Bitcoinie, {today}", "ch": "Przegląd newsów",
           "date": today, "pub": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "url": REPO_BLOB + "wpisy/", "zrodla": srcs}, d)
@@ -487,6 +528,7 @@ def rebuild():
             "najwazniejsze": [{"t": x.get("tytul", ""), "w": x.get("dlaczego", ""), "u": x.get("url", "")} for x in d.get("najwazniejsze") or []],
             "wskazniki": [{"n": w.get("nazwa", ""), "o": w.get("odczyt_teraz", ""), "i": w.get("interpretacja", ""), "nowy": bool(w.get("nowy"))} for w in d.get("wskazniki") or []],
             "scenariusze": [f"Jeśli {x.get('jesli','')} → {x.get('to','')}" for x in d.get("warunki_scenariusze") or []],
+            "scen": scen_feed(d),
             "zgodnosc": d.get("zgodnosc_z_aplikacja", ""),
             "sekcje": (d.get("sekcje_aplikacji") or []) + data_requests(d),
             "pomysly": d.get("pomysly_dla_cyclemetric") or [],

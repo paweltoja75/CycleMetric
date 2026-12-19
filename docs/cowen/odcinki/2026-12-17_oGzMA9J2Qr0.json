@@ -205,7 +205,20 @@
   {
    "jesli": "Wskaźnik On-Chain Risk spada poniżej 0,1",
    "to": "Rynek znajduje się w procesie formowania dna (bottoming process), który może potrwać od kilku tygodni do kilku miesięcy przed rozpoczęciem nowego cyklu.",
-   "prawdopodobienstwo": "bardzo wysokie (zgodność ze wszystkimi poprzednimi cyklami)"
+   "prawdopodobienstwo": "bardzo wysokie (zgodność ze wszystkimi poprzednimi cyklami)",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "mvrv_z",
+     "op": "<",
+     "prog": 0
+    },
+    {
+     "m": "nupl",
+     "op": "<",
+     "prog": 0
+    }
+   ]
   },
   {
    "jesli": "Inwestor sprzedaje Bitcoina w grudniu roku midterm w fazie głębokiej bessy",

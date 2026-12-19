@@ -394,7 +394,15 @@
   {
    "jesli": "Cena Bitcoina znajduje się poniżej True Market Mean (~$76k)",
    "to": "Rynek znajduje się w reżimie kapitulacji cenowej i wyprzedania aktywnego kapitału",
-   "prawdopodobienstwo": "wysokie"
+   "prawdopodobienstwo": "wysokie",
+   "kierunek": "neutralny",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": "<",
+     "prog": 76000
+    }
+   ]
   },
   {
    "jesli": "Ponad 25% Realized Cap skumuluje się w wąskim paśmie cenowym przy 200WMA po przejściu fazy Price-Pain i Time-Pain",

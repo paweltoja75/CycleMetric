@@ -378,7 +378,7 @@
         {
           "id": "brief",
           "nazwa": "BRIEF",
-          "co_pokazuje": "Dziennik tez i migawek z tagami, archiwum i oceną po czasie."
+          "co_pokazuje": "Tezy ekspertów z filmów i artykułów (temperatura opinii z 30 dni, śledzenie i skuteczność) oraz własny dziennik tez i migawek z oceną po czasie."
         },
         {
           "id": "monthly",
@@ -388,7 +388,7 @@
         {
           "id": "scenarios",
           "nazwa": "Scenariusze",
-          "co_pokazuje": "Scenariusze z prawdopodobieństwami."
+          "co_pokazuje": "Scenariusze ekspertów z warunkami liczonymi na danych aplikacji (bliskość spełnienia, zbliża się / oddala, kierunek rynku) oraz Twoje scenariusze z prawdopodobieństwami."
         }
       ]
     },

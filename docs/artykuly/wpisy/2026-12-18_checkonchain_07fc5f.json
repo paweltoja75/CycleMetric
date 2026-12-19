@@ -14,7 +14,15 @@
  "warunki_scenariusze": [
   {
    "jesli": "kapitulacja inwestorów przekroczy poziom 30% spadku realized price względem market price",
-   "to": "cena BTC może spaść poniżej 30 000 USD w ciągu najbliższych 2‑3 miesięcy"
+   "to": "cena BTC może spaść poniżej 30 000 USD w ciągu najbliższych 2‑3 miesięcy",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "nupl",
+     "op": "<",
+     "prog": -0.4
+    }
+   ]
   }
  ],
  "sekcje_aplikacji": [

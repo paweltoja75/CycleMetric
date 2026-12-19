@@ -120,7 +120,15 @@
  "warunki_scenariusze": [
   {
    "jesli": "cena BTC pozostanie poniżej realized price przez kolejne miesiące",
-   "to": "prawdopodobny dalszy spadek i utrzymanie się w strefie ryzyka on‑chain (risk <0.3)"
+   "to": "prawdopodobny dalszy spadek i utrzymanie się w strefie ryzyka on‑chain (risk <0.3)",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "mvrv_z",
+     "op": "<",
+     "prog": 0
+    }
+   ]
   }
  ],
  "_model": "openai/gpt-oss-120b",

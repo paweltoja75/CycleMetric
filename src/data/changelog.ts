@@ -20,7 +20,7 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
-    version: '1.32.12',
+    version: '1.33.12',
     changes: ['new'],
     date: '19.12.2026',
     title: 'Darmowe CVDD i CBBI',
@@ -29,6 +29,19 @@ export const CHANGELOG: Release[] = [
       'CBBI (indeks 9 wskaźników szczytu hossy, 0–100) z pełną historią, z publicznego pliku twórców CBBI.',
       'Obserwacja dna ma dwa nowe warunki: cena najwyżej 20% nad CVDD i CBBI poniżej 20. Obserwacja szczytu: CBBI powyżej 85 z dwoma najgorętszymi składnikami. Memo dnia pokazuje CBBI i odległość od CVDD.',
       'Chart Lab: CVDD Bands domyślnie na danych Woo, nowy wskaźnik w panelu „CBBI”. Centrum danych pokazuje oba źródła.',
+    ],
+  },
+  {
+    version: '1.32.12',
+    changes: ['new'],
+    date: '19.12.2026',
+    title: 'Tezy i scenariusze ekspertów w Notatkach',
+    items: [
+      'Raporty → Notatki → BRIEF ma teraz zakładkę „Eksperci”: najważniejsze tezy z przeanalizowanych filmów i artykułów analityków w jednym miejscu, od najnowszej, z nastawieniem, horyzontem i najważniejszymi punktami.',
+      'Na górze „Głos ekspertów”: ile tez z ostatnich 30 dni jest byczych, niedźwiedzich i mieszanych. To samo zdanie trafia do Memo dnia.',
+      '„Śledź tezę” zapisuje tezę eksperta w Moich notatkach z terminem oceny (3, 6 albo 12 mies. według horyzontu). Po ocenie widać skuteczność każdego eksperta.',
+      'Notatki → Scenariusze: nowa karta „Scenariusze ekspertów”. Automaty zapisują z filmów i artykułów scenariusze „jeśli → to” z warunkami (np. inflacja CPI powyżej 3,5%, cena pod 40 tys.), a aplikacja liczy na naszych danych, jak blisko jest ich spełnienie i czy się zbliżają.',
+      'Na górze karty kierunek rynku: czy dane są bliżej scenariuszy byczych, czy niedźwiedzich. Ten sam wniosek trafia do Memo dnia.',
     ],
   },
   {

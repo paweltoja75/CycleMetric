@@ -294,12 +294,33 @@
   {
    "jesli": "S&P 500 oraz Dow Jones przełamią wsparcie na poziomie 6300 pkt (dołki z marca)",
    "to": "Prawdopodobieństwo ustanowienia ostatecznego szczytu fali 5 i wejścia w megabessę wzrasta do 80%",
-   "prawdopodobienstwo": "80%"
+   "prawdopodobienstwo": "80%",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "sp500",
+     "op": "<",
+     "prog": 6300
+    }
+   ]
   },
   {
    "jesli": "Wystąpi krach płynnościowy typu 'risk-off' na rynkach tradycyjnych",
    "to": "Bitcoin doświadczy gwałtownego obsunięcia w kierunku 10 000 – 20 000 USD, zanim rozpocznie marsz ku wycenie 1 mln USD",
-   "prawdopodobienstwo": "wysokie"
+   "prawdopodobienstwo": "wysokie",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "spread_hy",
+     "op": ">",
+     "prog": 6
+    },
+    {
+     "m": "plynnosc_ryzyko",
+     "op": ">",
+     "prog": 0.7
+    }
+   ]
   },
   {
    "jesli": "Cena S&P 500 odchyli się o ponad 10% poniżej 50-dniowej średniej kroczącej (50 SMA)",
