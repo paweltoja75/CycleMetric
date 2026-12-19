@@ -1842,3 +1842,39 @@ Brak świeżych wiadomości. Sprawdzę ponownie za kilka minut.|No fresh news. I
 # godziny temu|# hours ago
 # dni temu|# days ago
 Pobieram historię z CoinMarketCap…|Loading history from CoinMarketCap…|Lade Verlauf von CoinMarketCap…|Cargando historial de CoinMarketCap…|Chargement de l’historique depuis CoinMarketCap…|Carico lo storico da CoinMarketCap…|Carregando histórico do CoinMarketCap…
+Agregat rynku|Market aggregate
+Agregat|Aggregate
+Składniki|Components
+Z czego się składa|What it is made of
+równe wagi|equal weights
+liczę…|calculating…
+0 tanio i luźno|0 cheap and loose
+1 rozgrzane i ciasne|1 overheated and tight
+Cena BTC (model ryzyka)|BTC price (risk model)
+On-chain|On-chain
+Płynność (przypływ)|Liquidity (tide)
+Stres i recesja|Stress and recession
+Cykl 4-letni|4-year cycle
+Prawie wszystko mówi: tanio i luźno|Almost everything says: cheap and loose
+Raczej sprzyja|Mostly supportive
+Środek: sygnały mieszane|Middle: mixed signals
+Robi się gorąco|Getting hot
+Prawie wszystko rozgrzane|Almost everything overheated
+Pobieram notowania…|Loading prices…
+Czekam na dane (potrzebne co najmniej 3 filary).|Waiting for data (at least 3 pillars needed).
+Strzałka: zmiana w 30 dni. Dotknij wiersza, żeby otworzyć kartę źródłową.|Arrow: 30-day change. Tap a row to open the source card.
+Kolorowe kropki: agregat 0–1 (lewa oś), od niebieskiego (tanio) do czerwonego (gorąco).|Coloured dots: aggregate 0–1 (left axis), from blue (cheap) to red (hot).
+Szara linia: cena wybranego aktywa (prawa oś, skala log).|Grey line: price of the selected asset (right axis, log scale).
+Przerywane 0,25 / 0,5 / 0,75: chłodno / środek / gorąco.|Dashed 0.25 / 0.5 / 0.75: cool / middle / hot.
+Ryzyko ceny z wybranego modelu: czas, średnia i zmienność.|Price risk from the selected model: time, average and volatility.
+MVRV Z, MVRV, NUPL, Puell i koszt krótkich holderów.|MVRV Z, MVRV, NUPL, Puell and short-term holder cost basis.
+Fear & Greed i uwaga tłumu (Wikipedia, obrót).|Fear & Greed and crowd attention (Wikipedia, volume).
+Dolar, płynność netto i globalna, spread HY, rentowności 10Y, S&P 500 vs 200W.|Dollar, net and global liquidity, HY spread, 10Y yields, S&P 500 vs 200W.
+NFCI, stres St. Louis Fed, spready, Sahm, krzywa 10Y–3M, kredyt, inflacja oczekiwana, dług, Fed vs neutralna.|NFCI, St. Louis Fed stress, spreads, Sahm, 10Y–3M curve, credit, expected inflation, debt, Fed vs neutral.
+Jakie ryzyko miał BTC w tym samym dniu po halvingu w poprzednich cyklach.|What risk BTC had on the same day after the halving in previous cycles.
+Większość filarów jest nisko. Historycznie takie okresy były dobre do spokojnego kupowania, ale dno potrafi trwać miesiącami.|Most pillars are low. Historically such periods were good for calm buying, but a bottom can last for months.
+Przeważają sygnały chłodne. Rynek nie jest przegrzany, plan DCA ma przewagę.|Cool signals prevail. The market is not overheated, the DCA plan has the edge.
+Część filarów sprzyja, część przeszkadza. Warto patrzeć, który filar się przesuwa.|Some pillars help, some hurt. Watch which pillar is moving.
+Przeważają sygnały ciepłe albo ciasne. Mniej kupować, pilnować planu realizacji zysków.|Warm or tight signals prevail. Buy less, stick to the profit-taking plan.
+Większość filarów jest wysoko. Historycznie takie okresy były blisko szczytów albo przed zacieśnieniem.|Most pillars are high. Historically such periods were near tops or before tightening.
+Czekam na co najmniej 3 filary.|Waiting for at least 3 pillars.

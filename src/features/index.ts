@@ -63,6 +63,7 @@ import { mountCapitulation } from './sentiment/capitView';
 import { initMorningOpen, mountMorning } from './start/morningView';
 import { mountDvol, mountExpiries } from './risk/optionsView';
 import { mountAltRisk, mountAltSeason } from './risk/altView';
+import { mountAggregate } from './start/aggregateView';
 
 (window as unknown as { __CM_WAVEPH__: typeof phaseText }).__CM_WAVEPH__ = phaseText;
 
@@ -136,6 +137,7 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   expiries: mountExpiries,
   altseason: mountAltSeason,
   altrisk: mountAltRisk,
+  aggregate: mountAggregate,
 };
 
 export function mountFeatures(root: ParentNode = document): void {
