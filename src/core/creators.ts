@@ -15,7 +15,7 @@ const CH_KEY = 'cm_creators_v1';
 const GKEY = 'cm_gemini_key';
 const AN_KEY = 'cm_yt_an_v1';
 const CREATOR_MODE = 'cm_creator_mode';
-const MAX_STORED = 40;
+const MAX_STORED = 80; // krótkie wpisy „przeanalizowane” zajmują mało miejsca
 /** Darmowy Gemini: najwyżej 8 godzin filmów z YouTube na dobę na klucz. 8 odcinków (zwykle 15–40 min) zostawia zapas. */
 export const MAX_PER_DAY = 8;
 /** Więcej kanałów = dłuższa kolejka; przy 10 nowe odcinki zwykle mieszczą się w dobowym limicie. */
@@ -157,27 +157,49 @@ export async function creatorFeeds(list = creators()): Promise<Video[]> {
 /* ---------- analiza na telefonie (własny klucz Gemini) ---------- */
 /** Gotowe analizy z tej sesji: gdy pamięć telefonu jest pełna, wynik i tak zostaje widoczny do zamknięcia aplikacji. */
 const memAn: Record<string, Episode> = {};
-export function localAnalyses(): Record<string, Episode> { return { ...ls.get<Record<string, Episode>>(AN_KEY, {}), ...memAn }; }
+export function localAnalyses(): Record<string, Episode> { return { ...memAn, ...ls.get<Record<string, Episode>>(AN_KEY, {}) }; }
 /** Pamięć podręczna, którą aplikacja i tak odbuduje z sieci; zwalniamy ją, gdy brakuje miejsca na analizę. */
 const REBUILDABLE = ['cm_cowen_v1', 'cm_app_map', 'cm_gemini_models'];
+/** Ile pełnych analiz innych twórców trzymamy; starsze zostają jako krótki wpis „przeanalizowane” (Saz, 19.12). */
+export const KEEP_FULL_OTHER = 10;
+/** Zapas wolnego miejsca po zapisie (znaki), żeby następna analiza na pewno się zmieściła. */
+const HEADROOM = 300_000;
+const isCowenEp = (e: Episode) => !e.ch || e.ch === 'Benjamin Cowen';
+/** Krótki wpis po nadpisaniu: tytuł, teza i informacja, że odcinek jest już przeanalizowany (nie trzeba go analizować drugi raz). */
+export function compactEpisode(e: Episode): Episode {
+  return { id: e.id, title: e.title, date: e.date, url: e.url, thumb: e.thumb, ch: e.ch, chId: e.chId, pub: e.pub, local: e.local, teza: e.teza, nastawienie: e.nastawienie, skrot: true };
+}
 /**
- * Zapis analizy. Analiza kosztuje dzienny limit Gemini, więc nie może zniknąć po cichu:
- * gdy pamięć jest pełna, zwalniamy odtwarzalne kopie, potem skracamy starsze analizy, a na końcu trzymamy mniej odcinków.
- * Zwraca false tylko wtedy, gdy nic nie pomogło (wynik i tak zostaje w pamięci sesji).
+ * Zapis analizy. Analiza kosztuje dzienny limit Gemini, więc nie może zniknąć po cichu.
+ * Kolejność zwalniania miejsca: najpierw starsze analizy innych twórców (po 2 naraz) stają się krótkim wpisem,
+ * potem odtwarzalne kopie z sieci, a analizy Benjamina Cowena skracamy na samym końcu.
+ * Po zapisie zostawiamy zapas miejsca na kolejną analizę. Zwraca false tylko wtedy, gdy nic nie pomogło
+ * (wynik i tak zostaje w pamięci sesji).
  */
 export function saveAnalysis(e: Episode, store: Pick<Storage, 'setItem' | 'removeItem'> = localStorage): boolean {
   memAn[e.id] = e;
-  const all = localAnalyses();
-  all[e.id] = e;
-  const sorted = Object.values(all).sort((a, b) => (b.pub || b.date).localeCompare(a.pub || a.date)).slice(0, MAX_STORED);
-  const slim = (x: Episode): Episode => (x.id === e.id ? x : { ...x, oc: undefined, scenariusze: x.scenariusze?.slice(0, 5), punkty: x.punkty?.slice(0, 8) });
-  const tries = [sorted, sorted.map(slim), sorted.slice(0, 20).map(slim), sorted.slice(0, 8).map(slim)];
-  const put = (list: Episode[]) => { store.setItem(AN_KEY, JSON.stringify(Object.fromEntries(list.map((x) => [x.id, x])))); };
-  for (let round = 0; round < 2; round++) {
-    for (const list of tries) { try { put(list); return true; } catch { /* za mało miejsca */ } }
-    REBUILDABLE.forEach((k) => { try { store.removeItem(k); } catch { /* brak dostępu */ } });
-  }
-  return false;
+  const all = { ...localAnalyses(), [e.id]: e }; // zapisane mają pierwszeństwo przed pamięcią sesji, więc skrócone wpisy się nie odtwarzają
+  const ts = (x: Episode) => x.pub || x.date;
+  let list = Object.values(all).sort((x, y) => ts(y).localeCompare(ts(x))).slice(0, MAX_STORED);
+  let others = 0;
+  list = list.map((x) => (x.id === e.id || isCowenEp(x) || x.skrot ? x : ++others > KEEP_FULL_OTHER ? compactEpisode(x) : x));
+  /** Skraca 2 najstarsze pełne analizy (najpierw innych twórców, Cowena na końcu). */
+  const shrink = (cowen: boolean): boolean => {
+    const idx = list.map((x, i) => [x, i] as const).filter(([x]) => x.id !== e.id && !x.skrot && isCowenEp(x) === cowen).map(([, i]) => i).slice(-2);
+    idx.forEach((i) => { list[i] = compactEpisode(list[i]); });
+    return idx.length > 0;
+  };
+  const put = (): boolean => { try { store.setItem(AN_KEY, JSON.stringify(Object.fromEntries(list.map((x) => [x.id, x])))); return true; } catch { return false; } };
+  const roomy = (): boolean => { try { store.setItem('cm_probe', 'x'.repeat(HEADROOM)); store.removeItem('cm_probe'); return true; } catch { return false; } };
+  let freed = false;
+  const free = (): boolean => (shrink(false) ? true : !freed ? (freed = true, REBUILDABLE.forEach((k) => { try { store.removeItem(k); } catch { /* brak dostępu */ } }), true) : shrink(true));
+  let ok = put();
+  while (!ok && free()) ok = put();
+  if (!ok) { list = list.filter((x) => x.id === e.id || !x.skrot).slice(0, 8); ok = put(); }
+  if (!ok) return false;
+  // zapas na następną analizę: skracamy kolejne analizy innych twórców (po 2), Cowena i bieżącej nie ruszamy
+  for (let i = 0; i < 20 && !roomy() && shrink(false); i++) put();
+  return true;
 }
 
 /** Trwająca analiza jest zapisana, żeby po zamknięciu aplikacji było wiadomo, że została przerwana (zamiast cichego powrotu przycisku). */

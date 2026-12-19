@@ -36,6 +36,8 @@ export interface Episode {
   oc?: string[];
   /** analiza zrobiona na tym telefonie */
   local?: boolean;
+  /** szczegóły analizy usunięte, by zrobić miejsce; zostaje informacja, że odcinek jest przeanalizowany */
+  skrot?: boolean;
   /** liczby twórcy vs odczyty aplikacji (analiza na telefonie) */
   porownanie?: Array<{ wskaznik?: string; u_tworcy?: string; w_cyclemetric?: string; wniosek?: string }>;
   /** dane, których aplikacji brakuje do lepszego odtworzenia analizy */

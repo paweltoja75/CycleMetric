@@ -71,6 +71,7 @@ export function episodeCard(e: Episode): string {
       : busyIds.size || analyzingNow() ? '<button class="cw-b" disabled title="Analizujemy jeden odcinek naraz">⏸ Czeka na poprzedni</button>' : `<button class="cw-b ok" data-an="${esc(e.id)}" aria-label="Analizuj ten odcinek teraz">⬇ Analizuj teraz</button>`;
     return `<article class="card cw">${thumb}${head}<p class="sm">${esc(info)}</p><div class="cw-act">${btn}</div></article>`;
   }
+  if (e.skrot) return `<article class="card cw">${thumb}${head}${e.teza ? `<p><b>Teza:</b> ${esc(e.teza)}</p>` : ''}<p class="sm">✓ Przeanalizowane i wprowadzone. Szczegóły usunięte, żeby zrobić miejsce na nowe analizy.</p></article>`;
   const ind = (e.wskazniki ?? []).map((w) => `<li><b>${esc(w.n)}</b>${w.nowy ? ' 🆕' : ''}${w.o ? ` · teraz: ${esc(w.o)}` : ''}${w.i ? `<br><span class="sm">${esc(w.i)}</span>` : ''}</li>`).join('');
   const sec = (e.sekcje ?? []).map((s) => `<li><b>${esc(s.sekcja ?? '')}</b>: ${esc(s.co_wyjasnia ?? '')}${s.sugestia ? `<br><span class="sm">Sugestia: ${esc(s.sugestia)}</span>` : ''}</li>`).join('');
   return `<article class="card cw">${thumb}${head}

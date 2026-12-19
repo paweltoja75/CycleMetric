@@ -148,3 +148,33 @@ describe('analiza na telefonie nie przepada', () => {
     } finally { globalThis.fetch = orig; }
   });
 });
+
+describe('nadpisywanie analiz innych twórców (Cowen ma pierwszeństwo)', () => {
+  const big = 'x'.repeat(2000);
+  const ep = (id: string, ch: string, day: number) => ({ id, title: id, date: `2026-11-${String(day).padStart(2, '0')}`, url: '', thumb: '', ch, teza: 't-' + id, streszczenie: big }) as unknown as import('./cowenFeed').Episode;
+  const store = (cap: number) => {
+    const m = new Map<string, string>();
+    const used = () => [...m.values()].reduce((a, v) => a + v.length, 0);
+    return { m, setItem(k: string, v: string) { const old = m.get(k)?.length ?? 0; if (used() - old + v.length > cap) throw new Error('QuotaExceededError'); m.set(k, v); }, removeItem(k: string) { m.delete(k); } };
+  };
+  const saved = (s: ReturnType<typeof store>) => JSON.parse(s.m.get('cm_yt_an_v1')!) as Record<string, import('./cowenFeed').Episode>;
+  it('krótki wpis zostawia tytuł, tezę i znak „przeanalizowane”', async () => {
+    const { compactEpisode } = await import('./creators');
+    const c = compactEpisode(ep('z1', 'Inny', 1));
+    expect(c).toMatchObject({ id: 'z1', teza: 't-z1', skrot: true });
+    expect(c.streszczenie).toBeUndefined();
+  });
+  it('przy braku miejsca skraca najpierw najstarsze analizy innych twórców, Cowen zostaje pełny', async () => {
+    const { saveAnalysis } = await import('./creators');
+    const s = store(1_000_000);
+    saveAnalysis(ep('cow1', 'Benjamin Cowen', 1), s);
+    for (let d = 2; d <= 6; d++) saveAnalysis(ep('o' + d, 'Inny', d), s);
+    const small = store(JSON.stringify(saved(s)).length + 1000); // zmieści się tylko po skróceniu
+    small.m.set('cm_yt_an_v1', s.m.get('cm_yt_an_v1')!);
+    expect(saveAnalysis(ep('o7', 'Inny', 7), small)).toBe(true);
+    const r = saved(small);
+    expect(r.o7.streszczenie).toBe(big);
+    expect(r.cow1.skrot).toBeUndefined();
+    expect(r.o2.skrot && r.o3.skrot).toBe(true); // dwie najstarsze innych twórców
+  });
+});

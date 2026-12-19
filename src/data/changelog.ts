@@ -29,6 +29,7 @@ export const CHANGELOG: Release[] = [
       'Telefon analizuje jeden odcinek naraz. Pozostałe przyciski czekają z napisem „Czeka na poprzedni”, a ten sam film nie jest wysyłany do Google dwa razy.',
       'W trakcie analizy ekran nie gaśnie. Gdy analizę przerwie zamknięcie aplikacji, karta mówi o tym wprost.',
       'Limit Google na minutę (długie filmy) nie blokuje już analiz do rana: aplikacja prosi o 1–2 minuty przerwy.',
+      'Gdy brakuje miejsca, najstarsze analizy innych twórców zostają jako krótki wpis „Przeanalizowane i wprowadzone” (tytuł i teza), po dwie naraz. Analizy Benjamina Cowena aplikacja skraca na samym końcu i zawsze zostawia zapas miejsca na następną analizę.',
     ],
   },
   {
