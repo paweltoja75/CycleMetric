@@ -92,10 +92,11 @@ export function history(): { parts: PillarSeries; agg: Point[] } {
   if (ch?.series.length) parts.chain = sampleOn(ch.series, grid, 10 * DAY);
   const soc = socialSeries();
   parts.mood = moodSeries(fngPts, soc.parts === 3 ? soc.s : [], grid);
-  // płynność: ta sama funkcja co Kompas, liczona co 2 tygodnie z danych znanych tego dnia
+  // płynność: ta sama funkcja co Kompas, liczona co 4 tygodnie z danych znanych tego dnia
+  // (wolny filar makro; gęściej kosztowałoby ok. 1–2 s na telefonie)
   const liq: Point[] = [];
   if (D.macro && Object.keys(D.macro).length) {
-    for (let i = 0; i < grid.length; i += 2) {
+    for (let i = 0; i < grid.length; i += 4) {
       const t = grid[i];
       try { const v = liquidityRisk(liqInput(t), t).total; if (v != null) liq.push([t, v]); } catch { /* brak danych */ }
     }
