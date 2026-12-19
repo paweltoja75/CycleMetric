@@ -1,1 +1,231 @@
-{"updated":"","articles":[]}
+{
+"updated": "2026-12-19T01:37:31Z",
+"articles": [
+{
+"id": "a-news-2026-12-19",
+"kind": "digest",
+"title": "Przegląd newsów o Bitcoinie, 2026-12-19",
+"date": "2026-12-19",
+"pub": "2026-12-19T01:36:29Z",
+"ch": "Przegląd newsów",
+"url": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-19_przegl-d-news-w_news-2.md",
+"teza": "Regulacje, makro‑polityka i ryzyko kwantowe dominują krótkoterminowy krajobraz Bitcoina, podczas gdy techniczne usprawnienia i migracje dużych portfeli mogą wzmocnić jego fundamenty.",
+"nastawienie": "mieszany",
+"horyzont": "tygodnie / miesiące",
+"streszczenie": "W ciągu ostatniej doby pojawiły się istotne informacje wpływające na Bitcoina: regulacje w Teksasie podnoszą koszty wydobycia, Fed sygnalizuje dalsze podwyżki stóp, a Japonia podnosi stopy procentowe, co może ograniczyć płynność. Jednocześnie społeczność deweloperów debatuje nad propozycją Waystone, mającą zabezpieczyć sieć przed zagrożeniami kwantowymi, a analizy VanEcka wskazują, że duże transakcje to migracja adresów, nie akumulacja. Cena waha się wokół $45‑46 tys., przy jednoczesnym spadku poniżej $44 tys. i likwidacjach ponad $500 mln. Łącznie te czynniki sugerują mieszany sentyment z krótkoterminową niepewnością i potencjałem długoterminowego wsparcia technicznego.",
+"punkty": [
+"Nowe opłaty sieciowe w Teksasie mogą podnieść koszty wydobycia i wpłynąć na płynność rynkową.",
+"Sygnalizowane podwyżki stóp Fedu i podwyżki japońskich stóp procentowych zwiększają presję makroekonomiczną na BTC.",
+"Propozycja Waystone usuwa \"Tripwire\" i ma chronić sieć przed atakami kwantowymi, co może podnieść zaufanie inwestorów.",
+"Analiza VanEcka wskazuje, że duże transakcje to migracja do nowych typów adresów, a nie nowe akumulacje, co zmienia interpretację danych on‑chain.",
+"Cena Bitcoin oscyluje wokół $45‑46 tys., przy jednoczesnym spadku poniżej $44 tys. i likwidacjach ponad $500 mln, co odzwierciedla napięty rynek."
+],
+"liczby": [
+"Opłaty sieciowe w Teksasie – nowa regulacja (nie podano kwoty): brak danych liczbowych",
+"Likwidacje kryptowalutowe: $500 mln (2024‑12‑19)",
+"Poziom oporu cenowego BTC: $46 000 (2024‑12‑19)",
+"Najniższy poziom BTC w dniu raportu: $43 773,67 (2024‑12‑19)"
+],
+"najwazniejsze": [
+{
+"t": "Nowe opłaty sieciowe w Teksasie dla górników Bitcoin i centrów danych AI",
+"w": "Regulacje podnoszą koszty wydobycia, co może ograniczyć podaż i wpłynąć na cenę BTC",
+"u": "https://cointelegraph.com/news/texas-adopts-new-power-grid-fees-bitcoin-miners-ai-data-centers?utm_source=rss_feed&utm_medium=rss_tag_bitcoin&utm_campaign=rss_partner_inbound"
+}
+],
+"wskazniki": [],
+"scenariusze": [
+"Jeśli Fed podniesie stopy w 2027 r. → presja na spadek ceny BTC z powodu wyższych kosztów finansowania",
+"Jeśli Waystone zostanie przyjęty i wdrożony szeroko → wzrost zaufania inwestorów i potencjalny napływ kapitału instytucjonalnego"
+],
+"sekcje": [
+{
+"sekcja": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"co_wyjasnia": "Debata nad Waystone i ryzyko kwantowe",
+"sugestia": "dodanie serii \"Quantum Risk Indicator\" prezentującej stopień zagrożenia kwantowego",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "MVRV Z-Score i Hash Ribbons",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"sekcja": "Analiza → Makro → Płynność",
+"co_wyjasnia": "Nowe opłaty sieciowe w Teksasie wpływające na koszty wydobycia",
+"sugestia": "dodanie wskaźnika \"Miner Cost Impact\" uwzględniającego opłaty ERCOT",
+"gdzie": "Analiza → Makro → Płynność",
+"laczy_z": "Płynność netto Fed",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"co_wyjasnia": "Migracja dużych portfeli do nowych typów adresów (whale address migration)",
+"sugestia": "dodanie wykresu \"Whale Address Migration Tracker\" pokazującego przepływy między typami adresów",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "Przepływy ETF i Podaż stablecoinów",
+"forma": "nowa seria na istniejącym wykresie"
+}
+],
+"pomysly": [
+{
+"pomysl": "Zintegrować darmowe dane z raportów ERCOT o opłatach sieciowych w Teksasie w module analizy kosztów wydobycia",
+"dane_darmowe": "raporty ERCOT (publiczne)",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Makro → Płynność",
+"laczy_z": "Płynność netto Fed",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"pomysl": "Wykorzystać darmowe API explorerów blockchain (np. Blockchair) do monitorowania migracji adresów wielkich posiadaczy i wyświetlać je w sekcji On-chain",
+"dane_darmowe": "Blockchair API (darmowy plan)",
+"priorytet": "sredni",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "Hash Ribbons",
+"forma": "nowa seria na istniejącym wykresie"
+}
+]
+},
+{
+"id": "a-07fc5ffd7fcd",
+"kind": "art",
+"title": "Bitcoin Capitulation, Cryptographic Risks & the Global Liquidity Squeeze - Onchain & Macro Update",
+"date": "2026-12-18",
+"pub": "2026-12-18T06:30:56Z",
+"ch": "Checkonchain",
+"url": "https://newsletter.checkonchain.com/p/bitcoin-capitulation-cryptographic",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-18_checkonchain_07fc5f.md",
+"teza": "Kapitulacja inwestorów i rosnące ryzyko kryptograficzne w połączeniu ze wzmacniającym się dolarem tworzą trudny, ale jednocześnie kluczowy moment dla Bitcoin.",
+"nastawienie": "niedzwiedzi",
+"horyzont": "miesiące",
+"streszczenie": "W artykule Nik Bhatia analizuje aktualną strukturę rynku Bitcoin, podkreślając ogromną kapitulację inwestorów i porównując obecną sytuację do poprzednich dołków niedźwiedzi. Zwraca uwagę na rosnące ryzyka kryptograficzne, wskazując na potrzebę modernizacji algorytmów zabezpieczających sieć. Omówiono globalny problem płynności, wynikający z konieczności refinansowania gigantycznego zadłużenia powstałego po pandemii COVID‑19. Autor podkreśla, że siła dolara rośnie i może wymusić reakcję polityki monetarnej w 2027 roku. Wnioskiem jest, że pomimo krótkoterminowego presji spadkowej, długoterminowe fundamenty (silny dolar, rozwój kryptografii) mogą stabilizować rynek.",
+"punkty": [
+"Kapitulacja inwestorów osiąga poziomy porównywalne z najgłębszymi dołkami poprzednich rynków niedźwiedzi.",
+"Rozwój kryptograficzny Bitcoin jest opóźniony, co budzi rozbieżność między postrzeganiem rynkowym a rzeczywistą wartością zabezpieczeń.",
+"Globalna płynność jest napięta z powodu konieczności refinansowania ogromnego zadłużenia po COVID‑19.",
+"Siła dolara przyspiesza, co może wywołać reakcję Fed w 2027 roku i wpłynąć na wycenę BTC."
+],
+"liczby": [],
+"najwazniejsze": [],
+"wskazniki": [],
+"scenariusze": [
+"Jeśli kapitulacja inwestorów przekroczy poziom 30% spadku realized price względem market price → cena BTC może spaść poniżej 30 000 USD w ciągu najbliższych 2‑3 miesięcy"
+],
+"sekcje": [
+{
+"sekcja": "Ryzyko",
+"co_wyjasnia": "opisuje aktualny poziom kapitulacji i ryzyka kryptograficznego",
+"sugestia": "dodaj serię \"Capitulation Index\" wyliczaną jako stosunek realized price do market price, z progami ostrzegawczymi",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "MVRV Z-Score i koszt nabycia holderów",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"sekcja": "Makro",
+"co_wyjasnia": "analiza globalnej płynności i rosnącej siły dolara",
+"sugestia": "rozbuduj kartę \"Stopy i stres\" o wskaźnik \"Global Debt Refinancing Pressure\" oparty na danych IMF (darmowe) oraz wykres siły dolara (DXY)",
+"gdzie": "Analiza → Makro → Płynność → Stopy i stres",
+"laczy_z": "Stopy i spready, Krzywa rentowności USA",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Cykle",
+"co_wyjasnia": "umiejscowienie obecnego etapu cyklu w kontekście kapitulacji i ryzyka kryptograficznego",
+"sugestia": "dodaj marker \"Cryptographic Risk Phase\" w zakładce \"Gdzie jesteśmy\" wskazujący na potrzebę aktualizacji protokołu",
+"gdzie": "Analiza → Cykle → Gdzie jesteśmy",
+"laczy_z": "Zegar cyklu, Porównywarka cykli BTC",
+"forma": "przełącznik/opcja w karcie"
+}
+],
+"pomysly": [
+{
+"pomysl": "zintegruj darmowe dane CryptoQuant dotyczące wskaźnika \"Hash Rate Volatility\" jako dodatkowy element oceny ryzyka kryptograficznego",
+"dane_darmowe": "CryptoQuant (public API)",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "Hash Ribbons",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"pomysl": "dodaj darmowy wskaźnik siły dolara (DXY) z Federal Reserve H.15 do sekcji Makro → Płynność → Stopy i stres, aby lepiej powiązać wpływ USD na BTC",
+"dane_darmowe": "Fed H.15 (public)",
+"priorytet": "sredni",
+"gdzie": "Analiza → Makro → Płynność → Stopy i stres",
+"laczy_z": "Stopy i spready",
+"forma": "rozbudowa istniejącej karty"
+}
+]
+},
+{
+"id": "a-f0fa14918c44",
+"kind": "art",
+"title": "A Full System Check",
+"date": "2026-12-17",
+"pub": "2026-12-17T07:21:57Z",
+"ch": "Checkonchain",
+"url": "https://newsletter.checkonchain.com/p/a-full-system-check",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-17_checkonchain_f0fa14.md",
+"teza": "Bitcoin jest w spadku, ale pod spodem istnieje aktywność, co sugeruje potencjalne zmiany w przyszłości.",
+"nastawienie": "neutralny",
+"horyzont": "tygodnie",
+"streszczenie": "Bitcoin nadal znajduje się w spadku, ale pod powierzchnią obserwuje się aktywność. Autor przedstawia pełny przegląd systemu podzielony na dwie części. Część pierwsza dotyczy makroekonomii i oceny Bitcoina, w tym kluczowych cen makro oraz analizy on‑chain, ETF i rynku pochodnych. Część druga skupia się na firmach treasury, takich jak Strategy, Strive i Metaplanet, i wskazuje na nieoczekiwane rozbieżności w wycenie tych przedsiębiorstw. Autor zachęca do dalszej lektury, aby zrozumieć, jak rynek reaguje na te sygnały.",
+"punkty": [
+"Bitcoin spada, ale pod powierzchnią obserwuje się aktywność.",
+"Autor podzielił analizę na makroekonomiczne i on‑chain, ETF oraz rynek pochodny.",
+"Część druga koncentruje się na firmach treasury – Strategy, Strive i Metaplanet, wskazując na rozbieżności w ich wycenie.",
+"Autor zachęca do dalszej lektury, aby zrozumieć reakcje rynku."
+],
+"liczby": [],
+"najwazniejsze": [],
+"wskazniki": [],
+"scenariusze": [],
+"sekcje": [],
+"pomysly": []
+},
+{
+"id": "a-221ac630ba93",
+"kind": "art",
+"title": "Bowman, Cross Currents in the U.S. Economy and Outlook for Monetary Policy",
+"date": "2026-12-16",
+"pub": "2026-12-16T14:00:00Z",
+"ch": "Fed: przemówienia",
+"url": "https://www.federalreserve.gov/newsevents/speech/bowman20261216a.htm",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-16_fed-przem-wienia_221ac6.md",
+"teza": "Inflacja w USA pozostaje pod presją, a dalsze jej obniżenie zależy od spadku cen energii i tempa inwestycji w sztuczną inteligencję.",
+"nastawienie": "mieszany",
+"horyzont": "miesiące",
+"streszczenie": "Michelle Bowman podkreśla, że gospodarka USA rośnie, rynek pracy się poprawia, ale inflacja pozostaje wysoką i szerzącą się presją, zwłaszcza z powodu cen energii i inwestycji w sztuczną inteligencję. Fed podniósł stopy do przedziału 4‑4,25 % i będzie monitorował dalsze spadki cen energii oraz tempo wydatków na SI. Bezrobocie spadło do 4,0 % w listopadzie, lecz wskaźniki rynku pracy są niestabilne. Core PCE wynosi 3,4 % a inflacja headline 3,7 % – oba poziomy powyżej docelowych. Warunki finansowe się zaostrzyły, co może ograniczyć dalszy wzrost. Autorka przewiduje, że w nadchodzących miesiącach inflacja może się moderować, jeśli ceny energii będą dalej spadać, ale istnieje ryzyko utrzymania presji ze strony inwestycji w SI.",
+"punkty": [
+"Fed podniósł target stopy funduszy federalnych do 4‑4,25 % i będzie obserwował dalsze ruchy inflacji.",
+"Bezrobocie spadło do 4,0 % w listopadzie, ale dane o rynku pracy są niestabilne i mogą nie odzwierciedlać rzeczywistej siły popytu.",
+"Core PCE inflation wyniosła 3,4 % w listopadzie, a headline inflation 3,7 %, głównie z powodu wyższych cen energii i kosztów inwestycji w SI.",
+"Ceny ropy spadły poniżej 100 USD za baryłkę, co może przyczynić się do dalszego łagodzenia inflacji.",
+"Warunki finansowe się zaostrzyły – spadek cen akcji, wyższe spready obligacji korporacyjnych i kredytów hipotecznych.",
+"Ryzyko inflacyjne pozostaje po stronie ewentualnego utrzymania wysokich kosztów energii i dalszych wydatków na SI."
+],
+"liczby": [
+"target range federal funds rate: 4.0% - 4.25% (2026-12-16)",
+"unemployment rate: 4.0% (Nov 2026)",
+"core PCE inflation (12‑month): 3.4% (Nov 2026)",
+"headline inflation (12‑month): 3.7% (Nov 2026)",
+"oil futures price: < $100 per barrel (2026-12-16)"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "Federal funds rate target range",
+"o": "4.0%‑4.25%",
+"i": "Podwyżka o 0.25 pp wskazuje na dalsze zacieśnianie polityki monetarnej",
+"nowy": false
+},
+{
+"n": "Unemployment rate",
+"o": "4.0%",
+"i": "Spadek wskazuje na poprawę rynku pracy, lecz autor podkreśla niską wiarygodność danych",
+"nowy": false
+}
+],
+"scenariusze": [],
+"sekcje": [],
+"pomysly": []
+}
+]
+}

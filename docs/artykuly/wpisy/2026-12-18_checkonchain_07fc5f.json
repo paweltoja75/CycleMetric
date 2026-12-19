@@ -1,0 +1,75 @@
+{
+ "streszczenie": "W artykule Nik Bhatia analizuje aktualną strukturę rynku Bitcoin, podkreślając ogromną kapitulację inwestorów i porównując obecną sytuację do poprzednich dołków niedźwiedzi. Zwraca uwagę na rosnące ryzyka kryptograficzne, wskazując na potrzebę modernizacji algorytmów zabezpieczających sieć. Omówiono globalny problem płynności, wynikający z konieczności refinansowania gigantycznego zadłużenia powstałego po pandemii COVID‑19. Autor podkreśla, że siła dolara rośnie i może wymusić reakcję polityki monetarnej w 2027 roku. Wnioskiem jest, że pomimo krótkoterminowego presji spadkowej, długoterminowe fundamenty (silny dolar, rozwój kryptografii) mogą stabilizować rynek.",
+ "teza_glowna": "Kapitulacja inwestorów i rosnące ryzyko kryptograficzne w połączeniu ze wzmacniającym się dolarem tworzą trudny, ale jednocześnie kluczowy moment dla Bitcoin.",
+ "nastawienie": "niedzwiedzi",
+ "horyzont": "miesiące",
+ "kluczowe_punkty": [
+  "Kapitulacja inwestorów osiąga poziomy porównywalne z najgłębszymi dołkami poprzednich rynków niedźwiedzi.",
+  "Rozwój kryptograficzny Bitcoin jest opóźniony, co budzi rozbieżność między postrzeganiem rynkowym a rzeczywistą wartością zabezpieczeń.",
+  "Globalna płynność jest napięta z powodu konieczności refinansowania ogromnego zadłużenia po COVID‑19.",
+  "Siła dolara przyspiesza, co może wywołać reakcję Fed w 2027 roku i wpłynąć na wycenę BTC."
+ ],
+ "liczby": [],
+ "wskazniki": [],
+ "warunki_scenariusze": [
+  {
+   "jesli": "kapitulacja inwestorów przekroczy poziom 30% spadku realized price względem market price",
+   "to": "cena BTC może spaść poniżej 30 000 USD w ciągu najbliższych 2‑3 miesięcy"
+  }
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Ryzyko",
+   "co_wyjasnia": "opisuje aktualny poziom kapitulacji i ryzyka kryptograficznego",
+   "sugestia": "dodaj serię \"Capitulation Index\" wyliczaną jako stosunek realized price do market price, z progami ostrzegawczymi",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "MVRV Z-Score i koszt nabycia holderów",
+   "forma": "nowa seria na istniejącym wykresie"
+  },
+  {
+   "sekcja": "Makro",
+   "co_wyjasnia": "analiza globalnej płynności i rosnącej siły dolara",
+   "sugestia": "rozbuduj kartę \"Stopy i stres\" o wskaźnik \"Global Debt Refinancing Pressure\" oparty na danych IMF (darmowe) oraz wykres siły dolara (DXY)",
+   "gdzie": "Analiza → Makro → Płynność → Stopy i stres",
+   "laczy_z": "Stopy i spready, Krzywa rentowności USA",
+   "forma": "rozbudowa istniejącej karty"
+  },
+  {
+   "sekcja": "Cykle",
+   "co_wyjasnia": "umiejscowienie obecnego etapu cyklu w kontekście kapitulacji i ryzyka kryptograficznego",
+   "sugestia": "dodaj marker \"Cryptographic Risk Phase\" w zakładce \"Gdzie jesteśmy\" wskazujący na potrzebę aktualizacji protokołu",
+   "gdzie": "Analiza → Cykle → Gdzie jesteśmy",
+   "laczy_z": "Zegar cyklu, Porównywarka cykli BTC",
+   "forma": "przełącznik/opcja w karcie"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "zintegruj darmowe dane CryptoQuant dotyczące wskaźnika \"Hash Rate Volatility\" jako dodatkowy element oceny ryzyka kryptograficznego",
+   "dane_darmowe": "CryptoQuant (public API)",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "Hash Ribbons",
+   "forma": "nowa seria na istniejącym wykresie"
+  },
+  {
+   "pomysl": "dodaj darmowy wskaźnik siły dolara (DXY) z Federal Reserve H.15 do sekcji Makro → Płynność → Stopy i stres, aby lepiej powiązać wpływ USD na BTC",
+   "dane_darmowe": "Fed H.15 (public)",
+   "priorytet": "sredni",
+   "gdzie": "Analiza → Makro → Płynność → Stopy i stres",
+   "laczy_z": "Stopy i spready",
+   "forma": "rozbudowa istniejącej karty"
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-07fc5ffd7fcd",
+  "kind": "art",
+  "title": "Bitcoin Capitulation, Cryptographic Risks & the Global Liquidity Squeeze - Onchain & Macro Update",
+  "ch": "Checkonchain",
+  "date": "2026-12-18",
+  "pub": "2026-12-18T06:30:56Z",
+  "url": "https://newsletter.checkonchain.com/p/bitcoin-capitulation-cryptographic",
+  "file": "wpisy/2026-12-18_checkonchain_07fc5f.md"
+ }
+}

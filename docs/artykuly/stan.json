@@ -1,0 +1,20 @@
+{
+ "zrobione": [
+  "a-07fc5ffd7fcd",
+  "a-f0fa14918c44",
+  "a-221ac630ba93"
+ ],
+ "bledy": {},
+ "dzis": [
+  1797644189.8843803,
+  1797644201.7280822,
+  1797644231.364324,
+  1797644243.9752276
+ ],
+ "proby": {},
+ "rss_bledy": {
+  "Ecoinometrics": "2026-12-19: HTTP Error 403: Forbidden",
+  "CoinDesk": "2026-12-19: HTTP Error 429: Too Many Requests"
+ },
+ "przeglad_at": 1797644189.8843791
+}
