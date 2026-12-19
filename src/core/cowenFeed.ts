@@ -37,6 +37,12 @@ export interface Episode {
   local?: boolean;
   /** dokładny czas publikacji (ISO z YouTube), do sortowania od najnowszych */
   pub?: string;
+  /** wpis z automatu artykułów (docs/artykuly): artykuł analityka albo dzienny przegląd newsów */
+  kind?: 'art' | 'digest';
+  /** liczby wyjęte z artykułu („co: wartość”) */
+  liczby?: string[];
+  /** przegląd newsów: najważniejsze wiadomości doby */
+  najwazniejsze?: Array<{ t: string; w?: string; u?: string }>;
 }
 export interface CowenCache { at: number; episodes: Episode[] }
 
@@ -182,8 +188,9 @@ export function issueUrl(section: string, text: string, ep: Episode, place?: Pla
     ? ['', place.gdzie ? `**Gdzie w aplikacji:** ${place.gdzie}` : '', place.laczy_z ? `**Łączy się z:** ${place.laczy_z}` : '', place.forma ? `**Forma:** ${place.forma}` : '',
       '_Przy wdrożeniu sprawdź, czy to miejsce jest trafne. Jeśli lepiej pasuje gdzie indziej (obok podobnych danych), przenieś i scal._'].filter(Boolean)
     : [];
-  const body = [`**Sekcja:** ${section}`, `**Sugestia:** ${text}`, ...where, '', `**Z odcinka:** [${ep.title}](${ep.url}) (${ep.date})`,
-    ep.note ? `**Notatka i transkrypcja:** ${ep.note}` : '', ep.teza ? `**Teza odcinka:** ${ep.teza}` : '', '',
+  const from = ep.kind ? `**Z artykułu (${ep.ch ?? ''}):**` : '**Z odcinka:**';
+  const body = [`**Sekcja:** ${section}`, `**Sugestia:** ${text}`, ...where, '', `${from} [${ep.title}](${ep.url}) (${ep.date})`,
+    ep.note ? `**${ep.kind ? 'Notatka' : 'Notatka i transkrypcja'}:** ${ep.note}` : '', ep.teza ? `**Teza${ep.kind ? '' : ' odcinka'}:** ${ep.teza}` : '', '',
     '_Zaakceptowane w aplikacji CycleMetric (Wiadomości → Sugestie)._'].filter((x) => x !== null).join('\n');
   return `${ISSUES_NEW}?labels=sugestia-cowen&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }

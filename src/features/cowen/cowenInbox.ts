@@ -6,6 +6,7 @@ import { cachedCowen, decide, decisions, issueUrl, loadCowen, markSeen, suggKey,
 import { esc } from '../ui';
 import { COWEN_ID, MAX_CREATORS, MAX_PER_DAY, phoneBudget, creatorMode, creators, geminiKey, unlockAuthor, resolveChannel, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
 import { analyzeNow, analyzePending, AUTO_EDIT_URL, autoChannelIssue, isAuto } from '../../core/cowenFeed';
+import { cachedArticles, loadArticles } from '../../core/articleFeed';
 
 const ICON = '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
 const MOOD: Record<string, string> = { byczy: '🟢 byczy', niedzwiedzi: '🔴 niedźwiedzi', neutralny: '⚪ neutralny', mieszany: '🟡 mieszany' };
@@ -20,6 +21,29 @@ function setBadge(n: number): void {
 }
 
 const list = (a: string[] | undefined) => (a?.length ? `<ul class="cw-ul">${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
+
+/** Karta artykułu analityka albo dziennego przeglądu newsów (automat artykułów, bez miniaturki). */
+export function articleCard(e: Episode): string {
+  const head = `<div class="cw-h"><b>${esc(e.title)}</b><span class="sm">${esc(e.ch ?? '')} · ${esc(e.date)}${e.nastawienie ? ' · ' + esc(MOOD[e.nastawienie] ?? e.nastawienie) : ''}</span></div>`;
+  const top = (e.najwazniejsze ?? []).map((x) => `<li>${/^https:\/\//.test(x.u ?? '') ? `<a href="${esc(x.u!)}" target="_blank" rel="noopener">${esc(x.t)}</a>` : esc(x.t)}${x.w ? `<br><span class="sm">${esc(x.w)}</span>` : ''}</li>`).join('');
+  const ind = (e.wskazniki ?? []).map((w) => `<li><b>${esc(w.n)}</b>${w.o ? ` · ${esc(w.o)}` : ''}${w.i ? `<br><span class="sm">${esc(w.i)}</span>` : ''}</li>`).join('');
+  const data = list(e.liczby) + (ind ? `<ul class="cw-ul">${ind}</ul>` : '') + list(e.scenariusze);
+  const sec = (e.sekcje ?? []).map((s) => `<li><b>${esc(s.sekcja ?? '')}</b>: ${esc(s.co_wyjasnia ?? '')}${s.sugestia ? `<br><span class="sm">Sugestia: ${esc(s.sugestia)}</span>` : ''}</li>`).join('');
+  const src = e.kind !== 'digest' && /^https:\/\//.test(e.url) ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">Oryginał →</a> · ` : '';
+  return `<article class="card cw">${head}
+${e.teza ? `<p><b>Teza:</b> ${esc(e.teza)}</p>` : ''}
+${top ? `<details open><summary>Najważniejsze z doby</summary><ul class="cw-ul">${top}</ul></details>` : ''}
+<details><summary>Podsumowanie</summary><p>${esc(e.streszczenie ?? '')}</p>${list(e.punkty)}</details>
+${data ? `<details><summary>Dane: liczby i wskaźniki</summary>${data}</details>` : ''}
+${sec ? `<details><summary>Co to znaczy dla CycleMetric</summary><ul class="cw-ul">${sec}</ul></details>` : ''}
+<p class="sm">${src}${e.note ? `<a href="${esc(e.note)}" target="_blank" rel="noopener">Pełna notatka →</a>` : ''}</p>
+</article>`;
+}
+
+function articlesHtml(arts: Episode[]): string {
+  const intro = '<p class="sm">Automat co 3 godziny czyta artykuły analityków (Lyn Alden, Glassnode, Checkonchain, Ecoinometrics, Fed) i raz na dobę robi przegląd newsów z serwisów, które publikują na X. Sugestie trafiają do zakładki Sugestie.</p>';
+  return intro + (arts.length ? arts.map(articleCard).join('') : '<p class="sm">Pierwsze notatki pojawią się po najbliższym przebiegu automatu.</p>');
+}
 
 export function episodeCard(e: Episode): string {
   const thumb = `<a class="cw-th" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Obejrzyj na YouTube: ${esc(e.title)}"><img src="${esc(e.thumb)}" alt="" loading="lazy"><span class="cw-play">▶</span></a>`;
@@ -114,7 +138,9 @@ export function pendingSuggestions(eps: Episode[]): number {
   return suggestionsBySection(eps).reduce((n, [, v]) => n + v.filter((s) => !dec[suggKey(s.ep.id, s.text)]).length, 0);
 }
 
-type Tab = 'odc' | 'sug' | 'tw';
+type Tab = 'odc' | 'art' | 'sug' | 'tw';
+/** Artykuły z automatu artykułów (osobny feed, ta sama skrzynka i lista sugestii). */
+let arts: Episode[] = cachedArticles()?.items ?? [];
 
 function creatorsHtml(): string {
   const list = creators();
@@ -134,12 +160,14 @@ ${creatorMode()
 }
 
 function render(eps: Episode[], tab: Tab): string {
-  const seg = `<div class="seg" id="cwSeg" style="grid-template-columns:1fr 1fr 1fr"><button data-cw="odc" class="${tab === 'odc' ? 'on' : ''}">Odcinki</button><button data-cw="sug" class="${tab === 'sug' ? 'on' : ''}">Sugestie${pendingSuggestions(eps) ? ` (${pendingSuggestions(eps)})` : ''}</button><button data-cw="tw" class="${tab === 'tw' ? 'on' : ''}">Obserwowani</button></div>`;
-  const body = tab === 'tw' ? creatorsHtml() : tab === 'odc'
+  const all = [...eps, ...arts], nSug = pendingSuggestions(all);
+  const seg = `<div class="seg" id="cwSeg" style="grid-template-columns:repeat(4,1fr)"><button data-cw="odc" class="${tab === 'odc' ? 'on' : ''}">Odcinki</button><button data-cw="art" class="${tab === 'art' ? 'on' : ''}">Artykuły</button><button data-cw="sug" class="${tab === 'sug' ? 'on' : ''}">Sugestie${nSug ? ` (${nSug})` : ''}</button><button data-cw="tw" class="${tab === 'tw' ? 'on' : ''}">Obserwowani</button></div>`;
+  const body = tab === 'tw' ? creatorsHtml() : tab === 'art' ? articlesHtml(arts) : tab === 'odc'
     ? `<div class="row" style="margin-bottom:8px"><span class="sm" id="cwUpd">${lastRefresh ? `Sprawdzone ${new Date(lastRefresh).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}` : ''}</span><button class="cw-b" id="cwRefresh" aria-label="Sprawdź nowe odcinki">⟳ Odśwież</button></div>` +
       episodesHtml(eps)
-    : suggestionsHtml(eps);
-  return seg + `<div id="cwBody" style="margin-top:10px">${body}</div><p class="sm" style="margin-top:10px">Notatki robi AI, które ogląda cały film (obraz i dźwięk). Liczby z wykresów warto sprawdzić w odcinku.</p>`;
+    : suggestionsHtml(all);
+  const foot = tab === 'art' ? 'Notatki robi darmowe AI (Groq) z tekstu artykułu. Liczby warto sprawdzić w oryginale.' : tab === 'sug' ? 'Sugestie robi AI z filmów i artykułów. Liczby warto sprawdzić w źródle.' : 'Notatki robi AI, które ogląda cały film (obraz i dźwięk). Liczby z wykresów warto sprawdzić w odcinku.';
+  return seg + `<div id="cwBody" style="margin-top:10px">${body}</div><p class="sm" style="margin-top:10px">${foot}</p>`;
 }
 
 /** Okienko: jak założyć własny darmowy klucz Gemini (zostaje tylko na tym telefonie). */
@@ -174,7 +202,7 @@ const live = (): boolean => !!document.getElementById('cwSeg') && !!document.get
 function open(): void {
   const show = (eps: Episode[], tab: Tab = curTab) => {
     curTab = tab;
-    window.__CM_SHEET2__?.('Wiadomości · twórcy', render(eps, tab));
+    window.__CM_SHEET2__?.('Wiadomości', render(eps, tab));
     const $ = (id: string) => document.getElementById(id);
     document.querySelectorAll<HTMLElement>('#cwSeg [data-cw]').forEach((b) => (b.onclick = () => show(eps, b.dataset.cw as Tab)));
     document.querySelectorAll<HTMLElement>('#cwBody [data-ef]').forEach((b) => (b.onclick = () => { epF = b.dataset.ef as EpF; saveF(EPF, epF); show(eps, 'odc'); }));
@@ -247,6 +275,12 @@ function open(): void {
   const c = cachedCowen();
   show(c?.episodes ?? []);
   if (c) { markSeen(c.episodes); setBadge(0); }
+  markSeen(arts);
+  loadArticles().then((a) => {
+    const fresh = a.items.some((x) => !arts.some((y) => y.id === x.id));
+    arts = a.items; markSeen(arts);
+    if (fresh && live() && curTab !== 'tw') show(cachedCowen()?.episodes ?? c?.episodes ?? []);
+  }).catch(() => { /* zostaje pamięć */ });
   loadCowen().then((x) => {
     if (live() && curTab !== 'tw' && (!c || x.at !== c.at)) show(x.episodes);
     markSeen(x.episodes); setBadge(0);
@@ -269,12 +303,14 @@ export function mountCowenButton(): void {
   b.innerHTML = ICON;
   priv.before(b);
   b.onclick = open;
-  const tick = () => loadCowen()
-    .then((x) => { setBadge(unseenCount(x.episodes)); return analyzePending(); })
-    .then((done) => { const n = done ? cachedCowen() : null; if (n) setBadge(unseenCount(n.episodes)); })
+  const badge = (eps: Episode[]) => setBadge(unseenCount(eps) + unseenCount(arts));
+  const tick = () => loadArticles().then((a) => { arts = a.items; }).catch(() => { /* offline */ })
+    .then(() => loadCowen())
+    .then((x) => { badge(x.episodes); return analyzePending(); })
+    .then((done) => { const n = done ? cachedCowen() : null; if (n) badge(n.episodes); })
     .catch(() => { /* offline */ });
   const c = cachedCowen();
-  if (c) setBadge(unseenCount(c.episodes));
+  if (c) badge(c.episodes);
   setTimeout(tick, 4000);
   setInterval(tick, 30 * 60_000);
 }

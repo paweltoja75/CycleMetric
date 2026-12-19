@@ -1905,3 +1905,13 @@ Poprawki: nazwa wybranego modelu ryzyka zamiast zawsze „Power Law”, bez loso
 Rozjazd|Divergence
 Filary zgodne|Pillars agree
 Cykl #-letni|#-year cycle
+Artykuły|Articles
+Wiadomości|Messages
+Oryginał →|Original →
+Pełna notatka →|Full note →
+Najważniejsze z doby|Top stories of the day
+Dane: liczby i wskaźniki|Data: numbers and indicators
+Automat co 3 godziny czyta artykuły analityków (Lyn Alden, Glassnode, Checkonchain, Ecoinometrics, Fed) i raz na dobę robi przegląd newsów z serwisów, które publikują na X. Sugestie trafiają do zakładki Sugestie.|Every 3 hours the bot reads analyst articles (Lyn Alden, Glassnode, Checkonchain, Ecoinometrics, Fed) and once a day reviews news from outlets that post on X. Suggestions go to the Suggestions tab.
+Pierwsze notatki pojawią się po najbliższym przebiegu automatu.|The first notes will appear after the next bot run.
+Notatki robi darmowe AI (Groq) z tekstu artykułu. Liczby warto sprawdzić w oryginale.|Notes are made by a free AI (Groq) from the article text. Check the numbers in the original.
+Sugestie robi AI z filmów i artykułów. Liczby warto sprawdzić w źródle.|Suggestions are made by AI from videos and articles. Check the numbers in the source.

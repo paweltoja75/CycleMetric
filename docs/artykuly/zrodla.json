@@ -1,0 +1,14 @@
+{
+ "_opis": "Źródła automatu artykułów (scripts/artykuly/analyze.py). typ 'analiza' = każdy artykuł osobna notatka; 'news' = nagłówki z doby idą do jednego Przeglądu newsów. 'tylko' i 'pomin' to wyrażenia regularne na tytuł. 'x' = konto na X, którego treści to źródło zastępuje (X API jest płatne, ok. 0,005 USD za post).",
+ "zrodla": [
+  {"name": "Lyn Alden", "typ": "analiza", "rss": "https://www.lynalden.com/feed/", "opis": "makro, płynność, dług, Bitcoin; newsletter co ok. 6 tygodni", "x": "@LynAldenContact"},
+  {"name": "Glassnode Research", "typ": "analiza", "rss": "https://research.glassnode.com/rss/", "opis": "on-chain: Week On-chain, koszty bazowe, podaż LTH/STH, ETF", "x": "@glassnode", "pomin": "partner|integration|\\+ glassnode|on glassnode|webinar"},
+  {"name": "Checkonchain", "typ": "analiza", "rss": "https://newsletter.checkonchain.com/feed", "opis": "on-chain James Check: realized price, koszty bazowe, cykle", "x": "@_Checkmatey_"},
+  {"name": "Ecoinometrics", "typ": "analiza", "rss": "https://ecoinometrics.substack.com/feed", "opis": "Bitcoin i makro w liczbach: ETF, zmienność, korelacje", "x": "@ecoinometrics"},
+  {"name": "Fed: przemówienia", "typ": "analiza", "rss": "https://www.federalreserve.gov/feeds/speeches.xml", "opis": "przemówienia członków Rezerwy Federalnej: stopy, bilans, płynność", "x": "@federalreserve", "pomin": "^[^,]+, (opening|introductory|welcoming|closing) (remarks|statement)$"},
+  {"name": "Bitcoin Magazine", "typ": "news", "rss": "https://bitcoinmagazine.com/feed", "x": "@BitcoinMagazine"},
+  {"name": "Bitcoin.com News", "typ": "news", "rss": "https://news.bitcoin.com/feed/", "tylko": "bitcoin|btc|etf|fed|strategy|saylor|miner", "x": "@BTCTN"},
+  {"name": "CoinDesk", "typ": "news", "rss": "https://www.coindesk.com/arc/outboundfeeds/rss/", "tylko": "bitcoin|btc|etf|fed|strategy|saylor|miner", "x": "@CoinDesk"},
+  {"name": "Cointelegraph", "typ": "news", "rss": "https://cointelegraph.com/rss/tag/bitcoin", "x": "@Cointelegraph"}
+ ]
+}

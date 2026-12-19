@@ -1,0 +1,428 @@
+#!/usr/bin/env python3
+"""Automat artykułów: drugi, osobny od YouTube (scripts/cowen) automat sugestii dla CycleMetric.
+
+Czyta darmowe kanały RSS analityków i serwisów (docs/artykuly/zrodla.json), a darmowy model
+na Groq (api.groq.com, osobny limit od Gemini) robi z nich notatki i sugestie usprawnień aplikacji.
+  - typ "analiza": każdy nowy artykuł analityka dostaje własną notatkę,
+  - typ "news": nagłówki z ostatniej doby idą raz dziennie do jednego „Przeglądu newsów”.
+Wynik: docs/artykuly/wpisy/*.json + .md, docs/artykuly/feed.json (dla skrzynki Wiadomości w aplikacji),
+docs/artykuly/SUGESTIE.md, docs/artykuly/stan.json.
+
+Użycie:
+  python scripts/artykuly/analyze.py            # nowe artykuły + przegląd newsów, gdy minęła doba
+  python scripts/artykuly/analyze.py --dry      # tylko pokaż, co by przeanalizował (bez klucza)
+Zmienne: GROQ_API_KEY (wymagana poza --dry), GROQ_MODEL (opcjonalnie), ART_DAILY_MAX (dom. 12)
+"""
+import argparse, hashlib, html, json, os, re, sys, time, urllib.request, urllib.error
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "docs" / "artykuly"
+ENTRY_DIR = OUT / "wpisy"
+STATE = OUT / "stan.json"
+SOURCES = OUT / "zrodla.json"
+MAP_FILE = ROOT / "docs" / "cowen" / "mapa-aplikacji.json"  # tylko do odczytu: wspólna mapa aplikacji
+REPO_BLOB = "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/"
+API = "https://api.groq.com/openai/v1"
+DAILY_MAX = int(os.environ.get("ART_DAILY_MAX", "12"))  # zapytań do Groq na dobę (darmowy limit to ok. 100+)
+PER_RUN = int(os.environ.get("ART_PER_RUN", "3"))
+FRESH_DAYS = 4          # starszych artykułów nie nadrabiamy
+DIGEST_EVERY = 20 * 3600
+FEED_MAX = 40
+ARTICLE_CHARS = 9000    # ok. 2,5 tys. tokenów: mieści się w darmowym limicie na minutę
+UA = {"User-Agent": "Mozilla/5.0 (CycleMetric articles-watcher; +https://github.com/paweltoja75/CycleMetric)"}
+# Kolejność wyboru, gdy GROQ_MODEL nie jest ustawiony; i tak sprawdzamy, które są dostępne
+PREFERRED = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "moonshotai/kimi-k2-instruct", "qwen/qwen3-32b", "openai/gpt-oss-20b", "llama-3.1-8b-instant"]
+
+PLACE = ('"gdzie":"DOKŁADNA ścieżka z MAPY APLIKACJI: zakładka → podzakładka → nazwa karty",'
+         '"laczy_z":"istniejąca karta/wskaźnik z mapy, który to wspiera, uzupełnia albo dubluje",'
+         '"forma":"rozbudowa istniejącej karty | przełącznik/opcja w karcie | nowa seria na istniejącym wykresie | '
+         'scalenie lub średnia z istniejącym wskaźnikiem | nowa karta obok wskazanej"')
+
+SCHEMA = """{
+ "streszczenie": "4-7 zdań po polsku: teza i wniosek",
+ "teza_glowna": "1 zdanie",
+ "nastawienie": "byczy|niedzwiedzi|neutralny|mieszany",
+ "horyzont": "np. tygodnie / miesiące / cykl",
+ "kluczowe_punkty": ["3-8 najważniejszych rzeczy, każda 1-2 zdania"],
+ "liczby": [{"co":"np. realized price STH, napływy do ETF, stopa Fed","wartosc":"liczba z jednostką i datą, dokładnie jak w tekście"}],
+ "wskazniki": [{"nazwa":"...","definicja":"jak liczony, jeśli podano","odczyt_teraz":"wartość/strefa","interpretacja":"co z tego wynika wg autora","nowy":false}],
+ "warunki_scenariusze": [{"jesli":"...","to":"..."}],
+ "sekcje_aplikacji": [{"sekcja":"jedna z: Pulpit, Terminal/DCA, Chart Lab, Ryzyko, Nastroje, On-chain, Makro, Cykle, Kompas, Akademia, BRIEF, Surowce","co_wyjasnia":"co z tekstu wyjaśnia lub uzupełnia tę sekcję","sugestia":"konkretne usprawnienie tej sekcji",%s}],
+ "pomysly_dla_cyclemetric": [{"pomysl":"...","dane_darmowe":"skąd wziąć dane za darmo albo 'brak'","priorytet":"wysoki|sredni|niski",%s}]
+}""" % (PLACE, PLACE)
+
+RULES = """Zasady:
+- Opisuj tylko to, co jest w tekście. Liczby przepisuj dokładnie, bez zgadywania. Nic nie zmyślaj.
+- Aplikacja ma już wystarczająco dużo sekcji. Przy KAŻDEJ sugestii najpierw szukaj istniejącej karty w MAPIE
+  APLIKACJI, którą to wspiera lub dubluje, i proponuj rozbudowę, przełącznik, dodatkową serię albo scalenie
+  (np. średnią) w tym samym miejscu. Nowej sekcji nie proponuj.
+- Tylko darmowe dane. Jeśli czegoś nie da się zdobyć za darmo, napisz to w "dane_darmowe" ('brak').
+- Najwyżej 3 sugestie i 2 pomysły; lepiej mniej, ale konkretnie. Gdy tekst nie wnosi nic do aplikacji
+  (reklama, wywiad bez danych, tekst nie o rynkach), zwróć puste "sekcje_aplikacji" i "pomysly_dla_cyclemetric".
+Zwróć WYŁĄCZNIE obiekt JSON zgodny ze schematem."""
+
+ARTICLE_PROMPT = """Jesteś analitykiem aplikacji CycleMetric (cykle Bitcoina, ryzyko, on-chain, makro, płynność).
+Przeczytaj artykuł z: {src} ({opis}). Tytuł: {title}. Data: {date}.
+Schemat odpowiedzi:
+{schema}
+{rules}
+{mapa}
+
+ARTYKUŁ:
+{text}"""
+
+DIGEST_PROMPT = """Jesteś analitykiem aplikacji CycleMetric (cykle Bitcoina, ryzyko, on-chain, makro, płynność).
+Poniżej nagłówki i zajawki newsów o Bitcoinie z ostatniej doby z kilku serwisów (te same, które publikują
+na X/Twitterze). Wybierz, co naprawdę ma znaczenie dla Bitcoina (ETF, regulacje, Fed, płynność, duzi
+kupujący, górnicy, on-chain), pomiń szum i powtórki. Do schematu dodaj pole
+"najwazniejsze": [{{"tytul":"po polsku","dlaczego":"1 zdanie","url":"link z listy"}}] (3-6 pozycji).
+Schemat odpowiedzi:
+{schema}
+{rules}
+{mapa}
+
+NEWSY:
+{text}"""
+
+
+def http(url, data=None, headers=None, timeout=60):
+    req = urllib.request.Request(url, data=data, headers={**UA, **(headers or {})})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def app_map_text(limit=6000):
+    """Zwięzła mapa zakładek i kart (ten sam plik, którego używa automat YouTube; tu tylko czytamy)."""
+    try:
+        raw = json.loads(MAP_FILE.read_text())
+    except Exception:
+        return "MAPA APLIKACJI: niedostępna, użyj nazw sekcji z listy powyżej."
+    secs = raw.get("sekcje", raw) if isinstance(raw, dict) else raw
+    lines = []
+    for sec in secs if isinstance(secs, list) else []:
+        cards = [(k.get("nazwa") or k.get("id") or "") for k in sec.get("karty") or []]
+        lines.append(f"- {sec.get('sciezka', '?')}: " + "; ".join(cards))
+    return ("MAPA APLIKACJI (zakładka → podzakładka: karty):\n" + "\n".join(lines))[:limit]
+
+
+def strip_html(s):
+    s = re.sub(r"(?is)<(script|style|figure|figcaption|nav|footer|header|aside)\b.*?</\1>", " ", s or "")
+    s = re.sub(r"(?i)<br\s*/?>|</p>|</li>|</h\d>", "\n", s)
+    s = html.unescape(re.sub(r"<[^>]+>", " ", s))
+    return re.sub(r"[ \t\r\f\v]+", " ", re.sub(r"\n\s*\n+", "\n\n", s)).strip()
+
+
+def page_text(url):
+    """Pełny tekst strony, gdy RSS ma tylko zajawkę (np. przemówienia Fed): akapity <p> z HTML."""
+    raw = http(url, timeout=40).decode("utf-8", "ignore")
+    body = re.search(r"(?is)<article\b.*?</article>", raw) or re.search(r"(?is)<main\b.*?</main>", raw)
+    paras = re.findall(r"(?is)<p\b[^>]*>(.*?)</p>", body.group(0) if body else raw)
+    return "\n\n".join(t for t in (strip_html(p) for p in paras) if len(t) > 40)
+
+
+def to_iso(s):
+    try:
+        d = parsedate_to_datetime(s)
+        return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(d.timestamp()))
+    except Exception:
+        pass
+    try:  # Atom: 2026-12-18T10:00:00+00:00 albo sama data
+        v = (s or "").strip().replace("Z", "+00:00")
+        d = datetime.fromisoformat(v if "T" in v else v + "T12:00:00+00:00")
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=timezone.utc)
+        return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(d.timestamp()))
+    except Exception:
+        return ""
+
+
+def parse_feed(xml_bytes, src):
+    """RSS 2.0 i Atom. Zwraca listę {id,title,url,pub,text}."""
+    root = ET.fromstring(xml_bytes)
+    ns = {"a": "http://www.w3.org/2005/Atom", "c": "http://purl.org/rss/1.0/modules/content/"}
+    out = []
+    for it in root.iter("item"):
+        link = (it.findtext("link") or "").strip()
+        body = it.findtext("c:encoded", namespaces=ns) or it.findtext("description") or ""
+        out.append({"title": strip_html(it.findtext("title") or ""), "url": link, "pub": to_iso(it.findtext("pubDate") or it.findtext("{http://purl.org/dc/elements/1.1/}date") or ""),
+                    "guid": (it.findtext("guid") or link).strip(), "text": strip_html(body)})
+    for it in root.iter("{http://www.w3.org/2005/Atom}entry"):
+        ln = it.find("a:link[@rel='alternate']", ns)
+        if ln is None:
+            ln = it.find("a:link", ns)
+        link = ln.get("href", "") if ln is not None else ""
+        body = it.findtext("a:content", namespaces=ns) or it.findtext("a:summary", namespaces=ns) or ""
+        out.append({"title": strip_html(it.findtext("a:title", namespaces=ns) or ""), "url": link,
+                    "pub": to_iso(it.findtext("a:published", namespaces=ns) or it.findtext("a:updated", namespaces=ns) or ""),
+                    "guid": (it.findtext("a:id", namespaces=ns) or link).strip(), "text": strip_html(body)})
+    for x in out:
+        x["src"] = src["name"]
+        x["id"] = "a-" + hashlib.sha1((src["name"] + "|" + (x["guid"] or x["url"] or x["title"])).encode()).hexdigest()[:12]
+    return out
+
+
+def keep(item, src):
+    t = item["title"] + " " + item["text"][:400]
+    if src.get("tylko") and not re.search(src["tylko"], t, re.I):
+        return False
+    if src.get("pomin") and re.search(src["pomin"], item["title"], re.I):
+        return False
+    return bool(item["title"])
+
+
+def sources():
+    raw = json.loads(SOURCES.read_text())
+    return [s for s in raw.get("zrodla", []) if s.get("wlaczone", True) and s.get("rss")]
+
+
+def fetch_all(srcs):
+    items, errors = [], {}
+    for s in srcs:
+        try:
+            got = [x for x in parse_feed(http(s["rss"]), s) if keep(x, s)]
+            for x in got:
+                x["typ"], x["opis"] = s.get("typ", "analiza"), s.get("opis", "")
+            items += got
+            print(f"RSS {s['name']}: {len(got)}")
+        except Exception as e:
+            errors[s["name"]] = f"{time.strftime('%Y-%m-%d')}: {e}"[:300]
+            print("RSS niedostępny:", s["name"], e, file=sys.stderr)
+    return items, errors
+
+
+class RateLimited(Exception):
+    pass
+
+
+def pick_models(key):
+    env = [m for m in [os.environ.get("GROQ_MODEL")] if m]
+    try:
+        have = {m["id"] for m in json.loads(http(API + "/models", headers={"Authorization": "Bearer " + key}, timeout=30)).get("data", []) if m.get("active", True)}
+        pick = [m for m in PREFERRED if m in have]
+        if pick:
+            return env + pick[:3]
+    except Exception as e:
+        print("Lista modeli Groq niedostępna:", e, file=sys.stderr)
+    return env + PREFERRED[:3]
+
+
+def groq(prompt, key, models):
+    last = None
+    for m in models:
+        body = {"model": m, "temperature": 0.2, "max_tokens": 2500, "response_format": {"type": "json_object"},
+                "messages": [{"role": "system", "content": "Odpowiadasz wyłącznie poprawnym JSON. Teksty opisowe po polsku."},
+                             {"role": "user", "content": prompt}]}
+        try:
+            r = json.loads(http(API + "/chat/completions", json.dumps(body).encode(), {"Authorization": "Bearer " + key, "Content-Type": "application/json"}, timeout=120))
+            txt = r["choices"][0]["message"]["content"]
+            d = json.loads(re.sub(r"^```(?:json)?|```$", "", txt.strip()).strip())
+            d["_model"] = m
+            return d
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode("utf-8", "ignore")[:300]
+            last = f"HTTP {e.code} {m}: {msg}"
+            if e.code == 429 and "per day" in msg.lower():
+                raise RateLimited(last)
+            if e.code == 429:
+                time.sleep(20)
+            print("  Groq:", last, file=sys.stderr)
+        except Exception as e:
+            last = f"{m}: {e}"
+            print("  Groq:", last, file=sys.stderr)
+    if last and "HTTP 429" in last:
+        raise RateLimited(last)
+    raise RuntimeError(last or "brak modelu")
+
+
+def slug(s):
+    s = re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+    return s[:50] or "wpis"
+
+
+def lst(items, fmt):
+    return "\n".join(f"- {fmt(x)}" for x in items or []) or "- (brak)"
+
+
+def to_md(e, d):
+    where = lambda x: "".join(f" · {lab}: {x.get(k)}" for k, lab in (("gdzie", "gdzie"), ("laczy_z", "łączy z"), ("forma", "forma")) if x.get(k))
+    top = ""
+    if d.get("najwazniejsze"):
+        top = "\n## Najważniejsze\n" + lst(d["najwazniejsze"], lambda x: f"[{x.get('tytul','')}]({x.get('url','')}): {x.get('dlaczego','')}") + "\n"
+    return f"""# {e['title']}
+
+Źródło: {e['ch']} · {e['date']} · [oryginał]({e['url']}) · model: {d.get('_model','?')}
+
+**Teza:** {d.get('teza_glowna','')}
+**Nastawienie:** {d.get('nastawienie','?')} · **Horyzont:** {d.get('horyzont','?')}
+
+{d.get('streszczenie','')}
+{top}
+## Kluczowe punkty
+{lst(d.get('kluczowe_punkty'), str)}
+
+## Liczby
+{lst(d.get('liczby'), lambda x: f"{x.get('co','')}: {x.get('wartosc','')}")}
+
+## Wskaźniki
+{lst(d.get('wskazniki'), lambda x: f"**{x.get('nazwa','')}**: {x.get('odczyt_teraz','')} · {x.get('interpretacja','')}")}
+
+## Scenariusze
+{lst(d.get('warunki_scenariusze'), lambda x: f"Jeśli {x.get('jesli','')} → {x.get('to','')}")}
+
+## Sugestie dla CycleMetric
+{lst(d.get('sekcje_aplikacji'), lambda x: f"**{x.get('sekcja','')}**: {x.get('sugestia','')}{where(x)}")}
+
+## Pomysły
+{lst(d.get('pomysly_dla_cyclemetric'), lambda x: f"[{x.get('priorytet','?')}] {x.get('pomysl','')} · dane: {x.get('dane_darmowe','?')}{where(x)}")}
+
+_Notatkę zrobił automat artykułów (Groq). Liczby warto sprawdzić w oryginale._
+"""
+
+
+def save(e, d):
+    name = f"{e['date']}_{slug(e['ch'])}_{e['id'][2:8]}"
+    e = {**e, "file": f"wpisy/{name}.md"}
+    d["_wpis"] = e
+    (ENTRY_DIR / f"{name}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1))
+    (ENTRY_DIR / f"{name}.md").write_text(to_md(e, d))
+    print("OK", name, e["title"])
+
+
+def analyze_article(it, key, models, mapa):
+    text = it["text"]
+    if len(text) < 1500 and it["url"]:
+        try:
+            full = page_text(it["url"])
+            if len(full) > len(text):
+                text = full
+        except Exception as ex:
+            print("  strona niedostępna, zostaje zajawka:", ex, file=sys.stderr)
+    prompt = ARTICLE_PROMPT.format(src=it["src"], opis=it.get("opis", ""), title=it["title"], date=it["pub"][:10],
+                                   schema=SCHEMA, rules=RULES, mapa=mapa, text=text[:ARTICLE_CHARS])
+    d = groq(prompt, key, models)
+    save({"id": it["id"], "kind": "art", "title": it["title"], "ch": it["src"], "date": it["pub"][:10], "pub": it["pub"], "url": it["url"]}, d)
+
+
+def analyze_digest(news, key, models, mapa):
+    lines = []
+    for x in sorted(news, key=lambda x: x["pub"], reverse=True)[:60]:
+        lines.append(f"- [{x['src']}] {x['title']} :: {x['text'][:220]} :: {x['url']}")
+    today = time.strftime("%Y-%m-%d")
+    d = groq(DIGEST_PROMPT.format(schema=SCHEMA, rules=RULES, mapa=mapa, text="\n".join(lines)[:ARTICLE_CHARS]), key, models)
+    srcs = sorted({x["src"] for x in news})
+    save({"id": "a-news-" + today, "kind": "digest", "title": f"Przegląd newsów o Bitcoinie, {today}", "ch": "Przegląd newsów",
+          "date": today, "pub": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "url": REPO_BLOB + "wpisy/", "zrodla": srcs}, d)
+
+
+def rebuild():
+    entries = []
+    for f in sorted(ENTRY_DIR.glob("*.json")):
+        try:
+            entries.append(json.loads(f.read_text()))
+        except Exception:
+            pass
+    entries.sort(key=lambda d: d["_wpis"].get("pub") or d["_wpis"]["date"], reverse=True)
+    items = []
+    for d in entries[:FEED_MAX]:
+        e = d["_wpis"]
+        items.append({
+            "id": e["id"], "kind": e.get("kind", "art"), "title": e["title"], "date": e["date"], "pub": e.get("pub") or e["date"],
+            "ch": e["ch"], "url": e["url"], "note": REPO_BLOB + e["file"],
+            "teza": d.get("teza_glowna", ""), "nastawienie": d.get("nastawienie", ""), "horyzont": d.get("horyzont", ""),
+            "streszczenie": d.get("streszczenie", ""), "punkty": d.get("kluczowe_punkty") or [],
+            "liczby": [f"{x.get('co','')}: {x.get('wartosc','')}" for x in d.get("liczby") or [] if x.get("wartosc")],
+            "najwazniejsze": [{"t": x.get("tytul", ""), "w": x.get("dlaczego", ""), "u": x.get("url", "")} for x in d.get("najwazniejsze") or []],
+            "wskazniki": [{"n": w.get("nazwa", ""), "o": w.get("odczyt_teraz", ""), "i": w.get("interpretacja", ""), "nowy": bool(w.get("nowy"))} for w in d.get("wskazniki") or []],
+            "scenariusze": [f"Jeśli {x.get('jesli','')} → {x.get('to','')}" for x in d.get("warunki_scenariusze") or []],
+            "sekcje": d.get("sekcje_aplikacji") or [],
+            "pomysly": d.get("pomysly_dla_cyclemetric") or [],
+        })
+    (OUT / "feed.json").write_text(json.dumps({"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "articles": items}, ensure_ascii=False, indent=0))
+    by = {}
+    for d in entries:
+        e = d["_wpis"]
+        ref = f"([{e['date']} · {e['ch']}]({e['file']}))"
+        for x in d.get("sekcje_aplikacji") or []:
+            if x.get("sugestia"):
+                where = "".join(f" · {lab}: {x.get(k)}" for k, lab in (("gdzie", "gdzie"), ("laczy_z", "łączy z"), ("forma", "forma")) if x.get(k))
+                by.setdefault(x.get("sekcja") or "Inne", []).append(f"- {x['sugestia']}{where} {ref}")
+        for x in d.get("pomysly_dla_cyclemetric") or []:
+            by.setdefault("Pomysły ogólne", []).append(f"- [{x.get('priorytet','?')}] {x.get('pomysl','')} · dane: {x.get('dane_darmowe','?')} {ref}")
+    (OUT / "SUGESTIE.md").write_text("# Sugestie dla CycleMetric z artykułów i newsów\n\nGenerowane automatycznie (automat artykułów, Groq).\n\n" +
+                                     "\n\n".join(f"## {k}\n" + "\n".join(v) for k, v in sorted(by.items())) + "\n")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry", action="store_true")
+    a = ap.parse_args()
+    key = os.environ.get("GROQ_API_KEY", "")
+    if not key and not a.dry:
+        print("Brak GROQ_API_KEY: dodaj sekret w ustawieniach repo. Automat nic nie robi.")
+        return
+    ENTRY_DIR.mkdir(parents=True, exist_ok=True)
+    state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    for k, v in (("zrobione", []), ("bledy", {}), ("dzis", []), ("proby", {})):
+        state.setdefault(k, v)
+    now = time.time()
+    items, rss_err = fetch_all(sources())
+    state["rss_bledy"] = rss_err
+    fresh = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - FRESH_DAYS * 86400))
+    day = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - 86400))
+    done = set(state["zrobione"])
+    seen_titles, todo = set(), []
+    for x in sorted((x for x in items if x["typ"] == "analiza"), key=lambda x: x["pub"], reverse=True):
+        t = x["title"].lower()
+        if x["id"] in done or t in seen_titles or not x["pub"] or x["pub"] < fresh or now - state["proby"].get(x["id"], 0) < 6 * 3600:
+            continue
+        seen_titles.add(t)
+        todo.append(x)
+    news = [x for x in items if x["typ"] == "news" and x["pub"] >= day]
+    want_digest = len(news) >= 5 and now - state.get("przeglad_at", 0) > DIGEST_EVERY
+    state["dzis"] = [t for t in state["dzis"] if now - t < 86400]
+    room = max(0, DAILY_MAX - len(state["dzis"]))
+    if now < state.get("pauza_do", 0):
+        print("Przerwa po limicie Groq do", time.strftime("%H:%M", time.gmtime(state["pauza_do"])), "UTC")
+        room = 0
+    todo = todo[: max(0, min(PER_RUN, room - (1 if want_digest else 0)))]
+    print(f"Do analizy: {len(todo)} artykułów, przegląd newsów: {'tak' if want_digest and room else 'nie'} ({len(news)} newsów z doby), limit dziś: {room}")
+    if a.dry:
+        for x in todo:
+            print(" -", x["src"], "|", x["title"], "|", x["pub"])
+        return
+    if room and (todo or want_digest):
+        models, mapa = pick_models(key), app_map_text()
+        print("Modele:", models)
+        jobs = ([("news", None)] if want_digest else []) + [("art", x) for x in todo]
+        for kind, x in jobs:
+            try:
+                if kind == "news":
+                    analyze_digest(news, key, models, mapa)
+                    state["przeglad_at"] = time.time()
+                else:
+                    analyze_article(x, key, models, mapa)
+                    state["zrobione"].append(x["id"])
+                    state["bledy"].pop(x["id"], None)
+                state["dzis"].append(time.time())
+            except RateLimited as e:
+                state["pauza_do"] = time.time() + 3600
+                print("Limit Groq, przerwa 1 h:", e, file=sys.stderr)
+                break
+            except Exception as e:
+                if x:
+                    state["proby"][x["id"]] = time.time()
+                    state["bledy"][x["id"]] = f"{time.strftime('%Y-%m-%d')}: {e}"[:300]
+                print("BŁĄD", kind, x and x["title"], e, file=sys.stderr)
+            time.sleep(8)  # darmowy limit tokenów na minutę
+    state["zrobione"] = state["zrobione"][-800:]
+    state["proby"] = {k: v for k, v in state["proby"].items() if now - v < 7 * 86400}
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1))
+    rebuild()
+
+
+if __name__ == "__main__":
+    main()
