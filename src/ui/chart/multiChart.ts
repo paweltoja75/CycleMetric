@@ -98,6 +98,14 @@ export class MultiChart {
   }
 
   setOptions(patch: Partial<MultiChartOptions>): void {
+    // Zmiana osi X (dni ↔ daty): stare serie i widok są w innych jednostkach, więc je czyścimy.
+    // Bez tego zakres w milisekundach rysowany jako liczby dawał miliardy kresek osi.
+    if (patch.xMode && patch.xMode !== this.o.xMode) {
+      this.series = [];
+      this.o.view = undefined;
+      this.cross = null;
+      this.computeFull();
+    }
     Object.assign(this.o, patch);
     this.draw();
   }

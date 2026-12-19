@@ -1,6 +1,7 @@
 import { getData, subscribe } from '../../core/store';
 import { globalLiquidity, globalParts, netLiquidity, tgaBn } from '../../math/liquidity';
 import { changeOver, pctOver, valueAt, yoy, type Point } from '../../math/stats';
+import { cagr } from '../../math/cycleMetrics';
 import { MultiChart, compactNum, type LineSeries } from '../../ui/chart/multiChart';
 import { bnUsd, dateUtc, esc, fredWait, freshChip, fx, sgn, spark } from '../ui';
 
@@ -10,6 +11,7 @@ const OVERLAYS: Array<[string, string]> = [
   ['global', 'Świat (Fed+EBC+BoJ)'],
   ['m2', 'M2 r/r'],
   ['dxy', 'Dolar'],
+  ['dxyy', 'Dolar r/r'],
   ['y10', 'Rentowność 10Y'],
   ['hy', 'Spread HY'],
 ];
@@ -31,11 +33,37 @@ function overlaySeries(): LineSeries | null {
     case 'global': { const g = globalLiquidity(net, pts('ECBASSETSW'), pts('DEXUSEU'), pts('JPNASSETS'), pts('DEXJPUS')); return g.length ? { name: 'Płynność globalna', color: '#22c55e', axis: 'L', pts: g, fmt: (v) => fx(v / 1000, 2) + ' bln' } : null; }
     case 'm2': { const s = yoy(pts('M2SL')); return s.length ? { name: 'M2 r/r', color: '#38bdf8', axis: 'L', pts: s, fmt: (v) => sgn(v, 1, '%') } : null; }
     case 'dxy': return pts('DTWEXBGS').length ? { name: 'Dolar', color: '#38bdf8', axis: 'L', pts: pts('DTWEXBGS') } : null;
+    case 'dxyy': { const s = yoyDaily(pts('DTWEXBGS')); return s.length ? { name: 'Dolar r/r', color: '#f87171', axis: 'L', pts: s, fmt: (v) => sgn(v, 1, '%') } : null; }
     case 'y10': return pts('DGS10').length ? { name: '10Y', color: '#38bdf8', axis: 'L', pts: pts('DGS10'), fmt: (v) => fx(v, 2) + '%' } : null;
     case 'hy': return pts('BAMLH0A0HYM2').length ? { name: 'Spread HY', color: '#38bdf8', axis: 'L', pts: pts('BAMLH0A0HYM2'), fmt: (v) => fx(v, 2) + ' pp' } : null;
   }
   void D;
   return null;
+}
+
+/**
+ * Zmiana r/r dla serii dziennej (sugestie #210, #211): punkty zwrotne dolara r/r wyprzedzały lokalne dołki BTC.
+ * Próbkujemy co tydzień, żeby wykres był lekki.
+ */
+export function yoyDaily(s: Point[]): Point[] {
+  const out: Point[] = [];
+  let next = 0;
+  for (const [t, v] of s) {
+    if (t < next) continue;
+    const a = valueAt(s, t - 365 * DAY);
+    if (a && t - 365 * DAY >= s[0][0]) { out.push([t, (v / a - 1) * 100]); next = t + 7 * DAY; }
+  }
+  const l = s[s.length - 1];
+  if (l && out.length && out[out.length - 1][0] !== l[0]) { const a = valueAt(s, l[0] - 365 * DAY); if (a) out.push([l[0], (l[1] / a - 1) * 100]); }
+  return out;
+}
+
+/** M2 a BTC w tempie rocznym (sugestia #204, Saylor: M2 rośnie ok. 6–7% rocznie, BTC to „kapitał”, który ma bić to tempo). */
+function m2BtcRow(): string {
+  const m2 = pts('M2SL'), btc = getData().closes;
+  const c = (p: Point[], y: number): string => { const v = cagr(p, y); return v == null ? '—' : sgn(v, 1, '%'); };
+  if (!m2.length || !btc.length) return '';
+  return rowHtml('M2 a BTC: tempo roczne (CAGR)', `${c(btc, 4)} / ${c(m2, 4)}`, `4 lata: BTC ${c(btc, 4)} vs M2 ${c(m2, 4)} rocznie · 10 lat: BTC ${c(btc, 10)} vs M2 ${c(m2, 10)}. Aktywo, które rośnie wolniej niż M2, w praktyce traci na rzecz dodruku. Pełne okna 4-letnie: Cykle → Porównywarka → Zwrot 4-letni.`);
 }
 
 function series(): LineSeries[] {
@@ -112,11 +140,12 @@ function summaryHtml(): string {
   <p class="sm">Płynność netto = bilans Fed − TGA − reverse repo. To przybliżenie płynności w systemie USA. Związek z BTC jest luźny i z opóźnieniem, nie działa liniowo.</p></div>
   <div class="card"><div class="row"><h2>Składowe makro</h2><span class="chip">FRED</span></div>
   ${rowHtml('Podaż pieniądza M2 (USA)', m2v ? bnUsd(m2v[1]) : '—', 'r/r ' + (m2l ? sgn(m2l[1], 1, '%') : '—') + ' · ' + d(m2v), m2)}
+  ${m2BtcRow()}
   ${rowHtml('Stopa Fed', fl && fu ? `${fx(fl[1], 2)}–${fx(fu[1], 2)}%` : '—', 'zmiana 12 mies. ' + (changeOver(pts('DFEDTARU'), 365) == null ? '—' : sgn(changeOver(pts('DFEDTARU'), 365)!, 2, ' pp')))}
   ${rowHtml('Rentowność 10Y / 2Y', y10 && y2 ? `${fx(y10[1], 2)}% / ${fx(y2[1], 2)}%` : '—', 'koszt pieniądza · ' + d(y10), pts('DGS10'))}
   ${rowHtml('Krzywa 10Y–2Y', cv ? sgn(cv[1], 2, ' pp') : '—', cv ? (cv[1] < 0 ? 'odwrócona: historycznie sygnał przedrecesyjny' : 'dodatnia: po długim odwróceniu normalizacja bywała przed recesją') : '—')}
   ${eastWestRow()}
-  ${rowHtml('Dolar (szeroki indeks)', dx ? fx(dx[1], 1) : '—', 'silny dolar zwykle ciąży BTC · 3 mies. ' + (changeOver(pts('DTWEXBGS'), 91) == null ? '—' : sgn(changeOver(pts('DTWEXBGS'), 91)!, 1)), pts('DTWEXBGS'))}
+  ${rowHtml('Dolar (szeroki indeks)', dx ? fx(dx[1], 1) : '—', 'silny dolar zwykle ciąży BTC · 3 mies. ' + (changeOver(pts('DTWEXBGS'), 91) == null ? '—' : sgn(changeOver(pts('DTWEXBGS'), 91)!, 1)) + ' · r/r ' + (() => { const y = yoyDaily(pts('DTWEXBGS')); return y.length ? sgn(y[y.length - 1][1], 1, '%') + ' (szczyt r/r i zwrot w dół wyprzedzał dołki BTC)' : '—'; })(), pts('DTWEXBGS'))}
   ${rowHtml('Spread obligacji HY', hy ? fx(hy[1], 2) + ' pp' : '—', 'rosnący spread = stres kredytowy · 3 mies. ' + (changeOver(pts('BAMLH0A0HYM2'), 91) == null ? '—' : sgn(changeOver(pts('BAMLH0A0HYM2'), 91)!, 2, ' pp')), pts('BAMLH0A0HYM2'))}
   <p class="sm">Dane z FRED bez klucza, odświeżane co 3 godziny. Większość serii ma 1–7 dni opóźnienia publikacji.</p></div>`;
 }

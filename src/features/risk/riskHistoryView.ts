@@ -3,6 +3,7 @@ import { powerLawFair } from '../../math/powerLaw';
 import { activeRisk } from '../../core/riskSelect';
 import { valueAt, type Point } from '../../math/stats';
 import { MultiChart } from '../../ui/chart/multiChart';
+import { premium200w, premiumPercentileSeries } from '../../math/cycleMetrics';
 import { DAY, esc, fx, live, sgn, usd } from '../ui';
 
 /**
@@ -28,13 +29,25 @@ function emaAt(closes: number[], n: number): number | null {
 const zone = (r: number): [string, string] =>
   r < 0.2 ? ['Gł. akumulacja', 'ok'] : r < 0.4 ? ['Akumulacja', 'ok'] : r < 0.6 ? ['Neutralnie', ''] : r < 0.8 ? ['Podwyższone', 'wa'] : ['Wysokie', 'er'];
 
+/**
+ * Premia do 200W SMA i jej miejsce w historii (sugestie #200, #206, #207; Saylor, ITC 2026:
+ * „przez 91% historii BTC był wyżej nad średnią niż dziś”). Im mniejszy odsetek, tym rzadziej było taniej.
+ */
+function premiumHtml(weekly: Point[]): string {
+  const p = premium200w(weekly);
+  if (p.now == null || p.shareAbove == null) return '';
+  const below = 1 - p.shareAbove;
+  const txt = p.now < 0 ? 'Cena pod 200W SMA: w historii zdarzało się to tylko przy dnach cykli.' : below <= 0.15 ? 'Rzadko bywało taniej względem średniej. Strefa, w której cierpliwe zakupy w historii się opłacały.' : below >= 0.7 ? 'Premia wysoka na tle historii: cena daleko od podłogi.' : 'Premia w środku historii.';
+  return `<div class="row" style="min-height:52px;border-top:1px solid var(--d);margin-top:8px"><span>Premia do 200W SMA<br><span class="sm">przez ${fx(p.shareAbove * 100, 0)}% tygodni historii premia była wyższa niż dziś. ${txt}</span></span><b>${sgn(p.now, 0, '%')}</b></div>`;
+}
+
 export function mountRiskHistory(el: HTMLElement): void {
   el.innerHTML = `<div class="card"><div class="row"><h2>Ryzyko w czasie</h2><span class="chip">model z Ustawień</span></div><div data-rh-t></div>
   <p class="sm">Ten sam model co wskaźnik powyżej (wybór na wykresie ryzyka), policzony dla dat w przeszłości. Pokazuje, czy rynek jest dziś bliżej akumulacji czy dystrybucji niż pół roku, rok i cykl temu.</p></div>
   <div class="card"><div class="row"><h2>Cena a kluczowe średnie</h2><button class="i" data-info="ma" aria-label="Informacje">ⓘ</button></div><div data-rh-ma></div>
   <details><summary class="sm">Jak czytać</summary><p class="sm">20W SMA i 21W EMA tworzą wstęgę wsparcia hossy (BMSB): w hossie cena trzyma się nad nią, utrata wstęgi często zaczynała bessę. 200W SMA to historyczna podłoga bessy. Mayer Multiple = cena / 200D SMA: poniżej 1 to historycznie tanio, powyżej 2,4 przegrzanie.</p></details></div>
   <div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Historia ryzyka i cena</h2><span class="chip">pinch-zoom</span></div><div data-rh-ch style="padding:0 4px"></div><div class="sm" data-rh-ro style="padding:4px 12px"></div>
-  <p class="sm" style="padding:0 12px">Niebieska: ryzyko 0–1 (lewa oś). Pomarańczowa: cena BTC (prawa oś, log). Szara przerywana: trend Power Law. Zielona linia 0,2 i czerwona 0,8 to progi stref.</p></div>`;
+  <p class="sm" style="padding:0 12px">Niebieska: ryzyko 0–1 (lewa oś). Pomarańczowa: cena BTC (prawa oś, log). Szara przerywana: trend Power Law. Fioletowa kropkowana: percentyl premii nad 200W SMA (0 = najbliżej średniej w historii, liczony tylko z danych do tamtego dnia). Zielona linia 0,2 i czerwona 0,8 to progi stref.</p></div>`;
   const chart = new MultiChart(el.querySelector<HTMLElement>('[data-rh-ch]')!, [], {
     height: 260,
     xMode: 'time',
@@ -90,14 +103,16 @@ export function mountRiskHistory(el: HTMLElement): void {
           return `<div style="border:1px solid var(--b);border-radius:12px;padding:10px"><div class="sm">${n} · ${note}</div><b style="display:block;margin-top:4px">${v ? usd(v) : '—'}</b><span class="sm" style="color:${d == null ? 'var(--t2)' : d >= 0 ? 'var(--ok,#22c55e)' : 'var(--er,#ef4444)'}">${d == null ? '—' : sgn(d, 1, '%') + (d >= 0 ? ' nad' : ' pod')}${extra}</span></div>`;
         })
         .join('') +
-      `</div>`;
+      `</div>` + premiumHtml(pts as Point[]);
 
     if (rs.length !== lastLen) {
       lastLen = rs.length;
       const fair: Point[] = [];
       for (let t = pts[0][0]; t <= now + 365 * DAY; t += 14 * DAY) fair.push([t, powerLawFair(t)]);
+      const pp = premiumPercentileSeries(premium200w(pts as Point[]).series);
       chart.setSeries([
         { name: 'Ryzyko', color: '#38bdf8', pts: rs, axis: 'L', width: 2, fmt: (v) => fx(v, 2) },
+        { name: 'Percentyl premii 200W', color: '#c084fc', pts: pp, axis: 'L', dash: [2, 3], fmt: (v) => fx(v * 100, 0) + '%' },
         { name: 'BTC', color: '#f59e0b', pts: pts as Point[], axis: 'R', fmt: (v) => usd(v) },
         { name: 'Trend PL', color: '#94a3b8', pts: fair, axis: 'R', dash: [5, 4], fmt: (v) => usd(v) },
       ]);

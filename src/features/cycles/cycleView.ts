@@ -4,9 +4,11 @@ import { DAY, anchorOf, cycleSeries, detectCycles, lastCompletedStats, type Anch
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { dateUtc, fx, sgn } from '../ui';
 import { valueAtDay, yearAverage, yearSeries } from '../../math/yearCompare';
-import { valueAt } from '../../math/stats';
+import { valueAt, type Point } from '../../math/stats';
+import { arrSummary, rollingCagr } from '../../math/cycleMetrics';
+import { loadPair } from '../../core/pairData';
 
-type Mode = Anchor | 'year' | 'fed';
+type Mode = Anchor | 'year' | 'fed' | 'arr';
 let fedKind: FedKind = 'cut';
 const YEARS_KEY = 'cm_cy_years';
 // paleta dla wielu lat (kolejne lata dostają kolejne kolory)
@@ -104,7 +106,7 @@ function buildYears(): { lines: LineSeries[]; today: number; all: number[]; html
 const mult = (v: number) => (v >= 10 ? fx(v, 1) : fx(v, 2)) + '×';
 
 function build(): { cycles: Cycle[]; lines: LineSeries[]; today: number | null } {
-  if (anchor === 'year' || anchor === 'fed') return { cycles: [], lines: [], today: null };
+  if (anchor === 'year' || anchor === 'fed' || anchor === 'arr') return { cycles: [], lines: [], today: null };
   const a: Anchor = anchor;
   const closes = getData().closes;
   const cycles = detectCycles(closes);
@@ -140,9 +142,35 @@ function tableHtml(cycles: Cycle[], today: number | null): string {
   <p class="sm">* mnożnik ceny względem punktu startu w tym samym dniu cyklu (${today ?? '—'}). Średnio w zamkniętych cyklach: halving → szczyt ${Math.round(avg(st.halvingToTop)) || '—'} dni, szczyt → dno ${Math.round(avg(st.topToBottom)) || '—'} dni, spadek ${Number.isFinite(avg(st.drawdown)) ? sgn(avg(st.drawdown), 0, '%') : '—'}.</p>`;
 }
 
+/**
+ * Zwrot 4-letni (sugestie #205, #208, #204; Saylor, ITC 2026): średnioroczny zwrot w każdym 4-letnim oknie.
+ * BTC na tle Nasdaq, S&P 500, złota i M2 oraz progu 2,4% rocznie (Saylor: stopa „bez ryzyka” po inflacji).
+ */
+const HURDLE = 2.4;
+let gold: Point[] = [];
+let goldTried = false;
+function buildArr(): { lines: LineSeries[]; html: string } {
+  const M = getData().macro ?? {};
+  const assets: Array<[string, string, Point[]]> = [
+    ['BTC', '#f59e0b', getData().closes],
+    ['Nasdaq', '#38bdf8', M.NASDAQCOM?.pts ?? []],
+    ['S&P 500', '#a78bfa', M.SP500?.pts ?? []],
+    ['Złoto', '#facc15', gold],
+    ['M2', '#22c55e', M.M2SL?.pts ?? []],
+  ];
+  const rows = assets.map(([n, c, p]) => { const r = rollingCagr(p, 4, n === 'M2' ? 30 : 7); return { n, c, r, s: arrSummary(r, HURDLE) }; }).filter((x) => x.r.length);
+  const lines: LineSeries[] = rows.map((x) => ({ name: x.n, color: x.c, axis: 'R', width: x.n === 'BTC' ? 2.2 : 1.4, pts: x.r, fmt: (v: number) => sgn(v, 1, '%') }));
+  const pct = (v: number | null) => (v == null ? '—' : sgn(v, 1, '%'));
+  const btc = rows.find((x) => x.n === 'BTC');
+  const html = `<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px"><tr class="sm"><th style="text-align:left">Aktywo</th><th style="text-align:right">teraz</th><th style="text-align:right">najgorsze okno</th><th style="text-align:right">okien &gt; ${fx(HURDLE, 1)}%</th></tr>
+    ${rows.map((x) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 2px"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${x.c};margin-right:6px"></i>${x.n}</td><td style="text-align:right">${pct(x.s.now)}</td><td style="text-align:right">${pct(x.s.min)}${x.s.minAt ? ` <span class="sm">${new Date(x.s.minAt).getUTCFullYear()}</span>` : ''}</td><td style="text-align:right">${x.s.shareAbove == null ? '—' : Math.round(x.s.shareAbove * 100) + '%'}</td></tr>`).join('')}</table>
+    <p class="sm">Każdy punkt to średnioroczny zwrot z kupna 4 lata wcześniej. ${btc?.s.min != null ? `Najgorsze 4-letnie okno BTC dało ${pct(btc.s.min)} rocznie: ${btc.s.min > 0 ? 'w historii nikt, kto trzymał 4 lata, nie stracił.' : 'było okno ze stratą.'} ` : ''}Linia ${fx(HURDLE, 1)}% to próg, który aktywo powinno bić (Saylor). Złoto z PAXG od 2019 r., S&P 500 z FRED od 2016 r., Nasdaq od 1985 r., M2 od 2010 r. Przeszłość nie gwarantuje przyszłości.</p>`;
+  return { lines, html };
+}
+
 export function mountCycles(el: HTMLElement): void {
   el.innerHTML = `<div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Porównywarka cykli BTC</h2><span class="chip">dane rynkowe</span></div>
-  <div class="pills" style="padding:0 12px">${ANCHORS.map(([k, n]) => `<button data-cya="${k}" class="${k === anchor ? 'on' : ''}">${n}</button>`).join('')}<button data-cya="year" class="${anchor === 'year' ? 'on' : ''}">Rok do roku</button><button data-cya="fed" class="${anchor === 'fed' ? 'on' : ''}">Od cyklu Fed</button></div>
+  <div class="pills" style="padding:0 12px">${ANCHORS.map(([k, n]) => `<button data-cya="${k}" class="${k === anchor ? 'on' : ''}">${n}</button>`).join('')}<button data-cya="year" class="${anchor === 'year' ? 'on' : ''}">Rok do roku</button><button data-cya="fed" class="${anchor === 'fed' ? 'on' : ''}">Od cyklu Fed</button><button data-cya="arr" class="${anchor === 'arr' ? 'on' : ''}">Zwrot 4-letni</button></div>
   <div data-cy-years style="padding:4px 12px;display:none;flex-wrap:wrap;gap:6px"></div>
   <div data-cy-ch style="padding:0 4px"></div><div class="sm" data-cy-ro style="padding:4px 12px"></div>
   <div style="padding:0 12px" data-cy-tab></div>
@@ -155,6 +183,17 @@ export function mountCycles(el: HTMLElement): void {
   const tab = el.querySelector<HTMLElement>('[data-cy-tab]')!;
   const yBox = el.querySelector<HTMLElement>('[data-cy-years]')!;
   const refresh = (keep = true) => {
+    if (anchor === 'arr') {
+      yBox.style.display = 'none';
+      if (!goldTried) { goldTried = true; loadPair('XAU/USD', '1d').then((r) => { gold = r.rows.map((k) => [k[0], k[4]] as Point); if (anchor === 'arr') refresh(); }).catch(() => undefined); }
+      const a = buildArr();
+      chart.setOptions({ xMode: 'time', logR: false, vlines: [], readoutAt: undefined, hlinesR: [{ y: 0 }, { y: HURDLE, color: 'rgba(34,197,94,.6)' }], fmtR: (v) => sgn(v, 0, '%') });
+      chart.setSeries(a.lines, keep);
+      if (!keep) chart.setView(Date.UTC(2014, 0, 1), Date.now() + 60 * DAY);
+      tab.innerHTML = a.lines.length ? a.html : '<p class="sm">Czekam na historię cen.</p>';
+      return;
+    }
+    chart.setOptions({ xMode: 'number', logR: true, hlinesR: [{ y: 1 }] });
     if (anchor === 'year') {
       const y = buildYears();
       const sel = selYears(y.all);

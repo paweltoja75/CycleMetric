@@ -1,3 +1,4 @@
+import { hashVolSeries } from '../../math/cycleMetrics';
 import { stableDominance, stableDomSignal } from '../../math/stablecoins';
 import { getData } from '../../core/store';
 import { cachedHashrate, cachedStables, loadHashrate, loadStables } from '../../core/chainExtra';
@@ -7,6 +8,15 @@ import { MultiChart } from '../../ui/chart/multiChart';
 import { DAY, dateUtc, fx, live, sgn, usd } from '../ui';
 
 /** Hash Ribbons (mempool.space) i podaż stablecoinów (DefiLlama) w zakładce On-chain. */
+/** Zmienność hashrate 30 dni i jej miejsce w historii (sugestia #162). Skoki zmienności = niepewność górników. */
+function volRow(pts: Point[]): string {
+  const v = hashVolSeries(pts);
+  if (v.length < 60) return '';
+  const now = v[v.length - 1][1];
+  const pct = v.filter((p) => p[1] < now).length / v.length;
+  return `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>Zmienność hashrate (30 dni)<br><span class="sm">wyżej niż w ${Math.round(pct * 100)}% historii · ${pct >= 0.8 ? 'górnicy pod presją albo zmiana trudności: dokłada się do ryzyka kapitulacji' : 'spokojna sieć'} · darmowy zamiennik wskaźnika CryptoQuant</span></span><b>${fx(now, 1)}%</b></div>`;
+}
+
 export function mountHashRibbons(el: HTMLElement): void {
   el.innerHTML = `<div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Hash Ribbons</h2><span class="chip">mempool.space</span></div>
   <div data-hr-t style="padding:0 12px"></div><div data-hr-ch style="padding:0 4px"></div><div class="sm" data-hr-ro style="padding:4px 12px"></div>
@@ -23,7 +33,7 @@ export function mountHashRibbons(el: HTMLElement): void {
     const f = r.fast[r.fast.length - 1][1], s = r.slow[r.slow.length - 1][1];
     const lab = r.state === 'capitulation' ? ['Kapitulacja górników', 'wa'] : r.state === 'recovery' ? ['Odbicie po kapitulacji', 'ok'] : ['Normalnie', ''];
     t.innerHTML = `<div class="row" style="min-height:44px"><span>Stan<br><span class="sm">30D ${fx(f, 0)} / 60D ${fx(s, 0)} EH/s</span></span><span class="chip ${lab[1]}">${lab[0]}</span></div>
-    <div class="sm">${r.since ? `Ostatnia zmiana: ${dateUtc(r.since)}.` : ''}${r.lastBuy ? ` Ostatnie odbicie 30D nad 60D: ${dateUtc(r.lastBuy)}.` : ''}</div>`;
+    <div class="sm">${r.since ? `Ostatnia zmiana: ${dateUtc(r.since)}.` : ''}${r.lastBuy ? ` Ostatnie odbicie 30D nad 60D: ${dateUtc(r.lastBuy)}.` : ''}</div>${volRow(pts)}`;
     chart.setSeries([
       { name: '30D', color: '#38bdf8', pts: r.fast, axis: 'L', width: 2, fmt: (v) => fx(v, 0) + ' EH/s' },
       { name: '60D', color: '#f59e0b', pts: r.slow, axis: 'L', fmt: (v) => fx(v, 0) + ' EH/s' },

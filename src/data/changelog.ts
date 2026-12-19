@@ -20,6 +20,21 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.34.13',
+    changes: ['new'],
+    date: '19.12.2026',
+    title: 'Sugestie z odcinków 19.12: Fed, kredyt, późny cykl i horyzont',
+    items: [
+      'Stopy i spready: szczyt rentowności 2Y a pierwsza obniżka Fed (historia 2000–2024, okno cięcia), seria „2Y − Fed” na wykresie i percentyl cyklu kredytowego HY i CCC.',
+      'Stres i recesja: kruchość późnego cyklu (inflacja, energia, zasiłki, bezrobocie; „pułapka Fed”) oraz dwa nowe wiersze: zasiłki ponad dołkiem roku i inflacja energii. Ten sam wynik w Gdzie jesteśmy.',
+      'Historia i średnie: premia do 200W SMA i jak rzadko było taniej (metryka Saylora), percentyl premii na wykresie.',
+      'Porównywarka cykli: tryb „Zwrot 4-letni” (BTC, Nasdaq, S&P 500, złoto, M2 na tle progu 2,4%). Płynność: M2 a BTC w tempie rocznym i dolar r/r.',
+      'Obserwacja dna: warunek krzyża śmierci SMA50/200 i tabela „Krzyż śmierci a dno”. Strach i chciwość: dni poniżej 10 w bessach 2018, 2022 i teraz.',
+      'On-chain: indeks kapitulacji, stabilizacja zamknięć względem ceny realizowanej i zmienność hashrate. Kolejność dołków: BTC w uncjach złota i półprzewodniki SOXX. Złoto: zwrot i Sharpe z REIT.',
+      'Kalkulatory: horyzont Saylora w Szybkim kalkulatorze, przepływ gotówki w DCA ważonym ryzykiem, trzy koszyki Yusko w Moich celach, pasmo Metcalfe’a w Poziomach. Nowe notatki ITC: Cardone, panel Karsan/Yusko/Cowen, Saylor.',
+    ],
+  },
+  {
     version: '1.33.13',
     changes: ['fix'],
     date: '19.12.2026',

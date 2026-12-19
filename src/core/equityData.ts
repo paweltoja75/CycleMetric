@@ -1,0 +1,63 @@
+/**
+ * Notowania ETF-ów spoza FRED (sugestie #183, #188, #196, #193): SOXX (półprzewodniki) i VNQ (REIT, nieruchomości).
+ * Źródło: publiczny wykres Yahoo Finance (v8/chart), bez klucza. Zapas: CSV ze Stooq.
+ * Dzienne zamknięcia z 10 lat, cache 12 h, żeby nie pytać przy każdym otwarciu.
+ */
+import { fetchWithTimeout } from './dataClient';
+import type { Point } from '../math/stats';
+
+export const EQUITIES = { SOXX: 'Półprzewodniki (SOXX)', VNQ: 'Nieruchomości REIT (VNQ)' } as const;
+export type EquityId = keyof typeof EQUITIES;
+
+const KEY = 'cm_eq_';
+const TTL = 12 * 3600_000;
+
+interface Cached { at: number; pts: Point[] }
+
+export function parseYahoo(j: unknown): Point[] {
+  const r = (j as { chart?: { result?: Array<{ timestamp?: number[]; indicators?: { quote?: Array<{ close?: Array<number | null> }>; adjclose?: Array<{ adjclose?: Array<number | null> }> } }> } })?.chart?.result?.[0];
+  const ts = r?.timestamp ?? [];
+  const cl = r?.indicators?.adjclose?.[0]?.adjclose ?? r?.indicators?.quote?.[0]?.close ?? [];
+  const out: Point[] = [];
+  for (let i = 0; i < ts.length; i++) { const v = cl[i]; if (v != null && Number.isFinite(v)) out.push([ts[i] * 1000, v]); }
+  return out;
+}
+
+export function parseStooq(text: string): Point[] {
+  const out: Point[] = [];
+  for (const line of text.trim().split(/\r?\n/).slice(1)) {
+    const c = line.split(',');
+    const t = Date.parse(c[0] + 'T00:00:00Z'), v = Number(c[4]);
+    if (Number.isFinite(t) && Number.isFinite(v)) out.push([t, v]);
+  }
+  return out;
+}
+
+export function cachedEquity(id: EquityId): Point[] {
+  try { return (JSON.parse(localStorage.getItem(KEY + id) || 'null') as Cached | null)?.pts ?? []; } catch { return []; }
+}
+
+const inflight = new Map<EquityId, Promise<Point[]>>();
+
+export function loadEquity(id: EquityId): Promise<Point[]> {
+  let c: Cached | null = null;
+  try { c = JSON.parse(localStorage.getItem(KEY + id) || 'null') as Cached | null; } catch { /* brak */ }
+  if (c && Date.now() - c.at < TTL && c.pts.length) return Promise.resolve(c.pts);
+  if (inflight.has(id)) return inflight.get(id)!;
+  const p = (async () => {
+    let pts: Point[] = [];
+    try {
+      pts = parseYahoo(await (await fetchWithTimeout(`https://query1.finance.yahoo.com/v8/finance/chart/${id}?range=10y&interval=1d`, 12000)).json());
+    } catch { /* zapas niżej */ }
+    if (pts.length < 100) {
+      try { pts = parseStooq(await (await fetchWithTimeout(`https://stooq.com/q/d/l/?s=${id.toLowerCase()}.us&i=d`, 12000)).text()); } catch { /* oba źródła milczą */ }
+    }
+    if (pts.length >= 100) {
+      try { localStorage.setItem(KEY + id, JSON.stringify({ at: Date.now(), pts })); } catch { /* brak miejsca */ }
+      return pts;
+    }
+    return c?.pts ?? [];
+  })().finally(() => inflight.delete(id));
+  inflight.set(id, p);
+  return p;
+}

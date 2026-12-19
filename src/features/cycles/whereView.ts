@@ -3,6 +3,8 @@ import { zoneColor, zoneName } from '../../math/riskZones';
 import { DAY, bennerPosition, detectCycles, lastCompletedStats, monthStats, nextHalvingEta, presidentialPosition, HALVINGS } from '../../math/cycleStats';
 import { netLiquidity } from '../../math/liquidity';
 import { changeOver } from '../../math/stats';
+import { lateCycle } from '../../math/macroStress';
+import { riskColor } from '../risk/riskChartView';
 import { upcoming } from '../macro/events';
 import { bar, countdown, dateStr, dateUtc, esc, fx, live, navAttr, sgn } from '../ui';
 
@@ -51,6 +53,10 @@ export function clocks(now = Date.now()): Clock[] {
     const net = netLiquidity(m.WALCL.pts, m.WTREGEN?.pts ?? [], m.RRPONTSYD?.pts ?? []);
     const ch = changeOver(net, 91);
     out.push({ title: 'Płynność netto Fed (13 tyg.)', tag: 'dane FRED', value: ch == null ? '—' : sgn(ch, 0, ' mld USD'), sub: ch == null ? 'Brak danych' : ch > 0 ? 'Płynność rośnie. Historycznie sprzyjało to aktywom ryzykownym, z opóźnieniem.' : 'Płynność maleje. Wiatr w oczy dla aktywów ryzykownych.', nav: { page: 'analiza', an: 'macro', mc: 2 } });
+  }
+  if (m) {
+    const lc = lateCycle((id) => m[id]?.pts);
+    if (lc.score != null) out.push({ title: 'Kruchość późnego cyklu', tag: 'dane FRED', value: fx(lc.score, 2), frac: lc.score, color: riskColor(lc.score), sub: `${esc(lc.label)}. Inflacja (CPI, bazowa, energia) i rynek pracy (zasiłki, bezrobocie) z memo Cowena. ${lc.trap ? 'Fed ma związane ręce: obniżki trudniejsze mimo słabszej pracy.' : 'Szczegóły w panelu stresu.'}`, nav: { page: 'analiza', feat: 'stress' } });
   }
   const mon = new Date(now).getUTCMonth();
   const ms = monthStats(closes, mon);

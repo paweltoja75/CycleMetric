@@ -2,6 +2,7 @@ import { activeRisk } from '../../core/riskSelect';
 import { getData } from '../../core/store';
 import { backtestRiskDca, DEFAULT_TIERS, riskMult, type DcaRun } from '../../math/riskTools';
 import { fx, live, sgn, usd } from '../ui';
+import { cashflowBuffer } from '../../math/cycleMetrics';
 import { riskColor } from './riskChartView';
 
 /**
@@ -25,6 +26,13 @@ export function mountRiskDca(el: HTMLElement): void {
   <div class="pills" data-rd-stop style="padding:4px 0"></div>
   <div class="pills" data-rd-from style="padding:4px 0"></div>
   <div data-rd-out></div>
+  <details data-rd-cf style="margin-top:8px"><summary class="row" style="min-height:44px;cursor:pointer"><span><b>Przepływ gotówki</b><br><span class="sm">ile miesięcy bez sprzedaży BTC i ile BTC kupi dochód pasywny</span></span><span class="chip">Cardone</span></summary>
+  <label class="row" style="min-height:44px;gap:8px"><span>Koszty życia miesięcznie (USD)</span><input data-cf="cost" type="number" inputmode="decimal" min="0" style="width:96px"></label>
+  <label class="row" style="min-height:44px;gap:8px"><span>Dochód pasywny miesięcznie (najem, dywidendy, USD)</span><input data-cf="pass" type="number" inputmode="decimal" min="0" style="width:96px"></label>
+  <label class="row" style="min-height:44px;gap:8px"><span>Poduszka poza krypto (USD)</span><input data-cf="cush" type="number" inputmode="decimal" min="0" style="width:96px"></label>
+  <label class="row" style="min-height:44px;gap:8px"><span>Część dochodu pasywnego na BTC (%)</span><input data-cf="share" type="number" inputmode="decimal" min="0" max="100" style="width:96px"></label>
+  <div data-cf-out></div>
+  <p class="sm">Grant Cardone (ITC 2026): BTC nie płaci czynszu, więc bez przepływu gotówki łatwo sprzedać go na dołku. Bufor = poduszka / (koszty − dochód pasywny). Bessy BTC trwały ok. 12–14 mies., więc bufor krótszy niż rok to ryzyko wymuszonej sprzedaży. Symulacja kupuje co miesiąc wybraną część dochodu pasywnego przez ostatnie 4 lata (zwykłe DCA, bez mnożnika ryzyka). Dane zostają w telefonie.</p></details>
   <details style="margin-top:6px"><summary class="sm">Jak czytać</summary><p class="sm">Co 7 dni kupujemy kwotę bazową razy mnożnik z ryzyka tego dnia (model ryzyka z Ustawień). Poniżej 0,20 trzy razy więcej, poniżej 0,25 dwa razy, poniżej 0,30 półtora raza, wyżej zwykła kwota, a od wybranego progu nie kupujemy wcale. Obok liczymy zwykłe DCA tą samą kwotą co tydzień. Wynik pokazuje historię, nie gwarantuje przyszłości. Nic nie kupuje się samo. Przyciski małych kwot (np. „Kawa: 5 USD dziennie”) liczą jeden pełny cykl, 4 lata wstecz: tak wygląda budowanie majątku z kwot, których nie odczuwasz w budżecie (Randi Hipper, ITC 2026).</p></details></div>`;
   const runHtml = (title: string, r: DcaRun): string => `<div style="flex:1;border:1px solid var(--b);border-radius:10px;padding:8px"><b>${title}</b>
     <div class="sm">wpłacone ${usd(r.invested)} · ${r.buys} zakupów</div><div class="sm">BTC ${fx(r.btc, 4)} · śr. cena ${usd(r.avg)}</div>
@@ -48,6 +56,27 @@ export function mountRiskDca(el: HTMLElement): void {
     el.querySelectorAll<HTMLButtonElement>('[data-rds]').forEach((x) => (x.onclick = () => { stopAbove = Number(x.dataset.rds); draw(); }));
     el.querySelectorAll<HTMLButtonElement>('[data-rdf]').forEach((x) => (x.onclick = () => { from = Number(x.dataset.rdf); draw(); }));
   };
+  const CF_KEY = 'cm_cashflow_v1';
+  const cf = { cost: 3000, pass: 1000, cush: 20000, share: 50, ...(() => { try { return JSON.parse(localStorage.getItem(CF_KEY) || '{}') as Record<string, number>; } catch { return {}; } })() };
+  const cfDraw = (): void => {
+    const months = cashflowBuffer(cf.cush, cf.cost, cf.pass);
+    const closes = getData().closes;
+    const monthly = (cf.pass * cf.share) / 100;
+    let btc = 0, paid = 0;
+    const start = Date.now() - 4 * 365.25 * 86_400_000;
+    for (let t = start; t <= Date.now(); t += 30.44 * 86_400_000) {
+      const p = closes.find((c) => c[0] >= t)?.[1];
+      if (p && monthly > 0) { btc += monthly / p; paid += monthly; }
+    }
+    const price = getData().price ?? closes.at(-1)?.[1] ?? 0;
+    el.querySelector<HTMLElement>('[data-cf-out]')!.innerHTML = `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>Bufor bez sprzedaży BTC<br><span class="sm">${months === Infinity ? 'dochód pasywny pokrywa koszty: BTC nie musi nic finansować' : months < 12 ? 'krócej niż typowa bessa BTC' : 'przetrwa typową bessę'}</span></span><b class="${months === Infinity || months >= 12 ? 'ok' : 'er'}">${months === Infinity ? '∞' : fx(months, 1) + ' mies.'}</b></div>
+      <div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>DCA z dochodu pasywnego (4 lata)<br><span class="sm">${usd(monthly)}/mies. · wpłacone ${usd(paid)}</span></span><b>${fx(btc, 4)} BTC · ${usd(btc * price)}</b></div>`;
+  };
+  el.querySelectorAll<HTMLInputElement>('[data-cf]').forEach((x) => {
+    const k = x.dataset.cf as keyof typeof cf;
+    x.value = String(cf[k]);
+    x.onchange = () => { const v = Number(x.value); if (v >= 0) { cf[k] = v; localStorage.setItem(CF_KEY, JSON.stringify(cf)); cfDraw(); } };
+  });
   const inp = el.querySelector<HTMLInputElement>('[data-rd-base]')!;
   inp.onchange = () => { const v = Number(inp.value); if (v > 0) { base = v; draw(); } };
   el.querySelectorAll<HTMLButtonElement>('[data-rdp]').forEach((b) => (b.onclick = () => {
@@ -57,5 +86,5 @@ export function mountRiskDca(el: HTMLElement): void {
     el.querySelectorAll('[data-rdp]').forEach((x) => x.classList.toggle('on', x === b));
     draw();
   }));
-  live(el, draw);
+  live(el, () => { draw(); cfDraw(); });
 }

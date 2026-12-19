@@ -2067,3 +2067,35 @@ Serwery Google są przeciążone od kilku godzin. Spróbuj ręcznie później.|G
 Serwery Google były przeciążone. Spróbuję sam ponownie ok. #gdy aplikacja będzie otwarta. Możesz też kliknąć teraz.|Google's servers were overloaded. I'll retry by myself at about #while the app is open. You can also tap now.
 Przy przeciążeniu serwerów Google telefon sam ponawia analizę: #próby w ciągu minuty na kilku modelach, a potem w tle po #i #minutach, gdy aplikacja jest otwarta. Na karcie widać, kiedy będzie następna próba.|When Google's servers are overloaded, the phone retries by itself: #attempts within a minute on several models, then in the background after #and #minutes while the app is open. The card shows when the next attempt is.
 Wiadomości: analiza sama ponawia przy przeciążeniu Google|Messages: analysis retries by itself when Google is overloaded
+# sugestie 19.12.2026
+Zwrot 4-letni|4-year return|4-Jahres-Rendite|Rentabilidad a 4 años|Rendement sur 4 ans|Rendimento a 4 anni|Retorno de 4 anos
+Dolar r/r|Dollar YoY|Dollar ggü. Vorjahr|Dólar interanual|Dollar sur 1 an|Dollaro a/a|Dólar a/a
+2Y − Fed|2Y − Fed|2Y − Fed|2Y − Fed|2Y − Fed|2Y − Fed|2Y − Fed
+Szczyt 2Y → pierwsza obniżka|2Y peak → first cut|2Y-Hoch → erste Senkung|Pico 2Y → primer recorte|Pic 2Y → première baisse|Picco 2Y → primo taglio|Pico 2Y → primeiro corte
+Percentyl cyklu kredytowego|Credit cycle percentile|Kreditzyklus-Perzentil|Percentil del ciclo de crédito|Percentile du cycle du crédit|Percentile del ciclo del credito|Percentil do ciclo de crédito
+Kruchość późnego cyklu|Late-cycle fragility|Spätzyklus-Fragilität|Fragilidad de fin de ciclo|Fragilité de fin de cycle|Fragilità di fine ciclo|Fragilidade de fim de ciclo
+Wnioski o zasiłek ponad dołkiem roku|Jobless claims above 1-year low|Erstanträge über Jahrestief|Solicitudes de subsidio sobre mínimo anual|Inscriptions au chômage au-dessus du plus bas annuel|Richieste di sussidio sopra il minimo annuo|Pedidos de subsídio acima da mínima anual
+Inflacja energii r/r (CPI energia)|Energy inflation YoY (CPI energy)|Energieinflation ggü. Vorjahr (VPI Energie)|Inflación energética interanual (IPC energía)|Inflation énergie sur 1 an (IPC énergie)|Inflazione energetica a/a (CPI energia)|Inflação de energia a/a (IPC energia)
+Premia do 200W SMA|Premium to 200W SMA|Aufschlag zum 200W-SMA|Prima sobre la SMA 200S|Prime sur la SMA 200S|Premio sulla SMA 200S|Prêmio sobre a SMA 200S
+Percentyl premii 200W|200W premium percentile|200W-Aufschlag-Perzentil|Percentil de la prima 200S|Percentile de la prime 200S|Percentile del premio 200S|Percentil do prêmio 200S
+Krzyż śmierci a dno|Death cross and the bottom|Todeskreuz und Tief|Cruce de la muerte y el suelo|Croix de la mort et le creux|Croce della morte e il minimo|Cruz da morte e o fundo
+Krzyż śmierci SMA50/200: w oknie dna z bess|SMA50/200 death cross: in bear-market bottom window|SMA50/200-Todeskreuz: im Tief-Fenster von Bärenmärkten|Cruce de la muerte SMA50/200: en la ventana de suelo de mercados bajistas|Croix de la mort SMA50/200 : dans la fenêtre de creux des marchés baissiers|Croce della morte SMA50/200: nella finestra di minimo dei mercati ribassisti|Cruz da morte SMA50/200: na janela de fundo de mercados de baixa
+BTC w uncjach złota|BTC in gold ounces|BTC in Goldunzen|BTC en onzas de oro|BTC en onces d’or|BTC in once d’oro|BTC em onças de ouro
+Półprzewodniki (SOXX)|Semiconductors (SOXX)|Halbleiter (SOXX)|Semiconductores (SOXX)|Semi-conducteurs (SOXX)|Semiconduttori (SOXX)|Semicondutores (SOXX)
+Zwrot i Sharpe: BTC, złoto, akcje, nieruchomości|Return and Sharpe: BTC, gold, stocks, real estate|Rendite und Sharpe: BTC, Gold, Aktien, Immobilien|Rentabilidad y Sharpe: BTC, oro, acciones, inmuebles|Rendement et Sharpe : BTC, or, actions, immobilier|Rendimento e Sharpe: BTC, oro, azioni, immobili|Retorno e Sharpe: BTC, ouro, ações, imóveis
+Zmienność hashrate (30 dni)|Hashrate volatility (30 days)|Hashrate-Volatilität (30 Tage)|Volatilidad del hashrate (30 días)|Volatilité du hashrate (30 jours)|Volatilità dell’hashrate (30 giorni)|Volatilidade do hashrate (30 dias)
+M2 a BTC: tempo roczne (CAGR)|M2 vs BTC: annual pace (CAGR)|M2 vs. BTC: jährliches Tempo (CAGR)|M2 frente a BTC: ritmo anual (CAGR)|M2 face au BTC : rythme annuel (TCAC)|M2 rispetto a BTC: ritmo annuo (CAGR)|M2 vs BTC: ritmo anual (CAGR)
+Horyzont|Horizon|Horizont|Horizonte|Horizon|Orizzonte|Horizonte
+do 4 mies.|up to 4 months|bis 4 Monate|hasta 4 meses|jusqu’à 4 mois|fino a 4 mesi|até 4 meses
+4 mies.–4 lata|4 months–4 years|4 Monate–4 Jahre|4 meses–4 años|4 mois–4 ans|4 mesi–4 anni|4 meses–4 anos
+ponad 4 lata|over 4 years|über 4 Jahre|más de 4 años|plus de 4 ans|oltre 4 anni|mais de 4 anos
+Pasmo Metcalfe’a|Metcalfe band|Metcalfe-Band|Banda de Metcalfe|Bande de Metcalfe|Banda di Metcalfe|Banda de Metcalfe
+Przepływ gotówki|Cash flow|Cashflow|Flujo de caja|Flux de trésorerie|Flusso di cassa|Fluxo de caixa
+Bufor bez sprzedaży BTC|Buffer without selling BTC|Puffer ohne BTC-Verkauf|Colchón sin vender BTC|Coussin sans vendre de BTC|Cuscinetto senza vendere BTC|Reserva sem vender BTC
+DCA z dochodu pasywnego (4 lata)|DCA from passive income (4 years)|DCA aus passivem Einkommen (4 Jahre)|DCA con ingresos pasivos (4 años)|DCA avec revenus passifs (4 ans)|DCA dal reddito passivo (4 anni)|DCA com renda passiva (4 anos)
+Trzy koszyki Yusko|Yusko’s three buckets|Yuskos drei Töpfe|Las tres cestas de Yusko|Les trois paniers de Yusko|I tre panieri di Yusko|Os três cestos de Yusko
+Indeks kapitulacji|Capitulation index|Kapitulationsindex|Índice de capitulación|Indice de capitulation|Indice di capitolazione|Índice de capitulação
+Faza cyklu wyborczego i analogie z akcji|Election-cycle phase and stock analogies|Wahlzyklus-Phase und Aktien-Analogien|Fase del ciclo electoral y analogías bursátiles|Phase du cycle électoral et analogies boursières|Fase del ciclo elettorale e analogie azionarie|Fase do ciclo eleitoral e analogias com ações
+Nieruchomości płacą rachunki, BTC rośnie|Real estate pays the bills, BTC grows|Immobilien zahlen die Rechnungen, BTC wächst|Los inmuebles pagan las facturas, BTC crece|L’immobilier paie les factures, le BTC croît|Gli immobili pagano le bollette, BTC cresce|Imóveis pagam as contas, BTC cresce
+Przekonanie i elastyczność|Conviction and flexibility|Überzeugung und Flexibilität|Convicción y flexibilidad|Conviction et flexibilité|Convinzione e flessibilità|Convicção e flexibilidade
+Pieniądz, kredyt, kapitał|Money, credit, capital|Geld, Kredit, Kapital|Dinero, crédito, capital|Monnaie, crédit, capital|Moneta, credito, capitale|Dinheiro, crédito, capital
