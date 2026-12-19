@@ -5,9 +5,12 @@
   "a-221ac630ba93",
   "a-202786182407",
   "a-994927734899",
-  "a-94c5c7b07465"
+  "a-94c5c7b07465",
+  "a-a767d57791aa"
  ],
- "bledy": {},
+ "bledy": {
+  "a-fabba1bb0ea7": "2026-12-19: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n"
+ },
  "dzis": [
   1797644189.8843803,
   1797644201.7280822,
@@ -15,10 +18,12 @@
   1797644243.9752276,
   1797671639.5137465,
   1797671679.4164364,
-  1797671738.8635004
+  1797671738.8635004,
+  1797672524.6216688
  ],
  "proby": {
-  "a-994927734899": 1797644799.9623845
+  "a-994927734899": 1797644799.9623845,
+  "a-fabba1bb0ea7": 1797672483.852624
  },
  "rss_bledy": {
   "Ecoinometrics": "2026-12-19: HTTP Error 403: Forbidden",
