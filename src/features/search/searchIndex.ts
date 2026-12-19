@@ -41,9 +41,8 @@ const RAW_INDEX: SearchEntry[] = [
   { title: 'Dynamic DCA', where: 'Start', kw: 'dca dynamiczne kupowanie mnożnik power law cowen reset ile inwestować sprzedaż', nav: { page: 'start', find: 'w:dca' } },
   { title: 'Ustawienia Dynamic DCA', where: 'Start · arkusz', kw: 'dca kwota bazowa sprzedaż ustawienia', nav: { page: 'start', sheet: 'dca' } },
   { title: 'Cykl i średnie', where: 'Start', kw: 'średnie sma ema 20w 21w 50w 200w 200d mayer cykl faza ath analiza cyklu kluczowe', nav: { page: 'start', find: 'w:avgs' } },
-  { title: 'Dziś w skrócie', where: 'Start', kw: 'dziś skrót podsumowanie synteza wspiera przeczy', nav: { page: 'start', find: 'w:today' } },
+  { title: 'Rano w 30 s: skrót dnia', where: 'Start', kw: 'rano dziś w skrócie skrót podsumowanie posłuchaj radar struktura memo', nav: { page: 'start', find: 'w:morning' } },
   { title: 'Najbliższe wydarzenie makro', where: 'Start', kw: 'wydarzenie makro fed cpi najbliższe', nav: { page: 'start', find: 'w:macro' } },
-  { title: 'Radar strukturalny', where: 'Start', kw: 'radar sugestie struktura', nav: { page: 'start', find: 'w:radar' } },
   { title: 'Portfel i aktywa', where: 'Start · arkusz', kw: 'portfel aktywa ilość średnia cena zakupu holdings kula', nav: { page: 'start', sheet: 'hold' } },
   // Analiza: Terminal
   { title: 'Terminal: podsumowanie', where: 'Analiza · Terminal', kw: 'terminal wycena cyklu dystans do średnich tempo dca zegar cyklu spadek od ath', nav: A('terminal', { find: 'Podsumowanie' }) },

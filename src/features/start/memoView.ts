@@ -94,6 +94,16 @@ function memoLines(): { head: string; cls: string; rows: Array<[string, string, 
     return p ? p[1] : null;
   };
   const p7 = at(7);
+  // Pasmo hossy 20W SMA / 21W EMA (dawniej osobna karta „Radar strukturalny” na Starcie).
+  const wk = D.weekly.map((k) => k[4]);
+  const band = (() => {
+    if (wk.length < 21) return '';
+    const sma = wk.slice(-20).reduce((a, b) => a + b, 0) / 20;
+    let e = wk.slice(0, 21).reduce((a, b) => a + b, 0) / 21;
+    for (let i = 21; i < wk.length; i++) e = wk[i] * (2 / 22) + e * (1 - 2 / 22);
+    const hi = Math.max(sma, e), lo = Math.min(sma, e);
+    return cur.price > hi ? ', nad pasmem 20W/21W' : cur.price < lo ? ', pod pasmem 20W/21W' : ', w paśmie 20W/21W';
+  })();
   const ath = c.length ? Math.max(...c.map((x) => x[1])) : null;
   const w = watchInput();
   const tb = tideBoat(cur.liq, cur.sum);
@@ -106,7 +116,7 @@ function memoLines(): { head: string; cls: string; rows: Array<[string, string, 
   const zone = zoneName;
   const rows: Array<[string, string, Record<string, unknown>]> = [
     ['Agregat', (() => { const a = aggregateNowValue(); const v = aggregateVerdict(a.total); return a.total == null || !v ? 'Czekam na co najmniej 3 filary.' : `${fx(a.total, 2)} z ${a.n} filarów: ${v.title.toLowerCase()}.`; })(), { page: 'start', sheet: 'agg' }],
-    ['Cena', `${Math.round(cur.price).toLocaleString('pl-PL')} USD${p7 ? `, 7 dni ${sgn((cur.price / p7 - 1) * 100, 1, '%')}` : ''}${ath ? `, ${sgn((cur.price / ath - 1) * 100, 0, '%')} od ATH` : ''}.`, { page: 'analiza', an: 'chart' }],
+    ['Cena', `${Math.round(cur.price).toLocaleString('pl-PL')} USD${p7 ? `, 7 dni ${sgn((cur.price / p7 - 1) * 100, 1, '%')}` : ''}${ath ? `, ${sgn((cur.price / ath - 1) * 100, 0, '%')} od ATH` : ''}${band}.`, { page: 'analiza', an: 'chart' }],
     ['Łódka', cur.risk == null ? 'Brak ryzyka ceny.' : `Ryzyko ceny ${fx(cur.risk, 2)} (${zone(cur.risk)})${cur.sum == null ? '' : `, łączne ${fx(cur.sum, 2)}`}${cur.z == null ? '' : `, MVRV Z ${fx(cur.z, 2)}`}${(() => { const m = mriNow(); return m ? `, Mean Reversion decyl ${m.decile}/10` : ''; })()}.`, { page: 'analiza', an: 'kompas' }],
     ['Przypływ', cur.liq == null ? 'Czekam na dane FRED.' : `Ryzyko płynności ${fx(cur.liq, 2)}${w.liquidity3mAgo != null ? `, 3 mies. temu ${fx(w.liquidity3mAgo, 2)}` : ''}: ${cur.liq < 0.45 ? 'warunki sprzyjają' : cur.liq > 0.6 ? 'warunki ciasne' : 'warunki mieszane'}.${(() => { const m = liqMover(); return m ? ' ' + m : ''; })()}`, { page: 'analiza', an: 'kompas' }],
     ['Cykl', w.daysFromTop == null ? '—' : `Dzień ${w.daysFromTop} od szczytu cyklu${w.bottomWindow ? `, dna poprzednich cykli w dniach ${w.bottomWindow[0]}–${w.bottomWindow[1]}` : ''}. Lista dna: ${b.met}/${b.known}, szczytu: ${t.met}/${t.known}.`, { page: 'analiza', an: 'kompas' }],

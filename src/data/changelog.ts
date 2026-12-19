@@ -7,6 +7,16 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '19.12.2026',
+    title: 'Start: spokojniej, jednym głosem',
+    items: [
+      'Na Starcie kafelek „Agregat rynku” zastąpił Indeks syntezy. Pod liczbą widać, czy filary są zgodne, czy się rozjeżdżają (który nisko, który wysoko). Dotknięcie otwiera widok agregatu.',
+      'Jedno podsumowanie dnia zamiast kilku: zniknęły karty „Dziś w skrócie”, „Radar strukturalny” i „Ostatnia notatka BRIEF”. Położenie ceny względem pasma 20W/21W jest teraz w Memo dnia, a „Rano w 30 s” ma przycisk do pełnego Memo.',
+      'Jedna skala stref ryzyka w całej aplikacji: głęboka akumulacja (do 0,2), akumulacja (do 0,4), neutralnie (do 0,6), podwyższone (do 0,8), wysokie. Wcześniej różne karty miały różne progi.',
+      'Poprawki: nazwa wybranego modelu ryzyka zamiast zawsze „Power Law”, bez losowo drgających cen, gdy brak danych, jedno zdanie zamiast pustych wierszy, gdy FRED jeszcze nie odpowiedział.',
+    ],
+  },
+  {
+    date: '19.12.2026',
     title: 'Start: widok „Agregat rynku”',
     items: [
       'Na górze Startu dwa okienka: „Pulpit” (jak dotąd) i „Agregat rynku”. Aplikacja pamięta, które było otwarte.',

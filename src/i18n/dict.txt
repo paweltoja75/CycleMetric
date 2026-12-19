@@ -1845,21 +1845,6 @@ Głęboka akumulacja|Deep accumulation
 Podwyższone|Elevated
 Wysokie|High
 Ryzyko ceny (model)|Price risk (model)
-Ryzyko (Cowen) #głęboka akumulacja|Risk (Cowen) #deep accumulation
-Ryzyko (Cowen) #akumulacja|Risk (Cowen) #accumulation
-Ryzyko (Cowen) #neutralnie|Risk (Cowen) #neutral
-Ryzyko (Cowen) #podwyższone|Risk (Cowen) #elevated
-Ryzyko (Cowen) #wysokie|Risk (Cowen) #high
-Ryzyko (Power Law) #głęboka akumulacja|Risk (Power Law) #deep accumulation
-Ryzyko (Power Law) #akumulacja|Risk (Power Law) #accumulation
-Ryzyko (Power Law) #neutralnie|Risk (Power Law) #neutral
-Ryzyko (Power Law) #podwyższone|Risk (Power Law) #elevated
-Ryzyko (Power Law) #wysokie|Risk (Power Law) #high
-Ryzyko (Średnia obu modeli) #głęboka akumulacja|Risk (Average of both models) #deep accumulation
-Ryzyko (Średnia obu modeli) #akumulacja|Risk (Average of both models) #accumulation
-Ryzyko (Średnia obu modeli) #neutralnie|Risk (Average of both models) #neutral
-Ryzyko (Średnia obu modeli) #podwyższone|Risk (Average of both models) #elevated
-Ryzyko (Średnia obu modeli) #wysokie|Risk (Average of both models) #high
 Strefa: głęboka akumulacja. Wybrany model ryzyka (Ustawienia). #= dna cykli, #= szczyty.|Zone: deep accumulation. Selected risk model (Settings). #= cycle bottoms, #= tops.
 Strefa: akumulacja. Wybrany model ryzyka (Ustawienia). #= dna cykli, #= szczyty.|Zone: accumulation. Selected risk model (Settings). #= cycle bottoms, #= tops.
 Strefa: neutralnie. Wybrany model ryzyka (Ustawienia). #= dna cykli, #= szczyty.|Zone: neutral. Selected risk model (Settings). #= cycle bottoms, #= tops.
@@ -1905,3 +1890,18 @@ Część filarów sprzyja, część przeszkadza. Warto patrzeć, który filar si
 Przeważają sygnały ciepłe albo ciasne. Mniej kupować, pilnować planu realizacji zysków.|Warm or tight signals prevail. Buy less, stick to the profit-taking plan.
 Większość filarów jest wysoko. Historycznie takie okresy były blisko szczytów albo przed zacieśnieniem.|Most pillars are high. Historically such periods were near tops or before tightening.
 Czekam na co najmniej 3 filary.|Waiting for at least 3 pillars.
+#USD, #dni +#%, −#% od ATH, nad pasmem #W/#W.|#USD, #days +#%, −#% from ATH, above the #W/#W band.
+#USD, #dni +#%, −#% od ATH, pod pasmem #W/#W.|#USD, #days +#%, −#% from ATH, below the #W/#W band.
+#USD, #dni +#%, −#% od ATH, w paśmie #W/#W.|#USD, #days +#%, −#% from ATH, inside the #W/#W band.
+#USD, #dni −#%, −#% od ATH, nad pasmem #W/#W.|#USD, #days −#%, −#% from ATH, above the #W/#W band.
+#USD, #dni −#%, −#% od ATH, pod pasmem #W/#W.|#USD, #days −#%, −#% from ATH, below the #W/#W band.
+#USD, #dni −#%, −#% od ATH, w paśmie #W/#W.|#USD, #days −#%, −#% from ATH, inside the #W/#W band.
+Pełne Memo dnia|Full daily memo
+Start: spokojniej, jednym głosem|Start: calmer, one voice
+Na Starcie kafelek „Agregat rynku” zastąpił Indeks syntezy. Pod liczbą widać, czy filary są zgodne, czy się rozjeżdżają (który nisko, który wysoko). Dotknięcie otwiera widok agregatu.|On Start the “Market aggregate” tile replaced the Synthesis index. Below the number you can see whether the pillars agree or diverge (which is low, which is high). Tapping opens the aggregate view.
+Jedno podsumowanie dnia zamiast kilku: zniknęły karty „Dziś w skrócie”, „Radar strukturalny” i „Ostatnia notatka BRIEF”. Położenie ceny względem pasma 20W/21W jest teraz w Memo dnia, a „Rano w 30 s” ma przycisk do pełnego Memo.|One daily summary instead of several: the “Today in brief”, “Structural radar” and “Latest BRIEF note” cards are gone. Price versus the 20W/21W band is now in the daily memo, and “Morning in 30 s” has a button to the full memo.
+Jedna skala stref ryzyka w całej aplikacji: głęboka akumulacja (do 0,2), akumulacja (do 0,4), neutralnie (do 0,6), podwyższone (do 0,8), wysokie. Wcześniej różne karty miały różne progi.|One risk zone scale across the app: deep accumulation (up to 0.2), accumulation (up to 0.4), neutral (up to 0.6), elevated (up to 0.8), high. Before, cards used different thresholds.
+Poprawki: nazwa wybranego modelu ryzyka zamiast zawsze „Power Law”, bez losowo drgających cen, gdy brak danych, jedno zdanie zamiast pustych wierszy, gdy FRED jeszcze nie odpowiedział.|Fixes: the selected risk model's name instead of always “Power Law”, no randomly jittering prices when data is missing, one sentence instead of empty rows when FRED has not answered yet.
+Rozjazd|Divergence
+Filary zgodne|Pillars agree
+Cykl #-letni|#-year cycle

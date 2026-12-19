@@ -172,3 +172,17 @@ export function pillarExtremes(now: PillarNow): { hot: PillarDef | null; cold: P
   const by = [...have].sort((a, b) => (now[a.id] as number) - (now[b.id] as number));
   return { cold: by[0], hot: by[by.length - 1] };
 }
+
+/** Krótka nazwa filaru (bez dopisku w nawiasie), np. „Płynność”. */
+export const pillarShort = (d: PillarDef): string => d.name.replace(/\s*\(.*\)$/, '');
+
+/**
+ * Zgodność filarów: średnia ukrywa rozjazd, a rozjazd to często najcenniejsza informacja
+ * (np. „łódka tania, przypływ ciasny”). Rozrzut = najwyższy − najniższy filar.
+ */
+export function pillarAgreement(now: PillarNow, wide = 0.4): { spread: number; split: boolean; cold: PillarDef; hot: PillarDef } | null {
+  const { hot, cold } = pillarExtremes(now);
+  if (!hot || !cold) return null;
+  const spread = (now[hot.id] as number) - (now[cold.id] as number);
+  return { spread, split: spread >= wide, cold, hot };
+}
