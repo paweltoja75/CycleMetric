@@ -8,6 +8,7 @@ w aplikacji, a sugestie do wspólnej listy **Sugestie** (Akceptuj/Odrzuć, nic n
 - **Raporty Benjamina Cowena** (Free research memos z benjamincowen.com/reports): strona nie ma RSS, więc automat czyta listę raportów, otwiera każdy i bierze pełny tekst z dołączonego PDF. Starsze raporty nadrabia po 2 na przebieg.
 - **Analizy** (Lyn Alden, Glassnode Research, Checkonchain, Ecoinometrics, przemówienia Fed): każdy nowy tekst osobno.
 - **Przegląd newsów** raz na dobę: nagłówki Bitcoin Magazine, Bitcoin.com News, CoinDesk, Cointelegraph.
+- Do każdej analizy automat dokłada bieżący stan rynku z aplikacji (`stan-rynku.json`: cena, średnie 20/200 tyg., spadek od szczytu, Fear & Greed, dominacja, dni od halvingu). AI ocenia, czy tekst zgadza się z naszymi danymi, i zgłasza dane, których mu brakowało: trafiają do Sugestii jako „Dane dla automatu”. Akceptacja = dopisać je do `market_snapshot`.
 - Limit: do 12 zapytań do Groq na dobę, najwyżej 3 artykuły na przebieg, przerwa 1 h po limicie.
 
 ## Dlaczego nie X (Twitter)

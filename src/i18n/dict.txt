@@ -1926,3 +1926,4 @@ Wklej link zaczynający się od https://|Paste a link starting with https://
 Automat co 3 godziny czyta artykuły analityków i raz na dobę robi przegląd newsów z serwisów, które publikują na X. Sugestie trafiają do zakładki Sugestie.|Every 3 hours the bot reads analyst articles and once a day reviews news from outlets that post on X. Suggestions go to the Suggestions tab.
 newsy|news
 analizy|analyses
+Na tle naszych danych:|Against our data:

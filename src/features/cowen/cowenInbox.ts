@@ -32,6 +32,7 @@ export function articleCard(e: Episode): string {
   const src = e.kind !== 'digest' && /^https:\/\//.test(e.url) ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">Oryginał →</a> · ` : '';
   return `<article class="card cw">${head}
 ${e.teza ? `<p><b>Teza:</b> ${esc(e.teza)}</p>` : ''}
+${e.zgodnosc ? `<p class="sm"><b>Na tle naszych danych:</b> ${esc(e.zgodnosc)}</p>` : ''}
 ${top ? `<details open><summary>Najważniejsze z doby</summary><ul class="cw-ul">${top}</ul></details>` : ''}
 <details><summary>Podsumowanie</summary><p>${esc(e.streszczenie ?? '')}</p>${list(e.punkty)}</details>
 ${data ? `<details><summary>Dane: liczby i wskaźniki</summary>${data}</details>` : ''}
