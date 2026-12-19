@@ -8,6 +8,7 @@ import { cachedInterest, interestScore } from '../../core/interestData';
 import { bottomWatch, liquidityRisk, tideBoat, topWatch } from '../../math/compass';
 import { dcaSuggestion } from '../../math/dcaPlan';
 import { liqInput, liqMover, watchInput } from '../compass/compassView';
+import { loadCycleGauges } from '../../core/chainExtra';
 import { upcoming } from '../macro/events';
 import { bondSentence } from '../../math/yieldCurve';
 import { clockTrail, PHASES } from '../../math/businessCycle';
@@ -119,7 +120,7 @@ function memoLines(): { head: string; cls: string; rows: Array<[string, string, 
   const rows: Array<[string, string, Record<string, unknown>]> = [
     ['Agregat', (() => { const a = aggregateNowValue(); if (a.total == null) return 'Czekam na co najmniej 3 filary.'; const tr = pulseTrend(a.total, aggregate30dAgo()); return `${pulseZone(a.total).name} (${fx(a.total, 2)} rynek światowy: kryzys 0 – dodruk i pompowanie 1)${tr === 'up' ? ', od 30 dni dalej od kryzysu' : tr === 'down' ? ', od 30 dni bliżej kryzysu' : ''}.`; })(), { page: 'start', sheet: 'agg' }],
     ['Cena', `${Math.round(cur.price).toLocaleString('pl-PL')} USD${p7 ? `, 7 dni ${sgn((cur.price / p7 - 1) * 100, 1, '%')}` : ''}${ath ? `, ${sgn((cur.price / ath - 1) * 100, 0, '%')} od ATH` : ''}${band}.`, { page: 'analiza', an: 'chart' }],
-    ['Łódka', cur.risk == null ? 'Brak ryzyka ceny.' : `Ryzyko ceny ${fx(cur.risk, 2)} (${zone(cur.risk)})${cur.sum == null ? '' : `, łączne ${fx(cur.sum, 2)}`}${cur.z == null ? '' : `, MVRV Z ${fx(cur.z, 2)}`}${(() => { const m = mriNow(); return m ? `, Mean Reversion decyl ${m.decile}/10` : ''; })()}.`, { page: 'analiza', an: 'kompas' }],
+    ['Łódka', cur.risk == null ? 'Brak ryzyka ceny.' : `Ryzyko ceny ${fx(cur.risk, 2)} (${zone(cur.risk)})${cur.sum == null ? '' : `, łączne ${fx(cur.sum, 2)}`}${cur.z == null ? '' : `, MVRV Z ${fx(cur.z, 2)}`}${(() => { const m = mriNow(); return m ? `, Mean Reversion decyl ${m.decile}/10` : ''; })()}${w.cbbi == null ? '' : `, CBBI ${Math.round(w.cbbi)}/100`}${w.cvdd == null ? '' : `, ${sgn((cur.price / w.cvdd - 1) * 100, 0, '%')} nad CVDD`}.`, { page: 'analiza', an: 'kompas' }],
     ['Przypływ', cur.liq == null ? 'Czekam na dane FRED.' : `Ryzyko płynności ${fx(cur.liq, 2)}${w.liquidity3mAgo != null ? `, 3 mies. temu ${fx(w.liquidity3mAgo, 2)}` : ''}: ${cur.liq < 0.45 ? 'warunki sprzyjają' : cur.liq > 0.6 ? 'warunki ciasne' : 'warunki mieszane'}.${(() => { const m = liqMover(); return m ? ' ' + m : ''; })()}`, { page: 'analiza', an: 'kompas' }],
     ['Cykl', w.daysFromTop == null ? '—' : `Dzień ${w.daysFromTop} od szczytu cyklu${w.bottomWindow ? `, dna poprzednich cykli w dniach ${w.bottomWindow[0]}–${w.bottomWindow[1]}` : ''}. Lista dna: ${b.met}/${b.known}, szczytu: ${t.met}/${t.known}.`, { page: 'analiza', an: 'kompas' }],
     ['Obligacje', (bondSentence((id) => D.macro?.[id]?.pts) ?? 'Czekam na dane FRED.') + (() => {
@@ -174,4 +175,5 @@ export function mountMemo(el: HTMLElement): void {
       <p class="sm">Liczone z danych na żywo. Kontekst do decyzji, nie porada inwestycyjna.</p></div>`;
     el.querySelector<HTMLElement>('[data-memo-share]')!.onclick = () => void share(m.text);
   });
+  void loadCycleGauges().then((got) => got && el.dispatchEvent(new Event('cm-redraw')));
 }

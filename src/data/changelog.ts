@@ -20,6 +20,18 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.33.12',
+    changes: ['new'],
+    date: '19.12.2026',
+    title: 'Darmowe CVDD i CBBI',
+    items: [
+      'CVDD bierzemy teraz gotowe, od autora wskaźnika Willy’ego Woo (darmowy plik woocharts.com). Płatny klucz Bitbo nie jest już potrzebny, a przybliżenie z CoinMetrics zostaje jako zapas.',
+      'CBBI (indeks 9 wskaźników szczytu hossy, 0–100) z pełną historią, z publicznego pliku twórców CBBI.',
+      'Obserwacja dna ma dwa nowe warunki: cena najwyżej 20% nad CVDD i CBBI poniżej 20. Obserwacja szczytu: CBBI powyżej 85 z dwoma najgorętszymi składnikami. Memo dnia pokazuje CBBI i odległość od CVDD.',
+      'Chart Lab: CVDD Bands domyślnie na danych Woo, nowy wskaźnik w panelu „CBBI”. Centrum danych pokazuje oba źródła.',
+    ],
+  },
+  {
     version: '1.32.12',
     changes: ['new'],
     date: '19.12.2026',

@@ -11,7 +11,7 @@ export const INFO: Record<string, [nazwa: string, coPokazuje: string]> = {
   wycena: ['Szczegóły wyceny', 'Wycena cyklu, dystans do średnich, tempo DCA, zegar cyklu, spadek od ATH.'],
   poziomy: ['Poziomy do obserwacji', 'Ceny-klucze: cena realizowana, kwantyle, golden pocket, wsparcia.'],
   kalkulator: ['Szybki kalkulator', 'Ile BTC za daną kwotę i cenę wejścia.'],
-  watch: ['Obserwacja dna i szczytu', 'Lista warunków dna i szczytu (procedura Cowena, Mean Reversion Index w skrajnym decylu, True Market Mean, apatia i euforia tłumu, kapitulacje, dni pod ceną realizowaną na tle 2015/2018/2022) z potwierdzeniem; pod listą zwinięte „Kapitulacje i dryf”.'],
+  watch: ['Obserwacja dna i szczytu', 'Lista warunków dna i szczytu (procedura Cowena, Mean Reversion Index w skrajnym decylu, True Market Mean, apatia i euforia tłumu, kapitulacje, dni pod ceną realizowaną na tle 2015/2018/2022, cena przy CVDD Willy’ego Woo, CBBI) z potwierdzeniem; pod listą zwinięte „Kapitulacje i dryf”.'],
   academy: ['Akademia', 'Poziom 0 dla początkujących (Bitcoin od zera, drabina, lista kontrolna bezpiecznego przechowywania) i 5 poziomów metody Cowena z quizami, w tym pieniądz i stock-to-flow.'],
   know: ['Wnioski z ITC 2026', 'Notatki z wystąpień ITC 2026 (Check, Yusko, McGlone, Pizzino, Wolff, Turner, Hipper, Cowen) z przyciskiem do miejsca w aplikacji.'],
   chartlab: ['Chart Lab', 'Wykres świecowy z interwałami, wskaźnikami, rysunkami, nakładką cykli, replayem i paskiem zdarzeń (⚡ wiadomości, dane makro z odczytem).'],
