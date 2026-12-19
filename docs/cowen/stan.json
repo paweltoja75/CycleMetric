@@ -13,11 +13,10 @@
   "kq2iR-wKU7k",
   "rL70pnGc0uA",
   "5-kLRt4sy80",
-  "kv-m8EFYvi8"
+  "kv-m8EFYvi8",
+  "aILbj3WupEo"
  ],
- "bledy": {
-  "aILbj3WupEo": "2026-12-19: list indices must be integers or slices, not str"
- },
+ "bledy": {},
  "proby": {
   "oGzMA9J2Qr0": 1797504059.4322722,
   "kPUa6jnTyts": 1797558335.973075,
@@ -25,8 +24,8 @@
   "aILbj3WupEo": 1797696437.3898017
  },
  "dzis": [
-  1797623899.4749415,
   1797637420.876203,
-  1797656603.2030642
+  1797656603.2030642,
+  1797710514.9037416
  ]
 }

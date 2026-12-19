@@ -1,0 +1,453 @@
+{
+ "streszczenie": "Podczas wystąpienia zamykającego konferencję ITC w Miami Michael Saylor przedstawił wizję firmy Strategy (MicroStrategy) jako instytucji ewoluującej w kierunku prywatnego banku centralnego gospodarki cyfrowej, opartego na standardzie Bitcoina. Odwołując się do utworzenia Banku Anglii w 1694 roku, wykazał, że kreacja kredytu opartego na twardym kapitale (niegdyś złocie, dziś Bitcoinie) leży u podstaw potęgi finansowej. Saylor zaprezentował architekturę kapitałową przekształcającą zmienność Bitcoina (35% rocznej zmienności) w dwa odrębne produkty: wysoko zmienny kapitał akcyjny (Digital Equity – MSTR o zmienności ~72% z wbudowaną dźwignią) oraz instrument o niskiej zmienności (Digital Credit – preferowane akcje STRC o zmienności ~8% i dywidendzie 10–12% rocznie wypłacanej codziennie). Kluczową przewagą Digital Credit jest efektywność podatkowa wynikająca ze struktury zwrotu kapitału (return of capital), co dla inwestorów w jurysdykcjach o wysokich podatkach daje ekwiwalent rentowności przekraczający 25–31%. Strategy posiada obecnie ponad 850 tysięcy BTC (ponad 4% ostatecznej podaży), a próg rentowności wypłaty dywidend STRC wymaga wzrostu Bitcoina o zaledwie 2,4% rocznie w ujęciu 4-letnim. Saylor deklaruje zamiar skupowania całej dostępnej na rynku nowej podaży BTC, aby uczynić Strategy największą korporacją na świecie pod względem kapitalizacji rynkowej.",
+ "teza_glowna": "Bitcoin stanowi cyfrowy kapitał i doskonałe zabezpieczenie, na bazie którego Strategy buduje bank centralny gospodarki kryptowalutowej, przekształcając zmienność BTC w cyfrowy kredyt o wysokiej stopie dywidendy oraz w lewarowany cyfrowy kapitał akcyjny.",
+ "nastawienie": "byczy",
+ "horyzont": "długoterminowy / wieloletni (4–10 lat i dekady)",
+ "os_czasu": [
+  {
+   "czas": "00:53",
+   "co_mowi": "Podziękowania za zaproszenie na konferencję ITC w Miami; wstęp do prezentacji o ewolucji kapitału, kredytu i akcji.",
+   "co_widac": "Slajd tytułowy: 'Strategy - Digital Capital, Credit, and Equity. ITC Conference. Michael Saylor, Executive Chairman'. W tle duża grafika monety Bitcoin.",
+   "wniosek": "Tematem wystąpienia jest inżynieria finansowa łącząca Bitcoina z tradycyjnymi rynkami kapitałowymi."
+  },
+  {
+   "czas": "01:21",
+   "co_mowi": "Przypomnienie genezy Banku Anglii z 1694 roku jako spółki akcyjnej powołanej w celu zakupu złota i kreacji opartego na nim kredytu papierowego, co dało Wielkiej Brytanii przewagę militarną i finansową na 250 lat.",
+   "co_widac": "Prelegent na scenie ITC, slajd tytułowy prezentacji.",
+   "wniosek": "Złoto było fundamentem imperiów dzięki kreacji kredytu; dzisiejszym cyfrowym odpowiednikiem złota jest Bitcoin."
+  },
+  {
+   "czas": "02:23",
+   "co_mowi": "Wyjaśnienie, dlaczego Strategy tworzy bank centralny krypto-gospodarki zamiast biernie krytykować system bankowy w duchu libertariańskim.",
+   "co_widac": "Saylor przemawia na scenie; widownia konferencji ITC.",
+   "wniosek": "Rynku nie zmienia się narzekaniem, lecz budową lepszego systemu finansowego w oparciu o cyfrowy kapitał."
+  },
+  {
+   "czas": "03:54",
+   "co_mowi": "Omówienie pozycji rynkowej Bitcoina i 200-tygodniowej średniej kroczącej (200W SMA) jako fundamentalnej wartości księgowej sieci BTC. Wskazuje, że BTC znajduje się obecnie zaledwie 0,3% powyżej 200W SMA, co jest rzadkim oknem dyskonta.",
+   "co_widac": "Wykres liniowy ceny BTC vs 200W SMA (2016–2026), tytuł: 'Bitcoin Is Well-Positioned for the Next Bull Run'. Wskaźnik: 0.3% Premium, informacja, że przez 91% historii BTC notowany był powyżej obecnej premii.",
+   "wniosek": "Wycena BTC w pobliżu 200W SMA historycznie stanowiła idealny moment akumulacji przed hossą."
+  },
+  {
+   "czas": "05:31",
+   "co_mowi": "Przedstawienie 6 strukturalnych katalizatorów adopcji Bitcoina: adopcja bankowa, kredyt zabezpieczony Bitcoinem, tokenizacja i rynki 24/7, napływy kapitału ETF, rewolucja AI oraz dewaluacja walut fiducjarnych.",
+   "co_widac": "Tabela slajdu 'Structural Catalysts for Bitcoin Adoption' z podziałem na kolumny: Driver oraz Why it matters.",
+   "wniosek": "Fundamentalna infrastruktura instytucjonalna umożliwia po raz pierwszy lewarowanie i zabezpieczanie kredytów kapitałem BTC."
+  },
+  {
+   "czas": "08:15",
+   "co_mowi": "Wpływ sztucznej inteligencji: w krótkim terminie AI ściąga płynność z rynku przez wielkie debiuty i rundy (Anthropic, SpaceX), lecz w długim terminie powoduje deflację inteligencji i drastyczny wzrost wartości rzadkich aktywów.",
+   "co_widac": "Prelegent omawia wiersz 'AI Disruption' na slajdzie katalizatorów strukturalnych.",
+   "wniosek": "AI zwiększa podaż dóbr cyfrowych i wiedzy, więc kapitał ucieka w jedyne absolutnie rzadkie aktywo – 21 mln BTC."
+  },
+  {
+   "czas": "10:09",
+   "co_mowi": "Postępy regulacyjne w USA (Treasury, SEC, CFTC) oraz poparcie polityczne – przejście przez fazę '0 do 1' i formalne uznanie BTC za towar i legalny magazyn wartości.",
+   "co_widac": "Slajdy: 'U.S. Digital Asset Regulatory Updates in Q3 2026' oraz 'The U.S. Government Has Embraced Bitcoin' z portretami decydentów politycznych i regulacyjnych.",
+   "wniosek": "Ryzyko delegalizacji Bitcoina w USA zostało całkowicie wyeliminowane."
+  },
+  {
+   "czas": "11:34",
+   "co_mowi": "Porównanie obfitości sztucznej inteligencji (koszt GPT-4 spadł ~330x w 3 lata) z absolutną rzadkością Bitcoina (stały limit 21 mln monet, z czego ponad 19,8 mln już wydobyto).",
+   "co_widac": "Slajd 'Digital Intelligence Increases Abundance, but Not for Bitcoin'. Wykres słupkowy: koszt tokena AI spadł z 15,00 USD do 0,05 USD; obok stały słupek 21M BTC.",
+   "wniosek": "Wszystkie modele biznesowe oparte wyłącznie na wiedzy ulegną komercjalizacji; wartość zachowa wyłącznie fizyczna i cyfrowa rzadkość."
+  },
+  {
+   "czas": "12:47",
+   "co_mowi": "Definicja Cyfrowego Kredytu (Digital Credit): wykorzystanie stopy zwrotu z Bitcoina (~30% CAGR w ujęciu rocznym) do emisji instrumentów dłużnych/uprzywilejowanych płacących 10–12% dywidendy.",
+   "co_widac": "Slajd tytułowy sekcji: 'Digital Credit'. Saylor wyjaśnia mechanikę wypłat dywidendowych.",
+   "wniosek": "Przekształcenie długoterminowego wzrostu BTC w bieżący, stabilny przepływ pieniężny dla funduszy i rentierów."
+  },
+  {
+   "czas": "15:52",
+   "co_mowi": "Prezentacja instrumentu STRC: rozwiązanie dylematu inwestorów łączące dwucyfrową stopę zwrotu, efektywność podatkową, niską zmienność i ochronę kapitału.",
+   "co_widac": "Tabela: 'Digital Credit Solves the Investor's Dilemma' porównująca Equity Investors, Credit Investors i STRC. Następnie slajd parametrów STRC: Income 12%, Price Discipline $100, Credit Support 44.3 Years of Coverage.",
+   "wniosek": "STRC funkcjonuje jak 'cyfrowa stal' – stop Bitcoina i dolarów eliminujący wady obu pojedynczych aktywów."
+  },
+  {
+   "czas": "18:00",
+   "co_mowi": "Analiza rentowności ekwiwalentnej podatkowo (tax-equivalent yield) – dzięki formule zwrotu kapitału (ROC) inwestor w jurysdykcji o wysokich podatkach (Nowy Jork, Kalifornia) uzyskuje ekwiwalent 25–31,3% zysku z tradycyjnego długu.",
+   "co_widac": "Wykres słupkowy: 'Digital Credit Tax-Equivalent Yield vs. Other Credit'. Pomarańczowe słupki STRC (od 20,8% do 31,3%) w zestawieniu z zielonymi słupkami tradycyjnego długu (od 0,4% do 8,2%).",
+   "wniosek": "Przewaga podatkowa czyni STRC bezkonkurencyjnym instrumentem dochodowym na rynku obligacji korporacyjnych."
+  },
+  {
+   "czas": "20:20",
+   "co_mowi": "Analiza wrażliwości i bufora bezpieczeństwa: Strategy potrzebuje zaledwie 2,4% średniorocznego wzrostu ceny BTC w 4-letnich oknach, aby w pełni pokrywać dywidendy cyfrowego kredytu bez uszczerbku dla rezerw.",
+   "co_widac": "Slajd 'BTC Needs Just 2.4% ARR to Cover Digital Credit Dividends' ze schematem 4 poziomów: Hurdle ARR (10.5%), Breakeven ARR (2.4%), Floor ARR (-16.0%) oraz wykres 'BTC Beat 2.4% Breakeven ARR in Every 4-Year Window'.",
+   "wniosek": "Ryzyko niewypłacalności Strategy jest statystycznie i historycznie bliskie zeru, ponieważ w żadnym 4-letnim oknie BTC nie wzrósł mniej niż 2,4% rocznie."
+  },
+  {
+   "czas": "27:14",
+   "co_mowi": "Struktura bazy posiadaczy STRC: największa pozycja w funduszach ETF akcji uprzywilejowanych BlackRock (PFF) i VanEck (PFXF); szeroka dystrybucja detaliczna na Robinhood, Fidelity, Schwab.",
+   "co_widac": "Slajd: tabele BlackRock PFF i VanEck PFXF pokazujące Strategy (STRC) na 1. miejscu z wagami odpowiednio 3,54% i 8,05%. Kolejny slajd pokazuje podział: 53% Retail, 26% HNWI, 21% Institutional.",
+   "wniosek": "Cyfrowy kredyt zabezpieczony Bitcoinem wszedł do mainstreamu amerykańskiego rynku funduszy emerytalnych i dochodowych."
+  },
+  {
+   "czas": "31:14",
+   "co_mowi": "Przejście do Digital Equity (akcji MSTR) jako lewarowanego ekspozycją na BTC narzędzia akumulacji. Wyniki od sierpnia 2020: MSTR wzrósł o 803% (42% rocznie) wobec 474% BTC, 125% S&P 500 i 49% złota.",
+   "co_widac": "Slajd 'MSTR Common Equity is Amplified Bitcoin' – wykres słupkowy rocznych stóp zwrotu poszczególnych klas aktywów od momentu przyjęcia standardu Bitcoina (10 sierpnia 2020).",
+   "wniosek": "Strategy generuje dodatkowy spread i wzrost wskaźnika BTC per share, bijąc wyniki czystego Bitcoina."
+  },
+  {
+   "czas": "33:14",
+   "co_mowi": "Wyjaśnienie modelu 'transformatora zmienności' (Volatility Transformer): z surowej zmienności Bitcoina (35%) firma odfiltrowuje niską zmienność dla STRC (8% zmienności, 12% dywidendy), a nadwyżkę zmienności przenosi na akcje MSTR (72% zmienności).",
+   "co_widac": "Schemat inżynieryjny transformatora: wejście Digital BTC (35% Vol) wchodzi w uzwojenie, rozdzielając się na Digital Equity MSTR (72% Vol) i Digital Credit STRC (8% Vol).",
+   "wniosek": "Inżynieria bilansowa pozwala zaoferować idealny produkt zarówno pasywnym inwestorom dłużnym, jak i agresywnym traderom opcyjnym."
+  },
+  {
+   "czas": "36:58",
+   "co_mowi": "Klasyfikacja instrumentów finansowych Strategy pod kątem horyzontu czasowego: 0–4 miesiące (rynek pieniężny), 4 miesiące – 4 lata (Digital Credit / STRC), powyżej 4 lat (Digital Capital / BTC oraz Digital Equity / MSTR).",
+   "co_widac": "Wykres dwuosiowy: Oś X: Horyzont inwestycyjny (0 do 4+ lat); Oś Y: Zmienność 30-dniowa. Zaznaczone Money Market, Digital Credit (STRC, STRD), Digital Capital (BTC) i Digital Equity (MSTR).",
+   "wniosek": "Inwestor powinien dobierać narzędzia ekspozycji na ekosystem Bitcoina precyzyjnie do planowanego czasu trwania inwestycji."
+  },
+  {
+   "czas": "39:24",
+   "co_mowi": "Podsumowanie pętli kapitałowej (flywheel) Strategy: emisja kredytu STRC -> zakup BTC i dolarów -> wzrost wskaźnika BTC per share -> wzrost kapitalizacji i wyceny MSTR -> jeszcze większa zdolność emisji kredytu. Cel: zakup wszystkich pozostałych 900 tys. BTC do 2140 roku.",
+   "co_widac": "Slajd finałowy: okrągły diagram pętli kapitałowej: 'Strategy's Ambition is to Be the World's Largest Company in terms of market cap'. W centrum logo Strategy B.",
+   "wniosek": "Strategy tworzy samonapędzający się mechanizm arbitrażu rynków tradycyjnych na rzecz globalnej monopolizacji rezerw Bitcoina."
+  }
+ ],
+ "wykresy": [
+  {
+   "nazwa": "Bitcoin vs 200W Simple Moving Average",
+   "zrodlo": "inne",
+   "symbol": "BTC/USD",
+   "interwal": "1W",
+   "wskazniki": [
+    "200W SMA",
+    "BTC Premium to 200W MA"
+   ],
+   "co_pokazuje": "Pozycję ceny BTC względem 200-tygodniowej średniej od 2016 do 2026 roku; obecna premia wynosi zaledwie 0,3%, co oznacza, że 91% historii BTC spędził drożej względem tej średniej bazowej.",
+   "czas": "03:54"
+  },
+  {
+   "nazwa": "Adopcja Bitcoina w 25 największych bankach globalnych r/r",
+   "zrodlo": "inne",
+   "symbol": "Bank Adoption Index",
+   "interwal": "1Y",
+   "wskazniki": [],
+   "co_pokazuje": "Wzrost odsetka banków oferujących usługi związane z BTC: 9% (XII 2023), 14% (XII 2024), 24% (XII 2025), 34% (X 2026).",
+   "czas": "10:27"
+  },
+  {
+   "nazwa": "Koszt inteligencji sztucznej vs Podaż Bitcoina",
+   "zrodlo": "inne",
+   "symbol": "AI cost / BTC supply",
+   "interwal": "inne",
+   "wskazniki": [],
+   "co_pokazuje": "Spadek kosztu tokena GPT-4 z 15 USD do 0,05 USD (~330x taniej) przy stałej, niezmiennej podaży 21 mln monet BTC.",
+   "czas": "11:33"
+  },
+  {
+   "nazwa": "Digital Credit Tax-Equivalent Yield vs Other Credit",
+   "zrodlo": "inne",
+   "symbol": "STRC Yield Spread",
+   "interwal": "inne",
+   "wskazniki": [
+    "Tax-Equivalent Yield"
+   ],
+   "co_pokazuje": "Porównanie rentowności STRC (nominalnie 10–12%, po uwzględnieniu tarczy podatkowej ROC: 20,8%–31,3%) z długiem prywatnym (8,2%), obligacjami High Yield (7,4%), papierami komercyjnymi (3,8%) i lokatami (0,4%).",
+   "czas": "17:51"
+  },
+  {
+   "nazwa": "Wymagany ARR Bitcoina do pokrycia dywidend cyfrowego kredytu",
+   "zrodlo": "inne",
+   "symbol": "BTC ARR Breakeven",
+   "interwal": "4Y rolling",
+   "wskazniki": [
+    "Hurdle ARR 10.5%",
+    "Breakeven ARR 2.4%",
+    "Floor ARR -16.0%"
+   ],
+   "co_pokazuje": "Kroczący 4-letni zwrot roczny (ARR) Bitcoina (średnio 95,6%) na tle S&P 500 (13,5%), M2 (6,0%) i złota (5,7%) w zestawieniu z progiem rentowności 2,4% rocznie.",
+   "czas": "20:20"
+  },
+  {
+   "nazwa": "Struktura kapitałowa jako transformator zmienności",
+   "zrodlo": "inne",
+   "symbol": "Volatility Transformer (MSTR / STRC / BTC)",
+   "interwal": "30D Vol",
+   "wskazniki": [
+    "Historical Volatility 30D"
+   ],
+   "co_pokazuje": "Rozdzielenie zmienności wejściowej Bitcoina (35%) na akcje MSTR (72% Vol) i akcje uprzywilejowane STRC (8% Vol, 12% dywidendy).",
+   "czas": "33:14"
+  },
+  {
+   "nazwa": "Wartość tokenizowanych akcji spółek on-chain",
+   "zrodlo": "inne",
+   "symbol": "Tokenized Stock Value",
+   "interwal": "inne",
+   "wskazniki": [],
+   "co_pokazuje": "Strategy jako najbardziej stokenizowana spółka na blockchainie z łączną wartością 412 mln USD (w tym STRC 167 mln USD), wyprzedzając NVIDIĘ (343 mln USD), Circle (322 mln USD), SpaceX (310 mln USD) i Teslę (120 mln USD).",
+   "czas": "34:33"
+  },
+  {
+   "nazwa": "Horyzonty czasowe instrumentów finansowych",
+   "zrodlo": "inne",
+   "symbol": "Risk/Horizon Matrix",
+   "interwal": "30D Vol",
+   "wskazniki": [],
+   "co_pokazuje": "Macierz: horyzont inwestycyjny (0-4 msc, 4 msc-4 lata, >4 lata) zestawiony z 30-dniową zmiennością dla rynku pieniężnego, Digital Credit, BTC i Digital Equity.",
+   "czas": "36:57"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "200-Week Simple Moving Average (200W SMA)",
+   "definicja": "Średnia arytmetyczna cen zamknięcia Bitcoina z ostatnich 200 tygodni, traktowana przez Saylora jako fundamentalna wartość księgowa (book value) ekosystemu Bitcoina.",
+   "odczyt_teraz": "~0,3% premii powyżej 200W SMA",
+   "interpretacja": "Znajdowanie się ceny na poziomie zaledwie 0,3% powyżej 200W SMA zdarza się rzadko (przez 91% historii rynek płacił wyższą premię). Oznacza to głębokie niedowartościowanie i początek fazy hossy.",
+   "nowy": false
+  },
+  {
+   "nazwa": "BTC Breakeven ARR (Wymagana roczna stopa zwrotu)",
+   "definicja": "Minimalna stopa wzrostu ceny Bitcoina rocznie w ujęciu 4-letnim potrzebna do pełnego sfinansowania dywidend z akcji preferowanych STRC bez konieczności redukcji rezerw.",
+   "odczyt_teraz": "2,4% ARR",
+   "interpretacja": "W każdym 4-letnim oknie historycznym Bitcoin uzyskiwał wynik wielokrotnie wyższy (średnio 95,6% ARR), co czyni model skrajnie odpornym (antykruchym).",
+   "nowy": true
+  },
+  {
+   "nazwa": "Volatility Transformer Ratio (Wskaźnik transformacji zmienności)",
+   "definicja": "Relacja rozbicia 30-dniowej zmienności historycznej zabezpieczenia BTC (35%) na zmienność instrumentu dłużnego STRC (8%) i kapitału akcyjnego MSTR (72%).",
+   "odczyt_teraz": "BTC 35% -> STRC 8% / MSTR 72%",
+   "interpretacja": "Umożliwia generowanie zysków zarówno w hossie (lewarowany wzrost equity), jak i w bessie (zarządzanie spreadem i wykup długu z dyskontem).",
+   "nowy": true
+  },
+  {
+   "nazwa": "Tax-Equivalent Yield (Ekwiwalent rentowności po opodatkowaniu)",
+   "definicja": "Rentowność brutto, jaką musiałby osiągnąć tradycyjny instrument podlegający opodatkowaniu dochodowemu, aby dorównać wypłacie kwalifikowanej jako Return of Capital (zwrot kapitału).",
+   "odczyt_teraz": "20,8% – 31,3% (w zależności od stanu USA)",
+   "interpretacja": "Przewaga strukturalna nad tradycyjnym rynkiem kredytowym (Private Credit 8,2%, High Yield 7,4%).",
+   "nowy": true
+  }
+ ],
+ "poziomy_cenowe": [
+  {
+   "aktywo": "BTC",
+   "poziom": "200-Week Moving Average",
+   "rola": "fundamentalne wieloletnie wsparcie i poziom bazowy wyceny księgowej"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "68 800",
+   "rola": "aktualny poziom ceny przyjęty do modelowania struktury kapitałowej na slajdach"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "150 000",
+   "rola": "krótkoterminowy cel wzrostowy przyśpieszający pozycję rezerw w rankingu banków centralnych"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "1 000 000",
+   "rola": "długoterminowy cel bazowy po alokacji 1% globalnego kapitału instytucjonalnego"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "10 000 000",
+   "rola": "ostateczny cel długoterminowy po przejęciu roli globalnego rezerwowego kapitału cyfrowego"
+  }
+ ],
+ "daty_i_analogie": [
+  "1694 rok – powołanie Banku Anglii jako spółki akcyjnej skupującej złoto w celu kreacji kredytu walutowego, co umożliwiło sfinansowanie wojen napoleońskich i I wojny światowej",
+  "Porównanie Bitcoina do złota i nieruchomości przybrzeżnych w Miami Beach / Palm Beach – absolutna rzadkość, której podaży nie da się zwiększyć",
+  "Pojawienie się ubezpieczeń morskich w kawiarni Lloyd's w Londynie jako analogia do kreowania nowego rynku zarządzania ryzykiem",
+  "Kwiecień 2028 roku – kolejny halving Bitcoina redukujący dzienną nową emisję do zaledwie 225 BTC na dobę",
+  "Rok 2140 – wykopanie ostatniego ułamka Bitcoina; cel Strategy: wykupienie całej podaży 900 000 BTC pozostałej do wydobycia"
+ ],
+ "makro": [
+  "Dług publiczny USA i deficyt fiskalny: rząd federalny nie jest w stanie obsłużyć długu przy obecnych wysokich stopach procentowych, co wymusi obniżki stóp lub monetyzację długu przez Fed (QE/swapy)",
+  "Ekspansja podaży pieniądza M2: rośnie w tempie ~6% rocznie, co wymusza posiadanie aktywów rosnących szybciej niż stopa debazacji waluty",
+  "Płynność bankowa i pożyczki: wejście banków komercyjnych (BofA, Citi, Wells Fargo) w kredyty pod zastaw BTC zlikwiduje problem braku płynności bez konieczności sprzedaży monet",
+  "Rewolucja AI: drastyczny spadek kosztów tworzenia oprogramowania i usług intelektualnych powoduje, że kapitał szuka bezpiecznej przystani w absolutnej rzadkości kapitałowej"
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "Cena Bitcoina rośnie w tempie powyżej 10,5% ARR (Hurdle Rate)",
+   "to": "Zarówno posiadacze akcji MSTR, jak i kredytu STRC osiągają maksymalne korzyści; kapitał własny notuje potężną premię, a dywidendy są wypłacane z naddatkiem z arbitrażu.",
+   "prawdopodobienstwo": "bardzo wysokie w ujęciu wieloletnim",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": ">",
+     "prog": 75000
+    },
+    {
+     "m": "cena_do_200w",
+     "op": ">",
+     "prog": 1.2
+    }
+   ]
+  },
+  {
+   "jesli": "Cena Bitcoina rośnie powoli, w przedziale między 2,4% a 10% rocznie",
+   "to": "Dywidendy cyfrowego kredytu (10-12%) są w 100% bezpieczne i pokrywane, a spółka generuje zyski dzięki arbitrażowi zmienności i zarządzaniu płynnością dolarową.",
+   "prawdopodobienstwo": "wysokie",
+   "kierunek": "neutralny",
+   "mierniki": [
+    {
+     "m": "cena_do_200w",
+     "op": ">",
+     "prog": 1.02
+    }
+   ]
+  },
+  {
+   "jesli": "Bitcoin zalicza wieloletni rynek niedźwiedzia z rocznym spadkiem rzędu 16% (Floor ARR)",
+   "to": "Strategy posiada bufor w postaci rezerw gotówkowych i dolarowych na ponad 3,4 roku pełnej obsługi dywidend bez dotykania BTC, po czym refinansuje dług.",
+   "prawdopodobienstwo": "niskie",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": "<",
+     "prog": 55000
+    },
+    {
+     "m": "cena_do_200w",
+     "op": "<",
+     "prog": 0.95
+    }
+   ]
+  }
+ ],
+ "cytaty": [
+  {
+   "czas": "02:08",
+   "tekst": "Well, Bitcoin is digital gold. And it occurred to us that if you can actually run an entire civilization on credit built on gold, why don't we create a central bank and build credit on digital gold?"
+  },
+  {
+   "czas": "03:48",
+   "tekst": "If central banking is the problem, why not create your own central bank as the solution?"
+  },
+  {
+   "czas": "08:15",
+   "tekst": "Intelligence has gotten 300 times cheaper in 3 years. Intelligence is going to get infinitely cheap. Every single business idea that's based upon being smart or working hard is at risk."
+  },
+  {
+   "czas": "15:47",
+   "tekst": "It's the difference between living forever and living for 70 years. It's economic immortality. Bitcoin's better."
+  },
+  {
+   "czas": "27:03",
+   "tekst": "There's only 900,000 Bitcoin left to come out between now and the year 2140. Our plan is to buy it all."
+  },
+  {
+   "czas": "33:16",
+   "tekst": "We feed in 35 vol, and we split it, and we pull out 8 vol in the credit... and the derivative traders, the equity investors want high vol, so we give them 72 vol."
+  },
+  {
+   "czas": "42:16",
+   "tekst": "We want to be the world's largest company by market cap. And how are we going to do it? We're going to issue the strongest credit, credit which is two to three times better than investment-grade credit."
+  }
+ ],
+ "co_nowego": [
+  "Koncepcja 'Cyfrowego Kredytu' (Digital Credit – STRC/STRD/STRF) opartego na standardzie Bitcoina ze stałą dyscypliną cenową na poziomie 100 USD",
+  "Codzienna wypłata dywidendy (Daily Streaming Dividend – 365 dni w roku) dopasowana do natywnego handlu krypto 24/7/365",
+  "Model 'Transformatora Zmienności' (Volatility Transformer) – inżynieryjne rozdzielenie zmienności 35% BTC na bezpieczny kredyt 8% Vol i lewarowane equity 72% Vol",
+  "Wykorzystanie reguły Return of Capital (zwrotu kapitału) z przepisów podatkowych do zaoferowania ekwiwalentu zysku powyżej 30% dla inwestorów instytucjonalnych",
+  "Prezentacja Strategy jako 56. największego banku centralnego świata z celem wejścia do Top 10 przy cenie BTC na poziomie 1 mln USD"
+ ],
+ "kluczowe_punkty": [
+  "Historyczna analogia do powstania Banku Anglii w 1694 roku pokazuje, że zinstytucjonalizowany kredyt oparty na twardym aktywie rezerwowym dominuje globalne finanse.",
+  "Poziom 200-tygodniowej średniej kroczącej (200W SMA) jest traktowany jako bilansowa wartość księgowa Bitcoina; notowania zaledwie 0,3% powyżej tej średniej oznaczały skrajne niedowartościowanie.",
+  "Sześć filarów napędza adopcję instytucjonalną BTC: usługi bankowe, pożyczki zabezpieczone, rynki 24/7, ETF-y, deflacja kosztów sztucznej inteligencji oraz monetyzacja długu publicznego.",
+  "Rewolucja AI doprowadzi do dewaluacji pracy umysłowej i marż w branżach opartych na wiedzy, co wymusi koncentrację bogactwa w ściśle ograniczonym zasobie – Bitcoinie.",
+  "Cyfrowy Kredyt (STRC) oferuje 12% dywidendy wypłacanej codziennie z buforem rezerw pokrywającym zobowiązania przez 44 lata.",
+  "Dzięki klasyfikacji wypłat jako 'zwrot kapitału' inwestorzy mogą odroczyć podatki na dekadę, co podnosi realną rentowność instrumentu do ponad 25–31% w porównaniu do klasycznych obligacji.",
+  "Próg rentowności (Breakeven ARR) dla wypłaty dywidend ze sprzedaży kredytu wynosi zaledwie 2,4% średniorocznego wzrostu kursu Bitcoina w ujęciu 4-letnim.",
+  "Struktura bilansowa Strategy działa jak transformator zmienności: absorbuje 35% zmienności BTC, oddając 8% inwestorom dłużnym i 72% graczom akcyjnym/opcyjnym.",
+  "Strategy z rezerwami przekraczającymi 850 tysięcy BTC plasuje się jako 56. bank centralny na świecie pod względem aktywów rezerwowych.",
+  "Strategia korporacyjna zakłada wykupienie całej nowo emitowanej podaży 900 tys. BTC do roku 2140 poprzez nieustanną emisję cyfrowego długu i akcji."
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Kompas",
+   "co_wyjasnia": "Wystąpienie Saylora stanowi kluczowy materiał z konferencji ITC 2026, dokumentujący długoterminową strategię instytucjonalnej akumulacji Bitcoina i rolę rezerw skarbowych.",
+   "sugestia": "Dodać syntetyczną notatkę z prezentacji Saylora podsumowującą matematykę 200W SMA, koncepcję Digital Credit (STRC) oraz próg rentowności 2,4% ARR.",
+   "gdzie": "Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026",
+   "laczy_z": "Wnioski z ITC 2026",
+   "forma": "rozbudowa istniejącej karty"
+  },
+  {
+   "sekcja": "Ryzyko",
+   "co_wyjasnia": "Saylor definiuje 200W SMA jako fundamentalną wartość księgową (book value) Bitcoina oraz analizuje dystans ceny do tej średniej jako wskaźnik dyskonta/premii w cyklu.",
+   "sugestia": "Wprowadzić wskaźnik 'Premia / Dyskonto do 200W SMA' z informacją o percentylu historycznym (np. 'cena 0,3% powyżej średniej = tańsza niż w 91% historii').",
+   "gdzie": "Analiza → Ryzyko → Ryzyko → Ryzyko w czasie: Historia ryzyka i średnie",
+   "laczy_z": "Historia ryzyka i średnie",
+   "forma": "nowa seria na istniejącym wykresie"
+  },
+  {
+   "sekcja": "On-chain",
+   "co_wyjasnia": "Prezentacja przedstawia dominację podmiotów instytucjonalnych i korporacji (Strategy, ETF-y, rządy) w strukturze posiadaczy monet.",
+   "sugestia": "Dodać wykres śledzący stan skarbca Strategy (MicroStrategy BTC Holdings) na tle napływów do ETF-ów spot.",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Przepływy ETF",
+   "laczy_z": "Przepływy ETF",
+   "forma": "rozbudowa istniejącej karty"
+  },
+  {
+   "sekcja": "Cykle",
+   "co_wyjasnia": "Analiza 4-letnich kroczących stóp zwrotu (rolling 4-year ARR) Bitcoina w porównaniu do wymaganego progu rentowności 2,4% oraz wskaźników S&P 500 i M2.",
+   "sugestia": "Dodać widok 4-letniego kroczącego ARR Bitcoina z linią odcięcia 2,4% ARR, demonstrujący brak strat w jakimkolwiek 4-letnim oknie inwestycyjnym.",
+   "gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC: Porównywarka cykli BTC",
+   "laczy_z": "Porównywarka cykli BTC",
+   "forma": "przełącznik/opcja w karcie"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Kalkulator horyzontu inwestycyjnego bazujący na matrycy Saylora: dobór instrumentu (gotówka / rynek pieniężny dla <4 msc, cyfrowy kredyt dla 4 msc-4 lat, BTC spot / equity dla >4 lat).",
+   "dane_darmowe": "formuła logiczna wbudowana w aplikację na podstawie zdefiniowanych progów",
+   "priorytet": "sredni",
+   "gdzie": "Analiza → Kompas → Teraz → Szczegóły: Szybki kalkulator",
+   "laczy_z": "Szybki kalkulator",
+   "forma": "rozbudowa istniejącej karty"
+  },
+  {
+   "pomysl": "Wskaźnik 'Dystans do 200W SMA' wyrażony w procentach z sygnalizacją strefy ekstremalnej okazji (premia < 5%).",
+   "dane_darmowe": "darmowe dane historyczne BTC/USD z giełd (Binance, Kraken)",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Kompas → Dno i szczyt: Obserwacja dna i szczytu",
+   "laczy_z": "Obserwacja dna i szczytu",
+   "forma": "nowa seria na istniejącym wykresie"
+  },
+  {
+   "pomysl": "Porównanie zmienności 30-dniowej Bitcoina z akcjami MSTR i tradycyjnymi aktywami (model transformatora zmienności).",
+   "dane_darmowe": "Yahoo Finance API dla MSTR, SPY, GLD",
+   "priorytet": "niski",
+   "gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Siła względem złota i akcji",
+   "laczy_z": "Siła względem złota i akcji",
+   "forma": "nowa seria na istniejącym wykresie"
+  }
+ ],
+ "potrzebne_dane": [
+  {
+   "dane": "Stan posiadania BTC przez MicroStrategy / Strategy w czasie (kwartalne i miesięczne zakupy)",
+   "po_co": "Wizualizacja tempa absorpcji nowo wydobywanych monet przez największego gracza korporacyjnego na świecie.",
+   "zrodlo_darmowe": "Raporty 8-K SEC / oficjalne komunikaty Strategy / strona saylortracker.com",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Przepływy ETF"
+  },
+  {
+   "dane": "Krocząca 200-tygodniowa średnia krocząca (200W SMA) i historyczny spread ceny względem niej",
+   "po_co": "Precyzyjne wyznaczanie twardego dna cyklu Bitcoina w oparciu o wskaźnik book value.",
+   "zrodlo_darmowe": "Obliczenia własne na bazie dziennych/tygodniowych świec BTC",
+   "gdzie": "Analiza → Ryzyko → Ryzyko → Ryzyko w czasie: Historia ryzyka i średnie"
+  }
+ ],
+ "transkrypcja": "[00:00] Thank you, James. It is an honor to have our next speaker here. As the founder and chairman of strategy, he has arguably orange-pilled more people than anyone else in the world. We are incredibly grateful to have him.\n[00:30] Please give a warm welcome to Michael Saylor.\n[01:08] Thank you. Thanks for inviting me. Thanks for having the conference in Miami.\n[01:17] I'm a big fan of finance conference or crypto conferences that take place in Miami or Miami Beach in the winter. Hopefully, you are too.\n[01:31] So, I'll try to make this fine and I get through a few of my slides here in a hurry so that, uh, I and Ben can have a good conversation here on stage.\n[01:52] In 1694, there was a joint-stock corporation that was founded, uh, in order to buy gold.\n[02:07] And the idea was buy a bunch of gold because gold was capital and create credit on it.\n[02:18] And that company is called the Bank of England.\n[02:24] And because the Bank of England formed and they created, uh, credit money on top of metallic money, uh, England won the Napoleonic wars, a bunch of wars in the 19th century.\n[02:51] And they won World War I, arguably because it was able to create credit and fight the war on credit.\n[03:03] The ability to finance the war by borrowing is a big deal.\n[03:13] Um, and of course, it was the foundation of empire and for about 250 years, the entire Western world ran on gold-backed credit.\n[03:36] Well, Bitcoin's digital gold.\n[03:42] And, uh, it occurred to us that if you can actually run an entire civilization on credit built on gold, why don't we create a central bank and build credit on digital gold?\n[04:09] So, what our company is doing is emerging as the central bank of the crypto economy.\n[04:19] And, uh, that's the most exciting thing.\n[04:23] The big idea I want you to take away here is is that, um, everybody in the crypto economy always rails about the central bankers and they complain about banks and they create this and they do that.\n[04:55] You know, the world doesn't change because you complain about it and the world doesn't change because you wish it would change for you.\n[05:07] And my criticism of the libertarians and I read it all.\n[05:13] I've read everything Murray Rothbard's written in the libertarian manifesto.\n[05:22] It's like it always starts with this is what's wrong with the government.\n[05:28] This is what's wrong with banking.\n[05:31] This is what's wrong with the currency.\n[05:35] And why doesn't anybody listen to us and how come we lose every election?\n[05:41] But we just think it ought to be different, but it never is.\n[05:46] And, uh, I I remember Hayek's words, you know, he says, uh, we'll never get money out of the control of the of the government unless we do it in a sly, roundabout way.\n[06:06] A lot of times people want to do it through a frontal assault like if we just run into the wall, it's going to work and I just don't think, you know, it turns out that the governments and the banks and everybody in the world when you complain about what they're doing to you, they don't get it.\n[06:33] So a better idea is if central banking is the problem, why don't you create your own central bank as the solution?\n[06:44] And that is the big one here.\n[06:48] So, how do you create, uh, the central bank of the crypto economy?\n[06:55] You start with capital.\n[06:58] So what is digital capital?\n[07:01] Well, digital capital is Bitcoin.\n[07:05] Bitcoin's about 67% of all the market cap of the crypto commodities right now.\n[07:18] Uh, but clearly it's the liquidity winner, the monetary winner.\n[07:23] Uh, we look at the 200 week simple moving average.\n[07:28] And that that feels to me like the book value in the bank of Bitcoin.\n[07:37] And if you're wondering what's the intrinsic value, how much money has been invested in Bitcoin, a good, um, not perfect cuz no one's got a perfect number.\n[08:00] But a good approximation is the, uh, the 200-week moving average.\n[08:08] And you can see, uh, we track whether Bitcoin is at a premium or a discount to that.\n[08:18] And when the market's overheated, it's normally at a big premium, and when the market is at the end of a crypto winner, it's slight discount.\n[08:34] Today, we're at a discount, right?\n[08:38] And it turns out that why is that significant?\n[08:44] Well, if you're buying it at a discount, you know, everybody else that owns it paid more and there's a certain tendency of people that buy something that do not want to sell it at a loss, whereas when the something when it's trading at 100 200% premium, people think that maybe they can go ahead and take profits.\n[09:21] So we feel like we're poised, well positioned for the next bull run.\n[09:29] Uh, if you go to our website, we actually track this.\n[09:34] We actually track the number of days or the percentage of days that Bitcoin was above that premium.\n[09:44] I think right now, I don't know, it's like 96%, 97% of all the time in the history of the network, it's traded at a higher premium than it is right now.\n[10:10] Um, what's going to drive, uh, digital capital?\n[10:14] What why is Bitcoin going to go from a, you know, 60,000 something to 100 to 200 to a million to 2 million to 10 million?\n[10:33] Okay. Well, fundamentals.\n[10:37] The number one way to get the price of something to go up is bank adoption.\n[10:46] So, if the bank will loan you money to buy a house in Miami Beach, the price of houses in Miami go up.\n[10:55] If the bank will loan you money to buy a car, to buy a piece of art, to buy a sports team, to buy a share in a stock, the price goes up.\n[11:13] Uh, if you have to pay for it in cash, the prices is always going to be less.\n[11:21] So, for most of the history of Bitcoin, the entire asset class, it's like $1 trillion of unbanked assets.\n[11:38] You can't borrow against it.\n[11:41] If you can't borrow against it in the normal banking system, you got to sell it.\n[11:51] Or you got to you either got to sell the call options in order to generate income or you got to sell the underlying.\n[12:00] It's very difficult.\n[12:03] Everybody, you know, if you give someone a trillion dollars of windfall gains, but you but they can't get liquidity, the only way to do it is to sell it.\n[12:20] So, so as as banks adopt this, this is a big deal.\n[12:30] Uh, before I bid, um, nobody could borrow against Bitcoin in the US at all.\n[12:44] After I bit, there's 60 billion, $50 billion of Bitcoin that you can finance.\n[12:56] It's been about 12 months, uh, at this point in time, they're probably, uh, six to 12 banks that'll give you a decent loan against I bit.\n[13:13] So you got like 50 billion out of, you know, more than a trillion or 1 and 1/2 trillion that's financable.\n[13:21] As we go forward, next year, the year thereafter, you'll start to be able to borrow money from a city or a Wells Fargo or a Charles Schwab against the underlying Bitcoin.\n[13:46] Uh, that's a big deal.\n[13:49] Uh, digital credit, like STRC, is another big deal, right?\n[13:58] Uh, we've sold, you know, I think there's 15 billion of digital credit outstanding.\n[14:07] We intend to sell 15 billion a year, then we're going to sell 100 billion, then we're going to sell a trillion.\n[14:15] And when we sell that, we buy the Bitcoin, we drive up the price of Bitcoin.\n[14:21] So, we're actually creating credit.\n[14:26] Creating credit just like creating credit money on gold drives up the price of gold.\n[14:36] When people stop creating credit money on gold, it's bearish for gold.\n[14:48] Right?\n[14:49] When people when people use something, uh, as an asset to create credit against, tokenization and the trend toward tokenization is bullish.\n[15:15] Capital flows come and go, but certainly, um, there was no ETF, there was no I bit 24 months ago.\n[15:37] Uh, the derivatives market for I bit was crippled 12 months ago.\n[15:46] Uh, and so we're only getting functioning and conforming markets for a lot of these assets just now.\n[16:03] The AI disruption is a near-term headwind.\n[16:11] Uh, you know, like this week, you saw people wanted to buy 80 or 100 billion dollars worth of anthropic.\n[16:21] They relocated 300 billion or 400 billion dollars in accounts.\n[16:29] Why wouldn't you?\n[16:32] If you're going to get a 10 or 20% bump, it's like, I just want to get the 20% or 15% bump on the IPO.\n[16:42] I will take a 1, 2, 3% loss on all my other positions.\n[16:53] When everybody in the world does the same thing at the same time, the two or 3% loss becomes a five to 10% loss because all the traders trade against it.\n[17:09] And, you know, trillion dollar IPOs have never happened this to the world, but we got a SpaceX one this year and we got an anthropic one and, you know, we should hope that Open AI doesn't do one this quarter.\n[17:28] We've had enough beatings.\n[17:34] But look, long-term, long-term it'll be a tailwind because most anything that's not, uh, a hyper-scalar is getting hammered by this.\n[17:58] And if you're holding other types of equity, you know, that's a very scary place to be.\n[18:07] And then if you're investing in the winner, it's pretty scary to try to pick the winner.\n[18:16] Also, and as you have all that wealth created, it's got to find somewhere.\n[18:27] And so why not just roll into digital capital.\n[18:34] Then finally, the final fundamental driver long-term is going to be fiat debasement or fiscal debasement.\n[18:49] Uh, at some point, either the Fed has got to buy this debt and expand their balance sheet with QE or they got to do with a swap or they have to do with something or they got to lower the interest.\n[19:16] And if they won't do it, the Treasury is going to have to do it.\n[19:23] Somewhere between the Treasury and the Fed, someone's going to do it because the US government cannot afford to pay these rates.\n[19:35] The free market can't pay the rates.\n[19:40] The real estate industry can't pay these rates.\n[19:46] And, uh, so we're at this tipping point where the economy of the world is stalling out until unless someone flinches.\n[20:07] And I don't know who will do it, but I'm sure it'll happen.\n[20:13] Um, the regulatory environment's good.\n[20:17] Treasury, the SEC and the CFTC are all pro digital assets.\n[20:25] You couldn't have better supporters.\n[20:29] Look, Warch, Bessent, Atkins, Sellick, they're all very progressive and the regulations coming out of out of the regulators are actually better than the laws you would get from Congress.\n[20:56] Um, I tell you about banking adoption, we track it.\n[21:05] Uh, it's really looking very good over the past three years.\n[21:11] We just see a lot of momentum here.\n[21:15] Look, 24 months ago, you get fired if you try to handle Bitcoin anywhere.\n[21:22] I actually went and talked to the CEOs of these companies.\n[21:28] I talked to Brian Moynihan.\n[21:32] I said, look, Bank of America won't do business with any of us, uh, and you have to change that policy.\n[21:49] And if you don't, the entire bank will be locked out of the entire market and they all flip, but don't happen about the last 12 months.\n[22:04] Uh, it's a good thing.\n[22:09] You know, we do have this we do have the endorsement of every major decision maker in government.\n[22:20] They all acknowledge Bitcoin as a legitimate store of value as a commodity.\n[22:31] That's a zero-to-one moment.\n[22:35] Look, it it's either something or it's nothing.\n[22:42] If it's tulip bulbs and it's nothing, it's going to zero.\n[22:47] But if it's something and it gets a 1% allocation, it's going to a million.\n[22:56] And that's what I've said before, it's either going to zero, it's going to a million, but at the at the point that it's legitimized, then we're winning because we got to this point without being legitimized.\n[23:33] You know, people talk about AI, I'll just make the point, intelligence has gotten 300 times cheaper in three years.\n[23:51] Intelligence is going to get infinitely cheap.\n[23:55] Every single business idea that's based upon being smart or working hard is at risk.\n[24:06] They're all going to get demonetized, degraded, uh, disrupted one way or the other.\n[24:19] Uh, what is not getting cheaper?\n[24:25] You know, what is not getting more more abundant?\n[24:30] It's Bitcoin.\n[24:32] There's 21 million.\n[24:36] Someone's going to get insanely rich selling a billion robots, but they're going to want three acres in Palm Beach.\n[24:49] And go check the cost of land in Miami Beach or Palm Beach.\n[24:58] It's better You can't make any more beachfront property.\n[25:05] They're going to want scarce desirable assets.\n[25:10] They're going to they're going to want Bitcoin.\n[25:14] What is Bitcoin?\n[25:16] Bitcoin is like programmable mobile capital that a person can use.\n[25:31] There's 8 billion of them that a company can use.\n[25:38] There's 400 million of them, and then an agent can use.\n[25:44] And there's going to be 25 billion agents.\n[25:49] We're all going to have three of them or 30 of them, and they're all going to be working, you know, 10 million times an hour while we're sleeping, and, uh, they're going to want something digital.\n[26:45] So, I talked about digital capital.\n[26:50] If I had a digital capital asset, Bitcoin, it's been going up 30% a year this decade.\n[27:03] It's been going up faster before.\n[27:10] It's, uh, it's, uh, double the performance of the S&P or equity capital.\n[27:23] It's triple the performance of gold.\n[27:27] It's about 6x or 5x the performance of real estate.\n[27:35] If I have a capital asset appreciating it, 10% a year, I can sell credit that pace five.\n[27:45] If I have a cap it's called like, well, how about, uh, real estate goes up 6% a year, I pay you four.\n[28:01] It's a mortgage-backed security, or it's a mortgage or five.\n[28:07] So if I have something going up 30% a year, I can pay you 10, 12, right?\n[28:22] The idea of digital credit is and what if I take a public company and I sell a preferred stock that trades on Nasdaq, and then I adjust make it adjustable dividend.\n[29:08] So I'll pay you a dividend, right now it's 12%.\n[29:16] We pay it daily, so we're streaming money every day.\n[29:25] Uh, then, uh, if you if you pay the dividend by monetizing an unrealized capital gain, then it becomes a return of capital.\n[29:52] And the beauty of that is it means that every individual and every company that pays taxes can defer the taxes, uh, for about eight to 10 years until you've returned until you've received the full value of the security as a dividend.\n[30:33] So, if you do all all that, and then you attach an actively managed shelf registration where you issue it above 100, and then you attach a buyback where you buy it back below 100, I put together a bunch of, uh, ideas.\n[31:22] There's 1922 tax law with the 33 SEC act, with the 40 act, with you know, all of these laws are about a 100 years old, but nobody ever thought to create, uh, a preferred stock targeting $100 back by a commodity asset.\n[32:00] Because the best performing commodity asset before Bitcoin was gold.\n[32:11] And gold's like 9, 10%, but it's like sketchy and and nobody wanted to create If I created this instrument on gold, it would pay 5% and 5% is not interesting to anybody.\n[32:48] It only gets interesting to embrace a new credit idea or a new idea when you get above about nine or 10%.\n[33:02] And at 9 or 10%, people will take risk.\n[33:09] So, uh, the greatest commodity in the world until Bitcoin was gold.\n[33:28] And then Bitcoin became a better commodity.\n[33:38] It was more scarce, it was more useful, right?\n[33:47] It's global, it's digital, there's zero inflation.\n[34:03] Zero inflation gives an economic half-life of infinity.\n[34:14] Gold is about 1 to 2% inflation.\n[34:24] 2% inflation is an economic half-life of 36 years.\n[34:36] Good.\n[34:38] But there's a difference between living 36 years and living for infinity.\n[34:46] I mean, I mean, people try to gaslight you and saying 2% inflation, not that much.\n[34:55] It's the difference between living forever and living for, whatever, 70 years.\n[35:05] It's it's quite a bit.\n[35:08] It's economic immortality.\n[35:12] So, just Bitcoin's better and, uh, so we looked at that and we said, how do we create the ideal product?\n[35:55] Equity investors want high returns and tax efficiency.\n[36:03] Credit investors want low volatility and principal protection.\n[36:10] If you could put the the two together and give double digit returns, defer the tax on it, and strip away the downside risk and strip away the wall, you'd have something very interesting.\n[36:34] So that's what STRC is.\n[36:42] It's like target 100 bucks and then, uh, pay 12%, make it tax deferred, and then, uh, you know, for every $10 of capital, we might sell $2 of this.\n[37:16] So you 5x, think of a loan to value 20%, you 5x overcollateralize it or 10x overcollateralize it.\n[37:37] And, uh, and if you do that, then you create something special.\n[37:48] What we learned about digital credit is like an alloy.\n[37:59] If you want good steel, you take iron, you put it together with chromium, you throw a dash of carbon, and you get something very strong and useful and non-corrosive.\n[38:23] Uh, it took a while for the civilization to figure that out, right?\n[38:32] But then we went very fast afterwards.\n[38:38] Digital credit is an alloy of Bitcoin and dollars.\n[38:48] You know, when we first started, we thought we could make it 98% Bitcoin, 2% dollars and then we realized the credit investors actually like the dollars and it's a lot easier to sell something that pays a lower dividend with more dollars than something that pays a higher dividend with just Bitcoin.\n[39:27] Uh, the digital credit market didn't exist in January of 2025.\n[39:39] Uh, we launched it right now, it's grown to about $15 billion over 18 months.\n[40:03] We're in the sophomore year.\n[40:06] You can see these are all IPOs by digital credit offers.\n[40:18] Um, all basically credit on top of a digital commodity.\n[40:35] And most of it on Bitcoin, but some people are doing it.\n[40:42] Tom Lee's done it on Ethereum.\n[40:46] The Chad guys are doing it on Solana.\n[40:51] So it's like it's it's an idea that you can you can, uh, imitate.\n[41:10] Okay, so what's the big deal?\n[41:14] Here's the simple idea.\n[41:17] We're going to create the world's best credit.\n[41:22] Okay.\n[41:24] Okay.\n[41:27] So, let's say you actually make money and you live in San Francisco or New York City.\n[41:39] When you're in the highest tax bracket, STRD is like a bank account in New York City that pays you 31%.\n[42:15] Walk down the street, what do people want?\n[42:20] I want a bank account that pays me 10% that I don't get taxed on.\n[42:30] Okay?\n[42:32] It's the simplest idea imaginable.\n[42:37] You know, STRC is like a bank account in San Francisco that pays you 25%.\n[42:47] Why wouldn't you want that?\n[42:52] Right?\n[42:54] So how are we doing that?\n[42:58] Well, we're actually stripping the first 30 to 40% of the performance of Bitcoin and paying it as a dividend.\n[43:18] And then the US government is giving you the benefit because of a return of capital treatment.\n[43:30] So you don't have to pay New York City tax, New York State tax, federal tax, the holding tax.\n[43:52] And those are four pretty powerful taxes.\n[44:03] By the way, the other one is if you take this, you get the return of capital for a decade and you give it to your daughter, and then she gets to step up in basis and she gets another decade without paying the tax on it.\n[44:31] So it's very interesting.\n[44:36] You can see, uh, the conventional credit instruments are in the green and digital credit is just better.\n[45:15] How do we do it?\n[45:19] We do it with a combination of cash.\n[45:26] We Bitcoin, the ability to sell the Bitcoin, the ability to buy back the credit, the ability to issue the equity, the ability to buy back the equity.\n[45:49] We're we're basically running a public company that can buy and sell dollars, Bitcoin, equity, credit, whatever on any given day.\n[46:27] I talked about dollar strength.\n[46:34] Uh, this credit buckled.\n[46:39] It went it traded down to the mid 70s in June.\n[46:46] What we discovered is when the US dollar strength falls below 10%, it tends to buckle.\n[47:04] Uh, and so you kind of want to create good credit at 25%, 20 to 30% USD strength above 30%, uh, probably, uh, you're pretty good.\n[47:33] At 100%, it's like, okay, well, I'm 100% back to buy the dollar.\n[47:45] There is no risk, right?\n[47:48] You wouldn't really want to create that because there's not a lot of yield to the issuer, right?\n[47:58] If you do that, but you can see here that we learned a lot.\n[48:19] And what we learned is you just want to mix, uh, a commodity Bitcoin with a currency in the right blend.\n[48:38] Uh, a lot of people, I mean, they like to tweet about our company.\n[48:47] I mean, I think, uh, our demise or liquidation has been predicted like every day forever.\n[48:58] Uh, here are the facts.\n[49:03] We don't have any, we don't have any margin debt.\n[49:10] We we don't have a liquidation point.\n[49:16] Bitcoin could go to $8 tomorrow.\n[49:21] We wouldn't get liquidated.\n[49:25] Um, if Bitcoin appreciates at 10% a year or more, our hurdle is that, then all the equity holders get a positive spread on the cost of carry.\n[49:55] It's a no-brainer, first order, screaming home run.\n[50:00] If Bitcoin trades at 2% a year, if it goes up 2% a year for the rest of the century or for the next 100 years, we can pay the dividends forever.\n[51:06] So our break-even is two and a half two point 4%.\n[51:14] It's very, very low.\n[51:17] If Bitcoin appreciates between two and 10%, we'll probably still make a lot of money because we can arbitrage all of the inefficiencies, and we can sell the volatility, and we've got the float, and we there's a lot of things we can do.\n[51:49] But clearly, when Bitcoin is above 10%, we're definitely winning.\n[52:00] Uh, if Bitcoin goes up 0% a year, we have to figure out something else to do in about 40 years.\n[52:16] But we have like 40 years or 50 years to figure it out.\n[52:26] If Bitcoin falls 16% a year, every year forever, then in about a decade, we have to refinance.\n[52:43] But you can see it's it's constructed to be pretty antifragile.\n[52:56] Uh, and the irony is people think somehow what we're doing is a lot riskier or harder than it is.\n[53:11] It's, uh, most of it's equity financed, and so not that difficult.\n[53:23] Putting these in perspective, you can see all hurdle rates, the S&P index is up 13.5% in every four-year period on average over the past 20 years or something.\n[54:02] And, uh, Bitcoin is up 95% in those four-year periods.\n[54:14] Uh, the US money supply expands at 6%.\n[54:21] So, if Bitcoin performs like the S&P, then our business is doing extremely well.\n[54:33] We make a a lot of money.\n[54:40] We publish our credit model and what you can see, you know, the capital structure is a little bit complicated, but we have six bonds that are all fairly low risk.\n[55:04] Almost the theoretical risk for us is nearly zero because it's mostly backed by cash.\n[55:20] The senior credit instrument we have called STRF has about a 7 basis point credit risk, it's de minimis.\n[55:36] Uh, stretch, which is the flagship, is 67 basis points of credit risk.\n[55:46] It it can vary between 40 and 80 depending on the voll and the price of Bitcoin.\n[55:58] But, you know, anything less than 150 basis points of credit risk is investment grade.\n[56:11] So what we're doing is we're creating investment grade credit, but the market doesn't recognize Bitcoin yet as a legitimate asset or an investment grade asset.\n[56:32] So it tends to discount all this.\n[56:39] That's what creates the opportunity.\n[56:46] Uh, we publish our pricing model, too, and you can see, you know, the, uh, premium over what the fair spread would be, it ranges from anywhere from 500 to 1,000 basis points on this credit.\n[57:28] But if I was a trader, I think the no-brainer is trade digital credit because you're actually you you're grabbing the senior 10% or 5% or 20% of the capital structure, and you're getting paid a fat fee, uh, fat yield, tax deferred.\n[58:24] And then the company is using its balance sheet, uh, to buffer all the risk.\n[58:45] So let's deal and deal with stretch.\n[58:50] What is stretch?\n[58:52] Stretch is like a three-month Bitcoin bill, like a T-bill, a three-month T-bill, but it's a three-month Bitcoin bill.\n[59:08] Pays 12%.\n[59:12] Uh, if your goal if you've got $10 million, you put it into this, you get 12%.\n[59:29] Within three months, you should be able to get out your money at the price you put in.\n[59:36] The company's credit representation to you is we will move heaven and earth to return it to par.\n[59:49] In a normal market, a sideways market, we can probably do that within the month.\n[59:58] It's like a one-month instrument in a meltdown market, like a March, you know, a four-sigma day like we had the other day or or a meltdown market, it might take three months.\n[60:28] So I would just say, if you don't need your principal back for four months to four years, this is a good product.\n[60:44] If you need the if you need the money back in the next two days or or 10 days or 40 days, you really want a money market, right?\n[60:59] I mean, this you're taking a little bit of risk here.\n[61:05] But, uh, STRC is the most successful preferred stock in the history of the world.\n[61:17] We traded $600 million on Wednesday.\n[61:25] We traded $1.2 billion of this in, uh, three days.\n[61:37] Uh, and it trades on average about 200 million a day right now.\n[61:45] You know what the average preferred stock trades in the market that's listed?\n[61:52] 1 million.\n[61:58] It's somewhere in the range of 100 times to 300 times better.\n[62:07] The average over-the-counter trades 100,000.\n[62:14] It's like, this is the most liquid income-bearing preferred stock in the United States right now of all 500 that you could find.\n[62:35] It doesn't matter whether it was issued by JP Morgan or the like.\n[62:42] And we've got a simple game plan, right?\n[62:48] Create a lot of liquidity, strip all the volatility, pay the yield, right?\n[63:23] That and and and we think that's that that is digital credit.\n[63:35] Short-duration digital credit.\n[63:39] Um, and, you know, when it actually buckled earlier this summer, that's what we did.\n[63:50] We raised about $8 billion of capital, we bought back billions of dollars of it, we up the dividend.\n[64:03] Why do we do that?\n[64:06] Because this is the magic product for the company.\n[64:13] We think we can sell tens of billions then hundreds of billions then trillions of dollars of an instrument that pays you 10 to 12% yield tax deferred, and we think that that makes us you know, 10 to 20% spread.\n[65:00] And so we're going to put all of the company's resources and brand and focus behind it, because it's, you know, it's two to three times better than investment grade debt.\n[66:10] And so if you create investment grade credit, which is two to three times better than everything else in the world, then presumably that's a multi-trillion dollar opportunity.\n[66:35] And what's the company worth if we do that?\n[66:39] Well, the company is worth trillions of dollars, right?\n[66:44] So it's a very simple proposition, make the credit work, the equity works, the company grows to be trillions of dollars.\n[67:01] We sell hundreds of billions of dollars of this, then trillions of dollars of this.\n[67:10] We buy trillions of dollars of Bitcoin, the price of Bitcoin goes to the moon.\n[67:16] Our our reserves go to the moon, right?\n[67:23] You don't have to participate.\n[67:26] You can buy the Bitcoin and watch us.\n[67:30] We're going to Our plan is what I say to people is like, there's only 900,000 Bitcoin left to come out between now and the year 2140.\n[67:44] Our plan is to buy it all.\n[67:48] Right?\n[67:52] We're going to buy it all, you know.\n[68:17] And like we bought 850,000 in six years.\n[68:27] So you think it's hard to buy 900,000 in a 100 years?\n[68:37] Like I'm probably understating what's about to happen here, right?\n[68:46] We raised about $75 billion of capital in the last three 36 months, right?\n[69:00] So that was the last cycle.\n[69:03] The next cycle, I think we should be able to raise more money.\n[69:10] Okay, this is held by institutions like BlackRock and Venick.\n[69:18] It's the number one holding in the preferred equity portfolios of those companies, and it's only it's the sophomore year, right?\n[69:34] Half of its held by retail.\n[69:40] Why?\n[69:43] It's a good product for a retiree.\n[69:48] They have to pay taxes.\n[69:50] You know who doesn't have to pay taxes?\n[69:53] Insurance companies, banks, endowments, trust.\n[70:04] You know, a lot of companies don't have to pay taxes.\n[70:12] The people have to pay taxes are probably you, people in the room here.\n[70:22] And then, uh, you know, high net worth individuals, their individuals, they pay taxes and then corporations, public and private corporations pay taxes.\n[70:42] But a lot of institutional investors, either they're much more robotic, they just wait for the credit rating agent to tell them what to do, or they don't have to pay tax or they have mandates.\n[71:22] But otherwise, I mean, you can buy this on any brokerage in the world.\n[71:32] We actually got Robinhood to list this.\n[71:36] We were the first preferred stocks listed on Robinhood.\n[71:42] They'd never had any demand for preferred stocks before, but this is of course the most successful retail preferred ever.\n[72:08] We also see as a building block, uh, for the defy economy.\n[72:23] It's like you want to plug something into defy and loop it five times.\n[72:32] Do you want to do you want to loop something that pays 4% or something that pays 8% or something that pays 12%?\n[72:42] I mean, the ideal thing is something that pays 10 to 12% that's stable to the dollar, and then you're like borrow the money at 5%, loop it at 10%, do it five times, create a 25 or 30% yielding digital income product.\n[73:40] Uh, as I said, we're the first security that pays every calendar day.\n[73:58] So, 365 dividend events a year.\n[74:05] Why do we do it?\n[74:08] To synchronize with a tokenizing economy and to create streaming, uh, credit and and also to strip the valve off of the instrument.\n[74:36] And that takes me to the equity, right?\n[74:42] So, what is the company?\n[74:45] We, you know, the Bank of Bitcoin, the Bank of England, people are like, you're going to be a bank?\n[74:52] I am, but not not a bank like I'm not a bank issuing credit card loans or mortgage loans.\n[75:06] That's hard work.\n[75:10] We're more like the Bank of England or the Federal Reserve.\n[75:16] We intend to actually be the central bank.\n[75:22] We're just going to create the money out of thin air.\n[75:32] Why wouldn't you want to print money out of thin air?\n[75:40] Right?\n[75:41] Everybody complains someone else is doing it.\n[75:46] Well, the truth is they're just doing it because a bunch of guys got together in 1694 and decided to do it.\n[75:59] Well, we decided we're going to do it.\n[76:04] So we have a lot of capital.\n[76:12] It's a shitty year and we've raised $22 billion in a crappy week.\n[76:24] We we had two $300 million a week and a good week half a billion and a great week a billion or two billion, right?\n[76:36] So we're actually just sitting and, uh, building more capital.\n[76:52] We'll continue to grow our Bitcoin position.\n[76:59] Um, right now we own 4% of all the Bitcoin in the world.\n[77:31] You know, how do you make money?\n[77:34] Well, the first order is we own a lot of Bitcoin and if it goes up, you're good.\n[77:41] The second order is we have 1.4x amplification.\n[77:50] So you get the built-in amplification of the the leverage that comes from the credit.\n[80:01] And the third is as the Bitcoin starts to rally, we print more digital credit, you know, and we could create a billion dollars of credit in a day, right?\n[80:31] So when that when the thing starts to work, you have a massive amplification and the thing becomes a money printer.\n[80:43] That's in a bull market.\n[80:45] In a bear market, we can, uh, we can arbitrage everything against everything.\n[81:04] We can buy any security at a discount.\n[81:11] We can swap a security at a premium or a commodity at a premium to a security at a discount.\n[81:22] And we've got like 12 different pair trades.\n[81:27] We can go long or short any of them.\n[81:31] So, if the market is irrational, we, uh, we just get to trade against that and capture the volatility.\n[82:13] We're the largest holder in the world right now.\n[82:17] I don't think anyone will catch us.\n[82:20] Like if you had $250 billion and you thought said, oh, I love this idea, I'm going to compete with you.\n[82:31] I'm good, but I don't think you'll beat us because if you try to buy $250 billion of Bitcoin right now, we would probably raise 100 to $200 billion of capital while you're doing it and make a trillion on the back end.\n[83:05] So it's very difficult for someone to compete with us, and that's just fine.\n[83:15] I said we want to be the central bank.\n[83:20] Right now, they're the 56th largest central bank in the world, wedged in between Ukraine and Slovakia.\n[83:33] But I look forward to getting into the 20s and 30s.\n[84:16] It won't be that hard.\n[84:20] I mean, a Bitcoin 150,000, like we're crawling, you know, we'll we'll probably bypass Greece and Australia.\n[84:39] And, uh, you know, give us four to eight years.\n[84:48] I mean, a Bitcoin a million, you know, we're we're crawling, you know, we're crawling into the top 10.\n[85:40] And Bitcoin a million, uh, it's not complicated.\n[85:46] It's, uh, it's a very simple thing.\n[86:31] This is the capital chart, right?\n[86:37] It's like, what is this chart telling you?\n[86:41] It's telling you that the cost of capital is 14%.\n[86:48] You're an idiot to invest your money in bonds.\n[86:58] The only people that buy bonds are banks that are required to buy bonds.\n[87:14] Money markets give you three.\n[87:18] Real estate is sleepy.\n[87:23] It'll give you seven.\n[87:25] There's not a lot of juice there unless you can leverage it up five to one with government loans or something.\n[87:38] Gold is dead money because it's not better than the S&P.\n[87:47] Uh, mag 7 or tech stocks, they can look good.\n[87:54] They looked really good at the beginning of the week, not so good later in the week.\n[88:03] Bitcoin is beating that, and then all we're doing is just levering the Bitcoin with intelligent credit.\n[89:14] For those of you who are engineers, we feed in 35 wall and we split it and we we pull out eight wall in the credit.\n[89:28] So we're giving credit and there's a certain set of people that want low wall and they'll accept low energy.\n[89:39] They'll take 11% or 12 or 10.\n[89:47] There's another group of people that want high wall, the derivatives traders, the guys selling call options, the equity investors.\n[89:58] So equity investors want to outperform Bitcoin in up markets and down markets.\n[90:13] The wall traders, you know, we're like number one or number two most volatile stock in the S&P.\n[90:26] You get paid a fortune if you're selling 20 delta covered calls.\n[90:37] You know, you can just, uh, you know, generate cash.\n[90:47] So we've got a product for everybody.\n[90:51] If you want to go short, you want to go long, you want to sell the wall, you want to trade the wall, you want to take an equity bet or you just want a comfortable ride.\n[91:13] Uh, but it's not complicated.\n[91:17] It's it's so insanely simple that no one understands it.\n[91:23] It's like everybody wants to overcomplicate this thing.\n[91:29] It's like I take the bottom the the 20% senior part of the capital structure, so I'm overcollateralizing the credit five to one and I'm giving you one third of the performance I expect.\n[92:12] And then the rest of the volatility and the rest of the performance goes to the equity.\n[92:33] This is why we're the most tokenized company in the world, right?\n[92:43] Which is a lot of people didn't realize it, but stretch and MSTR are both extremely tokenized.\n[92:52] Why?\n[92:54] They're all cross-correlated, you know, against BTC trading 24/7/365.\n[93:26] The risk is changing, the, you know, the performance is changing.\n[93:36] And so what you're going to want to tokenize is, uh, things like digital credit, digital equity that are correlated to digital capital.\n[94:32] How do shareholders make money?\n[94:41] It's like, like well the company is a is a bank, but we're not a bank that buys credit, we're a bank that sells credit.\n[94:56] So as we sell the credit, we're capturing, uh, a Bitcoin per share spread.\n[95:11] The more credit we sell, the more lucrative, the lower the cost.\n[95:19] Clearly, if I could sell the credit at 5% instead of 10%, that's better.\n[95:29] If I sell it at 20% dividend, that's worse.\n[95:36] So the cost of the credit makes a difference.\n[95:40] The amount of credit we sell makes a difference.\n[95:46] And then over time, as the equity capital markets appreciate the business model, then they put a bigger multiple on a forward multiple on it.\n[96:20] So think about Lloyds of London and the second year when they invented insurance.\n[96:39] Right?\n[96:40] If you understand insurance, it's like I got $100 billion of capital, I take on a bunch $100 billion of risk, I capture premiums and I put a multiple on it and that's good business.\n[97:17] If you're, uh, or you might just create annuities.\n[97:29] That's what an insurance company does, they just sell annuities and they're not great annuities in my opinion, but it's a that's a trillion dollar business as well.\n[97:54] As insurance and banks became better understood, the multiples expanded.\n[98:10] The price to book of a good insurance company or a good bank goes to two, three, four, five.\n[98:23] The MNAV of our company is just the price to book.\n[98:29] So in the embryonic errors, when people aren't sure about the business model and and they're all very uncertain, the price to book heads toward one and then when equity capital markets start to understand the business model, then the price to book starts to, uh, accelerate.\n[99:18] And so you every single quarter that we do this and every year we do this, the capital markets get more comfortable, and the credit markets get more comfortable, the multiples will expand.\n[99:53] Um, we think of ourselves as having an instrument for every time horizon.\n[100:03] And if you if you don't need the money for four years or longer and you want to make max profit and you believe in digital credit, you buy the equity.\n[101:13] If you're buying the equity, you're buying the central bank of the crypto economy, you got to believe that this is a cool, that digital credit is cool, but you're you're going to outperform Bitcoin and you're going to be buying this emerging, uh, monster finance company.\n[101:31] But you're going to get on a rollercoaster of 80 vol and you're going to have stomach wrenching moments.\n[101:37] And if you needed the money in the next four years or a forecast, I can't give it to you.\n[101:45] I would I would discourage anybody from investing in the equity if you don't have a four-year or longer time horizon.\n[102:00] If you don't trust anybody and you don't want to take any counterparty risk, buy the capital, just buy BTC.\n[102:18] But I would say don't buy it unless you're going to hold it for 4 to 10 years.\n[102:26] Ideally hold it 10 years or longer, right?\n[102:37] When people buy it, you know, oftentimes we're wrong on recommending that they buy it 12 months later or six months later and it's like everybody's got a story.\n[102:59] But those are long-duration investments.\n[103:07] If you're a credit investor, you're going to put something in a portfolio for a decade, you can buy perpetual prefs like STRFDK, they'll pay you a dividend for the next 100 years and we can never reduce the dividend.\n[103:49] If you want to lock in 15 16% for the next century, you could go buy one of those things.\n[104:16] It's just there's no guarantee on the principal price.\n[104:22] The price may trade below the price where you bought it, you know, it may not trade up.\n[104:36] If you've got money you want to invest for four months to four years, short duration digital credit, like stretch.\n[104:47] If you need the money in less than four months, you're in a money market.\n[104:56] We aspire in time to create a digital money product.\n[105:03] We're going to work on a product where we could give you the money back tomorrow if you gave it to us today, right?\n[105:14] My ideal target is zero vol 8% as a digital money market.\n[105:39] Pay people 400 basis points more than the risk-free rate, and they'll accept the risk that we're we're collateralized, you know, 10 to one by BTC and a bunch of cash.\n[106:12] Um, but I I see that.\n[106:18] I see digital credit, which is like a 8 vol 12% yielding three-month Bitcoin bill, and I see digital money, which is like a zero vol 8% yielding instrument.\n[107:22] Those are both very exciting things.\n[107:26] Walk down the street, ask 100 people, what do you want?\n[107:31] They want a bank account that pays 10%.\n[107:35] Just give me 10% risk-free and I don't want to pay tax on it.\n[107:49] Who doesn't want that?\n[107:51] Of course you want that, right?\n[108:14] Give me a stable coin that pays 8% and make it not taxable, right?\n[108:29] Okay, so can you do it?\n[108:35] Well, if you think if you got a product going up 20 to 30% a year, if I have enough capital, if I have $100 billion of capital, I can extract a billion dollars of money out of it.\n[109:59] I don't know if I can extract 10 or 20 or 50 billion out of it, but if you have enough capital, you can extract 1, 2, 3%, you know, as a low volatility yield in any currency.\n[110:29] And so that's really the promise.\n[110:35] Um, this is my last slide.\n[110:41] So what do what do we aim to be?\n[110:45] It's very, very simple.\n[110:48] We want to be the world's largest company by market cap.\n[110:59] And how are we going to do it?\n[111:04] We're going to issue the strongest credit.\n[111:10] Credit which is two to three times better than investment grade credit.\n[111:16] We're going to take the credit and we're going to buy BTC and some dollars.\n[111:26] When we do it, we're going to generate a Bitcoin per share yield.\n[111:35] The equity will trade up.\n[111:38] We'll fund the credit with some equity sales.\n[111:45] We'll buy some Bitcoin with the credit and the equity.\n[111:51] We'll keep the Bitcoin as the Bitcoin as the Bitcoin demand goes up, the price has got to go up.\n[112:51] Our reserves go up.\n[112:54] The credit gets less risky.\n[112:57] The credit spreads compress.\n[113:00] The demand for the credit increases.\n[113:04] We sell more credit, we buy more Bitcoin, and it's just a simple loop.\n[113:16] It's all on the balance sheet.\n[113:20] All of the cash flows of the company are funnelled through the balance sheet, not the P&L.\n[113:30] And this is what breaks people's brains.\n[113:35] They want if you wanted to create a billion dollars of consumer credit by, you know, getting a million credit card customers, that's hard.\n[113:51] And if you wanted to actually sell billions of dollars of insurance policies, that's hard.\n[123:36] But creating a billion dollars of digital credit is quite quick, right?\n[124:12] And it's very tax-efficient.\n[124:16] So we'll just put that flywheel on.\n[124:33] And, you know, the implication clearly is we are straddling the credit markets, the equity markets, the the commodity markets, the capital markets.\n[125:01] And, you know, the mood in any given market will change.\n[125:08] When you're in when the credit market is compressing, it's harder.\n[125:13] When the capital markets are negative, it's harder.\n[125:19] But we can generally always arbitrage some, uh, some positive sentiment in one of the markets.\n[125:57] And ultimately, it's a very simple ratchet.\n[126:01] There's only 450 Bitcoin available for sale, that's $27 million.\n[126:22] If we just buy all of it, at some point, the sellers run into exhaustion.\n[126:38] Like the miners can only sell their Bitcoin once.\n[126:50] And when we get it, like we're generally holding it and in April of 2028, there will only be 225 Bitcoin available for sale.\n[130:52] So, if you do the math, what you'll see is we did buy every Bitcoin mined this year.\n[132:27] In fact, we probably bought every Bitcoin mined for the last four years.\n[132:46] And we're just getting started.\n[132:51] So, it's very reasonable for us to get to the point where we're buying more than the supply for sale.\n[133:04] And of course, I love when people compete with us.\n[133:17] Like Strive or anybody else because they're also buying the Bitcoin.\n[134:25] And so everybody that gets in the similar space and copies us is just helping every Bitcoin holder and they're helping us and they're just driving the price of Bitcoin up.\n[134:57] So, I know this has been a difficult year.\n[135:05] Believe me, I get it.\n[135:10] Uh, and, and, uh, you know, Ben is kind of an expert on what to do next week or next month.\n[135:28] I am not.\n[135:31] As you could, you see, we're kind of a good complement because I I can't tell you what'll happen in the next few weeks or the next few months.\n[135:52] All I can tell you is I tend to I intend to buy all the Bitcoin and drive the price of the Bitcoin to $10 million a coin.\n[143:26] Thank you.",
+ "_model": "gemini-3.8-flash",
+ "_model_transkrypcji": "gemini-3.5-flash-lite",
+ "_video": {
+  "id": "aILbj3WupEo",
+  "title": "Michael Saylor: Closing Keynote - ITC Conference 2026",
+  "published": "2026-12-19",
+  "published_at": "2026-12-19T13:48:11+00:00",
+  "url": "https://www.youtube.com/watch?v=aILbj3WupEo",
+  "short": false,
+  "ch": "Benjamin Cowen",
+  "chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+  "file": "odcinki/2026-12-19_aILbj3WupEo.md"
+ }
+}

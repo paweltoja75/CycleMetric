@@ -4,6 +4,10 @@ Generowane automatycznie z odcinków.
 
 | Wskaźnik | Ile razy | Ostatnio | Ostatni odczyt | Definicja | Odcinki |
 |---|---|---|---|---|---|
+| 200-Week Simple Moving Average (200W SMA) | 1 | 2026-12-19 | ~0,3% premii powyżej 200W SMA | Średnia arytmetyczna cen zamknięcia Bitcoina z ostatnich 200 tygodni, traktowana przez Saylora jako fundamentalna wartość księgowa (book value) ekosystemu Bitcoina. | [2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md) |
+| BTC Breakeven ARR (Wymagana roczna stopa zwrotu) | 1 | 2026-12-19 | 2,4% ARR | Minimalna stopa wzrostu ceny Bitcoina rocznie w ujęciu 4-letnim potrzebna do pełnego sfinansowania dywidend z akcji preferowanych STRC bez konieczności redukcji rezerw. | [2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md) |
+| Volatility Transformer Ratio (Wskaźnik transformacji zmienności) | 1 | 2026-12-19 | BTC 35% -> STRC 8% / MSTR 72% | Relacja rozbicia 30-dniowej zmienności historycznej zabezpieczenia BTC (35%) na zmienność instrumentu dłużnego STRC (8%) i kapitału akcyjnego MSTR (72%). | [2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md) |
+| Tax-Equivalent Yield (Ekwiwalent rentowności po opodatkowaniu) | 1 | 2026-12-19 | 20,8% – 31,3% (w zależności od stanu USA) | Rentowność brutto, jaką musiałby osiągnąć tradycyjny instrument podlegający opodatkowaniu dochodowemu, aby dorównać wypłacie kwalifikowanej jako Return of Capital (zwrot kapitału). | [2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md) |
 | Metcalfe's Law Fair Value Model | 1 | 2026-12-18 | Wartość godziwa w okolicach 81 000 - 82 000 USD wg Marka Yusko | Model wyceny sieci oparty na kwadracie liczby aktywnych użytkowników/uczestników sieci powiązany z modelem Tima Petersona (N-squared) | [2026-12-18](odcinki/2026-12-18_5-kLRt4sy80.md) |
 | Bitcoin Dominance (BTC.D) | 1 | 2026-12-18 | Omawiane wybicie z dołka na poziomie 38% | Udział kapitalizacji rynkowej Bitcoina w całym rynku kryptowalut | [2026-12-18](odcinki/2026-12-18_5-kLRt4sy80.md) |
 | BTC / Gold Ratio | 1 | 2026-12-18 | Około 17,5 uncji złota za BTC w momencie nagrania | Stosunek ceny Bitcoina do ceny uncji złota | [2026-12-18](odcinki/2026-12-18_5-kLRt4sy80.md) |
@@ -48,6 +52,14 @@ Generowane automatycznie z odcinków.
 | Loan-to-Value (LTV) w finansowaniu hybrydowym | 1 | 2026-12-13 | Maksymalnie 20% na Bitcoinie; ok. 50-60% na nieruchomościach | Stosunek wartości zaciągniętego długu do wartości zabezpieczenia. | [2026-12-13](odcinki/2026-12-13_kv-m8EFYvi8.md) |
 
 ## Wykresy
+- Bitcoin vs 200W Simple Moving Average (1×)
+- Adopcja Bitcoina w 25 największych bankach globalnych r/r (1×)
+- Koszt inteligencji sztucznej vs Podaż Bitcoina (1×)
+- Digital Credit Tax-Equivalent Yield vs Other Credit (1×)
+- Wymagany ARR Bitcoina do pokrycia dywidend cyfrowego kredytu (1×)
+- Struktura kapitałowa jako transformator zmienności (1×)
+- Wartość tokenizowanych akcji spółek on-chain (1×)
+- Horyzonty czasowe instrumentów finansowych (1×)
 - Bitcoin Index Performance Since Cycle ATH (1×)
 - Bitcoin Market Drawdowns [%] (1×)
 - Market Cap vs Realised Cap Drawdown (1×)

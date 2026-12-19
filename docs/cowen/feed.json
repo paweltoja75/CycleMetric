@@ -1,6 +1,186 @@
 {
-"updated": "2026-12-19T16:07:17Z",
+"updated": "2026-12-19T20:01:54Z",
 "episodes": [
+{
+"id": "aILbj3WupEo",
+"title": "Michael Saylor: Closing Keynote - ITC Conference 2026",
+"date": "2026-12-19",
+"pub": "2026-12-19T13:48:11+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=aILbj3WupEo",
+"thumb": "https://i.ytimg.com/vi/aILbj3WupEo/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-19_aILbj3WupEo.md",
+"teza": "Bitcoin stanowi cyfrowy kapitał i doskonałe zabezpieczenie, na bazie którego Strategy buduje bank centralny gospodarki kryptowalutowej, przekształcając zmienność BTC w cyfrowy kredyt o wysokiej stopie dywidendy oraz w lewarowany cyfrowy kapitał akcyjny.",
+"nastawienie": "byczy",
+"horyzont": "długoterminowy / wieloletni (4–10 lat i dekady)",
+"streszczenie": "Podczas wystąpienia zamykającego konferencję ITC w Miami Michael Saylor przedstawił wizję firmy Strategy (MicroStrategy) jako instytucji ewoluującej w kierunku prywatnego banku centralnego gospodarki cyfrowej, opartego na standardzie Bitcoina. Odwołując się do utworzenia Banku Anglii w 1694 roku, wykazał, że kreacja kredytu opartego na twardym kapitale (niegdyś złocie, dziś Bitcoinie) leży u podstaw potęgi finansowej. Saylor zaprezentował architekturę kapitałową przekształcającą zmienność Bitcoina (35% rocznej zmienności) w dwa odrębne produkty: wysoko zmienny kapitał akcyjny (Digital Equity – MSTR o zmienności ~72% z wbudowaną dźwignią) oraz instrument o niskiej zmienności (Digital Credit – preferowane akcje STRC o zmienności ~8% i dywidendzie 10–12% rocznie wypłacanej codziennie). Kluczową przewagą Digital Credit jest efektywność podatkowa wynikająca ze struktury zwrotu kapitału (return of capital), co dla inwestorów w jurysdykcjach o wysokich podatkach daje ekwiwalent rentowności przekraczający 25–31%. Strategy posiada obecnie ponad 850 tysięcy BTC (ponad 4% ostatecznej podaży), a próg rentowności wypłaty dywidend STRC wymaga wzrostu Bitcoina o zaledwie 2,4% rocznie w ujęciu 4-letnim. Saylor deklaruje zamiar skupowania całej dostępnej na rynku nowej podaży BTC, aby uczynić Strategy największą korporacją na świecie pod względem kapitalizacji rynkowej.",
+"punkty": [
+"Historyczna analogia do powstania Banku Anglii w 1694 roku pokazuje, że zinstytucjonalizowany kredyt oparty na twardym aktywie rezerwowym dominuje globalne finanse.",
+"Poziom 200-tygodniowej średniej kroczącej (200W SMA) jest traktowany jako bilansowa wartość księgowa Bitcoina; notowania zaledwie 0,3% powyżej tej średniej oznaczały skrajne niedowartościowanie.",
+"Sześć filarów napędza adopcję instytucjonalną BTC: usługi bankowe, pożyczki zabezpieczone, rynki 24/7, ETF-y, deflacja kosztów sztucznej inteligencji oraz monetyzacja długu publicznego.",
+"Rewolucja AI doprowadzi do dewaluacji pracy umysłowej i marż w branżach opartych na wiedzy, co wymusi koncentrację bogactwa w ściśle ograniczonym zasobie – Bitcoinie.",
+"Cyfrowy Kredyt (STRC) oferuje 12% dywidendy wypłacanej codziennie z buforem rezerw pokrywającym zobowiązania przez 44 lata.",
+"Dzięki klasyfikacji wypłat jako 'zwrot kapitału' inwestorzy mogą odroczyć podatki na dekadę, co podnosi realną rentowność instrumentu do ponad 25–31% w porównaniu do klasycznych obligacji.",
+"Próg rentowności (Breakeven ARR) dla wypłaty dywidend ze sprzedaży kredytu wynosi zaledwie 2,4% średniorocznego wzrostu kursu Bitcoina w ujęciu 4-letnim.",
+"Struktura bilansowa Strategy działa jak transformator zmienności: absorbuje 35% zmienności BTC, oddając 8% inwestorom dłużnym i 72% graczom akcyjnym/opcyjnym.",
+"Strategy z rezerwami przekraczającymi 850 tysięcy BTC plasuje się jako 56. bank centralny na świecie pod względem aktywów rezerwowych.",
+"Strategia korporacyjna zakłada wykupienie całej nowo emitowanej podaży 900 tys. BTC do roku 2140 poprzez nieustanną emisję cyfrowego długu i akcji."
+],
+"wskazniki": [
+{
+"n": "200-Week Simple Moving Average (200W SMA)",
+"o": "~0,3% premii powyżej 200W SMA",
+"i": "Znajdowanie się ceny na poziomie zaledwie 0,3% powyżej 200W SMA zdarza się rzadko (przez 91% historii rynek płacił wyższą premię). Oznacza to głębokie niedowartościowanie i początek fazy hossy.",
+"nowy": false
+},
+{
+"n": "BTC Breakeven ARR (Wymagana roczna stopa zwrotu)",
+"o": "2,4% ARR",
+"i": "W każdym 4-letnim oknie historycznym Bitcoin uzyskiwał wynik wielokrotnie wyższy (średnio 95,6% ARR), co czyni model skrajnie odpornym (antykruchym).",
+"nowy": true
+},
+{
+"n": "Volatility Transformer Ratio (Wskaźnik transformacji zmienności)",
+"o": "BTC 35% -> STRC 8% / MSTR 72%",
+"i": "Umożliwia generowanie zysków zarówno w hossie (lewarowany wzrost equity), jak i w bessie (zarządzanie spreadem i wykup długu z dyskontem).",
+"nowy": true
+},
+{
+"n": "Tax-Equivalent Yield (Ekwiwalent rentowności po opodatkowaniu)",
+"o": "20,8% – 31,3% (w zależności od stanu USA)",
+"i": "Przewaga strukturalna nad tradycyjnym rynkiem kredytowym (Private Credit 8,2%, High Yield 7,4%).",
+"nowy": true
+}
+],
+"scenariusze": [
+"Jeśli Cena Bitcoina rośnie w tempie powyżej 10,5% ARR (Hurdle Rate) → Zarówno posiadacze akcji MSTR, jak i kredytu STRC osiągają maksymalne korzyści; kapitał własny notuje potężną premię, a dywidendy są wypłacane z naddatkiem z arbitrażu.",
+"Jeśli Cena Bitcoina rośnie powoli, w przedziale między 2,4% a 10% rocznie → Dywidendy cyfrowego kredytu (10-12%) są w 100% bezpieczne i pokrywane, a spółka generuje zyski dzięki arbitrażowi zmienności i zarządzaniu płynnością dolarową.",
+"Jeśli Bitcoin zalicza wieloletni rynek niedźwiedzia z rocznym spadkiem rzędu 16% (Floor ARR) → Strategy posiada bufor w postaci rezerw gotówkowych i dolarowych na ponad 3,4 roku pełnej obsługi dywidend bez dotykania BTC, po czym refinansuje dług."
+],
+"scen": [
+{
+"jesli": "Cena Bitcoina rośnie w tempie powyżej 10,5% ARR (Hurdle Rate)",
+"to": "Zarówno posiadacze akcji MSTR, jak i kredytu STRC osiągają maksymalne korzyści; kapitał własny notuje potężną premię, a dywidendy są wypłacane z naddatkiem z arbitrażu.",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": ">",
+"prog": 75000.0
+},
+{
+"m": "cena_do_200w",
+"op": ">",
+"prog": 1.2
+}
+]
+},
+{
+"jesli": "Cena Bitcoina rośnie powoli, w przedziale między 2,4% a 10% rocznie",
+"to": "Dywidendy cyfrowego kredytu (10-12%) są w 100% bezpieczne i pokrywane, a spółka generuje zyski dzięki arbitrażowi zmienności i zarządzaniu płynnością dolarową.",
+"kierunek": "neutralny",
+"mierniki": [
+{
+"m": "cena_do_200w",
+"op": ">",
+"prog": 1.02
+}
+]
+},
+{
+"jesli": "Bitcoin zalicza wieloletni rynek niedźwiedzia z rocznym spadkiem rzędu 16% (Floor ARR)",
+"to": "Strategy posiada bufor w postaci rezerw gotówkowych i dolarowych na ponad 3,4 roku pełnej obsługi dywidend bez dotykania BTC, po czym refinansuje dług.",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 55000.0
+},
+{
+"m": "cena_do_200w",
+"op": "<",
+"prog": 0.95
+}
+]
+}
+],
+"sekcje": [
+{
+"sekcja": "Kompas",
+"co_wyjasnia": "Wystąpienie Saylora stanowi kluczowy materiał z konferencji ITC 2026, dokumentujący długoterminową strategię instytucjonalnej akumulacji Bitcoina i rolę rezerw skarbowych.",
+"sugestia": "Dodać syntetyczną notatkę z prezentacji Saylora podsumowującą matematykę 200W SMA, koncepcję Digital Credit (STRC) oraz próg rentowności 2,4% ARR.",
+"gdzie": "Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026",
+"laczy_z": "Wnioski z ITC 2026",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Ryzyko",
+"co_wyjasnia": "Saylor definiuje 200W SMA jako fundamentalną wartość księgową (book value) Bitcoina oraz analizuje dystans ceny do tej średniej jako wskaźnik dyskonta/premii w cyklu.",
+"sugestia": "Wprowadzić wskaźnik 'Premia / Dyskonto do 200W SMA' z informacją o percentylu historycznym (np. 'cena 0,3% powyżej średniej = tańsza niż w 91% historii').",
+"gdzie": "Analiza → Ryzyko → Ryzyko → Ryzyko w czasie: Historia ryzyka i średnie",
+"laczy_z": "Historia ryzyka i średnie",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"sekcja": "On-chain",
+"co_wyjasnia": "Prezentacja przedstawia dominację podmiotów instytucjonalnych i korporacji (Strategy, ETF-y, rządy) w strukturze posiadaczy monet.",
+"sugestia": "Dodać wykres śledzący stan skarbca Strategy (MicroStrategy BTC Holdings) na tle napływów do ETF-ów spot.",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Przepływy ETF",
+"laczy_z": "Przepływy ETF",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Cykle",
+"co_wyjasnia": "Analiza 4-letnich kroczących stóp zwrotu (rolling 4-year ARR) Bitcoina w porównaniu do wymaganego progu rentowności 2,4% oraz wskaźników S&P 500 i M2.",
+"sugestia": "Dodać widok 4-letniego kroczącego ARR Bitcoina z linią odcięcia 2,4% ARR, demonstrujący brak strat w jakimkolwiek 4-letnim oknie inwestycyjnym.",
+"gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC: Porównywarka cykli BTC",
+"laczy_z": "Porównywarka cykli BTC",
+"forma": "przełącznik/opcja w karcie"
+}
+],
+"pomysly": [
+{
+"pomysl": "Kalkulator horyzontu inwestycyjnego bazujący na matrycy Saylora: dobór instrumentu (gotówka / rynek pieniężny dla <4 msc, cyfrowy kredyt dla 4 msc-4 lat, BTC spot / equity dla >4 lat).",
+"dane_darmowe": "formuła logiczna wbudowana w aplikację na podstawie zdefiniowanych progów",
+"priorytet": "sredni",
+"gdzie": "Analiza → Kompas → Teraz → Szczegóły: Szybki kalkulator",
+"laczy_z": "Szybki kalkulator",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"pomysl": "Wskaźnik 'Dystans do 200W SMA' wyrażony w procentach z sygnalizacją strefy ekstremalnej okazji (premia < 5%).",
+"dane_darmowe": "darmowe dane historyczne BTC/USD z giełd (Binance, Kraken)",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Kompas → Dno i szczyt: Obserwacja dna i szczytu",
+"laczy_z": "Obserwacja dna i szczytu",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"pomysl": "Porównanie zmienności 30-dniowej Bitcoina z akcjami MSTR i tradycyjnymi aktywami (model transformatora zmienności).",
+"dane_darmowe": "Yahoo Finance API dla MSTR, SPY, GLD",
+"priorytet": "niski",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Siła względem złota i akcji",
+"laczy_z": "Siła względem złota i akcji",
+"forma": "nowa seria na istniejącym wykresie"
+}
+],
+"dane": [
+{
+"dane": "Stan posiadania BTC przez MicroStrategy / Strategy w czasie (kwartalne i miesięczne zakupy)",
+"po_co": "Wizualizacja tempa absorpcji nowo wydobywanych monet przez największego gracza korporacyjnego na świecie.",
+"zrodlo_darmowe": "Raporty 8-K SEC / oficjalne komunikaty Strategy / strona saylortracker.com",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Przepływy ETF"
+},
+{
+"dane": "Krocząca 200-tygodniowa średnia krocząca (200W SMA) i historyczny spread ceny względem niej",
+"po_co": "Precyzyjne wyznaczanie twardego dna cyklu Bitcoina w oparciu o wskaźnik book value.",
+"zrodlo_darmowe": "Obliczenia własne na bazie dziennych/tygodniowych świec BTC",
+"gdzie": "Analiza → Ryzyko → Ryzyko → Ryzyko w czasie: Historia ryzyka i średnie"
+}
+]
+},
 {
 "id": "5-kLRt4sy80",
 "title": "Conviction vs. Flexibility: Investing Through Uncertainty - ITC Conference 2026",
