@@ -35,6 +35,10 @@ export interface Episode {
   oc?: string[];
   /** analiza zrobiona na tym telefonie */
   local?: boolean;
+  /** liczby twórcy vs odczyty aplikacji (analiza na telefonie) */
+  porownanie?: Array<{ wskaznik?: string; u_tworcy?: string; w_cyclemetric?: string; wniosek?: string }>;
+  /** dane, których aplikacji brakuje do lepszego odtworzenia analizy */
+  dane?: Array<Place & { dane?: string; po_co?: string; zrodlo_darmowe?: string }>;
   /** dokładny czas publikacji (ISO z YouTube), do sortowania od najnowszych */
   pub?: string;
   /** wpis z automatu artykułów (docs/artykuly): artykuł analityka albo dzienny przegląd newsów */
@@ -73,8 +77,29 @@ export function mergeEpisodes(done: Episode[], rss: Video[], now = Date.now()): 
   return [...pending, ...done].sort((a, b) => ts(b) - ts(a) || a.title.localeCompare(b.title));
 }
 
+/** Ostatnia lista w pamięci: gdy zapis do localStorage się nie zmieści, nie wracamy do starej kopii. */
+let memCache: CowenCache | null = null;
 export function cachedCowen(): CowenCache | null {
-  try { return JSON.parse(localStorage.getItem(KEY) || 'null') as CowenCache | null; } catch { return null; }
+  let stored: CowenCache | null = null;
+  try { stored = JSON.parse(localStorage.getItem(KEY) || 'null') as CowenCache | null; } catch { stored = null; }
+  return memCache && (!stored || memCache.at >= stored.at) ? memCache : stored;
+}
+
+/** Zapis listy; gdy pamięć telefonu jest pełna, zapisujemy wersję bez osi czasu i długich list, a w ostateczności usuwamy starą kopię. */
+export function saveCowen(out: CowenCache): void {
+  memCache = out;
+  const slim = (e: Episode): Episode => ({ ...e, oc: undefined, scenariusze: e.scenariusze?.slice(0, 5), punkty: e.punkty?.slice(0, 8) });
+  for (const v of [out, { ...out, episodes: out.episodes.map(slim) }, { ...out, episodes: out.episodes.slice(0, 30).map(slim) }]) {
+    try { localStorage.setItem(KEY, JSON.stringify(v)); return; } catch { /* za duże, próbujemy mniejszą wersję */ }
+  }
+  try { localStorage.removeItem(KEY); } catch { /* brak dostępu */ }
+}
+
+/** Nowe filmy kanałów, których RSS tym razem nie odpowiedział, bierzemy z poprzedniej listy (żeby „Do analizy” nie znikało). */
+export function keepPending(prev: Episode[], rss: Video[], done: Episode[], now = Date.now()): Episode[] {
+  const okCh = new Set(rss.map((v) => v.ch));
+  const have = new Set([...done.map((e) => e.id), ...rss.map((v) => v.id)]);
+  return prev.filter((e) => e.pending && !okCh.has(e.ch || 'Benjamin Cowen') && !have.has(e.id) && now - Date.parse(e.pub || e.date + 'T12:00:00Z') < 30 * 86_400_000);
 }
 
 /** Odcinki z automatu pokazujemy tylko dla kanałów, które ten użytkownik obserwuje. */
@@ -97,8 +122,12 @@ export async function loadCowen(force = false): Promise<CowenCache> {
   const repo = filterRepo(f.status === 'fulfilled' ? f.value : (c?.episodes ?? []).filter((e) => !e.pending && !e.local), list);
   const local = Object.values(localAnalyses()).filter((e) => list.some((x) => x.name === e.ch));
   const done = [...repo, ...local.filter((e) => !repo.some((x) => x.id === e.id))];
-  const out = { at: Date.now(), episodes: mergeEpisodes(done, r.status === 'fulfilled' ? r.value : []) };
-  try { localStorage.setItem(KEY, JSON.stringify(out)); } catch { /* pełna pamięć */ }
+  const rss = r.status === 'fulfilled' ? r.value : [];
+  const kept = keepPending(c?.episodes ?? [], rss, done);
+  const merged = mergeEpisodes(done, rss);
+  const ts = (e: Episode) => Date.parse(e.pub || e.date + 'T12:00:00Z') || 0;
+  const out = { at: Date.now(), episodes: kept.length ? [...merged, ...kept].sort((x, y) => ts(y) - ts(x)) : merged };
+  saveCowen(out);
   lastVideos = r.status === 'fulfilled' ? r.value : lastVideos;
   repoIds = new Set(repo.map((e) => e.id));
   return out;
@@ -158,6 +187,7 @@ export function suggestionsBySection(eps: Episode[]): Array<[string, Sugg[]]> {
   const add = (k: string, text: string, ep: Episode, place?: Place) => { if (!text) return; if (!by.has(k)) by.set(k, []); by.get(k)!.push({ text, ep, place }); };
   for (const e of eps) {
     for (const s of e.sekcje ?? []) add(s.sekcja || 'Inne', s.sugestia ?? '', e, placeOf(s));
+    for (const x of e.dane ?? []) add('Dane do pozyskania', (x.dane ?? '') + (x.po_co ? ` · po co: ${x.po_co}` : '') + (x.zrodlo_darmowe ? ` · źródło: ${x.zrodlo_darmowe}` : ''), e, placeOf(x));
     for (const p of e.pomysly ?? []) add('Nowe pomysły', (p.priorytet ? `[${p.priorytet}] ` : '') + (p.pomysl ?? '') + (p.dane_darmowe ? ` · dane: ${p.dane_darmowe}` : ''), e, placeOf(p));
   }
   return [...by.entries()].sort((a, b) => b[1].length - a[1].length);

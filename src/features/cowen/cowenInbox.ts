@@ -4,7 +4,7 @@
  */
 import { cachedCowen, decide, decisions, issueUrl, loadCowen, markSeen, suggKey, suggestionsBySection, unseenCount, type Episode, type Sugg } from '../../core/cowenFeed';
 import { esc } from '../ui';
-import { COWEN_ID, MAX_CREATORS, MAX_PER_DAY, phoneBudget, creatorMode, creators, geminiKey, unlockAuthor, resolveChannel, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
+import { COWEN_ID, MAX_CREATORS, MAX_PER_DAY, learnedCap, phoneBudget, creatorMode, creators, geminiKey, unlockAuthor, resolveChannel, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
 import { analyzeNow, analyzePending, AUTO_EDIT_URL, autoChannelIssue, isAuto } from '../../core/cowenFeed';
 import { cachedArticles, cachedSources, loadArticles, loadSources, sourceIssue, SRC_EDIT_URL } from '../../core/articleFeed';
 
@@ -36,6 +36,8 @@ ${top ? `<details open><summary>Najważniejsze z doby</summary><ul class="cw-ul"
 <details><summary>Podsumowanie</summary><p>${esc(e.streszczenie ?? '')}</p>${list(e.punkty)}</details>
 ${data ? `<details><summary>Dane: liczby i wskaźniki</summary>${data}</details>` : ''}
 ${sec ? `<details><summary>Co to znaczy dla CycleMetric</summary><ul class="cw-ul">${sec}</ul></details>` : ''}
+${e.porownanie?.length ? `<details><summary>Porównanie z odczytami CycleMetric</summary><ul class="cw-ul">${e.porownanie.map((p) => `<li><b>${esc(p.wskaznik ?? '')}</b>: u twórcy ${esc(p.u_tworcy ?? '—')} · u nas ${esc(p.w_cyclemetric ?? '—')}${p.wniosek ? `<br><span class="sm">${esc(p.wniosek)}</span>` : ''}</li>`).join('')}</ul></details>` : ''}
+${e.dane?.length ? `<details><summary>Jakich danych brakuje aplikacji</summary><ul class="cw-ul">${e.dane.map((x) => `<li>${esc(x.dane ?? '')}${x.po_co ? `<br><span class="sm">Po co: ${esc(x.po_co)}${x.zrodlo_darmowe ? ` · źródło: ${esc(x.zrodlo_darmowe)}` : ''}</span>` : ''}</li>`).join('')}</ul></details>` : ''}
 <p class="sm">${src}${e.note ? `<a href="${esc(e.note)}" target="_blank" rel="noopener">Pełna notatka →</a>` : ''}</p>
 </article>`;
 }
@@ -73,6 +75,8 @@ ${e.teza ? `<p><b>Teza:</b> ${esc(e.teza)}</p>` : ''}
 <details><summary>Podsumowanie</summary><p>${esc(e.streszczenie ?? '')}</p>${list(e.punkty)}</details>
 <details><summary>Analiza: wskaźniki i scenariusze</summary>${ind ? `<ul class="cw-ul">${ind}</ul>` : '<p class="sm">Brak wskaźników.</p>'}${list(e.scenariusze)}${e.oc?.length ? `<p class="sm" style="margin-top:6px"><b>Oś czasu (co widać i co mówi)</b></p>${list(e.oc)}` : ''}</details>
 ${sec ? `<details><summary>Co to znaczy dla CycleMetric</summary><ul class="cw-ul">${sec}</ul></details>` : ''}
+${e.porownanie?.length ? `<details><summary>Porównanie z odczytami CycleMetric</summary><ul class="cw-ul">${e.porownanie.map((p) => `<li><b>${esc(p.wskaznik ?? '')}</b>: u twórcy ${esc(p.u_tworcy ?? '—')} · u nas ${esc(p.w_cyclemetric ?? '—')}${p.wniosek ? `<br><span class="sm">${esc(p.wniosek)}</span>` : ''}</li>`).join('')}</ul></details>` : ''}
+${e.dane?.length ? `<details><summary>Jakich danych brakuje aplikacji</summary><ul class="cw-ul">${e.dane.map((x) => `<li>${esc(x.dane ?? '')}${x.po_co ? `<br><span class="sm">Po co: ${esc(x.po_co)}${x.zrodlo_darmowe ? ` · źródło: ${esc(x.zrodlo_darmowe)}` : ''}</span>` : ''}</li>`).join('')}</ul></details>` : ''}
 ${e.note ? `<p class="sm"><a href="${esc(e.note)}" target="_blank" rel="noopener">Pełna notatka i transkrypcja słowo po słowie →</a></p>` : ''}
 </article>`;
 }
@@ -161,7 +165,7 @@ ${list.length >= MAX_CREATORS ? `<p class="sm">Masz już ${MAX_CREATORS} kanał�
 ${list.some((c) => c.id === COWEN_ID) ? '' : '<div class="cw-act"><button class="cw-b" id="cwCowen">Przywróć Benjamina Cowena</button></div>'}
 <p class="sm" id="cwMsg"></p>
 <div class="eb">Klucz Gemini (darmowy)</div>
-<p class="sm">Limit: do ${MAX_PER_DAY} analiz na dobę (darmowy Gemini ogląda do 8 godzin filmów dziennie). Dziś: ${phoneBudget().used} z ${phoneBudget().max}.${phoneBudget().max < MAX_PER_DAY ? ' Google obniżył limit, więc telefon sam zwolnił.' : ''} Najnowsze odcinki idą pierwsze, reszta czeka w kolejce do 14 dni.</p>
+<p class="sm">Limit: do ${MAX_PER_DAY} analiz na dobę (darmowy Gemini ogląda do 8 godzin filmów dziennie). Dziś: ${phoneBudget().used} z ${phoneBudget().max}.${learnedCap().pauseUntil ? ` Limit Google wyczerpany, odnowi się o ${new Date(learnedCap().pauseUntil).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}.` : ' Limit Google odnawia się codziennie ok. 9:00.'} Najnowsze odcinki idą pierwsze, reszta czeka w kolejce do 14 dni.</p>
 <p class="sm">Załóż go na aistudio.google.com/apikey. Zostaje tylko na tym telefonie. Bez klucza zobaczysz nowe odcinki, ale bez analizy.</p>
 <div class="cw-act"><input class="fld" id="cwKey" type="password" autocomplete="off" placeholder="${geminiKey() ? 'Klucz zapisany' : 'Wklej klucz'}" style="flex:1;min-height:44px" aria-label="Klucz Gemini"><button class="cw-b ok" id="cwKeyB">Zapisz</button>${geminiKey() ? '<button class="cw-b" id="cwKeyX">Usuń klucz</button>' : ''}</div>
 ${creatorMode() ? `<p class="sm" style="margin-top:8px">„Do automatu” otwiera gotowe zgłoszenie na GitHubie. Kliknij tam „Create”, a od następnej godziny bot ogląda każdy nowy odcinek tego kanału (Twój klucz, do 12 analiz na dobę, zmiana widoczna w aplikacji po ok. 30 min). <a href="${AUTO_EDIT_URL}" target="_blank" rel="noopener">Edytuj listę automatu na GitHubie →</a></p>` : ''}
@@ -246,9 +250,9 @@ function open(): void {
       const id = b.dataset.an!;
       const ep = eps.find((e) => e.id === id);
       const go = () => {
-        if (!geminiKey()) { show(cachedCowen()?.episodes ?? eps, 'odc'); return; }
+        if (!geminiKey()) { show(eps, 'odc'); return; }
         busyIds.add(id); errs.delete(id);
-        show(cachedCowen()?.episodes ?? eps, 'odc');
+        show(eps, 'odc'); // ta sama lista co na ekranie, tylko karta dostaje „Analizuję…”
         analyzeNow(id).then((x) => {
           busyIds.delete(id);
           window.__CM_TOAST__?.('Analiza gotowa');
