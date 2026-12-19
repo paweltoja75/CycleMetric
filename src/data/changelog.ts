@@ -20,6 +20,18 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.28.11',
+    changes: ['fix'],
+    date: '19.12.2026',
+    title: 'Wiadomości: analiza odcinka już nie przepada',
+    items: [
+      'Gotowa analiza zawsze trafia na listę. Wcześniej, gdy pamięć telefonu była pełna, wynik nie zapisywał się po cichu: po kilku minutach wracał przycisk „Analizuj”, a dzienny limit był zużyty.',
+      'Telefon analizuje jeden odcinek naraz. Pozostałe przyciski czekają z napisem „Czeka na poprzedni”, a ten sam film nie jest wysyłany do Google dwa razy.',
+      'W trakcie analizy ekran nie gaśnie. Gdy analizę przerwie zamknięcie aplikacji, karta mówi o tym wprost.',
+      'Limit Google na minutę (długie filmy) nie blokuje już analiz do rana: aplikacja prosi o 1–2 minuty przerwy.',
+    ],
+  },
+  {
     version: '1.28.10',
     changes: ['new', 'fix'],
     date: '19.12.2026',

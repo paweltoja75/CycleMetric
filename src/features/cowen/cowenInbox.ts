@@ -4,8 +4,8 @@
  */
 import { cachedCowen, decide, decisions, issueUrl, loadCowen, markSeen, suggKey, suggestionsBySection, unseenCount, type Episode, type Sugg } from '../../core/cowenFeed';
 import { esc } from '../ui';
-import { COWEN_ID, MAX_CREATORS, MAX_PER_DAY, learnedCap, phoneBudget, creatorMode, creators, geminiKey, unlockAuthor, resolveChannel, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
-import { analyzeNow, analyzePending, AUTO_EDIT_URL, autoChannelIssue, isAuto } from '../../core/cowenFeed';
+import { COWEN_ID, MAX_CREATORS, MAX_PER_DAY, analyzingNow, isAnalyzing, onRunChange, learnedCap, phoneBudget, creatorMode, creators, geminiKey, unlockAuthor, resolveChannel, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
+import { analyzeNow, analyzePending, interruptedRun, AUTO_EDIT_URL, autoChannelIssue, isAuto } from '../../core/cowenFeed';
 import { cachedArticles, cachedSources, loadArticles, loadSources, sourceIssue, SRC_EDIT_URL } from '../../core/articleFeed';
 
 const ICON = '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
@@ -64,9 +64,11 @@ export function episodeCard(e: Episode): string {
   const head = `<div class="cw-h"><b>${esc(e.title)}</b><span class="sm">${e.ch && e.ch !== 'Benjamin Cowen' ? esc(e.ch) + ' · ' : ''}${esc(e.date)}${e.nastawienie ? ' · ' + esc(MOOD[e.nastawienie] ?? e.nastawienie) : ''}</span></div>`;
   if (e.pending) {
     const auto = !e.ch || e.ch === 'Benjamin Cowen' || isAuto(creators().find((c) => c.name === e.ch)?.id ?? '');
-    const info = busyIds.has(e.id) ? 'Analizuję cały film (obraz i dźwięk), to trwa do 5 minut. Możesz zamknąć okno.'
-      : errs.get(e.id) ?? (auto ? 'Nowy odcinek. Automat sprawdza co godzinę; możesz też przeanalizować go od razu na telefonie.' : geminiKey() ? 'Nowy odcinek, jeszcze bez analizy.' : 'Nowy odcinek. Do analizy potrzebny jest darmowy klucz Gemini.');
-    const btn = busyIds.has(e.id) ? '<button class="cw-b" disabled>⏳ Analizuję…</button>' : `<button class="cw-b ok" data-an="${esc(e.id)}" aria-label="Analizuj ten odcinek teraz">⬇ Analizuj teraz</button>`;
+    const run = busyIds.has(e.id) || isAnalyzing(e.id);
+    const info = run ? 'Analizuję cały film (obraz i dźwięk), to trwa do 5 minut. Możesz zamknąć to okno, ale nie zamykaj aplikacji i nie przełączaj się na inną.'
+      : errs.get(e.id) ?? (interruptedRun(e.id) ? 'Poprzednia analiza została przerwana, bo aplikacja była zamknięta albo w tle. Kliknij, aby spróbować jeszcze raz.' : null) ?? (auto ? 'Nowy odcinek. Automat sprawdza co godzinę; możesz też przeanalizować go od razu na telefonie.' : geminiKey() ? 'Nowy odcinek, jeszcze bez analizy.' : 'Nowy odcinek. Do analizy potrzebny jest darmowy klucz Gemini.');
+    const btn = run ? '<button class="cw-b" disabled>⏳ Analizuję…</button>'
+      : busyIds.size || analyzingNow() ? '<button class="cw-b" disabled title="Analizujemy jeden odcinek naraz">⏸ Czeka na poprzedni</button>' : `<button class="cw-b ok" data-an="${esc(e.id)}" aria-label="Analizuj ten odcinek teraz">⬇ Analizuj teraz</button>`;
     return `<article class="card cw">${thumb}${head}<p class="sm">${esc(info)}</p><div class="cw-act">${btn}</div></article>`;
   }
   const ind = (e.wskazniki ?? []).map((w) => `<li><b>${esc(w.n)}</b>${w.nowy ? ' 🆕' : ''}${w.o ? ` · teraz: ${esc(w.o)}` : ''}${w.i ? `<br><span class="sm">${esc(w.i)}</span>` : ''}</li>`).join('');
@@ -216,9 +218,11 @@ export function keyPopup(channel: string, after: () => void): void {
 let curTab: Tab = 'odc';
 let srcTried = false;
 const live = (): boolean => !!document.getElementById('cwSeg') && !!document.getElementById('sheet2')?.classList.contains('on');
+let stopRun: (() => void) | null = null;
 function open(): void {
+  let shown: Episode[] = [];
   const show = (eps: Episode[], tab: Tab = curTab) => {
-    curTab = tab;
+    curTab = tab; shown = eps;
     window.__CM_SHEET2__?.('Wiadomości', render(eps, tab));
     const $ = (id: string) => document.getElementById(id);
     document.querySelectorAll<HTMLElement>('#cwSeg [data-cw]').forEach((b) => (b.onclick = () => show(eps, b.dataset.cw as Tab)));
@@ -252,6 +256,7 @@ function open(): void {
       const ep = eps.find((e) => e.id === id);
       const go = () => {
         if (!geminiKey()) { show(eps, 'odc'); return; }
+        if ((busyIds.size || analyzingNow()) && !busyIds.has(id)) { window.__CM_TOAST__?.('Analizujemy jeden odcinek naraz. Poczekaj na poprzedni.'); return; }
         busyIds.add(id); errs.delete(id);
         show(eps, 'odc'); // ta sama lista co na ekranie, tylko karta dostaje „Analizuję…”
         analyzeNow(id).then((x) => {
@@ -299,6 +304,8 @@ function open(): void {
   };
   const c = cachedCowen();
   show(c?.episodes ?? []);
+  // Start i koniec analizy (też automatycznej) przełączają przyciski „Analizuj” na tej samej liście.
+  stopRun?.(); stopRun = onRunChange(() => { if (live() && curTab === 'odc') show(shown, 'odc'); });
   if (c) { markSeen(c.episodes); setBadge(0); }
   markSeen(arts);
   loadSources().catch(() => { /* offline */ });
