@@ -1,0 +1,41 @@
+name: Automat artykułów (RSS analityków + newsy, Groq)
+
+# Drugi, osobny od YouTube automat sugestii. Nie dotyka docs/cowen ani cowen-watcher.yml.
+# Czyta docs/artykuly/zrodla.json, analizuje darmowym modelem Groq (sekret GROQ_API_KEY)
+# i zapisuje notatki oraz feed.json dla skrzynki Wiadomości w aplikacji.
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"   # co 3 godziny; Groq startuje tylko, gdy jest coś nowego
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [docs/artykuly/zrodla.json, scripts/artykuly/**]
+
+permissions:
+  contents: write
+
+concurrency: articles-watcher
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Przeczytaj nowe artykuły
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GROQ_MODEL: ${{ vars.GROQ_MODEL }}
+        run: python scripts/artykuly/analyze.py
+      - name: Zapisz notatki w repo
+        run: |
+          git config user.name "articles-watcher"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/artykuly
+          git diff --cached --quiet && exit 0
+          git commit -m "Artykuły: nowe notatki [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
