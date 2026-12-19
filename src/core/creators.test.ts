@@ -178,3 +178,25 @@ describe('nadpisywanie analiz innych twórców (Cowen ma pierwszeństwo)', () =>
     expect(r.o2.skrot && r.o3.skrot).toBe(true); // dwie najstarsze innych twórców
   });
 });
+
+describe('przeciążenie Google: telefon sam ponawia później', () => {
+  it('kolejne terminy 15, 30, 60, 120 min, potem rezygnuje; dueRetry zwraca odcinek po terminie', async () => {
+    const m = new Map<string, string>();
+    const g = globalThis as unknown as { localStorage?: unknown };
+    const prev = g.localStorage;
+    g.localStorage = { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => { m.set(k, v); }, removeItem: (k: string) => { m.delete(k); } };
+    try {
+      const { scheduleRetry, dueRetry, retryInfo } = await import('./creators');
+      const v = { id: 'r1', title: 't', ch: 'X', t: 0, views: 0, short: false };
+      const t0 = 1_000_000;
+      expect(scheduleRetry(v, t0)).toBe(t0 + 15 * 60_000);
+      expect(dueRetry(t0 + 60_000)).toBeNull();
+      expect(dueRetry(t0 + 15 * 60_000)?.id).toBe('r1');
+      expect(scheduleRetry(v, t0)).toBe(t0 + 30 * 60_000);
+      expect(scheduleRetry(v, t0)).toBe(t0 + 60 * 60_000);
+      expect(scheduleRetry(v, t0)).toBe(t0 + 120 * 60_000);
+      expect(scheduleRetry(v, t0)).toBeNull();
+      expect(retryInfo('r1')).toBe(0);
+    } finally { g.localStorage = prev; }
+  });
+});

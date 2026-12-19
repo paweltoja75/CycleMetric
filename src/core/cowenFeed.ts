@@ -5,7 +5,7 @@
  */
 import { fetchWithTimeout } from './dataClient';
 import { type Video } from './streetData';
-import { COWEN_ID, analyzeManual, analyzeNext, creatorFeeds, creators, interruptedRun, localAnalyses } from './creators';
+import { COWEN_ID, analyzeManual, analyzeNext, analyzingNow, creatorFeeds, creators, dueRetry, geminiKey, interruptedRun, localAnalyses, notifyRun } from './creators';
 export { interruptedRun };
 
 export const FEED_URL = 'https://raw.githubusercontent.com/paweltoja75/CycleMetric/main/docs/cowen/feed.json';
@@ -176,6 +176,17 @@ export async function analyzeNow(id: string): Promise<CowenCache> {
     return fixed;
   }
   return out;
+}
+
+/** Ponawia odcinek, który wcześniej odbił się od przeciążenia Google (jeden naraz, gdy aplikacja jest otwarta). */
+export async function retryOverloaded(): Promise<boolean> {
+  const v = dueRetry();
+  if (!v || busy || analyzingNow() || !geminiKey()) return false;
+  busy = true;
+  try { await analyzeManual(v); } catch { return false; } finally { busy = false; notifyRun(); }
+  await loadCowen(true).catch(() => null);
+  notifyRun();
+  return true;
 }
 
 /** Czy ten kanał ogląda automat w repo. */
