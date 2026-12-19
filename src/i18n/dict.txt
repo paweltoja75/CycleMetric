@@ -2015,3 +2015,9 @@ CBBI · colintalkscrypto.com|CBBI · colintalkscrypto.com
 Willy Woo: gotowe CVDD (darmowe; zapas CoinMetrics)|Willy Woo: ready CVDD (free; CoinMetrics fallback)
 CoinMetrics: realized cap / 22 mln (przybliżenie)|CoinMetrics: realized cap / 22M (approximation)
 pobiera się po otwarciu Obserwacji dna albo Memo dnia|loads when you open Bottom watch or Daily memo
+Brak nowych artykułów|No new articles
+Nowe artykuły: #|New articles: #
+Artykuły: przycisk Odśwież i raporty Cowena|Articles: Refresh button and Cowen reports
+W Wiadomości → Artykuły jest przycisk Odśwież z godziną sprawdzenia: od razu widać, czy przyszły nowe notatki.|Messages → Articles has a Refresh button with the check time: you see right away whether new notes arrived.
+Automat czyta darmowe raporty Benjamina Cowena (z PDF) i porównuje każdy tekst z bieżącymi danymi aplikacji.|The bot reads Benjamin Cowen's free reports (from PDF) and compares each text with the app's current data.
+Poprawka: raporty Cowena mają krótkie tytuły zamiast całego opisu.|Fix: Cowen reports have short titles instead of the whole description.

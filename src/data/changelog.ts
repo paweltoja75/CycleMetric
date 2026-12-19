@@ -20,7 +20,7 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
-    version: '1.31.11',
+    version: '1.32.12',
     changes: ['new'],
     date: '19.12.2026',
     title: 'Darmowe CVDD i CBBI',
@@ -29,6 +29,17 @@ export const CHANGELOG: Release[] = [
       'CBBI (indeks 9 wskaźników szczytu hossy, 0–100) z pełną historią, z publicznego pliku twórców CBBI.',
       'Obserwacja dna ma dwa nowe warunki: cena najwyżej 20% nad CVDD i CBBI poniżej 20. Obserwacja szczytu: CBBI powyżej 85 z dwoma najgorętszymi składnikami. Memo dnia pokazuje CBBI i odległość od CVDD.',
       'Chart Lab: CVDD Bands domyślnie na danych Woo, nowy wskaźnik w panelu „CBBI”. Centrum danych pokazuje oba źródła.',
+    ],
+  },
+  {
+    version: '1.31.12',
+    changes: ['new', 'fix'],
+    date: '19.12.2026',
+    title: 'Artykuły: przycisk Odśwież i raporty Cowena',
+    items: [
+      'W Wiadomości → Artykuły jest przycisk Odśwież z godziną sprawdzenia: od razu widać, czy przyszły nowe notatki.',
+      'Automat czyta darmowe raporty Benjamina Cowena (z PDF) i porównuje każdy tekst z bieżącymi danymi aplikacji.',
+      'Poprawka: raporty Cowena mają krótkie tytuły zamiast całego opisu.',
     ],
   },
   {

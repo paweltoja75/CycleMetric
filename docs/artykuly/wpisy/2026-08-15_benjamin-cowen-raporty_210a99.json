@@ -1,0 +1,111 @@
+{
+ "streszczenie": "Autor wskazuje, że rynek znajduje się w późnym stadium cyklu ekspansji, a nie w fazie recesji. Akcje osiągają nowe rekordy, a płynność pozostaje ograniczona, co wspiera dalszy wzrost jakości aktywów. Bitcoin i złoto zbliżają się do historycznych okien dolnych, co może wywołać korektę w drugiej połowie trzeciego kwartału i w Q4. Ryzyko inflacyjne i możliwa podwyżka stóp Fed podnoszą prawdopodobieństwo korekty, ale nie recesji. Autor ocenia prawdopodobieństwo scenariuszy: 65 % – korekta rynkowa, 20 % – błąd polityki, 15 % – przejście do recesji.",
+ "teza_glowna": "Rynki są w późnym cyklu ekspansji, a najważniejsze ryzyko to korekta w drugiej połowie Q3‑Q4, nie natomiast recesja.",
+ "nastawienie": "byczy",
+ "horyzont": "kwartały (Q3‑Q4 2026)",
+ "kluczowe_punkty": [
+  "S&P 500 zamknął na poziomie 7,786, notując +13,7 % YTD i ustanawiając nowe rekordy.",
+  "Bitcoin handluje około 63 000 $, czyli czterokrotnie powyżej ostatniego dna cyklu.",
+  "Gold spadł z 5 560 $ do 4 370 $, po dnie w ok. 3 970 $ w czerwcu.",
+  "Płynność jest bardzo napięta (Liquidity risk = 0.813), a Fed utrzymuje stopy w przedziale 3,50‑3,75 % z sygnałem możliwej podwyżki.",
+  "Ryzyko makro‑sektorowe koncentruje się wokół energii, inflacji i zatrudnienia, które może zahamować dalszy wzrost.",
+  "Autor przyznaje 65 % prawdopodobieństwa korekty rynkowej, 20 % błędu polityki i 15 % przejścia do recesji."
+ ],
+ "liczby": [
+  {
+   "co": "S&P 500 (zamknięcie)",
+   "wartosc": "7,786 (intraday record 7,815) 15‑08‑2026"
+  },
+  {
+   "co": "Gold (cena)",
+   "wartosc": "$4,370 15‑08‑2026"
+  },
+  {
+   "co": "Bitcoin (cena)",
+   "wartosc": "$63,000 15‑08‑2026"
+  },
+  {
+   "co": "WTI (cena)",
+   "wartosc": "$82 15‑08‑2026"
+  },
+  {
+   "co": "Fed funds target range",
+   "wartosc": "3.50‑3.75 % 29‑07‑2026"
+  },
+  {
+   "co": "Liquidity risk",
+   "wartosc": "0.813 (bardzo napięty) 15‑08‑2026"
+  },
+  {
+   "co": "S&P 500 YTD change",
+   "wartosc": "+13.7 % 15‑08‑2026"
+  },
+  {
+   "co": "Prawdopodobieństwo scenariusza – korekta rynkowa",
+   "wartosc": "65 % 15‑08‑2026"
+  },
+  {
+   "co": "Prawdopodobieństwo scenariusza – błąd polityki",
+   "wartosc": "20 % 15‑08‑2026"
+  },
+  {
+   "co": "Prawdopodobieństwo scenariusza – recesja",
+   "wartosc": "15 % 15‑08‑2026"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "Liquidity risk",
+   "definicja": "Miara napięcia płynności w systemie, wyliczana z różnicy podaży i popytu on‑chain; niższe wartości oznaczają większe napięcie",
+   "odczyt_teraz": "0.813 (bardzo napięty)",
+   "interpretacja": "Wskazuje na ograniczoną dostępność kapitału, co sprzyja przejściu do aktywów wysokiej jakości",
+   "nowy": false
+  },
+  {
+   "nazwa": "Fed funds target",
+   "definicja": "Zakres docelowy stóp procentowych ustalany przez Fed; istotny dla kosztu kapitału i inflacji",
+   "odczyt_teraz": "3.50‑3.75 %",
+   "interpretacja": "Utrzymanie wysokich stóp podtrzymuje presję inflacyjną i ryzyko kolejnej podwyżki",
+   "nowy": false
+  },
+  {
+   "nazwa": "Bitcoin price vs. last cycle bottom",
+   "definicja": "Stosunek bieżącej ceny do najniższego poziomu z poprzedniego cyklu (≈4×)",
+   "odczyt_teraz": "~4×",
+   "interpretacja": "Wysoka cena sugeruje, że Bitcoin jest w fazie późnego cyklu i może podążać za korektą rynkową",
+   "nowy": false
+  },
+  {
+   "nazwa": "Gold price vs. midterm bottom",
+   "definicja": "Porównanie aktualnej ceny złota do historycznego dna w oknie mid‑term (≈$3,970)",
+   "odczyt_teraz": "$4,370 (powrót powyżej dna)",
+   "interpretacja": "Złoto może pełnić rolę bezpiecznej przystani w nadchodzącej korekcie",
+   "nowy": false
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "Fed podniesie stopy powyżej 3.75 %",
+   "to": "Liquidity risk wzrośnie, ryzyko korekty rynkowej podniesie się do >70 %"
+  },
+  {
+   "jesli": "Unemployment spadnie poniżej 4 % przy zerowym wzroście płac",
+   "to": "Zwiększy się prawdopodobieństwo przejścia do recesji (≈20 %)"
+  },
+  {
+   "jesli": "Bitcoin i Gold przebiją swoje historyczne mid‑term low windows",
+   "to": "Możliwość szybkiej odbudowy cen w drugiej połowie Q4"
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-210a993d7d7d",
+  "kind": "art",
+  "title": "The Balance of Risks (August 2026)",
+  "ch": "Benjamin Cowen: raporty",
+  "date": "2026-08-15",
+  "pub": "2026-08-15T12:00:00Z",
+  "url": "https://benjamincowen.com/reports/the-balance-of-risks-august-2026",
+  "file": "wpisy/2026-08-15_benjamin-cowen-raporty_210a99.md"
+ }
+}

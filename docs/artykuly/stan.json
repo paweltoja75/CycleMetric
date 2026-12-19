@@ -6,7 +6,9 @@
   "a-202786182407",
   "a-994927734899",
   "a-94c5c7b07465",
-  "a-a767d57791aa"
+  "a-a767d57791aa",
+  "a-210a993d7d7d",
+  "a-0e366de17c6a"
  ],
  "bledy": {
   "a-fabba1bb0ea7": "2026-12-19: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n"
@@ -19,7 +21,9 @@
   1797671639.5137465,
   1797671679.4164364,
   1797671738.8635004,
-  1797672524.6216688
+  1797672524.6216688,
+  1797689440.8379443,
+  1797689481.389537
  ],
  "proby": {
   "a-994927734899": 1797644799.9623845,
