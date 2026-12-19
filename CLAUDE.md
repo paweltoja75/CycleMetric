@@ -35,3 +35,16 @@ znajdzie zakładkę, podzakładkę i pozycję przełącznika. Stare adresy (`rk`
 - Tylko darmowe źródła danych. Bot handlowy żyje w osobnym repo; jego kod nie wchodzi do aplikacji.
   Aplikacja ma tylko podgląd jego publicznych wyników (Raporty → Trening i bot, `src/core/botData.ts`).
   Bot korzysta z danych aplikacji, ale niczego w niej nie zmienia ani nie sugeruje (Saz, 18.12.2026).
+
+## Numeracja wersji (Saz, 19.12.2026)
+
+Wersja aplikacji to `version` najnowszego wpisu w `src/data/changelog.ts`: MAJOR.NOWOŚCI.POPRAWKI.
+Każdy PR widoczny dla użytkownika dopisuje na górze wpis z polem `changes` (`'new'`, `'fix'` albo oba):
+- nowości (funkcje, karty, wskaźniki, zmiany układu) podnoszą środkową liczbę o 1,
+- poprawki błędów podnoszą ostatnią liczbę o 1; ona się NIE zeruje przy nowościach,
+- jedno i drugie naraz: rosną obie (1.27.9 → 1.28.10),
+- MAJOR (→ 2.0.0) tylko przy przełomowej przebudowie, za zgodą Saz.
+To świadomie nie jest czysty SemVer (tam ostatnia liczba się zeruje); Saz chce liczników.
+Zaktualizuj też `version` w `package.json` (i `package-lock.json`). Test `tests/changelog.test.ts` pilnuje numerów.
+Numer buildu z CI (`run_number`) to osobno versionCode Androida i dopisek „(build N)”; nie wpisujemy go ręcznie.
+Gdy dwa PR-y idą równolegle, przy scalaniu main przenumeruj swój wpis na kolejny wolny numer.

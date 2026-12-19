@@ -1,11 +1,76 @@
 /**
  * „Co nowego”: lista zmian widoczna w aplikacji (Więcej → Co nowego) i okienko po aktualizacji.
- * Nowe wpisy dopisujemy na górze przy każdym wydaniu. Numer wersji w aplikacji pochodzi z CI (1.0.N).
+ * Nowe wpisy dopisujemy na górze przy każdym wydaniu. Numer wersji aplikacji to `version`
+ * najnowszego wpisu: MAJOR.NOWOŚCI.POPRAWKI (zasada Saz, 19.12.2026):
+ * - środkowa liczba to licznik wydań z nowościami (nowe funkcje, karty, wskaźniki, zmiany układu),
+ * - ostatnia to licznik wydań z poprawkami błędów; NIE zeruje się przy nowościach,
+ * - wydanie z nowościami i poprawkami podnosi obie liczby o 1 (1.27.9 → 1.28.10),
+ * - MAJOR (2.0.0) tylko przy przełomowej przebudowie i za zgodą Saz.
+ * `changes` mówi, co jest w wydaniu; test tests/changelog.test.ts sprawdza, że numer się z tym zgadza.
+ * Numer buildu z CI (rośnie przy każdym buildzie) jest osobno: `APP_BUILD` i versionCode Androida.
  */
-export interface Release { date: string; title: string; items: string[] }
+export type Change = 'new' | 'fix';
+export interface Release { version: string; changes: Change[]; date: string; title: string; items: string[] }
+
+/** Podpis rodzaju wydania: „nowości”, „poprawki” albo „nowości i poprawki”. */
+export function changesLabel(changes: Change[]): string {
+  const n = changes.includes('new'), f = changes.includes('fix');
+  return n && f ? 'nowości i poprawki' : f ? 'poprawki' : 'nowości';
+}
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.30.11',
+    changes: ['new'],
+    date: '19.12.2026',
+    title: 'Agregat rynku liczy cały świat, nie krypto',
+    items: [
+      'Biała linia na Pulpicie pokazuje rynek światowy: dodruk i ilość pieniądza, Fed i dolar, giełdę i jej wycenę, stres finansowy, gospodarkę i inflację. Kryptowaluty nie wchodzą do linii.',
+      'Każdy wskaźnik to jego miejsce w historii od 1990 r., liczone tylko z danych znanych tamtego dnia. W dół = bliżej kryzysu, w górę = dodruk i pompowanie.',
+      'Przycisk ₿ dokłada przerywaną linię ryzyka BTC, żeby zobaczyć, czy krypto idzie ze światem, czy się rozjeżdża. Zdanie pod linią mówi to wprost.',
+    ],
+  },
+  {
+    version: '1.29.11',
+    changes: ['new'],
+    date: '19.12.2026',
+    title: 'Agregat rynku jako jedna biała linia na Pulpicie',
+    items: [
+      'Zamiast przełącznika „Pulpit | Agregat rynku” na Pulpicie, pod wykresem aktywa, jest jedna biała linia. W dół idzie ku czerwieni (kryzys, niskie ceny), w górę ku zieleni (dodruk, pompowanie rynku).',
+      'Linia to średnia sześciu filarów: cena BTC, on-chain, nastroje, płynność, stres i recesja, cykl 4-letni. Płynność i stres liczą się odwrotnie: ciasno i nerwowo znaczy bliżej kryzysu.',
+      'Pod linią jedno zdanie, dokąd idzie od 30 dni i który filar najmocniej ją pcha, oraz krótka lekcja, co taki poziom znaczył w historii. Dotknięcie wykresu pokazuje datę i poziom.',
+      'Kafelek „Agregat rynku” w metrykach zniknął, bo linia mówi to samo. Szczegóły filarów są schowane pod „Z czego się składa ta linia”.',
+      'Wykres Głównego aktywa jest wyższy, więc widać więcej między górą a dołem.',
+      'Wachlarz kwantylowy Cowena pojawia się na tym wykresie tylko wtedy, gdy oglądasz BTC/USD na świecach w skali LOG. W innych układach wykres zostaje czysty.',
+    ],
+  },
+  {
+    version: '1.28.11',
+    changes: ['fix'],
+    date: '19.12.2026',
+    title: 'Wiadomości: analiza odcinka już nie przepada',
+    items: [
+      'Gotowa analiza zawsze trafia na listę. Wcześniej, gdy pamięć telefonu była pełna, wynik nie zapisywał się po cichu: po kilku minutach wracał przycisk „Analizuj”, a dzienny limit był zużyty.',
+      'Telefon analizuje jeden odcinek naraz. Pozostałe przyciski czekają z napisem „Czeka na poprzedni”, a ten sam film nie jest wysyłany do Google dwa razy.',
+      'W trakcie analizy ekran nie gaśnie. Gdy analizę przerwie zamknięcie aplikacji, karta mówi o tym wprost.',
+      'Limit Google na minutę (długie filmy) nie blokuje już analiz do rana: aplikacja prosi o 1–2 minuty przerwy.',
+      'Gdy brakuje miejsca, najstarsze analizy innych twórców zostają jako krótki wpis „Przeanalizowane i wprowadzone” (tytuł i teza), po dwie naraz. Analizy Benjamina Cowena aplikacja skraca na samym końcu i zawsze zostawia zapas miejsca na następną analizę.',
+    ],
+  },
+  {
+    version: '1.28.10',
+    changes: ['new', 'fix'],
+    date: '19.12.2026',
+    title: 'Poprawna numeracja wersji',
+    items: [
+      'Numer wersji liczy aktualizacje: środkowa liczba rośnie, gdy są nowości, ostatnia, gdy są poprawki błędów. Gdy aktualizacja ma jedno i drugie, rosną obie (1.27.9 → 1.28.10). Wcześniej ostatnia liczba rosła przy każdym buildzie, więc 1.0.92 nic nie mówiło.',
+      'Cała historia dostała numery według tej zasady, od 1.0.0 (15.12.2026): 28 aktualizacji z nowościami i 10 z poprawkami. Treść historii zmian się nie zmieniła.',
+      'Każdy wpis w „Co nowego” ma swój numer i znaczek „nowości”, „poprawki” albo „nowości i poprawki”. Numer buildu widać obok wersji, np. 1.28.10 (build 94).',
+    ],
+  },
+  {
+    version: '1.27.9',
+    changes: ['new', 'fix'],
     date: '19.12.2026',
     title: 'Wiadomości: limit Gemini odnawia się co rano',
     items: [
@@ -17,6 +82,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.26.8',
+    changes: ['new', 'fix'],
     date: '19.12.2026',
     title: 'Start: spokojniej, jednym głosem',
     items: [
@@ -27,6 +94,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.25.7',
+    changes: ['new'],
     date: '19.12.2026',
     title: 'Start: widok „Agregat rynku”',
     items: [
@@ -37,6 +106,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.24.7',
+    changes: ['new'],
     date: '19.12.2026',
     title: 'Wiadomości i dane makro na wykresie',
     items: [
@@ -46,6 +117,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.23.7',
+    changes: ['new'],
     date: '19.12.2026',
     title: 'Dominacje i TOTAL z pełną historią',
     items: [
@@ -54,6 +127,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.22.7',
+    changes: ['new'],
     date: '19.12.2026',
     title: 'Mean Reversion Index, True Market Mean i 60 sugestii w istniejących kartach',
     items: [
@@ -66,6 +141,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.21.7',
+    changes: ['new'],
     date: '18.12.2026',
     title: 'Wiadomości: filtry odcinków i sugestii',
     items: [
@@ -74,6 +151,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.20.7',
+    changes: ['new', 'fix'],
     date: '18.12.2026',
     title: 'Cykle w grupach, poprawiony Benner i kolejne sugestie',
     items: [
@@ -86,6 +165,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.19.6',
+    changes: ['new'],
     date: '18.12.2026',
     title: 'Ryzyko łączne z nastrojów tłumu i dźwigni, nowe sugestie z odcinków',
     items: [
@@ -98,6 +179,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.18.6',
+    changes: ['fix'],
     date: '18.12.2026',
     title: 'Ryzyko on-chain: wykres znów rysuje historię',
     items: [
@@ -106,6 +189,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.18.5',
+    changes: ['new'],
     date: '17.12.2026',
     title: 'Porządki: mniej ekranów, wszystko w jednym miejscu',
     items: [
@@ -117,6 +202,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.17.5',
+    changes: ['new', 'fix'],
     date: '17.12.2026',
     title: 'Sugestie z odcinków wskazują miejsce w aplikacji',
     items: [
@@ -126,6 +213,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.16.4',
+    changes: ['new'],
     date: '17.12.2026',
     title: 'Kapitulacje, apatia i cykle Fed (sugestie z odcinka Cowena)',
     items: [
@@ -136,6 +225,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.15.4',
+    changes: ['new'],
     date: '17.12.2026',
     title: 'Nowości: Rano w 30 s, Replay, opcje i altcoiny',
     items: [
@@ -147,6 +238,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.14.4',
+    changes: ['new'],
     date: '17.12.2026',
     title: 'Kula Śnieżna: zakupy wpisujesz w jednym miejscu',
     items: [
@@ -157,6 +250,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.13.4',
+    changes: ['new', 'fix'],
     date: '17.12.2026',
     title: 'Wiadomości: odświeżanie i analiza na żądanie',
     items: [
@@ -166,6 +261,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.12.3',
+    changes: ['new'],
     date: '17.12.2026',
     title: 'Rok do roku: średnia z zaznaczonych lat',
     items: [
@@ -174,6 +271,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.11.3',
+    changes: ['new'],
     date: '17.12.2026',
     title: 'Pomysły z odcinka Cowena „The Bottoming Process”',
     items: [
@@ -185,6 +284,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.10.3',
+    changes: ['new'],
     date: '17.12.2026',
     title: 'Wiadomości: odcinki twórców z YouTube',
     items: [
@@ -195,6 +296,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.9.3',
+    changes: ['new'],
     date: '17.12.2026',
     title: 'Nastrój ulicy: co myśli zwykły Kowalski',
     items: [
@@ -204,6 +307,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.8.3',
+    changes: ['new'],
     date: '17.12.2026',
     title: 'Moduły w stylu Into the Cryptoverse',
     items: [
@@ -216,6 +321,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.7.3',
+    changes: ['new'],
     date: '17.12.2026',
     title: 'Odświeżanie przeciągnięciem w dół',
     items: [
@@ -224,6 +331,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.6.3',
+    changes: ['new', 'fix'],
     date: '16.12.2026',
     title: 'Wyszukiwarka, która naprawdę znajduje',
     items: [
@@ -234,6 +343,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.5.2',
+    changes: ['new'],
     date: '16.12.2026',
     title: 'Język aplikacji: polski i angielski',
     items: [
@@ -243,6 +354,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.4.2',
+    changes: ['new', 'fix'],
     date: '16.12.2026',
     title: 'Koszt holderów, model Saylora, gra i lepsze okienka',
     items: [
@@ -257,6 +370,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.3.1',
+    changes: ['new'],
     date: '16.12.2026',
     title: 'Profil inwestora, cele, świece na Starcie, wyciąg dla AI i strategia',
     items: [
@@ -269,6 +384,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.2.1',
+    changes: ['new', 'fix'],
     date: '16.12.2026',
     title: 'Ryzyko jak u Cowena i aktualizacje bez odinstalowania',
     items: [
@@ -285,6 +402,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.1.0',
+    changes: ['new'],
     date: '15.12.2026 (wieczór)',
     title: 'Plan z repozytorium i burza mózgów',
     items: [
@@ -297,6 +416,8 @@ export const CHANGELOG: Release[] = [
     ],
   },
   {
+    version: '1.0.0',
+    changes: ['new'],
     date: '15.12.2026 (popołudnie)',
     title: 'Kompas, widgety i Chart Lab',
     items: [

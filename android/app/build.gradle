@@ -7,10 +7,11 @@ android {
         applicationId "com.saz.cyclemetric"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        // Numer wersji rośnie z każdym buildem w CI (GitHub run number), żeby nowa instalka
+        // versionCode rośnie z każdym buildem w CI (GitHub run number), żeby nowa instalka
         // zawsze była „nowsza” i Android pozwalał nadpisać aplikację bez odinstalowania.
+        // versionName (np. 1.27.1) pochodzi z najnowszego wpisu src/data/changelog.ts.
         versionCode((System.getenv("CM_VERSION_CODE") ?: "1").toInteger())
-        versionName "1.0." + (System.getenv("CM_VERSION_CODE") ?: "0")
+        versionName(System.getenv("CM_VERSION_NAME") ?: "0.0.0-lokalna")
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

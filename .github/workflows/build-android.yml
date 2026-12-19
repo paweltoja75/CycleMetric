@@ -13,8 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HAS_KS: ${{ secrets.CM_DEBUG_KEYSTORE != '' }}
+      # versionCode Androida = numer buildu (musi rosnąć, żeby telefon przyjął aktualizację).
+      # Wersję widoczną (MAJOR.MINOR.PATCH) bierzemy z najnowszego wpisu src/data/changelog.ts.
       CM_VERSION_CODE: ${{ github.run_number }}
-      VITE_APP_VERSION: 1.0.${{ github.run_number }}
+      VITE_APP_BUILD: ${{ github.run_number }}
     steps:
       - name: Pobierz kod repozytorium
         uses: actions/checkout@v4
@@ -32,6 +34,9 @@ jobs:
           java-version: "17"
           # pamięć podręczna zależności Gradle: mniej pobrań z Maven Central (limit 429)
           cache: gradle
+
+      - name: Odczytaj numer wersji z „Co nowego”
+        run: echo "CM_VERSION_NAME=$(node scripts/app/version.mjs)" >> "$GITHUB_ENV"
 
       - name: Zainstaluj zależności
         run: npm ci
@@ -102,4 +107,4 @@ jobs:
           gh release create debug-latest CycleMetric-by-SAZ-debug.apk \
             --prerelease \
             --title "CycleMetric by SAZ — debug APK" \
-            --notes "Wersja 1.0.${{ github.run_number }} z commita ${GITHUB_SHA::7}. Instaluje się na poprzednią wersję bez odinstalowania (ten sam klucz podpisu). Wersja testowa, nie do sklepu Play."
+            --notes "Wersja ${CM_VERSION_NAME} (build ${{ github.run_number }}) z commita ${GITHUB_SHA::7}. Instaluje się na poprzednią wersję bez odinstalowania (ten sam klucz podpisu). Wersja testowa, nie do sklepu Play."

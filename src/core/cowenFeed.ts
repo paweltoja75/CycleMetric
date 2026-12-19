@@ -5,7 +5,8 @@
  */
 import { fetchWithTimeout } from './dataClient';
 import { type Video } from './streetData';
-import { COWEN_ID, analyzeManual, analyzeNext, creatorFeeds, creators, localAnalyses } from './creators';
+import { COWEN_ID, analyzeManual, analyzeNext, creatorFeeds, creators, interruptedRun, localAnalyses } from './creators';
+export { interruptedRun };
 
 export const FEED_URL = 'https://raw.githubusercontent.com/paweltoja75/CycleMetric/main/docs/cowen/feed.json';
 /** Kanały, które ogląda automat w repo (tych telefon nie analizuje sam). */
@@ -35,6 +36,8 @@ export interface Episode {
   oc?: string[];
   /** analiza zrobiona na tym telefonie */
   local?: boolean;
+  /** szczegóły analizy usunięte, by zrobić miejsce; zostaje informacja, że odcinek jest przeanalizowany */
+  skrot?: boolean;
   /** liczby twórcy vs odczyty aplikacji (analiza na telefonie) */
   porownanie?: Array<{ wskaznik?: string; u_tworcy?: string; w_cyclemetric?: string; wniosek?: string }>;
   /** dane, których aplikacji brakuje do lepszego odtworzenia analizy */
@@ -159,8 +162,18 @@ export async function analyzeNow(id: string): Promise<CowenCache> {
     (ep ? { id, title: ep.title, ch: ep.ch || 'Benjamin Cowen', t: Date.parse(ep.date + 'T12:00:00Z'), views: 0, short: false } : undefined);
   if (!v) throw new Error('Nie znalazłem tego odcinka. Odśwież listę.');
   busy = true;
-  try { await analyzeManual(v); } finally { busy = false; }
-  return loadCowen(true);
+  let e: Episode;
+  try { e = await analyzeManual(v); } finally { busy = false; }
+  const out = await loadCowen(true).catch(() => cachedCowen() ?? { at: Date.now(), episodes: [] });
+  // Gotowa analiza musi być na liście, nawet gdy RSS albo zapis zawiodły (inaczej wraca przycisk i limit przepada po cichu).
+  const i = out.episodes.findIndex((x) => x.id === id);
+  if (i < 0 || out.episodes[i].pending) {
+    const episodes = i < 0 ? [e, ...out.episodes] : out.episodes.map((x, k) => (k === i ? e : x));
+    const fixed = { ...out, episodes };
+    saveCowen(fixed);
+    return fixed;
+  }
+  return out;
 }
 
 /** Czy ten kanał ogląda automat w repo. */

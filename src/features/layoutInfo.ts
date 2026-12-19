@@ -100,7 +100,7 @@ export function buildAppMap(): { zasady: string[]; sekcje: MapEntry[] } {
       'Nowa rzecz nie dostaje nowej strony. Najpierw: seria lub przełącznik na istniejącym wykresie, wiersz istniejącej karty, pozycja istniejącego przełącznika.',
       'Jeśli dane są podobne do istniejących, połącz je (średnia, składnik syntezy, wspólny wykres) zamiast duplikować.',
       `Limity: ${LIMITS.tabs} zakładek Analizy, ${LIMITS.subs} podzakładki na zakładkę, ${LIMITS.blocks} bloki na ekran, ${LIMITS.items} pozycji w przełączniku.`,
-      'Start → Agregat rynku: jedna liczba 0–1 z sześciu filarów (cena BTC, on-chain, nastroje, płynność, stres i recesja, cykl 4-letni) na wykresie wybranego aktywa. Nowy wskaźnik makro, on-chain albo nastrojów najpierw dołóż do karty swojego filaru, a trafi też do agregatu (src/math/marketAggregate.ts).',
+      'Start → Pulpit → Agregat rynku: jedna biała linia rynku światowego bez krypto, z sześciu filarów (dodruk i ilość pieniądza, Fed i dolar, giełda i wycena, stres finansowy, gospodarka, inflacja) na osi kryzys (0, czerwień) – dodruk i pompowanie (1, zieleń). BTC tylko do porównania. Nowy wskaźnik makro dołóż jako składnik filaru w src/math/worldPulse.ts.',
       'Przy każdej zmianie sprawdź, czy coś przenieść, scalić albo schować w przełącznik. Źródło prawdy: src/features/layout.ts.',
     ],
     sekcje,

@@ -31,20 +31,16 @@ const ic={
 const S=n=>`<svg viewBox="0 0 24 24"${n==='gear'?' class="gear"':''}>${ic[n]}</svg>`;
 const tabs=[['start','Start','home'],['analiza','Analiza','an'],['raporty','Raporty','rep'],['wiecej','Więcej','more']];
 let cur='start';
-let stv=(()=>{try{return JSON.parse(localStorage.getItem('cm_start_view')||'"pulpit"')}catch(e){return 'pulpit'}})();
 const startHTML=()=>`
 <button class="fresh" data-info="data" style="width:100%"><span class="dot" style="background:${srcDot()}"></span><span>${srcTxt()}</span><span class="sm">· ${LV.time} · szczegóły</span><span style="margin-left:auto">›</span></button>
 <div data-feat="update"></div><div data-feat="alerts"></div>
-<div class="seg" id="stvSeg" role="tablist" aria-label="Widok Startu" style="grid-template-columns:1fr 1fr;margin:10px 0 4px"><button class="${stv==='agg'?'':'on'}" data-stv="pulpit" role="tab" aria-selected="${stv!=='agg'}" style="min-height:40px">Pulpit</button><button class="${stv==='agg'?'on':''}" data-stv="agg" role="tab" aria-selected="${stv==='agg'}" style="min-height:40px">Agregat rynku</button></div>
-<div id="stAgg"${stv==='agg'?'':' hidden'}>${stv==='agg'?'<div data-feat="aggregate"></div>':''}</div>
-<div id="stPulpit"${stv==='agg'?' hidden':''}>
 <section data-w="morning" class="card"><div data-feat="morning"></div></section>
 <section data-w="asset" class="card"><div class="row"><span class="eb">Główne aktywo</span><button class="chip" data-info="asset" id="apc" style="min-height:36px">BTC / USD ▾</button></div>
  <div class="price" id="aprice">59 935,67</div><div class="up" id="achg">▲ +2,48% <span class="sm">(24h)</span></div>
  <div class="row sm" style="margin-top:8px"><b id="ard" style="color:var(--t);font-size:13px"></b></div><div id="as-root"></div></section>
-<section data-w="metrics" class="grid">
+<section data-w="agg" class="card"><div data-feat="aggregate"></div></section>
+<section data-w="metrics" class="grid" style="grid-template-columns:1fr 1fr">
  <div class="m"><span class="l">Ryzyko <button class="i" data-info="risk" aria-label="Informacje: Ryzyko">ⓘ</button></span><b>${fr(LV.risk)}</b><span class="tag ${rcls(LV.risk)}">● ${rlab(LV.risk)}</span></div>
- <div data-feat="aggtile" style="display:contents"></div>
  <div class="m"><span class="l">Faza cyklu <button class="i" data-info="cycle" aria-label="Informacje: Faza cyklu">ⓘ</button></span><b>${LV.phase}%</b><span class="tag wa">Rok ${LV.year}/4</span></div></section>
 <section data-w="riskscale" class="card"><div class="row"><h2>Ryzyko 0,00–1,00</h2><button class="i" data-info="risk" aria-label="Informacje">ⓘ</button></div>
  <div class="scale"><div class="mk" id="mk" style="left:${R0()}%"></div></div>
@@ -65,16 +61,14 @@ const startHTML=()=>`
 <div class="sm" id="ptick0" style="margin-top:6px">${(()=>{const k=snowCalc();return (k.pct==null?"":(k.pnl>=0?"Zysk ":"Strata ")+sg(k.pct)+"% · ")+"cel "+Math.round(k.prog*100)+"% z "+f0(GOAL.target)+" USD"})()}</div>
 <div data-feat="snowchart"></div><button class="sbtn" data-go="wiecej" style="margin-top:10px;background:transparent">Szczegóły Kuli Śnieżnej ›</button></section>
 <button class="sbtn" id="snap" data-lvl="s" style="margin-top:12px">+ Zapisz migawkę do BRIEF</button>
-</div>
 `;
 function render(){
  const v=document.getElementById('view');
  v.innerHTML=cur==='start'?startHTML():cur==='analiza'?anHTML():cur==='raporty'?repHTML():cur==='wiecej'?moreHTML():`<p class="eb">${tabs.find(t=>t[0]===cur)[1]}</p><h1>${tabs.find(t=>t[0]===cur)[1]}</h1><div class="ph">Ekran w budowie.<br>Najpierw ustalamy wygląd Startu.</div>`;
  document.getElementById('nav').innerHTML=tabs.map(t=>`<button data-go="${t[0]}" ${t[0]===cur?'aria-current="page"':''}>${S(t[2])}${t[1]}</button>`).join('');
- v.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));v.querySelectorAll('[data-stv]').forEach(b=>b.onclick=()=>setStv(b.dataset.stv));bind();bindA();bindB();paint();if(window.__CM_FEAT__)window.__CM_FEAT__(v);
+ v.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));bind();bindA();bindB();paint();if(window.__CM_FEAT__)window.__CM_FEAT__(v);
  document.querySelectorAll('#nav [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 }
-function setStv(x){stv=x==='agg'?'agg':'pulpit';try{localStorage.setItem('cm_start_view',JSON.stringify(stv))}catch(e){}const ag=$('stAgg'),pu=$('stPulpit');if(!ag||!pu)return;ag.hidden=stv!=='agg';pu.hidden=stv==='agg';document.querySelectorAll('#stvSeg [data-stv]').forEach(b=>{const on=b.dataset.stv===stv;b.classList.toggle('on',on);b.setAttribute('aria-selected',String(on))});if(stv==='agg'&&!ag.firstChild){ag.innerHTML='<div data-feat="aggregate"></div>';if(window.__CM_FEAT__)window.__CM_FEAT__(ag)}window.scrollTo(0,0)}
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
 function bands(r){const e=[.09,.18,.27,.36,.45];for(let i=0;i<5;i++)if(r<e[i])return 5-i;if(r<.55)return 0;const s=[.64,.73,.82,.91];for(let i=0;i<4;i++)if(r<s[i])return-(i+1);return-5}
 function sim(v){const r=v/100;$('mk').style.left=v+'%';const st=rlab(r);$('rtxt').textContent=r.toFixed(2).replace('.',',')+' \u00b7 '+st+(v!==R0()?' (symulacja)':'');
@@ -143,9 +137,9 @@ function bindA(){
  if(window.__CM_CHART__&&$('cl-root'))window.__CM_CHART__.lab($('cl-root'));
 }
 let sn=0,ws=load('cm_ws',0);
-const WSP=[null,['morning','asset','metrics','quick','avgs'],['morning','metrics','riskscale','fng','quick','dca','avgs'],['morning','asset','macro','quick','avgs','metrics'],null];
-const WSN=[['morning','Rano w 30 s'],['asset','Główne aktywo'],['metrics','Metryki'],['riskscale','Skala ryzyka'],['fng','Strach i chciwość'],['quick','Szybki podgląd'],['dca','Dynamic DCA'],['avgs','Cykl i średnie'],['macro','Wydarzenie makro'],['snow','Kula Śnieżna']];
-let WSC=load('cm_ws_custom',WSN.map(x=>x[0]));
+const WSP=[null,['morning','asset','agg','metrics','quick','avgs'],['morning','agg','metrics','riskscale','fng','quick','dca','avgs'],['morning','asset','agg','macro','quick','avgs','metrics'],null];
+const WSN=[['morning','Rano w 30 s'],['asset','Główne aktywo'],['agg','Agregat rynku'],['metrics','Metryki'],['riskscale','Skala ryzyka'],['fng','Strach i chciwość'],['quick','Szybki podgląd'],['dca','Dynamic DCA'],['avgs','Cykl i średnie'],['macro','Wydarzenie makro'],['snow','Kula Śnieżna']];
+let WSC=load('cm_ws_custom',WSN.map(x=>x[0]));if(!load('cm_ws_agg',0)){if(!WSC.includes('agg'))WSC.push('agg');save('cm_ws_custom',WSC);save('cm_ws_agg',1)}
 function applyWs(){const allow=ws===4?WSC:WSP[ws];document.querySelectorAll('#view [data-w]').forEach(el=>el.style.display=!allow||allow.includes(el.dataset.w)?'':'none')}
 const NOTES=load('cm_notes',[]);window.__CM_NOTES__=NOTES;
 const PIN="<svg class='pin' viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3H7l3-3zM12 12v9'/></svg>";
@@ -250,7 +244,7 @@ let mf=0;const DAY=864e5,NOW=()=>new Date();
 const SUPPLY=h=>{let s=0,r=50,x=h+1;while(x>0&&r>1e-8){const b=Math.min(x,210000);s+=b*r;x-=b;r/=2}return s};
 window.__CM_CUR__=()=>({page:cur,an,sub:SUB[cur==='analiza'?an:cur],picks:Object.fromEntries(LY.LAYOUT.flatMap(t=>t.subs.flatMap(x=>x.blocks.filter(b=>b.sw).map(b=>[b.sw,PICK[b.sw]||0])))),mf});
 const navSet=t=>{const r=LY.resolve(t);if(r.an)an=r.an;if(r.sub)SUB[r.page==='analiza'?an:r.page]=r.sub;Object.assign(PICK,r.picks);if(r.mf!=null)mf=r.mf;cur=r.page};
-window.__CM_NAV__=(t,quiet)=>{if(quiet){navSet(t);render();return}closeAll();navSet(t);render();scrollTo(0,0);if(t.page==='start'&&(t.sheet==='agg'||(t.find&&String(t.find).startsWith('w:'))))setStv(t.sheet==='agg'?'agg':'pulpit');setTimeout(()=>{if(t.sheet==='agg'){}else if(t.sheet==='set')openSet();else if(t.sheet==='help')document.getElementById('d-help')?.click();else if(t.sheet==='dca')cfgDca();else if(t.sheet==='hold')cfgHold();else if(t.sheet&&t.sheet.indexOf('info:')===0)info(t.sheet.slice(5));if(t.find&&window.__CM_FIND__)window.__CM_FIND__(t.find)},80)};
+window.__CM_NAV__=(t,quiet)=>{if(quiet){navSet(t);render();return}closeAll();navSet(t);render();scrollTo(0,0);setTimeout(()=>{if(t.sheet==='agg'&&window.__CM_FIND__)window.__CM_FIND__('w:agg');else if(t.sheet==='set')openSet();else if(t.sheet==='help')document.getElementById('d-help')?.click();else if(t.sheet==='dca')cfgDca();else if(t.sheet==='hold')cfgHold();else if(t.sheet&&t.sheet.indexOf('info:')===0)info(t.sheet.slice(5));if(t.find&&window.__CM_FIND__)window.__CM_FIND__(t.find)},80)};
 const CYX=[
 ['Halving BTC','4 lata','Rynek','Obliczone',()=>(NOW()-new Date(2024,3,20))/(1461*DAY),()=>Math.round((NOW()-new Date(2024,3,20))/DAY)+' dni od halvingu (kwiecie\u0144 2024). Dno 2022 wypad\u0142o ok. 925 dni po poprzednim halvingu.','Kalendarz halving\u00f3w'],
 ['Zegar BTC od szczytu','52\u201358 tyg. bessy','Rynek','Obliczone',()=>(NOW()-new Date(2025,9,6))/(406*DAY),()=>Math.round((NOW()-new Date(2025,9,6))/DAY)+' dni od szczytu (pa\u017adziernik 2025). Trzy poprzednie dna: 363\u2013406 dni po szczycie. To okno, nie data.','Cena dzienna, data szczytu'],

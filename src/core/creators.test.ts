@@ -105,3 +105,76 @@ describe('porównanie i brakujące dane', () => {
     expect(g.find(([k]) => k === 'Dane do pozyskania')?.[1][0].text).toContain('Exchange netflow');
   });
 });
+
+describe('analiza na telefonie nie przepada', () => {
+  const ep = (id: string, date: string, big = 0) => ({ id, title: id, date, url: '', thumb: '', ch: 'X', oc: big ? ['x'.repeat(big)] : undefined }) as unknown as import('./cowenFeed').Episode;
+  /** Pamięć jak w telefonie: limit znaków, po przekroczeniu wyjątek QuotaExceeded. */
+  const store = (cap: number, init: Record<string, string> = {}) => {
+    const m = new Map(Object.entries(init));
+    const used = () => [...m.values()].reduce((a, v) => a + v.length, 0);
+    return { m, setItem(k: string, v: string) { const old = m.get(k)?.length ?? 0; if (used() - old + v.length > cap) throw new Error('QuotaExceededError'); m.set(k, v); }, removeItem(k: string) { m.delete(k); } };
+  };
+  it('przy pełnej pamięci zwalnia odtwarzalną kopię listy i zapisuje analizę', async () => {
+    const { saveAnalysis, localAnalyses } = await import('./creators');
+    const s = store(4520, { cm_cowen_v1: 'x'.repeat(4500) });
+    expect(saveAnalysis(ep('a1', '2026-12-19'), s)).toBe(true);
+    expect(s.m.has('cm_cowen_v1')).toBe(false);
+    expect(JSON.parse(s.m.get('cm_yt_an_v1')!).a1.id).toBe('a1');
+    expect(localAnalyses().a1).toBeTruthy(); // zostaje też w pamięci sesji
+  });
+  it('gdy nic nie pomaga, zwraca false, ale wynik zostaje widoczny w tej sesji', async () => {
+    const { saveAnalysis, localAnalyses } = await import('./creators');
+    expect(saveAnalysis(ep('a2', '2026-12-19', 900), store(100))).toBe(false);
+    expect(localAnalyses().a2?.id).toBe('a2');
+  });
+  it('ten sam odcinek naraz idzie do Google tylko raz', async () => {
+    const { analyzeOnPhone, analyzingNow } = await import('./creators');
+    let calls = 0;
+    const json = { streszczenie: 's', teza_glowna: 't' };
+    const orig = globalThis.fetch;
+    globalThis.fetch = (async (u: string) => {
+      if (String(u).includes('/models?')) return { ok: true, json: async () => ({ models: [{ name: 'models/gemini-3.5-flash', supportedGenerationMethods: ['generateContent'] }] }) };
+      if (String(u).includes(':generateContent')) { calls++; await new Promise((r) => setTimeout(r, 20)); return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(json) }] } }] }) }; }
+      throw new Error('offline');
+    }) as unknown as typeof fetch;
+    try {
+      const v = { id: 'vid1', title: 't', ch: 'X', t: Date.now(), views: 0, short: false };
+      const [a, b] = [analyzeOnPhone(v, 'k'), analyzeOnPhone(v, 'k')];
+      expect(analyzingNow()).toBe(true);
+      expect((await a).id).toBe('vid1');
+      expect(await b).toBe(await a);
+      expect(calls).toBe(1);
+      expect(analyzingNow()).toBe(false);
+    } finally { globalThis.fetch = orig; }
+  });
+});
+
+describe('nadpisywanie analiz innych twórców (Cowen ma pierwszeństwo)', () => {
+  const big = 'x'.repeat(2000);
+  const ep = (id: string, ch: string, day: number) => ({ id, title: id, date: `2026-11-${String(day).padStart(2, '0')}`, url: '', thumb: '', ch, teza: 't-' + id, streszczenie: big }) as unknown as import('./cowenFeed').Episode;
+  const store = (cap: number) => {
+    const m = new Map<string, string>();
+    const used = () => [...m.values()].reduce((a, v) => a + v.length, 0);
+    return { m, setItem(k: string, v: string) { const old = m.get(k)?.length ?? 0; if (used() - old + v.length > cap) throw new Error('QuotaExceededError'); m.set(k, v); }, removeItem(k: string) { m.delete(k); } };
+  };
+  const saved = (s: ReturnType<typeof store>) => JSON.parse(s.m.get('cm_yt_an_v1')!) as Record<string, import('./cowenFeed').Episode>;
+  it('krótki wpis zostawia tytuł, tezę i znak „przeanalizowane”', async () => {
+    const { compactEpisode } = await import('./creators');
+    const c = compactEpisode(ep('z1', 'Inny', 1));
+    expect(c).toMatchObject({ id: 'z1', teza: 't-z1', skrot: true });
+    expect(c.streszczenie).toBeUndefined();
+  });
+  it('przy braku miejsca skraca najpierw najstarsze analizy innych twórców, Cowen zostaje pełny', async () => {
+    const { saveAnalysis } = await import('./creators');
+    const s = store(1_000_000);
+    saveAnalysis(ep('cow1', 'Benjamin Cowen', 1), s);
+    for (let d = 2; d <= 6; d++) saveAnalysis(ep('o' + d, 'Inny', d), s);
+    const small = store(JSON.stringify(saved(s)).length + 1000); // zmieści się tylko po skróceniu
+    small.m.set('cm_yt_an_v1', s.m.get('cm_yt_an_v1')!);
+    expect(saveAnalysis(ep('o7', 'Inny', 7), small)).toBe(true);
+    const r = saved(small);
+    expect(r.o7.streszczenie).toBe(big);
+    expect(r.cow1.skrot).toBeUndefined();
+    expect(r.o2.skrot && r.o3.skrot).toBe(true); // dwie najstarsze innych twórców
+  });
+});
