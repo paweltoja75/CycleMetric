@@ -5,6 +5,7 @@
  * (klucz i wyniki zostają tylko na tym telefonie).
  */
 import { fetchWithTimeout } from './dataClient';
+import { appSnapshotText } from './appSnapshot';
 import { parseYtFeed, type Video } from './streetData';
 import type { Episode } from './cowenFeed';
 
@@ -162,18 +163,22 @@ function saveAnalysis(e: Episode): void {
   ls.set(AN_KEY, Object.fromEntries(keep.map((x) => [x.id, x])));
 }
 
-const PHONE_PROMPT = (ch: string, mapa = '') => `Obejrzyj CAŁY film (obraz i dźwięk) twórcy ${ch}. Zwróć WYŁĄCZNIE JSON, teksty po polsku:
+const PHONE_PROMPT = (ch: string, mapa = '', odczyty = '') => `Obejrzyj CAŁY film (obraz i dźwięk) twórcy ${ch}. Zwróć WYŁĄCZNIE JSON, teksty po polsku:
 {"streszczenie":"5-8 zdań","teza_glowna":"1 zdanie","nastawienie":"byczy|niedzwiedzi|neutralny|mieszany","horyzont":"...",
 "kluczowe_punkty":["5-10 rzeczy, które tłumaczy"],
 "wskazniki":[{"nazwa":"...","odczyt_teraz":"...","interpretacja":"...","nowy":false}],
 "warunki_scenariusze":[{"jesli":"...","to":"..."}],
 "os_czasu":[{"czas":"mm:ss","co_widac":"jaki wykres/wskaźnik jest na ekranie","co_mowi":"..."}],
 "sekcje_aplikacji":[{"sekcja":"Pulpit|Terminal/DCA|Chart Lab|Ryzyko|Nastroje|On-chain|Makro|Cykle|Kompas|Akademia|BRIEF|Surowce|Nowa sekcja","co_wyjasnia":"...","sugestia":"...","gdzie":"dokładna ścieżka z MAPY: zakładka → podzakładka → karta","laczy_z":"istniejąca karta/wskaźnik, który to wspiera lub dubluje","forma":"rozbudowa karty|przełącznik w karcie|seria na wykresie|scalenie/średnia z istniejącym|nowa karta obok|nowa sekcja"}],
-"pomysly_dla_cyclemetric":[{"pomysl":"...","dane_darmowe":"...","priorytet":"wysoki|sredni|niski","gdzie":"...","laczy_z":"...","forma":"..."}]}
+"pomysly_dla_cyclemetric":[{"pomysl":"...","dane_darmowe":"...","priorytet":"wysoki|sredni|niski","gdzie":"...","laczy_z":"...","forma":"..."}],
+"porownanie_z_aplikacja":[{"wskaznik":"...","u_tworcy":"odczyt/teza w filmie","w_cyclemetric":"nasz odczyt z listy AKTUALNE ODCZYTY albo 'brak'","wniosek":"zgodne / rozbieżne i dlaczego"}],
+"potrzebne_dane":[{"dane":"jakich danych brakuje aplikacji, żeby lepiej odtworzyć analizę z filmu","po_co":"co by to poprawiło","zrodlo_darmowe":"skąd wziąć za darmo albo 'brak'","gdzie":"miejsce z MAPY"}]}
 Opisuj tylko to, co naprawdę słychać i widać.
+Porównaj liczby z filmu z AKTUALNYMI ODCZYTAMI CYCLEMETRIC (jeśli są poniżej). Gdy twórca używa danych, których aplikacja nie ma, wpisz je do "potrzebne_dane".
 Każdą sugestię przypisz do miejsca z MAPY. Najpierw szukaj istniejącej karty i proponuj rozbudowę, przełącznik albo scalenie obok podobnych danych; nową kartę tylko, gdy nic nie pasuje.
-Jeśli film NIE dotyczy rynków, inwestowania, ekonomii ani krypto (np. gry, rozrywka), zwróć puste listy "sekcje_aplikacji" i "pomysly_dla_cyclemetric", a resztę wypełnij normalnie.
-${mapa}`;
+Jeśli film NIE dotyczy rynków, inwestowania, ekonomii ani krypto (np. gry, rozrywka), zwróć puste listy "sekcje_aplikacji" i "pomysly_dla_cyclemetric", a resztę wypełnij normalnie (wtedy też puste "porownanie_z_aplikacja" i "potrzebne_dane").
+${mapa}
+${odczyty}`;
 
 /** Wynik Gemini → karta odcinka (ta sama postać co z automatu w repo). */
 export function toEpisode(v: Video, d: Record<string, unknown>): Episode {
@@ -188,7 +193,8 @@ export function toEpisode(v: Video, d: Record<string, unknown>): Episode {
     wskazniki: arr<W>(d.wskazniki).map((w) => ({ n: w.nazwa ?? '', o: w.odczyt_teraz, i: w.interpretacja, nowy: !!w.nowy })),
     scenariusze: arr<S>(d.warunki_scenariusze).map((s) => `Jeśli ${s.jesli ?? ''} → ${s.to ?? ''}`),
     oc: arr<T>(d.os_czasu).map((t) => `[${t.czas ?? ''}] Ekran: ${t.co_widac ?? ''} · Mówi: ${t.co_mowi ?? ''}`),
-    sekcje: arr(d.sekcje_aplikacji), pomysly: arr(d.pomysly_dla_cyclemetric), local: true,
+    sekcje: arr(d.sekcje_aplikacji), pomysly: arr(d.pomysly_dla_cyclemetric),
+    porownanie: arr(d.porownanie_z_aplikacja), dane: arr(d.potrzebne_dane), local: true,
   };
 }
 
@@ -236,7 +242,8 @@ async function models(key: string): Promise<string[]> {
 export async function analyzeOnPhone(v: Video, key = geminiKey()): Promise<Episode> {
   let last: unknown;
   for (const m of await models(key)) {
-    try { return await analyzeWith(v, key, m); } catch (e) { last = e; if (!/HTTP (400|403|404|429)/.test(String(e))) break; }
+    // 503 „duże obciążenie” i 500 też zdarzają się tylko jednemu modelowi, więc próbujemy następnego
+    try { return await analyzeWith(v, key, m); } catch (e) { last = e; if (!/HTTP (400|403|404|429|500|503)/.test(String(e))) break; }
   }
   throw last instanceof Error ? last : new Error('Gemini niedostępny');
 }
@@ -247,7 +254,7 @@ async function analyzeWith(v: Video, key: string, model: string): Promise<Episod
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({ contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${v.id}` } }, { text: PHONE_PROMPT(v.ch, await appMapText()) }] }],
+      body: JSON.stringify({ contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${v.id}` } }, { text: PHONE_PROMPT(v.ch, await appMapText(), appSnapshotText()) }] }],
         generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }),
     });
     if (!r.ok) throw new Error(`Gemini: HTTP ${r.status}`);
@@ -260,16 +267,29 @@ async function analyzeWith(v: Video, key: string, model: string): Promise<Episod
 }
 
 const TRY_KEY = 'cm_yt_try';
-/** Ile analiz telefon zrobił w ostatnich 24 h i ile odcinków czeka w kolejce. */
+/** Ile analiz telefon zrobił od ostatniego odnowienia limitu Google i ile odcinków czeka w kolejce. */
 const CAP_KEY = 'cm_yt_cap';
-/** Limit dopasowuje się sam: gdy Google zwróci „limit wyczerpany” (429), zapamiętujemy, ile się udało, i robimy przerwę. */
-export function learnedCap(): { max: number; pauseUntil: number } { return ls.get(CAP_KEY, { max: MAX_PER_DAY, pauseUntil: 0 }); }
+/**
+ * Limit Google odnawia się codziennie o północy czasu pacyficznego (ok. 9:00 w Polsce zimą, 8:00 latem).
+ * Gdy Google zwróci „limit wyczerpany” (429), czekamy do najbliższego odnowienia, a potem wracamy do pełnego limitu.
+ * Ten sam klucz może zużywać też bot w repo, więc dzisiejszy wynik nie obniża limitu na kolejne dni.
+ */
+export function nextQuotaReset(now = Date.now()): number {
+  const d = new Date(now);
+  let t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 8, 5); // 00:05 PST
+  if (t <= now) t += 86_400_000;
+  return t;
+}
+export function learnedCap(now = Date.now()): { max: number; pauseUntil: number } {
+  const c = ls.get(CAP_KEY, { max: MAX_PER_DAY, pauseUntil: 0 });
+  return now >= c.pauseUntil ? { max: MAX_PER_DAY, pauseUntil: 0 } : c;
+}
 export function onQuotaHit(usedToday: number, now = Date.now()): void {
-  ls.set(CAP_KEY, { max: Math.max(1, Math.min(MAX_PER_DAY, usedToday - 1 || 1)), pauseUntil: now + 6 * 3600_000 });
+  ls.set(CAP_KEY, { max: Math.max(1, Math.min(MAX_PER_DAY, usedToday)), pauseUntil: nextQuotaReset(now) });
 }
 export function phoneBudget(videos: Video[] = []): { used: number; max: number; queue: number } {
   const tries = ls.get<Record<string, number>>(TRY_KEY, {});
-  const used = Object.values(tries).filter((t) => Date.now() - t < 86_400_000).length;
+  const used = Object.values(tries).filter((t) => t >= nextQuotaReset() - 86_400_000).length;
   const done = localAnalyses();
   const queue = videos.filter((x) => !x.short && x.ch !== 'Benjamin Cowen' && !done[x.id] && Date.now() - x.t < 14 * 86_400_000).length;
   return { used, max: learnedCap().max, queue };
@@ -279,7 +299,7 @@ export async function analyzeNext(videos: Video[], skip: Set<string>): Promise<E
   const key = geminiKey();
   if (!key) return null;
   const tries = ls.get<Record<string, number>>(TRY_KEY, {});
-  const today = Object.values(tries).filter((t) => Date.now() - t < 86_400_000).length;
+  const today = Object.values(tries).filter((t) => t >= nextQuotaReset() - 86_400_000).length;
   const cap = learnedCap();
   if (today >= cap.max || Date.now() < cap.pauseUntil) return null;
   const done = localAnalyses();
@@ -290,8 +310,6 @@ export async function analyzeNext(videos: Video[], skip: Set<string>): Promise<E
   ls.set(TRY_KEY, Object.fromEntries(Object.entries(tries).filter(([, t]) => Date.now() - t < 7 * 86_400_000)));
   try {
     const e = await analyzeOnPhone(v, key);
-    // co tydzień próbujemy podnieść wyuczony limit o 1, gdyby Google go zwiększył
-    if (cap.max < MAX_PER_DAY && Date.now() - cap.pauseUntil > 7 * 86_400_000) ls.set(CAP_KEY, { max: cap.max + 1, pauseUntil: 0 });
     return e;
   } catch (err) {
     if (/HTTP 429/.test(String(err))) { delete tries[v.id]; ls.set(TRY_KEY, tries); onQuotaHit(today + 1); }
@@ -308,7 +326,7 @@ export async function analyzeManual(v: Video): Promise<Episode> {
   if (!key) throw new Error('Najpierw dodaj darmowy klucz Gemini w zakładce Obserwowani.');
   const cap = learnedCap();
   const tries = ls.get<Record<string, number>>(TRY_KEY, {});
-  const today = Object.values(tries).filter((t) => Date.now() - t < 86_400_000).length;
+  const today = Object.values(tries).filter((t) => t >= nextQuotaReset() - 86_400_000).length;
   if (Date.now() < cap.pauseUntil) throw new Error(`Google chwilowo ogranicza Twój darmowy limit. Spróbuj po ${new Date(cap.pauseUntil).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}.`);
   tries[v.id] = Date.now();
   ls.set(TRY_KEY, tries);
@@ -319,6 +337,8 @@ export async function analyzeManual(v: Video): Promise<Episode> {
     if (/HTTP 429/.test(m)) { delete tries[v.id]; ls.set(TRY_KEY, tries); onQuotaHit(today + 1); throw new Error('Wyczerpany dzienny limit Gemini. Spróbuj jutro.'); }
     if (/HTTP 40[03]/.test(m)) throw new Error('Google nie przyjął klucza albo tego filmu (np. prywatny, „Members first” lub transmisja na żywo).');
     if (/abort/i.test(m)) throw new Error('Analiza trwała za długo (ponad 5 min). Spróbuj ponownie.');
+    if (/HTTP 50[03]/.test(m)) throw new Error('Serwery Google są teraz przeciążone. Spróbuj za kilka minut.');
+    if (/JSON/i.test(m)) throw new Error('Gemini zwrócił niepełną odpowiedź. Spróbuj ponownie.');
     throw new Error('Nie udało się przeanalizować. Sprawdź internet i spróbuj ponownie.');
   }
 }

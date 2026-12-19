@@ -47,6 +47,25 @@ describe('wiadomości Cowena', () => {
     const m = mergeEpisodes(done, [v('b', 'B', 2), v('a', 'A', 1), v('c', 'Benjamin Cowen', 3)], now);
     expect(m.map((e) => e.id)).toEqual(['a', 'b', 'c', 'old']);
   });
+  it('pending zostaje, gdy RSS kanału nie odpowiedział', async () => {
+    const { keepPending } = await import('./cowenFeed');
+    const t = new Date(now - 86_400_000).toISOString();
+    const prev: Episode[] = [{ id: 'p1', title: 'P', ch: 'X', date: t.slice(0, 10), pub: t, url: '', thumb: '', pending: true },
+      { id: 'p2', title: 'Q', ch: 'Y', date: t.slice(0, 10), pub: t, url: '', thumb: '', pending: true }];
+    const rss = [{ id: 'n', ch: 'Y', title: 'n', t: now, views: 0, short: false }];
+    expect(keepPending(prev, rss, [], now).map((e) => e.id)).toEqual(['p1']);
+    expect(keepPending(prev, rss, [{ ...prev[0], pending: undefined }], now)).toEqual([]);
+  });
+  it('pełna pamięć: lista z pamięci, nie stara kopia', async () => {
+    const { saveCowen, cachedCowen } = await import('./cowenFeed');
+    localStorage.setItem('cm_cowen_v1', JSON.stringify({ at: 1, episodes: [] }));
+    const real = localStorage.setItem;
+    localStorage.setItem = () => { throw new Error('QuotaExceeded'); };
+    const ep: Episode = { id: 'a', title: 'A', date: '2026-12-19', url: '', thumb: '', pending: true };
+    saveCowen({ at: 2, episodes: [ep] });
+    localStorage.setItem = real;
+    expect(cachedCowen()?.episodes.map((e) => e.id)).toEqual(['a']);
+  });
   it('znaczek: po obejrzeniu zero, gotowa analiza zapala go znowu', () => {
     const p: Episode[] = [{ id: 'a', title: 'A', date: '2026-12-17', url: '', thumb: '', pending: true }];
     expect(unseenCount(p)).toBe(1);
