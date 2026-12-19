@@ -150,7 +150,20 @@
   {
    "jesli": "rynki akcji w USA zanotują silną wyprzedaż w Q4",
    "to": "Bitcoin może spędzić więcej czasu poniżej ceny realizowanej",
-   "prawdopodobienstwo": "wysokie"
+   "prawdopodobienstwo": "wysokie",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "sp500",
+     "op": "<",
+     "prog": 6300
+    },
+    {
+     "m": "mvrv_z",
+     "op": "<",
+     "prog": 0
+    }
+   ]
   },
   {
    "jesli": "Ethereum utrzyma przebite wieloletnie wsparcie jako opór",

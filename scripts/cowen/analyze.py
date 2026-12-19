@@ -72,7 +72,7 @@ cytaty i transkrypcja w oryginalnym języku filmu):
  "poziomy_cenowe": [{"aktywo":"BTC","poziom":"np. 74000","rola":"wsparcie/opór/cel/realized price..."}],
  "daty_i_analogie": ["np. porównanie do 2014/2018/2022, miesiące roku, cykl midterm"],
  "makro": ["stopy, płynność, DXY, akcje, bezrobocie... co mówi"],
- "warunki_scenariusze": [{"jesli":"...","to":"...","prawdopodobienstwo":"jeśli podał"}],
+ "warunki_scenariusze": [{"jesli":"...","to":"...","prawdopodobienstwo":"jeśli podał","kierunek":"byczy|niedzwiedzi|neutralny (dla ceny BTC)","mierniki":[{"m":"klucz z MIERNIKÓW SCENARIUSZY","op":">|<","prog":0}]}],
  "cytaty": [{"czas":"mm:ss","tekst":"dosłowny cytat EN"}],
  "co_nowego": ["rzeczy, których wcześniej raczej nie pokazywał / nowe narzędzia"],
  "kluczowe_punkty": ["5-10 najważniejszych rzeczy, które tłumaczy, każda 1-2 zdania"],
@@ -86,9 +86,49 @@ Przy KAŻDEJ sugestii i pomyśle wskaż miejsce w aplikacji według MAPY APLIKAC
 karty, którą to wspiera lub dubluje, i proponuj rozbudowę, przełącznik, dodatkową serię albo scalenie (np. średnią)
 w tym samym miejscu lub tuż obok. Nową kartę lub sekcję proponuj tylko, gdy nic podobnego nie istnieje.
 Jeśli film NIE dotyczy rynków, inwestowania, ekonomii ani krypto, zwróć puste "sekcje_aplikacji" i "pomysly_dla_cyclemetric".
+{mierniki}
 {mapa}"""
 
 MAP_FILE = ROOT / "docs" / "cowen" / "mapa-aplikacji.json"
+
+METRICS_FILE = ROOT / "src" / "data" / "scenarioMetrics.json"  # wspólna lista mierników z aplikacją
+
+
+def metric_keys():
+    try:
+        return [x for x in json.loads(METRICS_FILE.read_text())["mierniki"] if x.get("m")]
+    except Exception:
+        return []
+
+
+def metrics_text():
+    """Lista mierników do warunków scenariuszy (aplikacja liczy, jak blisko są spełnienia)."""
+    ms = metric_keys()
+    if not ms:
+        return ""
+    return ("MIERNIKI SCENARIUSZY (klucz: co to, jednostka). Przy każdym scenariuszu w \"mierniki\" podaj 1-3 warunki "
+            "z tej listy, które musiałyby zajść, żeby scenariusz się spełnił, z progiem liczbowym w podanej jednostce "
+            "(np. cpi_rr > 3.5, btc_cena < 60000, plynnosc_ryzyko < 0.4). Bierz progi z wypowiedzi autora, a gdy ich nie podał, "
+            "z jego logiki. Gdy żaden miernik nie pasuje, zostaw \"mierniki\": [].\n" +
+            "\n".join(f"- {x['m']}: {x['n']} ({x['u']})" for x in ms))
+
+
+def scen_feed(d):
+    """Scenariusze dla aplikacji: jeśli → to, kierunek i tylko poprawne warunki ze znanych mierników."""
+    keys = {x["m"] for x in metric_keys()}
+    out = []
+    for x in d.get("warunki_scenariusze") or []:
+        if not isinstance(x, dict):
+            continue
+        conds = []
+        for c in x.get("mierniki") or []:
+            try:
+                if isinstance(c, dict) and c.get("m") in keys and c.get("op") in (">", "<"):
+                    conds.append({"m": c["m"], "op": c["op"], "prog": float(c.get("prog"))})
+            except (TypeError, ValueError):
+                pass
+        out.append({"jesli": x.get("jesli", ""), "to": x.get("to", ""), "kierunek": x.get("kierunek", ""), "mierniki": conds[:4]})
+    return out[:6]
 
 
 def app_map_text(limit=9000):
@@ -155,7 +195,7 @@ Output plain text only."""
 
 
 def gemini(video_url, key, models, prompt=None, as_json=True, kanal="Benjamin Cowen"):
-    prompt = prompt or PROMPT.replace("{kanal}", kanal).replace("{mapa}", app_map_text())
+    prompt = prompt or PROMPT.replace("{kanal}", kanal).replace("{mierniki}", metrics_text()).replace("{mapa}", app_map_text())
     cfg = {"temperature": 0.2 if as_json else 0.0, "maxOutputTokens": 65536}
     if as_json:
         cfg["responseMimeType"] = "application/json"
@@ -265,6 +305,7 @@ def write_feed(eps):
             "streszczenie": d.get("streszczenie", ""), "punkty": d.get("kluczowe_punkty") or [],
             "wskazniki": [{"n": w.get("nazwa", ""), "o": w.get("odczyt_teraz", ""), "i": w.get("interpretacja", ""), "nowy": bool(w.get("nowy"))} for w in d.get("wskazniki") or []],
             "scenariusze": [f"Jeśli {x.get('jesli','')} → {x.get('to','')}" for x in d.get("warunki_scenariusze") or []],
+            "scen": scen_feed(d),
             "sekcje": d.get("sekcje_aplikacji") or [],
             "pomysly": d.get("pomysly_dla_cyclemetric") or [],
             "dane": d.get("potrzebne_dane") or [],

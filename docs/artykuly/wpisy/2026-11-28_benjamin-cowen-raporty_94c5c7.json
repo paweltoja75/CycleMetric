@@ -114,11 +114,27 @@
  "warunki_scenariusze": [
   {
    "jesli": "Rozszerzenie spreadów wysokiego ryzyka i wzrost liczby wniosków o zasiłek bezrobociowy",
-   "to": "Przejście do recesji i dalszy spadek rynku akcji oraz Bitcoina"
+   "to": "Przejście do recesji i dalszy spadek rynku akcji oraz Bitcoina",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "spread_hy",
+     "op": ">",
+     "prog": 4.5
+    }
+   ]
   },
   {
    "jesli": "Bitcoin przebije realizowaną cenę 53,200 USD",
-   "to": "Potencjalny dalszy spadek Bitcoina i zwiększenie sprzedaży wśród inwestorów"
+   "to": "Potencjalny dalszy spadek Bitcoina i zwiększenie sprzedaży wśród inwestorów",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": "<",
+     "prog": 53200
+    }
+   ]
   }
  ],
  "sekcje_aplikacji": [

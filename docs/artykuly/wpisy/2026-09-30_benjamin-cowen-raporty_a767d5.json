@@ -82,7 +82,15 @@
  "warunki_scenariusze": [
   {
    "jesli": "rentowność 10‑year przekroczy 5.3% i dolar utrzyma się powyżej 101",
-   "to": "możliwy wzrost presji inflacyjnej i ryzyko korekty akcji, przy jednoczesnym wsparciu dla BTC jako alternatywy"
+   "to": "możliwy wzrost presji inflacyjnej i ryzyko korekty akcji, przy jednoczesnym wsparciu dla BTC jako alternatywy",
+   "kierunek": "neutralny",
+   "mierniki": [
+    {
+     "m": "rent_10y",
+     "op": ">",
+     "prog": 5.3
+    }
+   ]
   },
   {
    "jesli": "złoto osiągnie nowy lokalny dno poniżej $4,000",
