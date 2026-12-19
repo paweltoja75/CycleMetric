@@ -3,11 +3,16 @@ import { getData } from '../../core/store';
 import { VERDICTS, ensureMeta, filterNotes, hitRate, isDue, normalizeProbs, parseTags, type NoteFilter, type NoteMeta, type NoteRow, type Scenario, type ScenarioSet, type Snap } from '../../math/brief';
 import { dcaSuggestion } from '../../math/dcaPlan';
 import { esc, fx, sgn, usd } from '../ui';
+import { cachedCowen, loadCowen } from '../../core/cowenFeed';
+import { cachedArticles, loadArticles } from '../../core/articleFeed';
+import { MOOD_LABEL, MOODS, consensusSentence, expertConsensus, expertTheses, reviewMonths, whoTag, type ExpertThesis } from '../../math/expertTheses';
 
 /**
  * Raporty → Notatki (BRIEF) i Scenariusze.
  * Notatki: tagi, para, filtr, archiwum zamiast kasowania, migawka (cena, ryzyko, DCA, BTC w złocie).
  * Tezy: termin oceny (3/6/12 mies.), potem ocena trafiona/częściowo/chybiona i skuteczność.
+ * Eksperci: tezy z przeanalizowanych filmów i artykułów (te same automaty co Wiadomości), z „temperaturą”
+ * opinii z 30 dni; każdą można śledzić jako własną tezę z oceną, co daje skuteczność każdego eksperta.
  */
 
 declare global {
@@ -91,10 +96,83 @@ function formHtml(): string {
     <div class="row" style="gap:8px"><button class="sbtn" data-bcancel style="background:transparent">Anuluj</button><button class="sbtn" data-bsave>Zapisz</button></div></div>`;
 }
 
+// ------------------------------------------------------------------ tezy ekspertów
+
+const MKEY = 'cm_brief_mode';
+let who: string | undefined;
+
+export function allExperts(): ExpertThesis[] {
+  return expertTheses(cachedCowen()?.episodes ?? [], cachedArticles()?.items ?? []);
+}
+
+const SRC_LABEL: Record<ExpertThesis['src'], string> = { film: 'film', art: 'artykuł', digest: 'przegląd newsów' };
+
+function expertCard(x: ExpertThesis, tracked: NoteRow | undefined): string {
+  const tm = tracked?.[6];
+  const st = tm ? (tm.verdict ? `oceniona: ${VERDICTS[tm.verdict]}` : `śledzisz, ocena ${tm.review ? new Date(tm.review).toLocaleDateString('pl-PL') : ''}`) : '';
+  return `<div class="card nt" data-xid="${esc(x.id)}"><div class="row"><span class="sm">${esc(x.who)} · ${esc(x.date)} · ${esc(SRC_LABEL[x.src])}</span>${x.mood ? `<span class="chip">${esc(MOOD_LABEL[x.mood])}</span>` : ''}</div>
+    <p style="margin-top:6px"><b>${esc(x.teza)}</b></p>
+    ${x.horizon ? `<p class="sm">Horyzont: ${esc(x.horizon)}</p>` : ''}
+    ${x.points.length ? `<details class="rw"><summary><span class="sm">Najważniejsze punkty · ${esc(x.title)}</span></summary><ul class="cw-ul">${x.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></details>` : ''}
+    <div class="row" style="gap:6px;margin-top:6px;justify-content:flex-end;flex-wrap:wrap">
+      ${x.url && x.src !== 'digest' ? `<a class="chip" href="${esc(x.url)}" target="_blank" rel="noopener" style="min-height:36px;display:inline-flex;align-items:center">Źródło</a>` : ''}
+      ${x.note ? `<a class="chip" href="${esc(x.note)}" target="_blank" rel="noopener" style="min-height:36px;display:inline-flex;align-items:center">Pełna notatka</a>` : ''}
+      ${x.src === 'digest' ? '' : tm ? `<span class="sm">${esc(st)}</span>` : '<button class="chip" data-xfollow style="min-height:36px">Śledź tezę</button>'}
+    </div></div>`;
+}
+
+function expertsHtml(list: ExpertThesis[], notes: NoteRow[]): string {
+  const c = expertConsensus(list);
+  const names = [...new Set(list.map((x) => x.who))];
+  const shown = who ? list.filter((x) => x.who === who) : list;
+  const followed = notes.filter((n) => n[6]?.who);
+  const rates = [...new Set(followed.map((n) => n[6]!.who!))].map((w) => ({ w, ...hitRate(followed.filter((n) => n[6]!.who === w)) })).filter((r) => r.n);
+  const bar = c.n ? `<div style="display:flex;height:8px;border-radius:4px;overflow:hidden;margin:8px 0 4px">${MOODS.filter((m) => c.counts[m]).map((m) => `<span style="flex:${c.counts[m]};background:var(--${m === 'byczy' ? 'ok' : m === 'niedzwiedzi' ? 'er' : m === 'mieszany' ? 'wa' : 't3'})"></span>`).join('')}</div>` : '';
+  return `<div class="card"><div class="row"><h2>Głos ekspertów</h2><span class="chip">30 dni</span></div>
+      <div class="big" style="font-size:18px;margin-top:4px">${esc(c.label)}</div>${bar}
+      <p class="sm">${esc(consensusSentence(c))} Tezy zbierają automaty z filmów i artykułów (te same co w Wiadomościach). „Śledź tezę” zapisze ją w Moich notatkach z terminem oceny, żeby po czasie sprawdzić, kto miał rację.</p>
+      ${rates.length ? `<p class="sm">Skuteczność śledzonych: ${rates.map((r) => `${esc(r.w)} <b>${Math.round((r.rate ?? 0) * 100)}%</b> (${r.n})`).join(', ')}.</p>` : ''}</div>
+    ${names.length > 1 ? `<div class="pills">${names.map((n) => `<button data-xwho="${esc(n)}" class="${who === n ? 'on' : ''}" style="min-height:36px">${esc(n)}</button>`).join('')}</div>` : ''}
+    ${shown.length ? shown.slice(0, 40).map((x) => expertCard(x, notes.find((n) => n[6]?.src === x.id))).join('') : '<div class="card"><p class="sm">Czekam na tezy z filmów i artykułów. Lista ładuje się z tych samych automatów co Wiadomości.</p></div>'}`;
+}
+
+function followExpert(x: ExpertThesis): number {
+  const now = Date.now();
+  const months = reviewMonths(x.horizon);
+  const meta: NoteMeta = { id: 'n' + now.toString(36), t: now, tags: ['ekspert', whoTag(x.who)], pair: 'BTC/USD', kind: 'thesis', review: now + months * 30.4 * DAY, src: x.id, who: x.who };
+  const body = `${x.teza}${x.horizon ? `\nHoryzont: ${x.horizon}.` : ''}\nŹródło: ${x.title} (${x.date})${x.url ? ' ' + x.url : ''}`;
+  rows().unshift([`${x.who}: teza`, new Date(now).toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' }), body, 'CYKL', 0, null, meta]);
+  persist();
+  return months;
+}
+
 export function mountBrief(el: HTMLElement): void {
   let kind: 'note' | 'thesis' = 'note';
   let rv = 12;
+  let mode: 'experts' | 'mine' = (localStorage.getItem(MKEY) as 'experts' | 'mine' | null) ?? (rows().some((n) => !n[6]!.arch && !n[6]!.who) ? 'mine' : 'experts');
+  let fetched = false;
+  const modeBar = () => `<div class="pills" style="margin-top:4px"><button data-bmode="experts" class="${mode === 'experts' ? 'on' : ''}">Eksperci</button><button data-bmode="mine" class="${mode === 'mine' ? 'on' : ''}">Moje notatki</button></div>`;
+  const bindMode = () => el.querySelectorAll<HTMLElement>('[data-bmode]').forEach((b) => (b.onclick = () => {
+    mode = b.dataset.bmode as 'experts' | 'mine';
+    localStorage.setItem(MKEY, mode);
+    render();
+  }));
+  const renderExperts = () => {
+    el.innerHTML = modeBar() + expertsHtml(allExperts(), rows());
+    bindMode();
+    el.querySelectorAll<HTMLElement>('[data-xwho]').forEach((b) => (b.onclick = () => { who = who === b.dataset.xwho ? undefined : b.dataset.xwho; render(); }));
+    el.querySelectorAll<HTMLElement>('[data-xid]').forEach((card) => {
+      const btn = card.querySelector<HTMLElement>('[data-xfollow]');
+      const x = allExperts().find((e) => e.id === card.dataset.xid);
+      if (btn && x) btn.onclick = () => { const m = followExpert(x); window.__CM_TOAST__?.(`Śledzisz tezę. Ocena za ${m} mies. w Moich notatkach.`); render(); };
+    });
+    if (!fetched) {
+      fetched = true;
+      void Promise.allSettled([loadCowen(), loadArticles()]).then(() => { if (el.isConnected && mode === 'experts') render(); });
+    }
+  };
   const render = () => {
+    if (mode === 'experts') return renderExperts();
     const all = rows();
     const tags = [...new Set(all.filter((n) => !n[6]!.arch).flatMap((n) => n[6]!.tags))].sort();
     const pairs = [...new Set(all.map((n) => n[6]!.pair))];
@@ -102,13 +180,14 @@ export function mountBrief(el: HTMLElement): void {
     const due = all.filter((n) => isDue(n[6]!)).length;
     const hr = hitRate(all);
     const views: Array<[NoteFilter['view'], string]> = [['all', 'Wszystkie'], ['thesis', 'Tezy'], ['due', `Do oceny${due ? ` (${due})` : ''}`], ['arch', 'Archiwum']];
-    el.innerHTML = (editing ? formHtml() : `<button class="sbtn" data-bnew style="margin-top:4px">+ Dodaj notatkę albo tezę</button>`) +
+    el.innerHTML = modeBar() + (editing ? formHtml() : `<button class="sbtn" data-bnew style="margin-top:4px">+ Dodaj notatkę albo tezę</button>`) +
       `<div class="pills" style="margin-top:10px">${views.map(([v, l]) => `<button data-bview="${v}" class="${filter.view === v ? 'on' : ''}">${l}</button>`).join('')}</div>
       ${tags.length ? `<div class="pills">${tags.map((t) => `<button data-ftag="${esc(t)}" class="${filter.tag === t ? 'on' : ''}" style="min-height:36px">#${esc(t)}</button>`).join('')}</div>` : ''}
       ${pairs.length > 1 ? `<div class="pills">${pairs.map((p) => `<button data-fpair="${esc(p)}" class="${filter.pair === p ? 'on' : ''}" style="min-height:36px">${esc(p)}</button>`).join('')}</div>` : ''}
       ${hr.n ? `<p class="sm">Skuteczność ocenionych tez: <b>${Math.round((hr.rate ?? 0) * 100)}%</b> z ${hr.n}.</p>` : ''}
       ${list.length ? list.map(noteCard).join('') : `<div class="card"><p class="sm">${filter.view === 'arch' ? 'Archiwum jest puste.' : 'Brak wpisów w tym widoku. Zapisz obserwację albo tezę z terminem oceny, żeby po czasie sprawdzić, czy miałeś rację.'}</p></div>`}`;
 
+    bindMode();
     const q = <T extends HTMLElement>(s: string) => el.querySelectorAll<T>(s);
     q('[data-bnew]').forEach((b) => (b.onclick = () => { editing = true; render(); }));
     q('[data-bcancel]').forEach((b) => (b.onclick = () => { editing = false; render(); }));

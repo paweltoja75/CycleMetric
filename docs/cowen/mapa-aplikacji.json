@@ -378,7 +378,7 @@
         {
           "id": "brief",
           "nazwa": "BRIEF",
-          "co_pokazuje": "Dziennik tez i migawek z tagami, archiwum i oceną po czasie."
+          "co_pokazuje": "Tezy ekspertów z filmów i artykułów (temperatura opinii z 30 dni, śledzenie i skuteczność) oraz własny dziennik tez i migawek z oceną po czasie."
         },
         {
           "id": "monthly",
