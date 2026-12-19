@@ -29,6 +29,8 @@ export const CHANGELOG: Release[] = [
       'Linia to średnia sześciu filarów: cena BTC, on-chain, nastroje, płynność, stres i recesja, cykl 4-letni. Płynność i stres liczą się odwrotnie: ciasno i nerwowo znaczy bliżej kryzysu.',
       'Pod linią jedno zdanie, dokąd idzie od 30 dni i który filar najmocniej ją pcha, oraz krótka lekcja, co taki poziom znaczył w historii. Dotknięcie wykresu pokazuje datę i poziom.',
       'Kafelek „Agregat rynku” w metrykach zniknął, bo linia mówi to samo. Szczegóły filarów są schowane pod „Z czego się składa ta linia”.',
+      'Wykres Głównego aktywa jest wyższy, więc widać więcej między górą a dołem.',
+      'Wachlarz kwantylowy Cowena pojawia się na tym wykresie tylko wtedy, gdy oglądasz BTC/USD na świecach w skali LOG. W innych układach wykres zostaje czysty.',
     ],
   },
   {

@@ -214,9 +214,19 @@ const PERIODS: [string, number][] = [
   ['Max', 0],
 ];
 
+/**
+ * Wachlarz kwantylowy na wykresie Głównego aktywa (Saz, 19.12.2026): tylko gdy jednocześnie
+ * BTC/USD, świece i skala LOG. W każdym innym układzie wykres zostaje czysty.
+ * Spokojna wersja wskaźnika Saz (model 1, same pasma, bez etykiet stref i halvingów).
+ */
+export const ASSET_FAN: ActiveIndicator = {
+  uid: 'asset-qfan', id: 'sazcowen', params: { model: 1, metcalfe: 0, halvings: 0, zones: 0, ribbon: 0, traffic: 0, forecast: 0, wicks: 0 },
+};
+export const showAssetFan = (pair: string, candles: boolean, log: boolean): boolean => pair === 'BTC/USD' && candles && log;
+
 export function mountAsset(root: HTMLElement | null, pair: string, readout: HTMLElement | null): void {
   if (!root) return;
-  root.innerHTML = `<div class="as-wrap" style="position:relative"><div class="as-host" style="height:250px;margin-top:8px"></div></div><div class="pills as-per" style="padding:6px 0 0;flex-wrap:wrap">${PERIODS.map(
+  root.innerHTML = `<div class="as-wrap" style="position:relative"><div class="as-host" style="height:330px;margin-top:8px"></div></div><div class="pills as-per" style="padding:6px 0 0;flex-wrap:wrap">${PERIODS.map(
     ([l, d]) => `<button data-per="${d}" class="${l === '1R' ? 'on' : ''}">${l}</button>`,
   ).join('')}<button data-astype aria-label="Typ wykresu" title="Linia albo świece">${load<string>('cm_as_type', 'line') === 'candles' ? 'Świece' : 'Linia'}</button><button data-aslog class="${load<boolean>('cm_as_log', false) ? 'on' : ''}" aria-pressed="${load<boolean>('cm_as_log', false)}" title="Skala logarytmiczna">LOG</button><button data-asev class="${load<boolean>(AS_EV_KEY, true) ? 'on' : ''}" aria-pressed="${load<boolean>(AS_EV_KEY, true)}" title="Wiadomości i dane makro na wykresie">⚡ Wydarzenia</button></div><div class="sm">Przesuń palcem, aby przewijać. Dwa palce: powiększenie. Przytrzymaj: kursor. Oś cen: przeciągnij, aby skalować.</div>`;
   const host = root.querySelector<HTMLElement>('.as-host') as HTMLElement;
@@ -239,6 +249,13 @@ export function mountAsset(root: HTMLElement | null, pair: string, readout: HTML
   );
   e.setData(bars);
   e.setLog(load<boolean>('cm_as_log', false));
+  let fanOn: boolean | null = null;
+  const syncFan = (candles: boolean): void => {
+    const on = showAssetFan(pair, candles, e.isLog());
+    if (on === fanOn) return;
+    fanOn = on;
+    e.setIndicators(on ? [ASSET_FAN] : []);
+  };
   const wrap = root.querySelector<HTMLElement>('.as-wrap') as HTMLElement;
   setChartEvents('asset', e, wrap, load<boolean>(AS_EV_KEY, true));
   const evBtn = root.querySelector<HTMLButtonElement>('[data-asev]');
@@ -258,6 +275,7 @@ export function mountAsset(root: HTMLElement | null, pair: string, readout: HTML
       save('cm_as_log', on);
       logBtn.classList.toggle('on', on);
       logBtn.setAttribute('aria-pressed', String(on));
+      syncFan(e.getMode() === 'candles');
     };
   const sa = startAsset(pair);
   if (sa && sa.kind !== 'pair') {
@@ -304,6 +322,7 @@ export function mountAsset(root: HTMLElement | null, pair: string, readout: HTML
     e.setMode(cand ? 'candles' : 'line');
     const view = cand && (days === 0 || days > 400) ? weekAgg(bars) : bars;
     e.setData(view);
+    syncFan(cand);
     if (days === 0) e.showAll();
     else e.setRangeByTime(view[view.length - 1].t - days * DAY);
   };
