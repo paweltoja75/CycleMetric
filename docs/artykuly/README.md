@@ -5,6 +5,7 @@ Co 3 godziny GitHub Actions (`.github/workflows/articles-watcher.yml`) czyta dar
 robi notatki i sugestie usprawnień aplikacji. Wynik trafia do skrzynki **Wiadomości → Artykuły**
 w aplikacji, a sugestie do wspólnej listy **Sugestie** (Akceptuj/Odrzuć, nic nie wchodzi samo).
 
+- **Raporty Benjamina Cowena** (Free research memos z benjamincowen.com/reports): strona nie ma RSS, więc automat czyta listę raportów, otwiera każdy i bierze pełny tekst z dołączonego PDF. Starsze raporty nadrabia po 2 na przebieg.
 - **Analizy** (Lyn Alden, Glassnode Research, Checkonchain, Ecoinometrics, przemówienia Fed): każdy nowy tekst osobno.
 - **Przegląd newsów** raz na dobę: nagłówki Bitcoin Magazine, Bitcoin.com News, CoinDesk, Cointelegraph.
 - Limit: do 12 zapytań do Groq na dobę, najwyżej 3 artykuły na przebieg, przerwa 1 h po limicie.

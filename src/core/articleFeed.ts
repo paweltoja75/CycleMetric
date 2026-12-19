@@ -40,13 +40,13 @@ export async function loadArticles(force = false): Promise<ArtCache> {
 /* ---------- Lista źródeł automatu (docs/artykuly/zrodla.json); zmiany przez zgłoszenie na GitHubie ---------- */
 export const SRC_URL = 'https://raw.githubusercontent.com/paweltoja75/CycleMetric/main/docs/artykuly/zrodla.json';
 export const SRC_EDIT_URL = 'https://github.com/paweltoja75/CycleMetric/edit/main/docs/artykuly/zrodla.json';
-export interface ArtSource { name: string; typ: 'analiza' | 'news'; rss: string; wlaczone?: boolean }
+export interface ArtSource { name: string; typ: 'analiza' | 'news'; rss?: string; strona?: string; wlaczone?: boolean }
 const SKEY = 'cm_art_src';
 
 export function parseSources(j: unknown): ArtSource[] {
   const a = (j as { zrodla?: unknown[] })?.zrodla;
   if (!Array.isArray(a)) return [];
-  return a.filter((s): s is ArtSource => !!s && typeof (s as ArtSource).name === 'string' && typeof (s as ArtSource).rss === 'string' && (s as ArtSource).wlaczone !== false)
+  return a.filter((s): s is ArtSource => !!s && typeof (s as ArtSource).name === 'string' && (typeof (s as ArtSource).rss === 'string' || typeof (s as ArtSource).strona === 'string') && (s as ArtSource).wlaczone !== false)
     .map((s) => ({ ...s, typ: s.typ === 'news' ? 'news' : 'analiza' }));
 }
 

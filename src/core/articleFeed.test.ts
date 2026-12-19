@@ -25,8 +25,9 @@ describe('automat artykułów', () => {
 describe('źródła automatu artykułów', () => {
   it('lista: pomija wyłączone i śmieci, zgłoszenie ma tytuł dla workflow', async () => {
     const { parseSources, sourceIssue } = await import('./articleFeed');
-    const s = parseSources({ zrodla: [{ name: 'A', rss: 'https://a/feed', typ: 'news' }, { name: 'B', rss: 'x', wlaczone: false }, { name: 1 }] });
-    expect(s).toEqual([{ name: 'A', rss: 'https://a/feed', typ: 'news' }]);
+    const s = parseSources({ zrodla: [{ name: 'A', rss: 'https://a/feed', typ: 'news' }, { name: 'B', rss: 'x', wlaczone: false }, { name: 1 }, { name: 'C', strona: 'https://c/reports', linki: '/r/' }] });
+    expect(s.map((x) => x.name)).toEqual(['A', 'C']);
+    expect(s[1].typ).toBe('analiza');
     expect(decodeURIComponent(sourceIssue('+', ' https://lynalden.com ', 'analiza'))).toContain('title=[źródło+] analiza https://lynalden.com&');
     expect(decodeURIComponent(sourceIssue('-', 'Lyn Alden'))).toContain('title=[źródło-] Lyn Alden&');
   });

@@ -18,6 +18,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from urllib.parse import unquote, urljoin
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs" / "artykuly"
@@ -165,6 +166,75 @@ def parse_feed(xml_bytes, src):
     return out
 
 
+MONTHS = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec"
+DATE_RE = re.compile(r"\b(?:%s)[a-z]*\.? \d{1,2}, \d{4}\b" % MONTHS)
+
+
+def date_in(text):
+    m = DATE_RE.search(text or "")
+    if not m:
+        return ""
+    try:
+        return time.strftime("%Y-%m-%dT12:00:00Z", time.strptime(re.sub(r"^(\w{3})\w*\.?", r"\1", m.group(0)), "%b %d, %Y"))
+    except ValueError:
+        return ""
+
+
+def parse_listing(raw, src):
+    """Strona bez RSS (np. lista raportów): linki pasujące do wzorca "linki", z datą z otoczenia linku."""
+    page = raw.decode("utf-8", "ignore") if isinstance(raw, bytes) else raw
+    out, seen = [], set()
+    for m in re.finditer(r'(?is)<a\b[^>]*href\s*=\s*["\']([^"\']+)["\'][^>]*>(.*?)</a>', page):
+        url = urljoin(src["strona"], m.group(1)).split("#")[0].rstrip("/")
+        if not re.search(src["linki"], url) or url in seen:
+            continue
+        seen.add(url)
+        title = re.sub(r"\s+", " ", DATE_RE.sub("", strip_html(m.group(2)))).strip()
+        # data najbliższa linkowi (w obrębie jego karty), a nie pierwsza z sąsiedniej karty
+        dates = [(abs(d.start() - (m.start() + m.end()) // 2), d.group(0)) for d in DATE_RE.finditer(page, max(0, m.start() - 600), m.end() + 600)]
+        near = min(dates)[1] if dates else ""
+        if len(title) < 8 or re.fullmatch(r"(?i)(get|download|read)( the)? report|read more|more", title):
+            title = ""
+        out.append({"title": title, "url": url, "pub": date_in(near), "guid": url, "text": "", "zaleglosc": True})
+    for i, x in enumerate(out):
+        x["src"], x["kol"] = src["name"], i
+        x["id"] = "a-" + hashlib.sha1((src["name"] + "|" + x["url"]).encode()).hexdigest()[:12]
+    return out
+
+
+def pdf_text(url):
+    """Tekst z PDF (raporty z wykresami i tabelami); pypdf instaluje workflow."""
+    from io import BytesIO
+    from pypdf import PdfReader
+    r = PdfReader(BytesIO(http(url, timeout=90)))
+    return "\n\n".join((pg.extract_text() or "") for pg in r.pages[:30]).strip()
+
+
+def report_page(url):
+    """Strona raportu: tytuł, data, tekst ze strony i, gdy jest, pełny tekst z dołączonego PDF."""
+    raw = http(url, timeout=40).decode("utf-8", "ignore")
+    h1 = re.search(r"(?is)<h1\b[^>]*>(.*?)</h1>", raw) or re.search(r"(?is)<title>(.*?)</title>", raw)
+    title = strip_html(h1.group(1)) if h1 else ""
+    text = "\n\n".join(t for t in (strip_html(p) for p in re.findall(r"(?is)<p\b[^>]*>(.*?)</p>", raw)) if len(t) > 40)
+    pdf = ""
+    for href in re.findall(r'(?i)href\s*=\s*["\']([^"\']+)', raw):
+        h = html.unescape(href)
+        inner = re.search(r"[?&]url=([^&]+)", h)
+        h = unquote(inner.group(1)) if inner else h
+        if re.search(r"(?i)\.pdf(\?|$)", h):
+            pdf = urljoin(url, h)
+            break
+    if pdf:
+        try:
+            t = pdf_text(pdf)
+            if len(t) > len(text):
+                text = t
+            print("  PDF:", pdf, len(t), "znaków")
+        except Exception as e:
+            print("  PDF nieczytelny, zostaje tekst strony:", e, file=sys.stderr)
+    return title, date_in(strip_html(raw[:20000])), text
+
+
 def keep(item, src):
     t = item["title"] + " " + item["text"][:400]
     if src.get("tylko") and not re.search(src["tylko"], t, re.I):
@@ -176,14 +246,14 @@ def keep(item, src):
 
 def sources():
     raw = json.loads(SOURCES.read_text())
-    return [s for s in raw.get("zrodla", []) if s.get("wlaczone", True) and s.get("rss")]
+    return [s for s in raw.get("zrodla", []) if s.get("wlaczone", True) and (s.get("rss") or (s.get("strona") and s.get("linki")))]
 
 
 def fetch_all(srcs):
     items, errors = [], {}
     for s in srcs:
         try:
-            got = [x for x in parse_feed(http(s["rss"]), s) if keep(x, s)]
+            got = parse_listing(http(s["strona"]), s) if s.get("strona") else [x for x in parse_feed(http(s["rss"]), s) if keep(x, s)]
             for x in got:
                 x["typ"], x["opis"] = s.get("typ", "analiza"), s.get("opis", "")
             items += got
@@ -294,7 +364,13 @@ def save(e, d):
 
 def analyze_article(it, key, models, mapa):
     text = it["text"]
-    if len(text) < 1500 and it["url"]:
+    if it.get("zaleglosc"):
+        title, pub, text = report_page(it["url"])
+        it["title"] = it["title"] or title or it["url"].rsplit("/", 1)[-1]
+        it["pub"] = it["pub"] or pub or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        if len(text) < 300:
+            raise RuntimeError("pusta strona raportu")
+    elif len(text) < 1500 and it["url"]:
         try:
             full = page_text(it["url"])
             if len(full) > len(text):
@@ -375,12 +451,16 @@ def main():
     day = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - 86400))
     done = set(state["zrobione"])
     seen_titles, todo = set(), []
-    for x in sorted((x for x in items if x["typ"] == "analiza"), key=lambda x: x["pub"], reverse=True):
+    for x in sorted((x for x in items if x["typ"] == "analiza" and not x.get("zaleglosc")), key=lambda x: x["pub"], reverse=True):
         t = x["title"].lower()
         if x["id"] in done or t in seen_titles or not x["pub"] or x["pub"] < fresh or now - state["proby"].get(x["id"], 0) < 6 * 3600:
             continue
         seen_titles.add(t)
         todo.append(x)
+    # Strony z listą raportów (bez RSS): nadrabiamy też starsze, od najnowszego, najwyżej 2 na przebieg
+    backlog = [x for x in items if x.get("zaleglosc") and x["id"] not in done and now - state["proby"].get(x["id"], 0) > 6 * 3600]
+    backlog.sort(key=lambda x: (x["pub"] or "0", -x["kol"]), reverse=True)
+    todo += backlog[:2]
     news = [x for x in items if x["typ"] == "news" and x["pub"] >= day]
     want_digest = len(news) >= 5 and now - state.get("przeglad_at", 0) > DIGEST_EVERY
     state["dzis"] = [t for t in state["dzis"] if now - t < 86400]
