@@ -20,6 +20,17 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.30.11',
+    changes: ['new'],
+    date: '19.12.2026',
+    title: 'Agregat rynku liczy cały świat, nie krypto',
+    items: [
+      'Biała linia na Pulpicie pokazuje rynek światowy: dodruk i ilość pieniądza, Fed i dolar, giełdę i jej wycenę, stres finansowy, gospodarkę i inflację. Kryptowaluty nie wchodzą do linii.',
+      'Każdy wskaźnik to jego miejsce w historii od 1990 r., liczone tylko z danych znanych tamtego dnia. W dół = bliżej kryzysu, w górę = dodruk i pompowanie.',
+      'Przycisk ₿ dokłada przerywaną linię ryzyka BTC, żeby zobaczyć, czy krypto idzie ze światem, czy się rozjeżdża. Zdanie pod linią mówi to wprost.',
+    ],
+  },
+  {
     version: '1.29.11',
     changes: ['new'],
     date: '19.12.2026',

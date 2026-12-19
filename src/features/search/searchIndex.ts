@@ -36,7 +36,7 @@ const CY = (find: string, mf = 0): NavTarget => M(5, { mf, find });
 const RAW_INDEX: SearchEntry[] = [
   // Start
   { title: 'Główne aktywo i wykres ceny', where: 'Start', kw: 'btc bitcoin cena wykres 1m 3m 6m 1r 5l max pinch zoom aktywo para', nav: { page: 'start', find: 'w:asset' } },
-  { title: 'Agregat rynku: linia kryzys – pompowanie', where: 'Start', kw: 'agregat rynku linia kryzys dodruk pompowanie filary średnia gdzie jesteśmy', nav: { page: 'start', find: 'w:agg' } },
+  { title: 'Agregat rynku: linia kryzys – pompowanie', where: 'Start', kw: 'agregat rynku światowy linia kryzys dodruk pompowanie fed giełda wycena inflacja stres gospodarka gdzie jesteśmy', nav: { page: 'start', find: 'w:agg' } },
   { title: 'Metryki: ryzyko, faza cyklu', where: 'Start', kw: 'metryki ryzyko faza cyklu', nav: { page: 'start', find: 'w:metrics' } },
   { title: 'Skala ryzyka', where: 'Start', kw: 'skala ryzyka power law strefy', nav: { page: 'start', find: 'w:riskscale' } },
   { title: 'Dynamic DCA', where: 'Start', kw: 'dca dynamiczne kupowanie mnożnik power law cowen reset ile inwestować sprzedaż', nav: { page: 'start', find: 'w:dca' } },
