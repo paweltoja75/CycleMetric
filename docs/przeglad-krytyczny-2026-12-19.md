@@ -16,13 +16,12 @@ stres i recesja, cykl; średnia 0–1). Ten przegląd go nie dubluje, tylko usta
 3. **Za mało „dla mnie”, za mało „skąd wiadomo”.** Aplikacja rzadko mówi, co to znaczy dla mojego planu,
    i rzadko pokazuje, jak często dany sygnał miał rację w historii.
 
-## 1. Spójność i błędy (małe, bezpieczne, od razu)
+## 1. Spójność i błędy (małe, bezpieczne, od razu) ✓ wdrożone 19.12
 
 | Co | Gdzie | Poprawka |
 |---|---|---|
 | „Dziś w skrócie” pisze **„Ryzyko Power Law”**, a liczba pochodzi z wybranego modelu (domyślnie w stylu Cowena) | `src/features/start/todayView.ts:28`, `src/math/realReadings.ts:53` (karmione `riskNow` z `liveModel.ts:110`) | Nazwa z wybranego modelu |
 | **Trzy różne skale tej samej liczby ryzyka**: etykiety „Niskie < 0,30 / Umiarkowane < 0,60” (`shell.js:6`), pasma DCA (kupno < 0,45, HOLD 0,45–0,55), strefy powiadomień (głęboka akumulacja … wysokie) | shell.js, todayView.ts, notify | Jedna skala 5 stref z kolorami w jednym pliku, używana wszędzie |
-| Mapa cieplna liczy ryzyko **Power Law**, choć główne ryzyko jest w stylu Cowena | `src/features/risk/heatmapView.ts` | Model z wyboru użytkownika |
 | Martwy kod z makiety: losowe świece `chartSvg`, ilustracyjne sinusy `cycl`, `mcard`, nieużywane `rows` w Centrum danych, toast „Wybrano … (demo)” | `src/ui/shell.js` | Usunąć |
 | Przełącznik **„Samouczek”** w Pomocy nic nie robi | `shell.js` (helpcard) | Podpiąć albo usunąć |
 | Radar bez danych pokazuje zmyślone zdanie „Cena testuje pasmo 20W/21W.” | `shell.js` (radar) | Pokazać „brak danych” albo schować kartę |
