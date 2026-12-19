@@ -1,0 +1,103 @@
+{
+ "streszczenie": "Memo z lipca 2026 roku opisuje, że Bitcoin po spadku do ok. 57 000 USD odzyskał 200‑tygodniową średnią i handluje wokół 65 300 USD, co stanowi 48 % spadku od ATH. Autor podkreśla, że ryzyko on‑chain (0,188) i społeczne (0,237) jest niskie, a charakterystyka rynku to „apatia” podobna do szczytu 2019. ROI od szczytu wynosi 0,520, a YTD ROI 0,731, co sugeruje dalszy spadek w czwartej kwadrze, zwłaszcza przy niepełnym resetcie MVRV Z‑Score. Głównym ryzykiem są czynniki makro (Fed podwyższa stopy, ceny ropy ~79 USD) oraz kurczące się udziały ETF. Autor przewiduje, że pełny dół może pojawić się pod koniec roku lub na początku 2027.",
+ "teza_glowna": "Bitcoin znajduje się w późnym etapie spadku, a najważniejsze ryzyko będzie związane z makroekonomicznymi warunkami i brakiem pełnego resetu on‑chain, co wskazuje na możliwy dół w Q4 2026 lub na początku 2027.",
+ "nastawienie": "niedzwiedzi",
+ "horyzont": "kwartały / do końca 2026 i początek 2027",
+ "kluczowe_punkty": [
+  "Bitcoin odzyskał 200‑tygodniową SMA przy cenie ≈ 65 300 USD, ale nie jest to sygnał dna.",
+  "ROI od szczytu wynosi 0,520, a YTD ROI 0,731 – wskazują na dalszy spadek w ramach historycznego cyklu.",
+  "On‑chain risk 0,188 i social risk 0,237 opisują niskie ryzyko i niską uwagę rynku.",
+  "MVRV Z‑Score nie zresetował się poniżej zera, co oznacza niepełny reset on‑chain.",
+  "Makro: Fed funds 3,50‑3,75 %, CPI i PPI poniżej prognoz, ale Fed sygnalizuje dalsze podwyżki; ropa WTI ≈ 79 USD.",
+  "Rok wyborczy 2026 historycznie jest najsłabszy w czterech‑letnim cyklu, co zwiększa prawdopodobieństwo słabszego drugiego półrocza.",
+  "Spadek udziału ETF i pogarszająca się szerokość rynku podkreślają ryzyko dalszych spadków."
+ ],
+ "liczby": [
+  {
+   "co": "Bitcoin price",
+   "wartosc": "65,300 USD (15 July 2026)"
+  },
+  {
+   "co": "WTI price",
+   "wartosc": "79 USD (15 July 2026)"
+  },
+  {
+   "co": "Fed funds target range",
+   "wartosc": "3.50‑3.75 % (15 July 2026)"
+  },
+  {
+   "co": "ROI from cycle peak",
+   "wartosc": "0.520 (15 July 2026)"
+  },
+  {
+   "co": "Year‑to‑date ROI",
+   "wartosc": "0.731 (15 July 2026)"
+  },
+  {
+   "co": "On‑chain risk",
+   "wartosc": "0.188 (15 July 2026)"
+  },
+  {
+   "co": "Social risk",
+   "wartosc": "0.237 (15 July 2026)"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "MVRV Z‑Score",
+   "definicja": "Stosunek kapitalizacji rynkowej do kapitalizacji zrealizowanej; wartości >0 wskazują na niezerowy zysk holderów",
+   "odczyt_teraz": ">0 (niezresetowany)",
+   "interpretacja": "Brak pełnego resetu on‑chain, co podtrzymuje ryzyko dalszych spadków",
+   "nowy": false
+  },
+  {
+   "nazwa": "On‑chain risk",
+   "definicja": "Znormalizowany wskaźnik ryzyka on‑chain (0‑1)",
+   "odczyt_teraz": "0.188",
+   "interpretacja": "Niski poziom ryzyka, charakterystyka apatii rynku",
+   "nowy": false
+  },
+  {
+   "nazwa": "Social risk",
+   "definicja": "Znormalizowany wskaźnik ryzyka społecznego (0‑1)",
+   "odczyt_teraz": "0.237",
+   "interpretacja": "Niska uwaga i niska zmienność, potwierdza apatię",
+   "nowy": false
+  },
+  {
+   "nazwa": "200‑week SMA reclaim",
+   "definicja": "Cena powyżej 200‑tygodniowej średniej kroczącej",
+   "odczyt_teraz": "Cena ≈ 65 300 USD powyżej SMA (reclaimed)",
+   "interpretacja": "Nie jest to sygnał dna, ale potwierdza kontynuację spadku",
+   "nowy": false
+  },
+  {
+   "nazwa": "50‑week SMA weekly reclaim",
+   "definicja": "Dwa kolejne tygodniowe zamknięcia powyżej 50‑tygodniowej SMA",
+   "odczyt_teraz": "Nie spełnione (brak dwóch kolejnych zamknięć)",
+   "interpretacja": "Brak potwierdzenia przejścia do bessy; wymaga obserwacji",
+   "nowy": false
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "MVRV Z‑Score spadnie poniżej 0",
+   "to": "Potwierdzi pełny reset on‑chain i zwiększy prawdopodobieństwo długoterminowego dna"
+  },
+  {
+   "jesli": "Cena utrzyma się powyżej 50‑week SMA przez dwa tygodnie",
+   "to": "Wskazuje na możliwą zmianę trendu z bessy na odwrót"
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-0e366de17c6a",
+  "kind": "art",
+  "title": "Bitcoin Cycle Memo - July 2026",
+  "ch": "Benjamin Cowen: raporty",
+  "date": "2026-07-15",
+  "pub": "2026-07-15T12:00:00Z",
+  "url": "https://benjamincowen.com/reports/bitcoin-cycle-memo-july-2026",
+  "file": "wpisy/2026-07-15_benjamin-cowen-raporty_0e366d.md"
+ }
+}
