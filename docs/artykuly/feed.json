@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-19T09:29:19Z",
+"updated": "2026-12-19T10:44:43Z",
 "articles": [
 {
 "id": "a-news-2026-12-19",
@@ -38,6 +38,20 @@
 "scenariusze": [
 "Jeśli Fed podniesie stopy w 2027 r. → presja na spadek ceny BTC z powodu wyższych kosztów finansowania",
 "Jeśli Waystone zostanie przyjęty i wdrożony szeroko → wzrost zaufania inwestorów i potencjalny napływ kapitału instytucjonalnego"
+],
+"scen": [
+{
+"jesli": "Fed podniesie stopy w 2027 r.",
+"to": "presja na spadek ceny BTC z powodu wyższych kosztów finansowania",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "Waystone zostanie przyjęty i wdrożony szeroko",
+"to": "wzrost zaufania inwestorów i potencjalny napływ kapitału instytucjonalnego",
+"kierunek": "",
+"mierniki": []
+}
 ],
 "zgodnosc": "",
 "sekcje": [
@@ -110,6 +124,20 @@
 "scenariusze": [
 "Jeśli kapitulacja inwestorów przekroczy poziom 30% spadku realized price względem market price → cena BTC może spaść poniżej 30 000 USD w ciągu najbliższych 2‑3 miesięcy"
 ],
+"scen": [
+{
+"jesli": "kapitulacja inwestorów przekroczy poziom 30% spadku realized price względem market price",
+"to": "cena BTC może spaść poniżej 30 000 USD w ciągu najbliższych 2‑3 miesięcy",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "nupl",
+"op": "<",
+"prog": -0.4
+}
+]
+}
+],
 "zgodnosc": "",
 "sekcje": [
 {
@@ -179,6 +207,7 @@
 "najwazniejsze": [],
 "wskazniki": [],
 "scenariusze": [],
+"scen": [],
 "zgodnosc": "",
 "sekcje": [],
 "pomysly": []
@@ -251,6 +280,20 @@
 "scenariusze": [
 "Jeśli cena BTC pozostanie poniżej realized price przez kolejne miesiące → prawdopodobny dalszy spadek i utrzymanie się w strefie ryzyka on‑chain (risk <0.3)"
 ],
+"scen": [
+{
+"jesli": "cena BTC pozostanie poniżej realized price przez kolejne miesiące",
+"to": "prawdopodobny dalszy spadek i utrzymanie się w strefie ryzyka on‑chain (risk <0.3)",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "mvrv_z",
+"op": "<",
+"prog": 0.0
+}
+]
+}
+],
 "zgodnosc": "",
 "sekcje": [],
 "pomysly": []
@@ -299,6 +342,7 @@
 }
 ],
 "scenariusze": [],
+"scen": [],
 "zgodnosc": "",
 "sekcje": [],
 "pomysly": []
@@ -356,6 +400,7 @@
 }
 ],
 "scenariusze": [],
+"scen": [],
 "zgodnosc": "",
 "sekcje": [],
 "pomysly": []
@@ -435,6 +480,20 @@
 "scenariusze": [
 "Jeśli Rozszerzenie spreadów wysokiego ryzyka i wzrost liczby wniosków o zasiłek bezrobociowy → Przejście do recesji i dalszy spadek rynku akcji oraz Bitcoina",
 "Jeśli Bitcoin przebije realizowaną cenę 53,200 USD → Potencjalny dalszy spadek Bitcoina i zwiększenie sprzedaży wśród inwestorów"
+],
+"scen": [
+{
+"jesli": "Rozszerzenie spreadów wysokiego ryzyka i wzrost liczby wniosków o zasiłek bezrobociowy",
+"to": "Przejście do recesji i dalszy spadek rynku akcji oraz Bitcoina",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "Bitcoin przebije realizowaną cenę 53,200 USD",
+"to": "Potencjalny dalszy spadek Bitcoina i zwiększenie sprzedaży wśród inwestorów",
+"kierunek": "",
+"mierniki": []
+}
 ],
 "zgodnosc": "",
 "sekcje": [
@@ -524,6 +583,20 @@
 "scenariusze": [
 "Jeśli rentowność 10‑year przekroczy 5.3% i dolar utrzyma się powyżej 101 → możliwy wzrost presji inflacyjnej i ryzyko korekty akcji, przy jednoczesnym wsparciu dla BTC jako alternatywy",
 "Jeśli złoto osiągnie nowy lokalny dno poniżej $4,000 → potwierdzenie tezy o pierwszym spadku złota przed odwróceniem długiego końca krzywej"
+],
+"scen": [
+{
+"jesli": "rentowność 10‑year przekroczy 5.3% i dolar utrzyma się powyżej 101",
+"to": "możliwy wzrost presji inflacyjnej i ryzyko korekty akcji, przy jednoczesnym wsparciu dla BTC jako alternatywy",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "złoto osiągnie nowy lokalny dno poniżej $4,000",
+"to": "potwierdzenie tezy o pierwszym spadku złota przed odwróceniem długiego końca krzywej",
+"kierunek": "",
+"mierniki": []
+}
 ],
 "zgodnosc": "",
 "sekcje": [],

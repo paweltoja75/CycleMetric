@@ -2,9 +2,11 @@ import { fetchWithTimeout } from '../../core/dataClient';
 import { getData } from '../../core/store';
 import { VERDICTS, ensureMeta, filterNotes, hitRate, isDue, normalizeProbs, parseTags, type NoteFilter, type NoteMeta, type NoteRow, type Scenario, type ScenarioSet, type Snap } from '../../math/brief';
 import { dcaSuggestion } from '../../math/dcaPlan';
-import { esc, fx, sgn, usd } from '../ui';
+import { esc, fx, navAttr, sgn, usd } from '../ui';
 import { cachedCowen, loadCowen } from '../../core/cowenFeed';
 import { cachedArticles, loadArticles } from '../../core/articleFeed';
+import { closeness, condText, outlook, scenarioState, stateLabel } from '../../math/expertScenarios';
+import { metricValues } from './scenarioValues';
 import { MOOD_LABEL, MOODS, consensusSentence, expertConsensus, expertTheses, reviewMonths, whoTag, type ExpertThesis } from '../../math/expertTheses';
 
 /**
@@ -130,7 +132,7 @@ function expertsHtml(list: ExpertThesis[], notes: NoteRow[]): string {
   const bar = c.n ? `<div style="display:flex;height:8px;border-radius:4px;overflow:hidden;margin:8px 0 4px">${MOODS.filter((m) => c.counts[m]).map((m) => `<span style="flex:${c.counts[m]};background:var(--${m === 'byczy' ? 'ok' : m === 'niedzwiedzi' ? 'er' : m === 'mieszany' ? 'wa' : 't3'})"></span>`).join('')}</div>` : '';
   return `<div class="card"><div class="row"><h2>Głos ekspertów</h2><span class="chip">30 dni</span></div>
       <div class="big" style="font-size:18px;margin-top:4px">${esc(c.label)}</div>${bar}
-      <p class="sm">${esc(consensusSentence(c))} Tezy zbierają automaty z filmów i artykułów (te same co w Wiadomościach). „Śledź tezę” zapisze ją w Moich notatkach z terminem oceny, żeby po czasie sprawdzić, kto miał rację.</p>
+      <p class="sm">${esc(consensusSentence(c, 30, false))} Tezy zbierają automaty z filmów i artykułów (te same co w Wiadomościach). „Śledź tezę” zapisze ją w Moich notatkach z terminem oceny, żeby po czasie sprawdzić, kto miał rację.</p>
       ${rates.length ? `<p class="sm">Skuteczność śledzonych: ${rates.map((r) => `${esc(r.w)} <b>${Math.round((r.rate ?? 0) * 100)}%</b> (${r.n})`).join(', ')}.</p>` : ''}</div>
     ${names.length > 1 ? `<div class="pills">${names.map((n) => `<button data-xwho="${esc(n)}" class="${who === n ? 'on' : ''}" style="min-height:36px">${esc(n)}</button>`).join('')}</div>` : ''}
     ${shown.length ? shown.slice(0, 40).map((x) => expertCard(x, notes.find((n) => n[6]?.src === x.id))).join('') : '<div class="card"><p class="sm">Czekam na tezy z filmów i artykułów. Lista ładuje się z tych samych automatów co Wiadomości.</p></div>'}`;
@@ -256,12 +258,45 @@ const EMPTY: Scenario[] = [
   { name: 'Scenariusz optymistyczny', prob: 15, trigger: '' },
 ];
 
+/** Scenariusze ekspertów z warunkami liczonymi na danych aplikacji (90 dni wstecz, najwyżej 12). */
+export function expertScenarioRows(now = Date.now()) {
+  const vNow = metricValues(0, now), vPrev = metricValues(30, now);
+  const items = allExperts().filter((x) => x.src !== 'digest' && now - x.t < 90 * DAY)
+    .flatMap((x) => x.scen.filter((s) => s.mierniki.length).map((s) => ({ x, s, st: scenarioState(s, vNow, vPrev) })));
+  return { items, vNow, out: outlook(items) };
+}
+
+function expertScenariosHtml(): string {
+  const { items, vNow, out } = expertScenarioRows();
+  const shown = items.filter((i) => i.st).sort((a, b) => b.st!.score - a.st!.score).slice(0, 12);
+  const pct = out.share == null ? null : Math.round(out.share * 100);
+  const row = ({ x, s, st }: (typeof items)[number]) => {
+    const tr = st!.trend == null || st!.met === st!.total || Math.abs(st!.trend) < 0.03 ? '' : st!.trend > 0 ? ' · <span class="wa">zbliża się</span>' : ' · <span class="sm">oddala się</span>';
+    return `<div style="border-top:1px solid var(--d);padding:8px 0"><div class="row"><span class="sm">${esc(x.who)} · ${esc(x.date)}</span><span class="chip">${s.kierunek === 'byczy' ? '🟢' : s.kierunek === 'niedzwiedzi' ? '🔴' : '⚪'} ${Math.round(st!.score * 100)}%</span></div>
+      <p style="margin:4px 0"><b>Jeśli</b> ${esc(s.jesli)} <b>→</b> ${esc(s.to)}</p>
+      <div style="height:6px;border-radius:3px;background:var(--d);overflow:hidden"><span style="display:block;height:100%;width:${Math.round(st!.score * 100)}%;background:var(--${s.kierunek === 'byczy' ? 'ok' : s.kierunek === 'niedzwiedzi' ? 'er' : 't3'})"></span></div>
+      <p class="sm" style="margin-top:4px">${esc(stateLabel(st!))}${tr} · ${s.mierniki.map((c) => `${closeness(c, vNow[c.m]) === 1 ? '✓' : '○'} ${esc(condText(c, vNow[c.m]))}`).join(' · ')}</p></div>`;
+  };
+  return `<div class="card"><div class="row"><h2>Scenariusze ekspertów</h2><span class="chip">${items.length ? `${items.length} z 90 dni` : 'czekam'}</span></div>
+    ${pct == null ? '' : `<div class="big" style="font-size:18px;margin-top:4px">${esc(out.label)}</div>
+      <div style="display:flex;height:8px;border-radius:4px;overflow:hidden;margin:8px 0 4px"><span style="flex:${pct};background:var(--ok)"></span><span style="flex:${100 - pct};background:var(--er)"></span></div>
+      <p class="sm">Bycze ${pct}% · niedźwiedzie ${100 - pct}% (udział w bliskości warunków).</p>`}
+    <p class="sm">Automaty zapisują z filmów i artykułów scenariusze „jeśli → to” z mierzalnymi warunkami. Procent mówi, jak blisko nasze dane są tych warunków (100% = spełnione). To nie jest prawdopodobieństwo statystyczne; skuteczność sprawdzisz, śledząc tezy w BRIEF-ie.</p>
+    ${shown.length ? shown.map(row).join('') : '<p class="sm">Brak scenariuszy z mierzalnymi warunkami albo czekam na dane makro i on-chain.</p>'}
+    <button class="chip" ${navAttr({ page: 'raporty', feat: 'brief' })} style="min-height:36px;margin-top:6px">Tezy ekspertów w BRIEF ›</button></div>`;
+}
+
 export function mountScenarios(el: HTMLElement): void {
+  let fetched = false;
   const render = () => {
+    if (!fetched) {
+      fetched = true;
+      void Promise.allSettled([loadCowen(), loadArticles()]).then(() => { if (el.isConnected) render(); });
+    }
     const sets = loadSets();
     const cur = sets[0]?.items ?? EMPTY;
     const sum = cur.reduce((a, x) => a + x.prob, 0);
-    el.innerHTML = `<div class="card"><div class="row"><h2>Scenariusze</h2><span class="chip">${sets.length ? 'ostatnio ' + new Date(sets[0].t).toLocaleDateString('pl-PL') : 'nowe'}</span></div>
+    el.innerHTML = expertScenariosHtml() + `<div class="card"><div class="row"><h2>Moje scenariusze</h2><span class="chip">${sets.length ? 'ostatnio ' + new Date(sets[0].t).toLocaleDateString('pl-PL') : 'nowe'}</span></div>
       <p class="sm">Zamiast jednej prognozy zapisz 2–4 scenariusze z prawdopodobieństwami i warunkiem, który je potwierdzi. Aktualizuj raz w miesiącu i patrz, jak zmieniało się Twoje zdanie.</p>
       ${cur.map((s, i) => `<div style="border-top:1px solid var(--d);padding:8px 0"><input class="fld" data-sn="${i}" value="${esc(s.name)}" style="margin:0 0 6px">
         <div class="row" style="gap:8px"><input type="range" min="0" max="100" step="5" value="${s.prob}" data-sp2="${i}" style="flex:1"><b data-spv="${i}" style="width:46px;text-align:right">${s.prob}%</b></div>

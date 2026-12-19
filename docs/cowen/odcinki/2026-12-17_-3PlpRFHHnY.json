@@ -204,17 +204,46 @@
   {
    "jesli": "Bitcoin utrzyma poziom 40 000 USD przez kolejne 3 do 4 tygodni",
    "to": "Zbuduje solidną bazę pod trwałe, mocniejsze odbicie w górę.",
-   "prawdopodobienstwo": "średnie"
+   "prawdopodobienstwo": "średnie",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": ">",
+     "prog": 40000
+    }
+   ]
   },
   {
    "jesli": "Bitcoin nie zdoła utrzymać wsparcia 40 000 USD",
    "to": "Nastąpi kapitulacyjne zejście do przedziału 30 000–40 000 USD na wzór spadku pod 6 000 USD w 2018 roku.",
-   "prawdopodobienstwo": "wysokie"
+   "prawdopodobienstwo": "wysokie",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": "<",
+     "prog": 40000
+    }
+   ]
   },
   {
    "jesli": "Czynniki inflacyjne (taryfy, konflikt na Bliskim Wschodzie, capex AI) wyhamują, a dolar osłabnie",
    "to": "Fed złagodzi retorykę, co przekształci obecne 'headwinds' w 'tailwinds' dla rynków.",
-   "prawdopodobienstwo": "nie podano"
+   "prawdopodobienstwo": "nie podano",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "cpi_rr",
+     "op": "<",
+     "prog": 2.5
+    },
+    {
+     "m": "plynnosc_ryzyko",
+     "op": "<",
+     "prog": 0.45
+    }
+   ]
   }
  ],
  "cytaty": [

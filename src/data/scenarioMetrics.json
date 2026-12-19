@@ -1,0 +1,28 @@
+{
+  "_opis": "Mierniki, którymi automaty filmów i artykułów zapisują warunki scenariuszy ekspertów, a aplikacja liczy, jak blisko jest ich spełnienie (Raporty → Notatki → Scenariusze). skala = odległość, przy której bliskość spada do zera (wzgl = względna, np. 0.3 = 30%).",
+  "mierniki": [
+    { "m": "btc_cena", "n": "Cena BTC", "u": "USD", "skala": 0.3, "wzgl": true },
+    { "m": "btc_ryzyko", "n": "Ryzyko ceny BTC (risk metric)", "u": "0-1", "skala": 0.3 },
+    { "m": "ryzyko_laczne", "n": "Ryzyko łączne", "u": "0-1", "skala": 0.3 },
+    { "m": "plynnosc_ryzyko", "n": "Ryzyko płynności (wyżej = ciaśniej)", "u": "0-1", "skala": 0.3 },
+    { "m": "fng", "n": "Fear & Greed", "u": "0-100", "skala": 35 },
+    { "m": "mvrv_z", "n": "MVRV Z-Score", "u": "pkt", "skala": 2 },
+    { "m": "nupl", "n": "NUPL", "u": "0-1", "skala": 0.3 },
+    { "m": "puell", "n": "Puell Multiple", "u": "x", "skala": 1 },
+    { "m": "cena_do_sth", "n": "Cena BTC / koszt krótkoterminowych holderów (STH)", "u": "x", "skala": 0.3 },
+    { "m": "cena_do_200w", "n": "Cena BTC / średnia 200 tygodni", "u": "x", "skala": 0.8 },
+    { "m": "btc_dominacja", "n": "Dominacja BTC", "u": "%", "skala": 10 },
+    { "m": "cpi_rr", "n": "Inflacja CPI r/r", "u": "%", "skala": 2 },
+    { "m": "ppi_rr", "n": "Inflacja producentów PPI r/r", "u": "%", "skala": 3 },
+    { "m": "bezrobocie", "n": "Stopa bezrobocia USA", "u": "%", "skala": 1.5 },
+    { "m": "stopa_fed", "n": "Stopa Fed (górna granica)", "u": "%", "skala": 1.5 },
+    { "m": "rent_10y", "n": "Rentowność obligacji 10Y", "u": "%", "skala": 1.5 },
+    { "m": "realna_10y", "n": "Realna rentowność 10Y (TIPS)", "u": "%", "skala": 1.5 },
+    { "m": "krzywa_10y2y", "n": "Krzywa 10Y-2Y", "u": "pp", "skala": 1 },
+    { "m": "spread_hy", "n": "Spread obligacji śmieciowych HY", "u": "pp", "skala": 2.5 },
+    { "m": "dolar", "n": "Dolar, szeroki indeks (DXY-podobny)", "u": "pkt", "skala": 0.08, "wzgl": true },
+    { "m": "sp500", "n": "S&P 500", "u": "pkt", "skala": 0.2, "wzgl": true },
+    { "m": "m2_rr", "n": "Podaż pieniądza M2 r/r", "u": "%", "skala": 5 },
+    { "m": "bilans_fed_rr", "n": "Bilans Fed r/r", "u": "%", "skala": 10 }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-19T05:03:23Z",
+"updated": "2026-12-19T10:44:43Z",
 "episodes": [
 {
 "id": "5-kLRt4sy80",
@@ -55,6 +55,20 @@
 "Jeśli Złoto i srebro uformują trwałe dno cykliczne i zaczną rosnąć, a BTC/Gold spadnie w okolice 10 → Bitcoin uformuje ostateczne dno bessy przed silną średnioterminową rewersją do średniej",
 "Jeśli Rynek nie zareaguje odbiciem na poziomie fair value z modelu Metcalfe'a i spadnie poniżej kosztu krańcowego energii → Górnicy ograniczą sprzedaż, wymuszając powrót ceny do równowagi rynkowej"
 ],
+"scen": [
+{
+"jesli": "Złoto i srebro uformują trwałe dno cykliczne i zaczną rosnąć, a BTC/Gold spadnie w okolice 10",
+"to": "Bitcoin uformuje ostateczne dno bessy przed silną średnioterminową rewersją do średniej",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "Rynek nie zareaguje odbiciem na poziomie fair value z modelu Metcalfe'a i spadnie poniżej kosztu krańcowego energii",
+"to": "Górnicy ograniczą sprzedaż, wymuszając powrót ceny do równowagi rynkowej",
+"kierunek": "",
+"mierniki": []
+}
+],
 "sekcje": [
 {
 "sekcja": "Cykle",
@@ -98,7 +112,8 @@
 "laczy_z": "Koszt nabycia holderów",
 "forma": "rozbudowa istniejącej karty"
 }
-]
+],
+"dane": []
 },
 {
 "id": "zihquczEXAY",
@@ -150,6 +165,26 @@
 "Jeśli Inwestor trzyma wyłącznie gotówkę na rachunku bankowym, → Jego realna stopa zwrotu wynosi zero lub jest ujemna, a środki stanowią zobowiązanie w bilansie banku, a nie jego własność.",
 "Jeśli Dominacja technologiczna (AI, półprzewodniki, 5G) definitywnie przesunie się w stronę Azji, → Dolar przestanie pełnić rolę nadrzędnej waluty rozliczeniowej handlu światowego."
 ],
+"scen": [
+{
+"jesli": "Rząd zwiększa zadłużenie i nie ma środków na jego obsługę,",
+"to": "Zawsze wybiera dewaluację waluty i dodruk zamiast otwartego bankructwa (powtórka z Rzymu i Republiki Weimarskiej).",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "Inwestor trzyma wyłącznie gotówkę na rachunku bankowym,",
+"to": "Jego realna stopa zwrotu wynosi zero lub jest ujemna, a środki stanowią zobowiązanie w bilansie banku, a nie jego własność.",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "Dominacja technologiczna (AI, półprzewodniki, 5G) definitywnie przesunie się w stronę Azji,",
+"to": "Dolar przestanie pełnić rolę nadrzędnej waluty rozliczeniowej handlu światowego.",
+"kierunek": "",
+"mierniki": []
+}
+],
 "sekcje": [
 {
 "sekcja": "Makro",
@@ -193,7 +228,8 @@
 "laczy_z": "Mapa cykli",
 "forma": "rozbudowa istniejącej karty"
 }
-]
+],
+"dane": []
 },
 {
 "id": "z2m14KL9KEk",
@@ -257,6 +293,32 @@
 "Jeśli Ponad 25% Realized Cap skumuluje się w wąskim paśmie cenowym przy 200WMA po przejściu fazy Price-Pain i Time-Pain → Następuje wyczerpanie sprzedających (seller exhaustion) i formuje się makro dno bessy",
 "Jeśli Mean Reversion Index spada poniżej decyla Q10 → Czas przebywania na tych poziomach jest statystycznie ograniczony do mniej niż 7 dni i stanowi optymalną strefę zakupów DCA"
 ],
+"scen": [
+{
+"jesli": "Cena Bitcoina znajduje się poniżej True Market Mean (~$76k)",
+"to": "Rynek znajduje się w reżimie kapitulacji cenowej i wyprzedania aktywnego kapitału",
+"kierunek": "neutralny",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 76000.0
+}
+]
+},
+{
+"jesli": "Ponad 25% Realized Cap skumuluje się w wąskim paśmie cenowym przy 200WMA po przejściu fazy Price-Pain i Time-Pain",
+"to": "Następuje wyczerpanie sprzedających (seller exhaustion) i formuje się makro dno bessy",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "Mean Reversion Index spada poniżej decyla Q10",
+"to": "Czas przebywania na tych poziomach jest statystycznie ograniczony do mniej niż 7 dni i stanowi optymalną strefę zakupów DCA",
+"kierunek": "",
+"mierniki": []
+}
+],
 "sekcje": [
 {
 "sekcja": "On-chain",
@@ -316,7 +378,8 @@
 "laczy_z": "Wykres ryzyka",
 "forma": "nowa seria na istniejącym wykresie"
 }
-]
+],
+"dane": []
 },
 {
 "id": "ztH9dYneQUc",
@@ -359,6 +422,20 @@
 "scenariusze": [
 "Jeśli Szkoły i rządy nie wprowadzą rzetelnej edukacji finansowej dla młodzieży, → Pokolenie Gen Z będzie zmuszone czerpać wiedzę z algorytmów AI i mediów społecznościowych, co rodzi ryzyko manipulacji, ale też przyspiesza masową ucieczkę do Bitcoina.",
 "Jeśli Rządy wdrożą CBDC i zaostrzą procedury de-bankingu, → Bitcoin stanie się jedynym realnym schronieniem dla wolności słowa, wolności wyboru i suwerenności majątkowej jednostki."
+],
+"scen": [
+{
+"jesli": "Szkoły i rządy nie wprowadzą rzetelnej edukacji finansowej dla młodzieży,",
+"to": "Pokolenie Gen Z będzie zmuszone czerpać wiedzę z algorytmów AI i mediów społecznościowych, co rodzi ryzyko manipulacji, ale też przyspiesza masową ucieczkę do Bitcoina.",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "Rządy wdrożą CBDC i zaostrzą procedury de-bankingu,",
+"to": "Bitcoin stanie się jedynym realnym schronieniem dla wolności słowa, wolności wyboru i suwerenności majątkowej jednostki.",
+"kierunek": "",
+"mierniki": []
+}
 ],
 "sekcje": [
 {
@@ -403,7 +480,8 @@
 "laczy_z": "DCA ważone ryzykiem",
 "forma": "przełącznik/opcja w karcie"
 }
-]
+],
+"dane": []
 },
 {
 "id": "-3PlpRFHHnY",
@@ -447,6 +525,49 @@
 "Jeśli Bitcoin nie zdoła utrzymać wsparcia 40 000 USD → Nastąpi kapitulacyjne zejście do przedziału 30 000–40 000 USD na wzór spadku pod 6 000 USD w 2018 roku.",
 "Jeśli Czynniki inflacyjne (taryfy, konflikt na Bliskim Wschodzie, capex AI) wyhamują, a dolar osłabnie → Fed złagodzi retorykę, co przekształci obecne 'headwinds' w 'tailwinds' dla rynków."
 ],
+"scen": [
+{
+"jesli": "Bitcoin utrzyma poziom 40 000 USD przez kolejne 3 do 4 tygodni",
+"to": "Zbuduje solidną bazę pod trwałe, mocniejsze odbicie w górę.",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": ">",
+"prog": 40000.0
+}
+]
+},
+{
+"jesli": "Bitcoin nie zdoła utrzymać wsparcia 40 000 USD",
+"to": "Nastąpi kapitulacyjne zejście do przedziału 30 000–40 000 USD na wzór spadku pod 6 000 USD w 2018 roku.",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 40000.0
+}
+]
+},
+{
+"jesli": "Czynniki inflacyjne (taryfy, konflikt na Bliskim Wschodzie, capex AI) wyhamują, a dolar osłabnie",
+"to": "Fed złagodzi retorykę, co przekształci obecne 'headwinds' w 'tailwinds' dla rynków.",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "cpi_rr",
+"op": "<",
+"prog": 2.5
+},
+{
+"m": "plynnosc_ryzyko",
+"op": "<",
+"prog": 0.45
+}
+]
+}
+],
 "sekcje": [
 {
 "sekcja": "Nastroje",
@@ -475,7 +596,8 @@
 "dane_darmowe": "Google Trends API (pytrends) + wolumen giełdowy",
 "priorytet": "sredni"
 }
-]
+],
+"dane": []
 },
 {
 "id": "oGzMA9J2Qr0",
@@ -523,6 +645,31 @@
 "Jeśli Wskaźnik On-Chain Risk spada poniżej 0,1 → Rynek znajduje się w procesie formowania dna (bottoming process), który może potrwać od kilku tygodni do kilku miesięcy przed rozpoczęciem nowego cyklu.",
 "Jeśli Inwestor sprzedaje Bitcoina w grudniu roku midterm w fazie głębokiej bessy → Krótkoterminowo cena może jeszcze spaść o kilka procent, ale długoterminowo (w horyzoncie 1-3 lat) decyzja ta okaże się niekorzystna."
 ],
+"scen": [
+{
+"jesli": "Wskaźnik On-Chain Risk spada poniżej 0,1",
+"to": "Rynek znajduje się w procesie formowania dna (bottoming process), który może potrwać od kilku tygodni do kilku miesięcy przed rozpoczęciem nowego cyklu.",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "mvrv_z",
+"op": "<",
+"prog": 0.0
+},
+{
+"m": "nupl",
+"op": "<",
+"prog": 0.0
+}
+]
+},
+{
+"jesli": "Inwestor sprzedaje Bitcoina w grudniu roku midterm w fazie głębokiej bessy",
+"to": "Krótkoterminowo cena może jeszcze spaść o kilka procent, ale długoterminowo (w horyzoncie 1-3 lat) decyzja ta okaże się niekorzystna.",
+"kierunek": "",
+"mierniki": []
+}
+],
 "sekcje": [
 {
 "sekcja": "On-chain",
@@ -561,7 +708,8 @@
 "dane_darmowe": "Własne modele CycleMetric (kalkulacje wewnętrzne na bazie darmowych danych CoinGecko + Google Trends)",
 "priorytet": "wysoki"
 }
-]
+],
+"dane": []
 },
 {
 "id": "3dueKjG3bXo",
@@ -620,6 +768,49 @@
 "Jeśli Cena S&P 500 odchyli się o ponad 10% poniżej 50-dniowej średniej kroczącej (50 SMA) → Zostanie wygenerowany taktyczny sygnał kapitulacji rynkowej i lokalne dno do odbicia (buy signal)",
 "Jeśli Rząd USA powróci do masowego QE w odpowiedzi na recesję → Gospodarka wejdzie w scenariusz niszczącej stagflacji na wzór Weimaru zamiast czystej deflacji"
 ],
+"scen": [
+{
+"jesli": "S&P 500 oraz Dow Jones przełamią wsparcie na poziomie 6300 pkt (dołki z marca)",
+"to": "Prawdopodobieństwo ustanowienia ostatecznego szczytu fali 5 i wejścia w megabessę wzrasta do 80%",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "sp500",
+"op": "<",
+"prog": 6300.0
+}
+]
+},
+{
+"jesli": "Wystąpi krach płynnościowy typu 'risk-off' na rynkach tradycyjnych",
+"to": "Bitcoin doświadczy gwałtownego obsunięcia w kierunku 10 000 – 20 000 USD, zanim rozpocznie marsz ku wycenie 1 mln USD",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "spread_hy",
+"op": ">",
+"prog": 6.0
+},
+{
+"m": "plynnosc_ryzyko",
+"op": ">",
+"prog": 0.7
+}
+]
+},
+{
+"jesli": "Cena S&P 500 odchyli się o ponad 10% poniżej 50-dniowej średniej kroczącej (50 SMA)",
+"to": "Zostanie wygenerowany taktyczny sygnał kapitulacji rynkowej i lokalne dno do odbicia (buy signal)",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "Rząd USA powróci do masowego QE w odpowiedzi na recesję",
+"to": "Gospodarka wejdzie w scenariusz niszczącej stagflacji na wzór Weimaru zamiast czystej deflacji",
+"kierunek": "",
+"mierniki": []
+}
+],
 "sekcje": [
 {
 "sekcja": "Cykle",
@@ -663,7 +854,8 @@
 "dane_darmowe": "FRED API",
 "priorytet": "sredni"
 }
-]
+],
+"dane": []
 },
 {
 "id": "Fky5pOl-lsc",
@@ -709,6 +901,26 @@
 "Jeśli Zrealizujesz duży zysk kapitałowy na krypto i reinwestujesz w nieruchomość na wynajem z analizą Cost Segregation → Możesz zredukować należny podatek dochodowy do 0 USD w pierwszym roku",
 "Jeśli Złożysz wniosek o Act 60 w Portoryko przed 31 grudnia 2026 r. → Zachowujesz stawkę 0% podatku od zysków kapitałowych do 2035 r.; po 1 stycznia 2027 r. nowi rezydenci płacą 4%"
 ],
+"scen": [
+{
+"jesli": "Trzymasz 100% kryptowalut na jednym urządzeniu sprzętowym (np. Ledger)",
+"to": "W przypadku wycieku danych, ataku malware lub błędu oprogramowania ryzykujesz utratę 100% kapitału (pojedynczy punkt awarii)",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "Zrealizujesz duży zysk kapitałowy na krypto i reinwestujesz w nieruchomość na wynajem z analizą Cost Segregation",
+"to": "Możesz zredukować należny podatek dochodowy do 0 USD w pierwszym roku",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "Złożysz wniosek o Act 60 w Portoryko przed 31 grudnia 2026 r.",
+"to": "Zachowujesz stawkę 0% podatku od zysków kapitałowych do 2035 r.; po 1 stycznia 2027 r. nowi rezydenci płacą 4%",
+"kierunek": "",
+"mierniki": []
+}
+],
 "sekcje": [
 {
 "sekcja": "Akademia",
@@ -744,7 +956,8 @@
 "laczy_z": "Akademia",
 "forma": "rozbudowa istniejącej karty"
 }
-]
+],
+"dane": []
 },
 {
 "id": "kPUa6jnTyts",
@@ -793,6 +1006,31 @@
 "Jeśli rynki akcji w USA zanotują silną wyprzedaż w Q4 → Bitcoin może spędzić więcej czasu poniżej ceny realizowanej",
 "Jeśli Ethereum utrzyma przebite wieloletnie wsparcie jako opór → altcoiny czeka dalszy powolny zwrot w dół"
 ],
+"scen": [
+{
+"jesli": "rynki akcji w USA zanotują silną wyprzedaż w Q4",
+"to": "Bitcoin może spędzić więcej czasu poniżej ceny realizowanej",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "sp500",
+"op": "<",
+"prog": 6300.0
+},
+{
+"m": "mvrv_z",
+"op": "<",
+"prog": 0.0
+}
+]
+},
+{
+"jesli": "Ethereum utrzyma przebite wieloletnie wsparcie jako opór",
+"to": "altcoiny czeka dalszy powolny zwrot w dół",
+"kierunek": "",
+"mierniki": []
+}
+],
 "sekcje": [
 {
 "sekcja": "On-chain",
@@ -820,7 +1058,8 @@
 "laczy_z": "Porównywarka cykli BTC",
 "forma": "nowa seria na istniejącym wykresie"
 }
-]
+],
+"dane": []
 },
 {
 "id": "r1f74qZpqYc",
@@ -872,6 +1111,37 @@
 "Jeśli Dolar amerykański utrzyma wsparcie i zacznie wybijać w górę z 3-6 letniej konsolidacji → Narracje o upadku dolara i dominacji BRICS poniosą porażkę, a globalna płynność ulegnie silnemu zassaniu.",
 "Jeśli Główny rynek akcji wejdzie w recesyjny krach w latach 2026-2027 → Bitcoin jako aktywo ryzyka zostanie wciągnięty w wieloletnią bessę, nawet jeśli krótkoterminowo uformuje lokalny szczyt."
 ],
+"scen": [
+{
+"jesli": "Akcje deweloperów (Lennar) osiągnęły szczyt w 2024 roku, zgodnie z 55-letnią tradycją",
+"to": "Szczyt rynku nieruchomości i wejście w recesję/krach nastąpi około 1-2 lata później (przełom 2025/2026 lub 2027).",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "Dolar amerykański utrzyma wsparcie i zacznie wybijać w górę z 3-6 letniej konsolidacji",
+"to": "Narracje o upadku dolara i dominacji BRICS poniosą porażkę, a globalna płynność ulegnie silnemu zassaniu.",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "Główny rynek akcji wejdzie w recesyjny krach w latach 2026-2027",
+"to": "Bitcoin jako aktywo ryzyka zostanie wciągnięty w wieloletnią bessę, nawet jeśli krótkoterminowo uformuje lokalny szczyt.",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "sp500",
+"op": "<",
+"prog": 6300.0
+},
+{
+"m": "spread_hy",
+"op": ">",
+"prog": 5.0
+}
+]
+}
+],
 "sekcje": [
 {
 "sekcja": "Cykle",
@@ -915,7 +1185,8 @@
 "laczy_z": "Zegar koniunktury USA (Reguła Sahm, krzywa 10Y–2Y, faza koniunktury)",
 "forma": "nowa seria na istniejącym wykresie"
 }
-]
+],
+"dane": []
 },
 {
 "id": "kq2iR-wKU7k",
@@ -984,6 +1255,49 @@
 "Jeśli Rentowności obligacji USA utrzymają się w okolicach 5% → Kapitał będzie systematycznie opuszczał bezdochodowe aktywa, takie jak złoto, srebro i kryptowaluty.",
 "Jeśli Ceny energii (diesel, heating oil) powrócą do średnich z ubiegłych lat (ok. 2 USD) → Wskaźnik PPI zanurkuje do -5%, a inflacja CPI w USA może spaść poniżej 0%."
 ],
+"scen": [
+{
+"jesli": "Rynek akcji (S&P 500) wejdzie w głęboką bessę i rewersję do PKB",
+"to": "Bitcoin jako aktywo o wysokiej becie może spaść w kierunku 10 000 USD, a ropa naftowa do 40 USD.",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "sp500",
+"op": "<",
+"prog": 6300.0
+}
+]
+},
+{
+"jesli": "Rentowności obligacji USA utrzymają się w okolicach 5%",
+"to": "Kapitał będzie systematycznie opuszczał bezdochodowe aktywa, takie jak złoto, srebro i kryptowaluty.",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "rent_10y",
+"op": ">",
+"prog": 4.8
+}
+]
+},
+{
+"jesli": "Ceny energii (diesel, heating oil) powrócą do średnich z ubiegłych lat (ok. 2 USD)",
+"to": "Wskaźnik PPI zanurkuje do -5%, a inflacja CPI w USA może spaść poniżej 0%.",
+"kierunek": "neutralny",
+"mierniki": [
+{
+"m": "ppi_rr",
+"op": "<",
+"prog": 0.0
+},
+{
+"m": "cpi_rr",
+"op": "<",
+"prog": 1.0
+}
+]
+}
+],
 "sekcje": [
 {
 "sekcja": "Makro",
@@ -1043,7 +1357,8 @@
 "laczy_z": "Kolejność dołków",
 "forma": "rozbudowa istniejącej karty"
 }
-]
+],
+"dane": []
 },
 {
 "id": "rL70pnGc0uA",
@@ -1094,6 +1409,26 @@
 "Jeśli Wydawcy pozwolą botom AI skanować strony za darmo bez zmian modelu → Nastąpi bankructwo serwisów internetowych z powodu -40% spadku przychodów z reklam i braku monetyzacji 99,9% zapytań generowanych przez scrapery AI.",
 "Jeśli Zostanie powszechnie wdrożony protokół x402 (Turnpike) z opłatami rzędu ułamka centa w stablecoinach → Wydawcy odzyskają przychody wprost proporcjonalnie do wartości swoich unikalnych danych, modele AI zachowają legalny dostęp do świeżych informacji, a stablecoiny zyskają gigantyczny organiczny wolumen transakcyjny M2M."
 ],
+"scen": [
+{
+"jesli": "Wydawcy całkowicie zablokują boty AI (np. poprzez robots.txt lub firewall)",
+"to": "Tracą widoczność w silnikach Answer Engine Optimization (AEO), ich treści nie będą cytowane ani rekomendowane przez modele LLM, co prowadzi do cyfrowego niebytu.",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "Wydawcy pozwolą botom AI skanować strony za darmo bez zmian modelu",
+"to": "Nastąpi bankructwo serwisów internetowych z powodu -40% spadku przychodów z reklam i braku monetyzacji 99,9% zapytań generowanych przez scrapery AI.",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "Zostanie powszechnie wdrożony protokół x402 (Turnpike) z opłatami rzędu ułamka centa w stablecoinach",
+"to": "Wydawcy odzyskają przychody wprost proporcjonalnie do wartości swoich unikalnych danych, modele AI zachowają legalny dostęp do świeżych informacji, a stablecoiny zyskają gigantyczny organiczny wolumen transakcyjny M2M.",
+"kierunek": "",
+"mierniki": []
+}
+],
 "sekcje": [
 {
 "sekcja": "Akademia",
@@ -1137,7 +1472,8 @@
 "laczy_z": "Wnioski z ITC 2026",
 "forma": "rozbudowa istniejącej karty"
 }
-]
+],
+"dane": []
 },
 {
 "id": "kv-m8EFYvi8",
@@ -1180,6 +1516,20 @@
 "scenariusze": [
 "Jeśli Cena Bitcoina osiągnie 1 000 000 USD w ciągu kilku lat → Fundusz może sprzedać część BTC lub pożyczyć pod jego zastaw środki na całkowitą spłatę długu i inwestorów, pozostawiając nieruchomości z darmowym, czystym cash flow.",
 "Jeśli Stopy procentowe pozostaną wysokie, a dług komercyjny zapadnie → Kolejne instytucje (Brookfield, Starwood) będą zmuszone oddawać klucze do budynków bankom, co pogłębi przecenę i da okazje zakupu z dyskontem 30-40%."
+],
+"scen": [
+{
+"jesli": "Cena Bitcoina osiągnie 1 000 000 USD w ciągu kilku lat",
+"to": "Fundusz może sprzedać część BTC lub pożyczyć pod jego zastaw środki na całkowitą spłatę długu i inwestorów, pozostawiając nieruchomości z darmowym, czystym cash flow.",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "Stopy procentowe pozostaną wysokie, a dług komercyjny zapadnie",
+"to": "Kolejne instytucje (Brookfield, Starwood) będą zmuszone oddawać klucze do budynków bankom, co pogłębi przecenę i da okazje zakupu z dyskontem 30-40%.",
+"kierunek": "",
+"mierniki": []
+}
 ],
 "sekcje": [
 {
@@ -1224,7 +1574,8 @@
 "laczy_z": "Wnioski z ITC 2026",
 "forma": "rozbudowa istniejącej karty"
 }
-]
+],
+"dane": []
 }
 ]
 }

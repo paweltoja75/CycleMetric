@@ -4,6 +4,7 @@
  * Bez nowych danych: składamy to, co automaty już zapisały, w jedną listę i jedną „temperaturę” opinii.
  */
 import { type Episode } from '../core/cowenFeed';
+import { parseScenarios, type ExpertScenario } from './expertScenarios';
 
 export type Mood = 'byczy' | 'niedzwiedzi' | 'neutralny' | 'mieszany';
 export const MOODS: Mood[] = ['byczy', 'niedzwiedzi', 'mieszany', 'neutralny'];
@@ -27,6 +28,8 @@ export interface ExpertThesis {
   url?: string;
   /** pełna notatka automatu na GitHubie */
   note?: string;
+  /** scenariusze z mierzalnymi warunkami (puste u starszych wpisów) */
+  scen: ExpertScenario[];
 }
 
 const moodOf = (s?: string): Mood | undefined => {
@@ -59,6 +62,7 @@ export function expertTheses(videos: Episode[], articles: Episode[]): ExpertThes
       points: (e.punkty ?? []).filter((p) => typeof p === 'string' && p.trim()).slice(0, 4),
       url: https(e.url),
       note: https(e.note),
+      scen: parseScenarios(e.scen),
     });
   }
   return out.sort((a, b) => b.t - a.t || a.who.localeCompare(b.who));
@@ -91,10 +95,11 @@ export function expertConsensus(list: ExpertThesis[], days = 30, now = Date.now(
 }
 
 /** Krótkie zdanie do Memo dnia: „Eksperci (30 dni): przewaga byczych głosów, 5 byczo / 3 niedźwiedzio z 9 tez, 2 autorów.” */
-export function consensusSentence(c: Consensus, days = 30): string {
+export function consensusSentence(c: Consensus, days = 30, withLabel = true): string {
   if (!c.n) return 'Brak nowych tez ekspertów z ostatnich tygodni.';
   const parts = MOODS.filter((m) => c.counts[m]).map((m) => `${c.counts[m]} ${MOOD_LABEL[m].split(' ')[1]}`);
-  return `${c.label} (${days} dni): ${parts.join(', ')} z ${c.n} tez, ${c.voices} ${c.voices === 1 ? 'autor' : 'autorów'}.`;
+  const tail = `${parts.join(', ')} z ${c.n} tez, ${c.voices} ${c.voices === 1 ? 'autor' : 'autorów'}.`;
+  return withLabel ? `${c.label} (${days} dni): ${tail}` : tail.charAt(0).toUpperCase() + tail.slice(1);
 }
 
 /** Tag autora do tez śledzonych w BRIEF-ie, np. „Benjamin Cowen” → „benjamincowen”. */

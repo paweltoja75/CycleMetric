@@ -357,17 +357,46 @@
   {
    "jesli": "Rynek akcji (S&P 500) wejdzie w głęboką bessę i rewersję do PKB",
    "to": "Bitcoin jako aktywo o wysokiej becie może spaść w kierunku 10 000 USD, a ropa naftowa do 40 USD.",
-   "prawdopodobienstwo": "wysokie wg prelegenta"
+   "prawdopodobienstwo": "wysokie wg prelegenta",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "sp500",
+     "op": "<",
+     "prog": 6300
+    }
+   ]
   },
   {
    "jesli": "Rentowności obligacji USA utrzymają się w okolicach 5%",
    "to": "Kapitał będzie systematycznie opuszczał bezdochodowe aktywa, takie jak złoto, srebro i kryptowaluty.",
-   "prawdopodobienstwo": "bazowy scenariusz"
+   "prawdopodobienstwo": "bazowy scenariusz",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "rent_10y",
+     "op": ">",
+     "prog": 4.8
+    }
+   ]
   },
   {
    "jesli": "Ceny energii (diesel, heating oil) powrócą do średnich z ubiegłych lat (ok. 2 USD)",
    "to": "Wskaźnik PPI zanurkuje do -5%, a inflacja CPI w USA może spaść poniżej 0%.",
-   "prawdopodobienstwo": "bardzo wysokie"
+   "prawdopodobienstwo": "bardzo wysokie",
+   "kierunek": "neutralny",
+   "mierniki": [
+    {
+     "m": "ppi_rr",
+     "op": "<",
+     "prog": 0
+    },
+    {
+     "m": "cpi_rr",
+     "op": "<",
+     "prog": 1
+    }
+   ]
   }
  ],
  "cytaty": [

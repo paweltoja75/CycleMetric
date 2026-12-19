@@ -377,7 +377,20 @@
   {
    "jesli": "Główny rynek akcji wejdzie w recesyjny krach w latach 2026-2027",
    "to": "Bitcoin jako aktywo ryzyka zostanie wciągnięty w wieloletnią bessę, nawet jeśli krótkoterminowo uformuje lokalny szczyt.",
-   "prawdopodobienstwo": "wysokie w razie recesji makro"
+   "prawdopodobienstwo": "wysokie w razie recesji makro",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "sp500",
+     "op": "<",
+     "prog": 6300
+    },
+    {
+     "m": "spread_hy",
+     "op": ">",
+     "prog": 5
+    }
+   ]
   }
  ],
  "cytaty": [

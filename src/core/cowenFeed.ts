@@ -52,6 +52,8 @@ export interface Episode {
   najwazniejsze?: Array<{ t: string; w?: string; u?: string }>;
   /** automat artykułów: czy tezy zgadzają się z bieżącymi danymi aplikacji */
   zgodnosc?: string;
+  /** scenariusze „jeśli → to” z kierunkiem i mierzalnymi warunkami (src/math/expertScenarios.ts) */
+  scen?: unknown;
 }
 export interface CowenCache { at: number; episodes: Episode[] }
 

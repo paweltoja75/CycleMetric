@@ -23,11 +23,13 @@ export const CHANGELOG: Release[] = [
     version: '1.31.11',
     changes: ['new'],
     date: '19.12.2026',
-    title: 'BRIEF: tezy ekspertów z filmów i artykułów',
+    title: 'Tezy i scenariusze ekspertów w Notatkach',
     items: [
       'Raporty → Notatki → BRIEF ma teraz zakładkę „Eksperci”: najważniejsze tezy z przeanalizowanych filmów i artykułów analityków w jednym miejscu, od najnowszej, z nastawieniem, horyzontem i najważniejszymi punktami.',
       'Na górze „Głos ekspertów”: ile tez z ostatnich 30 dni jest byczych, niedźwiedzich i mieszanych. To samo zdanie trafia do Memo dnia.',
       '„Śledź tezę” zapisuje tezę eksperta w Moich notatkach z terminem oceny (3, 6 albo 12 mies. według horyzontu). Po ocenie widać skuteczność każdego eksperta.',
+      'Notatki → Scenariusze: nowa karta „Scenariusze ekspertów”. Automaty zapisują z filmów i artykułów scenariusze „jeśli → to” z warunkami (np. inflacja CPI powyżej 3,5%, cena pod 40 tys.), a aplikacja liczy na naszych danych, jak blisko jest ich spełnienie i czy się zbliżają.',
+      'Na górze karty kierunek rynku: czy dane są bliżej scenariuszy byczych, czy niedźwiedzich. Ten sam wniosek trafia do Memo dnia.',
     ],
   },
   {

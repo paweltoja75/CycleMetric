@@ -388,7 +388,7 @@
         {
           "id": "scenarios",
           "nazwa": "Scenariusze",
-          "co_pokazuje": "Scenariusze z prawdopodobieństwami."
+          "co_pokazuje": "Scenariusze ekspertów z warunkami liczonymi na danych aplikacji (bliskość spełnienia, zbliża się / oddala, kierunek rynku) oraz Twoje scenariusze z prawdopodobieństwami."
         }
       ]
     },
