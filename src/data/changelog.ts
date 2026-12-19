@@ -11,6 +11,8 @@ export const CHANGELOG: Release[] = [
     items: [
       'Po wyczerpaniu darmowego limitu Google telefon czeka tylko do jego odnowienia (ok. 9:00 rano w Polsce) i wraca do pełnego limitu. Wcześniej mógł zwolnić na cały tydzień.',
       'W Obserwowanych widać, o której limit się odnowi.',
+      'Naprawione: po „Analizuj teraz” lista odcinków nie znika już do „Do analizy 0”. Gdy pamięć telefonu jest pełna albo YouTube chwilowo nie odpowie, nowe odcinki zostają na liście.',
+      'Gdy serwery Google są przeciążone, telefon próbuje kolejnego modelu i mówi wprost, co się stało.',
     ],
   },
   {

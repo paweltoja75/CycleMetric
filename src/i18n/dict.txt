@@ -1929,3 +1929,5 @@ analizy|analyses
 Limit Google wyczerpany, odnowi się o #|Google limit used up, it renews at #
  Limit Google odnawia się codziennie ok. #| The Google limit renews daily around #
 Wiadomości: limit Gemini odnawia się co rano|Messages: the Gemini limit renews every morning
+Serwery Google są teraz przeciążone. Spróbuj za kilka minut.|Google's servers are overloaded right now. Try again in a few minutes.
+Gemini zwrócił niepełną odpowiedź. Spróbuj ponownie.|Gemini returned an incomplete answer. Try again.

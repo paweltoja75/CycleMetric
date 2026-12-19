@@ -246,9 +246,9 @@ function open(): void {
       const id = b.dataset.an!;
       const ep = eps.find((e) => e.id === id);
       const go = () => {
-        if (!geminiKey()) { show(cachedCowen()?.episodes ?? eps, 'odc'); return; }
+        if (!geminiKey()) { show(eps, 'odc'); return; }
         busyIds.add(id); errs.delete(id);
-        show(cachedCowen()?.episodes ?? eps, 'odc');
+        show(eps, 'odc'); // ta sama lista co na ekranie, tylko karta dostaje „Analizuję…”
         analyzeNow(id).then((x) => {
           busyIds.delete(id);
           window.__CM_TOAST__?.('Analiza gotowa');

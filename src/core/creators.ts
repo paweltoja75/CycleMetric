@@ -236,7 +236,8 @@ async function models(key: string): Promise<string[]> {
 export async function analyzeOnPhone(v: Video, key = geminiKey()): Promise<Episode> {
   let last: unknown;
   for (const m of await models(key)) {
-    try { return await analyzeWith(v, key, m); } catch (e) { last = e; if (!/HTTP (400|403|404|429)/.test(String(e))) break; }
+    // 503 „duże obciążenie” i 500 też zdarzają się tylko jednemu modelowi, więc próbujemy następnego
+    try { return await analyzeWith(v, key, m); } catch (e) { last = e; if (!/HTTP (400|403|404|429|500|503)/.test(String(e))) break; }
   }
   throw last instanceof Error ? last : new Error('Gemini niedostępny');
 }
@@ -330,6 +331,8 @@ export async function analyzeManual(v: Video): Promise<Episode> {
     if (/HTTP 429/.test(m)) { delete tries[v.id]; ls.set(TRY_KEY, tries); onQuotaHit(today + 1); throw new Error('Wyczerpany dzienny limit Gemini. Spróbuj jutro.'); }
     if (/HTTP 40[03]/.test(m)) throw new Error('Google nie przyjął klucza albo tego filmu (np. prywatny, „Members first” lub transmisja na żywo).');
     if (/abort/i.test(m)) throw new Error('Analiza trwała za długo (ponad 5 min). Spróbuj ponownie.');
+    if (/HTTP 50[03]/.test(m)) throw new Error('Serwery Google są teraz przeciążone. Spróbuj za kilka minut.');
+    if (/JSON/i.test(m)) throw new Error('Gemini zwrócił niepełną odpowiedź. Spróbuj ponownie.');
     throw new Error('Nie udało się przeanalizować. Sprawdź internet i spróbuj ponownie.');
   }
 }
