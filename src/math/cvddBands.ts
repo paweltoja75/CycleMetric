@@ -2,8 +2,8 @@
 // If a copy of the MPL was not distributed with this file, You can obtain one at https://mozilla.org/MPL/2.0/.
 // Port do TypeScript wskaźnika „CVDD Bands | Astral Vision” (Pine Script, © AstralVision, MPL-2.0).
 // Zmiany względem oryginału: realized cap z darmowego CoinMetrics Community (kapitalizacja / MVRV);
-// wolumen Glassnode jest płatny, więc domyślnie CVDD = realized cap / 22 mln (bez odjęcia wolumenu),
-// albo gotowe CVDD z Bitbo, gdy użytkownik poda klucz.
+// domyślnie gotowe CVDD Willy’ego Woo (darmowy plik woocharts.com); zapas: realized cap / 22 mln
+// (wolumen Glassnode jest płatny, więc nie jest odejmowany), albo CVDD z Bitbo, gdy użytkownik poda klucz.
 
 import type { IBar, IndOut, Vals } from './indicators';
 
@@ -34,7 +34,8 @@ export function alignSeries(b: IBar[], pts: Array<{ t: number; v: number }>): Va
 }
 
 export function cvddBands(b: IBar[], p: Record<string, number>, ext: Record<string, Array<{ t: number; v: number }>> | undefined, posOverride?: string): IndOut {
-  const pts = p.source === 1 ? ext?.cvdd : ext?.rcap?.map((x) => ({ t: x.t, v: x.v / 22_000_000 }));
+  const approx = ext?.rcap?.map((x) => ({ t: x.t, v: x.v / 22_000_000 }));
+  const pts = p.source === 1 ? ext?.cvdd : p.source === 2 ? approx : ext?.woo?.length ? ext.woo : approx;
   const theme = CVDD_THEMES.find((x) => x[0] === p.theme) ?? CVDD_THEMES[0];
   const pos = posOverride ?? theme[2];
   const neg = theme[3];

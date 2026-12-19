@@ -2006,3 +2006,12 @@ Tak wyglądał świat w kryzysach: 2002, 2008–2009, wiosna 2020, 2022. Stres, 
 Ani kryzys, ani bańka. Kierunek linii mówi teraz więcej niż jej poziom.|Neither crisis nor bubble. The line's direction says more now than its level.
 Świat się rozgrzewa: pieniądz tanieje albo przybywa, giełda rośnie, stres jest niski. Tak zwykle wygląda środek hossy.|The world is warming up: money gets cheaper or more plentiful, stocks rise, stress is low. This is what the middle of a bull market usually looks like.
 Tak wyglądały szczyty dodruku i pompowania: 2000, 2007, 2021. Giełda droga, pieniądza dużo. Im wyżej, tym bliżej końca imprezy, a nie początku.|This is how peaks of printing and pumping looked: 2000, 2007, 2021. Expensive stocks, lots of money. The higher it goes, the closer to the end of the party, not the start.
+Cena blisko CVDD (najwyżej 20% nad nią)|Price near CVDD (at most 20% above it)
+CBBI poniżej 20 (indeks 9 wskaźników)|CBBI below 20 (index of 9 indicators)
+CBBI powyżej 85 (indeks 9 wskaźników)|CBBI above 85 (index of 9 indicators)
+CBBI (indeks szczytu hossy)|CBBI (bull run top index)
+CVDD · Willy Woo (woocharts.com)|CVDD · Willy Woo (woocharts.com)
+CBBI · colintalkscrypto.com|CBBI · colintalkscrypto.com
+Willy Woo: gotowe CVDD (darmowe; zapas CoinMetrics)|Willy Woo: ready CVDD (free; CoinMetrics fallback)
+CoinMetrics: realized cap / 22 mln (przybliżenie)|CoinMetrics: realized cap / 22M (approximation)
+pobiera się po otwarciu Obserwacji dna albo Memo dnia|loads when you open Bottom watch or Daily memo
