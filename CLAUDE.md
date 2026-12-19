@@ -38,11 +38,13 @@ znajdzie zakładkę, podzakładkę i pozycję przełącznika. Stare adresy (`rk`
 
 ## Numeracja wersji (Saz, 19.12.2026)
 
-Wersja aplikacji to `version` najnowszego wpisu w `src/data/changelog.ts` (SemVer MAJOR.MINOR.PATCH).
-Każdy PR widoczny dla użytkownika dopisuje na górze wpis z kolejnym numerem:
-- PATCH (1.27.0 → 1.27.1): tylko poprawki błędów,
-- MINOR (1.27.1 → 1.28.0): nowe funkcje, karty, wskaźniki, zmiany układu,
-- MAJOR (→ 2.0.0): przełomowa przebudowa, tylko za zgodą Saz.
-Zaktualizuj też `version` w `package.json` (i `package-lock.json`). Test `tests/changelog.test.ts` pilnuje skoków.
+Wersja aplikacji to `version` najnowszego wpisu w `src/data/changelog.ts`: MAJOR.NOWOŚCI.POPRAWKI.
+Każdy PR widoczny dla użytkownika dopisuje na górze wpis z polem `changes` (`'new'`, `'fix'` albo oba):
+- nowości (funkcje, karty, wskaźniki, zmiany układu) podnoszą środkową liczbę o 1,
+- poprawki błędów podnoszą ostatnią liczbę o 1; ona się NIE zeruje przy nowościach,
+- jedno i drugie naraz: rosną obie (1.27.9 → 1.28.10),
+- MAJOR (→ 2.0.0) tylko przy przełomowej przebudowie, za zgodą Saz.
+To świadomie nie jest czysty SemVer (tam ostatnia liczba się zeruje); Saz chce liczników.
+Zaktualizuj też `version` w `package.json` (i `package-lock.json`). Test `tests/changelog.test.ts` pilnuje numerów.
 Numer buildu z CI (`run_number`) to osobno versionCode Androida i dopisek „(build N)”; nie wpisujemy go ręcznie.
 Gdy dwa PR-y idą równolegle, przy scalaniu main przenumeruj swój wpis na kolejny wolny numer.
