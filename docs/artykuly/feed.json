@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-19T14:11:02Z",
+"updated": "2026-12-19T14:16:35Z",
 "articles": [
 {
 "id": "a-news-2026-12-19",
@@ -612,6 +612,181 @@
 {
 "jesli": "złoto osiągnie nowy lokalny dno poniżej $4,000",
 "to": "potwierdzenie tezy o pierwszym spadku złota przed odwróceniem długiego końca krzywej",
+"kierunek": "",
+"mierniki": []
+}
+],
+"zgodnosc": "",
+"sekcje": [],
+"pomysly": []
+},
+{
+"id": "a-210a993d7d7d",
+"kind": "art",
+"title": "The Balance of Risks (August 2026)",
+"date": "2026-08-15",
+"pub": "2026-08-15T12:00:00Z",
+"ch": "Benjamin Cowen: raporty",
+"url": "https://benjamincowen.com/reports/the-balance-of-risks-august-2026",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-08-15_benjamin-cowen-raporty_210a99.md",
+"teza": "Rynki są w późnym cyklu ekspansji, a najważniejsze ryzyko to korekta w drugiej połowie Q3‑Q4, nie natomiast recesja.",
+"nastawienie": "byczy",
+"horyzont": "kwartały (Q3‑Q4 2026)",
+"streszczenie": "Autor wskazuje, że rynek znajduje się w późnym stadium cyklu ekspansji, a nie w fazie recesji. Akcje osiągają nowe rekordy, a płynność pozostaje ograniczona, co wspiera dalszy wzrost jakości aktywów. Bitcoin i złoto zbliżają się do historycznych okien dolnych, co może wywołać korektę w drugiej połowie trzeciego kwartału i w Q4. Ryzyko inflacyjne i możliwa podwyżka stóp Fed podnoszą prawdopodobieństwo korekty, ale nie recesji. Autor ocenia prawdopodobieństwo scenariuszy: 65 % – korekta rynkowa, 20 % – błąd polityki, 15 % – przejście do recesji.",
+"punkty": [
+"S&P 500 zamknął na poziomie 7,786, notując +13,7 % YTD i ustanawiając nowe rekordy.",
+"Bitcoin handluje około 63 000 $, czyli czterokrotnie powyżej ostatniego dna cyklu.",
+"Gold spadł z 5 560 $ do 4 370 $, po dnie w ok. 3 970 $ w czerwcu.",
+"Płynność jest bardzo napięta (Liquidity risk = 0.813), a Fed utrzymuje stopy w przedziale 3,50‑3,75 % z sygnałem możliwej podwyżki.",
+"Ryzyko makro‑sektorowe koncentruje się wokół energii, inflacji i zatrudnienia, które może zahamować dalszy wzrost.",
+"Autor przyznaje 65 % prawdopodobieństwa korekty rynkowej, 20 % błędu polityki i 15 % przejścia do recesji."
+],
+"liczby": [
+"S&P 500 (zamknięcie): 7,786 (intraday record 7,815) 15‑08‑2026",
+"Gold (cena): $4,370 15‑08‑2026",
+"Bitcoin (cena): $63,000 15‑08‑2026",
+"WTI (cena): $82 15‑08‑2026",
+"Fed funds target range: 3.50‑3.75 % 29‑07‑2026",
+"Liquidity risk: 0.813 (bardzo napięty) 15‑08‑2026",
+"S&P 500 YTD change: +13.7 % 15‑08‑2026",
+"Prawdopodobieństwo scenariusza – korekta rynkowa: 65 % 15‑08‑2026",
+"Prawdopodobieństwo scenariusza – błąd polityki: 20 % 15‑08‑2026",
+"Prawdopodobieństwo scenariusza – recesja: 15 % 15‑08‑2026"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "Liquidity risk",
+"o": "0.813 (bardzo napięty)",
+"i": "Wskazuje na ograniczoną dostępność kapitału, co sprzyja przejściu do aktywów wysokiej jakości",
+"nowy": false
+},
+{
+"n": "Fed funds target",
+"o": "3.50‑3.75 %",
+"i": "Utrzymanie wysokich stóp podtrzymuje presję inflacyjną i ryzyko kolejnej podwyżki",
+"nowy": false
+},
+{
+"n": "Bitcoin price vs. last cycle bottom",
+"o": "~4×",
+"i": "Wysoka cena sugeruje, że Bitcoin jest w fazie późnego cyklu i może podążać za korektą rynkową",
+"nowy": false
+},
+{
+"n": "Gold price vs. midterm bottom",
+"o": "$4,370 (powrót powyżej dna)",
+"i": "Złoto może pełnić rolę bezpiecznej przystani w nadchodzącej korekcie",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli Fed podniesie stopy powyżej 3.75 % → Liquidity risk wzrośnie, ryzyko korekty rynkowej podniesie się do >70 %",
+"Jeśli Unemployment spadnie poniżej 4 % przy zerowym wzroście płac → Zwiększy się prawdopodobieństwo przejścia do recesji (≈20 %)",
+"Jeśli Bitcoin i Gold przebiją swoje historyczne mid‑term low windows → Możliwość szybkiej odbudowy cen w drugiej połowie Q4"
+],
+"scen": [
+{
+"jesli": "Fed podniesie stopy powyżej 3.75 %",
+"to": "Liquidity risk wzrośnie, ryzyko korekty rynkowej podniesie się do >70 %",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "Unemployment spadnie poniżej 4 % przy zerowym wzroście płac",
+"to": "Zwiększy się prawdopodobieństwo przejścia do recesji (≈20 %)",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "Bitcoin i Gold przebiją swoje historyczne mid‑term low windows",
+"to": "Możliwość szybkiej odbudowy cen w drugiej połowie Q4",
+"kierunek": "",
+"mierniki": []
+}
+],
+"zgodnosc": "",
+"sekcje": [],
+"pomysly": []
+},
+{
+"id": "a-0e366de17c6a",
+"kind": "art",
+"title": "Bitcoin Cycle Memo - July 2026",
+"date": "2026-07-15",
+"pub": "2026-07-15T12:00:00Z",
+"ch": "Benjamin Cowen: raporty",
+"url": "https://benjamincowen.com/reports/bitcoin-cycle-memo-july-2026",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-07-15_benjamin-cowen-raporty_0e366d.md",
+"teza": "Bitcoin znajduje się w późnym etapie spadku, a najważniejsze ryzyko będzie związane z makroekonomicznymi warunkami i brakiem pełnego resetu on‑chain, co wskazuje na możliwy dół w Q4 2026 lub na początku 2027.",
+"nastawienie": "niedzwiedzi",
+"horyzont": "kwartały / do końca 2026 i początek 2027",
+"streszczenie": "Memo z lipca 2026 roku opisuje, że Bitcoin po spadku do ok. 57 000 USD odzyskał 200‑tygodniową średnią i handluje wokół 65 300 USD, co stanowi 48 % spadku od ATH. Autor podkreśla, że ryzyko on‑chain (0,188) i społeczne (0,237) jest niskie, a charakterystyka rynku to „apatia” podobna do szczytu 2019. ROI od szczytu wynosi 0,520, a YTD ROI 0,731, co sugeruje dalszy spadek w czwartej kwadrze, zwłaszcza przy niepełnym resetcie MVRV Z‑Score. Głównym ryzykiem są czynniki makro (Fed podwyższa stopy, ceny ropy ~79 USD) oraz kurczące się udziały ETF. Autor przewiduje, że pełny dół może pojawić się pod koniec roku lub na początku 2027.",
+"punkty": [
+"Bitcoin odzyskał 200‑tygodniową SMA przy cenie ≈ 65 300 USD, ale nie jest to sygnał dna.",
+"ROI od szczytu wynosi 0,520, a YTD ROI 0,731 – wskazują na dalszy spadek w ramach historycznego cyklu.",
+"On‑chain risk 0,188 i social risk 0,237 opisują niskie ryzyko i niską uwagę rynku.",
+"MVRV Z‑Score nie zresetował się poniżej zera, co oznacza niepełny reset on‑chain.",
+"Makro: Fed funds 3,50‑3,75 %, CPI i PPI poniżej prognoz, ale Fed sygnalizuje dalsze podwyżki; ropa WTI ≈ 79 USD.",
+"Rok wyborczy 2026 historycznie jest najsłabszy w czterech‑letnim cyklu, co zwiększa prawdopodobieństwo słabszego drugiego półrocza.",
+"Spadek udziału ETF i pogarszająca się szerokość rynku podkreślają ryzyko dalszych spadków."
+],
+"liczby": [
+"Bitcoin price: 65,300 USD (15 July 2026)",
+"WTI price: 79 USD (15 July 2026)",
+"Fed funds target range: 3.50‑3.75 % (15 July 2026)",
+"ROI from cycle peak: 0.520 (15 July 2026)",
+"Year‑to‑date ROI: 0.731 (15 July 2026)",
+"On‑chain risk: 0.188 (15 July 2026)",
+"Social risk: 0.237 (15 July 2026)"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "MVRV Z‑Score",
+"o": ">0 (niezresetowany)",
+"i": "Brak pełnego resetu on‑chain, co podtrzymuje ryzyko dalszych spadków",
+"nowy": false
+},
+{
+"n": "On‑chain risk",
+"o": "0.188",
+"i": "Niski poziom ryzyka, charakterystyka apatii rynku",
+"nowy": false
+},
+{
+"n": "Social risk",
+"o": "0.237",
+"i": "Niska uwaga i niska zmienność, potwierdza apatię",
+"nowy": false
+},
+{
+"n": "200‑week SMA reclaim",
+"o": "Cena ≈ 65 300 USD powyżej SMA (reclaimed)",
+"i": "Nie jest to sygnał dna, ale potwierdza kontynuację spadku",
+"nowy": false
+},
+{
+"n": "50‑week SMA weekly reclaim",
+"o": "Nie spełnione (brak dwóch kolejnych zamknięć)",
+"i": "Brak potwierdzenia przejścia do bessy; wymaga obserwacji",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli MVRV Z‑Score spadnie poniżej 0 → Potwierdzi pełny reset on‑chain i zwiększy prawdopodobieństwo długoterminowego dna",
+"Jeśli Cena utrzyma się powyżej 50‑week SMA przez dwa tygodnie → Wskazuje na możliwą zmianę trendu z bessy na odwrót"
+],
+"scen": [
+{
+"jesli": "MVRV Z‑Score spadnie poniżej 0",
+"to": "Potwierdzi pełny reset on‑chain i zwiększy prawdopodobieństwo długoterminowego dna",
+"kierunek": "",
+"mierniki": []
+},
+{
+"jesli": "Cena utrzyma się powyżej 50‑week SMA przez dwa tygodnie",
+"to": "Wskazuje na możliwą zmianę trendu z bessy na odwrót",
 "kierunek": "",
 "mierniki": []
 }
