@@ -1,4 +1,4 @@
-import { APP_VERSION } from './changelogView';
+import { APP_LABEL } from './changelogView';
 import { Capacitor } from '@capacitor/core';
 import { MACRO_SERIES } from '../../core/macroData';
 import { getData } from '../../core/store';
@@ -92,5 +92,5 @@ export function mountDataCenter(el: HTMLElement): void {
   const bad = rows.filter((r) => r.status === 'err' || r.status === 'stale').length;
   el.innerHTML = `<p class="sm">${bad ? `${bad} źródeł wymaga uwagi.` : 'Wszystkie włączone źródła działają.'} Dotknij źródła, żeby zobaczyć powód.</p>` +
     rows.map((r) => `<details class="rw" style="border-top:1px solid var(--d)"><summary style="min-height:52px"><span><b>${esc(r.name)}</b><br><span class="sm">${esc(r.detail)}</span></span><span class="chip ${LABEL[r.status][1]}">${LABEL[r.status][0]}</span></summary><p class="sm">${esc(r.why)}</p></details>`).join('') +
-    `<p class="sm" style="margin-top:8px">Wersja aplikacji: <b>${esc(APP_VERSION)}</b>. Lista zmian: Więcej → Co nowego.</p>`;
+    `<p class="sm" style="margin-top:8px">Wersja aplikacji: <b>${esc(APP_LABEL)}</b>. Lista zmian: Więcej → Co nowego.</p>`;
 }

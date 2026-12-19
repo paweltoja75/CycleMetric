@@ -4,7 +4,7 @@ import { esc } from '../ui';
 import { buildAiExport } from '../../core/aiExport';
 import { getData } from '../../core/store';
 import { activeRisk, riskModel } from '../../core/riskSelect';
-import { APP_VERSION } from './changelogView';
+import { APP_LABEL } from './changelogView';
 import { readProfile } from './onboardingView';
 import { loadGoals, portfolioUsd } from '../portfolio/lifeGoalsView';
 import { goalProgress } from '../../math/lifeGoals';
@@ -24,7 +24,7 @@ function aiExport() {
   const marks = ((window as unknown as { __CM_CHART__?: { markers(): Array<{ t: number; label: string; custom?: boolean }> } }).__CM_CHART__?.markers() ?? []).filter((m) => m.custom);
   return buildAiExport({
     now: new Date(),
-    version: APP_VERSION,
+    version: APP_LABEL,
     price: D.price,
     riskModel: r?.model ?? riskModel(),
     risk: r?.series ?? [],

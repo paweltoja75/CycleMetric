@@ -1,18 +1,26 @@
-import { CHANGELOG } from '../../data/changelog';
+import { CHANGELOG, releaseKind } from '../../data/changelog';
+import { versionLabel } from '../../core/updateCheck';
 import { esc } from '../ui';
 import { bindUpdateRow, updateRowHTML } from './updateView';
 
-/** Wersja z CI (1.0.N) albo „lokalna” przy budowie poza CI. */
-export const APP_VERSION: string = (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_APP_VERSION ?? 'lokalna';
+const ENV = (import.meta as unknown as { env?: Record<string, string | undefined> }).env;
+/** Wersja aplikacji: numer najnowszego wpisu „Co nowego” (MAJOR.MINOR.PATCH). */
+export const APP_VERSION: string = CHANGELOG[0].version;
+/** Numer buildu z CI (rośnie przy każdym buildzie); null przy budowie poza CI. */
+export const APP_BUILD: number | null = Number(ENV?.VITE_APP_BUILD) || null;
+/** Wersja do pokazania: „1.27.1 (build 93)” albo „1.27.1 (lokalna)”. */
+export const APP_LABEL: string = APP_BUILD ? versionLabel(APP_VERSION, APP_BUILD) : `${APP_VERSION} (lokalna)`;
 const SEEN = 'cm_seen_version';
 
+const kindLabel = (v: string): string => ({ major: 'duża zmiana', minor: 'nowości', patch: 'poprawki' })[releaseKind(v)];
+
 const list = (n = CHANGELOG.length): string =>
-  CHANGELOG.slice(0, n).map((r, i) => `<div style="border-top:1px solid var(--d);padding:8px 0"><div class="row"><b>${esc(r.title)}</b>${i === 0 ? '<span class="chip ok">nowe</span>' : ''}</div><div class="sm">${esc(r.date)}</div>
+  CHANGELOG.slice(0, n).map((r, i) => `<div style="border-top:1px solid var(--d);padding:8px 0"><div class="row"><b>${esc(r.title)}</b>${i === 0 ? '<span class="chip ok">nowe</span>' : ''}</div><div class="sm">${esc(r.version)} · <span>${kindLabel(r.version)}</span> · ${esc(r.date)}</div>
     <ul style="margin:6px 0 0 18px;padding:0">${r.items.map((x) => `<li class="sm" style="margin:3px 0;color:var(--t1)">${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
 /** Karta w Więcej: numer wersji i pełna lista zmian. */
 export function mountChangelog(el: HTMLElement): void {
-  el.innerHTML = `<div class="card"><div class="row"><h2>Co nowego</h2><span class="chip">wersja ${esc(APP_VERSION)}</span></div>
+  el.innerHTML = `<div class="card"><div class="row"><h2>Co nowego</h2><span class="chip">wersja ${esc(APP_LABEL)}</span></div>
   <p class="sm">Nowa instalka nadpisuje poprzednią wersję, a Twoje dane zostają na telefonie.</p>
   ${list(1)}${CHANGELOG.length > 1 ? `<details><summary class="sm">Wcześniejsze wersje</summary>${list().slice(list(1).length)}</details>` : ''}</div>`;
 }
@@ -22,7 +30,7 @@ export function showWhatsNewOnce(): void {
   try {
     const seen = localStorage.getItem(SEEN);
     localStorage.setItem(SEEN, APP_VERSION);
-    if (!seen || seen === APP_VERSION || APP_VERSION === 'lokalna') return;
+    if (!seen || seen === APP_VERSION || !APP_BUILD) return;
   } catch {
     return;
   }
@@ -53,7 +61,7 @@ const FAQ: Array<[string, string]> = [
 
 /** Treść okienka „Pomoc”: wersja, pełna historia zmian i najczęstsze pytania. */
 export function helpHTML(): string {
-  return `<div class="row"><span class="sm">Wersja aplikacji</span><b>${esc(APP_VERSION)}</b></div>${updateRowHTML()}
+  return `<div class="row"><span class="sm">Wersja aplikacji</span><b>${esc(APP_LABEL)}</b></div>${updateRowHTML()}
   <h3 style="margin:14px 0 4px">Co nowego</h3>
   <p class="sm">Każda aktualizacja: co dodaliśmy i co poprawiliśmy. Najnowsze na górze.</p>
   ${list()}

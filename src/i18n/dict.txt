@@ -1937,3 +1937,10 @@ Jakich danych brakuje aplikacji|What data the app is missing
 Dane do pozyskania|Data to acquire
 u twórcy|creator says
 u nas|we read
+nowości|new features
+poprawki|fixes
+duża zmiana|major change
+Poprawna numeracja wersji|Proper version numbering
+Numer wersji mówi teraz, co się zmieniło: środkowa liczba rośnie przy nowościach (1.26 → 1.27), ostatnia przy samych poprawkach (1.27.0 → 1.27.1). Wcześniej ostatnia liczba rosła przy każdym buildzie, więc 1.0.92 nic nie mówiło.|The version number now tells you what changed: the middle number goes up with new features (1.26 → 1.27), the last one with fixes only (1.27.0 → 1.27.1). Before, the last number went up with every build, so 1.0.92 said nothing.
+Wszystkie dotychczasowe aktualizacje dostały numery według tej zasady, od 1.0.0 (15.12.2026) do 1.27.0. Treść historii zmian się nie zmieniła.|All earlier updates got numbers by this rule, from 1.0.0 (15.12.2026) to 1.27.0. The change history itself is unchanged.
+Każdy wpis w „Co nowego” ma swój numer i znaczek „nowości” albo „poprawki”. Numer buildu widać obok wersji, np. 1.27.1 (build 93).|Every entry in “What's new” has its own number and a “new features” or “fixes” tag. The build number is shown next to the version, e.g. 1.27.1 (build 93).
