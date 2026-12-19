@@ -7,6 +7,16 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '19.12.2026',
+    title: 'Start: widok „Agregat rynku”',
+    items: [
+      'Na górze Startu dwa okienka: „Pulpit” (jak dotąd) i „Agregat rynku”. Aplikacja pamięta, które było otwarte.',
+      'Agregat to jedna liczba 0–1 z sześciu filarów: cena BTC (model ryzyka), on-chain, nastroje, płynność, stres i recesja (16 wskaźników makro) oraz cykl 4-letni. 0 = wszystko tanie i luźne, 1 = wszystko rozgrzane i ciasne.',
+      'Wykres agregatu od 2012 r. na tle wybranego aktywa: BTC, ETH, SOL, dominacje, TOTAL, TOTAL3, S&P 500, Nasdaq, ropa Brent i inne. Przycisk „Składniki” pokazuje każdy filar osobno, a lista pod spodem prowadzi do kart źródłowych.',
+      'Historia liczy się uczciwie: każdy punkt tylko z danych znanych tamtego dnia. Agregat trafił też do Memo dnia.',
+    ],
+  },
+  {
+    date: '19.12.2026',
     title: 'Wiadomości i dane makro na wykresie',
     items: [
       'Start i Chart Lab: pod wykresem pasek zdarzeń jak w TradingView. ⚡ to najnowsze wiadomości o kryptowalutach (GDELT i RSS, po polsku albo angielsku), kółko z liczbą to dane makro USA danego dnia.',
