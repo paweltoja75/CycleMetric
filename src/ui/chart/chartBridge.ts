@@ -8,6 +8,7 @@ import { loadGlobalRows } from '../../core/globalHistory';
 import { START_ASSETS, globalBars, loadFredAsset, loadGlobal, startAsset, startQuote } from '../../core/startAssets';
 import { SYN_EXAMPLES, FRED_ALIASES, loadSynthetic, parseFormula } from '../../core/synthetic';
 import { getCvddKey, loadCvdd, loadOnchain, setCvddKey } from '../../core/cvddData';
+import { loadCbbi, loadWooCvdd } from '../../core/chainExtra';
 import { attachChartEvents } from '../../features/start/chartEvents';
 import { EXTRAS, INDICATORS, VIS_GROUPS, defaultParams, indicatorDef, type ActiveIndicator, type IndicatorDef, type LineStyle, type ParamDef } from '../../math/indicators';
 
@@ -934,7 +935,12 @@ ${atEnd(rep) ? '<div class="sm" style="margin-top:4px">Koniec historii: to już 
       const btc = getData().closes.map(([t, v]) => ({ t, v }));
       engines.forEach((x, k) => k.startsWith('lab') && x.setExternal('btc', btc));
     }
-    if (need.some((a) => indicatorDef(a.id)?.needs !== 'btc' && (a.id !== 'cvdd' || a.params.source !== 1)))
+    if (need.some((a) => a.id === 'cbbi'))
+      void loadCbbi().then((r) => {
+        const pts = (r?.pts ?? []).map(([t, v]) => ({ t, v }));
+        engines.forEach((x, k) => k.startsWith('lab') && x.setExternal('cbbi', pts));
+      });
+    if (need.some((a) => !['btc', 'cbbi'].includes(indicatorDef(a.id)?.needs ?? '') && (a.id !== 'cvdd' || a.params.source !== 1)))
       void loadOnchain().then((r) => {
         cvddMsg = `Dane on-chain: ${r.rcap.length ? `${r.rcap.length} dni, ${r.note}` : r.note}`;
         engines.forEach((x, k) => {
@@ -942,6 +948,13 @@ ${atEnd(rep) ? '<div class="sm" style="margin-top:4px">Koniec historii: to już 
           x.setExternal('rcap', r.rcap);
           x.setExternal('rprice', r.rprice);
         });
+        if (panelMode === 'ind' && editUid) showInd();
+      });
+    if (need.some((a) => a.id === 'cvdd' && !a.params.source))
+      void loadWooCvdd().then((r) => {
+        if (r?.pts.length) cvddMsg = `CVDD: ${r.pts.length} dni od Willy’ego Woo (woocharts.com), ostatni ${new Date(r.pts[r.pts.length - 1][0]).toLocaleDateString('pl-PL')}.`;
+        const pts = (r?.pts ?? []).map(([t, v]) => ({ t, v }));
+        engines.forEach((x, k) => k.startsWith('lab') && x.setExternal('woo', pts));
         if (panelMode === 'ind' && editUid) showInd();
       });
     if (need.some((a) => a.id === 'cvdd' && a.params.source === 1))

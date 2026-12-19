@@ -53,3 +53,82 @@ export const loadHashrate = (): Promise<Cached | null> => load('cm_hash_v1', 'ht
 export const loadStables = (): Promise<Cached | null> => load('cm_stab_v1', 'https://stablecoins.llama.fi/stablecoincharts/all', parseStables);
 export const cachedHashrate = (): Cached | null => cached('cm_hash_v1');
 export const cachedStables = (): Cached | null => cached('cm_stab_v1');
+
+// ------------------------------------------------- CVDD i CBBI bez klucza (19.12.2026)
+
+/**
+ * CVDD od autora wskaźnika: Willy Woo publikuje dane wykresu „Bitcoin price models” w otwartym
+ * pliku JSON (woocharts.com). Ten sam plik czyta otwarty kod CBBI (metryka Woobull), więc to
+ * sprawdzone, darmowe źródło gotowego CVDD zamiast płatnego Bitbo.
+ */
+export const WOO_URL = 'https://woocharts.com/bitcoin-price-models/data/chart.json';
+/** CBBI (ColinTalksCrypto Bitcoin Bull Run Index): publiczny plik z pełną historią, ten sam, z którego korzysta strona CBBI. */
+export const CBBI_URL = 'https://colintalkscrypto.com/cbbi/data/latest.json';
+
+export function parseWooCvdd(j: unknown): Point[] {
+  const s = (j as { cvdd?: { x?: unknown[]; y?: unknown[] } })?.cvdd;
+  if (!s || !Array.isArray(s.x) || !Array.isArray(s.y)) return [];
+  const out: Point[] = [];
+  for (let k = 0; k < s.x.length; k++) {
+    const t = Number(s.x[k]), v = Number(s.y[k]);
+    if (t > 0 && v > 0 && Number.isFinite(t) && Number.isFinite(v)) out.push([t, v]);
+  }
+  return out.sort((a, b) => a[0] - b[0]);
+}
+
+/** Składniki CBBI (nazwy kluczy w pliku → opis po polsku). Wartości 0–1, im wyżej, tym bliżej szczytu. */
+export const CBBI_PARTS: Array<[string, string]> = [
+  ['PiCycle', 'Pi Cycle Top'], ['RUPL', 'RUPL/NUPL'], ['RHODL', 'RHODL'], ['Puell', 'Puell'], ['2YMA', '2-letnia średnia ×5'],
+  ['Trolololo', 'Trolololo (tęcza)'], ['MVRV', 'MVRV Z'], ['ReserveRisk', 'Reserve Risk'], ['Woobull', 'Woobull: Top Cap vs CVDD'],
+];
+
+function series(o: unknown, mult: number): Point[] {
+  if (!o || typeof o !== 'object') return [];
+  return Object.entries(o as Record<string, unknown>)
+    .map(([k, v]) => [Number(k) * 1000, Number(v) * mult] as Point)
+    .filter((p) => p[0] > 0 && Number.isFinite(p[1]))
+    .sort((a, b) => a[0] - b[0]);
+}
+
+/** CBBI 0–100 (Confidence × 100) z pliku latest.json. */
+export const parseCbbi = (j: unknown): Point[] => series((j as { Confidence?: unknown })?.Confidence, 100);
+
+/** Ostatnie wartości składników CBBI (0–100). */
+export function parseCbbiParts(j: unknown): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [k] of CBBI_PARTS) {
+    const s = series((j as Record<string, unknown>)?.[k], 100);
+    if (s.length) out[k] = s[s.length - 1][1];
+  }
+  return out;
+}
+
+const CBBI_PARTS_KEY = 'cm_cbbi_parts_v1';
+export const loadWooCvdd = (): Promise<Cached | null> => load('cm_woocvdd_v1', WOO_URL, parseWooCvdd);
+export const loadCbbi = (): Promise<Cached | null> =>
+  load('cm_cbbi_v1', CBBI_URL, (j) => {
+    try {
+      localStorage.setItem(CBBI_PARTS_KEY, JSON.stringify(parseCbbiParts(j)));
+    } catch {
+      /* brak miejsca */
+    }
+    return parseCbbi(j);
+  });
+export const cachedWooCvdd = (): Cached | null => cached('cm_woocvdd_v1');
+export const cachedCbbi = (): Cached | null => cached('cm_cbbi_v1');
+export function cachedCbbiParts(): Record<string, number> {
+  try {
+    return JSON.parse(localStorage.getItem(CBBI_PARTS_KEY) || '{}') as Record<string, number>;
+  } catch {
+    return {};
+  }
+}
+
+let topsAsked = 0;
+/** Pobiera CVDD i CBBI (najwyżej raz na 30 min w sesji); `true`, gdy coś przyszło. */
+export async function loadCycleGauges(): Promise<boolean> {
+  if (Date.now() - topsAsked < 30 * 60_000) return false;
+  topsAsked = Date.now();
+  const [a, b] = await Promise.all([loadWooCvdd(), loadCbbi()]);
+  return !!(a?.pts.length || b?.pts.length);
+}

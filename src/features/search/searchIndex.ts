@@ -86,7 +86,7 @@ const RAW_INDEX: SearchEntry[] = [
   { title: 'Cykl kredytowy i upadłości', where: 'Analiza · Macro · Mapa cykli', kw: 'kredyt spready upadłości ccc', nav: CY('Kredytowy', 4) },
   { title: 'Złoto i srebro', where: 'Analiza · Macro · Mapa cykli', kw: 'złoto srebro xau gold', nav: CY('Złoto', 1) },
   { title: 'Kompas: przypływ i łódka', where: 'Analiza · Kompas', kw: 'kompas cowen płynność ryzyko łączne przypływ łódka', nav: { page: 'analiza', an: 'kompas' } },
-  { title: 'Obserwacja dna i szczytu', where: 'Analiza · Kompas', kw: 'dno szczyt checklista potwierdzenie 50w', nav: { page: 'analiza', feat: 'watch' } },
+  { title: 'Obserwacja dna i szczytu', where: 'Analiza · Kompas', kw: 'dno szczyt checklista potwierdzenie 50w cvdd cbbi', nav: { page: 'analiza', feat: 'watch' } },
   { title: 'Akademia (nauka etapami)', where: 'Analiza · Kompas', kw: 'akademia nauka lekcje cowen', nav: { page: 'analiza', feat: 'academy' } },
   { title: 'Powiadomienia', where: 'Więcej', kw: 'powiadomienia alert przypomnienie cpi fomc dca strefa', nav: { page: 'wiecej', feat: 'notify' } },
   { title: 'Scenariusze z prawdopodobieństwami', where: 'Raporty', kw: 'scenariusze prawdopodobieństwo prognoza miesiąc', nav: { page: 'raporty', rp: 2 } },

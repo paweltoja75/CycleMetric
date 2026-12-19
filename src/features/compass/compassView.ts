@@ -12,6 +12,7 @@ import type { Point } from '../../math/stats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { activeRisk } from '../../core/riskSelect';
 import { chainRiskNow } from '../../core/chainRisk';
+import { CBBI_PARTS, cachedCbbi, cachedCbbiParts, cachedWooCvdd, loadCycleGauges } from '../../core/chainExtra';
 import { SUM_WEIGHTS, summaryHistory } from '../../math/riskTools';
 import { valueAt } from '../../math/stats';
 import { loadFng } from '../sentiment/fngView';
@@ -104,7 +105,16 @@ export function watchInput(): WatchInput {
     belowRP: chain('realized-price').length ? belowRealized(closes, chain('realized-price')) : null,
     mri: (() => { const m = mriNow(); return m ? { last: m.last, q10: m.q10, q90: m.q90 } : null; })(),
     tmm: lastV(chain('true-market-mean')),
+    ...gaugesNow(),
   };
+}
+
+/** CVDD (Woo) i CBBI z zapisu w telefonie; starsze niż 10 dni pomijamy, żeby nie udawać świeżych. */
+function gaugesNow(): Pick<WatchInput, 'cvdd' | 'cbbi' | 'cbbiHot'> {
+  const fresh = (p?: Point[]) => (p?.length && Date.now() - p[p.length - 1][0] < 10 * DAY ? p[p.length - 1][1] : null);
+  const parts = cachedCbbiParts();
+  const hot = CBBI_PARTS.filter(([k]) => parts[k] != null).sort((a, b) => parts[b[0]] - parts[a[0]]).slice(0, 2).map(([k, n]) => `${n} ${Math.round(parts[k])}`);
+  return { cvdd: fresh(cachedWooCvdd()?.pts), cbbi: fresh(cachedCbbi()?.pts), cbbiHot: hot.length ? hot.join(', ') : null };
 }
 
 /** Składniki ryzyka płynności sprzed 30 dni (id → ryzyko). */
@@ -288,6 +298,7 @@ export function mountWatch(el: HTMLElement): void {
     el.innerHTML = watchHtml();
     window.__CM_FEAT__?.(el);
   });
+  void loadCycleGauges().then((got) => got && el.dispatchEvent(new Event('cm-redraw')));
 }
 
 export function mountMidtermMonths(el: HTMLElement): void {

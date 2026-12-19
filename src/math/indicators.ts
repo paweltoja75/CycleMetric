@@ -642,9 +642,9 @@ export const INDICATORS: IndicatorDef[] = [
       P('shift', 'Przesunięcie dolnego pasma (%)', 120, 50, 300),
       S('theme', 'Motyw', 0, CVDD_THEMES.map(([v, l]) => [v, l] as [number, string])),
       B('glow', 'Poświata linii', true),
-      S('source', 'Źródło CVDD', 0, [[0, 'CoinMetrics: realized cap / 22 mln (darmowe)'], [1, 'Bitbo: gotowe CVDD (klucz API)']]),
+      S('source', 'Źródło CVDD', 0, [[0, 'Willy Woo: gotowe CVDD (darmowe; zapas CoinMetrics)'], [2, 'CoinMetrics: realized cap / 22 mln (przybliżenie)'], [1, 'Bitbo: gotowe CVDD (klucz API)']]),
     ],
-    info: 'CVDD z pasmami AstralVision (MPL-2.0). Historycznie dna cykli BTC wypadały przy linii CVDD, a szczyty przy górnym paśmie. Domyślnie: wzór z kodu (realized cap − wolumen) / 22 mln, z realized cap z darmowego CoinMetrics. Wolumen on-chain (Glassnode) jest płatny, więc nie jest odejmowany; to zawyża linię o kilka procent. Opcjonalnie: gotowe CVDD z Bitbo (klucz). Tło: czerwone, gdy max świecy ≥ górne pasmo, zielone, gdy min ≤ CVDD.',
+    info: 'CVDD z pasmami AstralVision (MPL-2.0). Historycznie dna cykli BTC wypadały przy linii CVDD, a szczyty przy górnym paśmie. Domyślnie: gotowe CVDD od jego autora, Willy’ego Woo (otwarty plik woocharts.com, darmowy, ten sam czyta indeks CBBI). Gdy jest niedostępne: przybliżenie z kodu, realized cap / 22 mln z darmowego CoinMetrics (bez odjęcia płatnego wolumenu Glassnode, więc linia jest nieco wyżej). Opcjonalnie: gotowe CVDD z Bitbo (klucz). Tło: czerwone, gdy max świecy ≥ górne pasmo, zielone, gdy min ≤ CVDD.',
     compute: (b, p, ctx) => cvddBands(b, p, ctx.ext),
   },
   {
@@ -760,6 +760,19 @@ export const INDICATORS: IndicatorDef[] = [
         lines: [{ name: 'Ryzyko', color: '', vals, width: 1.8 }],
         hlines: [{ y: p.lo, color: 'rgba(34,197,94,.7)' }, { y: 0.5, color: 'rgba(148,163,184,.4)' }, { y: p.hi, color: 'rgba(239,68,68,.7)' }],
       };
+    },
+  },
+  {
+    id: 'cbbi', name: 'CBBI (indeks szczytu hossy)', kind: 'pane', color: '#f59e0b', needs: 'cbbi', params: [P('lo', 'Strefa dna', 15, 0, 40), P('hi', 'Strefa szczytu', 85, 60, 100)],
+    info: 'ColinTalksCrypto Bitcoin Bull Run Index: średnia 9 wskaźników szczytu (Pi Cycle, RUPL, RHODL, Puell, 2-letnia średnia, Trolololo, MVRV Z, Reserve Risk, Woobull) w skali 0–100. Darmowy plik z pełną historią od twórców CBBI (colintalkscrypto.com). Niskie wartości wypadały w dnach cykli, wysokie przy szczytach. Wartość dzienna, tylko dla BTC/USD.',
+    compute: (b, p, ctx) => {
+      const c = ctx.ext?.cbbi;
+      if (!c?.length) {
+        const last = b.length - 1;
+        return { lines: [], labels: last >= 0 ? [{ i: last, y: 50, text: 'CBBI: ładowanie danych…', color: '#475569' }] : [] };
+      }
+      const vals = alignSeries(b, c).map((v, i) => (v == null || b[i].t < c[0].t ? null : v));
+      return { lines: [{ name: 'CBBI', color: '', vals, width: 1.6 }], range: [0, 100], hlines: [{ y: p.hi, color: 'rgba(239,68,68,.5)' }, { y: p.lo, color: 'rgba(34,197,94,.5)' }, { y: 50, color: 'rgba(148,163,184,.3)' }] };
     },
   },
   {

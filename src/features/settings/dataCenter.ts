@@ -1,3 +1,4 @@
+import { cachedCbbi, cachedWooCvdd } from '../../core/chainExtra';
 import { APP_LABEL } from './changelogView';
 import { Capacitor } from '@capacitor/core';
 import { MACRO_SERIES } from '../../core/macroData';
@@ -80,7 +81,13 @@ export function sources(now = Date.now()): SourceRow[] {
   out.push({ name: 'Zainteresowanie · Wikipedia', status: wiki ? (now - wiki < 2 * DAY ? 'ok' : 'cache') : 'off', detail: wiki ? `pobrane ${dt(wiki)}` : 'pobiera się w trybie Dense', why: 'Wyświetlenia artykułu „Bitcoin”, publiczny zamiennik Google Trends.' });
   const lastEv = allEvents().slice(-1)[0]?.t;
   out.push({ name: 'Kalendarz makro', status: lastEv && lastEv - now > 60 * DAY ? 'ok' : 'stale', detail: `terminy do ${d(lastEv)}`, why: lastEv && lastEv - now > 60 * DAY ? 'Oficjalne terminy Fed, BLS i BEA wpisane w aplikację.' : 'Kończą się wpisane terminy: dodaj klucz FRED albo zaktualizuj aplikację.' });
-  out.push({ name: 'Bitbo CVDD (opcjonalnie)', status: localStorage.getItem('cm_bitbo_key') ? 'ok' : 'off', detail: localStorage.getItem('cm_bitbo_key') ? 'klucz zapisany w telefonie' : 'nie używane', why: 'Płatny klucz, potrzebny tylko dla gotowego CVDD. Darmowe CVDD liczymy z CoinMetrics.' });
+  const woo = cachedWooCvdd();
+  const wooLast = woo?.pts.at(-1)?.[0];
+  out.push({ name: 'CVDD · Willy Woo (woocharts.com)', status: !woo ? 'off' : lagStatus(wooLast, 5, now), detail: woo ? `pobrane ${dt(woo.at)} · ostatni dzień ${d(wooLast)}` : 'pobiera się po otwarciu Obserwacji dna albo Memo dnia', why: 'Gotowe CVDD od autora wskaźnika, darmowy otwarty plik (czyta go też indeks CBBI). Zapas: przybliżenie z CoinMetrics.' });
+  const cb = cachedCbbi();
+  const cbLast = cb?.pts.at(-1)?.[0];
+  out.push({ name: 'CBBI · colintalkscrypto.com', status: !cb ? 'off' : lagStatus(cbLast, 4, now), detail: cb ? `${Math.round(cb.pts.at(-1)![1])}/100 · ostatni dzień ${d(cbLast)}` : 'pobiera się po otwarciu Obserwacji dna albo Memo dnia', why: 'Indeks 9 wskaźników szczytu z pełną historią, darmowy plik twórców CBBI.' });
+  if (localStorage.getItem('cm_bitbo_key')) out.push({ name: 'Bitbo CVDD (opcjonalnie)', status: 'ok', detail: 'klucz zapisany w telefonie', why: 'Płatny klucz, niepotrzebny: darmowe CVDD daje Willy Woo.' });
   out.push({ name: 'Widgety i powiadomienia', status: Capacitor.isNativePlatform() ? 'ok' : 'off', detail: Capacitor.isNativePlatform() ? 'Android' : 'tylko w aplikacji na telefonie', why: 'Widgety same odświeżają cenę co 30 min, reszta przy otwarciu aplikacji.' });
   return out;
 }
