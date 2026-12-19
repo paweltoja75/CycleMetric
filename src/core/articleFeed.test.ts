@@ -21,3 +21,13 @@ describe('automat artykułów', () => {
     expect(u).toContain('Z artykułu (Glassnode Research)');
   });
 });
+
+describe('źródła automatu artykułów', () => {
+  it('lista: pomija wyłączone i śmieci, zgłoszenie ma tytuł dla workflow', async () => {
+    const { parseSources, sourceIssue } = await import('./articleFeed');
+    const s = parseSources({ zrodla: [{ name: 'A', rss: 'https://a/feed', typ: 'news' }, { name: 'B', rss: 'x', wlaczone: false }, { name: 1 }] });
+    expect(s).toEqual([{ name: 'A', rss: 'https://a/feed', typ: 'news' }]);
+    expect(decodeURIComponent(sourceIssue('+', ' https://lynalden.com ', 'analiza'))).toContain('title=[źródło+] analiza https://lynalden.com&');
+    expect(decodeURIComponent(sourceIssue('-', 'Lyn Alden'))).toContain('title=[źródło-] Lyn Alden&');
+  });
+});

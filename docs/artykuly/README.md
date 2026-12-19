@@ -17,3 +17,10 @@ które publikują na X (Bitcoin Magazine, Bitcoin.com News, CoinDesk, Cointelegr
 Konta bez strony (Bitcoin Archive, The Bitcoin Historian, Simply Bitcoin) tylko przedrukowują newsy i nie da się ich podpiąć za darmo.
 
 Pliki: `wpisy/*.md` (notatki), `wpisy/*.json` (surowe), `feed.json` (dla aplikacji), [SUGESTIE.md](SUGESTIE.md), `stan.json`.
+
+## Dodawanie i usuwanie źródeł z aplikacji
+
+Wiadomości → Artykuły → **Źródła automatu** (tryb twórcy): wklej link do bloga, newslettera albo RSS, wybierz
+„Analizy” lub „Newsy” i stuknij **Do automatu**. Otworzy się zgłoszenie `[źródło+] …`; po „Create” workflow
+`articles-sources.yml` sam znajdzie RSS strony, dopisze ją do `zrodla.json` i zamknie zgłoszenie (albo napisze w nim,
+co poszło nie tak). „Usuń” działa tak samo (`[źródło-] Nazwa`). Limit 20 źródeł.

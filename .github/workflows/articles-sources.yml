@@ -1,0 +1,48 @@
+name: Źródła automatu artykułów (z aplikacji)
+
+# Aplikacja (Wiadomości → Artykuły, tryb twórcy) otwiera gotowe zgłoszenie
+# „[źródło+] analiza https://… Nazwa” albo „[źródło-] Nazwa”. Ten workflow sprawdza link (szuka RSS),
+# zmienia docs/artykuly/zrodla.json i zamyka zgłoszenie. Działa tylko dla zgłoszeń właściciela repo.
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency: articles-watcher
+
+jobs:
+  source:
+    if: github.event.issue.user.login == github.repository_owner && (startsWith(github.event.issue.title, '[źródło+]') || startsWith(github.event.issue.title, '[źródło-]'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zmień listę źródeł
+        id: cli
+        env:
+          TITLE: ${{ github.event.issue.title }}
+        run: |
+          set +e
+          python3 scripts/artykuly/sources_cli.py "$TITLE" > /tmp/msg.txt
+          echo "rc=$?" >> "$GITHUB_OUTPUT"
+          cat /tmp/msg.txt
+      - name: Zapisz i zamknij zgłoszenie
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUM: ${{ github.event.issue.number }}
+          TITLE: ${{ github.event.issue.title }}
+          RC: ${{ steps.cli.outputs.rc }}
+        run: |
+          if [ "$RC" != "0" ]; then
+            gh issue comment "$NUM" --body "$(cat /tmp/msg.txt)"
+            exit 0
+          fi
+          git config user.name "articles-watcher"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/artykuly/zrodla.json
+          git diff --cached --quiet || git commit -m "Źródła artykułów: $TITLE [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+          gh issue close "$NUM" --comment "Gotowe. $(cat /tmp/msg.txt)"

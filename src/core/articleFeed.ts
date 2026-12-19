@@ -36,3 +36,35 @@ export async function loadArticles(force = false): Promise<ArtCache> {
     throw e;
   }
 }
+
+/* ---------- Lista źródeł automatu (docs/artykuly/zrodla.json); zmiany przez zgłoszenie na GitHubie ---------- */
+export const SRC_URL = 'https://raw.githubusercontent.com/paweltoja75/CycleMetric/main/docs/artykuly/zrodla.json';
+export const SRC_EDIT_URL = 'https://github.com/paweltoja75/CycleMetric/edit/main/docs/artykuly/zrodla.json';
+export interface ArtSource { name: string; typ: 'analiza' | 'news'; rss: string; wlaczone?: boolean }
+const SKEY = 'cm_art_src';
+
+export function parseSources(j: unknown): ArtSource[] {
+  const a = (j as { zrodla?: unknown[] })?.zrodla;
+  if (!Array.isArray(a)) return [];
+  return a.filter((s): s is ArtSource => !!s && typeof (s as ArtSource).name === 'string' && typeof (s as ArtSource).rss === 'string' && (s as ArtSource).wlaczone !== false)
+    .map((s) => ({ ...s, typ: s.typ === 'news' ? 'news' : 'analiza' }));
+}
+
+export function cachedSources(): ArtSource[] {
+  try { return JSON.parse(localStorage.getItem(SKEY) || '[]') as ArtSource[]; } catch { return []; }
+}
+
+export async function loadSources(): Promise<ArtSource[]> {
+  const list = parseSources(await fetchWithTimeout(SRC_URL + '?t=' + Math.floor(Date.now() / TTL), 8000).then((x) => x.json()));
+  try { localStorage.setItem(SKEY, JSON.stringify(list)); } catch { /* pełna pamięć */ }
+  return list;
+}
+
+/** Zgłoszenie, które workflow „Źródła automatu artykułów” zamienia na zmianę w zrodla.json. */
+export function sourceIssue(op: '+' | '-', arg: string, typ: 'analiza' | 'news' = 'analiza'): string {
+  const title = (op === '+' ? `[źródło+] ${typ} ${arg.trim()}` : `[źródło-] ${arg.trim()}`).slice(0, 200);
+  const body = op === '+'
+    ? 'Dodaj to źródło do automatu artykułów. Automat sam znajdzie kanał RSS strony.'
+    : 'Usuń to źródło z automatu artykułów.';
+  return `https://github.com/paweltoja75/CycleMetric/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body + '\n\n_Z aplikacji CycleMetric (Wiadomości → Artykuły). Kliknij „Create”, resztę zrobi automat._')}`;
+}
