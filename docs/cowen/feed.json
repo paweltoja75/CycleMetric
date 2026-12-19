@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-19T05:03:23Z",
+"updated": "2026-12-19T10:41:16Z",
 "episodes": [
 {
 "id": "5-kLRt4sy80",
@@ -98,7 +98,8 @@
 "laczy_z": "Koszt nabycia holderów",
 "forma": "rozbudowa istniejącej karty"
 }
-]
+],
+"dane": []
 },
 {
 "id": "zihquczEXAY",
@@ -193,7 +194,8 @@
 "laczy_z": "Mapa cykli",
 "forma": "rozbudowa istniejącej karty"
 }
-]
+],
+"dane": []
 },
 {
 "id": "z2m14KL9KEk",
@@ -316,7 +318,8 @@
 "laczy_z": "Wykres ryzyka",
 "forma": "nowa seria na istniejącym wykresie"
 }
-]
+],
+"dane": []
 },
 {
 "id": "ztH9dYneQUc",
@@ -403,7 +406,8 @@
 "laczy_z": "DCA ważone ryzykiem",
 "forma": "przełącznik/opcja w karcie"
 }
-]
+],
+"dane": []
 },
 {
 "id": "-3PlpRFHHnY",
@@ -475,7 +479,8 @@
 "dane_darmowe": "Google Trends API (pytrends) + wolumen giełdowy",
 "priorytet": "sredni"
 }
-]
+],
+"dane": []
 },
 {
 "id": "oGzMA9J2Qr0",
@@ -561,7 +566,8 @@
 "dane_darmowe": "Własne modele CycleMetric (kalkulacje wewnętrzne na bazie darmowych danych CoinGecko + Google Trends)",
 "priorytet": "wysoki"
 }
-]
+],
+"dane": []
 },
 {
 "id": "3dueKjG3bXo",
@@ -663,7 +669,8 @@
 "dane_darmowe": "FRED API",
 "priorytet": "sredni"
 }
-]
+],
+"dane": []
 },
 {
 "id": "Fky5pOl-lsc",
@@ -744,7 +751,8 @@
 "laczy_z": "Akademia",
 "forma": "rozbudowa istniejącej karty"
 }
-]
+],
+"dane": []
 },
 {
 "id": "kPUa6jnTyts",
@@ -820,7 +828,8 @@
 "laczy_z": "Porównywarka cykli BTC",
 "forma": "nowa seria na istniejącym wykresie"
 }
-]
+],
+"dane": []
 },
 {
 "id": "r1f74qZpqYc",
@@ -915,7 +924,8 @@
 "laczy_z": "Zegar koniunktury USA (Reguła Sahm, krzywa 10Y–2Y, faza koniunktury)",
 "forma": "nowa seria na istniejącym wykresie"
 }
-]
+],
+"dane": []
 },
 {
 "id": "kq2iR-wKU7k",
@@ -1043,7 +1053,8 @@
 "laczy_z": "Kolejność dołków",
 "forma": "rozbudowa istniejącej karty"
 }
-]
+],
+"dane": []
 },
 {
 "id": "rL70pnGc0uA",
@@ -1137,7 +1148,8 @@
 "laczy_z": "Wnioski z ITC 2026",
 "forma": "rozbudowa istniejącej karty"
 }
-]
+],
+"dane": []
 },
 {
 "id": "kv-m8EFYvi8",
@@ -1224,7 +1236,8 @@
 "laczy_z": "Wnioski z ITC 2026",
 "forma": "rozbudowa istniejącej karty"
 }
-]
+],
+"dane": []
 }
 ]
 }
