@@ -23,3 +23,9 @@ Generowane automatycznie (automat artykułów, Groq).
 
 ## Ryzyko
 - dodaj serię "Capitulation Index" wyliczaną jako stosunek realized price do market price, z progami ostrzegawczymi · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z-Score i koszt nabycia holderów · forma: nowa seria na istniejącym wykresie ([2026-12-18 · Checkonchain](wpisy/2026-12-18_checkonchain_07fc5f.md))
+
+## Ryzyko → On-chain i ETF → Szczegóły on-chain
+- Dodaj serię realizowanej ceny Bitcoina oraz wskaźnik stabilizacji zamknięć · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Wskaźnik realizowanej ceny Bitcoina · forma: rozbudowa istniejącej karty ([2026-11-28 · Benjamin Cowen: raporty](wpisy/2026-11-28_benjamin-cowen-raporty_94c5c7.md))
+
+## Ryzyko → Ryzyko
+- Dodaj wykres spreadów CCC i broad high-yield w czasie · gdzie: Analiza → Ryzyko → Ryzyko · łączy z: Wskaźnik spreadów wysokiego ryzyka · forma: rozbudowa istniejącej karty ([2026-11-28 · Benjamin Cowen: raporty](wpisy/2026-11-28_benjamin-cowen-raporty_94c5c7.md))

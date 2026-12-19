@@ -2,16 +2,20 @@
  "zrobione": [
   "a-07fc5ffd7fcd",
   "a-f0fa14918c44",
-  "a-221ac630ba93"
+  "a-221ac630ba93",
+  "a-202786182407",
+  "a-994927734899",
+  "a-94c5c7b07465"
  ],
- "bledy": {
-  "a-994927734899": "2026-12-19: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens reached before generating a valid docum"
- },
+ "bledy": {},
  "dzis": [
   1797644189.8843803,
   1797644201.7280822,
   1797644231.364324,
-  1797644243.9752276
+  1797644243.9752276,
+  1797671639.5137465,
+  1797671679.4164364,
+  1797671738.8635004
  ],
  "proby": {
   "a-994927734899": 1797644799.9623845

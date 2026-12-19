@@ -1,0 +1,137 @@
+{
+ "streszczenie": "Benjamin Cowen wyjaśnia, że realized price to średnia cena, po której ostatnio przemieścił się każdy bitcoin, a spadek poniżej tego poziomu w przeszłych cyklach trwał miesiącami. W 2026 r. cena BTC oscylowała wokół $47 000 i ponownie znalazła się pod realized price, co według autora może oznaczać dłuższą bessę. Przywołuje on historyczne przykłady (2014‑15, 2018‑19, 2022‑23) oraz analogię do spadków w 2020 r., podkreślając znaczenie on‑chain risk i MVRV. Ostrzega przed założeniem szybkiego V‑shaped recovery i zaleca DCA przy niskim wskaźniku ryzyka. Wnioskiem jest, że utrzymanie się pod realized price jest typowe i wymaga ostrożności, ale nie wyklucza dalszych spadków.",
+ "teza_glowna": "Utrzymanie się ceny Bitcoina poniżej realized price zazwyczaj prowadzi do długotrwałej bessy.",
+ "nastawienie": "niedzwiedzi",
+ "horyzont": "miesiące",
+ "kluczowe_punkty": [
+  "Realized price to średnia cena ostatnich ruchów wszystkich monet, dająca przybliżony koszt bazowy rynku.",
+  "Spadek poniżej realized price w poprzednich trzech cyklach trwał od kilku tygodni do ponad roku.",
+  "W 2026 r. BTC handlowano około $47 000, czyli poniżej realized price, co może sygnalizować dalszy spadek.",
+  "MVRV poniżej 1 wskazuje na agregowany unrealizowany loss; on‑chain risk wynosił 0.09 w analizie video.",
+  "Historyczne spadki (np. 2020) pokazały, że kapitulacja z wysokim wolumenem nie zawsze oznaczałaby natychmiastowy dół.",
+  "Czynniki makro, takie jak inflacja 3.7 % i słaby S&P 500, zwiększają ryzyko dalszych spadków BTC.",
+  "Autor rekomenduje dollar‑cost averaging przy wskaźniku ryzyka poniżej 0.3."
+ ],
+ "liczby": [
+  {
+   "co": "cena BTC 30 czerwca 2026",
+   "wartosc": "$58,573 (30‑06‑2026)"
+  },
+  {
+   "co": "cena BTC 21 września 2026",
+   "wartosc": "$86,598 (21‑09‑2026)"
+  },
+  {
+   "co": "cena BTC 5 października 2026",
+   "wartosc": "$85,771 (05‑10‑2026)"
+  },
+  {
+   "co": "cena wideo $47,000",
+   "wartosc": "$47,000 (15‑12‑2026)"
+  },
+  {
+   "co": "szczyt BTC 26 czerwca 2019",
+   "wartosc": "$12,996 (26‑06‑2019)"
+  },
+  {
+   "co": "dno 17 grudnia 2019",
+   "wartosc": "$6,627 (17‑12‑2019)"
+  },
+  {
+   "co": "rally 12 lutego 2020",
+   "wartosc": "$10,329 (12‑02‑2020)"
+  },
+  {
+   "co": "spadek 12 marca 2020",
+   "wartosc": "$4,857 (12‑03‑2020)"
+  },
+  {
+   "co": "procentowy spadek 12‑03‑2020",
+   "wartosc": "‑53.0 % (12‑03‑2020)"
+  },
+  {
+   "co": "czas trwania spadku 12‑03‑2020",
+   "wartosc": "29 dni"
+  },
+  {
+   "co": "on‑chain risk w video",
+   "wartosc": "0.09 (15‑12‑2026)"
+  },
+  {
+   "co": "on‑chain risk marzec 2020",
+   "wartosc": "≈0.10 (03‑2020)"
+  },
+  {
+   "co": "inflacja 2026 (headline)",
+   "wartosc": "3.7 % (2026)"
+  },
+  {
+   "co": "Fed PCE prognoza 2026",
+   "wartosc": "3.7 % (2026)"
+  },
+  {
+   "co": "spadek S&P 500 2020",
+   "wartosc": "30‑35 % (2020)"
+  },
+  {
+   "co": "spadek S&P 500 w video",
+   "wartosc": "≈10 % (2026)"
+  },
+  {
+   "co": "multiple 5 października 2026 do ceny 1 stycznia 2026",
+   "wartosc": "0.97 (05‑10‑2026)"
+  },
+  {
+   "co": "multiple 5 października 2014",
+   "wartosc": "0.43 (05‑10‑2014)"
+  },
+  {
+   "co": "multiple 5 października 2018",
+   "wartosc": "0.49 (05‑10‑2018)"
+  },
+  {
+   "co": "multiple 5 października 2022",
+   "wartosc": "0.42 (05‑10‑2022)"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "Realized Price",
+   "definicja": "Średnia cena, po której ostatnio przemieścił się każdy bitcoin; realizowana kapitalizacja podzielona przez podaż.",
+   "odczyt_teraz": "nie podano konkretnej wartości, ale cena BTC $47,000 jest poniżej tego poziomu",
+   "interpretacja": "Utrzymanie się poniżej wskazuje na agregowany unrealizowany loss i zwiększone ryzyko dalszych spadków",
+   "nowy": false
+  },
+  {
+   "nazwa": "MVRV",
+   "definicja": "Stosunek aktualnej ceny rynkowej do realized price.",
+   "odczyt_teraz": "poniżej 1 (cena poniżej realized price)",
+   "interpretacja": "Sygnalizuje, że rynek jest w stanie unrealizowanego straty; potencjalny sygnał do dalszej korekty",
+   "nowy": false
+  },
+  {
+   "nazwa": "On‑chain Risk",
+   "definicja": "Wskaźnik ryzyka oparty na on‑chain danych, m.in. MVRV, kapitał kosztowy i inne.",
+   "odczyt_teraz": "0.09 (15‑12‑2026)",
+   "interpretacja": "Wartość poniżej 0.3 sugeruje atrakcyjność DCA; 0.09 wskazuje na umiarkowane ryzyko, ale wciąż niskie",
+   "nowy": false
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "cena BTC pozostanie poniżej realized price przez kolejne miesiące",
+   "to": "prawdopodobny dalszy spadek i utrzymanie się w strefie ryzyka on‑chain (risk <0.3)"
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-202786182407",
+  "kind": "art",
+  "title": "Bitcoin realized price: why the price can stay below it",
+  "ch": "Benjamin Cowen: artykuły",
+  "date": "2026-12-17",
+  "pub": "2026-12-17T00:00:00Z",
+  "url": "https://benjamincowen.com/bitcoin/realized-price",
+  "file": "wpisy/2026-12-17_benjamin-cowen-artyku-y_202786.md"
+ }
+}

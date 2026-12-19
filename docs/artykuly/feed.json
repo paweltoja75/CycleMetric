@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-19T01:46:47Z",
+"updated": "2026-12-19T09:16:13Z",
 "articles": [
 {
 "id": "a-news-2026-12-19",
@@ -39,6 +39,7 @@
 "Jeśli Fed podniesie stopy w 2027 r. → presja na spadek ceny BTC z powodu wyższych kosztów finansowania",
 "Jeśli Waystone zostanie przyjęty i wdrożony szeroko → wzrost zaufania inwestorów i potencjalny napływ kapitału instytucjonalnego"
 ],
+"zgodnosc": "",
 "sekcje": [
 {
 "sekcja": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
@@ -109,6 +110,7 @@
 "scenariusze": [
 "Jeśli kapitulacja inwestorów przekroczy poziom 30% spadku realized price względem market price → cena BTC może spaść poniżej 30 000 USD w ciągu najbliższych 2‑3 miesięcy"
 ],
+"zgodnosc": "",
 "sekcje": [
 {
 "sekcja": "Ryzyko",
@@ -177,6 +179,79 @@
 "najwazniejsze": [],
 "wskazniki": [],
 "scenariusze": [],
+"zgodnosc": "",
+"sekcje": [],
+"pomysly": []
+},
+{
+"id": "a-202786182407",
+"kind": "art",
+"title": "Bitcoin realized price: why the price can stay below it",
+"date": "2026-12-17",
+"pub": "2026-12-17T00:00:00Z",
+"ch": "Benjamin Cowen: artykuły",
+"url": "https://benjamincowen.com/bitcoin/realized-price",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-17_benjamin-cowen-artyku-y_202786.md",
+"teza": "Utrzymanie się ceny Bitcoina poniżej realized price zazwyczaj prowadzi do długotrwałej bessy.",
+"nastawienie": "niedzwiedzi",
+"horyzont": "miesiące",
+"streszczenie": "Benjamin Cowen wyjaśnia, że realized price to średnia cena, po której ostatnio przemieścił się każdy bitcoin, a spadek poniżej tego poziomu w przeszłych cyklach trwał miesiącami. W 2026 r. cena BTC oscylowała wokół $47 000 i ponownie znalazła się pod realized price, co według autora może oznaczać dłuższą bessę. Przywołuje on historyczne przykłady (2014‑15, 2018‑19, 2022‑23) oraz analogię do spadków w 2020 r., podkreślając znaczenie on‑chain risk i MVRV. Ostrzega przed założeniem szybkiego V‑shaped recovery i zaleca DCA przy niskim wskaźniku ryzyka. Wnioskiem jest, że utrzymanie się pod realized price jest typowe i wymaga ostrożności, ale nie wyklucza dalszych spadków.",
+"punkty": [
+"Realized price to średnia cena ostatnich ruchów wszystkich monet, dająca przybliżony koszt bazowy rynku.",
+"Spadek poniżej realized price w poprzednich trzech cyklach trwał od kilku tygodni do ponad roku.",
+"W 2026 r. BTC handlowano około $47 000, czyli poniżej realized price, co może sygnalizować dalszy spadek.",
+"MVRV poniżej 1 wskazuje na agregowany unrealizowany loss; on‑chain risk wynosił 0.09 w analizie video.",
+"Historyczne spadki (np. 2020) pokazały, że kapitulacja z wysokim wolumenem nie zawsze oznaczałaby natychmiastowy dół.",
+"Czynniki makro, takie jak inflacja 3.7 % i słaby S&P 500, zwiększają ryzyko dalszych spadków BTC.",
+"Autor rekomenduje dollar‑cost averaging przy wskaźniku ryzyka poniżej 0.3."
+],
+"liczby": [
+"cena BTC 30 czerwca 2026: $58,573 (30‑06‑2026)",
+"cena BTC 21 września 2026: $86,598 (21‑09‑2026)",
+"cena BTC 5 października 2026: $85,771 (05‑10‑2026)",
+"cena wideo $47,000: $47,000 (15‑12‑2026)",
+"szczyt BTC 26 czerwca 2019: $12,996 (26‑06‑2019)",
+"dno 17 grudnia 2019: $6,627 (17‑12‑2019)",
+"rally 12 lutego 2020: $10,329 (12‑02‑2020)",
+"spadek 12 marca 2020: $4,857 (12‑03‑2020)",
+"procentowy spadek 12‑03‑2020: ‑53.0 % (12‑03‑2020)",
+"czas trwania spadku 12‑03‑2020: 29 dni",
+"on‑chain risk w video: 0.09 (15‑12‑2026)",
+"on‑chain risk marzec 2020: ≈0.10 (03‑2020)",
+"inflacja 2026 (headline): 3.7 % (2026)",
+"Fed PCE prognoza 2026: 3.7 % (2026)",
+"spadek S&P 500 2020: 30‑35 % (2020)",
+"spadek S&P 500 w video: ≈10 % (2026)",
+"multiple 5 października 2026 do ceny 1 stycznia 2026: 0.97 (05‑10‑2026)",
+"multiple 5 października 2014: 0.43 (05‑10‑2014)",
+"multiple 5 października 2018: 0.49 (05‑10‑2018)",
+"multiple 5 października 2022: 0.42 (05‑10‑2022)"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "Realized Price",
+"o": "nie podano konkretnej wartości, ale cena BTC $47,000 jest poniżej tego poziomu",
+"i": "Utrzymanie się poniżej wskazuje na agregowany unrealizowany loss i zwiększone ryzyko dalszych spadków",
+"nowy": false
+},
+{
+"n": "MVRV",
+"o": "poniżej 1 (cena poniżej realized price)",
+"i": "Sygnalizuje, że rynek jest w stanie unrealizowanego straty; potencjalny sygnał do dalszej korekty",
+"nowy": false
+},
+{
+"n": "On‑chain Risk",
+"o": "0.09 (15‑12‑2026)",
+"i": "Wartość poniżej 0.3 sugeruje atrakcyjność DCA; 0.09 wskazuje na umiarkowane ryzyko, ale wciąż niskie",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli cena BTC pozostanie poniżej realized price przez kolejne miesiące → prawdopodobny dalszy spadek i utrzymanie się w strefie ryzyka on‑chain (risk <0.3)"
+],
+"zgodnosc": "",
 "sekcje": [],
 "pomysly": []
 },
@@ -224,7 +299,162 @@
 }
 ],
 "scenariusze": [],
+"zgodnosc": "",
 "sekcje": [],
+"pomysly": []
+},
+{
+"id": "a-994927734899",
+"kind": "art",
+"title": "The Price of Money",
+"date": "2026-12-15",
+"pub": "2026-12-15T12:55:03Z",
+"ch": "Glassnode Research",
+"url": "https://research.glassnode.com/the-week-onchain-week-50-2026/",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-15_glassnode-research_994927.md",
+"teza": "Wzrost kosztu pieniądza i silny dolar wywierają presję na Bitcoin, ale przy utrzymaniu się kupna poniżej Realized Price perspektywa sześciomiesięczna pozostaje bycza.",
+"nastawienie": "mieszany",
+"horyzont": "miesiące (6 miesięcy)",
+"streszczenie": "Fed podniósł stopy do 4,00‑4,25% i planuje kolejne dwa podwyżki w przyszłym roku, co podnosi koszt pieniądza i wzmacnia dolara (USDX ≈106). Akcje, w tym S&P 500, spadają poniżej 7 000, a akcje chipów o 38 % poniżej szczytu, co zwiększa presję na rynek kryptowalut. Bitcoin znajduje się poniżej Realized Price (~51 000 USD) i ma duże zlecenia kupna w przedziale 38‑41 k, ale wysoki dźwigniowy otwarty interes i wysokie koszty utrzymania pozycji podtrzymują ryzyko dalszych spadków. Autor uważa, że w krótkim okresie rynek będzie trudny, ale w perspektywie sześciomiesięcznej przewiduje odwrócenie trendu, jeśli cena utrzyma się powyżej Realized Price. Potwierdzeniem pozytywnego scenariusza miałby być tygodniowy zamknięcie powyżej 51 k, a spadek poniżej 38 k obaliłby ich prognozę.",
+"punkty": [
+"Fed podniósł stopy do 4,00‑4,25% i prognozuje dwa kolejne podwyżki w 2027 r.;",
+"US Dollar Index wzrósł do ok. 106, a przebicie 107 może oznaczać dalszy wzrost dolara;",
+"S&P 500 spadł poniżej 7 000, akcje chipów o 38 % poniżej szczytu, co zwiększa presję na rynek ryzykowny;",
+"Buy‑ordery o łącznej wartości $250 M znajdują się w przedziale 38‑41 k, co może zatrzymać dalszy spadek BTC;",
+"Realized Price wynosi około $51 k – historycznie kupujący poniżej tej linii uzyskują średni zwrot 75 % po sześciu miesiącach;",
+"Open interest spadło o ~20 % w USD, ale w BTC jest wyższy niż przed poprzednym krachami, a dźwignia pozostaje wysoka."
+],
+"liczby": [
+"Stopy Fed: 4,00‑4,25% (15.12.2026)",
+"Prognoza podwyżek Fed: 2 podwyżki w 2027 r. (15.12.2026)",
+"US Dollar Index: ≈106 (15.12.2026)",
+"Bariera dolara: 107 (potencjalny breakout, 15.12.2026)",
+"S&P 500 poziom: <7 000, >10 % poniżej szczytu (15.12.2026)",
+"Spadek chipów: 38 % poniżej szczytu (15.12.2026)",
+"Buy‑ordery BTC: $250 M między $38 k‑$41 k (15.12.2026)",
+"Realized Price BTC: ≈$51 k (15.12.2026)",
+"Średni koszt krótkoterminowych holderów: $61 k (15.12.2026)",
+"Średni koszt długoterminowych holderów: $47 k (15.12.2026)",
+"Open interest (USD): ‑20 % względem przedkrachowego poziomu (15.12.2026)",
+"Open interest (BTC): wyższy niż przed poprzednim krachami (15.12.2026)",
+"Pozycje profesjonalne (Binance, CME): ≈13 k BTC każda (15.12.2026)",
+"Spadek altcoinów: ‑19 % vs BTC ‑24 % (15.12.2026)"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "Realized Price",
+"o": "≈$51 k",
+"i": "Cena poniżej tej linii sugeruje potencjalny zysk przy zakupie i historycznie prowadzi do średniego wzrostu 75 % po 6 miesiącach",
+"nowy": false
+},
+{
+"n": "Open Interest (BTC)",
+"o": "wyższy niż przed poprzednimi krachami",
+"i": "Wysoki OI w BTC przy spadku cen może oznaczać ryzyko dalszych wyprzedaży przy likwidacjach długich pozycji",
+"nowy": false
+}
+],
+"scenariusze": [],
+"zgodnosc": "",
+"sekcje": [],
+"pomysly": []
+},
+{
+"id": "a-94c5c7b07465",
+"kind": "art",
+"title": "Crypto Macro Risk Memo The Q4 Correction (November 2026) The fourth-quarter weakness the memos anticipated has reached both Bitcoin and US equities. From their October 6 closing highs to November 20, the Nasdaq-100 fell 19.8 percent and the S&P 500 11.6 percent, and on November 21 Bitcoin traded at $55,501, nearly 4 percent below its July low. By November 27 the S&P 500 had rebounded 5.6 percent in a week to 7,297.49, up 6.6 percent on the year, while Bitcoin at $59,935.67 was down 31.7 percent. The memo's base case is a late-cycle correction within an ongoing expansion, with a US equity low in Q4 2026 or early Q1 2027 followed by a strong rebound. Credit and hiring are the test: broad high-yield spreads were 377 basis points on November 25 against 1,417 for CCC-rated and lower borrowers, October unemployment was 4.1 percent and the four-week average of initial claims was 196,000. Rising layoffs alongside wider broad credit spreads would change the call. For Bitcoin, the memo watches realized price, about $53,200 on November 23, and whether weekly closes stabilize as more holders sell at a loss. Get report",
+"date": "2026-11-28",
+"pub": "2026-11-28T12:00:00Z",
+"ch": "Benjamin Cowen: raporty",
+"url": "https://benjamincowen.com/reports/the-q4-correction-november-2026",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-11-28_benjamin-cowen-raporty_94c5c7.md",
+"teza": "Q4 2026 przyniesie spadki w akcjach i Bitcoinie, a dalsze pogorszenie zależy od kondycji kredytowej i zatrudnienia.",
+"nastawienie": "niedzwiedzi",
+"horyzont": "miesiące",
+"streszczenie": "Benjamin Cowen w swoim memo przewiduje, że Q4 2026 przyniesie spadki zarówno w rynku akcji, jak i w Bitcoinie, a dalsze pogorszenie zależy od kondycji kredytowej i zatrudnienia. Wskazuje, że szerokie spready wysokiego ryzyka oraz rosnąca liczba wniosków o zasiłek bezrobociowy mogą sygnalizować przejście do recesji. Jednocześnie obserwuje, że Bitcoin osiągnął już swoje najniższe poziomy od lipca, co może oznaczać, że dalsze spadki są możliwe, ale niekoniecznie wymuszają głęboką korektę. Autor podkreśla, że kluczowe będzie obserwowanie realizowanego ceny Bitcoina oraz stabilizacji cotygodniowych zamknięć. Wnioskiem jest, że rynek jest w fazie korekty, ale potencjalny spadek zależy od dalszych sygnałów makroekonomicznych.",
+"punkty": [
+"1. Bitcoin spadł o 31,7% w roku, a jego cena 27 listopada wyniosła 59 935,67 USD, co wskazuje na silną korektę w porównaniu z wcześniejszymi szczytami.",
+"2. S&P 500 odnotował 6,6% wzrost YTD, ale spadł o 11,6% od 6 października do 20 listopada, co potwierdza ogólną słabość rynku akcji.",
+"3. Rozszerzenie spreadów wysokiego ryzyka do 377 punktów bazowych oraz 1 417 dla CCC i niższych pożyczkobiorców wskazuje na rosnące napięcie kredytowe.",
+"4. Liczba wniosków o zasiłek bezrobociowy w ostatnich czterech tygodniach wyniosła 196 000, a bezrobocie w październiku było 4,1%, co może sygnalizować słabą kondycję rynku pracy.",
+"5. Realizowana cena Bitcoina 53 200 USD (23 listopada) jest kluczowym poziomem, który, jeśli zostanie przebity, może wywołać dalszy spadek.",
+"6. ITC Liquidity Risk score 0,89 wskazuje na bardzo ciasną płynność, co może ograniczać dalsze wzrosty.",
+"7. Fed podniósł stopy o 25 punktów bazowych w wrześniu 2026, co zwiększa atrakcyjność gotówki i może zniechęcać do ryzyka w Bitcoinie."
+],
+"liczby": [
+"Bitcoin cena 27.11.2026: $59,935.67 27.11.2026",
+"Bitcoin cena 21.11.2026: $55,501 21.11.2026",
+"Bitcoin realizowana cena 23.11.2026: $53,200 23.11.2026",
+"S&P 500 cena 27.11.2026: $7,297.49 27.11.2026",
+"Nasdaq-100 cena 27.11.2026: $26,726.39 27.11.2026",
+"S&P 500 YTD wzrost: 6.6% 27.11.2026",
+"S&P 500 spadek 10.6.2026-20.11.2026: -11.6% 20.11.2026",
+"Nasdaq-100 spadek 10.6.2026-20.11.2026: -19.8% 20.11.2026",
+"Broad high-yield spread 25.11.2026: 377 bp 25.11.2026",
+"CCC spread 25.11.2026: 1,417 bp 25.11.2026",
+"Unemployment 10.2026: 4.1% 10.2026",
+"Initial claims 4-tyg. avg 2026: 196,000 2026",
+"Fed target 28.10.2026: 3.75%-4.00% 28.10.2026",
+"Fed rate hike 25 bp 2026: +25 bp 2026",
+"ITC Liquidity Risk score 25.11.2026: 0.89 25.11.2026"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "ITC Liquidity Risk score",
+"o": "0.89",
+"i": "Wysoka wartość wskazuje na ograniczoną płynność, co może hamować dalsze wzrosty",
+"nowy": false
+},
+{
+"n": "Broad high-yield spread",
+"o": "377 bp",
+"i": "Wzrost spreadu sygnalizuje rosnące ryzyko kredytowe",
+"nowy": false
+},
+{
+"n": "CCC spread",
+"o": "1,417 bp",
+"i": "Wysoki spread wskazuje na znaczne napięcie w segmencie wysokiego ryzyka",
+"nowy": false
+},
+{
+"n": "Unemployment rate",
+"o": "4.1%",
+"i": "Wysoki poziom bezrobocia może wskazywać na słabą kondycję rynku pracy",
+"nowy": false
+},
+{
+"n": "Initial claims",
+"o": "196,000",
+"i": "Wzrost liczby wniosków może sygnalizować pogarszającą się sytuację zatrudnienia",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli Rozszerzenie spreadów wysokiego ryzyka i wzrost liczby wniosków o zasiłek bezrobociowy → Przejście do recesji i dalszy spadek rynku akcji oraz Bitcoina",
+"Jeśli Bitcoin przebije realizowaną cenę 53,200 USD → Potencjalny dalszy spadek Bitcoina i zwiększenie sprzedaży wśród inwestorów"
+],
+"zgodnosc": "",
+"sekcje": [
+{
+"sekcja": "Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"co_wyjasnia": "Realizowana cena Bitcoina i stabilizacja zamknięć",
+"sugestia": "Dodaj serię realizowanej ceny Bitcoina oraz wskaźnik stabilizacji zamknięć",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "Wskaźnik realizowanej ceny Bitcoina",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Ryzyko → Ryzyko",
+"co_wyjasnia": "Rozszerzenie spreadów wysokiego ryzyka",
+"sugestia": "Dodaj wykres spreadów CCC i broad high-yield w czasie",
+"gdzie": "Analiza → Ryzyko → Ryzyko",
+"laczy_z": "Wskaźnik spreadów wysokiego ryzyka",
+"forma": "rozbudowa istniejącej karty"
+}
+],
 "pomysly": []
 }
 ]
