@@ -250,6 +250,8 @@ export interface WatchInput {
   tmm?: number | null;
   /** CVDD (USD, dane Willy’ego Woo): historyczna podłoga cen w dnach cykli */
   cvdd?: number | null;
+  /** true, gdy CVDD to przybliżenie (realized cap / 22 mln), bo dane Woo są niedostępne */
+  cvddApprox?: boolean;
   /** CBBI 0–100 (indeks 9 wskaźników szczytu) i jego najgorętsze składniki */
   cbbi?: number | null;
   cbbiHot?: string | null;
@@ -306,7 +308,7 @@ export function bottomWatch(i: WatchInput): { items: CheckItem[]; confirm: Check
     {
       label: 'Cena blisko CVDD (najwyżej 20% nad nią)',
       ok: i.cvdd == null || i.price == null ? null : i.price <= i.cvdd * 1.2,
-      detail: i.cvdd == null || i.price == null ? 'brak danych (woocharts.com)' : `CVDD ${Math.round(i.cvdd).toLocaleString('pl-PL')} USD · cena ${f((i.price / i.cvdd - 1) * 100, 0)}% nad nią · dna 2015, 2018, 2022 wypadły przy tej linii`,
+      detail: i.cvdd == null || i.price == null ? 'brak danych (woocharts.com)' : `CVDD ${Math.round(i.cvdd).toLocaleString('pl-PL')} USD${i.cvddApprox ? ' (przybliżenie z CoinMetrics)' : ''} · cena ${f((i.price / i.cvdd - 1) * 100, 0)}% nad nią · dna 2015, 2018, 2022 wypadły przy tej linii`,
     },
     { label: 'Mean Reversion Index w dolnym decylu (Q10)', ok: i.mri == null ? null : i.mri.last <= i.mri.q10, detail: i.mri == null ? 'brak danych' : `teraz ${n2(i.mri.last)} · próg Q10 ${n2(i.mri.q10)} · 9 kotwic ceny (Check): wyprzedanie trwało zwykle krótko` },
     { label: 'NUPL poniżej 0 (więcej monet na stracie)', ok: i.nupl == null ? null : i.nupl < 0, detail: `NUPL ${n2(i.nupl, 3)} · przybliżenie „podaż w stracie > w zysku”` },

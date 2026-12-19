@@ -110,11 +110,22 @@ export function watchInput(): WatchInput {
 }
 
 /** CVDD (Woo) i CBBI z zapisu w telefonie; starsze niż 10 dni pomijamy, żeby nie udawać świeżych. */
-function gaugesNow(): Pick<WatchInput, 'cvdd' | 'cbbi' | 'cbbiHot'> {
+function gaugesNow(): Pick<WatchInput, 'cvdd' | 'cvddApprox' | 'cbbi' | 'cbbiHot'> {
   const fresh = (p?: Point[]) => (p?.length && Date.now() - p[p.length - 1][0] < 10 * DAY ? p[p.length - 1][1] : null);
   const parts = cachedCbbiParts();
   const hot = CBBI_PARTS.filter(([k]) => parts[k] != null).sort((a, b) => parts[b[0]] - parts[a[0]]).slice(0, 2).map(([k, n]) => `${n} ${Math.round(parts[k])}`);
-  return { cvdd: fresh(cachedWooCvdd()?.pts), cbbi: fresh(cachedCbbi()?.pts), cbbiHot: hot.length ? hot.join(', ') : null };
+  let cvdd = fresh(cachedWooCvdd()?.pts);
+  let cvddApprox = false;
+  if (cvdd == null) {
+    // zapas: przybliżenie z kodu AstralVision, realized cap / 22 mln (CoinMetrics, zapis z Chart Lab)
+    try {
+      const rc = (JSON.parse(localStorage.getItem('cm_rcap_v2') || 'null') as { rcap?: Array<{ t: number; v: number }> } | null)?.rcap?.at(-1);
+      if (rc && Date.now() - rc.t < 10 * DAY) { cvdd = rc.v / 22_000_000; cvddApprox = true; }
+    } catch {
+      /* brak zapisu */
+    }
+  }
+  return { cvdd, cvddApprox, cbbi: fresh(cachedCbbi()?.pts), cbbiHot: hot.length ? hot.join(', ') : null };
 }
 
 /** Składniki ryzyka płynności sprzed 30 dni (id → ryzyko). */

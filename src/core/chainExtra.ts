@@ -6,6 +6,7 @@
  */
 import type { Point } from '../math/stats';
 import { fetchWithTimeout } from './dataClient';
+import { loadOnchain } from './cvddData';
 
 export interface Cached { at: number; pts: Point[] }
 
@@ -130,5 +131,7 @@ export async function loadCycleGauges(): Promise<boolean> {
   if (Date.now() - topsAsked < 30 * 60_000) return false;
   topsAsked = Date.now();
   const [a, b] = await Promise.all([loadWooCvdd(), loadCbbi()]);
-  return !!(a?.pts.length || b?.pts.length);
+  // bez danych Woo: zapas z CoinMetrics (realized cap), z którego liczymy przybliżone CVDD
+  const rc = a?.pts.length ? null : await loadOnchain().catch(() => null);
+  return !!(a?.pts.length || b?.pts.length || rc?.rcap.length);
 }
