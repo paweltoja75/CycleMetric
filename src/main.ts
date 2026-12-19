@@ -13,7 +13,7 @@ import { syncWidgets } from './features/widgets/widgetSync';
 import { onChainRiskUpdate, onPriceUpdate, onRiskUpdate } from './features/notify/notifyView';
 import { chainRiskNow } from './core/chainRisk';
 import { initPrivacy } from './features/settings/privacy';
-import { APP_VERSION, showWhatsNewOnce } from './features/settings/changelogView';
+import { APP_LABEL, showWhatsNewOnce } from './features/settings/changelogView';
 import { showOnboardingOnce } from './features/settings/onboardingView';
 import { mergeDaily, mergeWeekly } from './core/history';
 import { cachedMacro, loadMacro } from './core/macroData';
@@ -125,7 +125,7 @@ async function boot(): Promise<void> {
   if (base) publishSeries(base, model);
   else setSeries(undefined, undefined);
 
-  (window as unknown as { __CM_VER__?: string }).__CM_VER__ = APP_VERSION;
+  (window as unknown as { __CM_VER__?: string }).__CM_VER__ = APP_LABEL;
   window.__CM_LAYOUT__ = { LAYOUT, resolve: resolveNav };
   (window as unknown as { __CM_ZONE__?: unknown }).__CM_ZONE__ = { label: zoneLabel, cls: zoneCls };
   await import('./ui/shell.js');
