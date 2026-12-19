@@ -15,7 +15,7 @@ const CH_KEY = 'cm_creators_v1';
 const GKEY = 'cm_gemini_key';
 const AN_KEY = 'cm_yt_an_v1';
 const CREATOR_MODE = 'cm_creator_mode';
-const MAX_STORED = 40;
+const MAX_STORED = 80; // krótkie wpisy „przeanalizowane” zajmują mało miejsca
 /** Darmowy Gemini: najwyżej 8 godzin filmów z YouTube na dobę na klucz. 8 odcinków (zwykle 15–40 min) zostawia zapas. */
 export const MAX_PER_DAY = 8;
 /** Więcej kanałów = dłuższa kolejka; przy 10 nowe odcinki zwykle mieszczą się w dobowym limicie. */
@@ -155,12 +155,73 @@ export async function creatorFeeds(list = creators()): Promise<Video[]> {
 }
 
 /* ---------- analiza na telefonie (własny klucz Gemini) ---------- */
-export function localAnalyses(): Record<string, Episode> { return ls.get<Record<string, Episode>>(AN_KEY, {}); }
-function saveAnalysis(e: Episode): void {
-  const all = localAnalyses();
-  all[e.id] = e;
-  const keep = Object.values(all).sort((a, b) => b.date.localeCompare(a.date)).slice(0, MAX_STORED);
-  ls.set(AN_KEY, Object.fromEntries(keep.map((x) => [x.id, x])));
+/** Gotowe analizy z tej sesji: gdy pamięć telefonu jest pełna, wynik i tak zostaje widoczny do zamknięcia aplikacji. */
+const memAn: Record<string, Episode> = {};
+export function localAnalyses(): Record<string, Episode> { return { ...memAn, ...ls.get<Record<string, Episode>>(AN_KEY, {}) }; }
+/** Pamięć podręczna, którą aplikacja i tak odbuduje z sieci; zwalniamy ją, gdy brakuje miejsca na analizę. */
+const REBUILDABLE = ['cm_cowen_v1', 'cm_app_map', 'cm_gemini_models'];
+/** Ile pełnych analiz innych twórców trzymamy; starsze zostają jako krótki wpis „przeanalizowane” (Saz, 19.12). */
+export const KEEP_FULL_OTHER = 10;
+/** Zapas wolnego miejsca po zapisie (znaki), żeby następna analiza na pewno się zmieściła. */
+const HEADROOM = 300_000;
+const isCowenEp = (e: Episode) => !e.ch || e.ch === 'Benjamin Cowen';
+/** Krótki wpis po nadpisaniu: tytuł, teza i informacja, że odcinek jest już przeanalizowany (nie trzeba go analizować drugi raz). */
+export function compactEpisode(e: Episode): Episode {
+  return { id: e.id, title: e.title, date: e.date, url: e.url, thumb: e.thumb, ch: e.ch, chId: e.chId, pub: e.pub, local: e.local, teza: e.teza, nastawienie: e.nastawienie, skrot: true };
+}
+/**
+ * Zapis analizy. Analiza kosztuje dzienny limit Gemini, więc nie może zniknąć po cichu.
+ * Kolejność zwalniania miejsca: najpierw starsze analizy innych twórców (po 2 naraz) stają się krótkim wpisem,
+ * potem odtwarzalne kopie z sieci, a analizy Benjamina Cowena skracamy na samym końcu.
+ * Po zapisie zostawiamy zapas miejsca na kolejną analizę. Zwraca false tylko wtedy, gdy nic nie pomogło
+ * (wynik i tak zostaje w pamięci sesji).
+ */
+export function saveAnalysis(e: Episode, store: Pick<Storage, 'setItem' | 'removeItem'> = localStorage): boolean {
+  memAn[e.id] = e;
+  const all = { ...localAnalyses(), [e.id]: e }; // zapisane mają pierwszeństwo przed pamięcią sesji, więc skrócone wpisy się nie odtwarzają
+  const ts = (x: Episode) => x.pub || x.date;
+  let list = Object.values(all).sort((x, y) => ts(y).localeCompare(ts(x))).slice(0, MAX_STORED);
+  let others = 0;
+  list = list.map((x) => (x.id === e.id || isCowenEp(x) || x.skrot ? x : ++others > KEEP_FULL_OTHER ? compactEpisode(x) : x));
+  /** Skraca 2 najstarsze pełne analizy (najpierw innych twórców, Cowena na końcu). */
+  const shrink = (cowen: boolean): boolean => {
+    const idx = list.map((x, i) => [x, i] as const).filter(([x]) => x.id !== e.id && !x.skrot && isCowenEp(x) === cowen).map(([, i]) => i).slice(-2);
+    idx.forEach((i) => { list[i] = compactEpisode(list[i]); });
+    return idx.length > 0;
+  };
+  const put = (): boolean => { try { store.setItem(AN_KEY, JSON.stringify(Object.fromEntries(list.map((x) => [x.id, x])))); return true; } catch { return false; } };
+  const roomy = (): boolean => { try { store.setItem('cm_probe', 'x'.repeat(HEADROOM)); store.removeItem('cm_probe'); return true; } catch { return false; } };
+  let freed = false;
+  const free = (): boolean => (shrink(false) ? true : !freed ? (freed = true, REBUILDABLE.forEach((k) => { try { store.removeItem(k); } catch { /* brak dostępu */ } }), true) : shrink(true));
+  let ok = put();
+  while (!ok && free()) ok = put();
+  if (!ok) { list = list.filter((x) => x.id === e.id || !x.skrot).slice(0, 8); ok = put(); }
+  if (!ok) return false;
+  // zapas na następną analizę: skracamy kolejne analizy innych twórców (po 2), Cowena i bieżącej nie ruszamy
+  for (let i = 0; i < 20 && !roomy() && shrink(false); i++) put();
+  return true;
+}
+
+/** Trwająca analiza jest zapisana, żeby po zamknięciu aplikacji było wiadomo, że została przerwana (zamiast cichego powrotu przycisku). */
+const RUN_KEY = 'cm_yt_running';
+export function interruptedRun(id: string): boolean {
+  const r = ls.get<{ id: string; at: number } | null>(RUN_KEY, null);
+  return !!r && r.id === id && !inflight.has(id) && !localAnalyses()[id];
+}
+const inflight = new Map<string, Promise<Episode>>();
+/** Czy telefon analizuje teraz jakiś odcinek (ręcznie albo automatem). Naraz tylko jeden. */
+export const analyzingNow = (): boolean => inflight.size > 0;
+export const isAnalyzing = (id: string): boolean => inflight.has(id);
+/** Ekran wiadomości odświeża przyciski, gdy analiza startuje lub kończy się (także automatyczna). */
+const runListeners = new Set<() => void>();
+export function onRunChange(f: () => void): () => void { runListeners.add(f); return () => runListeners.delete(f); }
+const emitRun = () => runListeners.forEach((f) => { try { f(); } catch { /* widok zamknięty */ } });
+/** Ekran nie gaśnie w trakcie analizy (Android usypia aplikację w tle i zrywa połączenie). */
+async function keepAwake(): Promise<() => void> {
+  try {
+    const wl = await (navigator as Navigator & { wakeLock?: { request(t: 'screen'): Promise<{ release(): Promise<void> }> } }).wakeLock?.request('screen');
+    return () => { wl?.release().catch(() => undefined); };
+  } catch { return () => undefined; }
 }
 
 const PHONE_PROMPT = (ch: string, mapa = '', odczyty = '') => `Obejrzyj CAŁY film (obraz i dźwięk) twórcy ${ch}. Zwróć WYŁĄCZNIE JSON, teksty po polsku:
@@ -239,13 +300,30 @@ async function models(key: string): Promise<string[]> {
   return ['gemini-3.5-flash', 'gemini-3.5-flash-lite'];
 }
 
-export async function analyzeOnPhone(v: Video, key = geminiKey()): Promise<Episode> {
-  let last: unknown;
-  for (const m of await models(key)) {
-    // 503 „duże obciążenie” i 500 też zdarzają się tylko jednemu modelowi, więc próbujemy następnego
-    try { return await analyzeWith(v, key, m); } catch (e) { last = e; if (!/HTTP (400|403|404|429|500|503)/.test(String(e))) break; }
-  }
-  throw last instanceof Error ? last : new Error('Gemini niedostępny');
+export function analyzeOnPhone(v: Video, key = geminiKey()): Promise<Episode> {
+  // Ten sam odcinek analizowany drugi raz (automat + przycisk albo podwójne kliknięcie) zużyłby limit dwa razy.
+  const cur = inflight.get(v.id);
+  if (cur) return cur;
+  const p = (async () => {
+    ls.set(RUN_KEY, { id: v.id, at: Date.now() });
+    const release = await keepAwake();
+    try {
+      let last: unknown;
+      for (const m of await models(key)) {
+        // 503 „duże obciążenie” i 500 też zdarzają się tylko jednemu modelowi, więc próbujemy następnego
+        try { return await analyzeWith(v, key, m); } catch (e) { last = e; if (!/HTTP (400|403|404|429|500|503)/.test(String(e))) break; }
+      }
+      throw last instanceof Error ? last : new Error('Gemini niedostępny');
+    } finally {
+      release();
+      inflight.delete(v.id);
+      try { localStorage.removeItem(RUN_KEY); } catch { /* brak dostępu */ }
+    }
+  })();
+  inflight.set(v.id, p);
+  emitRun();
+  p.then(emitRun, emitRun);
+  return p;
 }
 
 async function analyzeWith(v: Video, key: string, model: string): Promise<Episode> {
@@ -257,11 +335,15 @@ async function analyzeWith(v: Video, key: string, model: string): Promise<Episod
       body: JSON.stringify({ contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${v.id}` } }, { text: PHONE_PROMPT(v.ch, await appMapText(), appSnapshotText()) }] }],
         generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }),
     });
-    if (!r.ok) throw new Error(`Gemini: HTTP ${r.status}`);
+    if (!r.ok) {
+      // Treść błędu mówi, który limit się skończył (na minutę czy na dobę); bez niej każde 429 wyglądało jak koniec dnia.
+      const why = (await r.text().catch(() => '')).match(/PerMinute|PerDay|RESOURCE_EXHAUSTED|UNAVAILABLE/g)?.join(' ') ?? '';
+      throw new Error(`Gemini: HTTP ${r.status} ${why}`.trim());
+    }
     const j = (await r.json()) as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> };
     const text = j.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
     const e = toEpisode(v, JSON.parse(text) as Record<string, unknown>);
-    saveAnalysis(e);
+    if (!saveAnalysis(e)) console.warn('Analiza gotowa, ale pamięć telefonu jest pełna: widoczna do zamknięcia aplikacji.');
     return e;
   } finally { clearTimeout(timer); }
 }
@@ -297,7 +379,7 @@ export function phoneBudget(videos: Video[] = []): { used: number; max: number; 
 /** Analizuje najnowszy nieprzeanalizowany odcinek (jeden na raz, limit dzienny, błędy ponawiane po 3 h). */
 export async function analyzeNext(videos: Video[], skip: Set<string>): Promise<Episode | null> {
   const key = geminiKey();
-  if (!key) return null;
+  if (!key || analyzingNow()) return null;
   const tries = ls.get<Record<string, number>>(TRY_KEY, {});
   const today = Object.values(tries).filter((t) => t >= nextQuotaReset() - 86_400_000).length;
   const cap = learnedCap();
@@ -312,7 +394,7 @@ export async function analyzeNext(videos: Video[], skip: Set<string>): Promise<E
     const e = await analyzeOnPhone(v, key);
     return e;
   } catch (err) {
-    if (/HTTP 429/.test(String(err))) { delete tries[v.id]; ls.set(TRY_KEY, tries); onQuotaHit(today + 1); }
+    if (/HTTP 429/.test(String(err))) { delete tries[v.id]; ls.set(TRY_KEY, tries); if (!/PerMinute/.test(String(err)) || /PerDay/.test(String(err))) onQuotaHit(today + 1); }
     throw err;
   }
 }
@@ -327,6 +409,7 @@ export async function analyzeManual(v: Video): Promise<Episode> {
   const cap = learnedCap();
   const tries = ls.get<Record<string, number>>(TRY_KEY, {});
   const today = Object.values(tries).filter((t) => t >= nextQuotaReset() - 86_400_000).length;
+  if (analyzingNow() && !inflight.has(v.id)) throw new Error('Telefon analizuje już inny odcinek. Poczekaj, aż skończy (analizujemy jeden naraz).');
   if (Date.now() < cap.pauseUntil) throw new Error(`Google chwilowo ogranicza Twój darmowy limit. Spróbuj po ${new Date(cap.pauseUntil).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}.`);
   tries[v.id] = Date.now();
   ls.set(TRY_KEY, tries);
@@ -334,6 +417,7 @@ export async function analyzeManual(v: Video): Promise<Episode> {
     return await analyzeOnPhone(v, key);
   } catch (err) {
     const m = String(err);
+    if (/HTTP 429/.test(m) && /PerMinute/.test(m) && !/PerDay/.test(m)) { delete tries[v.id]; ls.set(TRY_KEY, tries); throw new Error('Google ogranicza liczbę analiz na minutę (długi film zużywa dużo). Poczekaj 1–2 minuty i kliknij ponownie.'); }
     if (/HTTP 429/.test(m)) { delete tries[v.id]; ls.set(TRY_KEY, tries); onQuotaHit(today + 1); throw new Error('Wyczerpany dzienny limit Gemini. Spróbuj jutro.'); }
     if (/HTTP 40[03]/.test(m)) throw new Error('Google nie przyjął klucza albo tego filmu (np. prywatny, „Members first” lub transmisja na żywo).');
     if (/abort/i.test(m)) throw new Error('Analiza trwała za długo (ponad 5 min). Spróbuj ponownie.');

@@ -20,7 +20,7 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
-    version: '1.29.10',
+    version: '1.29.11',
     changes: ['new'],
     date: '19.12.2026',
     title: 'Agregat rynku jako jedna biała linia na Pulpicie',
@@ -31,6 +31,19 @@ export const CHANGELOG: Release[] = [
       'Kafelek „Agregat rynku” w metrykach zniknął, bo linia mówi to samo. Szczegóły filarów są schowane pod „Z czego się składa ta linia”.',
       'Wykres Głównego aktywa jest wyższy, więc widać więcej między górą a dołem.',
       'Wachlarz kwantylowy Cowena pojawia się na tym wykresie tylko wtedy, gdy oglądasz BTC/USD na świecach w skali LOG. W innych układach wykres zostaje czysty.',
+    ],
+  },
+  {
+    version: '1.28.11',
+    changes: ['fix'],
+    date: '19.12.2026',
+    title: 'Wiadomości: analiza odcinka już nie przepada',
+    items: [
+      'Gotowa analiza zawsze trafia na listę. Wcześniej, gdy pamięć telefonu była pełna, wynik nie zapisywał się po cichu: po kilku minutach wracał przycisk „Analizuj”, a dzienny limit był zużyty.',
+      'Telefon analizuje jeden odcinek naraz. Pozostałe przyciski czekają z napisem „Czeka na poprzedni”, a ten sam film nie jest wysyłany do Google dwa razy.',
+      'W trakcie analizy ekran nie gaśnie. Gdy analizę przerwie zamknięcie aplikacji, karta mówi o tym wprost.',
+      'Limit Google na minutę (długie filmy) nie blokuje już analiz do rana: aplikacja prosi o 1–2 minuty przerwy.',
+      'Gdy brakuje miejsca, najstarsze analizy innych twórców zostają jako krótki wpis „Przeanalizowane i wprowadzone” (tytuł i teza), po dwie naraz. Analizy Benjamina Cowena aplikacja skraca na samym końcu i zawsze zostawia zapas miejsca na następną analizę.',
     ],
   },
   {
