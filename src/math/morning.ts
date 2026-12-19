@@ -3,6 +3,7 @@
  * Czysta funkcja bez DOM: dostaje gotowe liczby z aplikacji i składa z nich tekst (PL albo EN).
  * Liczby zapisane słownie-przyjaźnie (np. „dolarów”, „procent”), żeby syntezator mowy czytał je naturalnie.
  */
+import { zoneName } from './riskZones';
 
 export interface MorningInput {
   now: number;
@@ -34,10 +35,7 @@ const signed = (v: number, d: number, lang: MorningLang): string =>
   (v >= 0 ? (lang === 'pl' ? 'plus ' : 'up ') : lang === 'pl' ? 'minus ' : 'down ') + num(Math.abs(v), d, lang);
 
 export function riskZone(r: number, lang: MorningLang = 'pl'): string {
-  const pl = ['głęboka akumulacja', 'akumulacja', 'neutralnie', 'podwyższone', 'wysokie'];
-  const en = ['deep accumulation', 'accumulation', 'neutral', 'elevated', 'high'];
-  const i = r < 0.2 ? 0 : r < 0.4 ? 1 : r < 0.6 ? 2 : r < 0.8 ? 3 : 4;
-  return (lang === 'pl' ? pl : en)[i];
+  return zoneName(r, lang);
 }
 
 export function fngWord(v: number, lang: MorningLang = 'pl'): string {

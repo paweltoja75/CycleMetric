@@ -1,4 +1,5 @@
 import { loadPair } from '../../core/pairData';
+import { zoneColor } from '../../math/riskZones';
 /** Ryzyko → Altcoiny: indeks sezonu altów i panel ryzyka wielu monet (Binance + CoinGecko, bez klucza). */
 import { cachedAlt, loadAlt, type AltCache, type AltCoin } from '../../core/altData';
 import { getData } from '../../core/store';
@@ -6,7 +7,7 @@ import { altSeasonLabel, bleeds } from '../../math/altseason';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { DAY, dateStr, esc, fx, live, sgn } from '../ui';
 
-const rc = (r: number | null): string => (r == null ? 'var(--t3)' : r < 0.3 ? 'var(--ok)' : r < 0.6 ? 'var(--wa)' : 'var(--er)');
+const rc = (r: number | null): string => (r == null ? 'var(--t3)' : zoneColor(r));
 const price = (p: number): string => (p >= 100 ? Math.round(p).toLocaleString('pl-PL') : p >= 1 ? fx(p, 2) : p.toPrecision(3).replace('.', ','));
 
 /**
@@ -82,7 +83,7 @@ export function mountAltRisk(el: HTMLElement): void {
     if (sort === 'v90') coins.sort((a, b) => (b.v90 ?? -1e9) - (a.v90 ?? -1e9));
     const list = all ? coins : coins.slice(0, 15);
     const btcR = getData().risk;
-    const low = d.coins.filter((c) => c.risk != null && c.risk < 0.3).length;
+    const low = d.coins.filter((c) => c.risk != null && c.risk < 0.4).length;
     const bleed = d.coins.filter((c) => bleeds(c.v90, c.v365)).length;
     const rowHtml = (c: AltCoin): string => {
       const b = bleeds(c.v90, c.v365);

@@ -8,6 +8,7 @@ import {
   type MarketSnapshot,
 } from './core/dataClient';
 import { buildLiveModel, type LiveModel } from './core/liveModel';
+import { zoneCls, zoneLabel } from './math/riskZones';
 import { syncWidgets } from './features/widgets/widgetSync';
 import { onChainRiskUpdate, onPriceUpdate, onRiskUpdate } from './features/notify/notifyView';
 import { chainRiskNow } from './core/chainRisk';
@@ -126,6 +127,7 @@ async function boot(): Promise<void> {
 
   (window as unknown as { __CM_VER__?: string }).__CM_VER__ = APP_VERSION;
   window.__CM_LAYOUT__ = { LAYOUT, resolve: resolveNav };
+  (window as unknown as { __CM_ZONE__?: unknown }).__CM_ZONE__ = { label: zoneLabel, cls: zoneCls };
   await import('./ui/shell.js');
   { const lp = document.getElementById('langPick'); if (lp) mountLangPicker(lp); }
   void initI18n();

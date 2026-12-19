@@ -9,7 +9,7 @@ export interface PriceContext {
   sma20w: number;
   ema21w: number;
   sma200w: number;
-  /** ryzyko Power Law 0..1 */
+  /** ryzyko 0..1 z wybranego modelu (Cowen, Power Law albo średnia) */
   risk: number;
   /** zmiana ceny w 4 tygodnie, % */
   chg4w: number;
@@ -50,7 +50,7 @@ export function priceReadings(c: PriceContext): IndicatorReading[] {
   }
   out.push({
     id: 'px-risk',
-    name: 'Ryzyko Power Law',
+    name: 'Ryzyko ceny (model)',
     bias: c.risk < 0.35 ? 'bullish' : c.risk > 0.65 ? 'bearish' : 'neutral',
     strength: clamp(Math.abs(c.risk - 0.5) * 200),
     reliability: 0.8,

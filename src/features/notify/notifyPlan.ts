@@ -4,6 +4,7 @@
  * Zmiana strefy ryzyka: sprawdzana przy każdym odświeżeniu danych w aplikacji.
  */
 import type { EventKind } from '../../data/macroSchedule';
+import { ZONES_PL, zoneOf } from '../../math/riskZones';
 
 export interface NotifySettings {
   macro: boolean;
@@ -81,8 +82,8 @@ export function planDca(s: NotifySettings, base: number, mult: string): PlannedN
 }
 
 /** Strefy ryzyka jak w aplikacji: 0–0,2 / 0,2–0,4 / 0,4–0,6 / 0,6–0,8 / 0,8–1. */
-export const ZONES = ['głęboka akumulacja', 'akumulacja', 'neutralnie', 'podwyższone', 'wysokie'];
-export const zoneOf = (r: number): number => Math.max(0, Math.min(4, Math.floor(r / 0.2)));
+export const ZONES: readonly string[] = ZONES_PL;
+export { zoneOf };
 
 /**
  * Czy wysłać powiadomienie o zmianie strefy. Bufor 0,02 chroni przed skakaniem na granicy.

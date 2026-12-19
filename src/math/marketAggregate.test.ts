@@ -60,3 +60,18 @@ describe('agregat rynku', () => {
     expect(sampleOn([[2 * DAY, 7]], grid, DAY).map((p) => p[1])).toEqual([7, 7]);
   });
 });
+
+import { pillarAgreement, pillarShort, PILLARS as P2 } from './marketAggregate';
+describe('zgodność filarów', () => {
+  it('rozjazd, gdy najwyższy i najniższy filar dzieli co najmniej 0,4', () => {
+    const a = pillarAgreement({ price: 0.1, chain: 0.15, liq: 0.8 });
+    expect(a?.split).toBe(true);
+    expect(a?.cold.id).toBe('price');
+    expect(a?.hot.id).toBe('liq');
+    expect(pillarAgreement({ price: 0.3, chain: 0.4, liq: 0.5 })?.split).toBe(false);
+    expect(pillarAgreement({ price: 0.3 })).toBeNull();
+  });
+  it('krótka nazwa bez nawiasu', () => {
+    expect(pillarShort(P2.find((p) => p.id === 'liq')!)).toBe('Płynność');
+  });
+});

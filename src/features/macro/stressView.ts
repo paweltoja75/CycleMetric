@@ -1,6 +1,6 @@
 import { getData } from '../../core/store';
 import { stressRows } from '../../math/macroStress';
-import { dateStr, esc, fx, live } from '../ui';
+import { dateStr, esc, fredWait, fx, live } from '../ui';
 import { riskColor } from '../risk/riskChartView';
 
 /** Panel stresu finansowego i ryzyka recesji: 10 serii FRED, każda z oceną 0–1 względem własnej historii. */
@@ -16,7 +16,7 @@ export function mountStress(el: HTMLElement): void {
     const bar = el.querySelector<HTMLElement>('[data-st-bar]')!;
     bar.style.width = `${(total ?? 0) * 100}%`;
     bar.style.background = riskColor(total ?? 0);
-    el.querySelector<HTMLElement>('[data-st-list]')!.innerHTML = rows.map((r) => `<div style="padding:6px 0;border-top:1px solid var(--d)"><div class="row"><span>${esc(r.d.name)}</span><span><b>${r.value == null ? '—' : fx(r.value, r.d.dec) + (r.d.unit ? ' ' + r.d.unit : '')}</b></span></div>
+    el.querySelector<HTMLElement>('[data-st-list]')!.innerHTML = rows.every((r) => r.value == null) ? fredWait('stres, spready, recesja') : rows.map((r) => `<div style="padding:6px 0;border-top:1px solid var(--d)"><div class="row"><span>${esc(r.d.name)}</span><span><b>${r.value == null ? '—' : fx(r.value, r.d.dec) + (r.d.unit ? ' ' + r.d.unit : '')}</b></span></div>
       <div style="height:6px;background:var(--d);border-radius:3px;margin:4px 0"><div style="height:6px;width:${(r.score ?? 0) * 100}%;background:${riskColor(r.score ?? 0)};border-radius:3px"></div></div>
       <div class="sm">${esc(r.d.note)}${r.at ? ' · ' + dateStr(r.at) : ''}${r.score == null ? ' · brak danych' : ' · ocena ' + fx(r.score, 2)}</div></div>`).join('');
   };

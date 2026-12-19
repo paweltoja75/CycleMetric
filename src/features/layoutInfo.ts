@@ -74,7 +74,7 @@ export const INFO: Record<string, [nazwa: string, coPokazuje: string]> = {
   workspace: ['Pulpit (Workspace)', 'Które karty widać na Starcie.'],
   datacard: ['Centrum danych', 'Status każdego źródła danych i klucze.'],
   changelog: ['Co nowego', 'Lista zmian w wersjach.'],
-  helpcard: ['Pomoc', 'Samouczek, pomoc i wersja aplikacji.'],
+  helpcard: ['Pomoc', 'Pomoc, lista zmian i wersja aplikacji.'],
 };
 
 

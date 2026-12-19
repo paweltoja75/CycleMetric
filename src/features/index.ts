@@ -9,7 +9,7 @@ import { mountCorrelation } from './macro/correlationView';
 import { mountCycles } from './cycles/cycleView';
 import { mountWhere } from './cycles/whereView';
 import { mountWaves, phaseText } from './cycles/wavesView';
-import { mountToday, mountNextEvent } from './start/todayView';
+import { mountNextEvent } from './start/todayView';
 import { mountReplay } from './start/replayView';
 import { mountReplayGame } from './start/replayGame';
 import { mountBot } from './bot/botView';
@@ -64,6 +64,7 @@ import { initMorningOpen, mountMorning } from './start/morningView';
 import { mountDvol, mountExpiries } from './risk/optionsView';
 import { mountAltRisk, mountAltSeason } from './risk/altView';
 import { mountAggregate } from './start/aggregateView';
+import { mountAggTile } from './start/aggTileView';
 
 (window as unknown as { __CM_WAVEPH__: typeof phaseText }).__CM_WAVEPH__ = phaseText;
 
@@ -74,7 +75,6 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   cycles: mountCycles,
   where: mountWhere,
   waves: mountWaves,
-  today: mountToday,
   'next-event': mountNextEvent,
   replay: mountReplay,
   replaygame: mountReplayGame,
@@ -138,6 +138,7 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   altseason: mountAltSeason,
   altrisk: mountAltRisk,
   aggregate: mountAggregate,
+  aggtile: mountAggTile,
 };
 
 export function mountFeatures(root: ParentNode = document): void {
