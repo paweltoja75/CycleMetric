@@ -15,15 +15,16 @@
   "5-kLRt4sy80",
   "kv-m8EFYvi8"
  ],
- "bledy": {},
+ "bledy": {
+  "aILbj3WupEo": "2026-12-19: list indices must be integers or slices, not str"
+ },
  "proby": {
   "oGzMA9J2Qr0": 1797504059.4322722,
   "kPUa6jnTyts": 1797558335.973075,
-  "kv-m8EFYvi8": 1797638090.185123
+  "kv-m8EFYvi8": 1797638090.185123,
+  "aILbj3WupEo": 1797696437.3898017
  },
  "dzis": [
-  1797606977.0433424,
-  1797607554.4732246,
   1797623899.4749415,
   1797637420.876203,
   1797656603.2030642
