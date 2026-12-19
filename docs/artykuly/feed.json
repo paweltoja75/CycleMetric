@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-19T10:44:43Z",
+"updated": "2026-12-19T14:11:02Z",
 "articles": [
 {
 "id": "a-news-2026-12-19",
@@ -408,7 +408,7 @@
 {
 "id": "a-94c5c7b07465",
 "kind": "art",
-"title": "Crypto Macro Risk Memo The Q4 Correction (November 2026) The fourth-quarter weakness the memos anticipated has reached both Bitcoin and US equities. From their October 6 closing highs to November 20, the Nasdaq-100 fell 19.8 percent and the S&P 500 11.6 percent, and on November 21 Bitcoin traded at $55,501, nearly 4 percent below its July low. By November 27 the S&P 500 had rebounded 5.6 percent in a week to 7,297.49, up 6.6 percent on the year, while Bitcoin at $59,935.67 was down 31.7 percent. The memo's base case is a late-cycle correction within an ongoing expansion, with a US equity low in Q4 2026 or early Q1 2027 followed by a strong rebound. Credit and hiring are the test: broad high-yield spreads were 377 basis points on November 25 against 1,417 for CCC-rated and lower borrowers, October unemployment was 4.1 percent and the four-week average of initial claims was 196,000. Rising layoffs alongside wider broad credit spreads would change the call. For Bitcoin, the memo watches realized price, about $53,200 on November 23, and whether weekly closes stabilize as more holders sell at a loss. Get report",
+"title": "The Q4 Correction (November 2026)",
 "date": "2026-11-28",
 "pub": "2026-11-28T12:00:00Z",
 "ch": "Benjamin Cowen: raporty",
@@ -485,14 +485,26 @@
 {
 "jesli": "Rozszerzenie spreadów wysokiego ryzyka i wzrost liczby wniosków o zasiłek bezrobociowy",
 "to": "Przejście do recesji i dalszy spadek rynku akcji oraz Bitcoina",
-"kierunek": "",
-"mierniki": []
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "spread_hy",
+"op": ">",
+"prog": 4.5
+}
+]
 },
 {
 "jesli": "Bitcoin przebije realizowaną cenę 53,200 USD",
 "to": "Potencjalny dalszy spadek Bitcoina i zwiększenie sprzedaży wśród inwestorów",
-"kierunek": "",
-"mierniki": []
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 53200.0
+}
+]
 }
 ],
 "zgodnosc": "",
@@ -519,7 +531,7 @@
 {
 "id": "a-a767d57791aa",
 "kind": "art",
-"title": "Crypto Macro Risk Memo The Triple Squeeze (September 2026) Oil is climbing, the Fed has resumed hiking and the dollar is firming, and together they have pushed the 10-year Treasury yield to about 5.29 percent, its highest level since 2007, and the 30-year to about 5.64 percent, its highest since 2002. The memo argues the sequencing matters more than the direction of any one market: in the recent rate-shock episodes examined, gold tended to bottom first and the long end to top next, with growth or financial stress sometimes emerging around or after the yield top. With the Fed still hiking, the dollar near 101.35 and the S&P 500 near its highs while small caps roll over, 2026 rhymes more with late 2018 than with 2022. The base case is that any correction in that window would be a growth scare inside an intact cycle. Bitcoin has already beaten the August expectations, breaking above its May high to about $83,000, which shifts the burden of proof to the bears and makes it the main piece of evidence against the 2018 analogue. Get report",
+"title": "The Triple Squeeze (September 2026)",
 "date": "2026-09-30",
 "pub": "2026-09-30T12:00:00Z",
 "ch": "Benjamin Cowen: raporty",
@@ -588,8 +600,14 @@
 {
 "jesli": "rentowność 10‑year przekroczy 5.3% i dolar utrzyma się powyżej 101",
 "to": "możliwy wzrost presji inflacyjnej i ryzyko korekty akcji, przy jednoczesnym wsparciu dla BTC jako alternatywy",
-"kierunek": "",
-"mierniki": []
+"kierunek": "neutralny",
+"mierniki": [
+{
+"m": "rent_10y",
+"op": ">",
+"prog": 5.3
+}
+]
 },
 {
 "jesli": "złoto osiągnie nowy lokalny dno poniżej $4,000",

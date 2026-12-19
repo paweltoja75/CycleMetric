@@ -2046,3 +2046,9 @@ Automaty zapisują z filmów i artykułów scenariusze „jeśli → to” z mie
 Brak scenariuszy z mierzalnymi warunkami albo czekam na dane makro i on-chain.|No scenarios with measurable conditions yet, or waiting for macro and on-chain data.
 # z 90 dni|# from 90 days
 Bycze #% · niedźwiedzie #% (udział w bliskości warunków).|Bullish #% · bearish #% (share of closeness to conditions).
+Brak nowych artykułów|No new articles
+Nowe artykuły: #|New articles: #
+Artykuły: przycisk Odśwież i raporty Cowena|Articles: Refresh button and Cowen reports
+W Wiadomości → Artykuły jest przycisk Odśwież z godziną sprawdzenia: od razu widać, czy przyszły nowe notatki.|Messages → Articles has a Refresh button with the check time: you see right away whether new notes arrived.
+Automat czyta darmowe raporty Benjamina Cowena (z PDF) i porównuje każdy tekst z bieżącymi danymi aplikacji.|The bot reads Benjamin Cowen's free reports (from PDF) and compares each text with the app's current data.
+Poprawka: raporty Cowena mają krótkie tytuły zamiast całego opisu.|Fix: Cowen reports have short titles instead of the whole description.

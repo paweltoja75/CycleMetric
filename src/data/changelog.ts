@@ -20,7 +20,7 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
-    version: '1.31.11',
+    version: '1.32.12',
     changes: ['new'],
     date: '19.12.2026',
     title: 'Tezy i scenariusze ekspertów w Notatkach',
@@ -30,6 +30,17 @@ export const CHANGELOG: Release[] = [
       '„Śledź tezę” zapisuje tezę eksperta w Moich notatkach z terminem oceny (3, 6 albo 12 mies. według horyzontu). Po ocenie widać skuteczność każdego eksperta.',
       'Notatki → Scenariusze: nowa karta „Scenariusze ekspertów”. Automaty zapisują z filmów i artykułów scenariusze „jeśli → to” z warunkami (np. inflacja CPI powyżej 3,5%, cena pod 40 tys.), a aplikacja liczy na naszych danych, jak blisko jest ich spełnienie i czy się zbliżają.',
       'Na górze karty kierunek rynku: czy dane są bliżej scenariuszy byczych, czy niedźwiedzich. Ten sam wniosek trafia do Memo dnia.',
+    ],
+  },
+  {
+    version: '1.31.12',
+    changes: ['new', 'fix'],
+    date: '19.12.2026',
+    title: 'Artykuły: przycisk Odśwież i raporty Cowena',
+    items: [
+      'W Wiadomości → Artykuły jest przycisk Odśwież z godziną sprawdzenia: od razu widać, czy przyszły nowe notatki.',
+      'Automat czyta darmowe raporty Benjamina Cowena (z PDF) i porównuje każdy tekst z bieżącymi danymi aplikacji.',
+      'Poprawka: raporty Cowena mają krótkie tytuły zamiast całego opisu.',
     ],
   },
   {

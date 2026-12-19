@@ -27,7 +27,7 @@ export async function loadArticles(force = false): Promise<ArtCache> {
   const c = cachedArticles();
   if (c && !force && Date.now() - c.at < TTL) return c;
   try {
-    const items = parseArticles(await fetchWithTimeout(ART_URL + '?t=' + Math.floor(Date.now() / TTL), 12000).then((x) => x.json()));
+    const items = parseArticles(await fetchWithTimeout(ART_URL + '?t=' + (force ? Date.now() : Math.floor(Date.now() / TTL)), 12000).then((x) => x.json()));
     const out = { at: Date.now(), items };
     try { localStorage.setItem(KEY, JSON.stringify(out)); } catch { /* pełna pamięć */ }
     return out;

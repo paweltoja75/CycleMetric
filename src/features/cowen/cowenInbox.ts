@@ -56,7 +56,8 @@ function sourcesHtml(): string {
 
 function articlesHtml(arts: Episode[]): string {
   const intro = '<p class="sm">Automat co 3 godziny czyta artykuły analityków i raz na dobę robi przegląd newsów z serwisów, które publikują na X. Sugestie trafiają do zakładki Sugestie.</p>';
-  return intro + sourcesHtml() + (arts.length ? arts.map(articleCard).join('') : '<p class="sm">Pierwsze notatki pojawią się po najbliższym przebiegu automatu.</p>');
+  const bar = `<div class="row" style="margin-bottom:8px"><span class="sm">${artRefresh ? `Sprawdzone ${new Date(artRefresh).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}` : ''}</span><button class="cw-b" id="artRefresh" aria-label="Sprawdź nowe artykuły">⟳ Odśwież</button></div>`;
+  return bar + intro + sourcesHtml() + (arts.length ? arts.map(articleCard).join('') : '<p class="sm">Pierwsze notatki pojawią się po najbliższym przebiegu automatu.</p>');
 }
 
 export function episodeCard(e: Episode): string {
@@ -89,6 +90,7 @@ ${e.note ? `<p class="sm"><a href="${esc(e.note)}" target="_blank" rel="noopener
 const busyIds = new Set<string>();
 const errs = new Map<string, string>();
 let lastRefresh = 0;
+let artRefresh = 0;
 
 /** Filtry list: odcinki (wszystkie / przeanalizowane / do analizy) i sugestie (wszystkie / zaakceptowane / niezaakceptowane). Wybór zostaje w telefonie. */
 type EpF = 'all' | 'done' | 'todo';
@@ -241,6 +243,18 @@ function open(): void {
       decide(b.dataset.k!, (b.dataset.dec || null) as 'ok' | 'no' | null);
       setTimeout(() => show(eps, 'sug'), 50); // link „Akceptuj” zdąży otworzyć GitHuba
     }));
+    const ar = $('artRefresh');
+    if (ar) ar.onclick = () => {
+      ar.textContent = '⟳ Sprawdzam…';
+      const before = new Set(arts.map((e) => e.id));
+      Promise.all([loadArticles(true), loadSources().catch(() => cachedSources())]).then(([a]) => {
+        artRefresh = Date.now();
+        arts = a.items; markSeen(arts);
+        const n = arts.filter((e) => !before.has(e.id)).length;
+        if (live()) show(cachedCowen()?.episodes ?? eps, 'art');
+        window.__CM_TOAST__?.(n ? `Nowe artykuły: ${n}` : 'Brak nowych artykułów');
+      }).catch(() => { ar.textContent = '⟳ Odśwież'; window.__CM_TOAST__?.('Brak połączenia z internetem'); });
+    };
     const rf = $('cwRefresh');
     if (rf) rf.onclick = () => {
       rf.textContent = '⟳ Sprawdzam…';

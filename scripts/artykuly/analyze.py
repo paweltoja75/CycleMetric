@@ -240,7 +240,7 @@ def parse_listing(raw, src):
         # data najbliższa linkowi (w obrębie jego karty), a nie pierwsza z sąsiedniej karty
         dates = [(abs(d.start() - (m.start() + m.end()) // 2), d.group(0)) for d in DATE_RE.finditer(page, max(0, m.start() - 600), m.end() + 600)]
         near = min(dates)[1] if dates else ""
-        if len(title) < 8 or re.fullmatch(r"(?i)(get|download|read)( the)? report|read more|more", title):
+        if len(title) < 8 or len(title) > 120 or re.fullmatch(r"(?i)(get|download|read)( the)? report|read more|more", title):
             title = ""
         out.append({"title": title, "url": url, "pub": date_in(near), "guid": url, "text": "", "zaleglosc": True})
     for i, x in enumerate(out):
