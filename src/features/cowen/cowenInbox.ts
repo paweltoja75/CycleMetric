@@ -6,7 +6,7 @@ import { cachedCowen, decide, decisions, issueUrl, loadCowen, markSeen, suggKey,
 import { esc } from '../ui';
 import { COWEN_ID, MAX_CREATORS, MAX_PER_DAY, phoneBudget, creatorMode, creators, geminiKey, unlockAuthor, resolveChannel, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
 import { analyzeNow, analyzePending, AUTO_EDIT_URL, autoChannelIssue, isAuto } from '../../core/cowenFeed';
-import { cachedArticles, loadArticles } from '../../core/articleFeed';
+import { cachedArticles, cachedSources, loadArticles, loadSources, sourceIssue, SRC_EDIT_URL } from '../../core/articleFeed';
 
 const ICON = '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
 const MOOD: Record<string, string> = { byczy: '🟢 byczy', niedzwiedzi: '🔴 niedźwiedzi', neutralny: '⚪ neutralny', mieszany: '🟡 mieszany' };
@@ -40,9 +40,20 @@ ${sec ? `<details><summary>Co to znaczy dla CycleMetric</summary><ul class="cw-u
 </article>`;
 }
 
+/** Lista źródeł automatu; w trybie twórcy można dodać stronę/RSS albo usunąć źródło (zgłoszenie na GitHubie). */
+function sourcesHtml(): string {
+  const src = cachedSources(), gh = creatorMode();
+  const row = (s: { name: string; typ: string }) => `<li class="row" style="min-height:44px"><span>${esc(s.name)} <span class="sm">· ${s.typ === 'news' ? 'newsy' : 'analizy'}</span></span>${gh ? `<a class="cw-b" href="${esc(sourceIssue('-', s.name))}" target="_blank" rel="noopener">Usuń</a>` : ''}</li>`;
+  const add = gh ? `<div class="cw-act"><input class="fld" id="srcUrl" placeholder="Link do bloga, newslettera albo RSS" style="flex:1;min-height:44px" aria-label="Link do źródła"></div>
+<div class="cw-act"><select class="fld" id="srcTyp" style="min-height:44px" aria-label="Rodzaj źródła"><option value="analiza">Analizy: każdy tekst osobno</option><option value="news">Newsy: do przeglądu dnia</option></select><a class="cw-b ok" id="srcGo" href="#" target="_blank" rel="noopener">Do automatu</a></div>
+<p class="sm">„Do automatu” otwiera gotowe zgłoszenie na GitHubie. Kliknij tam „Create”: automat sam znajdzie RSS strony, doda ją i zamknie zgłoszenie. <a href="${SRC_EDIT_URL}" target="_blank" rel="noopener">Edytuj listę na GitHubie →</a></p>`
+    : '<p class="sm">Źródła dodaje autor aplikacji (tryb twórcy w zakładce Obserwowani).</p>';
+  return `<details><summary>Źródła automatu <span class="sm">(${src.length})</span></summary><ul class="cw-ul" style="list-style:none;padding:0">${src.map(row).join('') || '<li class="sm">Lista się wczytuje.</li>'}</ul>${add}</details>`;
+}
+
 function articlesHtml(arts: Episode[]): string {
-  const intro = '<p class="sm">Automat co 3 godziny czyta artykuły analityków (Lyn Alden, Glassnode, Checkonchain, Ecoinometrics, Fed) i raz na dobę robi przegląd newsów z serwisów, które publikują na X. Sugestie trafiają do zakładki Sugestie.</p>';
-  return intro + (arts.length ? arts.map(articleCard).join('') : '<p class="sm">Pierwsze notatki pojawią się po najbliższym przebiegu automatu.</p>');
+  const intro = '<p class="sm">Automat co 3 godziny czyta artykuły analityków i raz na dobę robi przegląd newsów z serwisów, które publikują na X. Sugestie trafiają do zakładki Sugestie.</p>';
+  return intro + sourcesHtml() + (arts.length ? arts.map(articleCard).join('') : '<p class="sm">Pierwsze notatki pojawią się po najbliższym przebiegu automatu.</p>');
 }
 
 export function episodeCard(e: Episode): string {
@@ -198,6 +209,7 @@ export function keyPopup(channel: string, after: () => void): void {
 }
 
 let curTab: Tab = 'odc';
+let srcTried = false;
 const live = (): boolean => !!document.getElementById('cwSeg') && !!document.getElementById('sheet2')?.classList.contains('on');
 function open(): void {
   const show = (eps: Episode[], tab: Tab = curTab) => {
@@ -205,6 +217,14 @@ function open(): void {
     window.__CM_SHEET2__?.('Wiadomości', render(eps, tab));
     const $ = (id: string) => document.getElementById(id);
     document.querySelectorAll<HTMLElement>('#cwSeg [data-cw]').forEach((b) => (b.onclick = () => show(eps, b.dataset.cw as Tab)));
+    const go = $('srcGo') as HTMLAnchorElement | null;
+    if (go) {
+      const url = $('srcUrl') as HTMLInputElement, typ = $('srcTyp') as HTMLSelectElement;
+      const upd = () => { const v = url.value.trim(); go.href = /^https?:\/\/\S+\.\S+/.test(v) ? sourceIssue('+', v, typ.value as 'analiza' | 'news') : '#'; };
+      url.oninput = upd; typ.onchange = upd;
+      go.onclick = (ev) => { if (go.getAttribute('href') === '#') { ev.preventDefault(); window.__CM_TOAST__?.('Wklej link zaczynający się od https://'); } };
+    }
+    if (tab === 'art' && !cachedSources().length && !srcTried) (srcTried = true, loadSources()).then(() => { if (live() && curTab === 'art') show(eps, 'art'); }).catch(() => { /* offline */ });
     document.querySelectorAll<HTMLElement>('#cwBody [data-ef]').forEach((b) => (b.onclick = () => { epF = b.dataset.ef as EpF; saveF(EPF, epF); show(eps, 'odc'); }));
     document.querySelectorAll<HTMLElement>('#cwBody [data-sf]').forEach((b) => (b.onclick = () => { sgF = b.dataset.sf as SgF; saveF(SGF, sgF); show(eps, 'sug'); }));
     document.querySelectorAll<HTMLElement>('#cwBody [data-dec]').forEach((b) => b.addEventListener('click', () => {
@@ -276,6 +296,7 @@ function open(): void {
   show(c?.episodes ?? []);
   if (c) { markSeen(c.episodes); setBadge(0); }
   markSeen(arts);
+  loadSources().catch(() => { /* offline */ });
   loadArticles().then((a) => {
     const fresh = a.items.some((x) => !arts.some((y) => y.id === x.id));
     arts = a.items; markSeen(arts);
