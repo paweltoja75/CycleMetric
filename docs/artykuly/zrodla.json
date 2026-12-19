@@ -1,6 +1,14 @@
 {
- "_opis": "Źródła automatu artykułów (scripts/artykuly/analyze.py). typ 'analiza' = każdy artykuł osobna notatka; 'news' = nagłówki z doby idą do jednego Przeglądu newsów. 'tylko' i 'pomin' to wyrażenia regularne na tytuł. 'x' = konto na X, którego treści to źródło zastępuje (X API jest płatne, ok. 0,005 USD za post).",
+ "_opis": "Źródła automatu artykułów (scripts/artykuly/analyze.py). typ 'analiza' = każdy artykuł osobna notatka; 'news' = nagłówki z doby idą do jednego Przeglądu newsów. 'tylko' i 'pomin' to wyrażenia regularne na tytuł. 'x' = konto na X, którego treści to źródło zastępuje (X API jest płatne, ok. 0,005 USD za post). Źródło bez RSS: 'strona' (lista) + 'linki' (wzorzec adresów wpisów); takie wpisy są nadrabiane od najnowszego, 2 na przebieg, z tekstem z PDF, gdy jest.",
  "zrodla": [
+  {
+   "name": "Benjamin Cowen: raporty",
+   "typ": "analiza",
+   "strona": "https://benjamincowen.com/reports",
+   "linki": "/reports/[a-z0-9-]+$",
+   "opis": "darmowe raporty (Free research memos) Benjamina Cowena: cykl BTC, ryzyko, makro; tekst ze strony i z PDF",
+   "x": "@intocryptoverse"
+  },
   {
    "name": "Lyn Alden",
    "typ": "analiza",
@@ -65,10 +73,10 @@
    "x": "@Cointelegraph"
   },
   {
-   "name": "Benjamin Cowen: articles",
+   "name": "Benjamin Cowen: artykuły",
    "typ": "analiza",
    "rss": "https://benjamincowen.com/feed.xml",
-   "opis": "dodane z aplikacji"
+   "opis": "artykuły edukacyjne Cowena: risk metric, regresja log, cykle, dominacja"
   }
  ]
 }

@@ -18,6 +18,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from urllib.parse import unquote, urljoin
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "docs" / "artykuly"
@@ -52,7 +53,9 @@ SCHEMA = """{
  "wskazniki": [{"nazwa":"...","definicja":"jak liczony, jeśli podano","odczyt_teraz":"wartość/strefa","interpretacja":"co z tego wynika wg autora","nowy":false}],
  "warunki_scenariusze": [{"jesli":"...","to":"..."}],
  "sekcje_aplikacji": [{"sekcja":"jedna z: Pulpit, Terminal/DCA, Chart Lab, Ryzyko, Nastroje, On-chain, Makro, Cykle, Kompas, Akademia, BRIEF, Surowce","co_wyjasnia":"co z tekstu wyjaśnia lub uzupełnia tę sekcję","sugestia":"konkretne usprawnienie tej sekcji",%s}],
- "pomysly_dla_cyclemetric": [{"pomysl":"...","dane_darmowe":"skąd wziąć dane za darmo albo 'brak'","priorytet":"wysoki|sredni|niski",%s}]
+ "pomysly_dla_cyclemetric": [{"pomysl":"...","dane_darmowe":"skąd wziąć dane za darmo albo 'brak'","priorytet":"wysoki|sredni|niski",%s}],
+ "zgodnosc_z_aplikacja": "1-2 zdania: czy tezy tekstu zgadzają się ze STANEM RYNKU WG CYCLEMETRIC, a jeśli nie, w czym się różnią",
+ "potrzebne_dane": [{"dane":"jakich danych z aplikacji brakowało, żeby lepiej ocenić ten tekst (np. risk metric, koszt bazowy STH, napływy ETF)","po_co":"co dzięki nim lepiej ocenisz","zrodlo_darmowe":"skąd aplikacja może je wziąć za darmo albo 'brak'"}]
 }""" % (PLACE, PLACE)
 
 RULES = """Zasady:
@@ -61,6 +64,8 @@ RULES = """Zasady:
   APLIKACJI, którą to wspiera lub dubluje, i proponuj rozbudowę, przełącznik, dodatkową serię albo scalenie
   (np. średnią) w tym samym miejscu. Nowej sekcji nie proponuj.
 - Tylko darmowe dane. Jeśli czegoś nie da się zdobyć za darmo, napisz to w "dane_darmowe" ('brak').
+- Porównaj tekst ze STANEM RYNKU WG CYCLEMETRIC (poniżej). "potrzebne_dane": najwyżej 2, tylko dane, których
+  naprawdę brakowało, i których nie ma w STANIE RYNKU.
 - Najwyżej 3 sugestie i 2 pomysły; lepiej mniej, ale konkretnie. Gdy tekst nie wnosi nic do aplikacji
   (reklama, wywiad bez danych, tekst nie o rynkach), zwróć puste "sekcje_aplikacji" i "pomysly_dla_cyclemetric".
 Zwróć WYŁĄCZNIE obiekt JSON zgodny ze schematem."""
@@ -70,6 +75,7 @@ Przeczytaj artykuł z: {src} ({opis}). Tytuł: {title}. Data: {date}.
 Schemat odpowiedzi:
 {schema}
 {rules}
+{rynek}
 {mapa}
 
 ARTYKUŁ:
@@ -83,6 +89,7 @@ kupujący, górnicy, on-chain), pomiń szum i powtórki. Do schematu dodaj pole
 Schemat odpowiedzi:
 {schema}
 {rules}
+{rynek}
 {mapa}
 
 NEWSY:
@@ -165,6 +172,75 @@ def parse_feed(xml_bytes, src):
     return out
 
 
+MONTHS = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec"
+DATE_RE = re.compile(r"\b(?:%s)[a-z]*\.? \d{1,2}, \d{4}\b" % MONTHS)
+
+
+def date_in(text):
+    m = DATE_RE.search(text or "")
+    if not m:
+        return ""
+    try:
+        return time.strftime("%Y-%m-%dT12:00:00Z", time.strptime(re.sub(r"^(\w{3})\w*\.?", r"\1", m.group(0)), "%b %d, %Y"))
+    except ValueError:
+        return ""
+
+
+def parse_listing(raw, src):
+    """Strona bez RSS (np. lista raportów): linki pasujące do wzorca "linki", z datą z otoczenia linku."""
+    page = raw.decode("utf-8", "ignore") if isinstance(raw, bytes) else raw
+    out, seen = [], set()
+    for m in re.finditer(r'(?is)<a\b[^>]*href\s*=\s*["\']([^"\']+)["\'][^>]*>(.*?)</a>', page):
+        url = urljoin(src["strona"], m.group(1)).split("#")[0].rstrip("/")
+        if not re.search(src["linki"], url) or url in seen:
+            continue
+        seen.add(url)
+        title = re.sub(r"\s+", " ", DATE_RE.sub("", strip_html(m.group(2)))).strip()
+        # data najbliższa linkowi (w obrębie jego karty), a nie pierwsza z sąsiedniej karty
+        dates = [(abs(d.start() - (m.start() + m.end()) // 2), d.group(0)) for d in DATE_RE.finditer(page, max(0, m.start() - 600), m.end() + 600)]
+        near = min(dates)[1] if dates else ""
+        if len(title) < 8 or re.fullmatch(r"(?i)(get|download|read)( the)? report|read more|more", title):
+            title = ""
+        out.append({"title": title, "url": url, "pub": date_in(near), "guid": url, "text": "", "zaleglosc": True})
+    for i, x in enumerate(out):
+        x["src"], x["kol"] = src["name"], i
+        x["id"] = "a-" + hashlib.sha1((src["name"] + "|" + x["url"]).encode()).hexdigest()[:12]
+    return out
+
+
+def pdf_text(url):
+    """Tekst z PDF (raporty z wykresami i tabelami); pypdf instaluje workflow."""
+    from io import BytesIO
+    from pypdf import PdfReader
+    r = PdfReader(BytesIO(http(url, timeout=90)))
+    return "\n\n".join((pg.extract_text() or "") for pg in r.pages[:30]).strip()
+
+
+def report_page(url):
+    """Strona raportu: tytuł, data, tekst ze strony i, gdy jest, pełny tekst z dołączonego PDF."""
+    raw = http(url, timeout=40).decode("utf-8", "ignore")
+    h1 = re.search(r"(?is)<h1\b[^>]*>(.*?)</h1>", raw) or re.search(r"(?is)<title>(.*?)</title>", raw)
+    title = strip_html(h1.group(1)) if h1 else ""
+    text = "\n\n".join(t for t in (strip_html(p) for p in re.findall(r"(?is)<p\b[^>]*>(.*?)</p>", raw)) if len(t) > 40)
+    pdf = ""
+    for href in re.findall(r'(?i)href\s*=\s*["\']([^"\']+)', raw):
+        h = html.unescape(href)
+        inner = re.search(r"[?&]url=([^&]+)", h)
+        h = unquote(inner.group(1)) if inner else h
+        if re.search(r"(?i)\.pdf(\?|$)", h):
+            pdf = urljoin(url, h)
+            break
+    if pdf:
+        try:
+            t = pdf_text(pdf)
+            if len(t) > len(text):
+                text = t
+            print("  PDF:", pdf, len(t), "znaków")
+        except Exception as e:
+            print("  PDF nieczytelny, zostaje tekst strony:", e, file=sys.stderr)
+    return title, date_in(strip_html(raw[:20000])), text
+
+
 def keep(item, src):
     t = item["title"] + " " + item["text"][:400]
     if src.get("tylko") and not re.search(src["tylko"], t, re.I):
@@ -176,14 +252,14 @@ def keep(item, src):
 
 def sources():
     raw = json.loads(SOURCES.read_text())
-    return [s for s in raw.get("zrodla", []) if s.get("wlaczone", True) and s.get("rss")]
+    return [s for s in raw.get("zrodla", []) if s.get("wlaczone", True) and (s.get("rss") or (s.get("strona") and s.get("linki")))]
 
 
 def fetch_all(srcs):
     items, errors = [], {}
     for s in srcs:
         try:
-            got = [x for x in parse_feed(http(s["rss"]), s) if keep(x, s)]
+            got = parse_listing(http(s["strona"]), s) if s.get("strona") else [x for x in parse_feed(http(s["rss"]), s) if keep(x, s)]
             for x in got:
                 x["typ"], x["opis"] = s.get("typ", "analiza"), s.get("opis", "")
             items += got
@@ -192,6 +268,56 @@ def fetch_all(srcs):
             errors[s["name"]] = f"{time.strftime('%Y-%m-%d')}: {e}"[:300]
             print("RSS niedostępny:", s["name"], e, file=sys.stderr)
     return items, errors
+
+
+MARKET = OUT / "stan-rynku.json"
+RYNEK = "STAN RYNKU: brak danych."
+
+
+def market_snapshot():
+    """Bieżący stan rynku z tych samych darmowych źródeł co aplikacja. Groq porównuje z nim tezy artykułu.
+    Każdy element osobno: gdy jedno źródło nie działa, reszta zostaje."""
+    snap = {"czas": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime())}
+    try:  # świece tygodniowe BTC z Krakena (ok. 13 lat)
+        r = json.loads(http("https://api.kraken.com/0/public/OHLC?pair=XBTUSD&interval=10080", timeout=30))
+        closes = [float(c[4]) for c in next(v for k, v in r["result"].items() if k != "last")]
+        px = closes[-1]
+        snap["btc_usd"] = round(px)
+        if len(closes) >= 200:
+            sma200 = sum(closes[-200:]) / 200
+            snap["btc_do_sma200w"] = round(px / sma200, 2)
+            snap["sma200w_usd"] = round(sma200)
+        if len(closes) >= 20:
+            snap["sma20w_usd"] = round(sum(closes[-20:]) / 20)
+        snap["spadek_od_szczytu_proc"] = round((px / max(closes) - 1) * 100, 1)
+        snap["zmiana_4tyg_proc"] = round((px / closes[-5] - 1) * 100, 1)
+    except Exception as e:
+        print("stan rynku, Kraken:", e, file=sys.stderr)
+    try:
+        f = json.loads(http("https://api.alternative.me/fng/?limit=1", timeout=20))["data"][0]
+        snap["fear_greed"] = f"{f['value']} ({f['value_classification']})"
+    except Exception as e:
+        print("stan rynku, F&G:", e, file=sys.stderr)
+    try:
+        g = json.loads(http("https://api.coingecko.com/api/v3/global", timeout=20))["data"]
+        snap["dominacja_btc_proc"] = round(g["market_cap_percentage"]["btc"], 1)
+        snap["stablecoiny_usdt_usdc_proc"] = round(g["market_cap_percentage"].get("usdt", 0) + g["market_cap_percentage"].get("usdc", 0), 1)
+    except Exception as e:
+        print("stan rynku, CoinGecko:", e, file=sys.stderr)
+    try:  # dni od ostatniego halvingu (20.04.2024), do porównań cykli
+        snap["dni_od_halvingu"] = int((time.time() - 1713571200) // 86400)
+    except Exception:
+        pass
+    MARKET.write_text(json.dumps(snap, ensure_ascii=False, indent=1) + "\n")
+    return snap
+
+
+def market_text(snap):
+    names = {"btc_usd": "BTC (USD)", "btc_do_sma200w": "cena / średnia 200-tyg.", "sma200w_usd": "średnia 200-tyg.", "sma20w_usd": "średnia 20-tyg.",
+             "spadek_od_szczytu_proc": "od szczytu (%)", "zmiana_4tyg_proc": "zmiana 4 tyg. (%)", "fear_greed": "Fear & Greed",
+             "dominacja_btc_proc": "dominacja BTC (%)", "stablecoiny_usdt_usdc_proc": "udział USDT+USDC (%)", "dni_od_halvingu": "dni od halvingu"}
+    rows = [f"- {names.get(k, k)}: {v}" for k, v in snap.items() if k != "czas"]
+    return ("STAN RYNKU WG CYCLEMETRIC (" + snap.get("czas", "") + "):\n" + "\n".join(rows)) if rows else "STAN RYNKU: brak danych."
 
 
 class RateLimited(Exception):
@@ -260,6 +386,8 @@ def to_md(e, d):
 **Nastawienie:** {d.get('nastawienie','?')} · **Horyzont:** {d.get('horyzont','?')}
 
 {d.get('streszczenie','')}
+
+**Na tle danych CycleMetric:** {d.get('zgodnosc_z_aplikacja','') or '(brak)'}
 {top}
 ## Kluczowe punkty
 {lst(d.get('kluczowe_punkty'), str)}
@@ -279,6 +407,9 @@ def to_md(e, d):
 ## Pomysły
 {lst(d.get('pomysly_dla_cyclemetric'), lambda x: f"[{x.get('priorytet','?')}] {x.get('pomysl','')} · dane: {x.get('dane_darmowe','?')}{where(x)}")}
 
+## Dane, których brakowało AI
+{lst(d.get('potrzebne_dane'), lambda x: f"{x.get('dane','')} · po co: {x.get('po_co','')} · źródło: {x.get('zrodlo_darmowe','?')}")}
+
 _Notatkę zrobił automat artykułów (Groq). Liczby warto sprawdzić w oryginale._
 """
 
@@ -294,7 +425,13 @@ def save(e, d):
 
 def analyze_article(it, key, models, mapa):
     text = it["text"]
-    if len(text) < 1500 and it["url"]:
+    if it.get("zaleglosc"):
+        title, pub, text = report_page(it["url"])
+        it["title"] = it["title"] or title or it["url"].rsplit("/", 1)[-1]
+        it["pub"] = it["pub"] or pub or time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        if len(text) < 300:
+            raise RuntimeError("pusta strona raportu")
+    elif len(text) < 1500 and it["url"]:
         try:
             full = page_text(it["url"])
             if len(full) > len(text):
@@ -302,7 +439,7 @@ def analyze_article(it, key, models, mapa):
         except Exception as ex:
             print("  strona niedostępna, zostaje zajawka:", ex, file=sys.stderr)
     prompt = ARTICLE_PROMPT.format(src=it["src"], opis=it.get("opis", ""), title=it["title"], date=it["pub"][:10],
-                                   schema=SCHEMA, rules=RULES, mapa=mapa, text=text[:ARTICLE_CHARS])
+                                   schema=SCHEMA, rules=RULES, rynek=RYNEK, mapa=mapa, text=text[:ARTICLE_CHARS])
     d = groq(prompt, key, models)
     save({"id": it["id"], "kind": "art", "title": it["title"], "ch": it["src"], "date": it["pub"][:10], "pub": it["pub"], "url": it["url"]}, d)
 
@@ -312,10 +449,22 @@ def analyze_digest(news, key, models, mapa):
     for x in sorted(news, key=lambda x: x["pub"], reverse=True)[:60]:
         lines.append(f"- [{x['src']}] {x['title']} :: {x['text'][:220]} :: {x['url']}")
     today = time.strftime("%Y-%m-%d")
-    d = groq(DIGEST_PROMPT.format(schema=SCHEMA, rules=RULES, mapa=mapa, text="\n".join(lines)[:ARTICLE_CHARS]), key, models)
+    d = groq(DIGEST_PROMPT.format(schema=SCHEMA, rules=RULES, rynek=RYNEK, mapa=mapa, text="\n".join(lines)[:ARTICLE_CHARS]), key, models)
     srcs = sorted({x["src"] for x in news})
     save({"id": "a-news-" + today, "kind": "digest", "title": f"Przegląd newsów o Bitcoinie, {today}", "ch": "Przegląd newsów",
           "date": today, "pub": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "url": REPO_BLOB + "wpisy/", "zrodla": srcs}, d)
+
+
+def data_requests(d):
+    """Dane, o które prosi AI, jako sugestie „Dane dla automatu” (Akceptuj = dopisać je do stan-rynku.json)."""
+    out = []
+    for x in (d.get("potrzebne_dane") or [])[:2]:
+        if x.get("dane"):
+            src = x.get("zrodlo_darmowe") or "?"
+            out.append({"sekcja": "Dane dla automatu", "co_wyjasnia": x.get("po_co", ""),
+                        "sugestia": f"Podawaj automatowi: {x['dane']}" + (f" (po co: {x['po_co']})" if x.get("po_co") else "") + f" · źródło: {src}",
+                        "gdzie": "scripts/artykuly/analyze.py → market_snapshot", "forma": "dane wejściowe automatu"})
+    return out
 
 
 def rebuild():
@@ -338,7 +487,8 @@ def rebuild():
             "najwazniejsze": [{"t": x.get("tytul", ""), "w": x.get("dlaczego", ""), "u": x.get("url", "")} for x in d.get("najwazniejsze") or []],
             "wskazniki": [{"n": w.get("nazwa", ""), "o": w.get("odczyt_teraz", ""), "i": w.get("interpretacja", ""), "nowy": bool(w.get("nowy"))} for w in d.get("wskazniki") or []],
             "scenariusze": [f"Jeśli {x.get('jesli','')} → {x.get('to','')}" for x in d.get("warunki_scenariusze") or []],
-            "sekcje": d.get("sekcje_aplikacji") or [],
+            "zgodnosc": d.get("zgodnosc_z_aplikacja", ""),
+            "sekcje": (d.get("sekcje_aplikacji") or []) + data_requests(d),
             "pomysly": d.get("pomysly_dla_cyclemetric") or [],
         })
     (OUT / "feed.json").write_text(json.dumps({"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "articles": items}, ensure_ascii=False, indent=0))
@@ -352,6 +502,8 @@ def rebuild():
                 by.setdefault(x.get("sekcja") or "Inne", []).append(f"- {x['sugestia']}{where} {ref}")
         for x in d.get("pomysly_dla_cyclemetric") or []:
             by.setdefault("Pomysły ogólne", []).append(f"- [{x.get('priorytet','?')}] {x.get('pomysl','')} · dane: {x.get('dane_darmowe','?')} {ref}")
+        for x in data_requests(d):
+            by.setdefault("Dane dla automatu", []).append(f"- {x['sugestia']} {ref}")
     (OUT / "SUGESTIE.md").write_text("# Sugestie dla CycleMetric z artykułów i newsów\n\nGenerowane automatycznie (automat artykułów, Groq).\n\n" +
                                      "\n\n".join(f"## {k}\n" + "\n".join(v) for k, v in sorted(by.items())) + "\n")
 
@@ -375,12 +527,16 @@ def main():
     day = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now - 86400))
     done = set(state["zrobione"])
     seen_titles, todo = set(), []
-    for x in sorted((x for x in items if x["typ"] == "analiza"), key=lambda x: x["pub"], reverse=True):
+    for x in sorted((x for x in items if x["typ"] == "analiza" and not x.get("zaleglosc")), key=lambda x: x["pub"], reverse=True):
         t = x["title"].lower()
         if x["id"] in done or t in seen_titles or not x["pub"] or x["pub"] < fresh or now - state["proby"].get(x["id"], 0) < 6 * 3600:
             continue
         seen_titles.add(t)
         todo.append(x)
+    # Strony z listą raportów (bez RSS): nadrabiamy też starsze, od najnowszego, najwyżej 2 na przebieg
+    backlog = [x for x in items if x.get("zaleglosc") and x["id"] not in done and now - state["proby"].get(x["id"], 0) > 6 * 3600]
+    backlog.sort(key=lambda x: (x["pub"] or "0", -x["kol"]), reverse=True)
+    todo += backlog[:2]
     news = [x for x in items if x["typ"] == "news" and x["pub"] >= day]
     want_digest = len(news) >= 5 and now - state.get("przeglad_at", 0) > DIGEST_EVERY
     state["dzis"] = [t for t in state["dzis"] if now - t < 86400]
@@ -395,6 +551,9 @@ def main():
             print(" -", x["src"], "|", x["title"], "|", x["pub"])
         return
     if room and (todo or want_digest):
+        global RYNEK
+        RYNEK = market_text(market_snapshot())
+        print(RYNEK)
         models, mapa = pick_models(key), app_map_text()
         print("Modele:", models)
         jobs = ([("news", None)] if want_digest else []) + [("art", x) for x in todo]
@@ -417,7 +576,7 @@ def main():
                     state["proby"][x["id"]] = time.time()
                     state["bledy"][x["id"]] = f"{time.strftime('%Y-%m-%d')}: {e}"[:300]
                 print("BŁĄD", kind, x and x["title"], e, file=sys.stderr)
-            time.sleep(8)  # darmowy limit tokenów na minutę
+            time.sleep(35)  # darmowy limit tokenów na minutę (ok. 8 tys.; jedno zapytanie to ok. 5 tys.)
     state["zrobione"] = state["zrobione"][-800:]
     state["proby"] = {k: v for k, v in state["proby"].items() if now - v < 7 * 86400}
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1))

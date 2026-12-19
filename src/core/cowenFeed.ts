@@ -47,6 +47,8 @@ export interface Episode {
   liczby?: string[];
   /** przegląd newsów: najważniejsze wiadomości doby */
   najwazniejsze?: Array<{ t: string; w?: string; u?: string }>;
+  /** automat artykułów: czy tezy zgadzają się z bieżącymi danymi aplikacji */
+  zgodnosc?: string;
 }
 export interface CowenCache { at: number; episodes: Episode[] }
 

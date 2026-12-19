@@ -1926,6 +1926,7 @@ Wklej link zaczynający się od https://|Paste a link starting with https://
 Automat co 3 godziny czyta artykuły analityków i raz na dobę robi przegląd newsów z serwisów, które publikują na X. Sugestie trafiają do zakładki Sugestie.|Every 3 hours the bot reads analyst articles and once a day reviews news from outlets that post on X. Suggestions go to the Suggestions tab.
 newsy|news
 analizy|analyses
+Na tle naszych danych:|Against our data:
 Limit Google wyczerpany, odnowi się o #|Google limit used up, it renews at #
  Limit Google odnawia się codziennie ok. #| The Google limit renews daily around #
 Wiadomości: limit Gemini odnawia się co rano|Messages: the Gemini limit renews every morning
