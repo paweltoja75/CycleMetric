@@ -7,6 +7,14 @@ export interface Release { date: string; title: string; items: string[] }
 export const CHANGELOG: Release[] = [
   {
     date: '19.12.2026',
+    title: 'Wiadomości: limit Gemini odnawia się co rano',
+    items: [
+      'Po wyczerpaniu darmowego limitu Google telefon czeka tylko do jego odnowienia (ok. 9:00 rano w Polsce) i wraca do pełnego limitu. Wcześniej mógł zwolnić na cały tydzień.',
+      'W Obserwowanych widać, o której limit się odnowi.',
+    ],
+  },
+  {
+    date: '19.12.2026',
     title: 'Start: spokojniej, jednym głosem',
     items: [
       'Na Starcie kafelek „Agregat rynku” zastąpił Indeks syntezy. Pod liczbą widać, czy filary są zgodne, czy się rozjeżdżają (który nisko, który wysoko). Dotknięcie otwiera widok agregatu.',

@@ -260,16 +260,29 @@ async function analyzeWith(v: Video, key: string, model: string): Promise<Episod
 }
 
 const TRY_KEY = 'cm_yt_try';
-/** Ile analiz telefon zrobił w ostatnich 24 h i ile odcinków czeka w kolejce. */
+/** Ile analiz telefon zrobił od ostatniego odnowienia limitu Google i ile odcinków czeka w kolejce. */
 const CAP_KEY = 'cm_yt_cap';
-/** Limit dopasowuje się sam: gdy Google zwróci „limit wyczerpany” (429), zapamiętujemy, ile się udało, i robimy przerwę. */
-export function learnedCap(): { max: number; pauseUntil: number } { return ls.get(CAP_KEY, { max: MAX_PER_DAY, pauseUntil: 0 }); }
+/**
+ * Limit Google odnawia się codziennie o północy czasu pacyficznego (ok. 9:00 w Polsce zimą, 8:00 latem).
+ * Gdy Google zwróci „limit wyczerpany” (429), czekamy do najbliższego odnowienia, a potem wracamy do pełnego limitu.
+ * Ten sam klucz może zużywać też bot w repo, więc dzisiejszy wynik nie obniża limitu na kolejne dni.
+ */
+export function nextQuotaReset(now = Date.now()): number {
+  const d = new Date(now);
+  let t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 8, 5); // 00:05 PST
+  if (t <= now) t += 86_400_000;
+  return t;
+}
+export function learnedCap(now = Date.now()): { max: number; pauseUntil: number } {
+  const c = ls.get(CAP_KEY, { max: MAX_PER_DAY, pauseUntil: 0 });
+  return now >= c.pauseUntil ? { max: MAX_PER_DAY, pauseUntil: 0 } : c;
+}
 export function onQuotaHit(usedToday: number, now = Date.now()): void {
-  ls.set(CAP_KEY, { max: Math.max(1, Math.min(MAX_PER_DAY, usedToday - 1 || 1)), pauseUntil: now + 6 * 3600_000 });
+  ls.set(CAP_KEY, { max: Math.max(1, Math.min(MAX_PER_DAY, usedToday)), pauseUntil: nextQuotaReset(now) });
 }
 export function phoneBudget(videos: Video[] = []): { used: number; max: number; queue: number } {
   const tries = ls.get<Record<string, number>>(TRY_KEY, {});
-  const used = Object.values(tries).filter((t) => Date.now() - t < 86_400_000).length;
+  const used = Object.values(tries).filter((t) => t >= nextQuotaReset() - 86_400_000).length;
   const done = localAnalyses();
   const queue = videos.filter((x) => !x.short && x.ch !== 'Benjamin Cowen' && !done[x.id] && Date.now() - x.t < 14 * 86_400_000).length;
   return { used, max: learnedCap().max, queue };
@@ -279,7 +292,7 @@ export async function analyzeNext(videos: Video[], skip: Set<string>): Promise<E
   const key = geminiKey();
   if (!key) return null;
   const tries = ls.get<Record<string, number>>(TRY_KEY, {});
-  const today = Object.values(tries).filter((t) => Date.now() - t < 86_400_000).length;
+  const today = Object.values(tries).filter((t) => t >= nextQuotaReset() - 86_400_000).length;
   const cap = learnedCap();
   if (today >= cap.max || Date.now() < cap.pauseUntil) return null;
   const done = localAnalyses();
@@ -290,8 +303,6 @@ export async function analyzeNext(videos: Video[], skip: Set<string>): Promise<E
   ls.set(TRY_KEY, Object.fromEntries(Object.entries(tries).filter(([, t]) => Date.now() - t < 7 * 86_400_000)));
   try {
     const e = await analyzeOnPhone(v, key);
-    // co tydzień próbujemy podnieść wyuczony limit o 1, gdyby Google go zwiększył
-    if (cap.max < MAX_PER_DAY && Date.now() - cap.pauseUntil > 7 * 86_400_000) ls.set(CAP_KEY, { max: cap.max + 1, pauseUntil: 0 });
     return e;
   } catch (err) {
     if (/HTTP 429/.test(String(err))) { delete tries[v.id]; ls.set(TRY_KEY, tries); onQuotaHit(today + 1); }
@@ -308,7 +319,7 @@ export async function analyzeManual(v: Video): Promise<Episode> {
   if (!key) throw new Error('Najpierw dodaj darmowy klucz Gemini w zakładce Obserwowani.');
   const cap = learnedCap();
   const tries = ls.get<Record<string, number>>(TRY_KEY, {});
-  const today = Object.values(tries).filter((t) => Date.now() - t < 86_400_000).length;
+  const today = Object.values(tries).filter((t) => t >= nextQuotaReset() - 86_400_000).length;
   if (Date.now() < cap.pauseUntil) throw new Error(`Google chwilowo ogranicza Twój darmowy limit. Spróbuj po ${new Date(cap.pauseUntil).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}.`);
   tries[v.id] = Date.now();
   ls.set(TRY_KEY, tries);

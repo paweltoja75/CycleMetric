@@ -47,15 +47,17 @@ describe('wybór modelu Gemini', () => {
 });
 
 describe('limit dopasowuje się sam', () => {
-  it('po błędzie 429 obniża dobowy limit i robi przerwę', async () => {
+  it('po błędzie 429 czeka do odnowienia limitu Google, potem pełny limit', async () => {
     const mem: Record<string, string> = {};
     (globalThis as unknown as { localStorage: Storage }).localStorage = { getItem: (k: string) => mem[k] ?? null, setItem: (k: string, v: string) => { mem[k] = v; } } as Storage;
-    const { learnedCap, onQuotaHit, MAX_PER_DAY } = await import('./creators');
-    expect(learnedCap().max).toBe(MAX_PER_DAY);
-    onQuotaHit(4, 1000);
-    expect(learnedCap()).toEqual({ max: 3, pauseUntil: 1000 + 6 * 3600_000 });
-    onQuotaHit(1, 0);
-    expect(learnedCap().max).toBe(1);
+    const { learnedCap, onQuotaHit, nextQuotaReset, MAX_PER_DAY } = await import('./creators');
+    const t = Date.UTC(2026, 11, 18, 20, 0);
+    expect(nextQuotaReset(t)).toBe(Date.UTC(2026, 11, 19, 8, 5));
+    expect(nextQuotaReset(Date.UTC(2026, 11, 19, 6, 0))).toBe(Date.UTC(2026, 11, 19, 8, 5));
+    expect(learnedCap(t).max).toBe(MAX_PER_DAY);
+    onQuotaHit(4, t);
+    expect(learnedCap(t + 3600_000)).toEqual({ max: 4, pauseUntil: Date.UTC(2026, 11, 19, 8, 5) });
+    expect(learnedCap(Date.UTC(2026, 11, 19, 9, 0))).toEqual({ max: MAX_PER_DAY, pauseUntil: 0 });
   });
 });
 
