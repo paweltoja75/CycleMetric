@@ -20,6 +20,18 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.29.10',
+    changes: ['new'],
+    date: '19.12.2026',
+    title: 'Agregat rynku jako jedna biała linia na Pulpicie',
+    items: [
+      'Zamiast przełącznika „Pulpit | Agregat rynku” na Pulpicie, pod wykresem aktywa, jest jedna biała linia. W dół idzie ku czerwieni (kryzys, niskie ceny), w górę ku zieleni (dodruk, pompowanie rynku).',
+      'Linia to średnia sześciu filarów: cena BTC, on-chain, nastroje, płynność, stres i recesja, cykl 4-letni. Płynność i stres liczą się odwrotnie: ciasno i nerwowo znaczy bliżej kryzysu.',
+      'Pod linią jedno zdanie, dokąd idzie od 30 dni i który filar najmocniej ją pcha, oraz krótka lekcja, co taki poziom znaczył w historii. Dotknięcie wykresu pokazuje datę i poziom.',
+      'Kafelek „Agregat rynku” w metrykach zniknął, bo linia mówi to samo. Szczegóły filarów są schowane pod „Z czego się składa ta linia”.',
+    ],
+  },
+  {
     version: '1.28.10',
     changes: ['new', 'fix'],
     date: '19.12.2026',

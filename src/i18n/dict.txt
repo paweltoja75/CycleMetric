@@ -1944,3 +1944,27 @@ Poprawna numeracja wersji|Proper version numbering
 Numer wersji liczy aktualizacje: środkowa liczba rośnie, gdy są nowości, ostatnia, gdy są poprawki błędów. Gdy aktualizacja ma jedno i drugie, rosną obie (1.27.9 → 1.28.10). Wcześniej ostatnia liczba rosła przy każdym buildzie, więc 1.0.92 nic nie mówiło.|The version number counts updates: the middle number goes up when there are new features, the last one when there are bug fixes. When an update has both, both go up (1.27.9 → 1.28.10). Before, the last number went up with every build, so 1.0.92 said nothing.
 Cała historia dostała numery według tej zasady, od 1.0.0 (15.12.2026): 28 aktualizacji z nowościami i 10 z poprawkami. Treść historii zmian się nie zmieniła.|The whole history got numbers by this rule, from 1.0.0 (15.12.2026): 28 updates with new features and 10 with fixes. The change history itself is unchanged.
 Każdy wpis w „Co nowego” ma swój numer i znaczek „nowości”, „poprawki” albo „nowości i poprawki”. Numer buildu widać obok wersji, np. 1.28.10 (build 94).|Every entry in “What's new” has its own number and a “new features”, “fixes” or “new features and fixes” tag. The build number is shown next to the version, e.g. 1.28.10 (build 94).
+▲ dodruk, pompowanie|▲ money printing, pumping
+▼ kryzys, niskie ceny|▼ crisis, low prices
+Z czego się składa ta linia|What this line is made of
+Sześć filarów z kart aplikacji, każdy na tej samej osi: 0 kryzys, 1 pompowanie. Linia to ich zwykła średnia (potrzeba co najmniej trzech). Strzałka: zmiana w 30 dni. Dotknij wiersza, żeby otworzyć kartę źródłową. Historia jest uczciwa: każdy punkt liczy się tylko z danych znanych tamtego dnia. To kontekst, nie prognoza ceny.|Six pillars from the app's cards, each on the same axis: 0 crisis, 1 pumping. The line is their simple average (at least three needed). Arrow: 30-day change. Tap a row to open the source card. The history is honest: each point uses only data known on that day. Context, not a price forecast.
+Liczone odwrotnie: ciasno i nerwowo = bliżej kryzysu.|Counted inversely: tight and nervous = closer to crisis.
+Blisko kryzysu|Close to crisis
+Słabnie|Weakening
+Środek|Middle
+Ożywienie|Recovery
+Pompowanie|Pumping
+czekam na dane|waiting for data
+Czekam na co najmniej trzy filary.|Waiting for at least three pillars.
+Tak wyglądał rynek w kryzysach i na dnach (2015, 2018, 2022): strach, tanio, ciasno. Dla cierpliwych to był czas spokojnego kupowania.|This is how the market looked in crises and at bottoms (2015, 2018, 2022): fear, cheap, tight. For the patient it was a time of calm buying.
+Rynek chłodnieje: ceny i nastroje słabną albo płynność się zacieśnia. Warto patrzeć, czy linia dalej schodzi ku czerwieni.|The market is cooling: prices and mood weaken or liquidity tightens. Watch whether the line keeps sliding toward red.
+Ani kryzys, ani hossa. Kierunek linii mówi teraz więcej niż jej poziom.|Neither crisis nor boom. The line's direction says more now than its level.
+Rynek się rozgrzewa: płynność pomaga, ceny i nastroje rosną. Tak zwykle wygląda środek hossy.|The market is warming up: liquidity helps, prices and mood rise. This is what the middle of a bull market usually looks like.
+Tak wyglądały szczyty dodruku i euforii (2013, 2017, 2021). Im wyżej, tym bliżej końca imprezy, a nie początku.|This is how peaks of money printing and euphoria looked (2013, 2017, 2021). The higher it goes, the closer to the end of the party, not the start.
+Agregat rynku: linia kryzys – pompowanie|Market aggregate: crisis – pumping line
+Metryki: ryzyko, faza cyklu|Metrics: risk, cycle phase
+Agregat rynku jako jedna biała linia na Pulpicie|Market aggregate as one white line on the Dashboard
+Zamiast przełącznika „Pulpit | Agregat rynku” na Pulpicie, pod wykresem aktywa, jest jedna biała linia. W dół idzie ku czerwieni (kryzys, niskie ceny), w górę ku zieleni (dodruk, pompowanie rynku).|Instead of the “Dashboard | Market aggregate” switch, the Dashboard now has one white line under the asset chart. It goes down toward red (crisis, low prices) and up toward green (money printing, market pumping).
+Linia to średnia sześciu filarów: cena BTC, on-chain, nastroje, płynność, stres i recesja, cykl 4-letni. Płynność i stres liczą się odwrotnie: ciasno i nerwowo znaczy bliżej kryzysu.|The line is the average of six pillars: BTC price, on-chain, mood, liquidity, stress and recession, 4-year cycle. Liquidity and stress count inversely: tight and nervous means closer to crisis.
+Pod linią jedno zdanie, dokąd idzie od 30 dni i który filar najmocniej ją pcha, oraz krótka lekcja, co taki poziom znaczył w historii. Dotknięcie wykresu pokazuje datę i poziom.|Below the line: one sentence on where it has been heading for 30 days and which pillar pushes it most, plus a short lesson on what such a level meant in history. Tapping the chart shows the date and level.
+Kafelek „Agregat rynku” w metrykach zniknął, bo linia mówi to samo. Szczegóły filarów są schowane pod „Z czego się składa ta linia”.|The “Market aggregate” tile in the metrics is gone, because the line says the same. Pillar details are tucked under “What this line is made of”.

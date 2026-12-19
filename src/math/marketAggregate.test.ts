@@ -75,3 +75,33 @@ describe('zgodność filarów', () => {
     expect(pillarShort(P2.find((p) => p.id === 'liq')!)).toBe('Płynność');
   });
 });
+
+describe('linia agregatu: kryzys – pompowanie', () => {
+  it('płynność i stres liczą się odwrotnie', async () => {
+    const { pulseNow, pulseParts } = await import('./marketAggregate');
+    // drogo, chciwość, luźna płynność (ryzyko płynności niskie), spokój (stres niski) = pompowanie
+    const boom = { price: 0.9, chain: 0.8, mood: 0.9, liq: 0.1, stress: 0.1, cycle: 0.8 };
+    expect(pulseNow(boom).total!).toBeGreaterThan(0.8);
+    // tanio, strach, ciasno, nerwowo = kryzys
+    const crisis = { price: 0.1, chain: 0.1, mood: 0.1, liq: 0.9, stress: 0.9, cycle: 0.2 };
+    expect(pulseNow(crisis).total!).toBeLessThan(0.2);
+    expect(pulseParts({ liq: 0.3 }).liq).toBeCloseTo(0.7);
+    expect(pulseNow({ price: 0.5, chain: 0.5 }).total).toBeNull();
+  });
+
+  it('seria, kierunek i filar, który ciągnie', async () => {
+    const { pulseSeries, pulseTrend, pulseMovers, pulseZone } = await import('./marketAggregate');
+    const g = [0, DAY];
+    const s = pulseSeries({ price: [[0, 0.2], [DAY, 0.4]], liq: [[0, 0.8], [DAY, 0.6]], stress: [[0, 0.5], [DAY, 0.5]] }, g);
+    expect(s[0][1]).toBeCloseTo(0.3);
+    expect(s[1][1]).toBeCloseTo(0.4333, 3);
+    expect(pulseTrend(0.5, 0.4)).toBe('up');
+    expect(pulseTrend(0.5, 0.49)).toBe('flat');
+    expect(pulseTrend(0.3, 0.4)).toBe('down');
+    const m = pulseMovers({ price: 0.4, liq: 0.9 }, { price: 0.3, liq: 0.5 });
+    expect(m.up?.id).toBe('price');
+    expect(m.down?.id).toBe('liq');
+    expect(pulseZone(0.1).name).toBe('Blisko kryzysu');
+    expect(pulseZone(0.95).name).toBe('Pompowanie');
+  });
+});

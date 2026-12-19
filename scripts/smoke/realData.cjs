@@ -42,17 +42,13 @@ const [, , url = 'http://localhost:4173/', out = 'smoke-out'] = process.argv;
   await p.waitForTimeout(2000);
   await p.screenshot({ path: `${out}/_start.png`, fullPage: true });
   const start = await p.evaluate(() => document.body.innerText.replace(/\s+/g, ' ').slice(0, 1500));
-  // Start → Agregat rynku (drugie okienko Startu)
+  // Start → Pulpit → linia Agregatu rynku
   await p.evaluate(() => window.__CM_NAV__({ page: 'start', sheet: 'agg' }));
   await p.waitForTimeout(8000);
   await p.screenshot({ path: `${out}/_start_agregat.png`, fullPage: true });
   const agg = await p.evaluate(() => (document.querySelector("[data-feat='aggregate']")?.innerText ?? '(brak)').replace(/\s+/g, ' ').slice(0, 1500));
-  report.push(`${/czekam|nie udało|NaN|undefined|Infinity|1970|\(brak\)/i.test(agg) ? '⚠' : '✓'} aggregate: ${agg}`);
-  await p.evaluate(() => document.querySelector('[data-ag-parts]')?.click());
-  await p.waitForTimeout(1500);
-  await p.screenshot({ path: `${out}/_start_agregat_skladniki.png`, fullPage: true });
-  await p.evaluate(() => window.__CM_NAV__({ page: 'start' }));
-  await p.evaluate(() => document.querySelector('[data-stv=pulpit]')?.click());
+  const pts = await p.evaluate(() => (document.querySelector('[data-ag-line]')?.getAttribute('points') ?? '').split(' ').filter(Boolean).length);
+  report.push(`${/czekam|nie udało|NaN|undefined|Infinity|1970|\(brak\)/i.test(agg) || pts < 10 ? '⚠' : '✓'} aggregate (${pts} pkt linii): ${agg}`);
   const all = [...report, '', 'START: ' + start, '', ...errs].join('\n');
   fs.writeFileSync(`${out}/raport.txt`, all);
   console.log(all);
