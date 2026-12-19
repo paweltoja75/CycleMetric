@@ -36,6 +36,8 @@ ${top ? `<details open><summary>Najważniejsze z doby</summary><ul class="cw-ul"
 <details><summary>Podsumowanie</summary><p>${esc(e.streszczenie ?? '')}</p>${list(e.punkty)}</details>
 ${data ? `<details><summary>Dane: liczby i wskaźniki</summary>${data}</details>` : ''}
 ${sec ? `<details><summary>Co to znaczy dla CycleMetric</summary><ul class="cw-ul">${sec}</ul></details>` : ''}
+${e.porownanie?.length ? `<details><summary>Porównanie z odczytami CycleMetric</summary><ul class="cw-ul">${e.porownanie.map((p) => `<li><b>${esc(p.wskaznik ?? '')}</b>: u twórcy ${esc(p.u_tworcy ?? '—')} · u nas ${esc(p.w_cyclemetric ?? '—')}${p.wniosek ? `<br><span class="sm">${esc(p.wniosek)}</span>` : ''}</li>`).join('')}</ul></details>` : ''}
+${e.dane?.length ? `<details><summary>Jakich danych brakuje aplikacji</summary><ul class="cw-ul">${e.dane.map((x) => `<li>${esc(x.dane ?? '')}${x.po_co ? `<br><span class="sm">Po co: ${esc(x.po_co)}${x.zrodlo_darmowe ? ` · źródło: ${esc(x.zrodlo_darmowe)}` : ''}</span>` : ''}</li>`).join('')}</ul></details>` : ''}
 <p class="sm">${src}${e.note ? `<a href="${esc(e.note)}" target="_blank" rel="noopener">Pełna notatka →</a>` : ''}</p>
 </article>`;
 }
@@ -73,6 +75,8 @@ ${e.teza ? `<p><b>Teza:</b> ${esc(e.teza)}</p>` : ''}
 <details><summary>Podsumowanie</summary><p>${esc(e.streszczenie ?? '')}</p>${list(e.punkty)}</details>
 <details><summary>Analiza: wskaźniki i scenariusze</summary>${ind ? `<ul class="cw-ul">${ind}</ul>` : '<p class="sm">Brak wskaźników.</p>'}${list(e.scenariusze)}${e.oc?.length ? `<p class="sm" style="margin-top:6px"><b>Oś czasu (co widać i co mówi)</b></p>${list(e.oc)}` : ''}</details>
 ${sec ? `<details><summary>Co to znaczy dla CycleMetric</summary><ul class="cw-ul">${sec}</ul></details>` : ''}
+${e.porownanie?.length ? `<details><summary>Porównanie z odczytami CycleMetric</summary><ul class="cw-ul">${e.porownanie.map((p) => `<li><b>${esc(p.wskaznik ?? '')}</b>: u twórcy ${esc(p.u_tworcy ?? '—')} · u nas ${esc(p.w_cyclemetric ?? '—')}${p.wniosek ? `<br><span class="sm">${esc(p.wniosek)}</span>` : ''}</li>`).join('')}</ul></details>` : ''}
+${e.dane?.length ? `<details><summary>Jakich danych brakuje aplikacji</summary><ul class="cw-ul">${e.dane.map((x) => `<li>${esc(x.dane ?? '')}${x.po_co ? `<br><span class="sm">Po co: ${esc(x.po_co)}${x.zrodlo_darmowe ? ` · źródło: ${esc(x.zrodlo_darmowe)}` : ''}</span>` : ''}</li>`).join('')}</ul></details>` : ''}
 ${e.note ? `<p class="sm"><a href="${esc(e.note)}" target="_blank" rel="noopener">Pełna notatka i transkrypcja słowo po słowie →</a></p>` : ''}
 </article>`;
 }

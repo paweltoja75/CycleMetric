@@ -1931,3 +1931,8 @@ Limit Google wyczerpany, odnowi się o #|Google limit used up, it renews at #
 Wiadomości: limit Gemini odnawia się co rano|Messages: the Gemini limit renews every morning
 Serwery Google są teraz przeciążone. Spróbuj za kilka minut.|Google's servers are overloaded right now. Try again in a few minutes.
 Gemini zwrócił niepełną odpowiedź. Spróbuj ponownie.|Gemini returned an incomplete answer. Try again.
+Porównanie z odczytami CycleMetric|Comparison with CycleMetric readings
+Jakich danych brakuje aplikacji|What data the app is missing
+Dane do pozyskania|Data to acquire
+u twórcy|creator says
+u nas|we read

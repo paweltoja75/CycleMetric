@@ -91,3 +91,17 @@ describe('mapa aplikacji i miejsce sugestii', () => {
     expect(u).toContain('**Łączy się z:** Ryzyko on-chain');
   });
 });
+
+describe('porównanie i brakujące dane', () => {
+  it('toEpisode przenosi porównanie i potrzebne dane, a sugestie dostają sekcję „Dane do pozyskania”', async () => {
+    const { toEpisode } = await import('./creators');
+    const { suggestionsBySection } = await import('./cowenFeed');
+    const e = toEpisode({ id: 'v', ch: 'X', title: 'T', t: Date.UTC(2026, 11, 19), views: 0, short: false }, {
+      porownanie_z_aplikacja: [{ wskaznik: 'MVRV Z', u_tworcy: '0,1', w_cyclemetric: '0,2', wniosek: 'zgodne' }],
+      potrzebne_dane: [{ dane: 'Exchange netflow', po_co: 'kapitulacja', zrodlo_darmowe: 'brak' }],
+    });
+    expect(e.porownanie?.[0].wskaznik).toBe('MVRV Z');
+    const g = suggestionsBySection([e]);
+    expect(g.find(([k]) => k === 'Dane do pozyskania')?.[1][0].text).toContain('Exchange netflow');
+  });
+});

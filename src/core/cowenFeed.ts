@@ -35,6 +35,10 @@ export interface Episode {
   oc?: string[];
   /** analiza zrobiona na tym telefonie */
   local?: boolean;
+  /** liczby twórcy vs odczyty aplikacji (analiza na telefonie) */
+  porownanie?: Array<{ wskaznik?: string; u_tworcy?: string; w_cyclemetric?: string; wniosek?: string }>;
+  /** dane, których aplikacji brakuje do lepszego odtworzenia analizy */
+  dane?: Array<Place & { dane?: string; po_co?: string; zrodlo_darmowe?: string }>;
   /** dokładny czas publikacji (ISO z YouTube), do sortowania od najnowszych */
   pub?: string;
   /** wpis z automatu artykułów (docs/artykuly): artykuł analityka albo dzienny przegląd newsów */
@@ -183,6 +187,7 @@ export function suggestionsBySection(eps: Episode[]): Array<[string, Sugg[]]> {
   const add = (k: string, text: string, ep: Episode, place?: Place) => { if (!text) return; if (!by.has(k)) by.set(k, []); by.get(k)!.push({ text, ep, place }); };
   for (const e of eps) {
     for (const s of e.sekcje ?? []) add(s.sekcja || 'Inne', s.sugestia ?? '', e, placeOf(s));
+    for (const x of e.dane ?? []) add('Dane do pozyskania', (x.dane ?? '') + (x.po_co ? ` · po co: ${x.po_co}` : '') + (x.zrodlo_darmowe ? ` · źródło: ${x.zrodlo_darmowe}` : ''), e, placeOf(x));
     for (const p of e.pomysly ?? []) add('Nowe pomysły', (p.priorytet ? `[${p.priorytet}] ` : '') + (p.pomysl ?? '') + (p.dane_darmowe ? ` · dane: ${p.dane_darmowe}` : ''), e, placeOf(p));
   }
   return [...by.entries()].sort((a, b) => b[1].length - a[1].length);

@@ -5,6 +5,7 @@
  * (klucz i wyniki zostają tylko na tym telefonie).
  */
 import { fetchWithTimeout } from './dataClient';
+import { appSnapshotText } from './appSnapshot';
 import { parseYtFeed, type Video } from './streetData';
 import type { Episode } from './cowenFeed';
 
@@ -162,18 +163,22 @@ function saveAnalysis(e: Episode): void {
   ls.set(AN_KEY, Object.fromEntries(keep.map((x) => [x.id, x])));
 }
 
-const PHONE_PROMPT = (ch: string, mapa = '') => `Obejrzyj CAŁY film (obraz i dźwięk) twórcy ${ch}. Zwróć WYŁĄCZNIE JSON, teksty po polsku:
+const PHONE_PROMPT = (ch: string, mapa = '', odczyty = '') => `Obejrzyj CAŁY film (obraz i dźwięk) twórcy ${ch}. Zwróć WYŁĄCZNIE JSON, teksty po polsku:
 {"streszczenie":"5-8 zdań","teza_glowna":"1 zdanie","nastawienie":"byczy|niedzwiedzi|neutralny|mieszany","horyzont":"...",
 "kluczowe_punkty":["5-10 rzeczy, które tłumaczy"],
 "wskazniki":[{"nazwa":"...","odczyt_teraz":"...","interpretacja":"...","nowy":false}],
 "warunki_scenariusze":[{"jesli":"...","to":"..."}],
 "os_czasu":[{"czas":"mm:ss","co_widac":"jaki wykres/wskaźnik jest na ekranie","co_mowi":"..."}],
 "sekcje_aplikacji":[{"sekcja":"Pulpit|Terminal/DCA|Chart Lab|Ryzyko|Nastroje|On-chain|Makro|Cykle|Kompas|Akademia|BRIEF|Surowce|Nowa sekcja","co_wyjasnia":"...","sugestia":"...","gdzie":"dokładna ścieżka z MAPY: zakładka → podzakładka → karta","laczy_z":"istniejąca karta/wskaźnik, który to wspiera lub dubluje","forma":"rozbudowa karty|przełącznik w karcie|seria na wykresie|scalenie/średnia z istniejącym|nowa karta obok|nowa sekcja"}],
-"pomysly_dla_cyclemetric":[{"pomysl":"...","dane_darmowe":"...","priorytet":"wysoki|sredni|niski","gdzie":"...","laczy_z":"...","forma":"..."}]}
+"pomysly_dla_cyclemetric":[{"pomysl":"...","dane_darmowe":"...","priorytet":"wysoki|sredni|niski","gdzie":"...","laczy_z":"...","forma":"..."}],
+"porownanie_z_aplikacja":[{"wskaznik":"...","u_tworcy":"odczyt/teza w filmie","w_cyclemetric":"nasz odczyt z listy AKTUALNE ODCZYTY albo 'brak'","wniosek":"zgodne / rozbieżne i dlaczego"}],
+"potrzebne_dane":[{"dane":"jakich danych brakuje aplikacji, żeby lepiej odtworzyć analizę z filmu","po_co":"co by to poprawiło","zrodlo_darmowe":"skąd wziąć za darmo albo 'brak'","gdzie":"miejsce z MAPY"}]}
 Opisuj tylko to, co naprawdę słychać i widać.
+Porównaj liczby z filmu z AKTUALNYMI ODCZYTAMI CYCLEMETRIC (jeśli są poniżej). Gdy twórca używa danych, których aplikacja nie ma, wpisz je do "potrzebne_dane".
 Każdą sugestię przypisz do miejsca z MAPY. Najpierw szukaj istniejącej karty i proponuj rozbudowę, przełącznik albo scalenie obok podobnych danych; nową kartę tylko, gdy nic nie pasuje.
-Jeśli film NIE dotyczy rynków, inwestowania, ekonomii ani krypto (np. gry, rozrywka), zwróć puste listy "sekcje_aplikacji" i "pomysly_dla_cyclemetric", a resztę wypełnij normalnie.
-${mapa}`;
+Jeśli film NIE dotyczy rynków, inwestowania, ekonomii ani krypto (np. gry, rozrywka), zwróć puste listy "sekcje_aplikacji" i "pomysly_dla_cyclemetric", a resztę wypełnij normalnie (wtedy też puste "porownanie_z_aplikacja" i "potrzebne_dane").
+${mapa}
+${odczyty}`;
 
 /** Wynik Gemini → karta odcinka (ta sama postać co z automatu w repo). */
 export function toEpisode(v: Video, d: Record<string, unknown>): Episode {
@@ -188,7 +193,8 @@ export function toEpisode(v: Video, d: Record<string, unknown>): Episode {
     wskazniki: arr<W>(d.wskazniki).map((w) => ({ n: w.nazwa ?? '', o: w.odczyt_teraz, i: w.interpretacja, nowy: !!w.nowy })),
     scenariusze: arr<S>(d.warunki_scenariusze).map((s) => `Jeśli ${s.jesli ?? ''} → ${s.to ?? ''}`),
     oc: arr<T>(d.os_czasu).map((t) => `[${t.czas ?? ''}] Ekran: ${t.co_widac ?? ''} · Mówi: ${t.co_mowi ?? ''}`),
-    sekcje: arr(d.sekcje_aplikacji), pomysly: arr(d.pomysly_dla_cyclemetric), local: true,
+    sekcje: arr(d.sekcje_aplikacji), pomysly: arr(d.pomysly_dla_cyclemetric),
+    porownanie: arr(d.porownanie_z_aplikacja), dane: arr(d.potrzebne_dane), local: true,
   };
 }
 
@@ -248,7 +254,7 @@ async function analyzeWith(v: Video, key: string, model: string): Promise<Episod
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({ contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${v.id}` } }, { text: PHONE_PROMPT(v.ch, await appMapText()) }] }],
+      body: JSON.stringify({ contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${v.id}` } }, { text: PHONE_PROMPT(v.ch, await appMapText(), appSnapshotText()) }] }],
         generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }),
     });
     if (!r.ok) throw new Error(`Gemini: HTTP ${r.status}`);

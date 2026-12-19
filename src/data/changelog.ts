@@ -13,6 +13,7 @@ export const CHANGELOG: Release[] = [
       'W Obserwowanych widać, o której limit się odnowi.',
       'Naprawione: po „Analizuj teraz” lista odcinków nie znika już do „Do analizy 0”. Gdy pamięć telefonu jest pełna albo YouTube chwilowo nie odpowie, nowe odcinki zostają na liście.',
       'Gdy serwery Google są przeciążone, telefon próbuje kolejnego modelu i mówi wprost, co się stało.',
+      'Analiza odcinka dostaje aktualne odczyty aplikacji (ryzyko, on-chain, nastroje) i porównuje je z liczbami twórcy. Mówi też, jakich danych aplikacji brakuje; te podpowiedzi trafiają do Sugestii jako „Dane do pozyskania”.',
     ],
   },
   {

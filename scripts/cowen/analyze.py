@@ -78,6 +78,7 @@ cytaty i transkrypcja w oryginalnym języku filmu):
  "kluczowe_punkty": ["5-10 najważniejszych rzeczy, które tłumaczy, każda 1-2 zdania"],
  "sekcje_aplikacji": [{"sekcja":"jedna z: Pulpit, Terminal/DCA, Chart Lab, Ryzyko, Nastroje, On-chain, Makro, Cykle, Kompas, Akademia, BRIEF, Surowce, Nowa sekcja","co_wyjasnia":"co z odcinka wyjaśnia lub uzupełnia tę sekcję","sugestia":"konkretne usprawnienie tej sekcji","gdzie":"DOKŁADNA ścieżka z MAPY APLIKACJI: zakładka → podzakładka → nazwa karty","laczy_z":"istniejąca karta/wskaźnik z mapy, który to wspiera, uzupełnia albo dubluje","forma":"rozbudowa istniejącej karty | przełącznik/opcja w karcie | nowa seria na istniejącym wykresie | scalenie lub średnia z istniejącym wskaźnikiem | nowa karta obok wskazanej | nowa sekcja (tylko gdy nic nie pasuje)"}],
  "pomysly_dla_cyclemetric": [{"pomysl":"...","dane_darmowe":"skąd wziąć dane za darmo albo 'brak'","priorytet":"wysoki|sredni|niski","gdzie":"jak wyżej","laczy_z":"jak wyżej","forma":"jak wyżej"}],
+ "potrzebne_dane": [{"dane":"jakich danych brakuje aplikacji CycleMetric, żeby odtworzyć analizę z filmu (np. konkretna seria on-chain, wskaźnik, rynek)","po_co":"co by to poprawiło w aplikacji","zrodlo_darmowe":"skąd wziąć za darmo albo 'brak'","gdzie":"miejsce z MAPY APLIKACJI"}],
  "transkrypcja": "PEŁNA dosłowna transkrypcja całego odcinka w oryginalnym języku, z znacznikiem [mm:ss] co ok. 30 s"
 }
 Opisuj tylko to, co faktycznie słychać i widać. Gdy czegoś nie da się odczytać, napisz 'nieczytelne'.
@@ -241,6 +242,9 @@ def to_md(v, d):
 ## Pomysły dla CycleMetric
 {lst(d.get('pomysly_dla_cyclemetric'), lambda p: f"- [{p.get('priorytet')}] {p.get('pomysl')} · dane: {p.get('dane_darmowe')}")}
 
+## Jakich danych brakuje aplikacji
+{lst(d.get('potrzebne_dane'), lambda x: f"- {x.get('dane')} · po co: {x.get('po_co','')} · źródło: {x.get('zrodlo_darmowe','')}")}
+
 ## Cytaty
 {lst(d.get('cytaty'), lambda c: f"- [{c.get('czas')}] “{c.get('tekst')}”")}
 
@@ -263,6 +267,7 @@ def write_feed(eps):
             "scenariusze": [f"Jeśli {x.get('jesli','')} → {x.get('to','')}" for x in d.get("warunki_scenariusze") or []],
             "sekcje": d.get("sekcje_aplikacji") or [],
             "pomysly": d.get("pomysly_dla_cyclemetric") or [],
+            "dane": d.get("potrzebne_dane") or [],
         })
     (OUT / "feed.json").write_text(json.dumps({"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "episodes": items}, ensure_ascii=False, indent=0))
     by = {}
@@ -272,6 +277,9 @@ def write_feed(eps):
             if x.get("sugestia"):
                 where = "".join(f" · {lab}: {x.get(k)}" for k, lab in (("gdzie", "gdzie"), ("laczy_z", "łączy z"), ("forma", "forma")) if x.get(k))
                 by.setdefault(x.get("sekcja") or "Inne", []).append(f"- {x['sugestia']}{where} ([{v['published']}]({v['file']}))")
+        for x in d.get("potrzebne_dane") or []:
+            if x.get("dane"):
+                by.setdefault("Dane do pozyskania", []).append(f"- {x['dane']} · po co: {x.get('po_co','?')} · źródło: {x.get('zrodlo_darmowe','?')} ([{v['published']}]({v['file']}))")
         for x in d.get("pomysly_dla_cyclemetric") or []:
             by.setdefault("Pomysły ogólne", []).append(f"- [{x.get('priorytet','?')}] {x.get('pomysl','')} · dane: {x.get('dane_darmowe','?')} ([{v['published']}]({v['file']}))")
     (OUT / "SUGESTIE.md").write_text("# Sugestie usprawnień CycleMetric z odcinków twórców\n\nGenerowane automatycznie.\n\n" +
