@@ -20,6 +20,17 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.31.12',
+    changes: ['new', 'fix'],
+    date: '19.12.2026',
+    title: 'Artykuły: przycisk Odśwież i raporty Cowena',
+    items: [
+      'W Wiadomości → Artykuły jest przycisk Odśwież z godziną sprawdzenia: od razu widać, czy przyszły nowe notatki.',
+      'Automat czyta darmowe raporty Benjamina Cowena (z PDF) i porównuje każdy tekst z bieżącymi danymi aplikacji.',
+      'Poprawka: raporty Cowena mają krótkie tytuły zamiast całego opisu.',
+    ],
+  },
+  {
     version: '1.30.11',
     changes: ['new'],
     date: '19.12.2026',
