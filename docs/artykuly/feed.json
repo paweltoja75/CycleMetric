@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-19T14:16:35Z",
+"updated": "2026-12-19T14:24:01Z",
 "articles": [
 {
 "id": "a-news-2026-12-19",
@@ -794,6 +794,221 @@
 "zgodnosc": "",
 "sekcje": [],
 "pomysly": []
+},
+{
+"id": "a-6420c2b4c74f",
+"kind": "art",
+"title": "Asymmetric Tail Curvature in Bitcoin Price Quantiles",
+"date": "2026-05-29",
+"pub": "2026-05-29T12:00:00Z",
+"ch": "Benjamin Cowen: raporty",
+"url": "https://benjamincowen.com/reports/asymmetric-tail-curvature-in-bitcoin-price-quantiles",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-05-29_benjamin-cowen-raporty_6420c2.md",
+"teza": "Asymetryczna krzywizna ogonów rozkładu cen Bitcoina lepiej opisuje historyczne zachowanie cen niż tradycyjne modele jednorodnej elastyczności.",
+"nastawienie": "niedzwiedzi",
+"horyzont": "cały okres 2010‑2026 (cztery cykle halvingu)",
+"streszczenie": "Artykuł wprowadza asymetryczną kwadratową regresję kwantylową, pozwalającą na odrębne krzywizny ogonów rozkładu cen Bitcoina. Autor znajduje istotną asymetrię Δb = -0.302, przy czym krzywizna górnego ogona (bᴴᴵ = -0.326) jest statystycznie istotna, a dolnego (bᴸᴼ = -0.024) nieodróżnialna od zera. Tradycyjne modele (OLS power‑law, S2F, S2FX) wykazują systematyczne, optymistyczne błędy prognoz, nawet do +1 699 %. Asymetryczna specyfikacja redukuje błąd check‑loss w górnym ogonie o 26‑29 % w porównaniu do liniowego modelu. Wyniki sugerują, że spekulacyjny górny ogon jest coraz bardziej „ściśliwy”, co może tłumaczyć spadek cen względem długoterminowych średnich. Autor podkreśla, że parametry krzywizny są identyfikowane na całej próbce czterech cykli halvingu, a nie na podokresach.",
+"punkty": [
+"Δb = bᴴᴵ − bᴸᴼ = -0.302, przy czym bᴴᴵ = -0.326 jest istotne statystycznie, a bᴸᴼ = -0.024 nieodróżnialne od zera.",
+"Trzy popularne modele (OLS power‑law, S2F, S2FX) mają systematyczny optymistyczny błąd prognozy: +32.1 %, +294.5 % i +1 699 % odpowiednio.",
+"Asymetryczna specyfikacja zmniejsza check‑loss w górnym ogonie o 26.7‑29.1 % przy kwantylach Q75‑Q99.",
+"Testy bootstrap wykazują istotność asymetrii (p‑wartość pełnego bootstrapu = 0.012, skoncentrowane ≤0.006).",
+"Model jest oparty na 5 788 dziennych obserwacjach od 2010 do 2026 i obejmuje cztery cykle halvingu.",
+"Dolny ogon zachowuje się prawie liniowo, co wspiera wcześniejsze modele power‑law dla niskich kwantyli.",
+"Metodologia jest przenośna na inne długoterminowe procesy cenowe, gdzie strukturalne i spekulacyjne reżimy różnią się w ogonach."
+],
+"liczby": [
+"Δb (różnica krzywizny): -0.302 (2026‑05‑29)",
+"bᴴᴵ (krzywizna górnego ogona): -0.326 (2026‑05‑29)",
+"bᴸᴼ (krzywizna dolnego ogona): -0.024 (2026‑05‑29)",
+"Pełny bootstrap p‑value: 0.012",
+"Skoncentrowany bootstrap p‑value (14‑90 dni): ≤0.006",
+"Check‑loss improvement (Q75‑Q99): +26.7 % do +29.1 %",
+"Geometric mean error OLS power‑law (2019‑2026): +32.1 %",
+"Geometric mean error S2F (2019‑2026): +294.5 %",
+"Geometric mean error S2FX (2019‑2026): +1 699 %",
+"Liczba obserwacji dziennych: 5 788 (2010‑2026)"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "Δb (asymetryczna krzywizna)",
+"o": "-0.302",
+"i": "Ujemna wartość wskazuje silniejszą krzywiznę górnego ogona, co sugeruje malejącą zdolność spekulacyjnego kapitału do wywoływania dużych ruchów cenowych",
+"nowy": false
+},
+{
+"n": "bᴴᴵ (krzywizna górnego ogona)",
+"o": "-0.326",
+"i": "Statystycznie istotna, wskazuje na coraz mniejsze przyrosty cen przy rosnącym kapitale spekulacyjnym",
+"nowy": false
+},
+{
+"n": "bᴸᴼ (krzywizna dolnego ogona)",
+"o": "-0.024",
+"i": "Nieodróżnialny od zera, co oznacza prawie liniowy zachowanie przy spadkach cen",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli Δb < -0.25 → Spadkowy scenariusz – dalsze osłabienie ceny BTC",
+"Jeśli Δb > -0.05 → Neutralny scenariusz – brak wyraźnej asymetrii, ceny mogą oscylować wokół średniej 200‑tygodniowej"
+],
+"scen": [
+{
+"jesli": "Δb < -0.25",
+"to": "Spadkowy scenariusz – dalsze osłabienie ceny BTC",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 50000.0
+},
+{
+"m": "fng",
+"op": "<",
+"prog": 20.0
+},
+{
+"m": "btc_ryzyko",
+"op": ">",
+"prog": 0.6
+}
+]
+},
+{
+"jesli": "Δb > -0.05",
+"to": "Neutralny scenariusz – brak wyraźnej asymetrii, ceny mogą oscylować wokół średniej 200‑tygodniowej",
+"kierunek": "neutralny",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": ">",
+"prog": 60000.0
+},
+{
+"m": "btc_ryzyko",
+"op": "<",
+"prog": 0.4
+}
+]
+}
+],
+"zgodnosc": "",
+"sekcje": [],
+"pomysly": []
+},
+{
+"id": "a-6456ef4e24a3",
+"kind": "art",
+"title": "Macro Risk Memo (May 2026)",
+"date": "2026-05-18",
+"pub": "2026-05-18T12:00:00Z",
+"ch": "Benjamin Cowen: raporty",
+"url": "https://benjamincowen.com/reports/macro-risk-memo-may-2026",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-05-18_benjamin-cowen-raporty_6456ef.md",
+"teza": "Gospodarka USA wykazuje późnokcyklową rezyliencję, ale rosnąca inflacja może doprowadzić do pułapki, w której Fed będzie zmuszony wybierać między rynkiem pracy a stabilnością cen.",
+"nastawienie": "neutralny",
+"horyzont": "1-2 lata",
+"streszczenie": "Raport Benjamina Cowena z 18 maja 2026 r. ocenia obecną sytuację makroekonomiczną jako późnokcyklową rezyliencję przy jednoczesnym powrocie presji inflacyjnej. Autor podkreśla, że rynek pracy pozostaje względnie stabilny, a wskaźniki zatrudnienia nie wykazują gwałtownego pogorszenia, co hamuje natychmiastowy recesyjny zwrot. Jednocześnie rosną ceny ropy i producentów, co może wywołać podażowo‑napędzaną inflację, utrudniającą Fedowi jednoczesne wsparcie rynku pracy i cen. Cowen prognozuje, że pełny koniec cyklu może nastąpić dopiero za 1‑2 lata, a w krótkim terminie zaleca defensywną pozycję z taktycznym wykorzystaniem słabości rynku. Wskazuje na potrzebę monitorowania początkowych roszczeń o zasiłek, wskaźników otwarć miejsc pracy oraz dynamiki inflacji, aby ocenić, czy gospodarka przejdzie w fazę samonapędzającej się recesji.",
+"punkty": [
+"Rynek pracy pozostaje stosunkowo odporny – początkowe roszczenia o zasiłek wynoszą 211 tys., a wskaźniki zatrudnienia nie wykazują gwałtownego spadku.",
+"Inflacja zaczyna ponownie rosnąć, napędzana głównie przez ceny energii i producentów, co zwiększa ryzyko późnokcyklowej stagnacji.",
+"Polityka Fed pozostaje restrykcyjna, a jednoczesne utrzymanie wysokich stóp procentowych i rosnącej inflacji może stworzyć tzw. \"late‑cycle trap\".",
+"Ceny aktywów pozostają wysokie – S&P 500 ≈ 7 378, złoto ≈ 4 542 USD, Bitcoin ≈ 76 433 USD.",
+"Autor prognozuje, że pełny koniec cyklu może nastąpić dopiero za 1‑2 lata, zalecając defensywną pozycję z taktycznym wykorzystaniem słabości rynku."
+],
+"liczby": [
+"S&P 500: 7,378 (May 18, 2026)",
+"Gold: $4,542 (May 18, 2026)",
+"Bitcoin: $76,433 (May 18, 2026)",
+"Initial claims: 211k (May 2026)"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "btc_cena",
+"o": "76,433",
+"i": "Wysoka cena wskazuje na utrzymującą się wycenę aktywów, co wspiera defensywną postawę, ale jednocześnie podkreśla ryzyko korekty przy dalszej inflacji",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli inflacja CPI roczna > 3% i initial_claims > 250k → spadek ceny BTC i zwiększone ryzyko recesji",
+"Jeśli inflacja CPI roczna < 2% i initial_claims stabilne < 200k → utrzymanie wysokiej ceny BTC i dalsza rezyliencja rynku"
+],
+"scen": [
+{
+"jesli": "inflacja CPI roczna > 3% i initial_claims > 250k",
+"to": "spadek ceny BTC i zwiększone ryzyko recesji",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "cpi_rr",
+"op": ">",
+"prog": 3.0
+}
+]
+},
+{
+"jesli": "inflacja CPI roczna < 2% i initial_claims stabilne < 200k",
+"to": "utrzymanie wysokiej ceny BTC i dalsza rezyliencja rynku",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "cpi_rr",
+"op": "<",
+"prog": 2.0
+}
+]
+}
+],
+"zgodnosc": "",
+"sekcje": [
+{
+"sekcja": "Makro → Płynność",
+"co_wyjasnia": "Artykuł opisuje restrykcyjną płynność i rosnącą inflację, co uzupełnia kartę \"Płynność netto Fed\"",
+"sugestia": "Dodaj wskaźnik \"Inflacja energii (EIA)\" jako dodatkową serię w wykresie płynności",
+"gdzie": "Analiza → Makro → Płynność",
+"laczy_z": "Płynność netto Fed",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"sekcja": "Ryzyko → Ryzyko",
+"co_wyjasnia": "Autor podkreśla ryzyko późnokcyklowej pułapki Fed, co można odzwierciedlić w wskaźniku ryzyka łącznego",
+"sugestia": "Wprowadź dodatkowy parametr \"Late‑Cycle Risk\" oparty na kombinacji CPI i initial claims",
+"gdzie": "Analiza → Ryzyko → Ryzyko",
+"laczy_z": "Wskaźnik ryzyka",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Cykle → Gdzie jesteśmy",
+"co_wyjasnia": "Prognoza 1‑2 lata do końca cyklu pasuje do sekcji \"Zegar cyklu\"",
+"sugestia": "Uzupełnij opis aktualnego etapu o wskaźnik \"Late‑Cycle Fragility\" wyliczany z danych inflacji i rynku pracy",
+"gdzie": "Analiza → Cykle → Gdzie jesteśmy",
+"laczy_z": "Zegar cyklu",
+"forma": "przełącznik/opcja w karcie"
+}
+],
+"pomysly": [
+{
+"pomysl": "Dodanie wykresu początkowych roszczeń o zasiłek (initial claims) jako wskaźnika wczesnego ostrzegania recesji",
+"dane_darmowe": "US Department of Labor (FRED)",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "Wykres ryzyka",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"pomysl": "Wprowadzenie wskaźnika \"Inflacja energii\" (EIA) jako komponentu oceny późnokcyklowej inflacji",
+"dane_darmowe": "U.S. Energy Information Administration (EIA)",
+"priorytet": "sredni",
+"gdzie": "Analiza → Makro → Płynność",
+"laczy_z": "Płynność netto Fed",
+"forma": "nowa seria na istniejącym wykresie"
+}
+]
 }
 ]
 }

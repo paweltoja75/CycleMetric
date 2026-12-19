@@ -1,0 +1,131 @@
+{
+ "streszczenie": "Raport Benjamina Cowena z 18 maja 2026 r. ocenia obecną sytuację makroekonomiczną jako późnokcyklową rezyliencję przy jednoczesnym powrocie presji inflacyjnej. Autor podkreśla, że rynek pracy pozostaje względnie stabilny, a wskaźniki zatrudnienia nie wykazują gwałtownego pogorszenia, co hamuje natychmiastowy recesyjny zwrot. Jednocześnie rosną ceny ropy i producentów, co może wywołać podażowo‑napędzaną inflację, utrudniającą Fedowi jednoczesne wsparcie rynku pracy i cen. Cowen prognozuje, że pełny koniec cyklu może nastąpić dopiero za 1‑2 lata, a w krótkim terminie zaleca defensywną pozycję z taktycznym wykorzystaniem słabości rynku. Wskazuje na potrzebę monitorowania początkowych roszczeń o zasiłek, wskaźników otwarć miejsc pracy oraz dynamiki inflacji, aby ocenić, czy gospodarka przejdzie w fazę samonapędzającej się recesji.",
+ "teza_glowna": "Gospodarka USA wykazuje późnokcyklową rezyliencję, ale rosnąca inflacja może doprowadzić do pułapki, w której Fed będzie zmuszony wybierać między rynkiem pracy a stabilnością cen.",
+ "nastawienie": "neutralny",
+ "horyzont": "1-2 lata",
+ "kluczowe_punkty": [
+  "Rynek pracy pozostaje stosunkowo odporny – początkowe roszczenia o zasiłek wynoszą 211 tys., a wskaźniki zatrudnienia nie wykazują gwałtownego spadku.",
+  "Inflacja zaczyna ponownie rosnąć, napędzana głównie przez ceny energii i producentów, co zwiększa ryzyko późnokcyklowej stagnacji.",
+  "Polityka Fed pozostaje restrykcyjna, a jednoczesne utrzymanie wysokich stóp procentowych i rosnącej inflacji może stworzyć tzw. \"late‑cycle trap\".",
+  "Ceny aktywów pozostają wysokie – S&P 500 ≈ 7 378, złoto ≈ 4 542 USD, Bitcoin ≈ 76 433 USD.",
+  "Autor prognozuje, że pełny koniec cyklu może nastąpić dopiero za 1‑2 lata, zalecając defensywną pozycję z taktycznym wykorzystaniem słabości rynku."
+ ],
+ "liczby": [
+  {
+   "co": "S&P 500",
+   "wartosc": "7,378 (May 18, 2026)"
+  },
+  {
+   "co": "Gold",
+   "wartosc": "$4,542 (May 18, 2026)"
+  },
+  {
+   "co": "Bitcoin",
+   "wartosc": "$76,433 (May 18, 2026)"
+  },
+  {
+   "co": "Initial claims",
+   "wartosc": "211k (May 2026)"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "btc_cena",
+   "definicja": "Cena Bitcoina w USD",
+   "odczyt_teraz": "76,433",
+   "interpretacja": "Wysoka cena wskazuje na utrzymującą się wycenę aktywów, co wspiera defensywną postawę, ale jednocześnie podkreśla ryzyko korekty przy dalszej inflacji",
+   "nowy": false
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "inflacja CPI roczna > 3% i initial_claims > 250k",
+   "to": "spadek ceny BTC i zwiększone ryzyko recesji",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "cpi_rr",
+     "op": ">",
+     "prog": "3"
+    },
+    {
+     "m": "initial_claims",
+     "op": ">",
+     "prog": "250000"
+    }
+   ]
+  },
+  {
+   "jesli": "inflacja CPI roczna < 2% i initial_claims stabilne < 200k",
+   "to": "utrzymanie wysokiej ceny BTC i dalsza rezyliencja rynku",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "cpi_rr",
+     "op": "<",
+     "prog": "2"
+    },
+    {
+     "m": "initial_claims",
+     "op": "<",
+     "prog": "200000"
+    }
+   ]
+  }
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Makro → Płynność",
+   "co_wyjasnia": "Artykuł opisuje restrykcyjną płynność i rosnącą inflację, co uzupełnia kartę \"Płynność netto Fed\"",
+   "sugestia": "Dodaj wskaźnik \"Inflacja energii (EIA)\" jako dodatkową serię w wykresie płynności",
+   "gdzie": "Analiza → Makro → Płynność",
+   "laczy_z": "Płynność netto Fed",
+   "forma": "nowa seria na istniejącym wykresie"
+  },
+  {
+   "sekcja": "Ryzyko → Ryzyko",
+   "co_wyjasnia": "Autor podkreśla ryzyko późnokcyklowej pułapki Fed, co można odzwierciedlić w wskaźniku ryzyka łącznego",
+   "sugestia": "Wprowadź dodatkowy parametr \"Late‑Cycle Risk\" oparty na kombinacji CPI i initial claims",
+   "gdzie": "Analiza → Ryzyko → Ryzyko",
+   "laczy_z": "Wskaźnik ryzyka",
+   "forma": "rozbudowa istniejącej karty"
+  },
+  {
+   "sekcja": "Cykle → Gdzie jesteśmy",
+   "co_wyjasnia": "Prognoza 1‑2 lata do końca cyklu pasuje do sekcji \"Zegar cyklu\"",
+   "sugestia": "Uzupełnij opis aktualnego etapu o wskaźnik \"Late‑Cycle Fragility\" wyliczany z danych inflacji i rynku pracy",
+   "gdzie": "Analiza → Cykle → Gdzie jesteśmy",
+   "laczy_z": "Zegar cyklu",
+   "forma": "przełącznik/opcja w karcie"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Dodanie wykresu początkowych roszczeń o zasiłek (initial claims) jako wskaźnika wczesnego ostrzegania recesji",
+   "dane_darmowe": "US Department of Labor (FRED)",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "Wykres ryzyka",
+   "forma": "nowa seria na istniejącym wykresie"
+  },
+  {
+   "pomysl": "Wprowadzenie wskaźnika \"Inflacja energii\" (EIA) jako komponentu oceny późnokcyklowej inflacji",
+   "dane_darmowe": "U.S. Energy Information Administration (EIA)",
+   "priorytet": "sredni",
+   "gdzie": "Analiza → Makro → Płynność",
+   "laczy_z": "Płynność netto Fed",
+   "forma": "nowa seria na istniejącym wykresie"
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-6456ef4e24a3",
+  "kind": "art",
+  "title": "Macro Risk Memo (May 2026)",
+  "ch": "Benjamin Cowen: raporty",
+  "date": "2026-05-18",
+  "pub": "2026-05-18T12:00:00Z",
+  "url": "https://benjamincowen.com/reports/macro-risk-memo-may-2026",
+  "file": "wpisy/2026-05-18_benjamin-cowen-raporty_6456ef.md"
+ }
+}
