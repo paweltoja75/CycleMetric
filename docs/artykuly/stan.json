@@ -12,30 +12,28 @@
   "a-6420c2b4c74f",
   "a-6456ef4e24a3",
   "a-063a9a551f30",
-  "a-4ac774fab7bd"
+  "a-4ac774fab7bd",
+  "a-fabba1bb0ea7",
+  "a-b6df0e2d9ea7"
  ],
- "bledy": {
-  "a-fabba1bb0ea7": "2026-12-20: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n"
- },
+ "bledy": {},
  "dzis": [
-  1797671639.5137465,
-  1797671679.4164364,
-  1797671738.8635004,
-  1797672524.6216688,
   1797689440.8379443,
   1797689481.389537,
   1797690165.5163376,
   1797690206.2479126,
   1797744171.0547135,
   1797744210.7765212,
-  1797744250.3558035
+  1797744250.3558035,
+  1797770415.372796,
+  1797770473.583245
  ],
  "proby": {
   "a-994927734899": 1797644799.9623845,
   "a-fabba1bb0ea7": 1797744294.254361
  },
  "rss_bledy": {
-  "Lyn Alden": "2026-12-20: not well-formed (invalid token): line 1, column 119",
+  "Ecoinometrics": "2026-12-20: HTTP Error 403: Forbidden",
   "CoinDesk": "2026-12-20: HTTP Error 429: Too Many Requests"
  },
  "przeglad_at": 1797744171.0547123

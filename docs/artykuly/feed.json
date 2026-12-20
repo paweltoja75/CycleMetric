@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20T05:25:29Z",
+"updated": "2026-12-20T12:41:48Z",
 "articles": [
 {
 "id": "a-news-2026-12-20",
@@ -780,6 +780,59 @@
 "pomysly": []
 },
 {
+"id": "a-fabba1bb0ea7",
+"kind": "art",
+"title": "Bitcoin and the Cycle Clock (October 2026)",
+"date": "2026-10-30",
+"pub": "2026-10-30T12:00:00Z",
+"ch": "Benjamin Cowen: raporty",
+"url": "https://benjamincowen.com/reports/bitcoin-and-the-cycle-clock-october-2026",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-10-30_benjamin-cowen-raporty_fabba1.md",
+"teza": "Bitcoin znajduje się w fazie końcowej spadku cyklu, z wysokim ryzykiem dalszych spadków i możliwością dyslokacji w złotym kieszeni.",
+"nastawienie": "niedzwiedzi",
+"horyzont": "tygodnie/miesiące",
+"streszczenie": "Autor opisuje, że Bitcoin w październiku 2026 r. spadł do ok. 77 000 USD, czyli o 13 % w roku i 39 % poniżej szczytu z października 2025 r. Analiza cyklu wskazuje, że jesteśmy w oknie, w którym poprzednie bessy osiągały dno (dni 363‑406 po szczycie) oraz w fazie, w której może nastąpić dyslokacja cenowa w tzw. złotym kieszeni (47‑67 k USD). Autor przewiduje dalszy spadek w Q4, z potencjalnym wsparciem przy poziomie $73‑75 k i ryzykiem tail‑risk przy $38 k. Najważniejsze wskaźniki to spadek poniżej $83 k, duże odpływy z ETF‑ów (> 635 mln USD) oraz silny dolar (DXY ≈ 102,2).",
+"punkty": [
+"Bitcoin spadł do $77 139, czyli o 13 % YTD i 39 % poniżej szczytu z października 2025 r.",
+"Złamanie poziomu $83 000 w cotygodniowych zamknięciach (82 002, 80 048, 77 100) osłabiło sygnał breakoutu.",
+"Cykl wskazuje, że jesteśmy 390 dni po szczycie i 925 dni po halvingu, w oknie, w którym poprzednie bessy znajdowały dno.",
+"Obecny spadek jest płytszy (54 % od szczytu) niż w poprzednich cyklach (77‑84 %).",
+"Złota kieszeń (47‑67 k USD) to ryzyko dyslokacji; realized price $54 k leży w tym przedziale.",
+"Tail‑risk przy cenie zbalansowanej $38 k, gdzie najgłębsze poprzednie dna się znajdowały.",
+"W dniu 23 10 odnotowano odpływy z spot ETF ponad $635 mln; dolar DXY ≈ 102,2, akcje spadły (Nasdaq ‑8 %).",
+"Spodziewany Q4 low przed grudniem; przełamanie $73‑75 k będzie sygnałem dalszego spadku."
+],
+"liczby": [
+"btc_cena: 77 139 USD (30‑10‑2026)",
+"realized_price: 54 000 USD (30‑10‑2026)",
+"weekly_close_18_oct: 82 002 USD",
+"weekly_close_25_oct: 80 048 USD",
+"weekly_close_30_oct: 77 100 USD",
+"spot_etf_outflow_one_day: > 635 mln USD (23‑10‑2026)",
+"dxy: 102,2 (30‑10‑2026)",
+"dominacja_BTC_bez_stablecoinów: 67 % (30‑10‑2026)",
+"regression_1st_percentile: 72 100 USD",
+"golden_pocket_range: 47 000‑67 000 USD",
+"balanced_price_tail_risk: 38 000 USD",
+"days_past_cycle_peak: 390 dni",
+"days_past_halving: 925 dni"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "btc_cena",
+"o": "77 139",
+"i": "Spadek poniżej $83 k potwierdza korektę; cena wciąż powyżej poziomu realized price $54 k",
+"nowy": false
+}
+],
+"scenariusze": [],
+"scen": [],
+"zgodnosc": "",
+"sekcje": [],
+"pomysly": []
+},
+{
 "id": "a-a767d57791aa",
 "kind": "art",
 "title": "The Triple Squeeze (September 2026)",
@@ -1260,6 +1313,37 @@
 "forma": "nowa seria na istniejącym wykresie"
 }
 ]
+},
+{
+"id": "a-b6df0e2d9ea7",
+"kind": "art",
+"title": "Crypto Risk Memo (Q2 2026)",
+"date": "2026-04-15",
+"pub": "2026-04-15T12:00:00Z",
+"ch": "Benjamin Cowen: raporty",
+"url": "https://benjamincowen.com/reports/crypto-risk-memo-q2-2026",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-04-15_benjamin-cowen-raporty_b6df0e.md",
+"teza": "Rynek kryptowalut jest w fazie późnego cyklu z ograniczoną płynnością i słabą participacją, co zwiększa ryzyko dalszego spadku cen.",
+"nastawienie": "niedzwiedzi",
+"horyzont": "miesiące",
+"streszczenie": "Bitcoin i rynek kryptowalut znajdują się w fazie późnego cyklu, charakteryzującej się ograniczoną płynnością, słabą participacją oraz rosnącą dominacją BTC. Pomimo częściowego resetu wskaźników on‑chain, rynek nie osiągnął poziomów typowych dla trwałych dno cyklu, co zwiększa ryzyko dalszego spadku. Autor zaleca zachowanie kapitału z selektywnym, taktycznym inwestowaniem, a nie agresywną ekspozycję. Wniosek: rynek jest w stanie „time‑based capitulation”, gdzie nadmiar zostaje rozładowany przez długą konsolidację i sporadyczne rally, a nie gwałtowną likwidację.",
+"punkty": [
+"Bitcoin spadł z ~126 k do ~60 k, co stanowi ponad 50 % spadku, a następnie odbił się do średnich 70 k.",
+"Wskaźniki on‑chain i zachowania użytkowników wykazały częściowy reset, ale nie osiągnęły poziomów typowych dla trwałych dno cyklu.",
+"Płynność globalna jest ograniczona, a prognozy podwyżek stóp procentowych opóźnione, co utrudnia rozwój rynku.",
+"Dominacja BTC (po korekcie dla stablecoinów) rośnie, a wskaźnik szerokości rynku (advance‑decline) spada, co wskazuje na słabą participację.",
+"Autor podkreśla, że rynek może doświadczać krótkotrwałych rally, ale nie będzie to trwałe, a dalszy spadek jest możliwy.",
+"Zalecenie: zachować kapitał i inwestować selektywnie, unikając agresywnego ekspozycji.",
+"Wniosek: rynek jest w stanie „time‑based capitulation”, gdzie nadmiar zostaje rozładowany przez długą konsolidację i sporadyczne rally, a nie gwałtowną likwidację."
+],
+"liczby": [],
+"najwazniejsze": [],
+"wskazniki": [],
+"scenariusze": [],
+"scen": [],
+"zgodnosc": "",
+"sekcje": [],
+"pomysly": []
 }
 ]
 }
