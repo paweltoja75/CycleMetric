@@ -4,6 +4,10 @@ Generowane automatycznie z odcinków.
 
 | Wskaźnik | Ile razy | Ostatnio | Ostatni odczyt | Definicja | Odcinki |
 |---|---|---|---|---|---|
+| Year-To-Date ROI Midterm Average | 1 | 2026-12-19 | W granicach pasma -1 odchylenia standardowego | Średnia arytmetyczna stóp zwrotu YTD z lat wyborów midterm (2014, 2018, 2022) wraz ze wstęgami odchylenia standardowego. | [2026-12-19](odcinki/2026-12-19_Dv02OZrMesc.md) |
+| Cycle Peak ROI | 1 | 2026-12-19 | -63% od szczytu (średnia historyczna: -75%) | Wskaźnik obsunięcia i zwrotu mierzony od szczytu cyklu w funkcji upływu dni. | [2026-12-19](odcinki/2026-12-19_Dv02OZrMesc.md) |
+| ITC Net Liquidity | 1 | 2026-12-19 | Faza spłaszczenia / presji redukcyjnej | Miara płynności banku centralnego (bilans Fed minus TGA i RRP) powiązana z kursem BTC. | [2026-12-19](odcinki/2026-12-19_Dv02OZrMesc.md) |
+| Historical Social Risk (Ryzyko Społeczne) | 1 | 2026-12-19 | Poniżej 0,10 (skrajna apatia) | Zagregowany wskaźnik sentymentu bazujący na wyszukiwaniach Google, wyświetleniach YouTube i zaangażowaniu społecznym (0-1). | [2026-12-19](odcinki/2026-12-19_Dv02OZrMesc.md) |
 | 200-Week Simple Moving Average (200W SMA) | 1 | 2026-12-19 | ~0,3% premii powyżej 200W SMA | Średnia arytmetyczna cen zamknięcia Bitcoina z ostatnich 200 tygodni, traktowana przez Saylora jako fundamentalna wartość księgowa (book value) ekosystemu Bitcoina. | [2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md) |
 | BTC Breakeven ARR (Wymagana roczna stopa zwrotu) | 1 | 2026-12-19 | 2,4% ARR | Minimalna stopa wzrostu ceny Bitcoina rocznie w ujęciu 4-letnim potrzebna do pełnego sfinansowania dywidend z akcji preferowanych STRC bez konieczności redukcji rezerw. | [2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md) |
 | Volatility Transformer Ratio (Wskaźnik transformacji zmienności) | 1 | 2026-12-19 | BTC 35% -> STRC 8% / MSTR 72% | Relacja rozbicia 30-dniowej zmienności historycznej zabezpieczenia BTC (35%) na zmienność instrumentu dłużnego STRC (8%) i kapitału akcyjnego MSTR (72%). | [2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md) |
@@ -52,6 +56,13 @@ Generowane automatycznie z odcinków.
 | Loan-to-Value (LTV) w finansowaniu hybrydowym | 1 | 2026-12-13 | Maksymalnie 20% na Bitcoinie; ok. 50-60% na nieruchomościach | Stosunek wartości zaciągniętego długu do wartości zabezpieczenia. | [2026-12-13](odcinki/2026-12-13_kv-m8EFYvi8.md) |
 
 ## Wykresy
+- Year To Date ROI (1×)
+- Cycle Bottom ROI (1×)
+- Cycle Peak ROI (1×)
+- QT Bear Markets (1×)
+- BTC/USD Chart z Net Liquidity (1×)
+- Historical Social Risk (1×)
+- ROI After Halving (Halving to Halving) (1×)
 - Bitcoin vs 200W Simple Moving Average (1×)
 - Adopcja Bitcoina w 25 największych bankach globalnych r/r (1×)
 - Koszt inteligencji sztucznej vs Podaż Bitcoina (1×)

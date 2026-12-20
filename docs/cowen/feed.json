@@ -1,6 +1,142 @@
 {
-"updated": "2026-12-19T22:57:51Z",
+"updated": "2026-12-20T02:02:33Z",
 "episodes": [
+{
+"id": "Dv02OZrMesc",
+"title": "Bitcoin Market Cycles",
+"date": "2026-12-19",
+"pub": "2026-12-19T23:00:13+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=Dv02OZrMesc",
+"thumb": "https://i.ytimg.com/vi/Dv02OZrMesc/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-19_Dv02OZrMesc.md",
+"teza": "Cykliczne zachowanie Bitcoina pozostaje nienaruszone i wiernie odzwierciedla wcześniejsze cykle midterm oraz analogię zacieśniania QT z lat 2018–2019 z uwzględnieniem malejących zwrotów.",
+"nastawienie": "neutralny",
+"horyzont": "miesiące / cykl",
+"streszczenie": "Benjamin Cowen szczegółowo analizuje strukturę cykli Bitcoina, porównując obecną dynamikę rynku do historycznych okresów bazy i bessy. Wskazuje, że z perspektywy zwrotu od początku roku (Year-to-Date ROI) oraz zachowania w latach midterm (wyborów środka kadencji w USA), Bitcoin wykazuje wysoką powtarzalność cykliczną, mieszcząc się w pasmach odchylenia standardowego. Analiza obsunięcia od szczytu (Cycle Peak ROI) oraz czasu trwania od dołka (Cycle Bottom ROI) pokazuje, że rynek znajduje się w fazie wyznaczania bazy, a obecny spadek jest płytszy niż historyczna średnia (ok. 63% vs 75%). Kluczową analogią pozostaje cykl 2018–2019 i ówczesne zacieśnianie ilościowe (QT), gdzie szczyt z 2019 roku wyznaczyła rynkowa apatia przy rosnącej dominacji BTC i braku manii detalicznej, co potwierdza wskaźnik Social Risk. Cowen podkreśla, że struktura zachowania po halvingu również wpisuje się w znany schemat: bessa w roku midterm, budowanie bazy w roku przedhalvingowym i dynamiczne wzrosty po halvingu. Podsumowując, zachowanie Bitcoina nie odbiega od historycznych norm, a kluczem do zrozumienia obecnych wycen jest teoria malejących zwrotów (diminishing returns).",
+"punkty": [
+"Cykliczność Bitcoina w latach midterm (wyborczych) cechuje się wysoką powtarzalnością i prowadzi do rynkowego dna w drugiej połowie roku.",
+"Mierząc obsunięcie peak-to-peak, obecny rynek niedźwiedzia jest łagodniejszy (-63%) niż historyczna średnia (-75%).",
+"Szczyt z 2019 roku to kluczowy punkt odniesienia ('apathetic top') – cechował się brakiem manii na altcoinach, wzrostem dominacji BTC i zbiegł się z końcówką QT.",
+"Zainteresowanie detaliczne mierzone przez Social Risk spadło w skrajne rejony (<0,10), co wyklucza euforyczny charakter szczytu.",
+"Pomiary od halvingu do halvingu potwierdzają, że wyceny znajdują się w fazie budowy długoterminowego dna.",
+"Niezrozumienie zasady malejących zwrotów (diminishing returns) jest główną przyczyną rozczarowania inwestorów skalą wzrostów."
+],
+"wskazniki": [
+{
+"n": "Year-To-Date ROI Midterm Average",
+"o": "W granicach pasma -1 odchylenia standardowego",
+"i": "Spadek cenowy wpisuje się w standardowy profil roku wyborczego w USA.",
+"nowy": false
+},
+{
+"n": "Cycle Peak ROI",
+"o": "-63% od szczytu (średnia historyczna: -75%)",
+"i": "Obecna bessa jest procentowo łagodniejsza niż średnia z poprzednich 3 cykli.",
+"nowy": false
+},
+{
+"n": "ITC Net Liquidity",
+"o": "Faza spłaszczenia / presji redukcyjnej",
+"i": "Ruch cenowy BTC jest odzwierciedleniem dłuższego cyklu zacieśniania płynności.",
+"nowy": true
+},
+{
+"n": "Historical Social Risk (Ryzyko Społeczne)",
+"o": "Poniżej 0,10 (skrajna apatia)",
+"i": "Potwierdzenie analogii szczytu z 2019 r. ('apathetic top') – brak euforii tłumu, co wyklucza klasyczny szczyt bańki.",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli Bitcoin powtórzy średnią trajektorię lat midterm w pasmach 1 odchylenia standardowego → Dno cyklu zostanie wyznaczone w obecnym oknie czasowym, a rok przedhalvingowy przyniesie powolną budowę bazy z lekkim byczym nastawieniem",
+"Jeśli Struktura QT i zacieśniania płynności utrzyma się dłużej bez luzowania → Konsolidacja i formowanie bazy mogą przedłużyć się bardziej niż w cyklu 2018-2019"
+],
+"scen": [
+{
+"jesli": "Bitcoin powtórzy średnią trajektorię lat midterm w pasmach 1 odchylenia standardowego",
+"to": "Dno cyklu zostanie wyznaczone w obecnym oknie czasowym, a rok przedhalvingowy przyniesie powolną budowę bazy z lekkim byczym nastawieniem",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": ">",
+"prog": 45000.0
+},
+{
+"m": "plynnosc_ryzyko",
+"op": "<",
+"prog": 0.5
+}
+]
+},
+{
+"jesli": "Struktura QT i zacieśniania płynności utrzyma się dłużej bez luzowania",
+"to": "Konsolidacja i formowanie bazy mogą przedłużyć się bardziej niż w cyklu 2018-2019",
+"kierunek": "neutralny",
+"mierniki": [
+{
+"m": "bilans_fed_rr",
+"op": "<",
+"prog": 0.0
+}
+]
+}
+],
+"sekcje": [
+{
+"sekcja": "Cykle",
+"co_wyjasnia": "Prezentuje szczegółowe porównanie trajektorii Cycle Peak ROI, Cycle Bottom ROI oraz cykli midterm ze średnimi wieloletnimi i wstęgami odchylenia standardowego.",
+"sugestia": "Dodać do porównywarki opcję nałożenia wstęg odchylenia standardowego (±1 SD) dla zagregowanych lat midterm oraz średniej ze szczytów.",
+"gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC: Porównywarka cykli BTC",
+"laczy_z": "Porównywarka cykli BTC",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Nastroje",
+"co_wyjasnia": "Wykorzystuje wskaźnik Social Risk do wykazania szczytu apatii ('apathetic top') przy wartościach poniżej 0,10.",
+"sugestia": "Wprowadzić wskaźnik 'Szczyt Apatyczny vs Mania' oparty na Social Risk < 0,10 podczas lokalnych szczytów cenowych.",
+"gdzie": "Analiza → Ryzyko → Sentyment → Nastroje: Zainteresowanie publiczne",
+"laczy_z": "Zainteresowanie publiczne",
+"forma": "przełącznik/opcja w karcie"
+},
+{
+"sekcja": "Makro",
+"co_wyjasnia": "Porównuje cykl zacieśniania Fed QT i Net Liquidity z zachowaniem kursu BTC w czasie bessy.",
+"sugestia": "Dodać dedykowany widok korelacji 'QT Bear Markets' nakładający ścieżkę obecną na okres 2018-2019 pod kątem bilansu Fed minus TGA/RRP.",
+"gdzie": "Analiza → Makro → Płynność: Płynność netto Fed",
+"laczy_z": "Płynność netto Fed",
+"forma": "nowa seria na istniejącym wykresie"
+}
+],
+"pomysly": [
+{
+"pomysl": "Kalkulator 'Peak-to-Peak vs Bottom-to-Bottom ROI' z automatycznym wyliczaniem średniej z ostatnich 3 cykli i wstęgami ±1 SD.",
+"dane_darmowe": "Obliczenia na bazie dziennych cen historycznych BTC (darmowe z CoinGecko/Yahoo)",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC: Porównywarka cykli BTC",
+"laczy_z": "Porównywarka cykli BTC",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"pomysl": "Wskaźnik analogii zacieśniania QT – porównywarka zachowania Bitcoina wyłącznie w okresach redukcji bilansu Fed.",
+"dane_darmowe": "FRED (WALCL, WTREGEN, RRPONTSYD)",
+"priorytet": "sredni",
+"gdzie": "Analiza → Makro → Płynność: Płynność netto Fed",
+"laczy_z": "Płynność netto Fed",
+"forma": "nowa seria na istniejącym wykresie"
+}
+],
+"dane": [
+{
+"dane": "Zestawienie historycznych szczytów i dołków znormalizowanych do dni w celu rysowania wstęg odchylenia standardowego",
+"po_co": "Umożliwienie użytkownikowi oceny, czy aktualne obsunięcie mieści się w standardowym szumie rynkowym cyklu",
+"zrodlo_darmowe": "Kalkulacja własna z bazy cen BTC",
+"gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC: Porównywarka cykli BTC"
+}
+]
+},
 {
 "id": "aILbj3WupEo",
 "title": "Michael Saylor: Closing Keynote - ITC Conference 2026",

@@ -1,0 +1,326 @@
+{
+ "streszczenie": "Benjamin Cowen szczegółowo analizuje strukturę cykli Bitcoina, porównując obecną dynamikę rynku do historycznych okresów bazy i bessy. Wskazuje, że z perspektywy zwrotu od początku roku (Year-to-Date ROI) oraz zachowania w latach midterm (wyborów środka kadencji w USA), Bitcoin wykazuje wysoką powtarzalność cykliczną, mieszcząc się w pasmach odchylenia standardowego. Analiza obsunięcia od szczytu (Cycle Peak ROI) oraz czasu trwania od dołka (Cycle Bottom ROI) pokazuje, że rynek znajduje się w fazie wyznaczania bazy, a obecny spadek jest płytszy niż historyczna średnia (ok. 63% vs 75%). Kluczową analogią pozostaje cykl 2018–2019 i ówczesne zacieśnianie ilościowe (QT), gdzie szczyt z 2019 roku wyznaczyła rynkowa apatia przy rosnącej dominacji BTC i braku manii detalicznej, co potwierdza wskaźnik Social Risk. Cowen podkreśla, że struktura zachowania po halvingu również wpisuje się w znany schemat: bessa w roku midterm, budowanie bazy w roku przedhalvingowym i dynamiczne wzrosty po halvingu. Podsumowując, zachowanie Bitcoina nie odbiega od historycznych norm, a kluczem do zrozumienia obecnych wycen jest teoria malejących zwrotów (diminishing returns).",
+ "teza_glowna": "Cykliczne zachowanie Bitcoina pozostaje nienaruszone i wiernie odzwierciedla wcześniejsze cykle midterm oraz analogię zacieśniania QT z lat 2018–2019 z uwzględnieniem malejących zwrotów.",
+ "nastawienie": "neutralny",
+ "horyzont": "miesiące / cykl",
+ "os_czasu": [
+  {
+   "czas": "00:45",
+   "co_mowi": "Cowen omawia wskaźnik Year-to-Date ROI, porównując bieżący rok midterm do średniej z lat 2014, 2018 i 2022 wraz z pasmami jednego odchylenia standardowego.",
+   "co_widac": "Platforma IntoTheCryptoverse (ITC), wykres 'Year To Date ROI' Bitcoina, nakładka pre-skonfigurowanych średnich dla lat midterm (2014, 2018, 2022) i porównanie z bieżącym rokiem z pasmami +/- 1 odchylenia standardowego.",
+   "wniosek": "Bieżąca dynamika nie różni się istotnie od typowego roku midterm i mieści się w pasmach zmienności."
+  },
+  {
+   "czas": "01:30",
+   "co_mowi": "Prezentacja wskaźnika Cycle Bottom ROI, mierzącego zwrot od dołka cyklu do kolejnego dołka.",
+   "co_widac": "Wykres 'Cycle Bottom ROI' na ITC, pokazujący trajektorie cykli rynkowych Bitcoina mierzone w dniach od rynkowego dołka na skali logarytmicznej.",
+   "wniosek": "Obecny cykl trwa już dłużej od rynkowego dna niż dwa poprzednie cykle."
+  },
+  {
+   "czas": "02:06",
+   "co_mowi": "Analiza Cycle Peak ROI (spadek i zwrot mierzony od szczytu do szczytu), wyliczanie średniej z ostatnich trzech szczytów.",
+   "co_widac": "Wykres 'Cycle Peak ROI' na ITC. Średnia z Peak 2, 3 i 4 nałożona na bieżący wykres z pasmami zmienności.",
+   "wniosek": "Mimo negatywnych nastrojów obecny spadek wynosi ok. 63%, podczas gdy średnia w tym punkcie czasu wynosiła ok. 75% zniesienia."
+  },
+  {
+   "czas": "03:20",
+   "co_mowi": "Wyjaśnienie regularności: rok midterm to rok bessy, rok przedhalvingowy to formowanie bazy, a późniejsza faza to akceleracja wzrostów.",
+   "co_widac": "Wykres Cycle Peak ROI ze zbliżeniem na obszar 400-800 dni od szczytu, gdzie średnia historyczna rzeźbi dołek.",
+   "wniosek": "Rynki cyklicznie wyznaczają dno w okolicy bieżącego okna czasowego."
+  },
+  {
+   "czas": "05:03",
+   "co_mowi": "Porównanie obecnej bessy z rynkiem niedźwiedzia podczas Quantitative Tightening (QT) w latach 2018–2019.",
+   "co_widac": "Wykres 'QT Bear Markets' na ITC, porównanie ścieżki cenowej z lat 2018-2019 do bieżącej.",
+   "wniosek": "Struktura korekty podczas zacieśniania Fed jest uderzająco zbieżna, jedynie rozciągnięta w czasie."
+  },
+  {
+   "czas": "05:25",
+   "co_mowi": "Przejście na TradingView: analiza analogii szczytu z 2019 roku do obecnego cyklu (wybicie lokalnego szczytu, brak manii na altach, obniżki stóp).",
+   "co_widac": "Wykres BTC/USD na TradingView, skala logarytmiczna, interwał dzienny/tygodniowy, zakreślone żółte strefy analogii z 2019 r. i 2023-2025 r., poziom wsparcia ok. 45 480 USD.",
+   "wniosek": "Ruch jest większą fraktalną wersją rajdu z 2019 roku kończącego się apatią."
+  },
+  {
+   "czas": "06:08",
+   "co_mowi": "Nałożenie wskaźnika ITC Net Liquidity na wykres cenowy.",
+   "co_widac": "TradingView z dodanym wskaźnikiem podwykresowym 'ITC Net Liquidity' (żółta linia pod wykresem świecowym BTC).",
+   "wniosek": "Spadek i zachowanie płynności netto idealnie tłumaczą dłuższą strukturę bazy cenowej."
+  },
+  {
+   "czas": "06:35",
+   "co_mowi": "Omówienie wskaźnika Historical Social Risk i koncepcji 'apathetic top' (szczytu zrodzonego z apatii, a nie euforii).",
+   "co_widac": "Wykres 'Historical Social Risk' na ITC: cena BTC kolorowana poziomem ryzyka społecznego (Google Trends, YouTube views itp.). Niski poziom ryzyka (<0,10) w 2019 r. i analogicznie w obecnym cyklu.",
+   "wniosek": "Brak euforii i niska uwaga tłumu potwierdzają analogię strukturalną z 2019 rokiem, w przeciwieństwie do manii z 2017 czy 2021."
+  },
+  {
+   "czas": "07:20",
+   "co_mowi": "Analiza zwrotów z podziałem od halvingu do halvingu (ROI After Halving).",
+   "co_widac": "Wykres 'ROI After Halving' na ITC, mierzący stopy zwrotu pomiędzy kolejnymi datami halvingu Bitcoina.",
+   "wniosek": "Poziom wyceny w relacji do halvingów jest spójny z poprzednimi cyklami, zapowiadając budowę bazy przed kolejnym impulsem."
+  },
+  {
+   "czas": "08:50",
+   "co_mowi": "Podsumowanie roli teorii malejących zwrotów w prawidłowej ocenie cyklu rynkowego.",
+   "co_widac": "Ekran główny platformy ITC (Dashboard) z widocznymi kafelkami wskaźników makro i krypto.",
+   "wniosek": "Zrozumienie diminishing returns chroni inwestorów przed nierealistycznymi oczekiwaniami na szczytach."
+  }
+ ],
+ "wykresy": [
+  {
+   "nazwa": "Year To Date ROI",
+   "zrodlo": "ITC app",
+   "symbol": "BTC",
+   "interwal": "Dzienny / YTD",
+   "wskazniki": [
+    "Średnia lat midterm (2014, 2018, 2022)",
+    "Pasma 1 odchylenia standardowego"
+   ],
+   "co_pokazuje": "Porównanie tegorocznej stopy zwrotu od 1 stycznia ze średnią historycznych lat midterm.",
+   "czas": "00:45"
+  },
+  {
+   "nazwa": "Cycle Bottom ROI",
+   "zrodlo": "ITC app",
+   "symbol": "BTC",
+   "interwal": "Dzienny od dna",
+   "wskazniki": [
+    "Normalizacja od dna cyklu (Market Cycle 1, 2, 3, 4)"
+   ],
+   "co_pokazuje": "Długość i głębokość cyklu mierzoną od rynkowego dołka do kolejnego dołka.",
+   "czas": "01:32"
+  },
+  {
+   "nazwa": "Cycle Peak ROI",
+   "zrodlo": "ITC app",
+   "symbol": "BTC",
+   "interwal": "Dzienny od szczytu",
+   "wskazniki": [
+    "Średnia szczytów 2, 3, 4",
+    "Odchylenie standardowe"
+   ],
+   "co_pokazuje": "Głębokość przeceny Bitcoina w dniach po osiągnięciu szczytu hossy.",
+   "czas": "02:08"
+  },
+  {
+   "nazwa": "QT Bear Markets",
+   "zrodlo": "ITC app",
+   "symbol": "BTC",
+   "interwal": "Dzienny",
+   "wskazniki": [
+    "Porównanie cyklu QT 2018-2019 do obecnego"
+   ],
+   "co_pokazuje": "Zachowanie ceny BTC w trakcie trwania Quantitative Tightening przez Fed.",
+   "czas": "05:03"
+  },
+  {
+   "nazwa": "BTC/USD Chart z Net Liquidity",
+   "zrodlo": "TradingView",
+   "symbol": "BTCUSD",
+   "interwal": "1D / 1W",
+   "wskazniki": [
+    "ITC Net Liquidity"
+   ],
+   "co_pokazuje": "Korelację ruchów ceny Bitcoina ze zmianami globalnej/amerykańskiej płynności netto.",
+   "czas": "06:14"
+  },
+  {
+   "nazwa": "Historical Social Risk",
+   "zrodlo": "ITC app",
+   "symbol": "BTC",
+   "interwal": "Dzienny",
+   "wskazniki": [
+    "Social Risk Metric (0-1)",
+    "Cena kolorowana ryzykiem"
+   ],
+   "co_pokazuje": "Poziom zainteresowania opinii publicznej (apatia vs mania) w kluczowych punktach zwrotnych.",
+   "czas": "06:36"
+  },
+  {
+   "nazwa": "ROI After Halving (Halving to Halving)",
+   "zrodlo": "ITC app",
+   "symbol": "BTC",
+   "interwal": "Dni od halvingu",
+   "wskazniki": [
+    "Krzywe ROI poszczególnych cykli halvingowych"
+   ],
+   "co_pokazuje": "Trajektorię zwrotu z inwestycji w ujęciu 4-letniego cyklu halvingowego.",
+   "czas": "07:20"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "Year-To-Date ROI Midterm Average",
+   "definicja": "Średnia arytmetyczna stóp zwrotu YTD z lat wyborów midterm (2014, 2018, 2022) wraz ze wstęgami odchylenia standardowego.",
+   "odczyt_teraz": "W granicach pasma -1 odchylenia standardowego",
+   "interpretacja": "Spadek cenowy wpisuje się w standardowy profil roku wyborczego w USA.",
+   "nowy": false
+  },
+  {
+   "nazwa": "Cycle Peak ROI",
+   "definicja": "Wskaźnik obsunięcia i zwrotu mierzony od szczytu cyklu w funkcji upływu dni.",
+   "odczyt_teraz": "-63% od szczytu (średnia historyczna: -75%)",
+   "interpretacja": "Obecna bessa jest procentowo łagodniejsza niż średnia z poprzednich 3 cykli.",
+   "nowy": false
+  },
+  {
+   "nazwa": "ITC Net Liquidity",
+   "definicja": "Miara płynności banku centralnego (bilans Fed minus TGA i RRP) powiązana z kursem BTC.",
+   "odczyt_teraz": "Faza spłaszczenia / presji redukcyjnej",
+   "interpretacja": "Ruch cenowy BTC jest odzwierciedleniem dłuższego cyklu zacieśniania płynności.",
+   "nowy": true
+  },
+  {
+   "nazwa": "Historical Social Risk (Ryzyko Społeczne)",
+   "definicja": "Zagregowany wskaźnik sentymentu bazujący na wyszukiwaniach Google, wyświetleniach YouTube i zaangażowaniu społecznym (0-1).",
+   "odczyt_teraz": "Poniżej 0,10 (skrajna apatia)",
+   "interpretacja": "Potwierdzenie analogii szczytu z 2019 r. ('apathetic top') – brak euforii tłumu, co wyklucza klasyczny szczyt bańki.",
+   "nowy": false
+  }
+ ],
+ "poziomy_cenowe": [
+  {
+   "aktywo": "BTC",
+   "poziom": "45480",
+   "rola": "wsparcie"
+  }
+ ],
+ "daty_i_analogie": [
+  "Lata midterm (2014, 2018, 2022, 2026) jako powtarzalne lata rynków niedźwiedzia",
+  "Analogia do 2019 roku: lokalny szczyt zrodzony z apatii, zbiegający się z końcem QT i trzema obniżkami stóp procentowych",
+  "Cykl 4-letni: rok midterm = bessa, rok przedhalvingowy = baza, rok pohalvingowy = ekspansja"
+ ],
+ "makro": [
+  "Quantitative Tightening (QT) prowadzone przez Fed i jego bezpośredni wpływ na wydłużenie fazy spadkowej",
+  "Cykl trzech obniżek stóp procentowych analogiczny do 2019 roku",
+  "Płynność netto Fed (Net Liquidity) dyktująca ramy czasowe dla formowania dołka"
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "Bitcoin powtórzy średnią trajektorię lat midterm w pasmach 1 odchylenia standardowego",
+   "to": "Dno cyklu zostanie wyznaczone w obecnym oknie czasowym, a rok przedhalvingowy przyniesie powolną budowę bazy z lekkim byczym nastawieniem",
+   "prawdopodobienstwo": "wysokie",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": ">",
+     "prog": 45000
+    },
+    {
+     "m": "plynnosc_ryzyko",
+     "op": "<",
+     "prog": 0.5
+    }
+   ]
+  },
+  {
+   "jesli": "Struktura QT i zacieśniania płynności utrzyma się dłużej bez luzowania",
+   "to": "Konsolidacja i formowanie bazy mogą przedłużyć się bardziej niż w cyklu 2018-2019",
+   "prawdopodobienstwo": "średnie",
+   "kierunek": "neutralny",
+   "mierniki": [
+    {
+     "m": "bilans_fed_rr",
+     "op": "<",
+     "prog": 0
+    }
+   ]
+  }
+ ],
+ "cytaty": [
+  {
+   "czas": "01:02",
+   "tekst": "You can see it ended up not really being that different after all, and the year is not even over yet. There's a chance that we end up within these one standard deviation bands."
+  },
+  {
+   "czas": "02:59",
+   "tekst": "Right now Bitcoin is about 63% down from the low. On average around this time, Bitcoin has been down about 75% from the low when you average the last three market cycles peak to peak."
+  },
+  {
+   "czas": "06:42",
+   "tekst": "In 2019 there was an apathetic top, just like there was in 2025, which is very different than what we had in 2017 and in 2021."
+  },
+  {
+   "czas": "08:58",
+   "tekst": "Bitcoin's doing what it's always done, just factoring in diminishing returns."
+  }
+ ],
+ "co_nowego": [
+  "Nakładka wskaźnika ITC Net Liquidity bezpośrednio na świece BTC na TradingView z porównaniem faz QT",
+  "Zestawienie średniej Cycle Peak ROI z pasmami zmienności jako dowód na płytsze obsunięcie obecnego cyklu (-63% vs -75%)"
+ ],
+ "kluczowe_punkty": [
+  "Cykliczność Bitcoina w latach midterm (wyborczych) cechuje się wysoką powtarzalnością i prowadzi do rynkowego dna w drugiej połowie roku.",
+  "Mierząc obsunięcie peak-to-peak, obecny rynek niedźwiedzia jest łagodniejszy (-63%) niż historyczna średnia (-75%).",
+  "Szczyt z 2019 roku to kluczowy punkt odniesienia ('apathetic top') – cechował się brakiem manii na altcoinach, wzrostem dominacji BTC i zbiegł się z końcówką QT.",
+  "Zainteresowanie detaliczne mierzone przez Social Risk spadło w skrajne rejony (<0,10), co wyklucza euforyczny charakter szczytu.",
+  "Pomiary od halvingu do halvingu potwierdzają, że wyceny znajdują się w fazie budowy długoterminowego dna.",
+  "Niezrozumienie zasady malejących zwrotów (diminishing returns) jest główną przyczyną rozczarowania inwestorów skalą wzrostów."
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Cykle",
+   "co_wyjasnia": "Prezentuje szczegółowe porównanie trajektorii Cycle Peak ROI, Cycle Bottom ROI oraz cykli midterm ze średnimi wieloletnimi i wstęgami odchylenia standardowego.",
+   "sugestia": "Dodać do porównywarki opcję nałożenia wstęg odchylenia standardowego (±1 SD) dla zagregowanych lat midterm oraz średniej ze szczytów.",
+   "gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC: Porównywarka cykli BTC",
+   "laczy_z": "Porównywarka cykli BTC",
+   "forma": "rozbudowa istniejącej karty"
+  },
+  {
+   "sekcja": "Nastroje",
+   "co_wyjasnia": "Wykorzystuje wskaźnik Social Risk do wykazania szczytu apatii ('apathetic top') przy wartościach poniżej 0,10.",
+   "sugestia": "Wprowadzić wskaźnik 'Szczyt Apatyczny vs Mania' oparty na Social Risk < 0,10 podczas lokalnych szczytów cenowych.",
+   "gdzie": "Analiza → Ryzyko → Sentyment → Nastroje: Zainteresowanie publiczne",
+   "laczy_z": "Zainteresowanie publiczne",
+   "forma": "przełącznik/opcja w karcie"
+  },
+  {
+   "sekcja": "Makro",
+   "co_wyjasnia": "Porównuje cykl zacieśniania Fed QT i Net Liquidity z zachowaniem kursu BTC w czasie bessy.",
+   "sugestia": "Dodać dedykowany widok korelacji 'QT Bear Markets' nakładający ścieżkę obecną na okres 2018-2019 pod kątem bilansu Fed minus TGA/RRP.",
+   "gdzie": "Analiza → Makro → Płynność: Płynność netto Fed",
+   "laczy_z": "Płynność netto Fed",
+   "forma": "nowa seria na istniejącym wykresie"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Kalkulator 'Peak-to-Peak vs Bottom-to-Bottom ROI' z automatycznym wyliczaniem średniej z ostatnich 3 cykli i wstęgami ±1 SD.",
+   "dane_darmowe": "Obliczenia na bazie dziennych cen historycznych BTC (darmowe z CoinGecko/Yahoo)",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC: Porównywarka cykli BTC",
+   "laczy_z": "Porównywarka cykli BTC",
+   "forma": "rozbudowa istniejącej karty"
+  },
+  {
+   "pomysl": "Wskaźnik analogii zacieśniania QT – porównywarka zachowania Bitcoina wyłącznie w okresach redukcji bilansu Fed.",
+   "dane_darmowe": "FRED (WALCL, WTREGEN, RRPONTSYD)",
+   "priorytet": "sredni",
+   "gdzie": "Analiza → Makro → Płynność: Płynność netto Fed",
+   "laczy_z": "Płynność netto Fed",
+   "forma": "nowa seria na istniejącym wykresie"
+  }
+ ],
+ "potrzebne_dane": [
+  {
+   "dane": "Zestawienie historycznych szczytów i dołków znormalizowanych do dni w celu rysowania wstęg odchylenia standardowego",
+   "po_co": "Umożliwienie użytkownikowi oceny, czy aktualne obsunięcie mieści się w standardowym szumie rynkowym cyklu",
+   "zrodlo_darmowe": "Kalkulacja własna z bazy cen BTC",
+   "gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC: Porównywarka cykli BTC"
+  }
+ ],
+ "transkrypcja": "[00:00] Hey everyone and thanks for jumping back into the crypto verse. Today we're going to talk about Bitcoin market cycles. If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and also check out IntoTheCryptoverse Premium at intothecryptoverse.com. Market cycles are a really entering, a really interesting aspect for Bitcoin because they have carried some repetitive behavior, and it's this repetitive behavior that we have sort of relied on for this year\n\n[00:34] to help identify the bear market, right? And the bear market generally occurring in the mid-term years. Now before we get into the cycle charts, one of the things that you can look at is something like the year-to-date ROI of Bitcoin and averaging out the last three mid-term years, and then comparing that to 2026.\n\n[01:00] And if you overlay the standard deviation on those three mid-term years and compared to 2026, you can see it ended up not really being that different after all. And the year is not even over yet, right? Like there's a chance that we end up within these one standard deviation bands, so the the cyclical behavior of Bitcoin has played out once again. Now\n\n[01:31] what's interesting is there's a lot of charts that we can look at to help us assess, you know, what is Bitcoin doing within the context of the market cycle. One of those things is to look at Bitcoin's ROI from the low and then go to the next low of a future cycle. And when you do that, you can see that this cycle\n\n[02:00] has, in fact, the bear the the as measured from low to low, we don't know for sure if the low is in or not, but even if it is, it's already gone on longer than the last two cycles. So, you know, it's interesting because there are It It It's not an exact science, but you can see that it has gone on longer. Now, one of the things we can also do is we can measure Bitcoin's ROI\n\n[02:30] and go peak to peak. And when you measure it like that, what you'll notice is that despite the fact that it feels really bad, one of the reasons it feels so bad is because we didn't go up as much as we normally do at the end of the last bull market. And so, when you measure the drawdown, it feels worse, but it's actually outperforming the last three as a function of time. Now, one of the things we could do is average the last three\n\n[03:00] peaks and compare it to this one. And what you'll notice is that on average, the market is sort of carving out a low around this time and often starting to trend back up. What's interesting is that we've still been in a downtrend for a while, but despite that downtrend, we haven't even gone down as low as the last three cycles went on average, right? Because right now, Bitcoin is about 63% down from the low. On average, around this time,\n\n[03:31] Bitcoin has been down about 75% from the low when you average the last three market cycles peak to peak, and then look at where we are as a function of time. So normally what happens is your mid-term year is your bear market year, and then you sort of base out in the pre-having year, often with a slightly bullish bias, but there are still some headwinds that often sort of pop up in the pre-having year. And then by the time you get further out, the market tends to to accelerate back up.\n\n[04:02] But what's interesting is if you if you look at at say this cycle compared to several cycles ago, you can see it's not really that different, right? Like we drop, we we get a big bounce, we drop again. You know, there's some bounces in here. But in this case, you can see that Bitcoin sort of based out for a long time before going back up. And then if you look at the cycle If you look at last cycle,\n\n[04:31] you can see we were already going back up at this time, but from a much lower level than where we already went. And the cycle before that one compared to to compared to the current one, you can see we as measured from peak to peak, we had already bottomed months before, and we were consolidating at some low prices for for a little bit longer before going, you know, going back up. What's interesting is that the 2019 top that we had back back then is similar to to the top we just had in terms of the ROI from the low.\n\n[05:04] Or sorry, excuse me, the ROI uh from the peak. So, this again, when you combine it with the other cycles, you can see that we're not like What's happening right now isn't that uncharacteristic of Bitcoin. I think the biggest thing that we should think about is the fact that if we compare this bear market cycle to the 2019-2021, you can see that, you know, it's kind of played out\n\n[05:35] in a similar fashion. It's just taking place over a longer period of time. And maybe the reason it's taking place over a longer period of time or that it has is just simply because the bull market phase lasted a lot longer, therefore the sort of the drop into a a low has lasted longer as well. What I mean by that is when you compare this bull market in 2019 to the one in in 2023 through 2025, they're actually very similar, in the sense that they rallied\n\n[06:05] for for a while while Bitcoin dominance went up, social interest went down, they topped two months before there was quantitative tightening ending, there was also no rotation into alt coins, and they topped in the same year we had three rate cuts. So, in a lot of ways, they're really similar, and when you sort of isolate these lines, you can see it's playing out in a very similar way as well, where you take out a prior high, you take out a prior high, and then you capitulate. And so, to me, that's essentially what's been happening, but you could argue that that right there is just a larger version of this,\n\n[06:36] and one of the reasons is because if you add on uh net liquidity, the ITC net liquidity indicator, you can see that this here was a larger version of this. So, kind of makes sense when you when you view it from that lens. So, we've measured Bitcoin from the low, we've measured Bitcoin from the peak,\n\n[07:07] we've measured it compared to 2019 when it topped on apathy. Some evidence that it's topped on apathy is by looking at at the social interest and just simply color-coding it and saying look, like in 2019, there was an apathetic top just like there was in 2025, which is very different than what we had in 2017 and in 2021. So, very different outcomes. Uh 2017 So, 2017 and 2021 were very different to 2019 and 2025. My argument is that this bull market over here is a is a smaller version of the one we just got.\n\n[07:37] It just happened to be that the 2026 bear market has been lining up with the with the downturn that we had in like late 2019, early 2020. That's my argument. Now the other way we can measure Bitcoin is after the having, right? So, you can go from say having to peak. You can also go having to the next having. Now, if you go having to having, you can see that on average,\n\n[08:08] right, on average, Bitcoin is pretty low around this time in the cycle, as measured from having to having. It You can see that we normally top out somewhere over here, you know, a few hundred days after the having. We then go into a bear market, and then in where we currently are, if you kind of line it up with the 2014-2015 era, you can see that was right around this dump over here, and then we started to go up\n\n[08:38] in preparation for the next having. If you look in the 2018 one, you can see we were pretty low. A few months later, we started to go up. Uh and then if you look at last cycle, we were about to go up from from this level. But in a lot of these cases, it's just interesting because you can see how similar they all are. In fact, the last three essentially topped at the same time, more or less,\n\n[09:08] and then they all go down in the mid-term year, they base out in the pre-having year in preparation for the next having. So, there's a lot of ways you can look at at these Bitcoin market cycles, whether you want to look at it compared to 2019 and the apathetic top, whether you want to look at it through the lens of the seasonality and the year-to-date ROI, or whether you want to measure Bitcoin from the low to the low, from the peak to the peak, or from the having to the next having. It all shows you that what Bitcoin's doing right now is not unlike what it's done previously.\n\n[09:38] It just feels worse this time for a lot of people because they were expecting more, but Bitcoin's doing what it's always done, just factoring in diminishing returns. A lot of people have obviously pushed back on diminishing returns for years and years and years, uh but there's a reason we talked about it, and if you didn't believe in diminishing returns, it's easy to get caught up in the hype a lot more and and to fall for for narratives at those tops rather than being a little bit more realistic as to the most likely outcome. We'll go ahead and wrap it up there. If you guys like the content, make sure you subscribe, give the video a thumbs up,\n\n[10:09] and check out intothecryptoverse.com as well as benjamincowen.com. I'll see you guys next time. Bye.",
+ "_model": "gemini-3.8-flash",
+ "_model_transkrypcji": "gemini-3.7-flash",
+ "_video": {
+  "id": "Dv02OZrMesc",
+  "title": "Bitcoin Market Cycles",
+  "published": "2026-12-19",
+  "published_at": "2026-12-19T23:00:13+00:00",
+  "url": "https://www.youtube.com/watch?v=Dv02OZrMesc",
+  "short": false,
+  "ch": "Benjamin Cowen",
+  "chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+  "file": "odcinki/2026-12-19_Dv02OZrMesc.md"
+ }
+}

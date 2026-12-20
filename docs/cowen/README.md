@@ -4,6 +4,10 @@ Lista kanałów: [kanaly.json](kanaly.json).
 
 Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odcinki/`, zbiór wskaźników w [WSKAZNIKI.md](WSKAZNIKI.md), surowe dane w `odcinki/*.json`.
 
+## 2026-12-19 · Benjamin Cowen · [Bitcoin Market Cycles](odcinki/2026-12-19_Dv02OZrMesc.md)
+- neutralny: Cykliczne zachowanie Bitcoina pozostaje nienaruszone i wiernie odzwierciedla wcześniejsze cykle midterm oraz analogię zacieśniania QT z lat 2018–2019 z uwzględnieniem malejących zwrotów.
+- 💡 Kalkulator 'Peak-to-Peak vs Bottom-to-Bottom ROI' z automatycznym wyliczaniem średniej z ostatnich 3 cykli i wstęgami ±1 SD.
+
 ## 2026-12-19 · Benjamin Cowen · [Michael Saylor: Closing Keynote - ITC Conference 2026](odcinki/2026-12-19_aILbj3WupEo.md)
 - byczy: Bitcoin stanowi cyfrowy kapitał i doskonałe zabezpieczenie, na bazie którego Strategy buduje bank centralny gospodarki kryptowalutowej, przekształcając zmienność BTC w cyfrowy kredyt o wysokiej stopie dywidendy oraz w lewarowany cyfrowy kapitał akcyjny.
 - 💡 Wskaźnik 'Dystans do 200W SMA' wyrażony w procentach z sygnalizacją strefy ekstremalnej okazji (premia < 5%).
