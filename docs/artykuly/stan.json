@@ -10,16 +10,14 @@
   "a-210a993d7d7d",
   "a-0e366de17c6a",
   "a-6420c2b4c74f",
-  "a-6456ef4e24a3"
+  "a-6456ef4e24a3",
+  "a-063a9a551f30",
+  "a-4ac774fab7bd"
  ],
  "bledy": {
-  "a-fabba1bb0ea7": "2026-12-19: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n"
+  "a-fabba1bb0ea7": "2026-12-20: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n"
  },
  "dzis": [
-  1797644189.8843803,
-  1797644201.7280822,
-  1797644231.364324,
-  1797644243.9752276,
   1797671639.5137465,
   1797671679.4164364,
   1797671738.8635004,
@@ -27,15 +25,18 @@
   1797689440.8379443,
   1797689481.389537,
   1797690165.5163376,
-  1797690206.2479126
+  1797690206.2479126,
+  1797744171.0547135,
+  1797744210.7765212,
+  1797744250.3558035
  ],
  "proby": {
   "a-994927734899": 1797644799.9623845,
-  "a-fabba1bb0ea7": 1797672483.852624
+  "a-fabba1bb0ea7": 1797744294.254361
  },
  "rss_bledy": {
-  "Lyn Alden": "2026-12-19: not well-formed (invalid token): line 1, column 119",
-  "CoinDesk": "2026-12-19: HTTP Error 429: Too Many Requests"
+  "Lyn Alden": "2026-12-20: not well-formed (invalid token): line 1, column 119",
+  "CoinDesk": "2026-12-20: HTTP Error 429: Too Many Requests"
  },
- "przeglad_at": 1797644189.8843791
+ "przeglad_at": 1797744171.0547123
 }
