@@ -3,6 +3,7 @@
 Generowane automatycznie.
 
 ## Akademia
+- Dodać notatkę i zasady zarządzania płynnością 'Model Fortecy Saylora' do bazy wiedzy konferencyjnej. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-20](odcinki/2026-12-20_N9aNyK85_mA.md))
 - Dodanie modułu edukacyjnego na temat historii pieniądza, wskaźnika Stock-to-Flow oraz hierarchii ryzyka inwestycyjnego według Marka Yusko. · gdzie: Analiza → Kompas → Akademia → Nauka · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-18](odcinki/2026-12-18_zihquczEXAY.md))
 - Dodać notatkę i wnioski z tego wystąpienia do dedykowanej karty podsumowującej konferencję. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
 - Wprowadzenie dedykowanej lekcji wprowadzającej dla początkujących 'Dlaczego Bitcoin to drabina (The Ladder)' z notatką z ITC 2026. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-17](odcinki/2026-12-17_ztH9dYneQUc.md))
@@ -15,6 +16,7 @@ Generowane automatycznie.
 - Wprowadzić notatkę makro-technologiczną w BRIEF podsumowującą implikacje wzrostu agentów AI dla wyceny sieci L2, stablecoinów oraz infrastruktury płatniczej crypto rails. · gdzie: Raporty → Notatki → Notatki: BRIEF · łączy z: BRIEF · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md))
 
 ## Cykle
+- Dodać mnożnik 3x 200W SMA jako linię oporu euforii cyklu obok bazowej 200W SMA. · gdzie: Analiza → Cykle → Cykle BTC → Cykle BTC: Porównywarka cykli BTC · łączy z: Historia ryzyka i średnie · forma: nowa seria na istniejącym wykresie ([2026-12-20](odcinki/2026-12-20_N9aNyK85_mA.md))
 - Dodać do porównywarki opcję nałożenia wstęg odchylenia standardowego (±1 SD) dla zagregowanych lat midterm oraz średniej ze szczytów. · gdzie: Analiza → Cykle → Cykle BTC → Cykle BTC: Porównywarka cykli BTC · łączy z: Porównywarka cykli BTC · forma: rozbudowa istniejącej karty ([2026-12-19](odcinki/2026-12-19_Dv02OZrMesc.md))
 - Dodać widok 4-letniego kroczącego ARR Bitcoina z linią odcięcia 2,4% ARR, demonstrujący brak strat w jakimkolwiek 4-letnim oknie inwestycyjnym. · gdzie: Analiza → Cykle → Cykle BTC → Cykle BTC: Porównywarka cykli BTC · łączy z: Porównywarka cykli BTC · forma: przełącznik/opcja w karcie ([2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md))
 - Wzbogacenie tabeli lat midterm o adnotację dotyczącą fazy cyklu wyborczego i analogii do lat 1962, 1974, 1982. · gdzie: Analiza → Cykle → Cykle BTC → Cykle BTC: Miesiące w latach midterm · łączy z: Miesiące w latach midterm · forma: rozbudowa istniejącej karty ([2026-12-18](odcinki/2026-12-18_5-kLRt4sy80.md))
@@ -24,6 +26,7 @@ Generowane automatycznie.
 - Dodanie modelu 18-letniego cyklu nieruchomościowego (Harrison/Patel) z podziałem na 7 faz makro oraz oznaczeniem aktualnego etapu (Winner's Curse). · gdzie: Analiza → Cykle → Mapa cykli: Mapa cykli · łączy z: Mapa cykli (Katalog cykli z filtrami i zgodnością długich cykli) · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md))
 
 ## Dane do pozyskania
+- Wartość 200-tygodniowej średniej kroczącej (200W SMA) oraz stosunek bieżącej ceny do tej średniej · po co: Do precyzyjnego wyznaczania stref wyprzedania (1.0x) oraz przegrzania rynku (3.0x wg Saylora) · źródło: Kalkulacja własna z dziennych/tygodniowych świec BTC ([2026-12-20](odcinki/2026-12-20_N9aNyK85_mA.md))
 - Zestawienie historycznych szczytów i dołków znormalizowanych do dni w celu rysowania wstęg odchylenia standardowego · po co: Umożliwienie użytkownikowi oceny, czy aktualne obsunięcie mieści się w standardowym szumie rynkowym cyklu · źródło: Kalkulacja własna z bazy cen BTC ([2026-12-19](odcinki/2026-12-19_Dv02OZrMesc.md))
 - Stan posiadania BTC przez MicroStrategy / Strategy w czasie (kwartalne i miesięczne zakupy) · po co: Wizualizacja tempa absorpcji nowo wydobywanych monet przez największego gracza korporacyjnego na świecie. · źródło: Raporty 8-K SEC / oficjalne komunikaty Strategy / strona saylortracker.com ([2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md))
 - Krocząca 200-tygodniowa średnia krocząca (200W SMA) i historyczny spread ceny względem niej · po co: Precyzyjne wyznaczanie twardego dna cyklu Bitcoina w oparciu o wskaźnik book value. · źródło: Obliczenia własne na bazie dziennych/tygodniowych świec BTC ([2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md))
@@ -36,6 +39,7 @@ Generowane automatycznie.
 - Dodanie wskaźnika 'Bufor Cash Flow / Koszt Utrzymania' w kalkulatorze DCA, pokazującego ile miesięcy inwestor może utrzymać pozycję BTC bez sięgania po oszczędności krypto. · gdzie: Analiza → Kompas → Teraz → Szczegóły: Szczegóły wyceny · łączy z: Wycena cyklu, dystans do średnich, tempo DCA · forma: przełącznik/opcja w karcie ([2026-12-13](odcinki/2026-12-13_kv-m8EFYvi8.md))
 
 ## Makro
+- Uwzględnić wydatki kapitałowe (CapEx) sektora Big Tech / AI w monitorze absorpcji płynności rynkowej. · gdzie: Analiza → Makro → Płynność: Płynność netto Fed · łączy z: Płynność netto Fed · forma: przełącznik/opcja w karcie ([2026-12-20](odcinki/2026-12-20_N9aNyK85_mA.md))
 - Dodać dedykowany widok korelacji 'QT Bear Markets' nakładający ścieżkę obecną na okres 2018-2019 pod kątem bilansu Fed minus TGA/RRP. · gdzie: Analiza → Makro → Płynność: Płynność netto Fed · łączy z: Płynność netto Fed · forma: nowa seria na istniejącym wykresie ([2026-12-19](odcinki/2026-12-19_Dv02OZrMesc.md))
 - Dodanie wskaźnika relacji BTC/Gold z zaznaczeniem historycznego poziomu dna cyklu (rejon 10 uncji). · gdzie: Analiza → Makro → Rynki → BTC na tle rynków: Kolejność dołków · łączy z: Kolejność dołków · forma: nowa seria na istniejącym wykresie ([2026-12-18](odcinki/2026-12-18_5-kLRt4sy80.md))
 - Dodanie wskaźnika siły nabywczej dolara (Purchasing Power of USD) oraz wyceny BTC w ujęciu realnym (oczyszczonym o M2/inflację) obok DXY. · gdzie: Analiza → Makro → Rynki → BTC na tle rynków · łączy z: Siła względem złota · forma: nowa seria na istniejącym wykresie ([2026-12-18](odcinki/2026-12-18_zihquczEXAY.md))
@@ -60,6 +64,8 @@ Generowane automatycznie.
 - Wzbogacić analizę podaży stablecoinów o metrykę wolumenu transakcji mikropłatności M2M/AI na L2 (Base, Arbitrum, Solana) obok tradycyjnego wskaźnika SSR i podaży. · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Podaż stablecoinów · łączy z: Podaż stablecoinów · forma: nowa seria na istniejącym wykresie ([2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md))
 
 ## Pomysły ogólne
+- [wysoki] Wskaźnik 'Mnożnik 200W SMA (Froth Index)' mierzący dystans ceny do 200W SMA ze statystycznym progiem przegrzania na poziomie 3.0x · dane: TradingView / Yahoo Finance (dane historyczne BTC-USD) ([2026-12-20](odcinki/2026-12-20_N9aNyK85_mA.md))
+- [sredni] Kalkulator 'Pasa Bezpieczeństwa Płynności' (Runway Calculator) pozwalający inwestorowi lub firmie obliczyć, na ile miesięcy/lat wystarczy bufor gotówkowy bez konieczności sprzedaży krypto w dołku bessy · dane: dane wprowadzane przez użytkownika ([2026-12-20](odcinki/2026-12-20_N9aNyK85_mA.md))
 - [wysoki] Kalkulator 'Peak-to-Peak vs Bottom-to-Bottom ROI' z automatycznym wyliczaniem średniej z ostatnich 3 cykli i wstęgami ±1 SD. · dane: Obliczenia na bazie dziennych cen historycznych BTC (darmowe z CoinGecko/Yahoo) ([2026-12-19](odcinki/2026-12-19_Dv02OZrMesc.md))
 - [sredni] Wskaźnik analogii zacieśniania QT – porównywarka zachowania Bitcoina wyłącznie w okresach redukcji bilansu Fed. · dane: FRED (WALCL, WTREGEN, RRPONTSYD) ([2026-12-19](odcinki/2026-12-19_Dv02OZrMesc.md))
 - [sredni] Kalkulator horyzontu inwestycyjnego bazujący na matrycy Saylora: dobór instrumentu (gotówka / rynek pieniężny dla <4 msc, cyfrowy kredyt dla 4 msc-4 lat, BTC spot / equity dla >4 lat). · dane: formuła logiczna wbudowana w aplikację na podstawie zdefiniowanych progów ([2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md))

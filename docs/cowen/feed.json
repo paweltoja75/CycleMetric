@@ -1,6 +1,150 @@
 {
-"updated": "2026-12-20T07:57:20Z",
+"updated": "2026-12-20T14:29:44Z",
 "episodes": [
+{
+"id": "N9aNyK85_mA",
+"title": "Michael Saylor × Benjamin Cowen: Closing 1-on-1 - ITC Conference 2026",
+"date": "2026-12-20",
+"pub": "2026-12-20T13:34:39+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=N9aNyK85_mA",
+"thumb": "https://i.ytimg.com/vi/N9aNyK85_mA/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-20_N9aNyK85_mA.md",
+"teza": "Sukces Bitcoina i osiągnięcie wyceny 1 mln USD zależy od instytucjonalnej integracji, złagodzenia wymogów regulacyjnych oraz oferowania rynkowi prostych, bezpiecznych produktów finansowych wspartych potężną rezerwą płynności.",
+"nastawienie": "byczy",
+"horyzont": "cykl / wieloletni (do 2030+)",
+"streszczenie": "W trakcie panelu na konferencji Benjamin Cowen rozmawia z Michaelem Saylorem (MicroStrategy / Strategy) na temat ewolucji rynku Bitcoina od 2020 roku. Saylor wskazuje, że największym zaskoczeniem makroekonomicznym ostatnich lat była eksplozja sztucznej inteligencji (AI), która pochłania gigantyczny kapitał (od 250 mld do 1,5 bln USD) i odsysa płynność z tradycyjnych akcji, długu i krypto. Odnosząc się do modeli cykli i analizy technicznej, Saylor podkreśla rolę 200-tygodniowej średniej kroczącej (200W SMA) jako fundamentalnej kotwicy wyceny, zauważając, że przy 3-krotności tej średniej rynek staje się przegrzany. Uważa jednak, że przyszłość Bitcoina nie zależy od biernego czekania na powtarzalność cykli, lecz od budowy produktów finansowych i integracji z tradycyjnym systemem bankowym oraz regulacjami (zasady Bazylei, agencje ratingowe). Wyjaśniając zarządzanie ryzykiem w Strategy, Saylor opisuje odejście od skrajnej dźwigni i emisji długu obligacyjnego na rzecz budowy wielomiliardowej poduszki gotówkowej (3,5–4 lata rezerwy dywidendowej). Wnioskiem z dyskusji jest konieczność stworzenia prostych, bezpiecznych instrumentów finansowych o statusie 'cyfrowego kredytu' i 'cyfrowego kapitału', co umożliwi bezproblemowe wejście masowego kapitału instytucjonalnego i osiągnięcie wyceny 1 000 000 USD za BTC.",
+"punkty": [
+"Rozwój Bitcoina nie przebiega liniowo, lecz w sposób wężowy (serpentine), generując liczne fałszywe wybicia (head fakes).",
+"Boom inwestycyjny na AI zassał ponad 1 bilion USD wolnej płynności, co opóźniło napływ kapitału instytucjonalnego do krypto.",
+"Fundamentalną kotwicą wyceny Bitcoina pozostaje 200-tygodniowa średnia krocząca (200W SMA); pułap 3x 200W SMA wyznacza strefę euforii.",
+"Modele predykcyjne cykli są mniej istotne niż aktywne wdrażanie rozwiązań bankowych, kredytowych i regulacyjnych.",
+"Bariery kapitałowe (waga ryzyka 1250% wg Bazylei) i zerowa wycena zabezpieczeń przez agencje ratingowe blokują 500 mld USD płynności.",
+"Konsumenci i instytucje potrzebują prostych, 'opakowanych' instrumentów finansowych, a nie zmuszania ich do trudnego self-custody.",
+"Zarządzanie ryzykiem wymaga posiadania wieloletniej poduszki gotówkowej (3-4 lata), aby uniknąć likwidacji w obliczu paniki na rynku długu.",
+"Wykluczenie tradycyjnych obligacji terminowych i pożyczek z margin callem zabezpiecza bilans przed wymuszoną sprzedażą BTC w dołku cyklu."
+],
+"wskazniki": [
+{
+"n": "200-Week Simple Moving Average (200W SMA)",
+"o": "Kotwica fundamentalna",
+"i": "Wycena w pobliżu 200W SMA oznacza skrajne wyprzedanie i doskonałą bazę do budowy wsparcia; poziom 3x 200W SMA wyznacza strefę przegrzania rynku (froth).",
+"nowy": false
+},
+{
+"n": "Premia do 200W SMA (Mnożnik wyceny)",
+"o": "Około 1.0x - 3.0x",
+"i": "Poziom 1.0x to dno cyklu i silne wsparcie; dynamiczne podejście pod 3.0x zwiastuje euforię i ryzyko głębokiej korekty.",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli Regulatorzy (Bazylea, agencje ratingowe) uznają BTC jako pełnoprawne zabezpieczenie z wagą 50% → Nastąpi uwolnienie ponad 500 mld USD płynności i gwałtowny napływ kapitału instytucjonalnego do Bitcoina",
+"Jeśli Rynek osiągnie 3-krotność 200-tygodniowej średniej kroczącej (3x 200W SMA) → Wycena stanie się nadmiernie rozgrzana ('frothy'), co doprowadzi do przesilenia i schłodzenia rynku",
+"Jeśli Instytucje i spółki skarbowe utrzymują minimum 3-4 lata rezerwy gotówkowej na obsługę zadłużenia → Rynek eliminuje ryzyko kaskadowych likwidacji w trakcie krypto zimy, umożliwiając bezpieczne przetrwanie obsunięć"
+],
+"scen": [
+{
+"jesli": "Regulatorzy (Bazylea, agencje ratingowe) uznają BTC jako pełnoprawne zabezpieczenie z wagą 50%",
+"to": "Nastąpi uwolnienie ponad 500 mld USD płynności i gwałtowny napływ kapitału instytucjonalnego do Bitcoina",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "plynnosc_ryzyko",
+"op": "<",
+"prog": 0.3
+},
+{
+"m": "btc_cena",
+"op": ">",
+"prog": 150000.0
+}
+]
+},
+{
+"jesli": "Rynek osiągnie 3-krotność 200-tygodniowej średniej kroczącej (3x 200W SMA)",
+"to": "Wycena stanie się nadmiernie rozgrzana ('frothy'), co doprowadzi do przesilenia i schłodzenia rynku",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "cena_do_200w",
+"op": ">",
+"prog": 3.0
+},
+{
+"m": "btc_ryzyko",
+"op": ">",
+"prog": 0.8
+}
+]
+},
+{
+"jesli": "Instytucje i spółki skarbowe utrzymują minimum 3-4 lata rezerwy gotówkowej na obsługę zadłużenia",
+"to": "Rynek eliminuje ryzyko kaskadowych likwidacji w trakcie krypto zimy, umożliwiając bezpieczne przetrwanie obsunięć",
+"kierunek": "neutralny",
+"mierniki": [
+{
+"m": "spread_hy",
+"op": "<",
+"prog": 4.5
+}
+]
+}
+],
+"sekcje": [
+{
+"sekcja": "Cykle",
+"co_wyjasnia": "Wyjaśnia relację ceny BTC do 200-tygodniowej średniej kroczącej oraz strefę przegrzania na poziomie 3x 200W SMA.",
+"sugestia": "Dodać mnożnik 3x 200W SMA jako linię oporu euforii cyklu obok bazowej 200W SMA.",
+"gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC: Porównywarka cykli BTC",
+"laczy_z": "Historia ryzyka i średnie",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"sekcja": "Makro",
+"co_wyjasnia": "Wpływ gigantycznych nakładów inwestycyjnych na AI na odsysanie globalnej płynności z rynków finansowych.",
+"sugestia": "Uwzględnić wydatki kapitałowe (CapEx) sektora Big Tech / AI w monitorze absorpcji płynności rynkowej.",
+"gdzie": "Analiza → Makro → Płynność: Płynność netto Fed",
+"laczy_z": "Płynność netto Fed",
+"forma": "przełącznik/opcja w karcie"
+},
+{
+"sekcja": "Akademia",
+"co_wyjasnia": "Lekcja zarządzania ryzykiem bilansowym od Michaela Saylora: unikanie długu z terminem zapadalności i budowa 4-letniej rezerwy płynności.",
+"sugestia": "Dodać notatkę i zasady zarządzania płynnością 'Model Fortecy Saylora' do bazy wiedzy konferencyjnej.",
+"gdzie": "Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026",
+"laczy_z": "Wnioski z ITC 2026",
+"forma": "rozbudowa istniejącej karty"
+}
+],
+"pomysly": [
+{
+"pomysl": "Wskaźnik 'Mnożnik 200W SMA (Froth Index)' mierzący dystans ceny do 200W SMA ze statystycznym progiem przegrzania na poziomie 3.0x",
+"dane_darmowe": "TradingView / Yahoo Finance (dane historyczne BTC-USD)",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Ryzyko → Ryzyko → Ryzyko w czasie: Historia ryzyka i średnie",
+"laczy_z": "Historia ryzyka i średnie",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"pomysl": "Kalkulator 'Pasa Bezpieczeństwa Płynności' (Runway Calculator) pozwalający inwestorowi lub firmie obliczyć, na ile miesięcy/lat wystarczy bufor gotówkowy bez konieczności sprzedaży krypto w dołku bessy",
+"dane_darmowe": "dane wprowadzane przez użytkownika",
+"priorytet": "sredni",
+"gdzie": "Więcej → Plan i zakupy: Moje cele",
+"laczy_z": "Moje cele",
+"forma": "nowa karta obok wskazanej"
+}
+],
+"dane": [
+{
+"dane": "Wartość 200-tygodniowej średniej kroczącej (200W SMA) oraz stosunek bieżącej ceny do tej średniej",
+"po_co": "Do precyzyjnego wyznaczania stref wyprzedania (1.0x) oraz przegrzania rynku (3.0x wg Saylora)",
+"zrodlo_darmowe": "Kalkulacja własna z dziennych/tygodniowych świec BTC",
+"gdzie": "Analiza → Ryzyko → Ryzyko → Ryzyko w czasie: Historia ryzyka i średnie"
+}
+]
+},
 {
 "id": "Dv02OZrMesc",
 "title": "Bitcoin Market Cycles",

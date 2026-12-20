@@ -4,6 +4,10 @@ Lista kanałów: [kanaly.json](kanaly.json).
 
 Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odcinki/`, zbiór wskaźników w [WSKAZNIKI.md](WSKAZNIKI.md), surowe dane w `odcinki/*.json`.
 
+## 2026-12-20 · Benjamin Cowen · [Michael Saylor × Benjamin Cowen: Closing 1-on-1 - ITC Conference 2026](odcinki/2026-12-20_N9aNyK85_mA.md)
+- byczy: Sukces Bitcoina i osiągnięcie wyceny 1 mln USD zależy od instytucjonalnej integracji, złagodzenia wymogów regulacyjnych oraz oferowania rynkowi prostych, bezpiecznych produktów finansowych wspartych potężną rezerwą płynności.
+- 💡 Wskaźnik 'Mnożnik 200W SMA (Froth Index)' mierzący dystans ceny do 200W SMA ze statystycznym progiem przegrzania na poziomie 3.0x
+
 ## 2026-12-19 · Benjamin Cowen · [Bitcoin Market Cycles](odcinki/2026-12-19_Dv02OZrMesc.md)
 - neutralny: Cykliczne zachowanie Bitcoina pozostaje nienaruszone i wiernie odzwierciedla wcześniejsze cykle midterm oraz analogię zacieśniania QT z lat 2018–2019 z uwzględnieniem malejących zwrotów.
 - 💡 Kalkulator 'Peak-to-Peak vs Bottom-to-Bottom ROI' z automatycznym wyliczaniem średniej z ostatnich 3 cykli i wstęgami ±1 SD.
