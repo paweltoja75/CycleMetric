@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-20T12:41:48Z",
+"updated": "2026-12-20T19:26:47Z",
 "articles": [
 {
 "id": "a-news-2026-12-20",
@@ -1344,6 +1344,212 @@
 "zgodnosc": "",
 "sekcje": [],
 "pomysly": []
+},
+{
+"id": "a-49a148c33be4",
+"kind": "art",
+"title": "How Risk Cascades Through Markets (March 2026)",
+"date": "2026-03-15",
+"pub": "2026-03-15T12:00:00Z",
+"ch": "Benjamin Cowen: raporty",
+"url": "https://benjamincowen.com/reports/how-risk-cascades-through-markets-march-2026",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-03-15_benjamin-cowen-raporty_49a148.md",
+"teza": "Ryzyko w rynkach finansowych rośnie w wyniku stopniowego wycofywania się spekulacji, co prowadzi do osłabienia akcji, wzrostu siły dolara i potencjalnego pogorszenia warunków pracy.",
+"nastawienie": "niedzwiedzi",
+"horyzont": "cykl",
+"streszczenie": "Autor opisuje, że w późnym etapie cyklu gospodarczego obserwuje się stopniowe wycofywanie się spekulacji, początkowo w najbardziej ryzykownych aktywach, a następnie w tradycyjnych rynkach. W kryptowalutach widoczny jest spadek aktywności detalicznej i osłabienie altcoinów, co prowadzi do konsolidacji kapitału w Bitcoinie. Kolejnym krokiem jest osłabienie akcji w stosunku do złota oraz wzrost siły dolara i cen ropy, co dodatkowo sprężuje warunki finansowe. Autor podkreśla, że choć ryzyko rośnie, rynek pracy jeszcze nie osiągnął punktu, w którym nastąpiłby gwałtowny wzrost bezrobocia. W rezultacie zaleca zachowanie ostrożności i selektywne inwestowanie, unikając nadmiernego ryzyka.",
+"punkty": [
+"1. W późnym cyklu gospodarczym obserwuje się sprężenie warunków finansowych i zwiększoną wrażliwość na ryzyko.",
+"2. Spekulacja w kryptowalutach zaczyna się wycofywać, najpierw w altcoinach, a potem w Bitcoinie, co prowadzi do konsolidacji kapitału.",
+"3. Akcje osłabiają się w stosunku do złota, a dolar staje się silniejszy, co dodatkowo spręża warunki finansowe.",
+"4. Wzrost cen ropy i siła dolara mogą pogorszyć warunki finansowe, choć rynek pracy jeszcze nie przechodzi w fazę recesji.",
+"5. Autor zaleca zachowanie ostrożności i selektywne inwestowanie, unikając nadmiernego ryzyka."
+],
+"liczby": [
+"S&P 500: ≈ 6,632 (15.03.2026)",
+"Gold: ≈ $5,018 (15.03.2026)",
+"Bitcoin: ≈ $71,214 (15.03.2026)"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "ITC Liquidity Risk Model",
+"o": "brak",
+"i": "Wysoka wartość wskazuje na sprężone warunki finansowe, co obniża atrakcyjność aktywów ryzykownych.",
+"nowy": false
+},
+{
+"n": "ITC Business Cycles Model",
+"o": "brak",
+"i": "Wysoka wartość oznacza silne poziomy akcji, niskie bezrobocie i wysokie presje stóp, co sugeruje silny cykl.",
+"nowy": false
+},
+{
+"n": "ITC Social Risk Metric",
+"o": "brak",
+"i": "Spadek wskazuje na wycofywanie się spekulacji detalicznej.",
+"nowy": false
+},
+{
+"n": "Bitcoin Dominance",
+"o": "brak",
+"i": "Wzrost dominacji sugeruje konsolidację kapitału w Bitcoinie.",
+"nowy": false
+},
+{
+"n": "S&P 500 Relative to Gold",
+"o": "brak",
+"i": "Spadek wskazuje na osłabienie akcji w stosunku do aktywów bezpiecznych.",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli Finansowe warunki pozostają sprężone i bezrobocie rośnie → Ryzyko wzrośnie, a cena BTC może spaść",
+"Jeśli Wzrost siły dolara i cen ropy utrzymuje się dłużej niż 6 miesięcy → Ryzyko finansowe wzrośnie, a rynek akcji osłabnie"
+],
+"scen": [
+{
+"jesli": "Finansowe warunki pozostają sprężone i bezrobocie rośnie",
+"to": "Ryzyko wzrośnie, a cena BTC może spaść",
+"kierunek": "niedzwiedzi",
+"mierniki": []
+},
+{
+"jesli": "Wzrost siły dolara i cen ropy utrzymuje się dłużej niż 6 miesięcy",
+"to": "Ryzyko finansowe wzrośnie, a rynek akcji osłabnie",
+"kierunek": "niedzwiedzi",
+"mierniki": []
+}
+],
+"zgodnosc": "",
+"sekcje": [
+{
+"sekcja": "Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"co_wyjasnia": "ITC Social Risk Metric i Bitcoin Dominance",
+"sugestia": "Dodaj serię wskaźnika ITC Social Risk Metric oraz aktualizację Bitcoin Dominance",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "Wskaźnik ryzyka w sekcji Ryzyko → Ryzyko",
+"forma": "rozbudowa istniejącej karty"
+}
+],
+"pomysly": []
+},
+{
+"id": "a-fe5a12830af5",
+"kind": "art",
+"title": "Macro Risk Memo February 2026",
+"date": "2026-02-15",
+"pub": "2026-02-15T12:00:00Z",
+"ch": "Benjamin Cowen: raporty",
+"url": "https://benjamincowen.com/reports/macro-risk-memo-feb-2026",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-02-15_benjamin-cowen-raporty_fe5a12.md",
+"teza": "Środowisko makro w pierwszym kwartale 2026 jest restrykcyjne i wymaga ochrony kapitału oraz selektywnego wdrażania, a szerokie ryzyko spekulacyjne pozostaje ograniczone.",
+"nastawienie": "niedzwiedzi",
+"horyzont": "miesiące",
+"streszczenie": "Benjamin Cowen w raporcie Macro Risk Memo z 15 lutego 2026 ocenia bieżący makro‑regim jak późnokcyklowy, restrykcyjny i ograniczający płynność. Wskazuje, że realne stopy są wysokie, polityka monetarna pozostaje powyżej neutralnego poziomu, a dolar może ponownie się umocnić, co dodatkowo zacieśnia warunki finansowe. Bitcoin, którego cena w raporcie wynosi 69 799 USD, znajduje się w fazie późnokcyklowego spadku i wymaga ostrożnego, selektywnego alokowania kapitału. Autor podkreśla, że bez wyraźnego impulsu płynnościowego lub silnego spadku akcji, ryzyko rozszerzenia się jest ograniczone. W konsekwencji zaleca postawę ochrony kapitału i selektywne inwestycje, dopóki warunki nie staną się bardziej wspierające.",
+"punkty": [
+"Restrukturyzacja płynności po zakończeniu luzowania ilościowego w grudniu 2025, ale poziom restrykcyjności pozostaje wysoki.",
+"Realne stopy są podwyższone, co podnosi koszt kapitału i ogranicza apetyt na ryzyko.",
+"Silny dolar może dodatkowo zacieśnić globalne warunki płynnościowe.",
+"Rynek pracy wykazuje rozproszone osłabienie, ale brak masowych zwolnień, co opóźnia przełomowy spadek zatrudnienia.",
+"Bitcoin osiągnął szczyt w Q4 2025 (69 799 USD) i obecnie znajduje się w fazie późnokcyklowego spadku, wymagając ostrożności."
+],
+"liczby": [
+"S&P 500: 6 836 (15‑02‑2026)",
+"Gold: 5 042 USD (15‑02‑2026)",
+"Bitcoin: 69 799 USD (15‑02‑2026)"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "Liquidity Risk Score",
+"o": "górna ćwiartka historycznego zakresu (regim \"tight\"/\"very tight\")",
+"i": "Wskazuje na ograniczoną dostępność płynności, co hamuje szeroką ekspansję ryzyka",
+"nowy": false
+},
+{
+"n": "Real Yield 10‑Year",
+"o": "elevated (brak liczby)",
+"i": "Podnosi koszt kapitału i zmniejsza atrakcyjność aktywów niegenerujących dochodu, w tym BTC",
+"nowy": false
+},
+{
+"n": "DXY (Dollar Index)",
+"o": "nieokreślony, ale autor ostrzega przed potencjalnym wzmocnieniem",
+"i": "Silny dolar zwiększa presję na płynność globalną i może obniżać ceny BTC",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli dolar wzmocni się (DXY > aktualny poziom) → spadek BTC",
+"Jeśli nastąpi wyraźny impuls płynnościowy (Liquidity Risk Score spadnie poniżej dolnej połowy zakresu) → wzrost BTC"
+],
+"scen": [
+{
+"jesli": "dolar wzmocni się (DXY > aktualny poziom)",
+"to": "spadek BTC",
+"kierunek": "niedzwiedzi",
+"mierniki": []
+},
+{
+"jesli": "nastąpi wyraźny impuls płynnościowy (Liquidity Risk Score spadnie poniżej dolnej połowy zakresu)",
+"to": "wzrost BTC",
+"kierunek": "byczy",
+"mierniki": []
+}
+],
+"zgodnosc": "Tekst podkreśla wysoką restrykcyjność i brak impulsu płynnościowego, co jest spójne z aktualnym wysokim wskaźnikiem ryzyka (F&G 13) i niską ceną BTC w CycleMetric, ale różni się pod względem prognozowanej ceny BTC (69 799 USD vs. 46 799 USD).",
+"sekcje": [
+{
+"sekcja": "Makro → Płynność → Stopy i stres",
+"co_wyjasnia": "opisuje aktualny poziom restrykcyjności i brak impulsu płynnościowego",
+"sugestia": "dodaj przełącznik wyświetlający aktualny Liquidity Risk Score jako liczbową wartość",
+"gdzie": "Analiza → Makro → Płynność → Stopy i stres → karta \"Liquidity Risk Score\"",
+"laczy_z": "wskaźnik ryzyka w sekcji Ryzyko → Ryzyko",
+"forma": "przełącznik/opcja w karcie"
+},
+{
+"sekcja": "Makro → Płynność → Stopy i stres",
+"co_wyjasnia": "dollar strength jako czynnik ryzyka globalnego",
+"sugestia": "dodaj serię DXY (darmowe dane z FRED) do istniejącego wykresu DXY w tej karcie",
+"gdzie": "Analiza → Makro → Płynność → Stopy i stres → karta \"DXY\"",
+"laczy_z": "wskaźnik DXY w sekcji Ryzyko → Sentyment → Dźwignia i opcje",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"sekcja": "Cykle → Cykle BTC → Cykle BTC",
+"co_wyjasnia": "informacja o szczycie BTC w Q4 2025 i aktualnym fazie późnokcyklowej",
+"sugestia": "rozbuduj kartę o sekcję \"Historia szczytów/ dołków\" z automatycznym zaznaczaniem daty szczytu z raportów Cowena",
+"gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC → karta \"Obserwacja dna i szczytu\"",
+"laczy_z": "karta \"Poziomy do obserwacji\" w Kompas → Teraz",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Dane dla automatu",
+"co_wyjasnia": "ocena, czy warunek \"Score < dolna połowa\" jest spełniony",
+"sugestia": "Podawaj automatowi: dokładna wartość Liquidity Risk Score (liczbowo) (po co: ocena, czy warunek \"Score < dolna połowa\" jest spełniony) · źródło: FRED – dane o bilansie Fed, realne stopy i M2 (można wyliczyć)",
+"gdzie": "scripts/artykuly/analyze.py → market_snapshot",
+"forma": "dane wejściowe automatu"
+}
+],
+"pomysly": [
+{
+"pomysl": "Wprowadzenie wskaźnika \"Liquidity Risk Score\" opierającego się na darmowych danych Fed (balance sheet, policy rate) i M2",
+"dane_darmowe": "FRED (Federal Reserve Economic Data) – balance sheet, policy rate, M2",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Makro → Płynność → Stopy i stres → nowa karta \"Liquidity Risk Score\"",
+"laczy_z": "istniejący wskaźnik ryzyka w sekcji Ryzyko → Ryzyko",
+"forma": "nowa karta obok wskazanej"
+},
+{
+"pomysl": "Dodanie automatycznego importu DXY (Dollar Index) z FRED do sekcji Makro → Płynność",
+"dane_darmowe": "FRED – DXY (US Dollar Index)",
+"priorytet": "sredni",
+"gdzie": "Analiza → Makro → Płynność → Stopy i stres → karta \"DXY\"",
+"laczy_z": "wskaźnik DXY w sekcji Ryzyko → Sentyment → Dźwignia i opcje",
+"forma": "nowa seria na istniejącym wykresie"
+}
+]
 }
 ]
 }

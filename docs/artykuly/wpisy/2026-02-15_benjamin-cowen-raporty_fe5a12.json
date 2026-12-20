@@ -1,0 +1,139 @@
+{
+ "streszczenie": "Benjamin Cowen w raporcie Macro Risk Memo z 15 lutego 2026 ocenia bieżący makro‑regim jak późnokcyklowy, restrykcyjny i ograniczający płynność. Wskazuje, że realne stopy są wysokie, polityka monetarna pozostaje powyżej neutralnego poziomu, a dolar może ponownie się umocnić, co dodatkowo zacieśnia warunki finansowe. Bitcoin, którego cena w raporcie wynosi 69 799 USD, znajduje się w fazie późnokcyklowego spadku i wymaga ostrożnego, selektywnego alokowania kapitału. Autor podkreśla, że bez wyraźnego impulsu płynnościowego lub silnego spadku akcji, ryzyko rozszerzenia się jest ograniczone. W konsekwencji zaleca postawę ochrony kapitału i selektywne inwestycje, dopóki warunki nie staną się bardziej wspierające.",
+ "teza_glowna": "Środowisko makro w pierwszym kwartale 2026 jest restrykcyjne i wymaga ochrony kapitału oraz selektywnego wdrażania, a szerokie ryzyko spekulacyjne pozostaje ograniczone.",
+ "nastawienie": "niedzwiedzi",
+ "horyzont": "miesiące",
+ "kluczowe_punkty": [
+  "Restrukturyzacja płynności po zakończeniu luzowania ilościowego w grudniu 2025, ale poziom restrykcyjności pozostaje wysoki.",
+  "Realne stopy są podwyższone, co podnosi koszt kapitału i ogranicza apetyt na ryzyko.",
+  "Silny dolar może dodatkowo zacieśnić globalne warunki płynnościowe.",
+  "Rynek pracy wykazuje rozproszone osłabienie, ale brak masowych zwolnień, co opóźnia przełomowy spadek zatrudnienia.",
+  "Bitcoin osiągnął szczyt w Q4 2025 (69 799 USD) i obecnie znajduje się w fazie późnokcyklowego spadku, wymagając ostrożności."
+ ],
+ "liczby": [
+  {
+   "co": "S&P 500",
+   "wartosc": "6 836 (15‑02‑2026)"
+  },
+  {
+   "co": "Gold",
+   "wartosc": "5 042 USD (15‑02‑2026)"
+  },
+  {
+   "co": "Bitcoin",
+   "wartosc": "69 799 USD (15‑02‑2026)"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "Liquidity Risk Score",
+   "definicja": "Miara łącząca poziom stóp polityki, dynamikę bilansu Fed, agregaty pieniężne i krzywą dochodowości krótkoterminowej",
+   "odczyt_teraz": "górna ćwiartka historycznego zakresu (regim \"tight\"/\"very tight\")",
+   "interpretacja": "Wskazuje na ograniczoną dostępność płynności, co hamuje szeroką ekspansję ryzyka",
+   "nowy": false
+  },
+  {
+   "nazwa": "Real Yield 10‑Year",
+   "definicja": "Różnica pomiędzy nominalną rentownością 10‑letnich obligacji a inflacją CPI",
+   "odczyt_teraz": "elevated (brak liczby)",
+   "interpretacja": "Podnosi koszt kapitału i zmniejsza atrakcyjność aktywów niegenerujących dochodu, w tym BTC",
+   "nowy": false
+  },
+  {
+   "nazwa": "DXY (Dollar Index)",
+   "definicja": "Wskaźnik siły dolara względem koszyka walut",
+   "odczyt_teraz": "nieokreślony, ale autor ostrzega przed potencjalnym wzmocnieniem",
+   "interpretacja": "Silny dolar zwiększa presję na płynność globalną i może obniżać ceny BTC",
+   "nowy": false
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "dolar wzmocni się (DXY > aktualny poziom)",
+   "to": "spadek BTC",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "dolar",
+     "op": ">",
+     "prog": null
+    }
+   ]
+  },
+  {
+   "jesli": "nastąpi wyraźny impuls płynnościowy (Liquidity Risk Score spadnie poniżej dolnej połowy zakresu)",
+   "to": "wzrost BTC",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "Liquidity Risk Score",
+     "op": "<",
+     "prog": null
+    }
+   ]
+  }
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Makro → Płynność → Stopy i stres",
+   "co_wyjasnia": "opisuje aktualny poziom restrykcyjności i brak impulsu płynnościowego",
+   "sugestia": "dodaj przełącznik wyświetlający aktualny Liquidity Risk Score jako liczbową wartość",
+   "gdzie": "Analiza → Makro → Płynność → Stopy i stres → karta \"Liquidity Risk Score\"",
+   "laczy_z": "wskaźnik ryzyka w sekcji Ryzyko → Ryzyko",
+   "forma": "przełącznik/opcja w karcie"
+  },
+  {
+   "sekcja": "Makro → Płynność → Stopy i stres",
+   "co_wyjasnia": "dollar strength jako czynnik ryzyka globalnego",
+   "sugestia": "dodaj serię DXY (darmowe dane z FRED) do istniejącego wykresu DXY w tej karcie",
+   "gdzie": "Analiza → Makro → Płynność → Stopy i stres → karta \"DXY\"",
+   "laczy_z": "wskaźnik DXY w sekcji Ryzyko → Sentyment → Dźwignia i opcje",
+   "forma": "nowa seria na istniejącym wykresie"
+  },
+  {
+   "sekcja": "Cykle → Cykle BTC → Cykle BTC",
+   "co_wyjasnia": "informacja o szczycie BTC w Q4 2025 i aktualnym fazie późnokcyklowej",
+   "sugestia": "rozbuduj kartę o sekcję \"Historia szczytów/ dołków\" z automatycznym zaznaczaniem daty szczytu z raportów Cowena",
+   "gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC → karta \"Obserwacja dna i szczytu\"",
+   "laczy_z": "karta \"Poziomy do obserwacji\" w Kompas → Teraz",
+   "forma": "rozbudowa istniejącej karty"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Wprowadzenie wskaźnika \"Liquidity Risk Score\" opierającego się na darmowych danych Fed (balance sheet, policy rate) i M2",
+   "dane_darmowe": "FRED (Federal Reserve Economic Data) – balance sheet, policy rate, M2",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Makro → Płynność → Stopy i stres → nowa karta \"Liquidity Risk Score\"",
+   "laczy_z": "istniejący wskaźnik ryzyka w sekcji Ryzyko → Ryzyko",
+   "forma": "nowa karta obok wskazanej"
+  },
+  {
+   "pomysl": "Dodanie automatycznego importu DXY (Dollar Index) z FRED do sekcji Makro → Płynność",
+   "dane_darmowe": "FRED – DXY (US Dollar Index)",
+   "priorytet": "sredni",
+   "gdzie": "Analiza → Makro → Płynność → Stopy i stres → karta \"DXY\"",
+   "laczy_z": "wskaźnik DXY w sekcji Ryzyko → Sentyment → Dźwignia i opcje",
+   "forma": "nowa seria na istniejącym wykresie"
+  }
+ ],
+ "zgodnosc_z_aplikacja": "Tekst podkreśla wysoką restrykcyjność i brak impulsu płynnościowego, co jest spójne z aktualnym wysokim wskaźnikiem ryzyka (F&G 13) i niską ceną BTC w CycleMetric, ale różni się pod względem prognozowanej ceny BTC (69 799 USD vs. 46 799 USD).",
+ "potrzebne_dane": [
+  {
+   "dane": "dokładna wartość Liquidity Risk Score (liczbowo)",
+   "po_co": "ocena, czy warunek \"Score < dolna połowa\" jest spełniony",
+   "zrodlo_darmowe": "FRED – dane o bilansie Fed, realne stopy i M2 (można wyliczyć)"
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-fe5a12830af5",
+  "kind": "art",
+  "title": "Macro Risk Memo February 2026",
+  "ch": "Benjamin Cowen: raporty",
+  "date": "2026-02-15",
+  "pub": "2026-02-15T12:00:00Z",
+  "url": "https://benjamincowen.com/reports/macro-risk-memo-feb-2026",
+  "file": "wpisy/2026-02-15_benjamin-cowen-raporty_fe5a12.md"
+ }
+}

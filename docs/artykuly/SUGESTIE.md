@@ -12,11 +12,15 @@ Generowane automatycznie (automat artykułów, Groq).
 ## Cykle
 - dodaj marker "Cryptographic Risk Phase" w zakładce "Gdzie jesteśmy" wskazujący na potrzebę aktualizacji protokołu · gdzie: Analiza → Cykle → Gdzie jesteśmy · łączy z: Zegar cyklu, Porównywarka cykli BTC · forma: przełącznik/opcja w karcie ([2026-12-18 · Checkonchain](wpisy/2026-12-18_checkonchain_07fc5f.md))
 
+## Cykle → Cykle BTC → Cykle BTC
+- rozbuduj kartę o sekcję "Historia szczytów/ dołków" z automatycznym zaznaczaniem daty szczytu z raportów Cowena · gdzie: Analiza → Cykle → Cykle BTC → Cykle BTC → karta "Obserwacja dna i szczytu" · łączy z: karta "Poziomy do obserwacji" w Kompas → Teraz · forma: rozbudowa istniejącej karty ([2026-02-15 · Benjamin Cowen: raporty](wpisy/2026-02-15_benjamin-cowen-raporty_fe5a12.md))
+
 ## Cykle → Gdzie jesteśmy
 - Uzupełnij opis aktualnego etapu o wskaźnik "Late‑Cycle Fragility" wyliczany z danych inflacji i rynku pracy · gdzie: Analiza → Cykle → Gdzie jesteśmy · łączy z: Zegar cyklu · forma: przełącznik/opcja w karcie ([2026-05-18 · Benjamin Cowen: raporty](wpisy/2026-05-18_benjamin-cowen-raporty_6456ef.md))
 
 ## Dane dla automatu
 - Podawaj automatowi: Dokładne kwoty netto napływów/odpływów do ETF‑ów Bitcoinowych w ostatnich tygodniach (po co: Ocena siły kapitałowej i potwierdzenie scenariuszy inflows/outflows) · źródło: CoinShares API lub CryptoQuant (darmowy tier) ([2026-12-16 · Ecoinometrics](wpisy/2026-12-16_ecoinometrics_4ac774.md))
+- Podawaj automatowi: dokładna wartość Liquidity Risk Score (liczbowo) (po co: ocena, czy warunek "Score < dolna połowa" jest spełniony) · źródło: FRED – dane o bilansie Fed, realne stopy i M2 (można wyliczyć) ([2026-02-15 · Benjamin Cowen: raporty](wpisy/2026-02-15_benjamin-cowen-raporty_fe5a12.md))
 
 ## Makro
 - rozbuduj kartę "Stopy i stres" o wskaźnik "Global Debt Refinancing Pressure" oparty na danych IMF (darmowe) oraz wykres siły dolara (DXY) · gdzie: Analiza → Makro → Płynność → Stopy i stres · łączy z: Stopy i spready, Krzywa rentowności USA · forma: rozbudowa istniejącej karty ([2026-12-18 · Checkonchain](wpisy/2026-12-18_checkonchain_07fc5f.md))
@@ -27,6 +31,8 @@ Generowane automatycznie (automat artykułów, Groq).
 ## Makro → Płynność → Stopy i stres
 - Wprowadzenie wskaźnika "Fed Pivot Impact" pokazującego historyczną korelację zmian stóp z ceną BTC · gdzie: Analiza → Makro → Płynność → Stopy i stres · łączy z: Stopy i spready · forma: nowa seria na istniejącym wykresie ([2026-12-20 · Przegląd newsów](wpisy/2026-12-20_przegl-d-news-w_news-2.md))
 - Dodaj wskaźnik porównujący aktualną rentowność 1‑letnich obligacji z historycznym średnim zwrotem BTC · gdzie: Analiza → Makro → Płynność → Stopy i stres · łączy z: Stopy i spready · forma: przełącznik/opcja w karcie ([2026-12-16 · Ecoinometrics](wpisy/2026-12-16_ecoinometrics_4ac774.md))
+- dodaj przełącznik wyświetlający aktualny Liquidity Risk Score jako liczbową wartość · gdzie: Analiza → Makro → Płynność → Stopy i stres → karta "Liquidity Risk Score" · łączy z: wskaźnik ryzyka w sekcji Ryzyko → Ryzyko · forma: przełącznik/opcja w karcie ([2026-02-15 · Benjamin Cowen: raporty](wpisy/2026-02-15_benjamin-cowen-raporty_fe5a12.md))
+- dodaj serię DXY (darmowe dane z FRED) do istniejącego wykresu DXY w tej karcie · gdzie: Analiza → Makro → Płynność → Stopy i stres → karta "DXY" · łączy z: wskaźnik DXY w sekcji Ryzyko → Sentyment → Dźwignia i opcje · forma: nowa seria na istniejącym wykresie ([2026-02-15 · Benjamin Cowen: raporty](wpisy/2026-02-15_benjamin-cowen-raporty_fe5a12.md))
 
 ## Makro → Rynki → BTC na tle rynków
 - Dodaj panel porównujący zwrot z BTC vs zwrot z S&P 500 technologicznego oraz rentowność 1‑letnich obligacji · gdzie: Analiza → Makro → Rynki → BTC na tle rynków · łączy z: Korelacje · forma: rozbudowa istniejącej karty ([2026-12-16 · Ecoinometrics](wpisy/2026-12-16_ecoinometrics_4ac774.md))
@@ -41,6 +47,8 @@ Generowane automatycznie (automat artykułów, Groq).
 - [sredni] Stworzenie wskaźnika kosztu alternatywy (Opportunity Cost Index) porównującego zwrot z BTC vs rentowność 1‑letnich obligacji skarbowych · dane: Dane o rentownościach z US Treasury (FRED) oraz ceny BTC z CoinGecko ([2026-12-16 · Ecoinometrics](wpisy/2026-12-16_ecoinometrics_4ac774.md))
 - [wysoki] Dodanie wykresu początkowych roszczeń o zasiłek (initial claims) jako wskaźnika wczesnego ostrzegania recesji · dane: US Department of Labor (FRED) ([2026-05-18 · Benjamin Cowen: raporty](wpisy/2026-05-18_benjamin-cowen-raporty_6456ef.md))
 - [sredni] Wprowadzenie wskaźnika "Inflacja energii" (EIA) jako komponentu oceny późnokcyklowej inflacji · dane: U.S. Energy Information Administration (EIA) ([2026-05-18 · Benjamin Cowen: raporty](wpisy/2026-05-18_benjamin-cowen-raporty_6456ef.md))
+- [wysoki] Wprowadzenie wskaźnika "Liquidity Risk Score" opierającego się na darmowych danych Fed (balance sheet, policy rate) i M2 · dane: FRED (Federal Reserve Economic Data) – balance sheet, policy rate, M2 ([2026-02-15 · Benjamin Cowen: raporty](wpisy/2026-02-15_benjamin-cowen-raporty_fe5a12.md))
+- [sredni] Dodanie automatycznego importu DXY (Dollar Index) z FRED do sekcji Makro → Płynność · dane: FRED – DXY (US Dollar Index) ([2026-02-15 · Benjamin Cowen: raporty](wpisy/2026-02-15_benjamin-cowen-raporty_fe5a12.md))
 
 ## Ryzyko
 - dodaj serię "Capitulation Index" wyliczaną jako stosunek realized price do market price, z progami ostrzegawczymi · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z-Score i koszt nabycia holderów · forma: nowa seria na istniejącym wykresie ([2026-12-18 · Checkonchain](wpisy/2026-12-18_checkonchain_07fc5f.md))
@@ -49,6 +57,7 @@ Generowane automatycznie (automat artykułów, Groq).
 - Dodanie podkarty "Regulacje i ryzyka prawne" z wykresem zamrożonych aktywów oraz wskaźnikiem liczby spraw DOJ · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z-Score i Przepływy ETF (już istniejące) · forma: rozbudowa istniejącej karty ([2026-12-20 · Przegląd newsów](wpisy/2026-12-20_przegl-d-news-w_news-2.md))
 - Wprowadź wykres netto napływów do ETF‑ów BTC z możliwością filtrowania tygodniowego · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Przepływy ETF · forma: nowa seria na istniejącym wykresie ([2026-12-16 · Ecoinometrics](wpisy/2026-12-16_ecoinometrics_4ac774.md))
 - Dodaj serię realizowanej ceny Bitcoina oraz wskaźnik stabilizacji zamknięć · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Wskaźnik realizowanej ceny Bitcoina · forma: rozbudowa istniejącej karty ([2026-11-28 · Benjamin Cowen: raporty](wpisy/2026-11-28_benjamin-cowen-raporty_94c5c7.md))
+- Dodaj serię wskaźnika ITC Social Risk Metric oraz aktualizację Bitcoin Dominance · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Wskaźnik ryzyka w sekcji Ryzyko → Ryzyko · forma: rozbudowa istniejącej karty ([2026-03-15 · Benjamin Cowen: raporty](wpisy/2026-03-15_benjamin-cowen-raporty_49a148.md))
 
 ## Ryzyko → Ryzyko
 - Dodaj wykres spreadów CCC i broad high-yield w czasie · gdzie: Analiza → Ryzyko → Ryzyko · łączy z: Wskaźnik spreadów wysokiego ryzyka · forma: rozbudowa istniejącej karty ([2026-11-28 · Benjamin Cowen: raporty](wpisy/2026-11-28_benjamin-cowen-raporty_94c5c7.md))
