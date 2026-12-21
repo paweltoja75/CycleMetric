@@ -489,6 +489,16 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.38.13",
+      "data": "21.12.2026",
+      "tytul": "Chart Lab: pełny panel Prognozy jak w TradingView",
+      "punkty": [
+        "Prognozowanie: obok pozycji długiej i krótkiej są Prognoza pozycji (strzałka do celu, po czasie pokazuje „Sukces” albo „Porażka”), Formacja słupków (kopiuje zaznaczone świece w nowe miejsce, trzeci uchwyt ją przesuwa), Ghost feed (szkic przyszłych świec przez 4 punkty) i Sektor.",
+        "Wolumenowe: nowy Zakotwiczony profil wolumenu (od wybranej świecy do dziś). Oba profile pokazują POC i obszar wartości (70% wolumenu).",
+        "Narzędzia pomiarowe (zakres cen, dat, daty i ceny) są teraz w tym samym panelu, a przycisk „Pomiar” na pasku włącza linijkę jednym dotknięciem."
+      ]
+    },
+    {
       "wersja": "1.37.13",
       "data": "21.12.2026",
       "tytul": "Trafność sygnałów, „Dziś przypomina…” i sugestie bez powtórek",
@@ -564,16 +574,6 @@
         "„Śledź tezę” zapisuje tezę eksperta w Moich notatkach z terminem oceny (3, 6 albo 12 mies. według horyzontu). Po ocenie widać skuteczność każdego eksperta.",
         "Notatki → Scenariusze: nowa karta „Scenariusze ekspertów”. Automaty zapisują z filmów i artykułów scenariusze „jeśli → to” z warunkami (np. inflacja CPI powyżej 3,5%, cena pod 40 tys.), a aplikacja liczy na naszych danych, jak blisko jest ich spełnienie i czy się zbliżają.",
         "Na górze karty kierunek rynku: czy dane są bliżej scenariuszy byczych, czy niedźwiedzich. Ten sam wniosek trafia do Memo dnia."
-      ]
-    },
-    {
-      "wersja": "1.31.12",
-      "data": "19.12.2026",
-      "tytul": "Artykuły: przycisk Odśwież i raporty Cowena",
-      "punkty": [
-        "W Wiadomości → Artykuły jest przycisk Odśwież z godziną sprawdzenia: od razu widać, czy przyszły nowe notatki.",
-        "Automat czyta darmowe raporty Benjamina Cowena (z PDF) i porównuje każdy tekst z bieżącymi danymi aplikacji.",
-        "Poprawka: raporty Cowena mają krótkie tytuły zamiast całego opisu."
       ]
     }
   ]

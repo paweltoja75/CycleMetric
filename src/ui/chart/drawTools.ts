@@ -3,11 +3,12 @@
  * Każde narzędzie ma liczbę punktów; punkty to kotwice czas–cena, więc rysunek trzyma się wykresu.
  */
 import type { Anchor, Bar, Drawing } from './chartEngine';
+import { volumeProfile as profileOf, type IBar } from '../../math/indicators';
 
 export interface ToolDef {
   id: string;
   name: string;
-  group: 'lines' | 'fib' | 'patterns' | 'forecast' | 'shapes' | 'text' | 'measure';
+  group: 'lines' | 'fib' | 'patterns' | 'forecast' | 'shapes' | 'text';
   section: string;
   /** liczba punktów; 0 = pędzel (dowolnie wiele, przeciąganiem) */
   points: number;
@@ -49,11 +50,17 @@ export const TOOL_DEFS: ToolDef[] = [
   { id: 'sine', name: 'Linia sinusoidalna', group: 'patterns', section: 'Cykle', points: 2 },
   { id: 'long', name: 'Pozycja długa', group: 'forecast', section: 'Prognozowanie', points: 2 },
   { id: 'short', name: 'Krótka pozycja', group: 'forecast', section: 'Prognozowanie', points: 2 },
+  { id: 'forecast', name: 'Prognoza pozycji', group: 'forecast', section: 'Prognozowanie', points: 2 },
+  { id: 'barpattern', name: 'Formacja słupków', group: 'forecast', section: 'Prognozowanie', points: 2 },
+  { id: 'ghostfeed', name: 'Ghost feed', group: 'forecast', section: 'Prognozowanie', points: 4 },
+  { id: 'sector', name: 'Sektor', group: 'forecast', section: 'Prognozowanie', points: 3 },
   { id: 'avwap', name: 'Zakotwiczony VWAP', group: 'forecast', section: 'Wolumenowe', points: 1 },
   { id: 'fvp', name: 'Profil wolumenu dla stałego zakresu', group: 'forecast', section: 'Wolumenowe', points: 2 },
-  { id: 'prange', name: 'Zakres cen', group: 'measure', section: 'Narzędzia pomiarowe', points: 2 },
-  { id: 'drange', name: 'Zakres dat', group: 'measure', section: 'Narzędzia pomiarowe', points: 2 },
-  { id: 'measure', name: 'Zakres daty i ceny', group: 'measure', section: 'Narzędzia pomiarowe', points: 2 },
+  { id: 'avp', name: 'Zakotwiczony profil wolumenu', group: 'forecast', section: 'Wolumenowe', points: 1 },
+  // pomiar jest w panelu Prognozy (jak w TradingView); linijka „Pomiar” na pasku włącza od razu 'measure'
+  { id: 'prange', name: 'Zakres cen', group: 'forecast', section: 'Narzędzia pomiarowe', points: 2 },
+  { id: 'drange', name: 'Zakres dat', group: 'forecast', section: 'Narzędzia pomiarowe', points: 2 },
+  { id: 'measure', name: 'Zakres daty i ceny', group: 'forecast', section: 'Narzędzia pomiarowe', points: 2 },
   { id: 'brush', name: 'Pędzel', group: 'shapes', section: 'Pędzle', points: 0 },
   { id: 'highlighter', name: 'Zakreślacz', group: 'shapes', section: 'Pędzle', points: 0 },
   { id: 'arrow', name: 'Strzałka', group: 'shapes', section: 'Strzałki', points: 2 },
@@ -83,7 +90,6 @@ export const GROUPS: Array<{ id: ToolDef['group']; name: string }> = [
   { id: 'fib', name: 'Fibonacci i Gann' },
   { id: 'patterns', name: 'Formacje' },
   { id: 'forecast', name: 'Prognozy' },
-  { id: 'measure', name: 'Pomiar' },
   { id: 'shapes', name: 'Kształty' },
   { id: 'text', name: 'Tekst' },
 ];
@@ -165,6 +171,162 @@ function regression(v: View, d: Drawing): { i0: number; i1: number; a: number; b
   return { i0, i1, a, b, sd: Math.sqrt(ss / n) };
 }
 
+interface Candle { t: number; o: number; h: number; l: number; c: number }
+
+/** Zakres świec [i0, i1] między dwoma punktami rysunku (przycięty do danych). */
+function barRange(v: View, t0: number, t1: number): [number, number] {
+  const i0 = Math.max(0, Math.round(Math.min(v.idxOf(t0), v.idxOf(t1))));
+  const i1 = Math.min(v.bars.length - 1, Math.round(Math.max(v.idxOf(t0), v.idxOf(t1))));
+  return [i0, i1];
+}
+
+/** Profil wolumenu świec i0..i1 (liczony jak wskaźnik „Profil wolumenu”) plus obszar wartości (70% wolumenu). */
+export function volumeProfile(bars: Array<{ h: number; l: number; v: number }>, i0: number, i1: number, rows = 24): { lo: number; hi: number; st: number; vol: number[]; poc: number; va: [number, number] } | null {
+  if (i1 < i0 || !bars.length) return null;
+  // seria bez wolumenu (np. makro z FRED): każda świeca waży tyle samo
+  const part = bars.slice(Math.max(0, i0), i1 + 1).map((k) => ({ h: k.h, l: k.l, v: k.v || 1 }));
+  const base = profileOf(part as IBar[], 0, part.length - 1, rows);
+  if (!base) return null;
+  const { lo, step: st, vol, poc } = base;
+  const hi = lo + st * rows;
+  // obszar wartości: od POC dokładamy większy z sąsiednich wierszy, aż uzbiera się 70% wolumenu
+  const total = vol.reduce((x, y) => x + y, 0);
+  let a = poc;
+  let b = poc;
+  let acc = vol[poc];
+  while (acc < total * 0.7 && (a > 0 || b < rows - 1)) {
+    const down = a > 0 ? vol[a - 1] : -1;
+    const up = b < rows - 1 ? vol[b + 1] : -1;
+    if (up >= down) acc += vol[++b];
+    else acc += vol[--a];
+  }
+  return { lo, hi, st, vol, poc, va: [a, b] };
+}
+
+function paintProfile(v: View, c: CanvasRenderingContext2D, color: string, i0: number, i1: number, x0: number, x1: number): void {
+  const pr = volumeProfile(v.bars, i0, i1);
+  if (!pr || x1 <= x0) return;
+  const { lo, hi, st, vol, poc, va } = pr;
+  const max = vol[poc] || 1;
+  for (let r = 0; r < vol.length; r++) {
+    const yt = v.yOf(lo + (r + 1) * st);
+    const yb = v.yOf(lo + r * st);
+    const inVa = r >= va[0] && r <= va[1];
+    c.fillStyle = r === poc ? 'rgba(245,158,11,.5)' : alpha(color, inVa ? 0.32 : 0.14);
+    c.fillRect(x0, Math.min(yt, yb) + 0.5, (vol[r] / max) * (x1 - x0) * 0.7, Math.max(1, Math.abs(yb - yt) - 1));
+  }
+  c.strokeStyle = alpha(color, 0.5);
+  c.lineWidth = 1;
+  c.strokeRect(x0, v.yOf(hi), x1 - x0, v.yOf(lo) - v.yOf(hi));
+  const pocP = lo + (poc + 0.5) * st;
+  const py = v.yOf(pocP);
+  c.strokeStyle = '#f59e0b';
+  line(c, [x0, py, x1, py]);
+  c.setLineDash([4, 3]);
+  c.strokeStyle = alpha(color, 0.8);
+  for (const y of [v.yOf(lo + (va[1] + 1) * st), v.yOf(lo + va[0] * st)]) line(c, [x0, y, x1, y]);
+  c.setLineDash([]);
+  v.label(`POC ${v.fmt(pocP)}`, x1 - 4, py - 8, 'right', '#f59e0b', 10);
+}
+
+/** Domyślne miejsce kopii formacji słupków: zaraz za ostatnią świecą, od ostatniego zamknięcia. */
+function patternAnchor(v: View, d: Drawing): Anchor {
+  if (d.pts[2]) return d.pts[2];
+  const n = v.bars.length;
+  return n ? { t: v.timeOfI(n), p: v.bars[n - 1].c } : d.pts[0];
+}
+
+/** Formacja słupków: świece z zaznaczonego zakresu przeniesione procentowo w nowe miejsce. */
+export function barPatternCandles(v: View, d: Drawing): Candle[] {
+  if (d.pts.length < 2 || !v.bars.length) return [];
+  const [i0, i1] = barRange(v, d.pts[0].t, d.pts[1].t);
+  if (i1 <= i0) return [];
+  const base = v.bars[i0].o || v.bars[i0].c;
+  if (!base) return [];
+  const at = patternAnchor(v, d);
+  const j0 = v.idxOf(at.t);
+  const k = at.p / base;
+  const out: Candle[] = [];
+  for (let i = i0; i <= i1; i++) {
+    const b = v.bars[i];
+    out.push({ t: v.timeOfI(j0 + (i - i0)), o: b.o * k, h: b.h * k, l: b.l * k, c: b.c * k });
+  }
+  return out;
+}
+
+/** Stała pseudolosowość z id rysunku, żeby świece ghost feed nie skakały przy każdym odświeżeniu. */
+function noise(seed: string, k: number): number {
+  let h = 2166136261 ^ k;
+  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 16777619);
+  h = Math.imul(h ^ (h >>> 15), 2246822507);
+  return ((h >>> 0) % 10000) / 10000;
+}
+
+/** Ghost feed: wymyślone świece prowadzone przez punkty rysunku (szkic przyszłego ruchu). */
+export function ghostCandles(v: View, d: Drawing): Candle[] {
+  const out: Candle[] = [];
+  const P = d.pts;
+  for (let s = 1; s < P.length; s++) {
+    const a = P[s - 1];
+    const b = P[s];
+    const ia = Math.round(v.idxOf(a.t));
+    const n = Math.max(1, Math.abs(Math.round(v.idxOf(b.t)) - ia));
+    const dir = v.idxOf(b.t) >= v.idxOf(a.t) ? 1 : -1;
+    const step = Math.abs(b.p - a.p) / n;
+    for (let k = 1; k <= n; k++) {
+      const o = out.length ? out[out.length - 1].c : a.p;
+      const target = a.p + ((b.p - a.p) * k) / n;
+      const r = noise(d.id, out.length);
+      // trochę „szumu”: zamknięcie odbija się od linii, knoty zależą od kroku
+      const c = k === n ? b.p : target + (r - 0.5) * step * 0.8;
+      const wick = Math.max(step * 0.35, Math.abs(c - o) * 0.4) * (0.4 + noise(d.id, out.length + 999));
+      out.push({ t: v.timeOfI(ia + dir * k), o, c, h: Math.max(o, c) + wick, l: Math.max(0, Math.min(o, c) - wick) });
+    }
+  }
+  return out;
+}
+
+function paintCandles(v: View, c: CanvasRenderingContext2D, cs: Candle[], opacity: number): void {
+  if (!cs.length) return;
+  const w = Math.max(1, Math.abs(v.xOfT(v.timeOfI(1)) - v.xOfT(v.timeOfI(0))) * 0.7);
+  for (const k of cs) {
+    const x = v.xOfT(k.t);
+    if (x < -w || x > v.plotW + w) continue;
+    const col = alpha(k.c >= k.o ? v.up : v.down, opacity);
+    c.strokeStyle = col;
+    c.fillStyle = col;
+    c.lineWidth = 1;
+    line(c, [x, v.yOf(k.h), x, v.yOf(k.l)]);
+    const y0 = v.yOf(Math.max(k.o, k.c));
+    const y1 = v.yOf(Math.min(k.o, k.c));
+    c.fillRect(x - w / 2, y0, w, Math.max(1, y1 - y0));
+  }
+}
+
+/** Prognoza pozycji: czy cena doszła do celu przed czasem celu (jak w TradingView). */
+export function forecastStatus(bars: Array<{ t: number; h: number; l: number }>, from: Anchor, to: Anchor): 'hit' | 'miss' | 'open' {
+  const up = to.p >= from.p;
+  let last = -Infinity;
+  for (const b of bars) {
+    if (b.t <= from.t) continue;
+    if (b.t > to.t) break;
+    if (up ? b.h >= to.p : b.l <= to.p) return 'hit';
+    last = b.t;
+  }
+  const end = bars.length ? bars[bars.length - 1].t : -Infinity;
+  return end >= to.t || last >= to.t ? 'miss' : 'open';
+}
+
+function sectorAngles(a: { x: number; y: number }, b: { x: number; y: number }, cc: { x: number; y: number }): { r: number; s: number; e: number; ccw: boolean } {
+  const r = Math.hypot(b.x - a.x, b.y - a.y);
+  const s = Math.atan2(b.y - a.y, b.x - a.x);
+  const e = Math.atan2(cc.y - a.y, cc.x - a.x);
+  let sweep = e - s;
+  while (sweep <= -Math.PI) sweep += 2 * Math.PI;
+  while (sweep > Math.PI) sweep -= 2 * Math.PI;
+  return { r, s, e, ccw: sweep < 0 };
+}
+
 /** Odcinki i prostokąty do trafiania palcem. */
 export function geometry(v: View, d: Drawing): { segs: Seg[]; boxes: Array<[number, number, number, number]> } {
   const P = d.pts.map((p) => v.pt(p));
@@ -207,6 +369,33 @@ export function geometry(v: View, d: Drawing): { segs: Seg[]; boxes: Array<[numb
       const r = regression(v, d);
       if (r) segs.push([v.xOfT(v.timeOfI(r.i0)), v.yOf(r.a + r.b * r.i0), v.xOfT(v.timeOfI(r.i1)), v.yOf(r.a + r.b * r.i1)]);
       else segs.push([a.x, a.y, b.x, b.y]);
+      break;
+    }
+    case 'forecast':
+      segs.push([a.x, a.y, b.x, b.y]);
+      boxes.push([b.x - 50, b.y - 30, b.x + 50, b.y + 30]);
+      break;
+    case 'barpattern':
+    case 'ghostfeed': {
+      const cs = d.type === 'barpattern' ? barPatternCandles(v, d) : ghostCandles(v, d);
+      if (d.type === 'barpattern') boxes.push([Math.min(a.x, b.x), Math.min(a.y, b.y), Math.max(a.x, b.x), Math.max(a.y, b.y)]);
+      else poly();
+      if (cs.length) {
+        const xs = cs.map((k) => v.xOfT(k.t));
+        boxes.push([Math.min(...xs), v.yOf(Math.max(...cs.map((k) => k.h))), Math.max(...xs), v.yOf(Math.min(...cs.map((k) => k.l)))]);
+      }
+      break;
+    }
+    case 'sector': {
+      const r = Math.hypot(b.x - a.x, b.y - a.y);
+      boxes.push([a.x - r, a.y - r, a.x + r, a.y + r]);
+      break;
+    }
+    case 'avp': {
+      const n = v.bars.length;
+      const pr = n ? volumeProfile(v.bars, Math.max(0, Math.round(v.idxOf(d.pts[0].t))), n - 1) : null;
+      if (pr) boxes.push([a.x, v.yOf(pr.hi), v.xOfT(v.bars[n - 1].t), v.yOf(pr.lo)]);
+      else boxes.push([a.x - 8, a.y - 8, a.x + 8, a.y + 8]);
       break;
     }
     case 'fib':
@@ -587,40 +776,84 @@ export function paintTool(v: View, d: Drawing, color: string, sel: boolean): boo
       return true;
     }
     case 'fvp': {
-      const i0 = Math.max(0, Math.round(Math.min(v.idxOf(d.pts[0].t), v.idxOf((d.pts[1] ?? d.pts[0]).t))));
-      const i1 = Math.min(v.bars.length - 1, Math.round(Math.max(v.idxOf(d.pts[0].t), v.idxOf((d.pts[1] ?? d.pts[0]).t))));
+      const [i0, i1] = barRange(v, d.pts[0].t, (d.pts[1] ?? d.pts[0]).t);
       if (i1 <= i0) return true;
-      let lo = Infinity;
-      let hi = -Infinity;
-      for (let i = i0; i <= i1; i++) {
-        lo = Math.min(lo, v.bars[i].l);
-        hi = Math.max(hi, v.bars[i].h);
-      }
-      const rows = 24;
-      const st = (hi - lo) / rows || 1;
-      const vol = new Array(rows).fill(0);
-      for (let i = i0; i <= i1; i++) {
-        const k = v.bars[i];
-        const r0 = Math.max(0, Math.floor((k.l - lo) / st));
-        const r1 = Math.min(rows - 1, Math.floor((k.h - lo) / st));
-        for (let r = r0; r <= r1; r++) vol[r] += (k.v || 1) / (r1 - r0 + 1);
-      }
-      const max = Math.max(...vol) || 1;
-      const x0 = v.xOfT(v.bars[i0].t);
-      const x1 = v.xOfT(v.bars[i1].t);
-      const poc = vol.indexOf(max);
-      for (let r = 0; r < rows; r++) {
-        const yt = v.yOf(lo + (r + 1) * st);
-        const yb = v.yOf(lo + r * st);
-        c.fillStyle = r === poc ? 'rgba(245,158,11,.5)' : alpha(color, 0.28);
-        c.fillRect(x0, Math.min(yt, yb) + 0.5, (vol[r] / max) * (x1 - x0) * 0.7, Math.max(1, Math.abs(yb - yt) - 1));
-      }
+      paintProfile(v, c, color, i0, i1, v.xOfT(v.bars[i0].t), v.xOfT(v.bars[i1].t));
+      return true;
+    }
+    case 'avp': {
+      const n = v.bars.length;
+      const i0 = Math.max(0, Math.round(v.idxOf(d.pts[0].t)));
+      c.beginPath();
+      c.arc(a.x, a.y, 4, 0, Math.PI * 2);
+      c.fill();
+      if (i0 >= n - 1) return true;
+      paintProfile(v, c, color, i0, n - 1, v.xOfT(v.bars[i0].t), v.xOfT(v.bars[n - 1].t));
+      return true;
+    }
+    case 'forecast': {
+      const from = d.pts[0];
+      const to = d.pts[1] ?? d.pts[0];
+      const st = forecastStatus(v.bars, from, to);
+      const stCol = st === 'hit' ? '#089981' : st === 'miss' ? '#f23645' : '#2962ff';
+      c.strokeStyle = color;
+      c.setLineDash([6, 4]);
+      line(c, [a.x, a.y, b.x, b.y]);
+      c.setLineDash([]);
+      arrowHead(c, a.x, a.y, b.x, b.y, 10);
+      c.beginPath();
+      c.arc(a.x, a.y, 4, 0, Math.PI * 2);
+      c.fill();
+      const bars = Math.round(v.idxOf(to.t) - v.idxOf(from.t));
+      const days = Math.round((to.t - from.t) / 864e5);
+      const above = b.y <= a.y;
+      v.pill(`${v.fmt(to.p - from.p)} (${pct(from.p, to.p)}) · ${bars} św. · ${days} dni`, b.x, b.y + (above ? -14 : 14), alpha(color, 0.9), 'center');
+      v.pill(st === 'hit' ? 'Sukces' : st === 'miss' ? 'Porażka' : 'W toku', b.x, b.y + (above ? -36 : 36), stCol, 'center');
+      return true;
+    }
+    case 'barpattern': {
+      const x0 = Math.min(a.x, b.x);
+      const x1 = Math.max(a.x, b.x);
+      c.fillStyle = alpha(color, 0.08);
+      c.fillRect(x0, 0, x1 - x0, H);
       c.strokeStyle = alpha(color, 0.5);
       c.lineWidth = 1;
-      c.strokeRect(x0, v.yOf(hi), x1 - x0, v.yOf(lo) - v.yOf(hi));
-      const py = v.yOf(lo + (poc + 0.5) * st);
-      c.strokeStyle = '#f59e0b';
-      line(c, [x0, py, x1, py]);
+      c.setLineDash([3, 3]);
+      line(c, [x0, 0, x0, H]);
+      line(c, [x1, 0, x1, H]);
+      c.setLineDash([]);
+      const cs = barPatternCandles(v, d);
+      paintCandles(v, c, cs, 0.45);
+      if (cs.length) {
+        const at = v.pt(patternAnchor(v, d));
+        c.fillStyle = color;
+        c.beginPath();
+        c.arc(at.x, at.y, 4, 0, Math.PI * 2);
+        c.fill();
+        v.pill(`Kopia ${cs.length} św. · ${pct(cs[0].o, cs[cs.length - 1].c)}`, at.x, v.yOf(Math.max(...cs.map((k) => k.h))) - 12, alpha(color, 0.9), 'center');
+      }
+      return true;
+    }
+    case 'ghostfeed': {
+      c.strokeStyle = alpha(color, 0.35);
+      c.setLineDash([3, 3]);
+      c.beginPath();
+      P.forEach((q, i) => (i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)));
+      c.stroke();
+      c.setLineDash([]);
+      paintCandles(v, c, ghostCandles(v, d), 0.5);
+      return true;
+    }
+    case 'sector': {
+      const cc = P[2] ?? b;
+      const g = sectorAngles(a, b, cc);
+      c.fillStyle = alpha(color, 0.16);
+      c.beginPath();
+      c.moveTo(a.x, a.y);
+      c.arc(a.x, a.y, g.r, g.s, g.e, g.ccw);
+      c.closePath();
+      c.fill();
+      c.stroke();
       return true;
     }
     case 'prange':

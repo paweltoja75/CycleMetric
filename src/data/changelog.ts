@@ -20,6 +20,17 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.38.13',
+    changes: ['new'],
+    date: '21.12.2026',
+    title: 'Chart Lab: pełny panel Prognozy jak w TradingView',
+    items: [
+      'Prognozowanie: obok pozycji długiej i krótkiej są Prognoza pozycji (strzałka do celu, po czasie pokazuje „Sukces” albo „Porażka”), Formacja słupków (kopiuje zaznaczone świece w nowe miejsce, trzeci uchwyt ją przesuwa), Ghost feed (szkic przyszłych świec przez 4 punkty) i Sektor.',
+      'Wolumenowe: nowy Zakotwiczony profil wolumenu (od wybranej świecy do dziś). Oba profile pokazują POC i obszar wartości (70% wolumenu).',
+      'Narzędzia pomiarowe (zakres cen, dat, daty i ceny) są teraz w tym samym panelu, a przycisk „Pomiar” na pasku włącza linijkę jednym dotknięciem.',
+    ],
+  },
+  {
     version: '1.37.13',
     changes: ['new'],
     date: '21.12.2026',

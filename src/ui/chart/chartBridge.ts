@@ -376,8 +376,8 @@ const ICONS: Record<string, string> = {
   lock: I('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>'),
 };
 
-const GROUP_LABEL: Record<string, string> = { lines: 'Linie', fib: 'Fib', patterns: 'Formacje', forecast: 'Prognozy', measure: 'Pomiar', shapes: 'Kształty', text: 'Tekst' };
-const GROUP_DEFAULT: Record<string, string> = { lines: 'trend', fib: 'fib', patterns: 'xabcd', forecast: 'long', measure: 'measure', shapes: 'zone', text: 'text' };
+const GROUP_LABEL: Record<string, string> = { lines: 'Linie', fib: 'Fib', patterns: 'Formacje', forecast: 'Prognozy', shapes: 'Kształty', text: 'Tekst' };
+const GROUP_DEFAULT: Record<string, string> = { lines: 'trend', fib: 'fib', patterns: 'xabcd', forecast: 'long', shapes: 'zone', text: 'text' };
 const lastTool = (g: string): string => {
   const t = load<string>(`cm_lab_last_${g}`, GROUP_DEFAULT[g]);
   return toolDef(t)?.group === g ? t : GROUP_DEFAULT[g];
@@ -452,7 +452,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
 <div style="position:relative;${fullscreen ? 'flex:1;min-height:0;display:flex;flex-direction:column' : ''}"><div class="cl-host" style="${fullscreen ? 'flex:1;min-height:0' : 'height:460px'};margin-top:6px"></div><button class="cl-markeye" aria-label="Pokaż lub ukryj znaczniki" title="Znaczniki: szczyty, dna, halvingi" style="position:absolute;top:30px;right:68px;width:36px;height:36px;border-radius:18px;border:1px solid var(--b);background:rgba(17,27,43,.85);color:var(--t);display:flex;align-items:center;justify-content:center;padding:0;z-index:2"></button></div>
 <div class="cl-sel" style="display:none;gap:6px;padding:8px;flex-wrap:wrap;justify-content:center"></div>
 <div class="cl-panel" style="display:none;padding:8px 12px;max-height:${fullscreen ? '45vh' : 'none'};overflow:auto"></div>
-<div class="tb8 cl-tools" style="grid-template-columns:repeat(7,1fr)">${btn('data-tool="cursor"', 'cursor', 'Kursor')}${GROUPS.map((g) => btn(`data-grp="${g.id}"`, g.id === 'measure' ? 'measure' : g.id, `${GROUP_LABEL[g.id]} ▾`)).join('')}${btn('data-act="ind"', 'ind', 'Wskaźniki')}${btn('data-act="layers"', 'layers', 'Warstwy')}${btn('data-act="marks"', 'marks', 'Znaczniki')}${btn('data-act="eye"', 'eye', 'Oko ▾')}${btn('data-act="lock"', 'lock', 'Blokada')}${btn('data-act="undo"', 'undo', 'Cofnij')}</div>
+<div class="tb8 cl-tools" style="grid-template-columns:repeat(7,1fr)">${btn('data-tool="cursor"', 'cursor', 'Kursor')}${GROUPS.map((g) => btn(`data-grp="${g.id}"`, g.id, `${GROUP_LABEL[g.id]} ▾`)).join('')}${btn('data-tool="measure"', 'measure', 'Pomiar')}${btn('data-act="ind"', 'ind', 'Wskaźniki')}${btn('data-act="layers"', 'layers', 'Warstwy')}${btn('data-act="marks"', 'marks', 'Znaczniki')}${btn('data-act="eye"', 'eye', 'Oko ▾')}${btn('data-act="lock"', 'lock', 'Blokada')}${btn('data-act="undo"', 'undo', 'Cofnij')}</div>
 <div class="sm" style="padding:0 12px 6px">Narzędzia: dotknij grupę, żeby użyć ostatniego narzędzia; przytrzymaj albo dotknij ponownie, żeby wybrać inne.</div>`;
   if (fullscreen) root.style.cssText += ';display:flex;flex-direction:column;height:100%';
   const host = root.querySelector<HTMLElement>('.cl-host') as HTMLElement;

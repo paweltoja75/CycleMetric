@@ -857,6 +857,11 @@ export class ChartEngine {
       // stop symetrycznie do celu (R:R 1:1), można przesunąć uchwytem
       d.pts.push({ t: d.pts[0].t, p: d.pts[0].p - (d.pts[1].p - d.pts[0].p) });
     }
+    if (d && d.type === 'barpattern' && d.pts.length === 2 && this.bars.length) {
+      // kopia formacji zaczyna się za ostatnią świecą; trzeci uchwyt ją przesuwa
+      const n = this.bars.length;
+      d.pts.push({ t: this.timeOf(n), p: this.bars[n - 1].c });
+    }
     saveDrawings(this.all);
     this.select(id);
     this.opts.onToolDone?.();
