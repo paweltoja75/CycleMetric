@@ -1,0 +1,345 @@
+{
+ "streszczenie": "Benjamin Cowen analizuje sytuację indeksu dolara amerykańskiego (DXY), który dotarł do prognozowanego przez niego na ten rok kluczowego poziomu oporu 106–107. Poziom ten wyznaczono m.in. na podstawie analogii z cyklem prezydenckim Donalda Trumpa (2018–2019) oraz długoterminowej linii trendu spadkowego od szczytu z 2022 roku. Wzrost dolara w 2023 r. był napędzany przez rosnące rentowności obligacji 2-letnich (US02Y) i konieczność podążania za nimi przez jastrzębi Fed, podczas gdy inflacja pozostaje bardziej uporczywa (lepka) niż w 2018 r. W krótkim terminie Cowen spodziewa się lokalnego odrzucenia lub konsolidacji w rejonie 106–107 pod oporem linii trendu. Nie przewiduje jednak gwałtownego załamania dolara poniżej 100 punktów, lecz raczej ruch boczny/lekkie cofnięcie, po którym w roku przedwyborczym może nastąpić ponowny test i wybicie w górę. Silny dolar w Q4 historycznie koryluje z presją spadkową lub lokalnymi dołkami na rynku Bitcoina.",
+ "teza_glowna": "Indeks dolara (DXY) osiągnął docelowy opór na poziomie 106–107, skąd najbardziej prawdopodobne jest krótkoterminowe lokalne odrzucenie i konsolidacja, zanim spróbuje wybić tę barierę w roku przedwyborczym.",
+ "nastawienie": "mieszany",
+ "horyzont": "tygodnie / miesiące (koniec 2023 - 2024)",
+ "os_czasu": [
+  {
+   "czas": "00:00",
+   "co_mowi": "Powitanie i wprowadzenie tematu: omówienie US Dollar Currency Index (DXY) oraz osiągnięcia wyznaczanego przez cały rok celu 106–107.",
+   "co_widac": "TradingView, wykres DXY, interwał dzienny, świece, widoczna cena 106.445, oś czasu od 2021 do 2024.",
+   "wniosek": "Dolar zrealizował zakładany przez autora cel na 2023 rok."
+  },
+  {
+   "czas": "00:34",
+   "co_mowi": "Przypomnienie tezy o formowaniu dna przez dolara na początku 2023 r., analogicznie do początku 2018 r., i aprecjacji ku końcowi roku.",
+   "co_widac": "Wykres DXY z zaznaczonymi żółtymi łukami na dołkach z początku 2018 r. oraz początku 2023 r.",
+   "wniosek": "Struktura dna dolara w 2023 r. powtórzyła zachowanie z 2018 r."
+  },
+  {
+   "czas": "00:58",
+   "co_mowi": "Wyjaśnienie dwóch metod wyznaczenia poziomu 106–107: pierwsza to linia trendu łącząca szczyty z 2022 i 2023 roku.",
+   "co_widac": "Autor rysuje żółtą linię trendu zniżkującego od szczytu z września/października 2022 (ok. 114.78) przez lokalne szczyty z marca 2023 ku obecnemu kursowi.",
+   "wniosek": "Linia oporu wypada dokładnie na poziomie 106–107."
+  },
+  {
+   "czas": "01:15",
+   "co_mowi": "Druga metoda: analiza cyklu prezydenckiego na platformie ITC i znormalizowana ścieżka zwrotu dolara z pierwszej kadencji Trumpa.",
+   "co_widac": "Platforma 'Into The Cryptoverse' (ITC), zakładka Presidential Cycles / Presidential Term Return Paths. Porównanie DXY w pierwszej kadencji Trumpa (kolor niebieski) i Joe Bidena (kolor pomarańczowy).",
+   "wniosek": "DXY znormalizowany od dnia inauguracji sugerował dojście do 106–107 w okolicach jesieni."
+  },
+  {
+   "czas": "01:42",
+   "co_mowi": "Omówienie zachowania dolara w 2019 roku – płaska konsolidacja z lekkim byczym nachyleniem.",
+   "co_widac": "Wykres znormalizowanych ścieżek prezydenckich ITC, zbliżenie na 2019 r. i porównanie do obecnego przebiegu.",
+   "wniosek": "W roku przedwyborczym dolar nie załamał się, lecz poruszał się w trendzie bocznym z tendencją wzrostową."
+  },
+  {
+   "czas": "01:58",
+   "co_mowi": "Analiza średniego zwrotu YTD ROI dla DXY w latach przedwyborczych (Pre-Election Years).",
+   "co_widac": "Wykres 'Year To Date ROI' na ITC dla DXY, zestawienie poszczególnych lat (2023, 2019, 2015, 2011, 2007) oraz fioletowa linia średniej dla Pre-Election Years.",
+   "wniosek": "Dolar w latach przedwyborczych radzi sobie dobrze w pierwszej połowie roku, pod koniec roku średnia spada głównie przez anomalię załamania z 2007 r."
+  },
+  {
+   "czas": "03:00",
+   "co_mowi": "Dlaczego autor był byczy na dolarze: gwałtowny wzrost rentowności 2-letnich obligacji USA (US02Y) i konieczność podążania Fedu za rynkiem długu.",
+   "co_widac": "Wykres US02Y (rentowność 2Y) na TradingView nałożony na stopę Fed Funds (fioletowa linia schodkowa). Pozioma linia wsparcia rentowności 2Y na poziomie ok. 3.8%.",
+   "wniosek": "Fed musiał podnosić stopy, goniąc rentowności obligacji 2Y, co naturalnie wzmacniało DXY."
+  },
+  {
+   "czas": "04:02",
+   "co_mowi": "Porównanie projekcji Fedu (SEP) z grudnia 2018 i 2023 r. oraz analiza uporczywości inflacji CPI.",
+   "co_widac": "Wykres CPI Year-Over-Year na platformie ITC. Wskazany odczyt CPI z listopada 2018 (2.18%) vs odczyt obecny (3.68%).",
+   "wniosek": "Obecne otoczenie makro to 'gorsza wersja 2018 roku', gdyż inflacja jest znacznie bardziej lepka (3.7% vs 2.2%), a Fed musi pozostać jastrzębi."
+  },
+  {
+   "czas": "06:00",
+   "co_mowi": "Prognoza dla DXY: krótkoterminowe lokalne odrzucenie na oporze, a następnie ruch boczny/wzrostowy z ponowną próbą wybicia linii trendu.",
+   "co_widac": "TradingView, DXY, autor rysuje żółtą ścieżkę odbicia od linii trendu w dół, a następnie ponowny atak w górę i ewentualne wybicie z retestem w 2024 r.",
+   "wniosek": "Nie należy oczekiwać natychmiastowego krachu dolara poniżej 100 pkt; najbardziej prawdopodobna jest konsolidacja i dalsza siła w roku przedwyborczym."
+  },
+  {
+   "czas": "07:15",
+   "co_mowi": "Analogia do lat 2014–2015, gdzie dolar również odbił się od długoterminowej linii oporu, skonsolidował, a następnie wybił w górę.",
+   "co_widac": "Wykres DXY z zaznaczoną linią trendu i strzałkami w latach 2009–2014 pokazującymi analogiczny schemat techniczny.",
+   "wniosek": "Test oporu często wymaga kilku podejść zanim nastąpi trwałe wybicie."
+  },
+  {
+   "czas": "08:20",
+   "co_mowi": "Wycena rynkowa przyszłych ruchów stóp procentowych przez narzędzie CME FedWatch.",
+   "co_widac": "Ekran narzędzia CME FedWatch Tool z prawdopodobieństwami stóp procentowych na posiedzenia w 2024 r. (styczeń, marzec).",
+   "wniosek": "Rynek wciąż wycenia możliwość utrzymania restrykcyjnej polityki lub dodatkowych podwyżek."
+  },
+  {
+   "czas": "09:05",
+   "co_mowi": "Wpływ zachowania dolara na Bitcoina: silny rajd DXY w Q4 zbiegł się ze spadkami BTC w 2018 i 2022 roku, a dołek BTC nastąpił dopiero po odrzuceniu dolara.",
+   "co_widac": "Wykres DXY z zaznaczonymi okresami Q4 2018, Q4 2022 i obecnym Q4.",
+   "wniosek": "Krótkoterminowe wyhamowanie rajdu dolara może dać rynkowi krypto przestrzeń do wytchnienia lub uformowania lokalnego dołka."
+  }
+ ],
+ "wykresy": [
+  {
+   "nazwa": "Wykres indeksu dolara (DXY) z linią trendu",
+   "zrodlo": "TradingView",
+   "symbol": "DXY",
+   "interwal": "1D",
+   "wskazniki": [
+    "Trendline",
+    "Price line"
+   ],
+   "co_pokazuje": "Ruch DXY od dołka 2023 r. do poziomu 106.445 pod zstępującą linię trendu od szczytu 2022 r.",
+   "czas": "00:00"
+  },
+  {
+   "nazwa": "Presidential Term Return Paths - DXY",
+   "zrodlo": "ITC app",
+   "symbol": "DXY",
+   "interwal": "1D",
+   "wskazniki": [
+    "Znormalizowana stopa zwrotu od inauguracji"
+   ],
+   "co_pokazuje": "Porównanie trajektorii DXY w trakcie kadencji Trumpa (2017–2021) i Bidena (2021–2025).",
+   "czas": "01:18"
+  },
+  {
+   "nazwa": "DXY Year-To-Date ROI w latach przedwyborczych",
+   "zrodlo": "ITC app",
+   "symbol": "DXY",
+   "interwal": "1D",
+   "wskazniki": [
+    "Pre-Election Years Average"
+   ],
+   "co_pokazuje": "Sezonowość stopy zwrotu YTD dolara w 3. roku cyklu prezydenckiego.",
+   "czas": "02:00"
+  },
+  {
+   "nazwa": "Rentowność 2-letnich obligacji USA (US02Y) a Stopa Fed",
+   "zrodlo": "TradingView",
+   "symbol": "US02Y vs USDFED",
+   "interwal": "1D",
+   "wskazniki": [
+    "Fed Funds Upper Bound"
+   ],
+   "co_pokazuje": "Rozjazd między rosnącą rentownością 2Y (powyżej 5%) a stopami Fedu, zmuszający bank centralny do zacieśniania.",
+   "czas": "03:13"
+  },
+  {
+   "nazwa": "Wskaźnik inflacji CPI Year-Over-Year",
+   "zrodlo": "ITC app",
+   "symbol": "CPI YoY",
+   "interwal": "1M",
+   "wskazniki": [
+    "CPI YoY Percentage"
+   ],
+   "co_pokazuje": "Poziom inflacji CPI w 2018 r. (2.18%) w porównaniu do obecnego (3.68%).",
+   "czas": "04:42"
+  },
+  {
+   "nazwa": "CME FedWatch Tool",
+   "zrodlo": "inne",
+   "symbol": "Fed Funds Futures",
+   "interwal": "Meeting dates",
+   "wskazniki": [
+    "Prawdopodobieństwa stóp procentowych"
+   ],
+   "co_pokazuje": "Wycenę rynkową prawdopodobieństwa podwyżek/obniżek stóp na kolejnych posiedzeniach FOMC.",
+   "czas": "08:21"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "DXY 106-107 Resistance Band",
+   "definicja": "Poziom oporu wynikający z przecięcia linii trendu bessy 2022-2023 oraz analogii znormalizowanego cyklu prezydenckiego 2018.",
+   "odczyt_teraz": "106.45",
+   "interpretacja": "Kluczowy poziom oporu; duże prawdopodobieństwo lokalnej korekty lub konsolidacji.",
+   "nowy": true
+  },
+  {
+   "nazwa": "2Y Yield vs Fed Funds Spread",
+   "definicja": "Różnica pomiędzy rentownością obligacji skarbowych 2Y a główną stopą procentową Fed Funds.",
+   "odczyt_teraz": "Rentowność 2Y powyżej 5.0%, wyżej niż stopa Fedu",
+   "interpretacja": "Presja na Fed, aby utrzymać jastrzębią politykę (higher for longer) lub dokonać kolejnych podwyżek.",
+   "nowy": false
+  },
+  {
+   "nazwa": "CPI YoY (Uporczywość inflacji)",
+   "definicja": "Roczna dynamika wskaźnika cen towarów i usług konsumpcyjnych.",
+   "odczyt_teraz": "3.68% (wobec 2.18% pod koniec 2018 r.)",
+   "interpretacja": "Inflacja jest znacznie bardziej 'lepka', co utrudnia Fedowi szybkie luzowanie polityki monetarnej.",
+   "nowy": false
+  }
+ ],
+ "poziomy_cenowe": [
+  {
+   "aktywo": "DXY",
+   "poziom": "106–107",
+   "rola": "kluczowy opór techniczny i makroekonomiczny"
+  },
+  {
+   "aktywo": "DXY",
+   "poziom": "100",
+   "rola": "główne psychologiczne i strukturalne wsparcie"
+  },
+  {
+   "aktywo": "DXY",
+   "poziom": "114.78",
+   "rola": "poprzedni szczyt cyklu z września/października 2022 r."
+  }
+ ],
+ "daty_i_analogie": [
+  "2018 rok: formowanie dołka przez DXY na początku roku i silny rajd ku końcowi roku",
+  "2019 rok (rok przedwyborczy): konsolidacja boczna DXY z lekką tendencją wzrostową",
+  "2014–2015 rok: test oporu zstępującego, lokalne odrzucenie, konsolidacja i potężne wybicie w górę",
+  "Q4 lat 2018 i 2022: silny dolar wywierający bezpośrednią presję na dołki Bitcoina"
+ ],
+ "makro": [
+  "DXY dotarł do 106.45, testując kluczowy opór wyznaczony przez linię trendu z 2022 roku",
+  "Rentowności 2-letnich obligacji USA (US02Y) mocno wzrosły, zmuszając Fed do jastrzębiego tonu",
+  "Inflacja CPI wynosi 3.68% (jest bardziej lepka niż 2.18% w 2018 r.), co tworzy trudniejsze otoczenie makro",
+  "CME FedWatch wycenia utrzymanie restrykcyjnych stóp z ryzykiem dalszych podwyżek",
+  "Czynniki geopolityczne (napięcia, wojny, taryfy celne) działają proinflacyjnie i wspierają dolara jako bezpieczną przystań",
+  "Dolar stanowi kluczowy składnik globalnej płynności netto (Global Net Liquidity Indicator)"
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "Dolar (DXY) zostanie odrzucony od oporu 106–107 i wejdzie w lokalną korektę/konsolidację",
+   "to": "Bitcoin i aktywa ryzykowne otrzymają krótkoterminowe okno ulgi i możliwość odbicia lub uformowania lokalnego dołka",
+   "prawdopodobienstwo": "wysokie",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "dolar",
+     "op": "<",
+     "prog": 106
+    },
+    {
+     "m": "plynnosc_ryzyko",
+     "op": "<",
+     "prog": 0.6
+    }
+   ]
+  },
+  {
+   "jesli": "Dolar bez trudu przebije opór 106–107 i skieruje się ku 110+",
+   "to": "Nastąpi dalszy drenaż płynności z rynków ryzykownych, pogłębiając spadki na BTC i akcjach",
+   "prawdopodobienstwo": "niskie w najbliższych dniach, średnie w 2024 r.",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "dolar",
+     "op": ">",
+     "prog": 107
+    },
+    {
+     "m": "plynnosc_ryzyko",
+     "op": ">",
+     "prog": 0.75
+    }
+   ]
+  }
+ ],
+ "cytaty": [
+  {
+   "czas": "00:08",
+   "tekst": "Today we're going to talk about the US dollar currency index, the DXY, and how we've now finally hit the levels that we've been talking about this year, the 106 to 107 level."
+  },
+  {
+   "czas": "05:04",
+   "tekst": "Which is one of the reasons why I say that what we're going through now seems like a worse version of 2018, because we have a hawkish Fed in both cases during a correction in the stock market."
+  },
+  {
+   "czas": "06:04",
+   "tekst": "My guess, again this is just speculation, my guess is that there will be some type of rejection off of around these levels soon, but I'm not looking for the dollar to just go way back down here or anything."
+  },
+  {
+   "czas": "09:05",
+   "tekst": "And it all kind of even lined up with Bitcoin getting that drop in Q4 of the midterm year as the dollar made this surge."
+  }
+ ],
+ "co_nowego": [
+  "Wykorzystanie nakładki cyklu prezydenckiego dla DXY (Presidential Term Return Paths) do wyznaczania precyzyjnych poziomów cenowych waluty rezerwowej",
+  "Zestawienie średniego profilu YTD ROI dla DXY w 3. roku cyklu prezydenckiego (Pre-Election Years)",
+  "Bezpośrednie porównanie poziomu lepkości inflacji (CPI) w punkcie zwrotnym 2018 r. vs 2023 r. jako uzasadnienie tezy o 'gorszej wersji 2018'"
+ ],
+ "kluczowe_punkty": [
+  "Indeks DXY zrealizował roczny cel Cowena, osiągając strefę 106–107 wyznaczoną przez linię trendu z 2022 r. i zbieżność z cyklem z 2018 r.",
+  "Wzrost dolara był bezpośrednio powiązany z rajdem rentowności obligacji 2Y i przymusem jastrzębiej reakcji Fedu.",
+  "Obecna sytuacja przypomina 2018 rok, jednak z istotną różnicą: inflacja CPI jest znacznie wyższa i bardziej uporczywa (3.68% vs 2.18%).",
+  "Geopolityka, taryfy celne i deficyty tworzą presję proinflacyjną, uniemożliwiając szybki pivot banku centralnego.",
+  "Najbardziej prawdopodobny scenariusz techniczny dla DXY to krótkoterminowe lokalne odrzucenie od oporu 106–107, po którym nastąpi konsolidacja.",
+  "Nie ma podstaw makroekonomicznych do gwałtownego załamania dolara poniżej 100 pkt w najbliższym czasie.",
+  "Silny dolar tradycyjnie wyznacza okresy presji na Bitcoina, a wyhamowanie rajdu DXY może stworzyć warunki pod lokalne dno na krypto."
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Makro",
+   "co_wyjasnia": "Cowen wyjaśnia mechanikę wpływu rentowności US02Y na decyzje Fedu oraz bezpośrednie przełożenie siły dolara (DXY) na drenaż płynności.",
+   "sugestia": "Dodanie wykresu relacji DXY z rentownościami 2Y oraz stawką Fed Funds na jednej znormalizowanej osi z oznaczeniem stref oporu DXY (106-107).",
+   "gdzie": "Analiza → Makro → Płynność → Stopy i spready",
+   "laczy_z": "Stopy i spready",
+   "forma": "rozbudowa istniejącej karty"
+  },
+  {
+   "sekcja": "Cykle",
+   "co_wyjasnia": "Wykorzystanie cykli prezydenckich do prognozowania waluty rezerwowej (DXY) i jej sezonowości w latach przedwyborczych (Pre-Election Year).",
+   "sugestia": "Wprowadzenie dedykowanej nakładki cyklu prezydenckiego dla DXY obok cykli Bitcoina i S&P 500, pokazującej średnią ścieżkę w roku przedwyborczym.",
+   "gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC: Porównywarka cykli BTC",
+   "laczy_z": "Porównywarka cykli BTC",
+   "forma": "przełącznik/opcja w karcie"
+  },
+  {
+   "sekcja": "Kompas",
+   "co_wyjasnia": "Rola DXY jako wiodącego składnika 'przypływu' w modelu płynności – osiągnięcie oporu przez DXY jako sygnał potencjalnej ulgi dla Bitcoina.",
+   "sugestia": "W karcie 'Przypływ i łódka' dodanie flagi stanu DXY: 'DXY przy kluczowym oporze (106-107) - możliwe wyhamowanie drenażu płynności'.",
+   "gdzie": "Analiza → Kompas → Teraz: Przypływ i łódka",
+   "laczy_z": "Przypływ i łódka",
+   "forma": "rozbudowa istniejącej karty"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Wdrożenie modułu 'Presidential Cycle Trajectories' dla kluczowych aktywów makro (DXY, SPX, US10Y) normalizowanych od dnia inauguracji.",
+   "dane_darmowe": "Yahoo Finance / FRED (darmowe dane historyczne DXY i rentowności)",
+   "priorytet": "sredni",
+   "gdzie": "Analiza → Cykle → Mapa cykli: Fale cykli",
+   "laczy_z": "Fale cykli",
+   "forma": "rozbudowa istniejącej karty"
+  },
+  {
+   "pomysl": "Automatyczny wskaźnik '2Y Spread vs Fed Funds' sygnalizujący presję rynkową na podwyżki/obniżki stóp przez Fed.",
+   "dane_darmowe": "FRED (seria DGS2 oraz FEDFUNDS / DFEDTARU)",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Makro → Płynność → Stopy i spready",
+   "laczy_z": "Stopy i spready",
+   "forma": "nowa seria na istniejącym wykresie"
+  }
+ ],
+ "potrzebne_dane": [
+  {
+   "dane": "Dane indeksu DXY (dzienne kwotowania historyczne od 1970 roku)",
+   "po_co": "Do modelowania długoterminowych cykli dolara, korelacji z BTC oraz nakładek prezydenckich",
+   "zrodlo_darmowe": "FRED (Trade Weighted U.S. Dollar Index) lub Yahoo Finance (symbol DX-Y.NYB)",
+   "gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Korelacje"
+  },
+  {
+   "dane": "Rozkład prawdopodobieństw CME FedWatch (implikowane stopy z kontraktów Fed Funds Futures)",
+   "po_co": "Do oceny oczekiwań rynkowych co do trajektorii stóp i punktów zwrotnych polityki monetarnej",
+   "zrodlo_darmowe": "CME Group API / scraping danych publicznych FedWatch",
+   "gdzie": "Analiza → Makro → Kalendarz i koniunktura: Kalendarz makro"
+  }
+ ],
+ "transkrypcja": "[00:00] Hey everyone, and thanks for jumping back into the cryptoverse. Today, we're going to talk about the US Dollar Currency Index, the DXY, and how we've now finally hit the levels that we've been talking about this year, the 106 to 107 level. If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and also check out Into The Cryptoverse Premium at intothecryptoverse.com.\n\n[00:26] Let's go ahead and jump in. So, for the duration of this year, if you guys have followed this channel, you know we have been fairly bullish on the dollar. We talked about how the dollar would base out in early 2023, just like it did in early 2018. And then from there, we would likely see the dollar elevate into the end of the year, just like it did in 2018.\n\n[00:49] Now, the way in which we discussed this level of 106 to 107 was actually found two different ways. The the the less the more dubious way that we came up with that level for the end of the year was just connecting the dots and saying, \"Hey, you know, this seems like a a likely area to he- to go by the end of the year. You'd be looking at a dollar around 106 to 107.\"\n\n[01:13] But the main way in which we found it was we came over here, we looked at presidential term return paths, we looked at the DXY, the dollar, and we compared Trump's first term to a second term, noticed the similarities, and said, \"You know what? If it just goes up to around where it was during Trump's first term, normalized for the inauguration date, then it would imply about a $106, $107.\" And here we are.\n\n[01:39] Now, what does that mean going forward? Well, the dollar in 2019 was flat with a slightly bullish bias, arguably. Like it didn't go up that much, but it did go up some. And one way that we could maybe look at it is to look at say the year-to-date ROI of the dollar in pre-election years.\n\n[02:04] So, if we take a look at 2023, you can see the dollar mostly just went sideways um with a slightly bullish bias. You can see it was still putting in it was still off those highs by October, or off the yearly open. You can see 2019, the dollar generally went up. In 2015, um it it it actually went up a considerable amount. 2011, it actually started off weak, but then went up later.\n\n[02:29] But if we average out like if we average pre-election years for the dollar, what you'll notice is that the first part of the year on average has been good, but then the very end of it has has actually not been that great. And part of the reason for that is if you go back further, like 2007, that's when the dollar was sort of falling off a cliff at the end of the year, and that that really does tend to drag it down.\n\n[02:54] Now, if we think about this cycle, if we think about this cycle, what is the dollar likely going to do? Well, one of the reasons why I was bullish on the dollar was because I thought we were likely going to see rate hikes. One of the reasons I thought we were going to see rate hikes was because the two-year yield was flying upwards, right? The two-year yield was going up.\n\n[03:17] But the Fed was unre- the the Fed originally was unwilling to follow, which is what caused the long end to spike. Normally, the Fed follows the two-year yield, but then eventually, and we can actually merge these onto the same scale, but eventually, the Fed typically does follow the two-year yield, and the two-year yield kept breaking higher, so it made sense to be bullish on the dollar because we knew the dollar that the Fed was likely going to have to raise rates and chase this two-year yield, which would take the value of the dollar higher.\n\n[03:47] So, it made sense to be bullish on the DXY for that reason. Now, from here, the question is, is will we actually get more rate hikes from this point on? If you've followed, you know, what what we've talked about, we know the similarities between the December SEP and the of 2018 and the December Summary of Economic Projections in 2023 by the Federal Reserve, and in both cases, they were calling for rate hikes in the pre-election year.\n\n[04:13] In 2019, we actually did not get any rate hikes. That does not mean we won't get rate hikes in 2024, but given the fact that the dollar is at a resistance level right now, it does make me wonder if we might see a short-term rejection at the very least. And and I'll follow up with that in a little bit.\n\n[04:33] But one of the things I I want people to think about as to why we can't treat it exactly the same way as 2018, at least not yet, it might it might absolutely turn into the exact same thing, like maybe we don't get a rate hike. But in 2018, inflation uh by November was already 2.18%. And if we look today, the November reading was 3.68%, you know?\n\n[04:58] So, inflation is stickier today than it was back in 2018, which is one of the reasons why I say that what we're going through now seems like a worse version of 2018, because we have a hawkish Fed in both cases during a correction in the stock market, and there's regulatory concerns about the Mag 7, just like there was regulatory concerns back then about the FAANG stocks.\n\n[05:22] There is a trade war with China back then, and tariffs. Tariffs now on everyone. And now we also have a a war in Iran, and and all this is is very much inflationary. So, if anything, it's a worse version of 2018 in terms of the macro. So, with the dollar, one of the things I'm I'm wondering about is I don't I don't really expect the dollar to just have a catastrophic fall right now.\n\n[05:50] Like, you know, I've I've obviously talked about 106 to 107 hitting, and now that it's hit, obviously the question is, okay, well, what next? Well, my guess, again, this is just speculation, my guess is that there will be some type of rejection off of around these levels soon, but I'm not looking for the dollar to just go way back down here or anything.\n\n[06:15] I almost wonder if the way it plays out is as if there's like a a a rejection, but then it it it comes back up, and then tries again, and then eventually breaks through, and then maybe back tests, and then does something like that. So, when you look back at 2023 on the year-to-date ROI, it might be mostly flat. But when you look at the bigger picture for the dollar, it's perhaps trying to break through this level that it's been trying to break through for a long time.\n\n[06:42] If you look at Trump's first term, we know that the dollar went up into into 2018, uh and then once we got into, you know, the very end of the year, you can see the dollar fell, right? At the very end of December, it fell. So, that's why I'm wondering if the most likely outcome here is for the dollar to show some short-term weakness, right, to fall, and then maybe get a little bit of renewed strength in the pre-election year.\n\n[07:08] But not not to go too much higher, but to find some renewed strength. There's also an example here in 2014, 2015, where the dollar was kind of rallying back up to a sort of a a a level that had held as resistance, and the first attempt, it did get rejected, and then it broke through, right? So, my guess, to speculate, is that the dollar in the short term will likely experience a rejection around these levels.\n\n[07:38] But that it will try again to break through in the pre-election year. That's my guess. So, I think it'd be something like this where, you know, you go up into it and then you come back down and then you maybe try to you try to test it again and then and then break through. And it could go something like this where it only gets a small drop, and then breaks through, something like that.\n\n[08:00] But I'm I'm thinking that something like that is the most likely outcome. And the reason why the dollar is unlikely to to immediately just like capitulate back below 100 is just because we're still going to not be we're we're there's still going to be this idea that we might need more rate hikes. Whether we get them or not, the market's going to hold onto that. And as it stands right now, if you look at at probabilities, which I mean these don't necessarily mean anything, because they change quite frequently.\n\n[08:28] As it stands right now, the market's calling for two more rate hikes, like one in January and then one in March, and then for for it to be over. So, I'm looking for a short-term rejection, and then maybe some renewed strength, especially as we get closer to to those rate hikes or potential rate hikes um next year.\n\n[08:49] But, you know, this has been a a a pretty incredible journey this year for the dollar. If you read the comments in some of the videos past, or on Twitter, a lot of people gave me a hard time for being bullish on the dollar this year. Uh but hopefully, you can look back at it and say, \"You know what? There was a reason to be bullish on the dollar, and it all kind of even lined up with Bitcoin getting that drop in Q4 of the midterm year as the dollar made this surge.\"\n\n[09:12] And by the way, Bitcoin got the drop in Q4 of 2022 as the dollar made a similar surge, right? So, it's all very similar. In fact, in 2022, Bitcoin bottomed actually after the dollar got rejected, right? It bottomed over here after it it it had found that short-term rejection. So, that's just something for you guys to think about with the US Dollar Currency Index. Not the most riveting topic, but definitely important in helping us better understand the markets.\n\n[09:37] And this is also, you know, a major input in in the Global Net Liquidity Indicator that we talk about quite frequently. If you guys like the content, make sure you subscribe, give the video a thumbs up. And we do have some other offerings, too, that you can check out at benjamincowen.com. Thank you guys for being here, subscribe, and I will see you next time. Bye.",
+ "_model": "gemini-3.8-flash",
+ "_model_transkrypcji": "gemini-3.8-flash",
+ "_video": {
+  "id": "M8SuPxnk5Cw",
+  "title": "DXY Faces Resistance",
+  "published": "2026-12-21",
+  "published_at": "2026-12-21T03:31:36+00:00",
+  "url": "https://www.youtube.com/watch?v=M8SuPxnk5Cw",
+  "short": false,
+  "ch": "Benjamin Cowen",
+  "chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+  "file": "odcinki/2026-12-21_M8SuPxnk5Cw.md"
+ }
+}

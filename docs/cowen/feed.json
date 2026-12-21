@@ -1,6 +1,148 @@
 {
-"updated": "2026-12-20T23:26:38Z",
+"updated": "2026-12-21T05:28:52Z",
 "episodes": [
+{
+"id": "M8SuPxnk5Cw",
+"title": "DXY Faces Resistance",
+"date": "2026-12-21",
+"pub": "2026-12-21T03:31:36+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=M8SuPxnk5Cw",
+"thumb": "https://i.ytimg.com/vi/M8SuPxnk5Cw/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-21_M8SuPxnk5Cw.md",
+"teza": "Indeks dolara (DXY) osiągnął docelowy opór na poziomie 106–107, skąd najbardziej prawdopodobne jest krótkoterminowe lokalne odrzucenie i konsolidacja, zanim spróbuje wybić tę barierę w roku przedwyborczym.",
+"nastawienie": "mieszany",
+"horyzont": "tygodnie / miesiące (koniec 2023 - 2024)",
+"streszczenie": "Benjamin Cowen analizuje sytuację indeksu dolara amerykańskiego (DXY), który dotarł do prognozowanego przez niego na ten rok kluczowego poziomu oporu 106–107. Poziom ten wyznaczono m.in. na podstawie analogii z cyklem prezydenckim Donalda Trumpa (2018–2019) oraz długoterminowej linii trendu spadkowego od szczytu z 2022 roku. Wzrost dolara w 2023 r. był napędzany przez rosnące rentowności obligacji 2-letnich (US02Y) i konieczność podążania za nimi przez jastrzębi Fed, podczas gdy inflacja pozostaje bardziej uporczywa (lepka) niż w 2018 r. W krótkim terminie Cowen spodziewa się lokalnego odrzucenia lub konsolidacji w rejonie 106–107 pod oporem linii trendu. Nie przewiduje jednak gwałtownego załamania dolara poniżej 100 punktów, lecz raczej ruch boczny/lekkie cofnięcie, po którym w roku przedwyborczym może nastąpić ponowny test i wybicie w górę. Silny dolar w Q4 historycznie koryluje z presją spadkową lub lokalnymi dołkami na rynku Bitcoina.",
+"punkty": [
+"Indeks DXY zrealizował roczny cel Cowena, osiągając strefę 106–107 wyznaczoną przez linię trendu z 2022 r. i zbieżność z cyklem z 2018 r.",
+"Wzrost dolara był bezpośrednio powiązany z rajdem rentowności obligacji 2Y i przymusem jastrzębiej reakcji Fedu.",
+"Obecna sytuacja przypomina 2018 rok, jednak z istotną różnicą: inflacja CPI jest znacznie wyższa i bardziej uporczywa (3.68% vs 2.18%).",
+"Geopolityka, taryfy celne i deficyty tworzą presję proinflacyjną, uniemożliwiając szybki pivot banku centralnego.",
+"Najbardziej prawdopodobny scenariusz techniczny dla DXY to krótkoterminowe lokalne odrzucenie od oporu 106–107, po którym nastąpi konsolidacja.",
+"Nie ma podstaw makroekonomicznych do gwałtownego załamania dolara poniżej 100 pkt w najbliższym czasie.",
+"Silny dolar tradycyjnie wyznacza okresy presji na Bitcoina, a wyhamowanie rajdu DXY może stworzyć warunki pod lokalne dno na krypto."
+],
+"wskazniki": [
+{
+"n": "DXY 106-107 Resistance Band",
+"o": "106.45",
+"i": "Kluczowy poziom oporu; duże prawdopodobieństwo lokalnej korekty lub konsolidacji.",
+"nowy": true
+},
+{
+"n": "2Y Yield vs Fed Funds Spread",
+"o": "Rentowność 2Y powyżej 5.0%, wyżej niż stopa Fedu",
+"i": "Presja na Fed, aby utrzymać jastrzębią politykę (higher for longer) lub dokonać kolejnych podwyżek.",
+"nowy": false
+},
+{
+"n": "CPI YoY (Uporczywość inflacji)",
+"o": "3.68% (wobec 2.18% pod koniec 2018 r.)",
+"i": "Inflacja jest znacznie bardziej 'lepka', co utrudnia Fedowi szybkie luzowanie polityki monetarnej.",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli Dolar (DXY) zostanie odrzucony od oporu 106–107 i wejdzie w lokalną korektę/konsolidację → Bitcoin i aktywa ryzykowne otrzymają krótkoterminowe okno ulgi i możliwość odbicia lub uformowania lokalnego dołka",
+"Jeśli Dolar bez trudu przebije opór 106–107 i skieruje się ku 110+ → Nastąpi dalszy drenaż płynności z rynków ryzykownych, pogłębiając spadki na BTC i akcjach"
+],
+"scen": [
+{
+"jesli": "Dolar (DXY) zostanie odrzucony od oporu 106–107 i wejdzie w lokalną korektę/konsolidację",
+"to": "Bitcoin i aktywa ryzykowne otrzymają krótkoterminowe okno ulgi i możliwość odbicia lub uformowania lokalnego dołka",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "dolar",
+"op": "<",
+"prog": 106.0
+},
+{
+"m": "plynnosc_ryzyko",
+"op": "<",
+"prog": 0.6
+}
+]
+},
+{
+"jesli": "Dolar bez trudu przebije opór 106–107 i skieruje się ku 110+",
+"to": "Nastąpi dalszy drenaż płynności z rynków ryzykownych, pogłębiając spadki na BTC i akcjach",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "dolar",
+"op": ">",
+"prog": 107.0
+},
+{
+"m": "plynnosc_ryzyko",
+"op": ">",
+"prog": 0.75
+}
+]
+}
+],
+"sekcje": [
+{
+"sekcja": "Makro",
+"co_wyjasnia": "Cowen wyjaśnia mechanikę wpływu rentowności US02Y na decyzje Fedu oraz bezpośrednie przełożenie siły dolara (DXY) na drenaż płynności.",
+"sugestia": "Dodanie wykresu relacji DXY z rentownościami 2Y oraz stawką Fed Funds na jednej znormalizowanej osi z oznaczeniem stref oporu DXY (106-107).",
+"gdzie": "Analiza → Makro → Płynność → Stopy i spready",
+"laczy_z": "Stopy i spready",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Cykle",
+"co_wyjasnia": "Wykorzystanie cykli prezydenckich do prognozowania waluty rezerwowej (DXY) i jej sezonowości w latach przedwyborczych (Pre-Election Year).",
+"sugestia": "Wprowadzenie dedykowanej nakładki cyklu prezydenckiego dla DXY obok cykli Bitcoina i S&P 500, pokazującej średnią ścieżkę w roku przedwyborczym.",
+"gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC: Porównywarka cykli BTC",
+"laczy_z": "Porównywarka cykli BTC",
+"forma": "przełącznik/opcja w karcie"
+},
+{
+"sekcja": "Kompas",
+"co_wyjasnia": "Rola DXY jako wiodącego składnika 'przypływu' w modelu płynności – osiągnięcie oporu przez DXY jako sygnał potencjalnej ulgi dla Bitcoina.",
+"sugestia": "W karcie 'Przypływ i łódka' dodanie flagi stanu DXY: 'DXY przy kluczowym oporze (106-107) - możliwe wyhamowanie drenażu płynności'.",
+"gdzie": "Analiza → Kompas → Teraz: Przypływ i łódka",
+"laczy_z": "Przypływ i łódka",
+"forma": "rozbudowa istniejącej karty"
+}
+],
+"pomysly": [
+{
+"pomysl": "Wdrożenie modułu 'Presidential Cycle Trajectories' dla kluczowych aktywów makro (DXY, SPX, US10Y) normalizowanych od dnia inauguracji.",
+"dane_darmowe": "Yahoo Finance / FRED (darmowe dane historyczne DXY i rentowności)",
+"priorytet": "sredni",
+"gdzie": "Analiza → Cykle → Mapa cykli: Fale cykli",
+"laczy_z": "Fale cykli",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"pomysl": "Automatyczny wskaźnik '2Y Spread vs Fed Funds' sygnalizujący presję rynkową na podwyżki/obniżki stóp przez Fed.",
+"dane_darmowe": "FRED (seria DGS2 oraz FEDFUNDS / DFEDTARU)",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Makro → Płynność → Stopy i spready",
+"laczy_z": "Stopy i spready",
+"forma": "nowa seria na istniejącym wykresie"
+}
+],
+"dane": [
+{
+"dane": "Dane indeksu DXY (dzienne kwotowania historyczne od 1970 roku)",
+"po_co": "Do modelowania długoterminowych cykli dolara, korelacji z BTC oraz nakładek prezydenckich",
+"zrodlo_darmowe": "FRED (Trade Weighted U.S. Dollar Index) lub Yahoo Finance (symbol DX-Y.NYB)",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Korelacje"
+},
+{
+"dane": "Rozkład prawdopodobieństw CME FedWatch (implikowane stopy z kontraktów Fed Funds Futures)",
+"po_co": "Do oceny oczekiwań rynkowych co do trajektorii stóp i punktów zwrotnych polityki monetarnej",
+"zrodlo_darmowe": "CME Group API / scraping danych publicznych FedWatch",
+"gdzie": "Analiza → Makro → Kalendarz i koniunktura: Kalendarz makro"
+}
+]
+},
 {
 "id": "N9aNyK85_mA",
 "title": "Michael Saylor × Benjamin Cowen: Closing 1-on-1 - ITC Conference 2026",

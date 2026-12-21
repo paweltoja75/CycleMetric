@@ -5,6 +5,9 @@ Generowane automatycznie z odcinków.
 | Wskaźnik | Ile razy | Ostatnio | Ostatni odczyt | Definicja | Odcinki |
 |---|---|---|---|---|---|
 | 200-Week Simple Moving Average (200W SMA) | 2 | 2026-12-20 | Kotwica fundamentalna | Średnia arytmetyczna cen zamknięcia Bitcoina z ostatnich 200 tygodni, traktowana jako długoterminowa linia bazowa i fundamentalne wsparcie sieci. | [2026-12-20](odcinki/2026-12-20_N9aNyK85_mA.md), [2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md) |
+| DXY 106-107 Resistance Band | 1 | 2026-12-21 | 106.45 | Poziom oporu wynikający z przecięcia linii trendu bessy 2022-2023 oraz analogii znormalizowanego cyklu prezydenckiego 2018. | [2026-12-21](odcinki/2026-12-21_M8SuPxnk5Cw.md) |
+| 2Y Yield vs Fed Funds Spread | 1 | 2026-12-21 | Rentowność 2Y powyżej 5.0%, wyżej niż stopa Fedu | Różnica pomiędzy rentownością obligacji skarbowych 2Y a główną stopą procentową Fed Funds. | [2026-12-21](odcinki/2026-12-21_M8SuPxnk5Cw.md) |
+| CPI YoY (Uporczywość inflacji) | 1 | 2026-12-21 | 3.68% (wobec 2.18% pod koniec 2018 r.) | Roczna dynamika wskaźnika cen towarów i usług konsumpcyjnych. | [2026-12-21](odcinki/2026-12-21_M8SuPxnk5Cw.md) |
 | Premia do 200W SMA (Mnożnik wyceny) | 1 | 2026-12-20 | Około 1.0x - 3.0x | Stosunek bieżącej ceny BTC do wartości 200-tygodniowej średniej kroczącej (Cena / 200W SMA). | [2026-12-20](odcinki/2026-12-20_N9aNyK85_mA.md) |
 | Year-To-Date ROI Midterm Average | 1 | 2026-12-19 | W granicach pasma -1 odchylenia standardowego | Średnia arytmetyczna stóp zwrotu YTD z lat wyborów midterm (2014, 2018, 2022) wraz ze wstęgami odchylenia standardowego. | [2026-12-19](odcinki/2026-12-19_Dv02OZrMesc.md) |
 | Cycle Peak ROI | 1 | 2026-12-19 | -63% od szczytu (średnia historyczna: -75%) | Wskaźnik obsunięcia i zwrotu mierzony od szczytu cyklu w funkcji upływu dni. | [2026-12-19](odcinki/2026-12-19_Dv02OZrMesc.md) |
@@ -57,6 +60,12 @@ Generowane automatycznie z odcinków.
 | Loan-to-Value (LTV) w finansowaniu hybrydowym | 1 | 2026-12-13 | Maksymalnie 20% na Bitcoinie; ok. 50-60% na nieruchomościach | Stosunek wartości zaciągniętego długu do wartości zabezpieczenia. | [2026-12-13](odcinki/2026-12-13_kv-m8EFYvi8.md) |
 
 ## Wykresy
+- CME FedWatch Tool (2×)
+- Wykres indeksu dolara (DXY) z linią trendu (1×)
+- Presidential Term Return Paths - DXY (1×)
+- DXY Year-To-Date ROI w latach przedwyborczych (1×)
+- Rentowność 2-letnich obligacji USA (US02Y) a Stopa Fed (1×)
+- Wskaźnik inflacji CPI Year-Over-Year (1×)
 - Year To Date ROI (1×)
 - Cycle Bottom ROI (1×)
 - Cycle Peak ROI (1×)
@@ -86,7 +95,6 @@ Generowane automatycznie z odcinków.
 - Bitcoin / US Dollar Weekly Chart (1×)
 - Indicator Dashboard - Historical Social Risk (1×)
 - U.S. Dollar Index (DXY) (1×)
-- CME FedWatch Tool (1×)
 - First Rate Hike / September Midterm Rate Hike Tracker (1×)
 - Bitcoin Price Chart (1×)
 - Indicator Dashboard Historical On-Chain Metrics Risk (1×)

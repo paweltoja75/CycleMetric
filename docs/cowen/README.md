@@ -4,6 +4,10 @@ Lista kanałów: [kanaly.json](kanaly.json).
 
 Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odcinki/`, zbiór wskaźników w [WSKAZNIKI.md](WSKAZNIKI.md), surowe dane w `odcinki/*.json`.
 
+## 2026-12-21 · Benjamin Cowen · [DXY Faces Resistance](odcinki/2026-12-21_M8SuPxnk5Cw.md)
+- mieszany: Indeks dolara (DXY) osiągnął docelowy opór na poziomie 106–107, skąd najbardziej prawdopodobne jest krótkoterminowe lokalne odrzucenie i konsolidacja, zanim spróbuje wybić tę barierę w roku przedwyborczym.
+- 💡 Automatyczny wskaźnik '2Y Spread vs Fed Funds' sygnalizujący presję rynkową na podwyżki/obniżki stóp przez Fed.
+
 ## 2026-12-20 · Benjamin Cowen · [Michael Saylor × Benjamin Cowen: Closing 1-on-1 - ITC Conference 2026](odcinki/2026-12-20_N9aNyK85_mA.md)
 - byczy: Sukces Bitcoina i osiągnięcie wyceny 1 mln USD zależy od instytucjonalnej integracji, złagodzenia wymogów regulacyjnych oraz oferowania rynkowi prostych, bezpiecznych produktów finansowych wspartych potężną rezerwą płynności.
 - 💡 Wskaźnik 'Mnożnik 200W SMA (Froth Index)' mierzący dystans ceny do 200W SMA ze statystycznym progiem przegrzania na poziomie 3.0x
