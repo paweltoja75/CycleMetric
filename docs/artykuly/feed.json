@@ -1,6 +1,189 @@
 {
-"updated": "2026-12-21T00:33:13Z",
+"updated": "2026-12-21T10:57:41Z",
 "articles": [
+{
+"id": "a-news-2026-12-21",
+"kind": "digest",
+"title": "Przegląd newsów o Bitcoinie, 2026-12-21",
+"date": "2026-12-21",
+"pub": "2026-12-21T10:55:47Z",
+"ch": "Przegląd newsów",
+"url": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-21_przegl-d-news-w_news-2.md",
+"teza": "Silne wypływy z ETF oraz rosnące koszty energetyczne dla górników wywierają presję na dalszy spadek ceny BTC.",
+"nastawienie": "niedzwiedzi",
+"horyzont": "tygodnie / miesiące",
+"streszczenie": "W ciągu ostatniej doby Bitcoin spadł poniżej 46 tys. USD po wypływach z funduszy ETF w wysokości ok. 900 mln USD, co potwierdzają dwa niezależne serwisy. Cena utrzymuje się w okolicach 45,5 tys. USD, co jest zgodne z aktualnym stanem rynku CycleMetric (45139 USD, ekstremalny strach). Dodatkowo pojawiły się informacje o planowanym podatku na centra danych AI, który mógłby zwiększyć koszty wydobycia o setki miliardów dolarów w perspektywie dekady. Michael Saylor ostrzega przed ryzykiem pośpiesznej aktualizacji kwantowej, co podnosi niepewność technologiczną. Łącznie sygnały wskazują na krótkoterminowy presję spadkową, przy jednoczesnym ryzykiem długoterminowym związanym z kosztami miningu i bezpieczeństwem.",
+"punkty": [
+"ETF-owe wypływy przekraczające 900 mln USD wywołały spadek ceny poniżej 46 tys. USD.",
+"Krótkie pozycje IBIT rosną, co dodatkowo wzmacnia presję sprzedażową.",
+"Proponowany podatek na centra danych AI (441 mld USD w dekadzie) może podnieść koszty wydobycia i ograniczyć podaż BTC.",
+"Ostrzeżenie Michaela Saylor o pośpiesznej aktualizacji kwantowej podnosi ryzyko techniczne.",
+"Aktualny wskaźnik Fear & Greed wynosi 14 (Extreme Fear), co potwierdza nastroje niedźwiedzie."
+],
+"liczby": [
+"ETF weekly outflows: 900 000 000 USD (2026‑12‑20)",
+"ETF weekly outflows (alternative source): 902 000 000 USD (2026‑12‑20)",
+"Proponowany podatek na AI Data Centers: 441 000 000 000 USD (10‑letni okres)",
+"BTC cena: 45 500 USD (2026‑12‑20)",
+"Fear & Greed index: 14 (2026‑12‑20)"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "btc_cena",
+"o": "45 500 USD",
+"i": "Cena poniżej 46 k wskazuje na presję spadkową i potwierdza niską pozycję w cyklu",
+"nowy": false
+},
+{
+"n": "fng",
+"o": "14",
+"i": "Ekstremalny strach sugeruje dalsze spadki lub krótkoterminową stagnację",
+"nowy": false
+},
+{
+"n": "btc_ryzyko",
+"o": "0.78",
+"i": "Wysokie ryzyko potwierdza niedźwiedzi sentyment",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli ETF outflows > 800 000 000 USD → Cena BTC spadnie poniżej 44 000 USD",
+"Jeśli ETF inflows > 500 000 000 USD → Cena BTC odbije się powyżej 48 000 USD",
+"Jeśli AI tax enacted i podniesione koszty miningu > 10% średniej kosztu produkcji → Redukcja podaży BTC i możliwy wzrost ceny w długim terminie"
+],
+"scen": [
+{
+"jesli": "ETF outflows > 800 000 000 USD",
+"to": "Cena BTC spadnie poniżej 44 000 USD",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 44000.0
+}
+]
+},
+{
+"jesli": "ETF inflows > 500 000 000 USD",
+"to": "Cena BTC odbije się powyżej 48 000 USD",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": ">",
+"prog": 48000.0
+}
+]
+},
+{
+"jesli": "AI tax enacted i podniesione koszty miningu > 10% średniej kosztu produkcji",
+"to": "Redukcja podaży BTC i możliwy wzrost ceny w długim terminie",
+"kierunek": "byczy",
+"mierniki": []
+}
+],
+"zgodnosc": "",
+"sekcje": [
+{
+"sekcja": "On-chain i ETF → Szczegóły on-chain",
+"co_wyjasnia": "Wypływy z ETF (900‑902 mln USD) oraz rosnące krótkie pozycje IBIT",
+"sugestia": "Dodanie wykresu dziennych przepływów ETF (inflow/outflow) z możliwością filtrowania po funduszach",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "Istniejący wskaźnik MVRV Z‑Score oraz przepływy ETF",
+"forma": "rozbudowa istniejącej karty | nowa seria na wykresie"
+},
+{
+"sekcja": "Makro → Płynność → Stopy i stres",
+"co_wyjasnia": "Potencjalny podatek na AI Data Centers wpływający na koszty energetyczne górników",
+"sugestia": "Wprowadzenie wskaźnika szacowanego wpływu regulacji energetycznych na koszt wydobycia (USD/MWh)",
+"gdzie": "Analiza → Makro → Płynność → Stopy i stres",
+"laczy_z": "Obecny wskaźnik rentowności 10‑letnich obligacji",
+"forma": "przełącznik/opcja w karcie"
+},
+{
+"sekcja": "Ryzyko → Sentyment → Nastroje",
+"co_wyjasnia": "Ostrzeżenie Michaela Saylor o ryzyku kwantowym",
+"sugestia": "Dodanie krótkiego alertu o ryzyku technologicznym (Quantum Risk) z linkiem do analizy",
+"gdzie": "Analiza → Ryzyko → Sentyment → Nastroje",
+"laczy_z": "Obecny wskaźnik Fear & Greed",
+"forma": "nowa karta obok wskazanego wskaźnika"
+}
+],
+"pomysly": []
+},
+{
+"id": "a-4c8f51780743",
+"kind": "art",
+"title": "The Year of Gettin’ Humbled",
+"date": "2026-12-21",
+"pub": "2026-12-21T04:50:29Z",
+"ch": "Checkonchain",
+"url": "https://newsletter.checkonchain.com/p/the-year-of-gettin-humbled",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-21_checkonchain_4c8f51.md",
+"teza": "Rok 2026 był najgorszym rokiem cenowo dla Bitcoina, ale jednocześnie kluczowym okresem testującym, po którym w 2027 roku może nastąpić odbicie dzięki wdrożeniu soft‑forków post‑kwantowych i post‑AI.",
+"nastawienie": "mieszany",
+"horyzont": "rok 2027",
+"streszczenie": "Autor podsumowuje rok 2026, w którym cena Bitcoina spadła do najniższych poziomów, a jednocześnie rynek znajduje się w kluczowym, testującym okresie historii kryptowaluty. Przedstawia dwa wiodące soft‑forky dotyczące kryptografii post‑kwantowej i post‑AI, które mogą mieć istotny wpływ na przyszłość sieci. Analizuje własne błędy i wnioski z minionego roku, podkreślając potrzebę monitorowania konkretnych wskaźników on‑chain i makroekonomicznych. Z optymizmem patrzy w 2027 rok, zakładając, że rozwój protokołu i poprawa sentymentu przywrócą Bitcoina na wyższe poziomy. Wnioskiem jest, że mimo obecnego „basementu” cena może odbić się po wdrożeniu proponowanych zmian i poprawie warunków rynkowych.",
+"punkty": [
+"Cena Bitcoina znajduje się w najniższym punkcie od kilku lat, co autor określa jako „basement”.",
+"Dwa wiodące soft‑forky dotyczące kryptografii post‑kwantowej i post‑AI są obecnie najważniejszymi tematami technicznymi w społeczności.",
+"Autor podkreśla potrzebę uczenia się na własnych błędach i regularnego przeglądu strategii inwestycyjnych.",
+"Wskazuje, że w 2027 roku będzie obserwował kluczowe wskaźniki on‑chain, makro i sentyment, aby ocenić możliwość odbicia ceny.",
+"Mimo pesymistycznego otoczenia rynkowego (Fear & Greed 14), autor wyraża nadzieję na bardziej optymistyczny rok 2027."
+],
+"liczby": [],
+"najwazniejsze": [],
+"wskazniki": [],
+"scenariusze": [],
+"scen": [],
+"zgodnosc": "Tezy artykułu (niska cena, ekstremalny strach, perspektywa odbicia po technicznych zmianach) są zgodne z aktualnym stanem rynku w CycleMetric, który wskazuje na cenę 45 139 USD, F&G 14 i duży spadek od szczytu.",
+"sekcje": [
+{
+"sekcja": "On-chain",
+"co_wyjasnia": "Artykuł opisuje wpływ nadchodzących soft‑forków post‑kwantowych i post‑AI na przyszłość Bitcoina, co jest istotnym elementem analizy on‑chain.",
+"sugestia": "dodaj przełącznik \"Status soft‑forków\" umożliwiający podgląd postępu implementacji i daty planowanych aktywacji",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "MVRV Z-Score i cena; Koszt nabycia holderów",
+"forma": "przełącznik/opcja w karcie"
+},
+{
+"sekcja": "Dane dla automatu",
+"co_wyjasnia": "porównanie aktualnej ceny z kosztami nabycia, aby ocenić potencjalny zwrot",
+"sugestia": "Podawaj automatowi: realized price STH (koszt krótkoterminowych holderów) (po co: porównanie aktualnej ceny z kosztami nabycia, aby ocenić potencjalny zwrot) · źródło: brak (dane płatne w niektórych serwisach)",
+"gdzie": "scripts/artykuly/analyze.py → market_snapshot",
+"forma": "dane wejściowe automatu"
+},
+{
+"sekcja": "Dane dla automatu",
+"co_wyjasnia": "oszacowanie wpływu technicznych zmian na cenę i ryzyko on‑chain",
+"sugestia": "Podawaj automatowi: szczegółowy harmonogram wdrożenia soft‑forków post‑kwantowych i post‑AI (po co: oszacowanie wpływu technicznych zmian na cenę i ryzyko on‑chain) · źródło: GitHub (bitcoin/bitcoin) – darmowe",
+"gdzie": "scripts/artykuly/analyze.py → market_snapshot",
+"forma": "dane wejściowe automatu"
+}
+],
+"pomysly": [
+{
+"pomysl": "zintegruj darmowe dane o statusie i harmonogramie soft‑forków z repozytorium Bitcoin Core na GitHubie",
+"dane_darmowe": "GitHub (bitcoin/bitcoin) – pliki BIP i roadmapy",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "MVRV Z-Score i cena; Koszt nabycia holderów",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"pomysl": "dodaj kalendarz nadchodzących aktualizacji protokołu w sekcji Kompas → Teraz → Szczegóły",
+"dane_darmowe": "GitHub releases oraz komunikaty Bitcoin Core",
+"priorytet": "sredni",
+"gdzie": "Analiza → Kompas → Teraz → Szczegóły",
+"laczy_z": "Poziomy do obserwacji",
+"forma": "nowa seria na istniejącym wykresie"
+}
+]
+},
 {
 "id": "a-news-2026-12-20",
 "kind": "digest",
@@ -1762,6 +1945,110 @@
 "priorytet": "średni",
 "gdzie": "Analiza → Kompas → Teraz → Szczegóły",
 "laczy_z": "Poziomy do obserwacji",
+"forma": "przełącznik/opcja w karcie"
+}
+]
+},
+{
+"id": "a-1eadb395f48c",
+"kind": "art",
+"title": "Bitcoin Letters (2020)",
+"date": "2020-01-05",
+"pub": "2020-01-05T12:00:00Z",
+"ch": "Benjamin Cowen: raporty",
+"url": "https://benjamincowen.com/reports/bitcoin-letters-2020",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2020-01-05_benjamin-cowen-raporty_1eadb3.md",
+"teza": "W miarę dojrzewania Bitcoina zwroty marginalne maleją, a zmienność spada, co wymaga zarządzania ryzykiem opartego na reżimach ryzyka, a nie na narracjach cenowych.",
+"nastawienie": "neutralny",
+"horyzont": "miesiące / cykl",
+"streszczenie": "Raport z początku 2020 roku podkreśla, że wraz z dojrzewaniem Bitcoina maleją zwroty marginalne i spada zmienność, co wymusza zmianę podejścia do zarządzania ryzykiem. Autor odrzuca prognozowanie krótkoterminowych ruchów cenowych na rzecz identyfikacji reżimów ryzyka, w których stosunek zwrotu do ryzyka jest bardziej korzystny. W raporcie wprowadzono ramy oparte na zwrotach czasowych, trendzie logarytmicznego wzrostu i miarach zmienności, aby ocenić pozycję Bitcoina w szerszym kontekście rynkowym. Zauważono, że od 2020 roku struktura rynku uległa zmianie – pojawiły się głębsze rynki instrumentów pochodnych i większa wrażliwość makro, ale kluczowe koncepcje ryzyka i zmniejszania zwrotów pozostają aktualne. Autor zachęca do redukcji ekspozycji w okresach podwyższonego ryzyka i zwiększania jej, gdy oczekiwane długoterminowe wartości rosną.",
+"punkty": [
+"Zmienność Bitcoina systematycznie maleje, co obniża marginalny zwrot na jednostkę ryzyka",
+"Autor proponuje ramy oparte na reżimach ryzyka zamiast prognozowania konkretnych poziomów cenowych",
+"Rynek od 2020 roku stał się bardziej zależny od instrumentów pochodnych i czynników makroekonomicznych",
+"Kluczowe miary to realized price, liczba miesięcy poniżej tego poziomu w poprzednich bessach oraz kompresja zmienności",
+"Strategia polega na ograniczaniu ekspozycji w wysokich reżimach ryzyka i zwiększaniu w korzystnych reżimach"
+],
+"liczby": [],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "Realized price",
+"o": "brak konkretnej wartości w raporcie",
+"i": "Dłuższy okres poniżej realized price wskazuje na wyższe ryzyko i niższą atrakcyjność inwestycyjną",
+"nowy": false
+},
+{
+"n": "Volatility compression",
+"o": "brak liczbowego wskaźnika",
+"i": "Mniejsza zmienność sugeruje stabilizację rynku, ale jednocześnie obniża potencjalny zwrot marginalny",
+"nowy": false
+},
+{
+"n": "Risk‑adjusted return regime",
+"o": "brak konkretnej klasyfikacji",
+"i": "Identyfikacja reżimu pozwala na dynamiczne dostosowanie ekspozycji – zwiększenie w reżimach o wysokim stosunku zwrot/ryzyko, redukcję w odwrotnych",
+"nowy": false
+}
+],
+"scenariusze": [],
+"scen": [],
+"zgodnosc": "Tezy raportu o malejących zwrotach i spadającej zmienności są spójne z aktualnym stanem rynku w CycleMetric (niska cena względem średniej 200‑tygodniowej, wysoki poziom strachu). Nie ma istotnych rozbieżności, jedynie brak szczegółowych liczbowych wskaźników w raporcie, które aplikacja już posiada.",
+"sekcje": [
+{
+"sekcja": "Ryzyko",
+"co_wyjasnia": "Raport opisuje potrzebę monitorowania reżimów ryzyka i zmienności, co uzupełnia kartę \"Wskaźnik ryzyka\" oraz \"Ryzyko w czasie\"",
+"sugestia": "dodaj przełącznik \"Reżim ryzyka\" z opcjami: wysoki, średni, niski, oparty na połączeniu realized price, volatility compression i risk metric",
+"gdzie": "Analiza → Ryzyko → Ryzyko → Ryzyko w czasie",
+"laczy_z": "Wskaźnik ryzyka, DCA ważone ryzykiem",
+"forma": "przełącznik w istniejącej karcie"
+},
+{
+"sekcja": "On-chain i ETF",
+"co_wyjasnia": "Wspomnienie o realized price i przepływach w poprzednich bessach wymaga danych on-chain",
+"sugestia": "rozbuduj kartę \"Realized price\" o wykres miesięcznej liczby dni poniżej tego poziomu oraz historię bear marketów",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "MVRV Z‑Score, Koszt nabycia holderów",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"sekcja": "Cykle",
+"co_wyjasnia": "Autor podkreśla, że tradycyjne narracje cykliczne są niewystarczające i proponuje podejście probabilistyczne",
+"sugestia": "dodaj sekcję \"Reżimy cyklu\" prezentującą prawdopodobieństwo korzystnego reżimu na podstawie historycznych wskaźników (volatility, realized price)",
+"gdzie": "Analiza → Cykle → Gdzie jesteśmy",
+"laczy_z": "Zegar cyklu, Porównywarka cykli BTC",
+"forma": "rozbudowa istniejącej karty"
+},
+{
+"sekcja": "Dane dla automatu",
+"co_wyjasnia": "lepsza ocena reżimów ryzyka i porównanie z aktualnym stanem rynku",
+"sugestia": "Podawaj automatowi: szczegółowa historia realized price oraz liczba miesięcy poniżej tego poziomu w poprzednich bessach (po co: lepsza ocena reżimów ryzyka i porównanie z aktualnym stanem rynku) · źródło: CoinMetrics (free tier)",
+"gdzie": "scripts/artykuly/analyze.py → market_snapshot",
+"forma": "dane wejściowe automatu"
+},
+{
+"sekcja": "Dane dla automatu",
+"co_wyjasnia": "obliczenie wskaźnika kompresji zmienności używanego w raporcie",
+"sugestia": "Podawaj automatowi: historical volatility (30‑d, 90‑d) dla BTC (po co: obliczenie wskaźnika kompresji zmienności używanego w raporcie) · źródło: Binance public API",
+"gdzie": "scripts/artykuly/analyze.py → market_snapshot",
+"forma": "dane wejściowe automatu"
+}
+],
+"pomysly": [
+{
+"pomysl": "Wprowadzenie wskaźnika \"Realized Price Gap\" – różnicy między bieżącą ceną a realized price, z darmowymi danymi z CoinMetrics",
+"dane_darmowe": "CoinMetrics (free tier)",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "MVRV Z‑Score",
+"forma": "nowa seria na istniejącym wykresie"
+},
+{
+"pomysl": "Dodanie opcji wyświetlania \"Kompresji zmienności\" – 30‑dniowa zmienność / 90‑dniowa zmienność, darmowe dane z Binance API",
+"dane_darmowe": "Binance public API",
+"priorytet": "sredni",
+"gdzie": "Analiza → Ryzyko → Ryzyko → Wskaźnik ryzyka",
+"laczy_z": "Wskaźnik ryzyka",
 "forma": "przełącznik/opcja w karcie"
 }
 ]

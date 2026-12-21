@@ -1,0 +1,132 @@
+{
+ "streszczenie": "W ciągu ostatniej doby Bitcoin spadł poniżej 46 tys. USD po wypływach z funduszy ETF w wysokości ok. 900 mln USD, co potwierdzają dwa niezależne serwisy. Cena utrzymuje się w okolicach 45,5 tys. USD, co jest zgodne z aktualnym stanem rynku CycleMetric (45139 USD, ekstremalny strach). Dodatkowo pojawiły się informacje o planowanym podatku na centra danych AI, który mógłby zwiększyć koszty wydobycia o setki miliardów dolarów w perspektywie dekady. Michael Saylor ostrzega przed ryzykiem pośpiesznej aktualizacji kwantowej, co podnosi niepewność technologiczną. Łącznie sygnały wskazują na krótkoterminowy presję spadkową, przy jednoczesnym ryzykiem długoterminowym związanym z kosztami miningu i bezpieczeństwem.",
+ "teza_glowna": "Silne wypływy z ETF oraz rosnące koszty energetyczne dla górników wywierają presję na dalszy spadek ceny BTC.",
+ "nastawienie": "niedzwiedzi",
+ "horyzont": "tygodnie / miesiące",
+ "kluczowe_punkty": [
+  "ETF-owe wypływy przekraczające 900 mln USD wywołały spadek ceny poniżej 46 tys. USD.",
+  "Krótkie pozycje IBIT rosną, co dodatkowo wzmacnia presję sprzedażową.",
+  "Proponowany podatek na centra danych AI (441 mld USD w dekadzie) może podnieść koszty wydobycia i ograniczyć podaż BTC.",
+  "Ostrzeżenie Michaela Saylor o pośpiesznej aktualizacji kwantowej podnosi ryzyko techniczne.",
+  "Aktualny wskaźnik Fear & Greed wynosi 14 (Extreme Fear), co potwierdza nastroje niedźwiedzie."
+ ],
+ "liczby": [
+  {
+   "co": "ETF weekly outflows",
+   "wartosc": "900 000 000 USD (2026‑12‑20)"
+  },
+  {
+   "co": "ETF weekly outflows (alternative source)",
+   "wartosc": "902 000 000 USD (2026‑12‑20)"
+  },
+  {
+   "co": "Proponowany podatek na AI Data Centers",
+   "wartosc": "441 000 000 000 USD (10‑letni okres)"
+  },
+  {
+   "co": "BTC cena",
+   "wartosc": "45 500 USD (2026‑12‑20)"
+  },
+  {
+   "co": "Fear & Greed index",
+   "wartosc": "14 (2026‑12‑20)"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "btc_cena",
+   "definicja": "Średnia cena BTC w USD z ostatniej sesji",
+   "odczyt_teraz": "45 500 USD",
+   "interpretacja": "Cena poniżej 46 k wskazuje na presję spadkową i potwierdza niską pozycję w cyklu",
+   "nowy": false
+  },
+  {
+   "nazwa": "fng",
+   "definicja": "Indeks strachu i chciwości (0‑100)",
+   "odczyt_teraz": "14",
+   "interpretacja": "Ekstremalny strach sugeruje dalsze spadki lub krótkoterminową stagnację",
+   "nowy": false
+  },
+  {
+   "nazwa": "btc_ryzyko",
+   "definicja": "Wskaźnik ryzyka ceny BTC (0‑1)",
+   "odczyt_teraz": "0.78",
+   "interpretacja": "Wysokie ryzyko potwierdza niedźwiedzi sentyment",
+   "nowy": false
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "ETF outflows > 800 000 000 USD",
+   "to": "Cena BTC spadnie poniżej 44 000 USD",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": "<",
+     "prog": "44000"
+    }
+   ]
+  },
+  {
+   "jesli": "ETF inflows > 500 000 000 USD",
+   "to": "Cena BTC odbije się powyżej 48 000 USD",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": ">",
+     "prog": "48000"
+    }
+   ]
+  },
+  {
+   "jesli": "AI tax enacted i podniesione koszty miningu > 10% średniej kosztu produkcji",
+   "to": "Redukcja podaży BTC i możliwy wzrost ceny w długim terminie",
+   "kierunek": "byczy",
+   "mierniki": []
+  }
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "On-chain i ETF → Szczegóły on-chain",
+   "co_wyjasnia": "Wypływy z ETF (900‑902 mln USD) oraz rosnące krótkie pozycje IBIT",
+   "sugestia": "Dodanie wykresu dziennych przepływów ETF (inflow/outflow) z możliwością filtrowania po funduszach",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "Istniejący wskaźnik MVRV Z‑Score oraz przepływy ETF",
+   "forma": "rozbudowa istniejącej karty | nowa seria na wykresie"
+  },
+  {
+   "sekcja": "Makro → Płynność → Stopy i stres",
+   "co_wyjasnia": "Potencjalny podatek na AI Data Centers wpływający na koszty energetyczne górników",
+   "sugestia": "Wprowadzenie wskaźnika szacowanego wpływu regulacji energetycznych na koszt wydobycia (USD/MWh)",
+   "gdzie": "Analiza → Makro → Płynność → Stopy i stres",
+   "laczy_z": "Obecny wskaźnik rentowności 10‑letnich obligacji",
+   "forma": "przełącznik/opcja w karcie"
+  },
+  {
+   "sekcja": "Ryzyko → Sentyment → Nastroje",
+   "co_wyjasnia": "Ostrzeżenie Michaela Saylor o ryzyku kwantowym",
+   "sugestia": "Dodanie krótkiego alertu o ryzyku technologicznym (Quantum Risk) z linkiem do analizy",
+   "gdzie": "Analiza → Ryzyko → Sentyment → Nastroje",
+   "laczy_z": "Obecny wskaźnik Fear & Greed",
+   "forma": "nowa karta obok wskazanego wskaźnika"
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-news-2026-12-21",
+  "kind": "digest",
+  "title": "Przegląd newsów o Bitcoinie, 2026-12-21",
+  "ch": "Przegląd newsów",
+  "date": "2026-12-21",
+  "pub": "2026-12-21T10:55:47Z",
+  "url": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/",
+  "zrodla": [
+   "Bitcoin Magazine",
+   "Bitcoin.com News",
+   "Cointelegraph"
+  ],
+  "file": "wpisy/2026-12-21_przegl-d-news-w_news-2.md"
+ }
+}

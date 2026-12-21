@@ -1,0 +1,106 @@
+{
+ "streszczenie": "Raport z początku 2020 roku podkreśla, że wraz z dojrzewaniem Bitcoina maleją zwroty marginalne i spada zmienność, co wymusza zmianę podejścia do zarządzania ryzykiem. Autor odrzuca prognozowanie krótkoterminowych ruchów cenowych na rzecz identyfikacji reżimów ryzyka, w których stosunek zwrotu do ryzyka jest bardziej korzystny. W raporcie wprowadzono ramy oparte na zwrotach czasowych, trendzie logarytmicznego wzrostu i miarach zmienności, aby ocenić pozycję Bitcoina w szerszym kontekście rynkowym. Zauważono, że od 2020 roku struktura rynku uległa zmianie – pojawiły się głębsze rynki instrumentów pochodnych i większa wrażliwość makro, ale kluczowe koncepcje ryzyka i zmniejszania zwrotów pozostają aktualne. Autor zachęca do redukcji ekspozycji w okresach podwyższonego ryzyka i zwiększania jej, gdy oczekiwane długoterminowe wartości rosną.",
+ "teza_glowna": "W miarę dojrzewania Bitcoina zwroty marginalne maleją, a zmienność spada, co wymaga zarządzania ryzykiem opartego na reżimach ryzyka, a nie na narracjach cenowych.",
+ "nastawienie": "neutralny",
+ "horyzont": "miesiące / cykl",
+ "kluczowe_punkty": [
+  "Zmienność Bitcoina systematycznie maleje, co obniża marginalny zwrot na jednostkę ryzyka",
+  "Autor proponuje ramy oparte na reżimach ryzyka zamiast prognozowania konkretnych poziomów cenowych",
+  "Rynek od 2020 roku stał się bardziej zależny od instrumentów pochodnych i czynników makroekonomicznych",
+  "Kluczowe miary to realized price, liczba miesięcy poniżej tego poziomu w poprzednich bessach oraz kompresja zmienności",
+  "Strategia polega na ograniczaniu ekspozycji w wysokich reżimach ryzyka i zwiększaniu w korzystnych reżimach"
+ ],
+ "liczby": [],
+ "wskazniki": [
+  {
+   "nazwa": "Realized price",
+   "definicja": "Średnia cena, po której ostatnio transakcjonowano każdy Bitcoin; używana do mierzenia, ile miesięcy cena pozostawała poniżej tego poziomu w poprzednich bessach",
+   "odczyt_teraz": "brak konkretnej wartości w raporcie",
+   "interpretacja": "Dłuższy okres poniżej realized price wskazuje na wyższe ryzyko i niższą atrakcyjność inwestycyjną",
+   "nowy": false
+  },
+  {
+   "nazwa": "Volatility compression",
+   "definicja": "Spadek zmienności cenowej w porównaniu do wcześniejszych faz rynku, mierzony np. odchyleniem standardowym zwrotów",
+   "odczyt_teraz": "brak liczbowego wskaźnika",
+   "interpretacja": "Mniejsza zmienność sugeruje stabilizację rynku, ale jednocześnie obniża potencjalny zwrot marginalny",
+   "nowy": false
+  },
+  {
+   "nazwa": "Risk‑adjusted return regime",
+   "definicja": "Ocena stosunku zwrotu do ryzyka w danym okresie, bazująca na zwrotach czasowych, trendzie logarytmicznym i zmienności",
+   "odczyt_teraz": "brak konkretnej klasyfikacji",
+   "interpretacja": "Identyfikacja reżimu pozwala na dynamiczne dostosowanie ekspozycji – zwiększenie w reżimach o wysokim stosunku zwrot/ryzyko, redukcję w odwrotnych",
+   "nowy": false
+  }
+ ],
+ "warunki_scenariusze": [],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Ryzyko",
+   "co_wyjasnia": "Raport opisuje potrzebę monitorowania reżimów ryzyka i zmienności, co uzupełnia kartę \"Wskaźnik ryzyka\" oraz \"Ryzyko w czasie\"",
+   "sugestia": "dodaj przełącznik \"Reżim ryzyka\" z opcjami: wysoki, średni, niski, oparty na połączeniu realized price, volatility compression i risk metric",
+   "gdzie": "Analiza → Ryzyko → Ryzyko → Ryzyko w czasie",
+   "laczy_z": "Wskaźnik ryzyka, DCA ważone ryzykiem",
+   "forma": "przełącznik w istniejącej karcie"
+  },
+  {
+   "sekcja": "On-chain i ETF",
+   "co_wyjasnia": "Wspomnienie o realized price i przepływach w poprzednich bessach wymaga danych on-chain",
+   "sugestia": "rozbuduj kartę \"Realized price\" o wykres miesięcznej liczby dni poniżej tego poziomu oraz historię bear marketów",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "MVRV Z‑Score, Koszt nabycia holderów",
+   "forma": "nowa seria na istniejącym wykresie"
+  },
+  {
+   "sekcja": "Cykle",
+   "co_wyjasnia": "Autor podkreśla, że tradycyjne narracje cykliczne są niewystarczające i proponuje podejście probabilistyczne",
+   "sugestia": "dodaj sekcję \"Reżimy cyklu\" prezentującą prawdopodobieństwo korzystnego reżimu na podstawie historycznych wskaźników (volatility, realized price)",
+   "gdzie": "Analiza → Cykle → Gdzie jesteśmy",
+   "laczy_z": "Zegar cyklu, Porównywarka cykli BTC",
+   "forma": "rozbudowa istniejącej karty"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Wprowadzenie wskaźnika \"Realized Price Gap\" – różnicy między bieżącą ceną a realized price, z darmowymi danymi z CoinMetrics",
+   "dane_darmowe": "CoinMetrics (free tier)",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "MVRV Z‑Score",
+   "forma": "nowa seria na istniejącym wykresie"
+  },
+  {
+   "pomysl": "Dodanie opcji wyświetlania \"Kompresji zmienności\" – 30‑dniowa zmienność / 90‑dniowa zmienność, darmowe dane z Binance API",
+   "dane_darmowe": "Binance public API",
+   "priorytet": "sredni",
+   "gdzie": "Analiza → Ryzyko → Ryzyko → Wskaźnik ryzyka",
+   "laczy_z": "Wskaźnik ryzyka",
+   "forma": "przełącznik/opcja w karcie"
+  }
+ ],
+ "zgodnosc_z_aplikacja": "Tezy raportu o malejących zwrotach i spadającej zmienności są spójne z aktualnym stanem rynku w CycleMetric (niska cena względem średniej 200‑tygodniowej, wysoki poziom strachu). Nie ma istotnych rozbieżności, jedynie brak szczegółowych liczbowych wskaźników w raporcie, które aplikacja już posiada.",
+ "potrzebne_dane": [
+  {
+   "dane": "szczegółowa historia realized price oraz liczba miesięcy poniżej tego poziomu w poprzednich bessach",
+   "po_co": "lepsza ocena reżimów ryzyka i porównanie z aktualnym stanem rynku",
+   "zrodlo_darmowe": "CoinMetrics (free tier)"
+  },
+  {
+   "dane": "historical volatility (30‑d, 90‑d) dla BTC",
+   "po_co": "obliczenie wskaźnika kompresji zmienności używanego w raporcie",
+   "zrodlo_darmowe": "Binance public API"
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-1eadb395f48c",
+  "kind": "art",
+  "title": "Bitcoin Letters (2020)",
+  "ch": "Benjamin Cowen: raporty",
+  "date": "2020-01-05",
+  "pub": "2020-01-05T12:00:00Z",
+  "url": "https://benjamincowen.com/reports/bitcoin-letters-2020",
+  "file": "wpisy/2020-01-05_benjamin-cowen-raporty_1eadb3.md"
+ }
+}

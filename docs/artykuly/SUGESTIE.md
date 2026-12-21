@@ -11,6 +11,7 @@ Generowane automatycznie (automat artykułów, Groq).
 
 ## Cykle
 - dodaj marker "Cryptographic Risk Phase" w zakładce "Gdzie jesteśmy" wskazujący na potrzebę aktualizacji protokołu · gdzie: Analiza → Cykle → Gdzie jesteśmy · łączy z: Zegar cyklu, Porównywarka cykli BTC · forma: przełącznik/opcja w karcie ([2026-12-18 · Checkonchain](wpisy/2026-12-18_checkonchain_07fc5f.md))
+- dodaj sekcję "Reżimy cyklu" prezentującą prawdopodobieństwo korzystnego reżimu na podstawie historycznych wskaźników (volatility, realized price) · gdzie: Analiza → Cykle → Gdzie jesteśmy · łączy z: Zegar cyklu, Porównywarka cykli BTC · forma: rozbudowa istniejącej karty ([2020-01-05 · Benjamin Cowen: raporty](wpisy/2020-01-05_benjamin-cowen-raporty_1eadb3.md))
 
 ## Cykle → Cykle BTC → Cykle BTC
 - rozbuduj kartę o sekcję "Historia szczytów/ dołków" z automatycznym zaznaczaniem daty szczytu z raportów Cowena · gdzie: Analiza → Cykle → Cykle BTC → Cykle BTC → karta "Obserwacja dna i szczytu" · łączy z: karta "Poziomy do obserwacji" w Kompas → Teraz · forma: rozbudowa istniejącej karty ([2026-02-15 · Benjamin Cowen: raporty](wpisy/2026-02-15_benjamin-cowen-raporty_fe5a12.md))
@@ -20,10 +21,14 @@ Generowane automatycznie (automat artykułów, Groq).
 - Dodaj nową serię danych na istniejącym wykresie cyklu, pokazującą fazę cyklu ETH. · gdzie: Analiza → Cykle → Gdzie jesteśmy · łączy z: Zegar cyklu · forma: nowa seria na istniejącym wykresie ([2020-02-20 · Benjamin Cowen: raporty](wpisy/2020-02-20_benjamin-cowen-raporty_b1ed9b.md))
 
 ## Dane dla automatu
+- Podawaj automatowi: realized price STH (koszt krótkoterminowych holderów) (po co: porównanie aktualnej ceny z kosztami nabycia, aby ocenić potencjalny zwrot) · źródło: brak (dane płatne w niektórych serwisach) ([2026-12-21 · Checkonchain](wpisy/2026-12-21_checkonchain_4c8f51.md))
+- Podawaj automatowi: szczegółowy harmonogram wdrożenia soft‑forków post‑kwantowych i post‑AI (po co: oszacowanie wpływu technicznych zmian na cenę i ryzyko on‑chain) · źródło: GitHub (bitcoin/bitcoin) – darmowe ([2026-12-21 · Checkonchain](wpisy/2026-12-21_checkonchain_4c8f51.md))
 - Podawaj automatowi: Dokładne kwoty netto napływów/odpływów do ETF‑ów Bitcoinowych w ostatnich tygodniach (po co: Ocena siły kapitałowej i potwierdzenie scenariuszy inflows/outflows) · źródło: CoinShares API lub CryptoQuant (darmowy tier) ([2026-12-16 · Ecoinometrics](wpisy/2026-12-16_ecoinometrics_4ac774.md))
 - Podawaj automatowi: dokładna wartość Liquidity Risk Score (liczbowo) (po co: ocena, czy warunek "Score < dolna połowa" jest spełniony) · źródło: FRED – dane o bilansie Fed, realne stopy i M2 (można wyliczyć) ([2026-02-15 · Benjamin Cowen: raporty](wpisy/2026-02-15_benjamin-cowen-raporty_fe5a12.md))
 - Podawaj automatowi: Aktualny poziom Social Risk Index (po co: Porównanie z historycznymi minimami i weryfikacja apatii rynku) · źródło: LunarCRUSH API ([2026-01-15 · Benjamin Cowen: raporty](wpisy/2026-01-15_benjamin-cowen-raporty_c97e64.md))
 - Podawaj automatowi: Ethereum price history, volatility, drawdown, relative performance vs BTC (po co: Pozwala ocenić ryzyko i dyspersję wyników ETH w kontekście BTC) · źródło: CoinGecko API, CryptoCompare API ([2020-02-20 · Benjamin Cowen: raporty](wpisy/2020-02-20_benjamin-cowen-raporty_b1ed9b.md))
+- Podawaj automatowi: szczegółowa historia realized price oraz liczba miesięcy poniżej tego poziomu w poprzednich bessach (po co: lepsza ocena reżimów ryzyka i porównanie z aktualnym stanem rynku) · źródło: CoinMetrics (free tier) ([2020-01-05 · Benjamin Cowen: raporty](wpisy/2020-01-05_benjamin-cowen-raporty_1eadb3.md))
+- Podawaj automatowi: historical volatility (30‑d, 90‑d) dla BTC (po co: obliczenie wskaźnika kompresji zmienności używanego w raporcie) · źródło: Binance public API ([2020-01-05 · Benjamin Cowen: raporty](wpisy/2020-01-05_benjamin-cowen-raporty_1eadb3.md))
 
 ## Kompas → Teraz → Szczegóły
 - Dodanie krótkiego podsumowania „Post‑Cycle Digestion” z odnośnikiem do analogii 2019 · gdzie: Analiza → Kompas → Teraz → Szczegóły · łączy z: Obserwacja dna i szczytu · forma: nowa seria na istniejącym wykresie ([2026-01-15 · Benjamin Cowen: raporty](wpisy/2026-01-15_benjamin-cowen-raporty_c97e64.md))
@@ -36,6 +41,7 @@ Generowane automatycznie (automat artykułów, Groq).
 - Dodaj wskaźnik "Inflacja energii (EIA)" jako dodatkową serię w wykresie płynności · gdzie: Analiza → Makro → Płynność · łączy z: Płynność netto Fed · forma: nowa seria na istniejącym wykresie ([2026-05-18 · Benjamin Cowen: raporty](wpisy/2026-05-18_benjamin-cowen-raporty_6456ef.md))
 
 ## Makro → Płynność → Stopy i stres
+- Wprowadzenie wskaźnika szacowanego wpływu regulacji energetycznych na koszt wydobycia (USD/MWh) · gdzie: Analiza → Makro → Płynność → Stopy i stres · łączy z: Obecny wskaźnik rentowności 10‑letnich obligacji · forma: przełącznik/opcja w karcie ([2026-12-21 · Przegląd newsów](wpisy/2026-12-21_przegl-d-news-w_news-2.md))
 - Wprowadzenie wskaźnika "Fed Pivot Impact" pokazującego historyczną korelację zmian stóp z ceną BTC · gdzie: Analiza → Makro → Płynność → Stopy i stres · łączy z: Stopy i spready · forma: nowa seria na istniejącym wykresie ([2026-12-20 · Przegląd newsów](wpisy/2026-12-20_przegl-d-news-w_news-2.md))
 - Dodaj wskaźnik porównujący aktualną rentowność 1‑letnich obligacji z historycznym średnim zwrotem BTC · gdzie: Analiza → Makro → Płynność → Stopy i stres · łączy z: Stopy i spready · forma: przełącznik/opcja w karcie ([2026-12-16 · Ecoinometrics](wpisy/2026-12-16_ecoinometrics_4ac774.md))
 - dodaj przełącznik wyświetlający aktualny Liquidity Risk Score jako liczbową wartość · gdzie: Analiza → Makro → Płynność → Stopy i stres → karta "Liquidity Risk Score" · łączy z: wskaźnik ryzyka w sekcji Ryzyko → Ryzyko · forma: przełącznik/opcja w karcie ([2026-02-15 · Benjamin Cowen: raporty](wpisy/2026-02-15_benjamin-cowen-raporty_fe5a12.md))
@@ -44,7 +50,18 @@ Generowane automatycznie (automat artykułów, Groq).
 ## Makro → Rynki → BTC na tle rynków
 - Dodaj panel porównujący zwrot z BTC vs zwrot z S&P 500 technologicznego oraz rentowność 1‑letnich obligacji · gdzie: Analiza → Makro → Rynki → BTC na tle rynków · łączy z: Korelacje · forma: rozbudowa istniejącej karty ([2026-12-16 · Ecoinometrics](wpisy/2026-12-16_ecoinometrics_4ac774.md))
 
+## On-chain
+- dodaj przełącznik "Status soft‑forków" umożliwiający podgląd postępu implementacji i daty planowanych aktywacji · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z-Score i cena; Koszt nabycia holderów · forma: przełącznik/opcja w karcie ([2026-12-21 · Checkonchain](wpisy/2026-12-21_checkonchain_4c8f51.md))
+
+## On-chain i ETF
+- rozbuduj kartę "Realized price" o wykres miesięcznej liczby dni poniżej tego poziomu oraz historię bear marketów · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z‑Score, Koszt nabycia holderów · forma: nowa seria na istniejącym wykresie ([2020-01-05 · Benjamin Cowen: raporty](wpisy/2020-01-05_benjamin-cowen-raporty_1eadb3.md))
+
+## On-chain i ETF → Szczegóły on-chain
+- Dodanie wykresu dziennych przepływów ETF (inflow/outflow) z możliwością filtrowania po funduszach · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Istniejący wskaźnik MVRV Z‑Score oraz przepływy ETF · forma: rozbudowa istniejącej karty | nowa seria na wykresie ([2026-12-21 · Przegląd newsów](wpisy/2026-12-21_przegl-d-news-w_news-2.md))
+
 ## Pomysły ogólne
+- [wysoki] zintegruj darmowe dane o statusie i harmonogramie soft‑forków z repozytorium Bitcoin Core na GitHubie · dane: GitHub (bitcoin/bitcoin) – pliki BIP i roadmapy ([2026-12-21 · Checkonchain](wpisy/2026-12-21_checkonchain_4c8f51.md))
+- [sredni] dodaj kalendarz nadchodzących aktualizacji protokołu w sekcji Kompas → Teraz → Szczegóły · dane: GitHub releases oraz komunikaty Bitcoin Core ([2026-12-21 · Checkonchain](wpisy/2026-12-21_checkonchain_4c8f51.md))
 - [wysoki] Monitorowanie zamrożonych aktywów w ramach działań DOJ i innych organów regulacyjnych · dane: API SEC/DOJ (publiczne raporty) lub serwisy agregujące zamrożone kryptowaluty ([2026-12-20 · Przegląd newsów](wpisy/2026-12-20_przegl-d-news-w_news-2.md))
 - [wysoki] Zintegrować darmowe dane z raportów ERCOT o opłatach sieciowych w Teksasie w module analizy kosztów wydobycia · dane: raporty ERCOT (publiczne) ([2026-12-19 · Przegląd newsów](wpisy/2026-12-19_przegl-d-news-w_news-2.md))
 - [sredni] Wykorzystać darmowe API explorerów blockchain (np. Blockchair) do monitorowania migracji adresów wielkich posiadaczy i wyświetlać je w sekcji On-chain · dane: Blockchair API (darmowy plan) ([2026-12-19 · Przegląd newsów](wpisy/2026-12-19_przegl-d-news-w_news-2.md))
@@ -60,9 +77,12 @@ Generowane automatycznie (automat artykułów, Groq).
 - [sredni] Uzupełnienie On‑chain Composite Risk Model o darmowe dane z Glassnode (free tier) – realized price, cost basis dispersion, HODL waves · dane: Glassnode Free API ([2026-01-15 · Benjamin Cowen: raporty](wpisy/2026-01-15_benjamin-cowen-raporty_c97e64.md))
 - [wysoki] Dodanie wskaźnika zmienności Ethereum (np. 30‑dniowa SMA zmienności) oraz wskaźnika drawdownu w stosunku do BTC. · dane: CoinGecko API, CryptoCompare API ([2020-02-20 · Benjamin Cowen: raporty](wpisy/2020-02-20_benjamin-cowen-raporty_b1ed9b.md))
 - [średni] Wprowadzenie wskaźnika relatywnej wydajności ETH/BTC oraz poziomów do obserwacji w sekcji Kompas. · dane: CoinGecko API, CoinMarketCap API ([2020-02-20 · Benjamin Cowen: raporty](wpisy/2020-02-20_benjamin-cowen-raporty_b1ed9b.md))
+- [wysoki] Wprowadzenie wskaźnika "Realized Price Gap" – różnicy między bieżącą ceną a realized price, z darmowymi danymi z CoinMetrics · dane: CoinMetrics (free tier) ([2020-01-05 · Benjamin Cowen: raporty](wpisy/2020-01-05_benjamin-cowen-raporty_1eadb3.md))
+- [sredni] Dodanie opcji wyświetlania "Kompresji zmienności" – 30‑dniowa zmienność / 90‑dniowa zmienność, darmowe dane z Binance API · dane: Binance public API ([2020-01-05 · Benjamin Cowen: raporty](wpisy/2020-01-05_benjamin-cowen-raporty_1eadb3.md))
 
 ## Ryzyko
 - dodaj serię "Capitulation Index" wyliczaną jako stosunek realized price do market price, z progami ostrzegawczymi · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z-Score i koszt nabycia holderów · forma: nowa seria na istniejącym wykresie ([2026-12-18 · Checkonchain](wpisy/2026-12-18_checkonchain_07fc5f.md))
+- dodaj przełącznik "Reżim ryzyka" z opcjami: wysoki, średni, niski, oparty na połączeniu realized price, volatility compression i risk metric · gdzie: Analiza → Ryzyko → Ryzyko → Ryzyko w czasie · łączy z: Wskaźnik ryzyka, DCA ważone ryzykiem · forma: przełącznik w istniejącej karcie ([2020-01-05 · Benjamin Cowen: raporty](wpisy/2020-01-05_benjamin-cowen-raporty_1eadb3.md))
 
 ## Ryzyko → On-chain i ETF → Szczegóły on-chain
 - Dodanie podkarty "Regulacje i ryzyka prawne" z wykresem zamrożonych aktywów oraz wskaźnikiem liczby spraw DOJ · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z-Score i Przepływy ETF (już istniejące) · forma: rozbudowa istniejącej karty ([2026-12-20 · Przegląd newsów](wpisy/2026-12-20_przegl-d-news-w_news-2.md))
@@ -77,4 +97,5 @@ Generowane automatycznie (automat artykułów, Groq).
 - Wprowadź dodatkowy parametr "Late‑Cycle Risk" oparty na kombinacji CPI i initial claims · gdzie: Analiza → Ryzyko → Ryzyko · łączy z: Wskaźnik ryzyka · forma: rozbudowa istniejącej karty ([2026-05-18 · Benjamin Cowen: raporty](wpisy/2026-05-18_benjamin-cowen-raporty_6456ef.md))
 
 ## Ryzyko → Sentyment → Nastroje
+- Dodanie krótkiego alertu o ryzyku technologicznym (Quantum Risk) z linkiem do analizy · gdzie: Analiza → Ryzyko → Sentyment → Nastroje · łączy z: Obecny wskaźnik Fear & Greed · forma: nowa karta obok wskazanego wskaźnika ([2026-12-21 · Przegląd newsów](wpisy/2026-12-21_przegl-d-news-w_news-2.md))
 - Nowy przełącznik „Social Risk” w sekcji Nastroje · gdzie: Analiza → Ryzyko → Sentyment → Nastroje · łączy z: F&G Index · forma: przełącznik/opcja w karcie ([2026-01-15 · Benjamin Cowen: raporty](wpisy/2026-01-15_benjamin-cowen-raporty_c97e64.md))

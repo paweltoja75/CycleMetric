@@ -1,0 +1,68 @@
+{
+ "streszczenie": "Autor podsumowuje rok 2026, w którym cena Bitcoina spadła do najniższych poziomów, a jednocześnie rynek znajduje się w kluczowym, testującym okresie historii kryptowaluty. Przedstawia dwa wiodące soft‑forky dotyczące kryptografii post‑kwantowej i post‑AI, które mogą mieć istotny wpływ na przyszłość sieci. Analizuje własne błędy i wnioski z minionego roku, podkreślając potrzebę monitorowania konkretnych wskaźników on‑chain i makroekonomicznych. Z optymizmem patrzy w 2027 rok, zakładając, że rozwój protokołu i poprawa sentymentu przywrócą Bitcoina na wyższe poziomy. Wnioskiem jest, że mimo obecnego „basementu” cena może odbić się po wdrożeniu proponowanych zmian i poprawie warunków rynkowych.",
+ "teza_glowna": "Rok 2026 był najgorszym rokiem cenowo dla Bitcoina, ale jednocześnie kluczowym okresem testującym, po którym w 2027 roku może nastąpić odbicie dzięki wdrożeniu soft‑forków post‑kwantowych i post‑AI.",
+ "nastawienie": "mieszany",
+ "horyzont": "rok 2027",
+ "kluczowe_punkty": [
+  "Cena Bitcoina znajduje się w najniższym punkcie od kilku lat, co autor określa jako „basement”.",
+  "Dwa wiodące soft‑forky dotyczące kryptografii post‑kwantowej i post‑AI są obecnie najważniejszymi tematami technicznymi w społeczności.",
+  "Autor podkreśla potrzebę uczenia się na własnych błędach i regularnego przeglądu strategii inwestycyjnych.",
+  "Wskazuje, że w 2027 roku będzie obserwował kluczowe wskaźniki on‑chain, makro i sentyment, aby ocenić możliwość odbicia ceny.",
+  "Mimo pesymistycznego otoczenia rynkowego (Fear & Greed 14), autor wyraża nadzieję na bardziej optymistyczny rok 2027."
+ ],
+ "liczby": [],
+ "wskazniki": [],
+ "warunki_scenariusze": [],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "On-chain",
+   "co_wyjasnia": "Artykuł opisuje wpływ nadchodzących soft‑forków post‑kwantowych i post‑AI na przyszłość Bitcoina, co jest istotnym elementem analizy on‑chain.",
+   "sugestia": "dodaj przełącznik \"Status soft‑forków\" umożliwiający podgląd postępu implementacji i daty planowanych aktywacji",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "MVRV Z-Score i cena; Koszt nabycia holderów",
+   "forma": "przełącznik/opcja w karcie"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "zintegruj darmowe dane o statusie i harmonogramie soft‑forków z repozytorium Bitcoin Core na GitHubie",
+   "dane_darmowe": "GitHub (bitcoin/bitcoin) – pliki BIP i roadmapy",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "MVRV Z-Score i cena; Koszt nabycia holderów",
+   "forma": "rozbudowa istniejącej karty"
+  },
+  {
+   "pomysl": "dodaj kalendarz nadchodzących aktualizacji protokołu w sekcji Kompas → Teraz → Szczegóły",
+   "dane_darmowe": "GitHub releases oraz komunikaty Bitcoin Core",
+   "priorytet": "sredni",
+   "gdzie": "Analiza → Kompas → Teraz → Szczegóły",
+   "laczy_z": "Poziomy do obserwacji",
+   "forma": "nowa seria na istniejącym wykresie"
+  }
+ ],
+ "zgodnosc_z_aplikacja": "Tezy artykułu (niska cena, ekstremalny strach, perspektywa odbicia po technicznych zmianach) są zgodne z aktualnym stanem rynku w CycleMetric, który wskazuje na cenę 45 139 USD, F&G 14 i duży spadek od szczytu.",
+ "potrzebne_dane": [
+  {
+   "dane": "realized price STH (koszt krótkoterminowych holderów)",
+   "po_co": "porównanie aktualnej ceny z kosztami nabycia, aby ocenić potencjalny zwrot",
+   "zrodlo_darmowe": "brak (dane płatne w niektórych serwisach)"
+  },
+  {
+   "dane": "szczegółowy harmonogram wdrożenia soft‑forków post‑kwantowych i post‑AI",
+   "po_co": "oszacowanie wpływu technicznych zmian na cenę i ryzyko on‑chain",
+   "zrodlo_darmowe": "GitHub (bitcoin/bitcoin) – darmowe"
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-4c8f51780743",
+  "kind": "art",
+  "title": "The Year of Gettin’ Humbled",
+  "ch": "Checkonchain",
+  "date": "2026-12-21",
+  "pub": "2026-12-21T04:50:29Z",
+  "url": "https://newsletter.checkonchain.com/p/the-year-of-gettin-humbled",
+  "file": "wpisy/2026-12-21_checkonchain_4c8f51.md"
+ }
+}
