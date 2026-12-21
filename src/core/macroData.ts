@@ -45,13 +45,15 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'CPIAUCSL', name: 'CPI', unit: 'indeks', freq: 'M', since: '1985-01-01' },
   { id: 'HOUST', name: 'Rozpoczęte budowy domów', unit: 'tys. rocznie', freq: 'M', since: '1990-01-01' },
   { id: 'CPILFESL', name: 'CPI bazowa', unit: 'indeks', freq: 'M', since: '2018-01-01' },
+  // sugestie 19.12.2026 (#187, #198): inflacja energii z BLS przez FRED (EIA wymaga klucza)
+  { id: 'CPIENGSL', name: 'CPI energia', unit: 'indeks', freq: 'M', since: '2000-01-01' },
   { id: 'PCEPILFE', name: 'PCE bazowa', unit: 'indeks', freq: 'M', since: '2018-01-01' },
   { id: 'PPIFIS', name: 'PPI (popyt finalny)', unit: 'indeks', freq: 'M', since: '2018-01-01' },
   { id: 'UNRATE', name: 'Stopa bezrobocia', unit: '%', freq: 'M', since: '2018-01-01' },
   { id: 'PAYEMS', name: 'Zatrudnienie poza rolnictwem', unit: 'tys.', freq: 'M', since: '2018-01-01' },
   { id: 'JTSJOL', name: 'Wolne etaty (JOLTS)', unit: 'tys.', freq: 'M', since: '2018-01-01' },
   { id: 'A191RL1Q225SBEA', name: 'PKB USA (kw/kw, zannualizowany)', unit: '%', freq: 'Q', since: '2018-01-01' },
-  { id: 'ICSA', name: 'Wnioski o zasiłek', unit: 'osób', freq: 'W', since: '2018-01-01' },
+  { id: 'ICSA', name: 'Wnioski o zasiłek', unit: 'osób', freq: 'W', since: '2000-01-01' },
   { id: 'INDPRO', name: 'Produkcja przemysłowa', unit: 'indeks', freq: 'M', since: '2016-01-01' },
   // globalna płynność (metoda Michaela Howella): bilanse EBC i BoJ, kursy do dolara
   { id: 'ECBASSETSW', name: 'Bilans EBC', unit: 'mln EUR', freq: 'W', since: '2015-01-01' },

@@ -34,12 +34,12 @@
         {
           "id": "poziomy",
           "nazwa": "Poziomy do obserwacji",
-          "co_pokazuje": "Ceny-klucze: cena realizowana, kwantyle, golden pocket, wsparcia."
+          "co_pokazuje": "Ceny-klucze: cena realizowana, kwantyle, golden pocket, wsparcia; pasmo wartości sieci z prawa Metcalfe’a (aktywne adresy, CoinMetrics)."
         },
         {
           "id": "kalkulator",
           "nazwa": "Szybki kalkulator",
-          "co_pokazuje": "Ile BTC za daną kwotę i cenę wejścia."
+          "co_pokazuje": "Ile BTC za daną kwotę i cenę wejścia; horyzont Saylora: pieniądz, kredyt czy kapitał."
         }
       ]
     },
@@ -49,7 +49,7 @@
         {
           "id": "watch",
           "nazwa": "Obserwacja dna i szczytu",
-          "co_pokazuje": "Lista warunków dna i szczytu (procedura Cowena, Mean Reversion Index w skrajnym decylu, True Market Mean, apatia i euforia tłumu, kapitulacje, dni pod ceną realizowaną na tle 2015/2018/2022, cena przy CVDD Willy’ego Woo, CBBI) z potwierdzeniem; pod listą zwinięte „Kapitulacje i dryf”."
+          "co_pokazuje": "Lista warunków dna i szczytu (procedura Cowena, Mean Reversion Index w skrajnym decylu, True Market Mean, apatia i euforia tłumu, kapitulacje, dni pod ceną realizowaną na tle 2015/2018/2022, cena przy CVDD Willy’ego Woo, CBBI) z potwierdzeniem; pod listą zwinięte „Kapitulacje i dryf”; krzyż śmierci SMA50/200 w oknie dna z bess i tabela „Krzyż śmierci a dno”."
         }
       ]
     },
@@ -65,7 +65,7 @@
         {
           "id": "know",
           "nazwa": "Wnioski z ITC 2026",
-          "co_pokazuje": "Notatki z wystąpień ITC 2026 (Check, Yusko, McGlone, Pizzino, Wolff, Turner, Hipper, Cowen) z przyciskiem do miejsca w aplikacji."
+          "co_pokazuje": "Notatki z wystąpień ITC 2026 (Check, Yusko, McGlone, Pizzino, Wolff, Turner, Hipper, Cowen) z przyciskiem do miejsca w aplikacji, Cardone (nieruchomości + BTC), panel Karsan/Yusko/Cowen (przekonanie i elastyczność, trzy koszyki), Saylor (pieniądz, kredyt, kapitał)."
         }
       ]
     },
@@ -95,7 +95,7 @@
         {
           "id": "riskdca",
           "nazwa": "DCA ważone ryzykiem",
-          "co_pokazuje": "Symulacja zakupów ważonych ryzykiem na tle zwykłego DCA; małe kwoty na start („Kawa: 5 USD dziennie”, student) przez jeden cykl."
+          "co_pokazuje": "Symulacja zakupów ważonych ryzykiem na tle zwykłego DCA; małe kwoty na start („Kawa: 5 USD dziennie”, student) przez jeden cykl; przepływ gotówki (Cardone): bufor bez sprzedaży BTC i DCA z dochodu pasywnego."
         }
       ]
     },
@@ -116,7 +116,7 @@
         {
           "id": "riskhist",
           "nazwa": "Historia ryzyka i średnie",
-          "co_pokazuje": "Ryzyko teraz/6 mies./rok/4 lata, cena a średnie 20W/21W/50W/200W/Mayer."
+          "co_pokazuje": "Ryzyko teraz/6 mies./rok/4 lata, cena a średnie 20W/21W/50W/200W/Mayer; premia do 200W SMA i jej percentyl w historii (Saylor: ile historii było wyżej)."
         },
         {
           "id": "quantfan",
@@ -142,7 +142,7 @@
         {
           "id": "fng",
           "nazwa": "Strach i chciwość w czasie",
-          "co_pokazuje": "Historia Fear & Greed na tle ceny, strefa ≤ 10 (okno okazji) i co BTC robił 180 dni po niej."
+          "co_pokazuje": "Historia Fear & Greed na tle ceny, strefa ≤ 10 (okno okazji) i co BTC robił 180 dni po niej; dni F&G poniżej 10 w kolejnych bessach (2018, 2022, teraz)."
         },
         {
           "id": "interest",
@@ -194,7 +194,7 @@
         {
           "id": "onchain",
           "nazwa": "MVRV Z-Score i cena",
-          "co_pokazuje": "MVRV Z, NUPL, cena realizowana, Puell na tle ceny."
+          "co_pokazuje": "MVRV Z, NUPL, cena realizowana, Puell na tle ceny; indeks kapitulacji (realizowana/cena) i stabilizacja zamknięć względem ceny realizowanej."
         },
         {
           "id": "costbasis",
@@ -204,7 +204,7 @@
         {
           "id": "hashribbons",
           "nazwa": "Hash Ribbons",
-          "co_pokazuje": "Kapitulacja i odbicie górników z hashrate."
+          "co_pokazuje": "Kapitulacja i odbicie górników z hashrate; zmienność hashrate 30 dni i jej percentyl."
         },
         {
           "id": "stables",
@@ -239,7 +239,7 @@
         {
           "id": "liquidity",
           "nazwa": "Płynność netto Fed",
-          "co_pokazuje": "Bilans Fed − TGA − RRP, płynność globalna (Fed + EBC + BoJ, metoda Howella), udział Fed w długu USA (SOMA), składowe (M2, juan i jen, DXY, rentowności) i płynność a cena BTC."
+          "co_pokazuje": "Bilans Fed − TGA − RRP, płynność globalna (Fed + EBC + BoJ, metoda Howella), udział Fed w długu USA (SOMA), składowe (M2, juan i jen, DXY, rentowności) i płynność a cena BTC; M2 a BTC w tempie rocznym (4 i 10 lat), dolar r/r na wykresie i w składowych."
         }
       ]
     },
@@ -250,7 +250,7 @@
         {
           "id": "rates",
           "nazwa": "Stopy i spready",
-          "co_pokazuje": "Fed, 2Y, 10Y, realna 10Y (TIPS), premia terminowa, inflacja oczekiwana, różnica 2Y−Fed, Fed i EBC względem stopy neutralnej, obligacje a zwrot BTC i złota, czego rynek oczekuje od Fed (bony 3M–2Y), spready HY i CCC."
+          "co_pokazuje": "Fed, 2Y, 10Y, realna 10Y (TIPS), premia terminowa, inflacja oczekiwana, różnica 2Y−Fed, Fed i EBC względem stopy neutralnej, obligacje a zwrot BTC i złota, czego rynek oczekuje od Fed (bony 3M–2Y), spready HY i CCC; szczyt 2Y → pierwsza obniżka (historia 2000–2024 i okno cięcia), seria 2Y−Fed, percentyl cyklu kredytowego HY i CCC."
         },
         {
           "id": "curve",
@@ -260,7 +260,7 @@
         {
           "id": "stress",
           "nazwa": "Stres finansowy i recesja",
-          "co_pokazuje": "Indeksy stresu, spready, Sahm, krzywa, kredyt, nastroje, odsetki od długu USA / podatki i / wydatki obronne, wzrost długu, wskaźnik Buffetta, Fed ponad neutralną, niepewność handlowa (cła)."
+          "co_pokazuje": "Indeksy stresu, spready, Sahm, krzywa, kredyt, nastroje, odsetki od długu USA / podatki i / wydatki obronne, wzrost długu, wskaźnik Buffetta, Fed ponad neutralną, niepewność handlowa (cła); kruchość późnego cyklu (CPI, bazowa, energia, zasiłki, bezrobocie; „pułapka Fed”), zasiłki ponad dołkiem roku, inflacja energii."
         }
       ]
     },
@@ -291,7 +291,7 @@
         {
           "id": "gold",
           "nazwa": "Siła względem złota i akcji",
-          "co_pokazuje": "BTC, Nasdaq i S&P 500 w uncjach złota; przełączniki „W akcjach” (BTC/S&P 500, BTC/Nasdaq, BTC/Dow Jones, złoto/S&P 500) i „Po inflacji” (ceny realne wg CPI, siła nabywcza dolara od 1913); zmienność złota do akcji."
+          "co_pokazuje": "BTC, Nasdaq i S&P 500 w uncjach złota; przełączniki „W akcjach” (BTC/S&P 500, BTC/Nasdaq, BTC/Dow Jones, złoto/S&P 500) i „Po inflacji” (ceny realne wg CPI, siła nabywcza dolara od 1913); zmienność złota do akcji; zwrot i Sharpe: BTC, złoto, S&P 500, Nasdaq, REIT (VNQ), chipy (SOXX)."
         },
         {
           "id": "commodities",
@@ -301,7 +301,7 @@
         {
           "id": "bottomorder",
           "nazwa": "Kolejność dołków",
-          "co_pokazuje": "Kolejność dołków: złoto → akcje → BTC; S&P 500 a 50-dniowa SMA (kapitulacja akcji) i uproszczona teoria Dowa."
+          "co_pokazuje": "Kolejność dołków: złoto → akcje → BTC; S&P 500 a 50-dniowa SMA (kapitulacja akcji) i uproszczona teoria Dowa; BTC w uncjach złota (rejon 10 oz dna 2022), półprzewodniki SOXX: obsunięcie, siła do S&P 500, krzyż śmierci."
         }
       ]
     },
@@ -311,7 +311,7 @@
         {
           "id": "where",
           "nazwa": "Gdzie jesteśmy",
-          "co_pokazuje": "Zegary cykli na żywych danych: halving, szczyt, okno dna, Fed, sezonowość."
+          "co_pokazuje": "Zegary cykli na żywych danych: halving, szczyt, okno dna, Fed, sezonowość, kruchość późnego cyklu."
         },
         {
           "id": "cycleclock",
@@ -327,7 +327,7 @@
         {
           "id": "cycles",
           "nazwa": "Porównywarka cykli BTC",
-          "co_pokazuje": "Nałożone cykle BTC od dołka, szczytu, cyklu Fed albo rok do roku (BTC, S&P 500, Nasdaq) z wyborem lat cyklu prezydenckiego: midterm, przedwyborcze, wyborcze, po wyborach."
+          "co_pokazuje": "Nałożone cykle BTC od dołka, szczytu, cyklu Fed albo rok do roku (BTC, S&P 500, Nasdaq) z wyborem lat cyklu prezydenckiego: midterm, przedwyborcze, wyborcze, po wyborach; zwrot 4-letni (kroczący CAGR) BTC, Nasdaq, S&P 500, złota i M2 na tle progu 2,4%."
         },
         {
           "id": "drawdown",
@@ -347,7 +347,7 @@
         {
           "id": "midtermmonths",
           "nazwa": "Miesiące w latach midterm",
-          "co_pokazuje": "Tabela zwrotów miesięcznych BTC w latach midterm."
+          "co_pokazuje": "Tabela zwrotów miesięcznych BTC w latach midterm; faza cyklu wyborczego i analogie S&P 500 z 1962, 1974, 1982."
         },
         {
           "id": "season",
@@ -440,7 +440,7 @@
         {
           "id": "lifegoals",
           "nazwa": "Moje cele",
-          "co_pokazuje": "Cele życiowe (auto, dom, kredyt) z postępem."
+          "co_pokazuje": "Cele życiowe (auto, dom, kredyt) z postępem; trzy koszyki Yusko (płynność, stay-rich, get-rich)."
         },
         {
           "id": "goals",

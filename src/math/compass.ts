@@ -255,6 +255,8 @@ export interface WatchInput {
   /** CBBI 0–100 (indeks 9 wskaźników szczytu) i jego najgorętsze składniki */
   cbbi?: number | null;
   cbbiHot?: string | null;
+  /** krzyż śmierci SMA50/200: czy trwa, od ilu dni, i ile dni po krzyżu przychodziło dno w bessach (#182, #191) */
+  cross?: { death: boolean; since: number | null; bearLags: number[] } | null;
 }
 
 /**
@@ -322,6 +324,7 @@ export function bottomWatch(i: WatchInput): { items: CheckItem[]; confirm: Check
       detail: i.daysFromTop == null || !i.bottomWindow ? 'brak danych' : `dzień ${i.daysFromTop} od szczytu · poprzednie dna: ${i.bottomWindow[0]}–${i.bottomWindow[1]} dni (±30)`,
     },
     { label: 'Pora roku: IV kw. roku midterm albo I kw. po nim', ok: season, detail: 'dna BTC wypadały zwykle w IV kw. lat 2014, 2018, 2022' },
+    crossItem(i.cross),
     {
       label: 'Płynność się poluzowuje (ryzyko płynności niższe niż 3 mies. temu)',
       ok: i.liquidity == null || i.liquidity3mAgo == null ? null : i.liquidity < i.liquidity3mAgo - 0.02,
@@ -335,6 +338,21 @@ export function bottomWatch(i: WatchInput): { items: CheckItem[]; confirm: Check
   };
   const known = items.filter((x) => x.ok != null).length;
   return { items, confirm, met: items.filter((x) => x.ok).length, known };
+}
+
+/**
+ * Krzyż śmierci a dno (odcinek „Bitcoin & Stocks Are Repeating a Dangerous Pattern”): w bessach dno przychodziło
+ * wiele miesięcy PO krzyżu SMA50/200, w korektach hossy blisko niego. Warunek spełniony, gdy krzyż trwa
+ * i jesteśmy w oknie dni, w którym w poprzednich bessach wypadało dno (±30 dni).
+ */
+function crossItem(c: WatchInput['cross']): CheckItem {
+  const label = 'Krzyż śmierci SMA50/200: w oknie dna z bess';
+  if (!c) return { label, ok: null, detail: 'brak danych' };
+  const lags = c.bearLags.filter((x) => x > 0);
+  const win = lags.length ? `w bessach dno ${Math.min(...lags)}–${Math.max(...lags)} dni po krzyżu` : 'brak historii bess';
+  if (!c.death || c.since == null) return { label, ok: false, detail: `SMA50 nad SMA200 (brak krzyża śmierci) · ${win}` };
+  const ok = lags.length ? c.since >= Math.min(...lags) - 30 && c.since <= Math.max(...lags) + 30 : null;
+  return { label, ok, detail: `krzyż śmierci trwa ${c.since} dni · ${win}. Wcześniej dno zwykle jeszcze nie przyszło.` };
 }
 
 /** Lista obserwacji szczytu. */

@@ -2,6 +2,7 @@ import { getData, subscribe } from '../../core/store';
 import { changeOver, type Point } from '../../math/stats';
 import { MultiChart, compactNum, type LineSeries } from '../../ui/chart/multiChart';
 import { dateUtc, esc, freshChip, fx, sgn, usd } from '../ui';
+import { capitulationIndex, closesVsLevel } from '../../math/cycleMetrics';
 
 const DAY = 86_400_000;
 const S = (id: string): Point[] => getData().onchain?.series[id] ?? [];
@@ -19,6 +20,14 @@ const PUELL: Array<[number, string, string]> = [[0.5, 'kopacze pod presją (hist
 
 function card(title: string, value: string, sub: string, chip: string, info: string): string {
   return `<div class="card"><div class="row"><span class="eb">${esc(title)}</span>${chip}</div><div class="big" style="margin-top:6px">${value}</div><div class="sm">${sub}</div><details class="rw"><summary><span class="sm">Jak czytać</span></summary><p class="sm">${info}</p></details></div>`;
+}
+
+/** Indeks kapitulacji (#166) i stabilizacja zamknięć względem ceny realizowanej (#197). */
+function rpExtra(rp: number, price: number): string {
+  const ci = capitulationIndex(rp, price);
+  const st = closesVsLevel(getData().closes, S('realized-price'));
+  const cls = ci.zone === 'kapitulacja' ? 'ok' : ci.zone === 'ostrzeżenie' ? 'wa' : '';
+  return `<br>Indeks kapitulacji <b class="${cls}">${fx(ci.v, 2)}</b> (${ci.zone})${st ? ` · zamknięcia: ${Math.abs(st.streak)} dni z rzędu ${st.streak > 0 ? 'nad' : 'pod'} ceną realizowaną, ${st.aboveOfN}/${st.n} ostatnich nad nią` : ''}`;
 }
 
 export function mountOnchain(el: HTMLElement): void {
@@ -42,7 +51,7 @@ export function mountOnchain(el: HTMLElement): void {
     const z = (v: number | undefined, e: Array<[number, string, string]>) => (v == null ? ['—', ''] : zone(v, e));
     const [ml, mc] = z(m?.[1], MVRV), [nl, nc] = z(n?.[1], NUPL), [pl, pc] = z(pu?.[1], PUELL);
     cards.innerHTML =
-      card('Cena realizowana (średni koszt monet)', rp ? usd(rp[1]) : '—', rp && price ? `cena BTC ${sgn((price / rp[1] - 1) * 100, 1, '%')} względem kosztu · ${dateUtc(rp[0])}` : '—', chip, 'Średnia cena, po której każda moneta ostatnio się przemieściła. Cena pod nią oznaczała w historii głębokie dna, nad nią rynek jest w zysku.') +
+      card('Cena realizowana (średni koszt monet)', rp ? usd(rp[1]) : '—', rp && price ? `cena BTC ${sgn((price / rp[1] - 1) * 100, 1, '%')} względem kosztu · ${dateUtc(rp[0])}${rpExtra(rp[1], price)}` : '—', chip, 'Średnia cena, po której każda moneta ostatnio się przemieściła. Cena pod nią oznaczała w historii głębokie dna, nad nią rynek jest w zysku. Indeks kapitulacji = cena realizowana / cena rynkowa (Checkonchain): od 0,9 ostrzeżenie, od 1 kapitulacja. Stabilizacja zamknięć (raport Cowena „The Q4 Correction”): ile dziennych zamknięć z rzędu po jednej stronie ceny realizowanej i ile z ostatnich 14 nad nią; dno potwierdzało się, gdy zamknięcia wracały nad poziom i tam zostawały.') +
       card('MVRV Z-Score', m ? fx(m[1], 2) : '—', `<span class="${mc}">${ml}</span> · 30 dni ${sgn(changeOver(S('mvrv-zscore'), 30), 2)}`, chip, 'Jak daleko wartość rynkowa odjechała od realizowanej, w odchyleniach standardowych. Poniżej 0: historyczne dna. Powyżej 6–7: historyczne szczyty. W kolejnych cyklach szczyty były niższe.') +
       card('NUPL (niezrealizowany zysk/strata)', n ? fx(n[1], 3) : '—', `<span class="${nc}">${nl}</span> · 30 dni ${sgn(changeOver(S('nupl'), 30), 3)}`, chip, 'Jaka część kapitalizacji to papierowy zysk. Ujemny = kapitulacja, powyżej 0,75 = euforia.') +
       card('Puell Multiple (przychód kopaczy)', pu ? fx(pu[1], 2) : '—', `<span class="${pc}">${pl}</span>`, chip, 'Dzienny przychód kopaczy w porównaniu ze średnią roczną. Niskie wartości: kopacze pod presją, często blisko den.');

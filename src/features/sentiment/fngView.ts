@@ -2,6 +2,8 @@ import { fetchWithTimeout } from '../../core/dataClient';
 import { getData } from '../../core/store';
 import { valueAt, type Point } from '../../math/stats';
 import { MultiChart } from '../../ui/chart/multiChart';
+import { daysBelow } from '../../math/cycleMetrics';
+import { detectCycles } from '../../math/cycleStats';
 import { DAY, esc, fx, sgn, usd } from '../ui';
 
 /** Historia indeksu Fear & Greed (alternative.me) na tle ceny BTC. */
@@ -15,7 +17,7 @@ export async function loadFng(): Promise<{ at: number; pts: Point[] }> {
     const c = raw ? (JSON.parse(raw) as { at: number; pts: Point[] }) : null;
     if (c && Date.now() - c.at < TTL) return c;
     try {
-      const res = await fetchWithTimeout('https://api.alternative.me/fng/?limit=1100');
+      const res = await fetchWithTimeout('https://api.alternative.me/fng/?limit=0');
       const j = (await res.json()) as { data: Array<{ value: string; timestamp: string }> };
       const pts = j.data.map((x) => [Number(x.timestamp) * 1000, Number(x.value)] as Point).sort((a, b) => a[0] - b[0]);
       const out = { at: Date.now(), pts };
@@ -48,6 +50,20 @@ export function extremeFear(f: Point[], closes: Point[], lvl = 10): { last: numb
   return { last: prev > -Infinity ? prev : null, n: rets.length, med180: med };
 }
 
+/**
+ * Dni jednocyfrowego strachu (F&G poniżej 10) w kolejnych bessach (sugestia #190, odcinek „Dangerous Pattern”):
+ * od szczytu cyklu do 90 dni po dnie; bieżąca bessa od szczytu do dziś. Historia indeksu od lutego 2018.
+ */
+export function singleDigitByBear(f: Point[], closes: Point[], now = Date.now()): Array<{ label: string; days: number; current: boolean }> {
+  if (!f.length) return [];
+  const start = f[0][0];
+  return detectCycles(closes, now).filter((c) => c.top && c.top.t >= start - 60 * DAY).map((c) => {
+    const current = !c.complete || !c.bottomAfter;
+    const to = current ? now : c.bottomAfter!.t + 90 * DAY;
+    return { label: `bessa po szczycie ${new Date(c.top!.t).getUTCFullYear()}`, days: daysBelow(f, 10, c.top!.t - 60 * DAY, to), current };
+  });
+}
+
 export function mountFng(el: HTMLElement): void {
   el.innerHTML = `<div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Strach i chciwość w czasie</h2><span class="chip" data-fg-st>…</span></div><div data-fg-s style="padding:0 12px"></div><div data-fg-ch style="padding:0 4px"></div><div class="sm" data-fg-ro style="padding:4px 12px"></div>
   <p class="sm" style="padding:0 12px">Długie okresy strachu (poniżej 25) często pokrywały się z dołkami, a skrajna chciwość z lokalnymi szczytami. Zielona linia 10 i zielone punkty: strefa ≤ 10, rzadka kapitulacja nastrojów, którą Cowen nazywa oknem największej okazji do akumulacji. Wiersz „BTC 180 dni po” pokazuje, jak to wyglądało w liczbach: dno często przychodziło dopiero później. Indeks bywa jednak w strachu tygodniami, więc to kontekst, a nie sygnał. Źródło: alternative.me.</p></div>`;
@@ -69,6 +85,7 @@ export function mountFng(el: HTMLElement): void {
         ['Średnia roku', m365 == null ? '—' : fx(m365, 0)],
         ['Dni skrajnego strachu w roku', String(fear)],
         ['Strefa ≤ 10 (okno okazji)', ex.last ? `ostatnio ${new Date(ex.last).toLocaleDateString('pl-PL')}` : 'jeszcze nie było'],
+        ...singleDigitByBear(r.pts, getData().closes).map((b) => [`Dni F&G poniżej 10: ${b.label}${b.current ? ' (trwa)' : ''}`, `${b.days} dni`]),
         ['BTC 180 dni po wejściu w ≤ 10', ex.med180 == null ? '—' : `mediana ${sgn(ex.med180, 0)}% · ${ex.n}×`],
       ]
         .map(([a, b]) => `<div class="row" style="min-height:40px;border-top:1px solid var(--d)"><span>${esc(a)}</span><b>${esc(b)}</b></div>`)

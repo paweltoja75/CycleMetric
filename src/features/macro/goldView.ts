@@ -2,6 +2,8 @@ import { getData } from '../../core/store';
 import { loadPair } from '../../core/pairData';
 import { pctOver, ratioSeries, valueAt, type Point } from '../../math/stats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
+import { returnSharpe } from '../../math/cycleMetrics';
+import { cachedEquity, loadEquity } from '../../core/equityData';
 import { DAY, esc, fx, live, sgn } from '../ui';
 
 /**
@@ -127,7 +129,25 @@ function norm(s: Point[], from: number): Point[] {
   return s.filter((p) => p[0] >= from).map((p) => [p[0], (p[1] / base[1]) * 100] as Point);
 }
 
+/**
+ * Zwrot i Sharpe: BTC, złoto, akcje i nieruchomości (sugestia #193, Cardone na ITC 2026: „nieruchomości + BTC”).
+ * REIT = ETF VNQ, półprzewodniki = SOXX (Yahoo/Stooq). Sharpe liczony ponad rentowność bonu 3M.
+ */
+let eqTried = false;
+let sharpeOpen = false;
+function sharpeHtml(): string {
+  const M = getData().macro ?? {};
+  const rf = M.DGS3MO?.pts.at(-1)?.[1] ?? 0;
+  const assets: Array<[string, Point[]]> = [['BTC', getData().closes], ['Złoto', gold], ['S&P 500', M.SP500?.pts ?? []], ['Nasdaq', M.NASDAQCOM?.pts ?? []], ['REIT (VNQ)', cachedEquity('VNQ')], ['Chipy (SOXX)', cachedEquity('SOXX')]];
+  const cell = (r: ReturnType<typeof returnSharpe>): string => (r ? `<td style="text-align:right">${sgn(r.cagr, 0, '%')}<br><span class="sm">Sharpe ${fx(r.sharpe, 2)}</span></td>` : '<td style="text-align:right" class="sm">—</td>');
+  const rows = assets.filter(([, p]) => p.length > 30).map(([n, p]) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 2px">${esc(n)}</td>${cell(returnSharpe(p, 1, rf))}${cell(returnSharpe(p, 4, rf))}</tr>`).join('');
+  return `<details data-g-sh style="margin-top:8px"${sharpeOpen ? ' open' : ''}><summary class="row" style="min-height:44px;cursor:pointer"><span>Zwrot i Sharpe: BTC, złoto, akcje, nieruchomości<br><span class="sm">rocznie, 1 rok i 4 lata</span></span><span class="chip">Sharpe</span></summary>
+    <table style="width:100%;border-collapse:collapse;font-size:13px"><tr class="sm"><th style="text-align:left">Aktywo</th><th style="text-align:right">1 rok</th><th style="text-align:right">4 lata</th></tr>${rows}</table>
+    <p class="sm">Sharpe = (zwrot roczny − bon 3M ${fx(rf, 2)}%) / roczna zmienność. Powyżej 1 to dużo zysku na jednostkę huśtawki. REIT (VNQ) i chipy (SOXX) z Yahoo Finance albo Stooq, złoto z PAXG od 2019 r. Cardone łączy nieruchomości (przepływ gotówki) z BTC (wzrost); ta tabela pokazuje, ile każda klasa dała i jak bardzo bujała.</p></details>`;
+}
+
 export function mountGold(el: HTMLElement): void {
+  if (!eqTried) { eqTried = true; Promise.all([loadEquity('VNQ'), loadEquity('SOXX')]).then(() => el.dispatchEvent(new Event('cm-redraw'))).catch(() => undefined); }
   el.innerHTML = `<div class="card"><div class="row"><h2>Siła względem złota i akcji</h2><span class="chip" data-g-src>PAXG · FRED</span></div>
   <div class="pills" style="padding:6px 0 0">${[['gold', 'W złocie'], ['stocks', 'W akcjach'], ['real', 'Po inflacji']].map(([k, l]) => `<button data-gb="${k}" class="${k === base ? 'on' : ''}">${l}</button>`).join('')}</div>
   <div class="pills" style="padding:4px 0 4px">${[[90, '90 dni'], [365, '1 rok'], [730, '2 lata']].map(([d, l], i) => `<button data-gw="${d}" class="${i === 1 ? 'on' : ''}">${l}</button>`).join('')}</div>
@@ -163,7 +183,8 @@ export function mountGold(el: HTMLElement): void {
       const color = v == null ? 'var(--t2)' : v >= 0 ? 'var(--ok,#22c55e)' : 'var(--er,#ef4444)';
       return `<div style="padding:8px 0;border-top:1px solid var(--d)"><div class="row"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${r.color};margin-right:6px"></i>${esc(r.name)}</span><span><b>${last ? fx(last[1], r.dec) + ' ' + r.unit : '—'}</b> <span class="sm" style="color:${color}">${v == null ? '—' : sgn(v, 1, '%')}</span></span></div>
       <div style="position:relative;height:8px;background:var(--d);border-radius:4px;margin-top:6px"><div style="position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--t2)"></div><div style="position:absolute;top:0;bottom:0;${v != null && v < 0 ? `right:50%` : `left:50%`};width:${w}%;background:${color};border-radius:4px"></div></div></div>`;
-    }).join('') + (base === 'real' ? powerHtml() : '') + volRatioHtml(getData().macro?.SP500?.pts ?? []);
+    }).join('') + (base === 'real' ? powerHtml() : '') + volRatioHtml(getData().macro?.SP500?.pts ?? []) + sharpeHtml();
+    list.querySelector('[data-g-sh]')?.addEventListener('toggle', (e) => { sharpeOpen = (e.currentTarget as HTMLDetailsElement).open; });
     const from = Date.now() - win * DAY;
     const lines: LineSeries[] = R.filter((r) => r.id !== 'xau' && r.series.length)
       .map((r) => ({ name: r.name, color: r.color, axis: 'R' as const, pts: norm(r.series, from), fmt: (v: number) => fx(v, 1) }))

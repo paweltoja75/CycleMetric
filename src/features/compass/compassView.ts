@@ -14,12 +14,13 @@ import { activeRisk } from '../../core/riskSelect';
 import { chainRiskNow } from '../../core/chainRisk';
 import { CBBI_PARTS, cachedCbbi, cachedCbbiParts, cachedWooCvdd, loadCycleGauges } from '../../core/chainExtra';
 import { SUM_WEIGHTS, summaryHistory } from '../../math/riskTools';
+import { crossState, deathCrosses } from '../../math/cycleMetrics';
 import { valueAt } from '../../math/stats';
 import { loadFng } from '../sentiment/fngView';
 // jedna skala kolorów ryzyka w całej aplikacji (ta sama co na wykresach ryzyka, w stresie i surowcach)
 import { riskColor } from '../risk/riskChartView';
 import { socialSeries } from '../sentiment/crowdSignals';
-import { esc, fx, live, navAttr, sgn } from '../ui';
+import { dateUtc, esc, fx, live, navAttr, sgn } from '../ui';
 import { academyHtml, bindAcademy } from './academy';
 
 /**
@@ -105,8 +106,19 @@ export function watchInput(): WatchInput {
     belowRP: chain('realized-price').length ? belowRealized(closes, chain('realized-price')) : null,
     mri: (() => { const m = mriNow(); return m ? { last: m.last, q10: m.q10, q90: m.q90 } : null; })(),
     tmm: lastV(chain('true-market-mean')),
+    cross: crossInput(closes),
     ...gaugesNow(),
   };
+}
+
+let crossMemo: { n: number; v: WatchInput['cross'] } | null = null;
+/** Krzyż śmierci liczony raz na nową świecę (pełna historia od 2011 to kilka tysięcy punktów). */
+function crossInput(closes: Point[]): WatchInput['cross'] {
+  if (crossMemo && crossMemo.n === closes.length) return crossMemo.v;
+  const st = crossState(closes);
+  const v = st ? { ...st, bearLags: deathCrosses(closes).filter((e) => e.regime === 'bessa' && e.end != null).map((e) => e.lagDays) } : null;
+  crossMemo = { n: closes.length, v };
+  return v;
 }
 
 /** CVDD (Woo) i CBBI z zapisu w telefonie; starsze niż 10 dni pomijamy, żeby nie udawać świeżych. */
@@ -241,7 +253,17 @@ function watchCard(title: string, w: ReturnType<typeof bottomWatch>, note: strin
 
 function watchHtml(): string {
   const [b, t] = watchCards();
-  return `<div data-cw>${b}</div><div data-feat='capit'></div><div data-cw2>${t}</div>`;
+  return `<div data-cw>${b}</div><div data-feat='capit'></div><div data-cw2>${t}</div>${crossHtml()}`;
+}
+
+/** Tabela krzyży śmierci BTC: dno przed czy po przecięciu (sugestie #182, #191). */
+function crossHtml(): string {
+  const ep = deathCrosses(getData().closes).filter((e) => e.at >= Date.UTC(2013, 0, 1));
+  if (!ep.length) return '';
+  const rows = ep.map((e) => `<tr><td style="padding:4px 6px">${dateUtc(e.at)}</td><td style="padding:4px 6px">${dateUtc(e.low[0])}</td><td style="text-align:right;padding:4px 6px">${e.lagDays > 0 ? '+' : ''}${e.lagDays}</td><td style="text-align:right;padding:4px 6px">${Math.round(e.depth)}%</td><td style="padding:4px 6px" class="${e.regime === 'bessa' ? 'er' : 'sm'}">${e.regime}${e.end == null ? ' · trwa' : ''}</td></tr>`).join('');
+  return `<div class="card" style="overflow-x:auto"><details><summary class="row" style="min-height:44px;cursor:pointer"><span><b>Krzyż śmierci a dno</b><br><span class="sm">czy dołek był przed, czy po przecięciu SMA50/200</span></span><span class="chip">${ep.length}×</span></summary>
+    <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px"><tr class="sm"><th style="text-align:left;padding:4px 6px">Krzyż</th><th style="text-align:left;padding:4px 6px">Dołek</th><th style="text-align:right;padding:4px 6px">dni</th><th style="text-align:right;padding:4px 6px">od szczytu</th><th style="text-align:left;padding:4px 6px">reżim</th></tr>${rows}</table>
+    <p class="sm">Dołek = najniższe zamknięcie od 90 dni przed krzyżem do krzyża złotego. Bessa = dołek ponad 50% pod szczytem. Cowen: w bessach dno przychodziło dopiero wiele miesięcy po krzyżu śmierci, w korektach hossy blisko niego. Ten sam warunek liczy się na liście Obserwacja dna.</p></details></div>`;
 }
 
 function watchCards(): [string, string] {
@@ -258,6 +280,7 @@ function drawdownHtml(): string {
     <p class="sm" style="padding:0 12px">Oś pozioma: dni od szczytu cyklu (zamknięcie dnia). Pionowa: % od szczytu. ${ddNote()}</p></div>`;
 }
 
+let mtOpen = false;
 function midtermMonthsHtml(): string {
   const y = midtermMonths(getData().closes);
   const years = Object.keys(y).map(Number).sort();
@@ -272,7 +295,8 @@ function midtermMonthsHtml(): string {
   }).join('');
   return `<div class="card" style="overflow-x:auto"><div class="row"><h2>Miesiące w latach midterm</h2><span class="chip">z historii BTC</span></div>
     <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px"><tr><th></th>${years.map((yr) => `<th style="text-align:right;padding:4px 6px">${yr}</th>`).join('')}<th style="text-align:right;padding:4px 6px">śr.</th></tr>${rows}</table>
-    <p class="sm">Rok wyborów połówkowych w USA. Średnia tylko z lat zakończonych. Mała próba (3–4 lata), więc to tło, nie reguła.</p></div>`;
+    <p class="sm">Rok wyborów połówkowych w USA. Średnia tylko z lat zakończonych. Mała próba (3–4 lata), więc to tło, nie reguła.</p>
+    <details data-mt-d${mtOpen ? ' open' : ''}><summary class="sm">Faza cyklu wyborczego i analogie z akcji</summary><p class="sm">Rok midterm to drugi rok kadencji: nowa administracja robi niepopularne rzeczy wcześnie, a rynek nie lubi niepewności przed wyborami do Kongresu. W S&P 500 dołki roku midterm wypadały zwykle latem albo jesienią: 1962 (czerwiec i kryzys kubański w październiku), 1974 (3 października, koniec bessy po szoku naftowym), 1982 (12 sierpnia, start wieloletniej hossy). Od 1950 r. od dołka roku midterm do szczytu roku przedwyborczego S&P rósł średnio o kilkadziesiąt procent. BTC dołkował na przełomie lat midterm: 2014/15, 2018 i 2022 (panel Cowena, Karsana i Yusko, ITC 2026). To powtarzalny rytm polityki, a nie gwarancja.</p></details></div>`;
 }
 
 function ddNote(): string {
@@ -313,7 +337,10 @@ export function mountWatch(el: HTMLElement): void {
 }
 
 export function mountMidtermMonths(el: HTMLElement): void {
-  live(el, () => { el.innerHTML = midtermMonthsHtml(); });
+  live(el, () => {
+    el.innerHTML = midtermMonthsHtml();
+    el.querySelector('[data-mt-d]')?.addEventListener('toggle', (e) => { mtOpen = (e.currentTarget as HTMLDetailsElement).open; });
+  });
 }
 
 export function mountDrawdown(el: HTMLElement): void {

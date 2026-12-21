@@ -1,7 +1,9 @@
 import { getData } from '../../core/store';
 import { loadPair } from '../../core/pairData';
 import { assetTurn, claimsSignal, clockTrail, curveState, PHASES, sahmSeries, type ClockPoint, type Phase } from '../../math/businessCycle';
-import { valueAt, yoy, type Point } from '../../math/stats';
+import { ratioSeries, valueAt, yoy, type Point } from '../../math/stats';
+import { leaderState } from '../../math/cycleMetrics';
+import { cachedEquity, loadEquity } from '../../core/equityData';
 import { realEstatePhase, yearNow } from '../../math/cycleWaves';
 import { dateUtc, esc, fx, live, navAttr, sgn } from '../ui';
 
@@ -139,12 +141,36 @@ export function dowSignal(a: Point[], b: Point[]): { state: 'bear' | 'bull' | 'n
   return { state: pa === -1 && pb === -1 ? 'bear' : pa === 1 && pb === 1 ? 'bull' : 'none', a: pa, b: pb };
 }
 
+/** BTC w uncjach złota z historycznym poziomem dna (sugestia #152, Yusko/Cowen: dna cyklu w rejonie 10 uncji). */
+function btcGoldRow(btc: Point[], g: Point[]): string {
+  if (!btc.length || !g.length) return '';
+  const oz = btc[btc.length - 1][1] / g[g.length - 1][1];
+  const r = ratioSeries(btc, g);
+  let lo = r.length ? r[0] : null;
+  for (const p of r) if (lo && p[1] < lo[1]) lo = p;
+  const txt = oz <= 12 ? 'blisko rejonu 10 uncji, gdzie w 2022 r. wypadło dno cyklu w złocie' : `${fx((oz / 10 - 1) * 100, 0)}% nad rejonem 10 uncji (dno 2022 r. w złocie)`;
+  return row('BTC w uncjach złota', `<span class="chip ${oz <= 12 ? 'ok' : ''}" style="white-space:nowrap">${fx(oz, 1)} oz</span>`, `${txt}. ${lo ? `Najniżej od 2019 r.: ${fx(lo[1], 1)} oz (${dateUtc(lo[0])}). ` : ''}Złoto dołkuje pierwsze, BTC ostatni: relacja BTC/złoto pokazuje, czy BTC już odrabia. Pełny wykres: Złoto → W złocie.`);
+}
+
+/** Półprzewodniki jako lider cyklu AI (sugestie #183, #188, #196): obsunięcie, siła do S&P 500, krzyż śmierci. */
+let soxx: Point[] = cachedEquity('SOXX');
+let soxxTried = false;
+function soxxRow(spx: Point[]): string {
+  const s = leaderState(soxx, spx);
+  if (!s) return soxxTried ? row('Półprzewodniki (SOXX)', '—', 'Yahoo i Stooq nie odpowiadają. Spróbuję przy następnym otwarciu.') : '';
+  const lead = s.relSpx3m == null ? '' : ` Względem S&P 500 w 3 mies.: ${sgn(s.relSpx3m, 1, '%')} (${s.relSpx3m < 0 ? 'lider słabnie' : 'lider prowadzi'}).`;
+  const bad = s.deathCross || s.drawdown <= -20;
+  return row('Półprzewodniki (SOXX)', `<span class="chip ${bad ? 'er' : 'ok'}" style="white-space:nowrap">${sgn(s.drawdown, 0, '%')}</span>`, `Obsunięcie od szczytu 52 tyg.${s.deathCross ? ', krzyż śmierci SMA50/200' : ''}.${lead} Cowen: krzyże śmierci na liderach hossy (chipy, tech) i na BTC potwierdzały wyczerpanie trendu; dołek SOXX bywał sygnałem powrotu płynności do technologii.`);
+}
+
 export function mountBottomOrder(el: HTMLElement): void {
+  if (!soxxTried) { soxxTried = true; loadEquity('SOXX').then((p) => { soxx = p; el.dispatchEvent(new Event('cm-redraw')); }).catch(() => undefined); }
   const draw = (): void => {
     const D = getData();
     const spx = D.macro?.SP500?.pts ?? [];
     const btc = D.closes;
     const rows: Array<[string, Point[]]> = [['Złoto (PAXG)', gold], ['S&P 500', spx], ['Bitcoin', btc]];
+    const extra = btcGoldRow(btc, gold) + soxxRow(spx);
     const turns = rows.map(([n, s]) => [n, assetTurn(s)] as const);
     const have = turns.filter((t) => t[1]);
     const order = [...have].sort((a, b) => a[1]!.low[0] - b[1]!.low[0]).map((t) => t[0]);
@@ -155,6 +181,7 @@ export function mountBottomOrder(el: HTMLElement): void {
     ${turns.map(([n, t]) => row(n, t ? (t.turned ? '<span class="chip ok" style="white-space:nowrap">odbiło</span>' : '<span class="chip wa" style="white-space:nowrap">czeka</span>') : '—', t ? `Dołek 2 lat ${dateUtc(t.low[0])} (${t.daysSinceLow} dni temu), cena ${sgn(t.offLow, 0, '%')} nad nim, ${sgn(t.fromHigh, 0, '%')} od szczytu.` : 'brak danych')).join('')}
     ${(() => { const x = spx.length > 60 ? sma50Stretch(spx) : null; return x == null ? '' : row('S&P 500 a 50-dniowa SMA', `<span class="chip ${x <= -0.1 ? 'ok' : ''}" style="white-space:nowrap">${sgn(x * 100, 1, '%')}</span>`, x <= -0.1 ? 'Ponad 10% pod 50-dniową średnią: kapitulacja na akcjach. Takie wyciągnięcie zwykle było blisko lokalnego dna.' : 'Kapitulacja akcji zaczyna się dopiero ponad 10% pod 50-dniową średnią (sygnał z odcinka ITC 2026).'); })()}
     ${(() => { const M = D.macro ?? {}; const d = dowSignal(M.DJIA?.pts ?? [], M.DJTA?.pts ?? []); if (!d) return ''; const w = (v: number) => (v < 0 ? 'pod dołkiem 3 mies.' : v > 0 ? 'nad szczytem 3 mies.' : 'w zakresie'); return row('Teoria Dowa (Dow przemysł i transport)', `<span class="chip ${d.state === 'bear' ? 'er' : d.state === 'bull' ? 'ok' : ''}" style="white-space:nowrap">${d.state === 'bear' ? 'sygnał spadkowy' : d.state === 'bull' ? 'sygnał wzrostowy' : 'brak sygnału'}</span>`, `Przemysł: ${w(d.a)}, transport: ${w(d.b)}. Sygnał liczy się tylko, gdy oba indeksy potwierdzają się nawzajem. Uproszczona wersja klasycznej reguły.`); })()}
+    ${extra}
     <div class="sm" style="margin-top:8px">${have.length === 3 ? `Kolejność dołków teraz: <b>${order.map(esc).join(' → ')}</b>. ` : ''}<b>${esc(verdict)}</b></div>
     <p class="sm">„Odbiło” = dołek z 2 lat jest starszy niż 60 dni i cena jest ponad 15% wyżej (albo aktywo rośnie przez całe 2 lata). „Czeka” = brak takiego potwierdzenia.</p></div>`;
   };

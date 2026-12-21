@@ -2,6 +2,7 @@
  * Karta „Moje cele” w Kuli Śnieżnej: samochód, dom, spłata kredytu… z postępem,
  * kamieniami milowymi, serią miesięcy z zakupem i podpowiedziami.
  */
+import { threeBuckets } from '../../math/cycleMetrics';
 import { getData } from '../../core/store';
 import { buyStreak, cheer, GOAL_PRESETS, goalProgress, MILESTONES, type LifeGoal } from '../../math/lifeGoals';
 import { esc, fx, live, usd } from '../ui';
@@ -31,6 +32,18 @@ export function portfolioUsd(): { v: number; live: boolean } {
 const STATUS: Record<string, [string, string]> = {
   done: ['osiągnięty', 'ok'], ontrack: ['zgodnie z planem', 'ok'], behind: ['poniżej planu', 'wa'], overdue: ['po terminie', 'er'], start: ['start', ''],
 };
+
+let bucketsOpen = false;
+/** Trzy koszyki Marka Yusko (sugestie #150, #154; panel ITC 2026): płynność, „stay-rich”, „get-rich”. */
+function bucketsHtml(total: number): string {
+  const b = threeBuckets(total);
+  const row = (n: string, pct: string, v: number, note: string): string => `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>${n} · ${pct}<br><span class="sm">${note}</span></span><b>${total > 0 ? usd(v) : '—'}</b></div>`;
+  return `<details data-lg-bk style="margin-top:10px"${bucketsOpen ? ' open' : ''}><summary class="row" style="min-height:44px;cursor:pointer"><span><b>Trzy koszyki Yusko</b><br><span class="sm">płynność · zostać bogatym · stać się bogatym</span></span><span class="chip">ITC 2026</span></summary>
+    ${row('Płynność', '10–15%', b.liquidity, 'życie i nagłe wydatki na 6–12 mies., bez ryzyka (konto, bony, lokaty)')}
+    ${row('Stay-rich', '70–80%', b.stayRich, 'trzon majątku, szeroko rozłożony; im większa niepewność, tym szerzej')}
+    ${row('Get-rich', '10–15%', b.getRich, 'koncentracja i ryzyko, które możesz w całości stracić')}
+    <p class="sm">${total > 0 ? `Kwoty liczone od wartości portfela z Kuli Śnieżnej (${usd(total)}), środki przedziałów.` : 'Wpisz aktywa w Kuli Śnieżnej, a pokażę kwoty.'} Yusko: aktywa wielopokoleniowe to tylko złoto i BTC. To rama do przemyślenia, nie porada.</p></details>`;
+}
 
 export function mountLifeGoals(el: HTMLElement): void {
   let edit: LifeGoal | null = null;
@@ -66,7 +79,9 @@ export function mountLifeGoals(el: HTMLElement): void {
     ${shares > 100 ? `<p class="sm" style="color:var(--wa)">Cele zajmują razem ${fx(shares, 0)}% portfela. Zmniejsz udziały, żeby suma nie przekraczała 100%.</p>` : ''}
     ${form}
     ${!edit ? '<button class="sbtn" data-lgo="add" style="margin-top:8px">+ Dodaj cel</button>' : ''}
+    ${bucketsHtml(pf.v)}
     <p class="sm">${pf.v > 0 ? `Portfel teraz: ${usd(pf.v)}${pf.live ? '' : ' (ceny niepełne)'}.` : 'Wpisz aktywa w Kuli Śnieżnej, żeby liczyć postęp.'} „Ile miesięcznie” zakłada, że ceny stoją w miejscu. Seria liczy miesiące z zakupem w rejestrze transakcji.</p></div>`;
+    el.querySelector('[data-lg-bk]')?.addEventListener('toggle', (e) => { bucketsOpen = (e.currentTarget as HTMLDetailsElement).open; });
     const on = (sel: string, f: (b: HTMLElement) => void) => el.querySelectorAll<HTMLElement>(sel).forEach((b) => (b.onclick = () => f(b)));
     on('[data-lgo=add]', () => {
       const y = new Date(); y.setFullYear(y.getFullYear() + 3);

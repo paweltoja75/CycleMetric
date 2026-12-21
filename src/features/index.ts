@@ -57,6 +57,7 @@ import type { NavTarget } from './search/searchIndex';
 import { mountSummaryHist } from './risk/summaryHistView';
 import { mountRiskDca } from './risk/riskDcaView';
 import { mountMidterm } from './cycles/midtermView';
+import { mountHorizon, mountMetcalfe } from './compass/planTools';
 import { mountCowenButton } from './cowen/cowenInbox';
 import { mountKnow } from './compass/itcNotes';
 import { mountCapitulation } from './sentiment/capitView';
@@ -137,6 +138,8 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   altseason: mountAltSeason,
   altrisk: mountAltRisk,
   aggregate: mountAggregate,
+  horizon: mountHorizon,
+  metcalfe: mountMetcalfe,
 };
 
 export function mountFeatures(root: ParentNode = document): void {

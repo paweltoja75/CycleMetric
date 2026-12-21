@@ -45,6 +45,22 @@ const NOTES: Note[] = [
     app: 'Akademia → Poziom 0, DCA ważone ryzykiem → „Kawa: 5 USD dziennie”.', nav: { page: 'analiza', feat: 'riskdca' },
   },
   // wcześniejsze notatki z keynote'ów i paneli
+  // sugestie 19.12.2026: #185, #189 (Cardone), #154 (panel Karsan, Yusko, Cowen), #201 (Saylor)
+  {
+    title: 'Nieruchomości płacą rachunki, BTC rośnie', who: 'Grant Cardone · „Real Estate Bitcoin Hybrid”',
+    text: 'Cardone (Cardone Capital, ok. 6 mld USD w mieszkaniach na wynajem) łączy w jednym funduszu budynek kupiony poniżej kosztu odtworzenia z pakietem BTC, np. 160 mln USD w nieruchomość i 60 mln USD w 1000 BTC. Najem daje stały przepływ gotówki na życie, podatki i odsetki, więc nikt nie musi sprzedawać BTC na dołku. Sześć dróg wyjścia: sprzedać budynek, refinansować go, sprzedać część BTC, pożyczyć pod BTC (najwyżej 20% LTV), finansowanie łączone albo wejście na giełdę. Ryzyko trzyma niskim długiem (50–60% LTV na budynku). Złoto odrzuca, altcoiny też. Kryzys refinansowania 3 bln USD długu komercyjnego w latach 2024–2028 daje okazje 30–40% poniżej kosztu budowy. Podejście private equity: najpierw przepływ gotówki, potem akumulacja BTC.',
+    app: 'Ryzyko → DCA ważone ryzykiem → Przepływ gotówki (ile miesięcy wytrzymasz bez sprzedaży BTC i ile BTC kupi dochód pasywny), Złoto → Zwrot i Sharpe (REIT na tle BTC).', nav: { page: 'analiza', feat: 'riskdca' },
+  },
+  {
+    title: 'Przekonanie i elastyczność', who: 'Cem Karsan, Mark Yusko, Ben Cowen · panel',
+    text: 'Karsan patrzy na rozkład możliwych wyników zamiast jednej prognozy i ostrzega przed pułapką kosztów utopionych: gdy fakty się zmieniają, zmienia się pozycję. Cowen pokazał to na sobie: zrewidował prognozę na IV kwartał po danych o dominacji BTC i cyklu midterm. Yusko dzieli kapitał na trzy koszyki: płynność 10–15% (życie, bez ryzyka), „stay-rich” 70–80% (zdywersyfikowany, im większa niepewność, tym szerzej) i „get-rich” 10–15% (koncentracja, można stracić). Aktywa wielopokoleniowe to według niego tylko złoto i BTC. Najlepsze decyzje zapadały w największym dyskomforcie.',
+    app: 'Więcej → Moje cele → Trzy koszyki Yusko, Cykle → Miesiące w latach midterm (faza cyklu wyborczego).', nav: { page: 'wiecej', feat: 'lifegoals' },
+  },
+  {
+    title: 'Pieniądz, kredyt, kapitał', who: 'Michael Saylor · keynote zamykający',
+    text: 'Saylor dzieli narzędzia według horyzontu: pieniądz na wydatki do ok. 4 miesięcy, kredyt i papiery z odsetkami na 4 miesiące do 4 lat, kapitał (BTC) na ponad 4 lata. W żadnym 4-letnim oknie BTC nie dał straty, a cena przez ok. 91% historii była wyżej nad 200-tygodniową średnią niż przy ostatnich odczytach. M2 rośnie ok. 6–7% rocznie, więc kapitał musi rosnąć szybciej, żeby nie tracić.',
+    app: 'Kompas → Kalkulator → Horyzont, Cykle → Porównywarka → Zwrot 4-letni, Ryzyko → Historia i średnie (premia do 200W SMA).', nav: { page: 'analiza', feat: 'cycles' },
+  },
   {
     title: 'Cykle, nie proste linie', who: 'Benjamin Cowen · keynote',
     text: 'M2 na rekordzie i akcje blisko szczytu, a BTC ok. 50% pod ATH. Związek płynności z ceną nie jest linią prostą.',
