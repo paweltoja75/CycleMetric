@@ -1,6 +1,97 @@
 {
-"updated": "2026-12-21T15:40:42Z",
+"updated": "2026-12-21T16:11:18Z",
 "articles": [
+{
+"id": "a-fec1e08b2360",
+"kind": "art",
+"title": "BTC Market Pulse: Week 52",
+"date": "2026-12-21",
+"pub": "2026-12-21T16:09:23Z",
+"ch": "Glassnode Research",
+"url": "https://research.glassnode.com/btc-market-pulse-week-52-2026/",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-21_glassnode-research_fec1e0.md",
+"teza": "BTC znajduje się w fazie słabej koniunktury z podwyższonym ryzykiem krótkoterminowym i brakiem wsparcia ze strony ETF‑ów.",
+"nastawienie": "niedzwiedzi",
+"horyzont": "tygodnie",
+"streszczenie": "Artykuł opisuje, że Bitcoin handluje w okolicach 45 000 USD, po tygodniowym wahaniu od spadku poniżej 43 000 USD do krótkotrwałego odbicia. Mimo spadku ceny, otwarte pozycje w kontraktach futures i opcjach pozostają powyżej swoich górnych pasm, a płynność w ETF‑ach jest ujemna – netto wypływy wynoszą ok. 1 mld USD. Na łańcuchu transakcyjnym opłaty spadły do najniższego poziomu od 2020 r., a wskaźniki takie jak STH/LTH i Hot Capital Share rosną, co wskazuje na zwiększoną kruchość krótkoterminowych posiadaczy. Autor wnioskuje, że presja sprzedaży utrzymuje się, a odbicia są słabe i nie wspierane przez znaczące napływy kapitału.",
+"punkty": [
+"Cena BTC oscyluje wokół 45 000 USD, 5 % poniżej zamknięcia z poprzedniej niedzieli.",
+"Open interest w futures i opcjach jest powyżej swoich wysokich pasm, co wskazuje na podwyższony dźwignię.",
+"ETF‑y Bitcoin wykazują netto wypływy ok. 1 mld USD, brak odnowienia popytu instytucjonalnego.",
+"Opłaty transakcyjne spadły do $127.7 K – najniższy poziom od kwietnia 2020 r.",
+"STH/LTH ratio wzrósł do 19.9 % – najwyższy od kwietnia 2025 r., co zwiększa kruchość rynku.",
+"Hot Capital Share osiągnął 27.1 % – ponad ćwierć podaży w rękach krótkoterminowych inwestorów.",
+"Większość podaży (57.9 %) znajduje się w stracie, co podtrzymuje presję sprzedaży."
+],
+"liczby": [
+"Cena BTC: ~45 000 USD (5 % poniżej zamknięcia z poprzedniej niedzieli)",
+"ETF netflow (tydzień): -1 mld USD (netto wypływy)",
+"Total Fee Volume: $127.7 K (spadek 15.9 % vs tydzień wcześniej)",
+"STH/LTH Supply Ratio: 19.9 % (wzrost 8.4 % vs tydzień wcześniej)",
+"Hot Capital Share: 27.1 % (wzrost 6.8 % vs tydzień wcześniej)",
+"Percent Supply in Profit: 42.1 % (spadek 3.0 % vs tydzień wcześniej)",
+"Realized Cap Change (Monthly): -6.2 % (spadek 25.1 % vs tydzień wcześniej)"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "Spot CVD",
+"o": "-26.1 M USD",
+"i": "Negatywny CVD wskazuje przewagę sprzedających, mimo poprawy o 29.2 %",
+"nowy": false
+},
+{
+"n": "Futures Open Interest",
+"o": "528.3 K BTC",
+"i": "POI powyżej wysokiego pasma – podwyższona dźwignia w systemie",
+"nowy": false
+},
+{
+"n": "Long‑Side Funding Payment",
+"o": "$1.2 M",
+"i": "Wzrost o 332.6 % wskazuje rosnącą chęć długich do płacenia za ekspozycję",
+"nowy": false
+},
+{
+"n": "Options Open Interest",
+"o": "656.7 K BTC",
+"i": "POI powyżej wysokiego pasma – intensywne zabezpieczanie i spekulacja",
+"nowy": false
+},
+{
+"n": "STH/LTH Supply Ratio",
+"o": "19.9 %",
+"i": "Wzrost powyżej wysokiego pasma zwiększa wrażliwość rynku na krótkoterminowe wahania",
+"nowy": false
+},
+{
+"n": "Hot Capital Share",
+"o": "27.1 %",
+"i": "Wzrost powyżej wysokiego pasma podnosi ryzyko płynnościowe",
+"nowy": false
+},
+{
+"n": "Percent Supply in Profit",
+"o": "42.1 %",
+"i": "Spadek poniżej niskiego pasma wskazuje dominację pozycji w stracie",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli ETF netflow > 0 → Ożywienie popytu instytucjonalnego i możliwe odbicie ceny"
+],
+"scen": [
+{
+"jesli": "ETF netflow > 0",
+"to": "Ożywienie popytu instytucjonalnego i możliwe odbicie ceny",
+"kierunek": "byczy",
+"mierniki": []
+}
+],
+"zgodnosc": "",
+"sekcje": [],
+"pomysly": []
+},
 {
 "id": "a-news-2026-12-21",
 "kind": "digest",

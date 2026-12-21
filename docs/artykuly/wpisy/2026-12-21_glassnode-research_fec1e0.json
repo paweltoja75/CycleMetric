@@ -1,0 +1,121 @@
+{
+ "streszczenie": "Artykuł opisuje, że Bitcoin handluje w okolicach 45 000 USD, po tygodniowym wahaniu od spadku poniżej 43 000 USD do krótkotrwałego odbicia. Mimo spadku ceny, otwarte pozycje w kontraktach futures i opcjach pozostają powyżej swoich górnych pasm, a płynność w ETF‑ach jest ujemna – netto wypływy wynoszą ok. 1 mld USD. Na łańcuchu transakcyjnym opłaty spadły do najniższego poziomu od 2020 r., a wskaźniki takie jak STH/LTH i Hot Capital Share rosną, co wskazuje na zwiększoną kruchość krótkoterminowych posiadaczy. Autor wnioskuje, że presja sprzedaży utrzymuje się, a odbicia są słabe i nie wspierane przez znaczące napływy kapitału.",
+ "teza_glowna": "BTC znajduje się w fazie słabej koniunktury z podwyższonym ryzykiem krótkoterminowym i brakiem wsparcia ze strony ETF‑ów.",
+ "nastawienie": "niedzwiedzi",
+ "horyzont": "tygodnie",
+ "kluczowe_punkty": [
+  "Cena BTC oscyluje wokół 45 000 USD, 5 % poniżej zamknięcia z poprzedniej niedzieli.",
+  "Open interest w futures i opcjach jest powyżej swoich wysokich pasm, co wskazuje na podwyższony dźwignię.",
+  "ETF‑y Bitcoin wykazują netto wypływy ok. 1 mld USD, brak odnowienia popytu instytucjonalnego.",
+  "Opłaty transakcyjne spadły do $127.7 K – najniższy poziom od kwietnia 2020 r.",
+  "STH/LTH ratio wzrósł do 19.9 % – najwyższy od kwietnia 2025 r., co zwiększa kruchość rynku.",
+  "Hot Capital Share osiągnął 27.1 % – ponad ćwierć podaży w rękach krótkoterminowych inwestorów.",
+  "Większość podaży (57.9 %) znajduje się w stracie, co podtrzymuje presję sprzedaży."
+ ],
+ "liczby": [
+  {
+   "co": "Cena BTC",
+   "wartosc": "~45 000 USD (5 % poniżej zamknięcia z poprzedniej niedzieli)"
+  },
+  {
+   "co": "ETF netflow (tydzień)",
+   "wartosc": "-1 mld USD (netto wypływy)"
+  },
+  {
+   "co": "Total Fee Volume",
+   "wartosc": "$127.7 K (spadek 15.9 % vs tydzień wcześniej)"
+  },
+  {
+   "co": "STH/LTH Supply Ratio",
+   "wartosc": "19.9 % (wzrost 8.4 % vs tydzień wcześniej)"
+  },
+  {
+   "co": "Hot Capital Share",
+   "wartosc": "27.1 % (wzrost 6.8 % vs tydzień wcześniej)"
+  },
+  {
+   "co": "Percent Supply in Profit",
+   "wartosc": "42.1 % (spadek 3.0 % vs tydzień wcześniej)"
+  },
+  {
+   "co": "Realized Cap Change (Monthly)",
+   "wartosc": "-6.2 % (spadek 25.1 % vs tydzień wcześniej)"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "Spot CVD",
+   "definicja": "Różnica wolumenu kupna i sprzedaży w rynku spot (USD)",
+   "odczyt_teraz": "-26.1 M USD",
+   "interpretacja": "Negatywny CVD wskazuje przewagę sprzedających, mimo poprawy o 29.2 %",
+   "nowy": false
+  },
+  {
+   "nazwa": "Futures Open Interest",
+   "definicja": "Liczba otwartych kontraktów futures wyrażona w BTC",
+   "odczyt_teraz": "528.3 K BTC",
+   "interpretacja": "POI powyżej wysokiego pasma – podwyższona dźwignia w systemie",
+   "nowy": false
+  },
+  {
+   "nazwa": "Long‑Side Funding Payment",
+   "definicja": "Kwota płacona przez długich w kontraktach perpetual per 8‑godzinny okres",
+   "odczyt_teraz": "$1.2 M",
+   "interpretacja": "Wzrost o 332.6 % wskazuje rosnącą chęć długich do płacenia za ekspozycję",
+   "nowy": false
+  },
+  {
+   "nazwa": "Options Open Interest",
+   "definicja": "Liczba otwartych kontraktów opcyjnych wyrażona w BTC",
+   "odczyt_teraz": "656.7 K BTC",
+   "interpretacja": "POI powyżej wysokiego pasma – intensywne zabezpieczanie i spekulacja",
+   "nowy": false
+  },
+  {
+   "nazwa": "STH/LTH Supply Ratio",
+   "definicja": "Stosunek podaży krótkoterminowych holderów do długoterminowych",
+   "odczyt_teraz": "19.9 %",
+   "interpretacja": "Wzrost powyżej wysokiego pasma zwiększa wrażliwość rynku na krótkoterminowe wahania",
+   "nowy": false
+  },
+  {
+   "nazwa": "Hot Capital Share",
+   "definicja": "Udział podaży trzymanej przez krótkoterminowych, cenowo wrażliwych inwestorów",
+   "odczyt_teraz": "27.1 %",
+   "interpretacja": "Wzrost powyżej wysokiego pasma podnosi ryzyko płynnościowe",
+   "nowy": false
+  },
+  {
+   "nazwa": "Percent Supply in Profit",
+   "definicja": "Udział całkowitej podaży, której koszt nabycia jest niższy od bieżącej ceny",
+   "odczyt_teraz": "42.1 %",
+   "interpretacja": "Spadek poniżej niskiego pasma wskazuje dominację pozycji w stracie",
+   "nowy": false
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "ETF netflow > 0",
+   "to": "Ożywienie popytu instytucjonalnego i możliwe odbicie ceny",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "ETF netflow",
+     "op": ">",
+     "prog": "0"
+    }
+   ]
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-fec1e08b2360",
+  "kind": "art",
+  "title": "BTC Market Pulse: Week 52",
+  "ch": "Glassnode Research",
+  "date": "2026-12-21",
+  "pub": "2026-12-21T16:09:23Z",
+  "url": "https://research.glassnode.com/btc-market-pulse-week-52-2026/",
+  "file": "wpisy/2026-12-21_glassnode-research_fec1e0.md"
+ }
+}
