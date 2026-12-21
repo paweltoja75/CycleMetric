@@ -2,6 +2,7 @@ import { getData, subscribe } from '../../core/store';
 import { globalLiquidity, globalParts, netLiquidity, tgaBn } from '../../math/liquidity';
 import { changeOver, pctOver, valueAt, yoy, type Point } from '../../math/stats';
 import { cagr } from '../../math/cycleMetrics';
+import { QT_PERIODS, pathFrom, qtCompare } from '../../math/signals2112';
 import { MultiChart, compactNum, type LineSeries } from '../../ui/chart/multiChart';
 import { bnUsd, dateUtc, esc, fredWait, freshChip, fx, sgn, spark } from '../ui';
 
@@ -14,6 +15,7 @@ const OVERLAYS: Array<[string, string]> = [
   ['dxyy', 'Dolar r/r'],
   ['y10', 'Rentowność 10Y'],
   ['hy', 'Spread HY'],
+  ['qt', 'Analogia QT'],
 ];
 let overlay = 'net';
 
@@ -66,7 +68,33 @@ function m2BtcRow(): string {
   return rowHtml('M2 a BTC: tempo roczne (CAGR)', `${c(btc, 4)} / ${c(m2, 4)}`, `4 lata: BTC ${c(btc, 4)} vs M2 ${c(m2, 4)} rocznie · 10 lat: BTC ${c(btc, 10)} vs M2 ${c(m2, 10)}. Aktywo, które rośnie wolniej niż M2, w praktyce traci na rzecz dodruku. Pełne okna 4-letnie: Cykle → Porównywarka → Zwrot 4-letni.`);
 }
 
+/**
+ * Analogia QT (sugestie #220, #231, #243.9): BTC i płynność netto od startu każdego zacieśniania bilansu Fed,
+ * oś X w dniach od startu. Cowen: obecny cykl przypomina 2018–2019 (QT, malejące zwroty, „trawienie” po cyklu).
+ */
+function qtSeries(): LineSeries[] {
+  const net = netLiquidity(pts('WALCL'), pts('WTREGEN'), pts('RRPONTSYD'));
+  const btc = getData().closes;
+  const out: LineSeries[] = [];
+  for (const q of QT_PERIODS) {
+    const b = pathFrom(btc, q.start, q.end);
+    if (b.length) out.push({ name: 'BTC ' + q.label, color: q.color, axis: 'R', width: 2, pts: b, fmt: (v) => fx(v, 2) + '×' });
+    const n = pathFrom(net, q.start, q.end);
+    if (n.length) out.push({ name: 'Płynność ' + q.label, color: q.color, axis: 'L', width: 1.2, dash: [4, 3], pts: n.map(([d, v]) => [d, (v - 1) * 100] as Point), fmt: (v) => sgn(v, 1, '%') });
+  }
+  return out;
+}
+
+function qtHtml(): string {
+  const net = netLiquidity(pts('WALCL'), pts('WTREGEN'), pts('RRPONTSYD'));
+  const c = qtCompare(getData().closes, net);
+  if (!c.some((x) => x.btc != null)) return '';
+  const rows = c.map((x) => `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>${esc(x.label)}<br><span class="sm">${x.days} dni · płynność netto ${x.net == null ? '—' : sgn((x.net - 1) * 100, 0, '%')} · najgłębsze obsunięcie BTC ${x.maxDd == null ? '—' : sgn(x.maxDd, 0, '%')}</span></span><b>${x.btc == null ? '—' : fx(x.btc, 2) + '×'}</b></div>`).join('');
+  return `${rows}<p class="sm">Ciągłe linie: BTC jako mnożnik ceny od startu QT (prawa oś, log). Przerywane: zmiana płynności netto (bilans Fed − TGA − RRP) od startu (lewa oś). Pionowe kreski to koniec QT. Po końcu QT w 2019 r. BTC przez kilka miesięcy „trawił” poprzedni cykl, zanim płynność wróciła. Dwa przypadki to mało: to analogia, nie reguła.</p>`;
+}
+
 function series(): LineSeries[] {
+  if (overlay === 'qt') return qtSeries();
   const out: LineSeries[] = [];
   const o = overlaySeries();
   if (o) out.push(o);
@@ -153,21 +181,32 @@ function summaryHtml(): string {
 export function mountLiquidity(el: HTMLElement): void {
   el.innerHTML = `<div data-liq-sum></div><div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Płynność a cena BTC</h2><span class="chip">pinch-zoom</span></div>
   <div class="pills" style="padding:0 12px">${OVERLAYS.map(([k, n]) => `<button data-liqo="${k}" class="${k === overlay ? 'on' : ''}">${n}</button>`).join('')}</div>
-  <div data-liq-ch style="padding:0 4px"></div><div class="sm" data-liq-ro style="padding:4px 12px"></div>
+  <div data-liq-ch style="padding:0 4px"></div><div class="sm" data-liq-ro style="padding:4px 12px"></div><div data-liq-qt style="padding:0 12px"></div>
   <p class="sm" style="padding:0 12px">Lewa oś: wybrana seria makro, prawa: BTC (log). Przesuń palcem, dwa palce powiększają, podwójne dotknięcie resetuje widok, dotknięcie pokazuje wartości.</p></div>`;
   const sum = el.querySelector<HTMLElement>('[data-liq-sum]')!;
   const host = el.querySelector<HTMLElement>('[data-liq-ch]')!;
   const chart = new MultiChart(host, series(), { height: 260, xMode: 'time', logR: true, readout: el.querySelector<HTMLElement>('[data-liq-ro]'), fmtR: compactNum, view: [Date.now() - 4 * 365 * DAY, Date.now() + 30 * DAY] });
+  const qtBox = el.querySelector<HTMLElement>('[data-liq-qt]')!;
+  const mode = (reset: boolean) => {
+    if (overlay === 'qt') chart.setOptions({ xMode: 'number', logR: true, xLabel: (x) => `dz. ${Math.round(x)}`, vlines: QT_PERIODS.map((q) => ({ x: Math.round((q.end - q.start) / DAY), label: 'koniec ' + q.label, color: q.color })) });
+    else chart.setOptions({ xMode: 'time', logR: true, vlines: [] });
+    chart.setSeries(series(), !reset);
+    if (reset) { if (overlay === 'qt') chart.setView(-10, 1700); else chart.setView(Date.now() - 4 * 365 * DAY, Date.now() + 30 * DAY); }
+    qtBox.innerHTML = overlay === 'qt' ? qtHtml() : '';
+  };
   const draw = () => { sum.innerHTML = summaryHtml(); };
   draw();
+  if (overlay === 'qt') mode(true);
   el.querySelectorAll<HTMLElement>('[data-liqo]').forEach((b) => (b.onclick = () => {
+    const was = overlay === 'qt';
     overlay = b.dataset.liqo!;
     el.querySelectorAll('[data-liqo]').forEach((x) => x.classList.toggle('on', x === b));
-    chart.setSeries(series());
+    mode(was !== (overlay === 'qt'));
   }));
   const unsub = subscribe(() => {
     if (!el.isConnected) return unsub();
     draw();
     chart.setSeries(series());
+    if (overlay === 'qt') qtBox.innerHTML = qtHtml();
   });
 }

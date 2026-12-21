@@ -3,6 +3,7 @@ import { loadPair } from '../../core/pairData';
 import { assetTurn, claimsSignal, clockTrail, curveState, PHASES, sahmSeries, type ClockPoint, type Phase } from '../../math/businessCycle';
 import { ratioSeries, valueAt, yoy, type Point } from '../../math/stats';
 import { leaderState } from '../../math/cycleMetrics';
+import { capexShare, smaState } from '../../math/signals2112';
 import { cachedEquity, loadEquity } from '../../core/equityData';
 import { realEstatePhase, yearNow } from '../../math/cycleWaves';
 import { dateUtc, esc, fx, live, navAttr, sgn } from '../ui';
@@ -83,6 +84,21 @@ function housingRows(M: Record<string, { pts: Point[] } | undefined>): string {
   return out;
 }
 
+/**
+ * CapEx AI (sugestie #227, #239.1, #240.2): inwestycje firm w sprzęt IT (serwery, centra danych) jako % PKB, BEA przez FRED.
+ * Rekordowy udział = wzrost gospodarki mocno zależy od budowy AI; jego wyhamowanie uderzało w Nasdaq i ryzyko (2000–2001).
+ */
+function capexRow(M: Record<string, { pts: Point[] } | undefined>): string {
+  const sh = capexShare(M.Y033RC1Q027SBEA?.pts ?? [], M.GDP?.pts ?? []);
+  if (sh.length < 8) return '';
+  const l = sh[sh.length - 1], y = sh[sh.length - 5];
+  const max = sh.reduce((a, p) => (p[1] > a[1] ? p : a), sh[0]);
+  const rec = l[1] >= max[1] * 0.97;
+  const it = yoy(M.Y033RC1Q027SBEA?.pts ?? []);
+  const g = it.length ? it[it.length - 1][1] : null;
+  return row('Inwestycje w sprzęt IT / PKB (CapEx AI)', fx(l[1], 2) + '%', `rok temu ${fx(y[1], 2)}% · r/r ${g == null ? '—' : sgn(g, 0, '%')} · szczyt ${fx(max[1], 2)}% (${new Date(max[0]).getUTCFullYear()}). ${rec ? 'Blisko rekordu: gospodarka mocno opiera się na budowie AI, a spowolnienie tych wydatków uderzało w Nasdaq i płynność dla ryzyka.' : 'Poniżej szczytu: wydatki na AI nie są dziś głównym motorem PKB.'} Dane BEA kwartalne (${dateUtc(l[0])}).`);
+}
+
 export function mountBusinessClock(el: HTMLElement): void {
   live(el, () => {
     const M = getData().macro ?? {};
@@ -108,6 +124,7 @@ export function mountBusinessClock(el: HTMLElement): void {
     ${row('Wnioski o zasiłek (4 tyg.)', cl ? Math.round(cl.avg4 / 1000) + ' tys.' : '—', cl ? `${sgn(cl.vsLow, 0, '%')} nad dołkiem z roku, trend ${cl.trend === 'up' ? 'rosnący' : cl.trend === 'down' ? 'malejący' : 'płaski'}. Ostrzeżenie powyżej +20%.` : 'brak danych')}
     ${row('Krzywa 10Y–2Y', cs ? sgn(cs.now, 2, ' pp') : '—', cs ? (cs.phase === 'inverted' ? 'Odwrócona. Klasyczny sygnał wyprzedzający.' : cs.phase === 'steepening' ? `Wróciła nad zero po odwróceniu (ostatnio pod kreską ${dateUtc(cs.lastInverted!)}). Recesje zwykle zaczynały się w tej fazie.` : 'Normalna, bez niedawnego odwrócenia.') + ` Dni odwrócenia w 2 latach: ${cs.invertedDays}. Cała krzywa i ryzyko recesji: Krzywa rentowności.` : 'brak danych', { page: 'analiza', feat: 'curve' })}
     ${(() => { const p = ppiPressure(M.PPIFIS?.pts ?? [], M.PCEPILFE?.pts ?? []); return p ? row('Presja cen: PPI a bazowa PCE', sgn(p.gap, 1, ' pp'), `PPI r/r ${sgn(p.ppi, 1, '%')}, bazowa PCE r/r ${sgn(p.pce, 1, '%')} (${dateUtc(p.at)}). PPI wyprzedza ceny w sklepach: ${p.gap > 1 ? 'producenci drożeją szybciej, inflacja może wrócić.' : p.gap < -1 ? 'producenci tanieją, inflacja powinna dalej słabnąć (McGlone: ujemne PPI = deflacja).' : 'bez dużej różnicy.'}`) : ''; })()}
+    ${capexRow(M)}
     ${housingRows(M)}
     <details><summary class="sm">Skąd ten zegar</summary><p class="sm">To uproszczony „zegar inwestycyjny”: cztery fazy z kierunku wzrostu i inflacji. Wzrost liczymy z rynku pracy i produkcji przemysłowej, bo publikują się często (co tydzień i co miesiąc), a PKB jest kwartalny i późny. Podpis „najlepiej w tej fazie” pochodzi z „Investment Clock” Merrill Lynch (USA 1973–2004); podobnie reżimy opisuje 42 Macro. Reguła Sahm to metoda ekonomistki Claudii Sahm. To opis stanu, nie prognoza.</p></details></div>`;
   });
@@ -163,6 +180,18 @@ function soxxRow(spx: Point[]): string {
   return row('Półprzewodniki (SOXX)', `<span class="chip ${bad ? 'er' : 'ok'}" style="white-space:nowrap">${sgn(s.drawdown, 0, '%')}</span>`, `Obsunięcie od szczytu 52 tyg.${s.deathCross ? ', krzyż śmierci SMA50/200' : ''}.${lead} Cowen: krzyże śmierci na liderach hossy (chipy, tech) i na BTC potwierdzały wyczerpanie trendu; dołek SOXX bywał sygnałem powrotu płynności do technologii.`);
 }
 
+/**
+ * 150-dniowa SMA (sugestie #239.2, #240.8, odcinek „Don’t Walk Into This Trap”): średnia reżimu, którą śledzą
+ * instytucje na Nasdaq. Odbicia BTC, które nie wyciągnęły Nasdaq nad SMA 150, w bessie gasły („sell the rip”).
+ */
+function sma150Row(ndx: Point[], btc: Point[]): string {
+  const n = smaState(ndx, 150), b = smaState(btc, 150);
+  if (!n && !b) return '';
+  const w = (x: { dist: number; streak: number } | null, unit: string) => (x ? `${sgn(x.dist, 1, '%')} (${x.streak >= 0 ? `nad od ${x.streak}` : `pod od ${-x.streak}`} ${unit})` : '—');
+  const both = n && b ? (n.dist >= 0 && b.dist >= 0 ? 'Oba nad średnią: reżim risk-on.' : n.dist < 0 && b.dist < 0 ? 'Oba pod średnią: reżim risk-off, odbicia częściej były do sprzedania.' : n.dist >= 0 ? 'Nasdaq nad, BTC pod: BTC odstaje od technologii.' : 'BTC nad, Nasdaq pod: BTC prowadzi, ale bez potwierdzenia z giełdy.') : '';
+  return row('SMA 150 dni: Nasdaq-100 i BTC', `<span class="chip ${n && n.dist < 0 ? 'er' : 'ok'}" style="white-space:nowrap">${n ? sgn(n.dist, 0, '%') : '—'}</span>`, `Nasdaq-100 ${w(n, 'sesji')} · BTC ${w(b, 'dni')}. ${both} Linię SMA 150 włączysz też w Chart Lab → Warstwy.`);
+}
+
 export function mountBottomOrder(el: HTMLElement): void {
   if (!soxxTried) { soxxTried = true; loadEquity('SOXX').then((p) => { soxx = p; el.dispatchEvent(new Event('cm-redraw')); }).catch(() => undefined); }
   const draw = (): void => {
@@ -179,6 +208,7 @@ export function mountBottomOrder(el: HTMLElement): void {
     el.innerHTML = `<div class="card"><div class="row"><h2>Kolejność dołków</h2><span class="chip">złoto → akcje → BTC</span></div>
     <p class="sm" style="margin:4px 0 8px">W bessach 2018 i 2022 płynność wracała najpierw do złota, potem do akcji, a na końcu do BTC. To obserwacja z kilku cykli, nie prawo.</p>
     ${turns.map(([n, t]) => row(n, t ? (t.turned ? '<span class="chip ok" style="white-space:nowrap">odbiło</span>' : '<span class="chip wa" style="white-space:nowrap">czeka</span>') : '—', t ? `Dołek 2 lat ${dateUtc(t.low[0])} (${t.daysSinceLow} dni temu), cena ${sgn(t.offLow, 0, '%')} nad nim, ${sgn(t.fromHigh, 0, '%')} od szczytu.` : 'brak danych')).join('')}
+    ${sma150Row(D.macro?.NASDAQ100?.pts ?? [], D.closes)}
     ${(() => { const x = spx.length > 60 ? sma50Stretch(spx) : null; return x == null ? '' : row('S&P 500 a 50-dniowa SMA', `<span class="chip ${x <= -0.1 ? 'ok' : ''}" style="white-space:nowrap">${sgn(x * 100, 1, '%')}</span>`, x <= -0.1 ? 'Ponad 10% pod 50-dniową średnią: kapitulacja na akcjach. Takie wyciągnięcie zwykle było blisko lokalnego dna.' : 'Kapitulacja akcji zaczyna się dopiero ponad 10% pod 50-dniową średnią (sygnał z odcinka ITC 2026).'); })()}
     ${(() => { const M = D.macro ?? {}; const d = dowSignal(M.DJIA?.pts ?? [], M.DJTA?.pts ?? []); if (!d) return ''; const w = (v: number) => (v < 0 ? 'pod dołkiem 3 mies.' : v > 0 ? 'nad szczytem 3 mies.' : 'w zakresie'); return row('Teoria Dowa (Dow przemysł i transport)', `<span class="chip ${d.state === 'bear' ? 'er' : d.state === 'bull' ? 'ok' : ''}" style="white-space:nowrap">${d.state === 'bear' ? 'sygnał spadkowy' : d.state === 'bull' ? 'sygnał wzrostowy' : 'brak sygnału'}</span>`, `Przemysł: ${w(d.a)}, transport: ${w(d.b)}. Sygnał liczy się tylko, gdy oba indeksy potwierdzają się nawzajem. Uproszczona wersja klasycznej reguły.`); })()}
     ${extra}

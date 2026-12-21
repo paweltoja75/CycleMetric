@@ -84,6 +84,20 @@ function volRatioHtml(spx: Point[]): string {
   return `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>Zmienność złota / S&amp;P 500 (30 sesji)<br><span class="sm">złoto ${fx(gv * 100, 0)}% · S&amp;P ${fx(sv * 100, 0)}% rocznie. ${r >= 2 ? '<b>Złoto ponad 2× bardziej zmienne niż akcje: rzadki sygnał przesilenia płynności (McGlone).</b>' : r >= 1.3 ? 'Złoto wyraźnie nerwowsze niż akcje: ucieczka do bezpieczeństwa się rozpędza.' : 'Bez sygnału przesilenia.'}</span></span><b>${fx(r, 2)}×</b></div>`;
 }
 
+/**
+ * Transformator zmienności (sugestia #223, Saylor ITC 2026): zmienność 30 dni BTC na tle MSTR, S&P 500 i złota.
+ * Saylor: MSTR „przetwarza” zmienność BTC (akcja bardziej zmienna niż BTC, obligacje i STRC mniej).
+ */
+function volTransformHtml(): string {
+  const btc = getData().closes;
+  const bv = realizedVol(btc, 30);
+  const a: Array<[string, number | null]> = [['MSTR', realizedVol(cachedEquity('MSTR'))], ['S&P 500 (SPY)', realizedVol(cachedEquity('SPY'))], ['Złoto (GLD)', realizedVol(cachedEquity('GLD'))]];
+  if (bv == null || a.every(([, v]) => v == null)) return '';
+  const btcY = bv * Math.sqrt(365 / 252);
+  const mstr = a[0][1];
+  return `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>Zmienność 30 dni: BTC, MSTR, akcje, złoto<br><span class="sm">BTC ${fx(btcY * 100, 0)}% · ${a.map(([n, v]) => `${n} ${v == null ? '—' : fx(v * 100, 0) + '%'}`).join(' · ')} rocznie. ${mstr != null ? (mstr > btcY ? `MSTR ${fx(mstr / btcY, 1)}× zmienność BTC: akcja działa jak dźwignia na BTC (model „transformatora zmienności” Saylora).` : 'MSTR spokojniejszy niż BTC: premia do BTC się kurczy.') : ''}</span></span><b>${fx(btcY * 100, 0)}%</b></div>`;
+}
+
 function powerHtml(): string {
   const D = getData();
   const cpi = D.macro?.CPIAUCNS?.pts ?? [];
@@ -147,7 +161,7 @@ function sharpeHtml(): string {
 }
 
 export function mountGold(el: HTMLElement): void {
-  if (!eqTried) { eqTried = true; Promise.all([loadEquity('VNQ'), loadEquity('SOXX')]).then(() => el.dispatchEvent(new Event('cm-redraw'))).catch(() => undefined); }
+  if (!eqTried) { eqTried = true; Promise.all([loadEquity('VNQ'), loadEquity('SOXX'), loadEquity('MSTR'), loadEquity('SPY'), loadEquity('GLD')]).then(() => el.dispatchEvent(new Event('cm-redraw'))).catch(() => undefined); }
   el.innerHTML = `<div class="card"><div class="row"><h2>Siła względem złota i akcji</h2><span class="chip" data-g-src>PAXG · FRED</span></div>
   <div class="pills" style="padding:6px 0 0">${[['gold', 'W złocie'], ['stocks', 'W akcjach'], ['real', 'Po inflacji']].map(([k, l]) => `<button data-gb="${k}" class="${k === base ? 'on' : ''}">${l}</button>`).join('')}</div>
   <div class="pills" style="padding:4px 0 4px">${[[90, '90 dni'], [365, '1 rok'], [730, '2 lata']].map(([d, l], i) => `<button data-gw="${d}" class="${i === 1 ? 'on' : ''}">${l}</button>`).join('')}</div>
@@ -183,7 +197,7 @@ export function mountGold(el: HTMLElement): void {
       const color = v == null ? 'var(--t2)' : v >= 0 ? 'var(--ok,#22c55e)' : 'var(--er,#ef4444)';
       return `<div style="padding:8px 0;border-top:1px solid var(--d)"><div class="row"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${r.color};margin-right:6px"></i>${esc(r.name)}</span><span><b>${last ? fx(last[1], r.dec) + ' ' + r.unit : '—'}</b> <span class="sm" style="color:${color}">${v == null ? '—' : sgn(v, 1, '%')}</span></span></div>
       <div style="position:relative;height:8px;background:var(--d);border-radius:4px;margin-top:6px"><div style="position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--t2)"></div><div style="position:absolute;top:0;bottom:0;${v != null && v < 0 ? `right:50%` : `left:50%`};width:${w}%;background:${color};border-radius:4px"></div></div></div>`;
-    }).join('') + (base === 'real' ? powerHtml() : '') + volRatioHtml(getData().macro?.SP500?.pts ?? []) + sharpeHtml();
+    }).join('') + (base === 'real' ? powerHtml() : '') + volRatioHtml(getData().macro?.SP500?.pts ?? []) + volTransformHtml() + sharpeHtml();
     list.querySelector('[data-g-sh]')?.addEventListener('toggle', (e) => { sharpeOpen = (e.currentTarget as HTMLDetailsElement).open; });
     const from = Date.now() - win * DAY;
     const lines: LineSeries[] = R.filter((r) => r.id !== 'xau' && r.series.length)

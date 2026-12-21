@@ -62,6 +62,8 @@ export interface LayerFlags {
   sma20: boolean;
   ema21: boolean;
   sma50: boolean;
+  /** SMA 150 (sugestia #244.2): średnia reżimu, którą instytucje śledzą na Nasdaq i BTC. */
+  sma150?: boolean;
   sma200: boolean;
   /** Wstęga wsparcia hossy (BMSB): wypełnienie między SMA 20 a EMA 21. */
   bmsb?: boolean;
@@ -201,7 +203,7 @@ export class ChartEngine {
   setData(bars: Bar[], keepView = false): void {
     this.bars = bars;
     const c = bars.map((b) => b.c);
-    this.series = { sma20: sma(c, 20), ema21: ema(c, 21), sma50: sma(c, 50), sma200: sma(c, 200) };
+    this.series = { sma20: sma(c, 20), ema21: ema(c, 21), sma50: sma(c, 50), sma150: sma(c, 150), sma200: sma(c, 200) };
     this.computeIndicators();
     if (!keepView) {
       const n = bars.length;
@@ -1554,6 +1556,7 @@ export class ChartEngine {
       ['sma20', col.p, []],
       ['ema21', col.wa, []],
       ['sma50', col.t2, [5, 3]],
+      ['sma150', '#22d3ee', [2, 3]],
       ['sma200', '#a78bfa', []],
     ];
     if (L?.bmsb) {

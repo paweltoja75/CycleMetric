@@ -1,13 +1,25 @@
 /**
- * Notowania ETF-ów spoza FRED (sugestie #183, #188, #196, #193): SOXX (półprzewodniki) i VNQ (REIT, nieruchomości).
+ * Notowania spoza FRED (sugestie #183, #188, #196, #193): SOXX (półprzewodniki), VNQ (REIT, nieruchomości),
+ * od 21.12.2026 też indeks dolara DXY, MSTR, SPY i GLD.
  * Źródło: publiczny wykres Yahoo Finance (v8/chart), bez klucza. Zapas: CSV ze Stooq.
  * Dzienne zamknięcia z 10 lat, cache 12 h, żeby nie pytać przy każdym otwarciu.
  */
 import { fetchWithTimeout } from './dataClient';
 import type { Point } from '../math/stats';
 
-export const EQUITIES = { SOXX: 'Półprzewodniki (SOXX)', VNQ: 'Nieruchomości REIT (VNQ)' } as const;
+export const EQUITIES = {
+  SOXX: 'Półprzewodniki (SOXX)', VNQ: 'Nieruchomości REIT (VNQ)',
+  // sugestie 21.12.2026: indeks dolara DXY (#240, #241, #236), zmienność MSTR/SPY/GLD (#223)
+  DXY: 'Indeks dolara (DXY)', MSTR: 'Strategy (MSTR)', SPY: 'S&P 500 (SPY)', GLD: 'Złoto (GLD)',
+} as const;
 export type EquityId = keyof typeof EQUITIES;
+
+/** Symbol w Yahoo i w Stooq oraz zakres historii (DXY od 1971 r. do cyklu prezydenckiego). */
+const SYM: Partial<Record<EquityId, { y: string; s: string; range: string }>> = {
+  DXY: { y: 'DX-Y.NYB', s: 'dx.f', range: 'max' },
+};
+const yahooSym = (id: EquityId): string => SYM[id]?.y ?? id;
+const stooqSym = (id: EquityId): string => SYM[id]?.s ?? id.toLowerCase() + '.us';
 
 const KEY = 'cm_eq_';
 const TTL = 12 * 3600_000;
@@ -33,6 +45,13 @@ export function parseStooq(text: string): Point[] {
   return out;
 }
 
+/** Długa historia: starsze niż 3 lata co 5. sesja (ok. tydzień), żeby cache był lekki. */
+export function thinOld(pts: Point[], keepMs = 3 * 365 * 86_400_000): Point[] {
+  if (!pts.length) return pts;
+  const cut = pts[pts.length - 1][0] - keepMs;
+  return pts.filter((p, i) => p[0] >= cut || i % 5 === 0);
+}
+
 export function cachedEquity(id: EquityId): Point[] {
   try { return (JSON.parse(localStorage.getItem(KEY + id) || 'null') as Cached | null)?.pts ?? []; } catch { return []; }
 }
@@ -47,11 +66,12 @@ export function loadEquity(id: EquityId): Promise<Point[]> {
   const p = (async () => {
     let pts: Point[] = [];
     try {
-      pts = parseYahoo(await (await fetchWithTimeout(`https://query1.finance.yahoo.com/v8/finance/chart/${id}?range=10y&interval=1d`, 12000)).json());
+      pts = parseYahoo(await (await fetchWithTimeout(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym(id))}?range=${SYM[id]?.range ?? '10y'}&interval=1d`, 12000)).json());
     } catch { /* zapas niżej */ }
     if (pts.length < 100) {
-      try { pts = parseStooq(await (await fetchWithTimeout(`https://stooq.com/q/d/l/?s=${id.toLowerCase()}.us&i=d`, 12000)).text()); } catch { /* oba źródła milczą */ }
+      try { pts = parseStooq(await (await fetchWithTimeout(`https://stooq.com/q/d/l/?s=${stooqSym(id)}&i=d`, 12000)).text()); } catch { /* oba źródła milczą */ }
     }
+    if (SYM[id]?.range === 'max') pts = thinOld(pts);
     if (pts.length >= 100) {
       try { localStorage.setItem(KEY + id, JSON.stringify({ at: Date.now(), pts })); } catch { /* brak miejsca */ }
       return pts;

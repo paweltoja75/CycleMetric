@@ -150,3 +150,26 @@ export function lateCycle(get: (id: string) => Point[] | undefined): LateCycle {
   const label = trap ? 'pułapka Fed: inflacja i słabnąca praca naraz' : score >= 0.6 ? 'wysoka' : score >= 0.35 ? 'rośnie' : 'niska';
   return { score, parts, label, trap };
 }
+
+export interface Disinflation { label: string; text: string; tone: 'ok' | 'wa' | 'er' | ''; cpiNow: number; cpiCh: number; unCh: number | null }
+
+/**
+ * Reżim dezinflacji (sugestia #230, odcinek „Corporate Defaults Just EXPLODED”): spadająca inflacja bywa dobra
+ * (podażowa: tanieje energia i towary, praca trzyma się) albo zła (popytowa: gospodarka słabnie, rośnie bezrobocie).
+ * 6-mies. zmiana CPI r/r i bezrobocia (albo zasiłków, gdy brak bezrobocia).
+ */
+export function disinflationRegime(get: (id: string) => Point[] | undefined): Disinflation | null {
+  const cpi = yoySeries(get('CPIAUCSL') ?? []);
+  if (cpi.length < 8) return null;
+  const cpiNow = cpi[cpi.length - 1][1], cpiCh = cpiNow - cpi[cpi.length - 7][1];
+  const un = get('UNRATE') ?? [];
+  const unCh = un.length > 7 ? un[un.length - 1][1] - un[un.length - 7][1] : null;
+  const cr = claimsRise(get('ICSA') ?? []);
+  const claims = cr.length ? cr[cr.length - 1][1] : null;
+  const weakJobs = (unCh != null && unCh >= 0.3) || (claims != null && claims >= 20);
+  const base = { cpiNow, cpiCh, unCh };
+  if (cpiCh <= -0.3 && weakJobs) return { ...base, label: 'Dezinflacja popytowa (zła)', tone: 'er', text: 'Inflacja spada, bo słabnie popyt: rośnie bezrobocie albo zasiłki. Taki spadek zwykle poprzedzał recesję i ucieczkę od ryzyka, zanim Fed zdążył pomóc.' };
+  if (cpiCh <= -0.3) return { ...base, label: 'Dezinflacja podażowa (dobra)', tone: 'ok', text: 'Inflacja spada przy stabilnym rynku pracy: tanieje podaż (energia, towary). Daje Fedowi miejsce na obniżki bez recesji, co zwykle sprzyjało akcjom i BTC.' };
+  if (cpiCh >= 0.3) return { ...base, label: weakJobs ? 'Stagflacja: inflacja rośnie, praca słabnie' : 'Inflacja przyspiesza', tone: weakJobs ? 'er' : 'wa', text: weakJobs ? 'Najgorsza mieszanka dla Fed: nie może ciąć, choć gospodarka słabnie (pułapka Fed).' : 'Inflacja rośnie: mniej miejsca na obniżki stóp, realne stopy i dolar mogą ciążyć ryzyku.' };
+  return { ...base, label: 'Inflacja bez wyraźnego kierunku', tone: '', text: 'CPI r/r w 6 mies. zmienił się o mniej niż 0,3 pp: brak reżimu, decydują inne dane.' };
+}

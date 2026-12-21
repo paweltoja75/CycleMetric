@@ -61,6 +61,12 @@ const NOTES: Note[] = [
     text: 'Saylor dzieli narzędzia według horyzontu: pieniądz na wydatki do ok. 4 miesięcy, kredyt i papiery z odsetkami na 4 miesiące do 4 lat, kapitał (BTC) na ponad 4 lata. W żadnym 4-letnim oknie BTC nie dał straty, a cena przez ok. 91% historii była wyżej nad 200-tygodniową średnią niż przy ostatnich odczytach. M2 rośnie ok. 6–7% rocznie, więc kapitał musi rosnąć szybciej, żeby nie tracić.',
     app: 'Kompas → Kalkulator → Horyzont, Cykle → Porównywarka → Zwrot 4-letni, Ryzyko → Historia i średnie (premia do 200W SMA).', nav: { page: 'analiza', feat: 'cycles' },
   },
+  // sugestie 21.12.2026: #235, #241.5 (Saylor × Cowen, rozmowa zamykająca), #232, #234
+  {
+    title: 'Model fortecy i cyfrowy kredyt', who: 'Michael Saylor × Benjamin Cowen · rozmowa zamykająca',
+    text: 'Saylor przyznał, że kiedyś Strategy była ustawiona jak pozycja 125% long: dużo BTC, dług i prawie zero gotówki, co w krypto zimie groziło kaskadą. Dziś zasady fortecy: poduszka gotówki na 3,5–4 lata dywidend i odsetek, zero długu z terminem zapadalności, zero pożyczek pod zastaw BTC i dźwigni marżowej. Cyfrowy kredyt (STRC) płaci ok. 12% przy zmienności ok. 8%, a firma potrzebuje tylko 2,4% rocznego wzrostu BTC w 4-letnim oknie, żeby pokryć dywidendy (próg zysku 10,5%, podłoga −16%). Jedyna kotwica techniczna to 200-tygodniowa średnia: przy 3× tej średniej rynek robi się przegrzany. Wniosek dla nas: bufor gotówki, który pozwala nie sprzedawać BTC w dołku, jest ważniejszy niż idealne wejście.',
+    app: 'Ryzyko → Historia i średnie (mnożnik 200W SMA i linia 3×), Cykle → Porównywarka → Zwrot 4-letni (progi 2,4% i 10,5%), Ryzyko → DCA ważone ryzykiem (bufor gotówki: na ile miesięcy wystarczy).', nav: { page: 'analiza', feat: 'riskhist' },
+  },
   {
     title: 'Cykle, nie proste linie', who: 'Benjamin Cowen · keynote',
     text: 'M2 na rekordzie i akcje blisko szczytu, a BTC ok. 50% pod ATH. Związek płynności z ceną nie jest linią prostą.',
