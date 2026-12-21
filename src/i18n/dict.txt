@@ -2156,3 +2156,4 @@ Narzędzia pomiarowe|Measurers
 Sukces|Success
 Porażka|Failure
 W toku|In progress
+# z # włączonych ▾|# of # on ▾
