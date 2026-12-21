@@ -46,6 +46,15 @@ export interface Drawing {
   size?: number;
   /** polilinia zamknięta w wielokąt */
   closed?: boolean;
+  /** formacja słupków: zapisane świece źródła [o, h, l, c] */
+  src?: number[][];
+  /** formacja słupków: tryb rysowania (hl, oc, lo, lh, ll, lc) */
+  mode?: string;
+  /** formacja słupków: lustrzane odbicie i odwrócenie */
+  mirror?: boolean;
+  flip?: boolean;
+  /** rysunek ukryty z menu ⋯ (pokazuje go Oko → Pokaż ukryte) */
+  off?: boolean;
 }
 
 export interface ChartMarker {
@@ -66,7 +75,7 @@ export interface ChartEvent {
   past?: boolean;
 }
 
-import { EMOJI_TOOLS, hitGeometry, paintTool, toolPoints, TEXT_TOOLS, type View } from './drawTools';
+import { EMOJI_TOOLS, captureSource, hitGeometry, paintTool, toolPoints, TEXT_TOOLS, type View } from './drawTools';
 import { type ActiveIndicator, type IndOut, indicatorDef, runIndicator, visGroup, volumeProfile } from '../../math/indicators';
 
 export interface LayerFlags {
@@ -442,6 +451,46 @@ export class ChartEngine {
     this.draw();
   }
 
+  /** Klonuje zaznaczony rysunek (przesunięty o kilka świec w prawo) i zaznacza kopię. */
+  cloneSelected(): void {
+    const d = this.getSelected();
+    if (!d) return;
+    this.snapshot();
+    const shift = Math.max(3, Math.round((this.to - this.from) * 0.05));
+    const copy: Drawing = { ...JSON.parse(JSON.stringify(d)), id: Math.random().toString(36).slice(2, 10), locked: false };
+    copy.pts = d.pts.map((p) => ({ t: this.timeOf(this.indexOf(p.t) + shift), p: p.p }));
+    this.all.push(copy);
+    saveDrawings(this.all);
+    this.select(copy.id);
+    this.draw();
+  }
+
+  /** Kolejność wyświetlania: 'front' na pierwszy plan, 'back' na spód, 'up'/'down' o jeden poziom. */
+  reorderSelected(dir: 'front' | 'back' | 'up' | 'down'): void {
+    const d = this.getSelected();
+    if (!d) return;
+    this.snapshot();
+    const i = this.all.indexOf(d);
+    this.all.splice(i, 1);
+    const j = dir === 'front' ? this.all.length : dir === 'back' ? 0 : dir === 'up' ? Math.min(this.all.length, i + 1) : Math.max(0, i - 1);
+    this.all.splice(j, 0, d);
+    saveDrawings(this.all);
+    this.draw();
+  }
+
+  /** Ile rysunków tego wykresu ukryto z menu ⋯, i pokazanie ich z powrotem. */
+  hiddenCount(): number {
+    const pair = this.opts.pair ?? 'BTC/USD';
+    return this.all.filter((d) => d.off && (d.pair ?? 'BTC/USD') === pair).length;
+  }
+
+  showHiddenDrawings(): void {
+    const pair = this.opts.pair ?? 'BTC/USD';
+    for (const d of this.all) if (d.off && (d.pair ?? 'BTC/USD') === pair) d.off = false;
+    saveDrawings(this.all);
+    this.draw();
+  }
+
   /** Oddala do widoku sprzed ostatniego powiększenia. */
   zoomOut(): boolean {
     const z = this.zoomStack.pop();
@@ -748,7 +797,7 @@ export class ChartEngine {
 
   private visibleDrawings(): Drawing[] {
     const pair = this.opts.pair ?? 'BTC/USD';
-    return this.all.filter((d) => (d.pair ?? 'BTC/USD') === pair && (d.tf === this.opts.timeframe || d.pinned) && !this.hiddenTypes.has(d.type));
+    return this.all.filter((d) => (d.pair ?? 'BTC/USD') === pair && (d.tf === this.opts.timeframe || d.pinned) && !this.hiddenTypes.has(d.type) && !d.off);
   }
 
   private snapshot(): void {
@@ -1000,10 +1049,15 @@ export class ChartEngine {
       // stop symetrycznie do celu (R:R 1:1), można przesunąć uchwytem
       d.pts.push({ t: d.pts[0].t, p: d.pts[0].p - (d.pts[1].p - d.pts[0].p) });
     }
-    if (d && d.type === 'barpattern' && d.pts.length === 2 && this.bars.length) {
-      // kopia formacji zaczyna się za ostatnią świecą; trzeci uchwyt ją przesuwa
-      const n = this.bars.length;
-      d.pts.push({ t: this.timeOf(n), p: this.bars[n - 1].c });
+    if (d && d.type === 'barpattern' && d.pts.length >= 2 && this.bars.length) {
+      // zapamiętujemy świece z zaznaczonego zakresu; kopia leży najpierw dokładnie na nich
+      const i0 = Math.max(0, Math.round(Math.min(this.indexOf(d.pts[0].t), this.indexOf(d.pts[1].t))));
+      const i1 = Math.min(this.bars.length - 1, Math.round(Math.max(this.indexOf(d.pts[0].t), this.indexOf(d.pts[1].t))));
+      if (i1 - i0 >= 1) {
+        d.src = captureSource(this.bars, i0, i1);
+        d.mode = d.mode ?? 'hl';
+        d.pts = [{ t: this.bars[i0].t, p: this.bars[i0].o }, { t: this.bars[i1].t, p: this.bars[i1].c }];
+      } else this.all = this.all.filter((k) => k.id !== d.id);
     }
     saveDrawings(this.all);
     this.select(id);

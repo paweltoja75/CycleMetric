@@ -20,6 +20,17 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.39.13',
+    changes: ['new'],
+    date: '21.12.2026',
+    title: 'Chart Lab: Formacja słupków jak w TradingView i menu rysunku',
+    items: [
+      'Formacja słupków działa jak w TradingView. Przeciągasz linię od początku do końca zakresu, a po puszczeniu na świecach pojawia się ich dokładna kopia w jednym kolorze. Kopię przeciągasz w dowolne miejsce, a kółka na końcach rozciągają ją w prawo i w lewo, w górę i w dół. Koniec poniżej początku odwraca ruch.',
+      'Ustawienia formacji: kolor, tryb (słupki HL, słupki OC albo linia z otwarcia, maksimum, minimum lub zamknięcia), lustrzane odbicie i odwrócenie.',
+      'Każdy rysunek ma pasek jak w TradingView: Kolor (paleta), Ustawienia, Zablokuj, Usuń i ⋯. W menu ⋯ jest kolejność wyświetlania (na pierwszy plan, wstecz, poziom wyżej i niżej), widoczność w interwałach, Klonuj i Ukryj. Ukryte rysunki wracają przez Oko ▾ → Pokaż ukryte rysunki.',
+    ],
+  },
+  {
     version: '1.38.13',
     changes: ['new'],
     date: '21.12.2026',

@@ -262,29 +262,107 @@ function paintProfile(v: View, c: CanvasRenderingContext2D, color: string, i0: n
   v.label(`POC ${v.fmt(pocP)}`, x1 - 4, py - 8, 'right', '#f59e0b', 10);
 }
 
-/** Domyślne miejsce kopii formacji słupków: zaraz za ostatnią świecą, od ostatniego zamknięcia. */
-function patternAnchor(v: View, d: Drawing): Anchor {
-  if (d.pts[2]) return d.pts[2];
-  const n = v.bars.length;
-  return n ? { t: v.timeOfI(n), p: v.bars[n - 1].c } : d.pts[0];
-}
+/** Tryby rysowania formacji słupków (jak w TradingView). */
+export const BAR_PATTERN_MODES: Array<[string, string]> = [
+  ['hl', 'Słupki HL'],
+  ['oc', 'Słupki OC'],
+  ['lo', 'Linia: otwarcie'],
+  ['lh', 'Linia: maksimum'],
+  ['ll', 'Linia: minimum'],
+  ['lc', 'Linia: zamknięcie'],
+];
 
-/** Formacja słupków: świece z zaznaczonego zakresu przeniesione procentowo w nowe miejsce. */
-export function barPatternCandles(v: View, d: Drawing): Candle[] {
-  if (d.pts.length < 2 || !v.bars.length) return [];
-  const [i0, i1] = barRange(v, d.pts[0].t, d.pts[1].t);
-  if (i1 <= i0) return [];
-  const base = v.bars[i0].o || v.bars[i0].c;
-  if (!base) return [];
-  const at = patternAnchor(v, d);
-  const j0 = v.idxOf(at.t);
-  const k = at.p / base;
-  const out: Candle[] = [];
-  for (let i = i0; i <= i1; i++) {
-    const b = v.bars[i];
-    out.push({ t: v.timeOfI(j0 + (i - i0)), o: b.o * k, h: b.h * k, l: b.l * k, c: b.c * k });
+/** Zapis świec źródła formacji słupków: [o, h, l, c] dla każdej świecy (najwyżej 3000). */
+export function captureSource(bars: Array<{ o: number; h: number; l: number; c: number }>, i0: number, i1: number): number[][] {
+  const out: number[][] = [];
+  const step = Math.max(1, Math.ceil((i1 - i0 + 1) / 3000));
+  for (let i = Math.max(0, i0); i <= Math.min(bars.length - 1, i1); i += step) {
+    const b = bars[i];
+    out.push([b.o, b.h, b.l, b.c]);
   }
   return out;
+}
+
+/** Źródło po lustrzanym odbiciu (odwrócona kolejność) i odwróceniu (do góry nogami). */
+export function patternSeries(src: number[][], mirror?: boolean, flip?: boolean): number[][] {
+  let s = src.map((r) => r.slice());
+  if (mirror) s = s.reverse().map(([o, h, l, c]) => [c, h, l, o]);
+  if (flip && s.length) {
+    let hi = -Infinity;
+    let lo = Infinity;
+    for (const r of s) {
+      hi = Math.max(hi, r[1]);
+      lo = Math.min(lo, r[2]);
+    }
+    const m = hi + lo;
+    s = s.map(([o, h, l, c]) => [m - o, m - l, m - h, m - c]);
+  }
+  return s;
+}
+
+/**
+ * Formacja słupków: kopia świec źródła rozpięta między uchwytami.
+ * Pierwszy uchwyt to otwarcie pierwszej świecy, drugi zamknięcie ostatniej; przesuwanie uchwytów
+ * rozciąga kopię w poziomie i w pionie, a drugi uchwyt poniżej pierwszego odwraca ruch.
+ */
+export function barPatternCandles(v: View, d: Drawing): Candle[] {
+  if (d.pts.length < 2) return [];
+  let src = d.src;
+  if (!src || src.length < 2) {
+    if (!v.bars.length) return [];
+    const [i0, i1] = barRange(v, d.pts[0].t, d.pts[1].t);
+    if (i1 <= i0) return [];
+    src = captureSource(v.bars, i0, i1);
+  }
+  const s = patternSeries(src, d.mirror, d.flip);
+  const n = s.length;
+  const r0 = s[0][0];
+  const rN = s[n - 1][3];
+  let hi = -Infinity;
+  let lo = Infinity;
+  for (const r of s) {
+    hi = Math.max(hi, r[1]);
+    lo = Math.min(lo, r[2]);
+  }
+  const P0 = d.pts[0];
+  const P1 = d.pts[1];
+  // skala ceny: z otwarcia pierwszej do zamknięcia ostatniej; gdy są prawie równe, zakres świec
+  const flat = Math.abs(rN - r0) < (hi - lo) * 0.02 || rN === r0;
+  const k = flat ? 1 : (P1.p - P0.p) / (rN - r0);
+  const map = (x: number): number => P0.p + (x - r0) * k;
+  const j0 = v.idxOf(P0.t);
+  const j1 = v.idxOf(P1.t);
+  const out: Candle[] = [];
+  for (let q = 0; q < n; q++) {
+    const [o, h, l, c] = s[q].map(map);
+    out.push({ t: v.timeOfI(j0 + ((j1 - j0) * q) / (n - 1)), o, c, h: Math.max(h, l, o, c), l: Math.min(h, l, o, c) });
+  }
+  return out;
+}
+
+/** Rysuje kopię formacji jednym kolorem: słupki HL/OC albo linia z wybranej ceny. */
+function paintPattern(v: View, c: CanvasRenderingContext2D, cs: Candle[], mode: string, color: string): void {
+  if (!cs.length) return;
+  const xs = cs.map((k) => v.xOfT(k.t));
+  const w = cs.length > 1 ? Math.abs(xs[xs.length - 1] - xs[0]) / (cs.length - 1) : 4;
+  c.strokeStyle = color;
+  c.fillStyle = color;
+  if (mode === 'hl' || mode === 'oc') {
+    const bw = Math.max(1, Math.min(12, w * 0.8));
+    cs.forEach((k, i) => {
+      const x = xs[i];
+      if (x < -bw || x > v.plotW + bw) return;
+      const top = v.yOf(mode === 'hl' ? k.h : Math.max(k.o, k.c));
+      const bot = v.yOf(mode === 'hl' ? k.l : Math.min(k.o, k.c));
+      c.fillRect(x - bw / 2, Math.min(top, bot), bw, Math.max(1.5, Math.abs(bot - top)));
+    });
+    return;
+  }
+  const key = mode === 'lo' ? 'o' : mode === 'lh' ? 'h' : mode === 'll' ? 'l' : 'c';
+  c.lineWidth = 2;
+  c.beginPath();
+  cs.forEach((k, i) => (i ? c.lineTo(xs[i], v.yOf(k[key])) : c.moveTo(xs[i], v.yOf(k[key]))));
+  c.stroke();
 }
 
 /** Stała pseudolosowość z id rysunku, żeby świece ghost feed nie skakały przy każdym odświeżeniu. */
@@ -489,7 +567,7 @@ export function geometry(v: View, d: Drawing): { segs: Seg[]; boxes: Array<[numb
     case 'barpattern':
     case 'ghostfeed': {
       const cs = d.type === 'barpattern' ? barPatternCandles(v, d) : ghostCandles(v, d);
-      if (d.type === 'barpattern') boxes.push([Math.min(a.x, b.x), Math.min(a.y, b.y), Math.max(a.x, b.x), Math.max(a.y, b.y)]);
+      if (d.type === 'barpattern') segs.push([a.x, a.y, b.x, b.y]);
       else poly();
       if (cs.length) {
         const xs = cs.map((k) => v.xOfT(k.t));
@@ -1431,25 +1509,26 @@ export function paintTool(v: View, d: Drawing, color: string, sel: boolean): boo
       return true;
     }
     case 'barpattern': {
-      const x0 = Math.min(a.x, b.x);
-      const x1 = Math.max(a.x, b.x);
-      c.fillStyle = alpha(color, 0.08);
-      c.fillRect(x0, 0, x1 - x0, H);
-      c.strokeStyle = alpha(color, 0.5);
-      c.lineWidth = 1;
-      c.setLineDash([3, 3]);
-      line(c, [x0, 0, x0, H]);
-      line(c, [x1, 0, x1, H]);
-      c.setLineDash([]);
-      const cs = barPatternCandles(v, d);
-      paintCandles(v, c, cs, 0.45);
-      if (cs.length) {
-        const at = v.pt(patternAnchor(v, d));
-        c.fillStyle = color;
+      if (!d.src) {
+        // w trakcie rysowania: cienka linia od początku do końca zakresu i pionowe granice
+        c.strokeStyle = alpha('#ffffff', 0.6);
+        c.lineWidth = 1;
+        line(c, [a.x, a.y, b.x, b.y]);
+        c.setLineDash([3, 3]);
+        line(c, [a.x, 0, a.x, H]);
+        line(c, [b.x, 0, b.x, H]);
+        c.setLineDash([]);
+        return true;
+      }
+      paintPattern(v, c, barPatternCandles(v, d), d.mode ?? 'hl', color);
+      for (const q of [a, b]) {
+        c.fillStyle = '#0b1220';
+        c.strokeStyle = color;
+        c.lineWidth = 1.5;
         c.beginPath();
-        c.arc(at.x, at.y, 4, 0, Math.PI * 2);
+        c.arc(q.x, q.y, 4, 0, Math.PI * 2);
         c.fill();
-        v.pill(`Kopia ${cs.length} św. · ${pct(cs[0].o, cs[cs.length - 1].c)}`, at.x, v.yOf(Math.max(...cs.map((k) => k.h))) - 12, alpha(color, 0.9), 'center');
+        c.stroke();
       }
       return true;
     }

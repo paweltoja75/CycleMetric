@@ -2208,3 +2208,21 @@ Wyjaśnij ten ruch ceny|Explain this price move
 Znajdź wydarzenia stojące za tym ruchem|Find events behind this move
 Przeanalizuj wskaźniki techniczne w tym obszarze|Analyze technicals in this area
 Zapytaj|Ask
+Słupki HL|HL bars
+Słupki OC|OC bars
+Linia: otwarcie|Line: open
+Linia: maksimum|Line: high
+Linia: minimum|Line: low
+Linia: zamknięcie|Line: close
+Lustrzane odbicie|Mirrored
+Odwrócone|Flipped
+Kolejność wyświetlania|Visual order
+Przenieś na pierwszy plan|Bring to front
+Wyślij wstecz|Send to back
+Przenieś poziom wyżej|Bring forward
+Przenieś poziom niżej|Send backward
+Widoczność w interwałach|Visibility on intervals
+Klonuj|Clone
+Ukryj|Hide
+Pokaż ukryte rysunki|Show hidden drawings
+Na wszystkich interwałach|On all intervals
