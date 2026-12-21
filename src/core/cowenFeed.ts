@@ -253,6 +253,47 @@ export function issueUrl(section: string, text: string, ep: Episode, place?: Pla
   return `${ISSUES_NEW}?labels=sugestia-cowen&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
 }
 
+/** GitHub odrzuca za długie adresy „nowego zgłoszenia”; trzymamy się bezpiecznie poniżej ~8 KB. */
+export const ISSUE_URL_MAX = 7500;
+export interface BulkItem { section: string; text: string; ep: Episode; place?: Place; key: string }
+export interface BulkPart { url: string; keys: string[] }
+
+const cut = (t: string, n: number) => (t.length > n ? t.slice(0, n - 1) + '…' : t);
+/** Treść zgłoszenia zbiorczego: każda sugestia rozpisana osobno (sekcja, miejsce, forma, źródło), notatki źródeł raz na dole. */
+function bulkUrl(items: BulkItem[], noteMax: number): string {
+  const srcs: Episode[] = [];
+  for (const it of items) if (!srcs.includes(it.ep)) srcs.push(it.ep);
+  const secs = [...new Set(items.map((i) => i.section))];
+  const title = cut(`[Sugestia Cowen] Pakiet ${items.length} sugestii: ${secs.join(', ')}`, 120);
+  const one = (it: BulkItem, i: number) => [`### ${i + 1}. ${it.section}`, `**Sugestia:** ${it.text}`,
+    it.place?.gdzie ? `**Gdzie w aplikacji:** ${it.place.gdzie}` : '', it.place?.laczy_z ? `**Łączy się z:** ${it.place.laczy_z}` : '', it.place?.forma ? `**Forma:** ${it.place.forma}` : '',
+    `**Źródło:** [${srcs.indexOf(it.ep) + 1}] ${it.ep.title} (${it.ep.date})`].filter(Boolean).join('\n');
+  const src = (e: Episode, i: number) => [`**[${i + 1}] ${e.kind ? `Artykuł (${e.ch ?? ''})` : 'Odcinek'}:** [${e.title}](${e.url}) (${e.date})`,
+    e.note && noteMax ? `${e.kind ? 'Notatka' : 'Notatka i transkrypcja'}: ${e.note}` : '', e.teza && noteMax ? `Teza: ${cut(e.teza, noteMax)}` : ''].filter(Boolean).join('\n');
+  const body = [`Zgłoszenie zbiorcze: ${items.length} sugestii zaakceptowanych naraz. Każdą wdrażaj osobno, jak pojedyncze zgłoszenie.`,
+    '_Przy wdrożeniu sprawdź, czy wskazane miejsca są trafne. Jeśli coś lepiej pasuje gdzie indziej (obok podobnych danych), przenieś i scal._', '',
+    items.map(one).join('\n\n'), '', '## Źródła', srcs.map(src).join('\n\n'), '',
+    '_Zaakceptowane w aplikacji CycleMetric (Wiadomości → Sugestie → Akceptuj wszystkie)._'].join('\n');
+  return `${ISSUES_NEW}?labels=sugestia-cowen&title=${encodeURIComponent(title)}&body=${encodeURIComponent(body)}`;
+}
+
+/**
+ * „Akceptuj wszystkie”: jak najmniej zgłoszeń, każde z kompletem rozpisanych sugestii.
+ * Gdy wszystko nie mieści się w jednym adresie, dzielimy na kolejne pakiety (bez obcinania sugestii).
+ * Pojedyncza sugestia z bardzo długą tezą dostaje skróconą tezę (link do źródła zostaje).
+ */
+export function bulkIssues(items: BulkItem[], max = ISSUE_URL_MAX): BulkPart[] {
+  const parts: BulkPart[] = [];
+  const fit = (g: BulkItem[]) => [400, 150, 0].map((n) => bulkUrl(g, n)).find((u) => u.length <= max);
+  let cur: BulkItem[] = [];
+  for (const it of items) {
+    if (cur.length && !fit([...cur, it])) { parts.push({ url: fit(cur)!, keys: cur.map((c) => c.key) }); cur = []; }
+    cur.push(it);
+  }
+  if (cur.length) parts.push({ url: fit(cur) ?? bulkUrl(cur, 0).slice(0, max).replace(/%[0-9A-F]?$/i, ''), keys: cur.map((c) => c.key) });
+  return parts;
+}
+
 /** Zgłoszenie, które workflow „Lista kanałów automatu” zamienia na zmianę w docs/cowen/kanaly.json. */
 export function autoChannelIssue(op: '+' | '-', id: string, name: string): string {
   const title = `[kanał${op}] ${id} ${name}`.slice(0, 120);

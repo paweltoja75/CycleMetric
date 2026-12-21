@@ -1316,6 +1316,10 @@ Szukam kanału…|Looking for the channel…
 Ten kanał już jest na liście.|This channel is already on the list.
 Oś czasu (co widać i co mówi)|Timeline (what is shown and said)
 Akceptuj zapisuje sugestię na Twojej liście. Nic nie zmienia się w aplikacji samo.|Accept saves the idea to your list. Nothing in the app changes by itself.
+Akceptuj wszystkie (#)|Accept all (#)
+Akceptuj pakiet #z #(#)|Accept batch # of # (#)
+Wszystkie naraz nie mieszczą się w jednym zgłoszeniu, więc są pakiety. Kliknij każdy po kolei i za każdym razem „Create”.|They don't all fit in one issue, so they come in batches. Tap each one in turn and "Create" every time.
+Jedno zgłoszenie z całą listą: każda sugestia rozpisana osobno, ze źródłem i miejscem w aplikacji. Na GitHubie kliknij „Create”.|One issue with the whole list: each idea written out separately, with its source and place in the app. Tap "Create" on GitHub.
 Akceptuj otwiera zgłoszenie na GitHubie CycleMetric. Tylko dla autora aplikacji.|Accept opens an issue on the CycleMetric GitHub. Only for the app's author.
 Załóż go na aistudio.google.com/apikey. Zostaje tylko na tym telefonie. Bez klucza zobaczysz nowe odcinki, ale bez analizy.|Create it at aistudio.google.com/apikey. It stays on this phone only. Without a key you see new episodes, but no analysis.
 Wybierz twórców z YouTube, których chcesz obserwować. Benjamin Cowen ma gotowe notatki z automatu. Dla innych kanałów analizę robi ten telefon Twoim darmowym kluczem Gemini.|Choose YouTube creators to follow. Benjamin Cowen has ready notes from the automation. For other channels this phone does the analysis with your free Gemini key.

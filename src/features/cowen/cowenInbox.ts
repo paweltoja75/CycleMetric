@@ -2,7 +2,7 @@
  * Ikonka wiadomości na górnym pasku: nowe odcinki Benjamina Cowena z miniaturką (link do YouTube),
  * rozwijanym podsumowaniem, analizą i sugestiami usprawnień aplikacji.
  */
-import { cachedCowen, decide, decisions, issueUrl, loadCowen, markSeen, suggKey, suggestionsBySection, unseenCount, type Episode, type Sugg } from '../../core/cowenFeed';
+import { bulkIssues, cachedCowen, decide, decisions, issueUrl, loadCowen, markSeen, suggKey, suggestionsBySection, unseenCount, type Episode, type Sugg } from '../../core/cowenFeed';
 import { esc } from '../ui';
 import { COWEN_ID, MAX_CREATORS, MAX_PER_DAY, analyzingNow, isAnalyzing, onRunChange, onRunStatus, retryInfo, runStatus, learnedCap, phoneBudget, creatorMode, creators, geminiKey, unlockAuthor, resolveChannel, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
 import { analyzeNow, analyzePending, interruptedRun, retryOverloaded, AUTO_EDIT_URL, autoChannelIssue, isAuto } from '../../core/cowenFeed';
@@ -148,9 +148,20 @@ function suggestionsHtml(eps: Episode[]): string {
     const cnt = sgF === 'ok' ? `<span class="sm">(${ok.length})</span>` : `<span class="sm">(${todo.length} do decyzji)</span>`;
     return `<details open><summary>${esc(k)} ${cnt}</summary><ul class="cw-ul">${todo.map((s) => item(k, s)).join('')}${ok.map((s) => item(k, s)).join('')}</ul></details>`;
   }).join('');
+  const pend = sgF === 'ok' ? [] : g.flatMap(([sec, v]) => v.filter((s) => !dec[suggKey(s.ep.id, s.text)]).map((s) => ({ section: sec, text: s.text, ep: s.ep, place: s.place, key: suggKey(s.ep.id, s.text) })));
+  let bulk = '';
+  if (pend.length > 1) {
+    const keys = (k: string[]) => esc(JSON.stringify(k));
+    if (!gh) bulk = `<div class="cw-act"><button class="cw-b ok" data-all="${keys(pend.map((p) => p.key))}">Akceptuj wszystkie (${pend.length})</button></div>`;
+    else {
+      const parts = bulkIssues(pend);
+      bulk = `<div class="cw-act">${parts.map((p, i) => `<a class="cw-b ok" data-all="${keys(p.keys)}" href="${esc(p.url)}" target="_blank" rel="noopener">${parts.length > 1 ? `Akceptuj pakiet ${i + 1} z ${parts.length} (${p.keys.length})` : `Akceptuj wszystkie (${pend.length})`}</a>`).join('')}</div>` +
+        `<p class="sm">${parts.length > 1 ? 'Wszystkie naraz nie mieszczą się w jednym zgłoszeniu, więc są pakiety. Kliknij każdy po kolei i za każdym razem „Create”.' : 'Jedno zgłoszenie z całą listą: każda sugestia rozpisana osobno, ze źródłem i miejscem w aplikacji. Na GitHubie kliknij „Create”.'}</p>`;
+    }
+  }
   const rej = sgF === 'ok' ? [] : g.flatMap(([k, v]) => v.filter((s) => dec[suggKey(s.ep.id, s.text)] === 'no').map((s) => item(k, s)));
   const none = !open && !rej.length ? `<p class="sm">${sgF === 'ok' ? 'Nie ma jeszcze zaakceptowanych sugestii.' : 'Wszystkie sugestie są zaakceptowane.'}</p>` : '';
-  return row + `<p class="sm">${gh ? 'Akceptuj otwiera gotowe zgłoszenie na GitHubie (kliknij tam „Create”). Nic nie zmienia się w aplikacji samo.' : 'Akceptuj zapisuje sugestię na Twojej liście. Nic nie zmienia się w aplikacji samo.'}</p>` + open + none +
+  return row + `<p class="sm">${gh ? 'Akceptuj otwiera gotowe zgłoszenie na GitHubie (kliknij tam „Create”). Nic nie zmienia się w aplikacji samo.' : 'Akceptuj zapisuje sugestię na Twojej liście. Nic nie zmienia się w aplikacji samo.'}</p>` + bulk + open + none +
     (rej.length ? `<details><summary>Odrzucone <span class="sm">(${rej.length})</span></summary><ul class="cw-ul">${rej.join('')}</ul></details>` : '');
 }
 
@@ -242,6 +253,10 @@ function open(): void {
     if (tab === 'art' && !cachedSources().length && !srcTried) (srcTried = true, loadSources()).then(() => { if (live() && curTab === 'art') show(eps, 'art'); }).catch(() => { /* offline */ });
     document.querySelectorAll<HTMLElement>('#cwBody [data-ef]').forEach((b) => (b.onclick = () => { epF = b.dataset.ef as EpF; saveF(EPF, epF); show(eps, 'odc'); }));
     document.querySelectorAll<HTMLElement>('#cwBody [data-sf]').forEach((b) => (b.onclick = () => { sgF = b.dataset.sf as SgF; saveF(SGF, sgF); show(eps, 'sug'); }));
+    document.querySelectorAll<HTMLElement>('#cwBody [data-all]').forEach((b) => b.addEventListener('click', () => {
+      (JSON.parse(b.dataset.all!) as string[]).forEach((k) => decide(k, 'ok'));
+      setTimeout(() => show(eps, 'sug'), 50);
+    }));
     document.querySelectorAll<HTMLElement>('#cwBody [data-dec]').forEach((b) => b.addEventListener('click', () => {
       decide(b.dataset.k!, (b.dataset.dec || null) as 'ok' | 'no' | null);
       setTimeout(() => show(eps, 'sug'), 50); // link „Akceptuj” zdąży otworzyć GitHuba
