@@ -3,6 +3,8 @@ import { changeOver, type Point } from '../../math/stats';
 import { MultiChart, compactNum, type LineSeries } from '../../ui/chart/multiChart';
 import { dateUtc, esc, freshChip, fx, sgn, usd } from '../ui';
 import { capitulationIndex, closesVsLevel } from '../../math/cycleMetrics';
+import { weeklySums } from '../../math/signals2112';
+import { cachedTreasury, loadTreasury, treasuryHistory } from '../../core/treasuryData';
 
 const DAY = 86_400_000;
 const S = (id: string): Point[] => getData().onchain?.series[id] ?? [];
@@ -60,19 +62,50 @@ export function mountOnchain(el: HTMLElement): void {
   const unsub = subscribe(() => { if (!el.isConnected) return unsub(); draw(); chart.setSeries(lines()); });
 }
 
+/** Ostatnie 4 tygodnie przepływów (sugestia #243.3: dokładne kwoty tydzień po tygodniu). */
+function weeksHtml(f: Point[]): string {
+  const w = weeklySums(f).slice(-4);
+  if (w.length < 2) return '';
+  return `<div class="row sm" style="min-height:36px;border-top:1px solid var(--d);flex-wrap:wrap;gap:4px 10px"><span>Tygodnie:</span>${w.map(([t, v]) => `<span>${dateUtc(t).slice(0, 5)} <b class="${v >= 0 ? 'up' : 'er'}">${sgn(v, 0, '')}</b></span>`).join('')}<span>BTC</span></div>`;
+}
+
+/** Skarbiec Strategy i spółek na tle ETF (sugestie #241.2, #242.5). */
+function treasuryHtml(etfTotal: number | null, price: number): string {
+  const t = cachedTreasury();
+  if (!t || t.strategy == null) return '';
+  const h = treasuryHistory();
+  const old = h.find(([x]) => t.at - x >= 25 * DAY && t.at - x <= 60 * DAY) ?? null;
+  const pace = old ? ` · od ${dateUtc(old[0])} ${sgn(t.strategy - old[1], 0, ' BTC')}` : '';
+  const share = etfTotal ? ` · ${fx((t.strategy / etfTotal) * 100, 0)}% tego, co mają wszystkie ETF` : '';
+  return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Skarbiec Strategy (MSTR)<br><span class="sm">${Math.round(t.strategy).toLocaleString('pl-PL')} BTC${price ? ` (ok. ${fx((t.strategy * price) / 1e9, 1)} mld USD)` : ''}${share}${pace}. Wszystkie spółki giełdowe: ${t.companies == null ? '—' : Math.round(t.companies).toLocaleString('pl-PL') + ' BTC'}. Firmy i ETF razem wchłaniają podaż z wydobycia; gdy kupują mniej, rynek traci największego kupca. Źródło: CoinGecko, ${dateUtc(t.at)}.</span></span><b>${fx((t.strategy / 21e6) * 100, 1)}%<br><span class="sm">podaży</span></b></div>`;
+}
+
+let etfWeekly = false;
+
 export function mountEtf(el: HTMLElement): void {
-  el.innerHTML = `<div data-etf-c></div><div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Przepływy ETF w czasie</h2><span class="chip">pinch-zoom</span></div><div data-etf-ch style="padding:0 4px"></div><div class="sm" data-etf-ro style="padding:4px 12px"></div></div>`;
+  el.innerHTML = `<div data-etf-c></div><div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Przepływy ETF w czasie</h2><span class="chip">pinch-zoom</span></div>
+  <div class="pills" style="padding:0 12px"><button data-etfw="0" class="${etfWeekly ? '' : 'on'}">Dziennie</button><button data-etfw="1" class="${etfWeekly ? 'on' : ''}">Tygodniowo</button></div>
+  <div data-etf-ch style="padding:0 4px"></div><div class="sm" data-etf-ro style="padding:4px 12px"></div></div>`;
   const c = el.querySelector<HTMLElement>('[data-etf-c]')!;
   const cum = (): Point[] => { let s = 0; return S('etf-flow-btc').map(([t, v]) => [t, (s += v)] as Point); };
+  void loadTreasury().then((t) => { if (t) draw(); });
   const lines = (): LineSeries[] => {
     const out: LineSeries[] = [];
-    if (S('etf-flow-btc').length) out.push({ name: 'Przepływ dzienny', color: '#38bdf8', axis: 'L', pts: S('etf-flow-btc'), width: 1, fmt: (v) => sgn(v, 0, ' BTC') });
+    // tygodniowe sumy (sugestie #225, #242.1): mniej szumu, widać, czy fundusze kupują czy oddają w trendzie
+    if (S('etf-flow-btc').length) out.push(etfWeekly
+      ? { name: 'Przepływ tygodniowy', color: '#38bdf8', axis: 'L', pts: weeklySums(S('etf-flow-btc')), width: 1.6, fmt: (v) => sgn(v, 0, ' BTC') }
+      : { name: 'Przepływ dzienny', color: '#38bdf8', axis: 'L', pts: S('etf-flow-btc'), width: 1, fmt: (v) => sgn(v, 0, ' BTC') });
     if (S('etf-btc-total').length) out.push({ name: 'BTC w ETF', color: '#f59e0b', axis: 'R', pts: S('etf-btc-total'), fmt: (v) => Math.round(v).toLocaleString('pl-PL') + ' BTC' });
     else if (S('etf-flow-btc').length) out.push({ name: 'Suma przepływów', color: '#f59e0b', axis: 'R', pts: cum(), fmt: (v) => Math.round(v).toLocaleString('pl-PL') + ' BTC' });
     return out;
   };
   const chart = new MultiChart(el.querySelector<HTMLElement>('[data-etf-ch]')!, lines(), { height: 220, xMode: 'time', hlinesL: [{ y: 0 }], readout: el.querySelector<HTMLElement>('[data-etf-ro]'), view: [Date.now() - 365 * DAY, Date.now() + 10 * DAY] });
-  const draw = () => {
+  el.querySelectorAll<HTMLElement>('[data-etfw]').forEach((b) => (b.onclick = () => {
+    etfWeekly = b.dataset.etfw === '1';
+    el.querySelectorAll('[data-etfw]').forEach((x) => x.classList.toggle('on', x === b));
+    chart.setSeries(lines(), true);
+  }));
+  function draw(): void {
     const f = S('etf-flow-btc'), tot = last(S('etf-btc-total'));
     const oc = getData().onchain;
     const price = getData().price ?? 0;
@@ -90,8 +123,9 @@ export function mountEtf(el: HTMLElement): void {
     ${f.length >= 5 ? (sum(5) >= 0
       ? `<p class="sm">5 sesji ETF = <b>${fx((sum(5) / issuance5) * 100, 0)}%</b> nowej podaży z wydobycia w tym czasie (ok. 450 BTC dziennie). Powyżej 100% fundusze wchłaniają więcej, niż kopacze wydobywają.</p>`
       : `<p class="sm">5 sesji: fundusze <b>oddały na rynek ${fx(-sum(5) / issuance5, 1)}×</b> tyle BTC, ile w tym czasie wydobyto (ok. 450 BTC dziennie). Do podaży z kopalni dochodzi więc podaż z ETF.</p>`) : ''}
+    ${weeksHtml(f)}${treasuryHtml(tot ? tot[1] : null, price)}
     <p class="sm">Źródło: BGeometrics (bitcoin-data.com). Dane z dnia poprzedniego, sesje giełdowe USA.</p></div>`;
-  };
+  }
   draw();
   const unsub = subscribe(() => { if (!el.isConnected) return unsub(); draw(); chart.setSeries(lines()); });
 }

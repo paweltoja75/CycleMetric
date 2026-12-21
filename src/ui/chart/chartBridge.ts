@@ -1186,6 +1186,7 @@ ${atEnd(rep) ? '<div class="sm" style="margin-top:4px">Koniec historii: to już 
       ['sma20', 'SMA 20 (niebieska)'],
       ['ema21', 'EMA 21 (pomarańczowa)'],
       ['sma50', 'SMA 50 (szara, kreskowana)'],
+      ['sma150', 'SMA 150 (turkusowa, kropkowana): reżim Nasdaq i BTC'],
       ['sma200', 'SMA 200 (fioletowa)'],
     ];
     openPanel(

@@ -257,6 +257,8 @@ export interface WatchInput {
   cbbiHot?: string | null;
   /** krzyż śmierci SMA50/200: czy trwa, od ilu dni, i ile dni po krzyżu przychodziło dno w bessach (#182, #191) */
   cross?: { death: boolean; since: number | null; bearLags: number[] } | null;
+  /** premia ceny nad 200W SMA w % (sugestie #215, #222, #232: strefa okazji poniżej 5%, euforii od 3×) */
+  prem200?: number | null;
 }
 
 /**
@@ -315,6 +317,7 @@ export function bottomWatch(i: WatchInput): { items: CheckItem[]; confirm: Check
     { label: 'Mean Reversion Index w dolnym decylu (Q10)', ok: i.mri == null ? null : i.mri.last <= i.mri.q10, detail: i.mri == null ? 'brak danych' : `teraz ${n2(i.mri.last)} · próg Q10 ${n2(i.mri.q10)} · 9 kotwic ceny (Check): wyprzedanie trwało zwykle krótko` },
     { label: 'NUPL poniżej 0 (więcej monet na stracie)', ok: i.nupl == null ? null : i.nupl < 0, detail: `NUPL ${n2(i.nupl, 3)} · przybliżenie „podaż w stracie > w zysku”` },
     { label: 'CBBI poniżej 20 (indeks 9 wskaźników)', ok: i.cbbi == null ? null : i.cbbi < 20, detail: i.cbbi == null ? 'brak danych (colintalkscrypto.com)' : `CBBI ${Math.round(i.cbbi)}/100 · dna cykli: poniżej 15` },
+    { label: 'Cena najwyżej 5% nad 200W SMA (strefa okazji)', ok: i.prem200 == null ? null : i.prem200 < 5, detail: i.prem200 == null ? 'brak danych' : `premia ${f(i.prem200, 0)}% · Saylor: tak blisko średniej cena bywała rzadko, w dnach 2015, 2018–19, 2020 i 2022` },
     { label: 'Skrajny strach (F&G poniżej 25)', ok: i.fng == null ? null : i.fng < 25, detail: `F&G ${i.fng == null ? '—' : Math.round(i.fng)}` },
     { label: 'Apatia tłumu (ryzyko społeczne poniżej 0,10)', ok: i.social == null ? null : i.social < 0.1, detail: `teraz ${n2(i.social)} · Wikipedia i obrót, dna cykli wypadały przy niskiej uwadze` },
     { label: 'Była kapitulacja z dużym wolumenem (ostatnie 8 tyg.)', ok: i.capitAgo == null ? null : i.capitAgo <= 56, detail: i.capitAgo == null ? 'brak danych' : `ostatnia ${i.capitAgo} dni temu · potem zwykle 2–4 tyg. słabości, zanim przyjdzie dno` },
@@ -368,6 +371,7 @@ export function topWatch(i: WatchInput): { items: CheckItem[]; confirm: CheckIte
     { label: 'Mean Reversion Index w górnym decylu (Q90)', ok: i.mri == null ? null : i.mri.last >= i.mri.q90, detail: i.mri == null ? 'brak danych' : `teraz ${n2(i.mri.last)} · próg Q90 ${n2(i.mri.q90)}` },
     { label: 'NUPL powyżej 0,6 (wiara/euforia)', ok: i.nupl == null ? null : i.nupl > 0.6, detail: `NUPL ${n2(i.nupl, 3)}` },
     { label: 'CBBI powyżej 85 (indeks 9 wskaźników)', ok: i.cbbi == null ? null : i.cbbi > 85, detail: i.cbbi == null ? 'brak danych (colintalkscrypto.com)' : `CBBI ${Math.round(i.cbbi)}/100${i.cbbiHot ? ` · najwyżej: ${i.cbbiHot}` : ''} · szczyty cykli: 90–100` },
+    { label: 'Cena co najmniej 3× 200W SMA (strefa euforii)', ok: i.prem200 == null ? null : i.prem200 >= 200, detail: i.prem200 == null ? 'brak danych' : `teraz ${f(1 + i.prem200 / 100, 2)}× · szczyty mnożnika maleją z cyklu na cykl, 3× to opór wg Saylora` },
     { label: 'Skrajna chciwość (F&G powyżej 80)', ok: i.fng == null ? null : i.fng > 80, detail: `F&G ${i.fng == null ? '—' : Math.round(i.fng)}` },
     { label: 'Euforia uwagi tłumu (ryzyko społeczne powyżej 0,8)', ok: i.social == null ? null : i.social > 0.8, detail: `teraz ${n2(i.social)}` },
     {

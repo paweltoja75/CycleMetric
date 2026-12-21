@@ -2,11 +2,13 @@ import { buildFed, type FedKind } from './fedCycleView';
 import { getData, subscribe } from '../../core/store';
 import { DAY, anchorOf, cycleSeries, detectCycles, lastCompletedStats, type Anchor, type Cycle } from '../../math/cycleStats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
-import { dateUtc, fx, sgn } from '../ui';
+import { dateUtc, esc, fx, sgn } from '../ui';
 import { valueAtDay, yearAverage, yearSeries } from '../../math/yearCompare';
 import { valueAt, type Point } from '../../math/stats';
 import { arrSummary, rollingCagr } from '../../math/cycleMetrics';
 import { loadPair } from '../../core/pairData';
+import { cycleRoi, pathBand } from '../../math/signals2112';
+import { cachedEquity, loadEquity } from '../../core/equityData';
 
 type Mode = Anchor | 'year' | 'fed' | 'arr';
 let fedKind: FedKind = 'cut';
@@ -16,10 +18,16 @@ const YCOL = ['#64748b', '#f472b6', '#22d3ee', '#a3e635', '#fb923c', '#a78bfa', 
 const ycol = (y: number) => YCOL[(((y - 2011) % YCOL.length) + YCOL.length) % YCOL.length];
 
 /** Aktywo w trybie „Rok do roku” (sugestie #57, #61): BTC albo indeksy z FRED. */
-type YAsset = 'btc' | 'spx' | 'ndx';
+type YAsset = 'btc' | 'spx' | 'ndx' | 'dxy';
 let yAsset: YAsset = 'btc';
-const YASSETS: Array<[YAsset, string]> = [['btc', 'BTC'], ['spx', 'S&P 500'], ['ndx', 'Nasdaq']];
-const ySeries = () => (yAsset === 'btc' ? getData().closes : getData().macro?.[yAsset === 'spx' ? 'SP500' : 'NASDAQCOM']?.pts ?? []);
+// Dolar (sugestie #240.3, #236): cykl prezydencki DXY obok BTC i S&P 500. DXY z Yahoo od 1971 r., zapas: szeroki indeks z FRED.
+const YASSETS: Array<[YAsset, string]> = [['btc', 'BTC'], ['spx', 'S&P 500'], ['ndx', 'Nasdaq'], ['dxy', 'Dolar']];
+let dxyTried = false;
+const ySeries = (): Point[] => {
+  if (yAsset === 'btc') return getData().closes;
+  if (yAsset === 'dxy') { const d = cachedEquity('DXY'); return d.length ? d : getData().macro?.DTWEXBGS?.pts ?? []; }
+  return getData().macro?.[yAsset === 'spx' ? 'SP500' : 'NASDAQCOM']?.pts ?? [];
+};
 /** Rok w cyklu prezydenckim USA: 1 po wyborach, 2 midterm, 3 przedwyborczy, 4 wyborczy. */
 export const presYear = (y: number): number => ((((y - 2021) % 4) + 4) % 4) + 1;
 const PRESETS: Array<[number, string]> = [[2, 'Midterm'], [3, 'Przedwyborcze'], [4, 'Wyborcze'], [1, 'Po wyborach']];
@@ -98,7 +106,7 @@ function buildYears(): { lines: LineSeries[]; today: number; all: number[]; html
     })
     .join('');
   const html = `<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px" class="ctab"><thead><tr class="sm"><th align="left">Rok</th><th align="left">Cały rok</th><th align="left">Maks. / min.</th><th align="left">Do ${dayLabel(today)}*</th></tr></thead><tbody>${rows}</tbody></table>
-  <p class="sm">* zmiana od 1 stycznia do tego samego dnia roku co dziś. ${yAsset === 'btc' ? 'Rok 2011 zaczyna się w sierpniu (początek historii Bitstamp).' : yAsset === 'spx' ? 'S&amp;P 500 z FRED: darmowa licencja daje tylko ostatnie 10 lat.' : 'Nasdaq Composite z FRED od 1985 r.'}</p>
+  <p class="sm">* zmiana od 1 stycznia do tego samego dnia roku co dziś. ${yAsset === 'btc' ? 'Rok 2011 zaczyna się w sierpniu (początek historii Bitstamp).' : yAsset === 'dxy' ? (cachedEquity('DXY').length ? 'Indeks dolara DXY (Yahoo Finance) od 1971 r. Rok przedwyborczy: wybierz „Przedwyborcze”, żeby zobaczyć średnią ścieżkę dolara.' : 'Szeroki indeks dolara z FRED od 2006 r. (DXY z Yahoo jeszcze się pobiera).') : yAsset === 'spx' ? 'S&amp;P 500 z FRED: darmowa licencja daje tylko ostatnie 10 lat.' : 'Nasdaq Composite z FRED od 1985 r.'}</p>
   <p class="sm">Biała linia to średnia z zaznaczonych, zamkniętych lat (bez bieżącego roku, żeby było z czym go porównać). Liczymy ją na skali logarytmicznej, czyli rok +100% i rok −50% dają razem zero. Przerywany pas to średnia ± jedno odchylenie standardowe: w nim mieściła się mniej więcej co druga ścieżka. Potrzeba co najmniej dwóch zamkniętych lat.</p>`;
   return { lines, today, all, html };
 }
@@ -115,6 +123,16 @@ function build(): { cycles: Cycle[]; lines: LineSeries[]; today: number | null }
     const pts = cycleSeries(closes, c, a);
     if (pts.length > 5) lines.push({ name: 'Cykl ' + c.label, color: COLORS[i % COLORS.length], axis: 'R', pts, width: i === cycles.length - 1 ? 2.4 : 1.4, fmt: mult });
   });
+  // średnia zamkniętych cykli i pas ±1σ (sugestie #233, #219): czy bieżący cykl mieści się w normalnym rozrzucie
+  const mode = avgMode();
+  const band = mode === 'off' ? null : pathBand(cycles.filter((c) => c.complete).map((c) => cycleSeries(closes, c, a)));
+  if (band) {
+    if (mode === 'band') {
+      lines.push({ name: 'Pas +1σ', color: 'rgba(255,255,255,.55)', axis: 'R', pts: band.hi, width: 1, dash: [5, 4], fmt: mult });
+      lines.push({ name: 'Pas −1σ', color: 'rgba(255,255,255,.55)', axis: 'R', pts: band.lo, width: 1, dash: [5, 4], fmt: mult });
+    }
+    lines.push({ name: `Średnia ${band.n} cykli`, color: '#ffffff', axis: 'R', pts: band.mean, width: 2, fmt: mult });
+  }
   const cur = cycles[cycles.length - 1];
   const an = cur ? anchorOf(cur, a) : null;
   const today = an ? Math.round((Date.now() - an.t) / DAY) : null;
@@ -139,7 +157,22 @@ function tableHtml(cycles: Cycle[], today: number | null): string {
     })
     .join('');
   return `<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px" class="ctab"><thead><tr class="sm"><th align="left">Cykl</th><th align="left">Szczyt</th><th align="left">Szczyt → dno</th><th align="left">Dziś*</th></tr></thead><tbody>${rows}</tbody></table>
-  <p class="sm">* mnożnik ceny względem punktu startu w tym samym dniu cyklu (${today ?? '—'}). Średnio w zamkniętych cyklach: halving → szczyt ${Math.round(avg(st.halvingToTop)) || '—'} dni, szczyt → dno ${Math.round(avg(st.topToBottom)) || '—'} dni, spadek ${Number.isFinite(avg(st.drawdown)) ? sgn(avg(st.drawdown), 0, '%') : '—'}.</p>`;
+  <p class="sm">* mnożnik ceny względem punktu startu w tym samym dniu cyklu (${today ?? '—'}). Średnio w zamkniętych cyklach: halving → szczyt ${Math.round(avg(st.halvingToTop)) || '—'} dni, szczyt → dno ${Math.round(avg(st.topToBottom)) || '—'} dni, spadek ${Number.isFinite(avg(st.drawdown)) ? sgn(avg(st.drawdown), 0, '%') : '—'}.</p>${roiHtml(cycles)}`;
+}
+
+/** Szczyt → szczyt i dno → dno (sugestia #219): malejące zwroty liczone wprost, średnia z 3 ostatnich par. */
+function roiHtml(cycles: Cycle[]): string {
+  const r = cycleRoi(cycles);
+  if (!r.rows.length) return '';
+  const m = (v: number | null) => (v == null ? '—' : mult(v));
+  const avgTxt = (a: [number, number, number] | null) => (a ? `${mult(a[0])} <span class="sm">(±1σ ${mult(a[1])}–${mult(a[2])})</span>` : '—');
+  const cur = cycles[cycles.length - 1];
+  const lastPeak = [...r.rows].reverse().find((x) => x.peak != null);
+  return `<details class="rw" style="margin-top:6px"><summary><span>Zwrot szczyt → szczyt i dno → dno</span><b>${lastPeak ? m(lastPeak.peak) : '—'}</b></summary>
+  <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px" class="ctab"><thead><tr class="sm"><th align="left">Cykle</th><th align="left">Szczyt → szczyt</th><th align="left">Dno → dno</th></tr></thead><tbody>
+  ${r.rows.map((x) => `<tr><td>${esc(x.label)}</td><td>${m(x.peak)}${x.peakDays ? `<br><span class="sm">${x.peakDays} dni</span>` : ''}</td><td>${m(x.bottom)}${x.bottomDays ? `<br><span class="sm">${x.bottomDays} dni</span>` : ''}</td></tr>`).join('')}
+  <tr style="font-weight:700"><td>Średnia 3 ostatnich</td><td>${avgTxt(r.peakAvg3)}</td><td>${avgTxt(r.bottomAvg3)}</td></tr></tbody></table>
+  <p class="sm">Średnia geometryczna i pas ±1σ (w logarytmach). Każdy kolejny mnożnik jest niższy: to malejące zwroty, o których mówi Cowen. ${cur?.bottomBefore && r.bottomAvg3 ? `Dla ciekawości: dno ${new Date(cur.bottomBefore.t).getUTCFullYear()} (${Math.round(cur.bottomBefore.p).toLocaleString('pl-PL')} USD) × średnia dno → dno = ok. ${Math.round(cur.bottomBefore.p * r.bottomAvg3[0]).toLocaleString('pl-PL')} USD na następne dno, ale przy malejących zwrotach realny mnożnik bywał niższy niż średnia.` : ''} To opis historii, nie prognoza.</p></details>`;
 }
 
 /**
@@ -147,6 +180,8 @@ function tableHtml(cycles: Cycle[], today: number | null): string {
  * BTC na tle Nasdaq, S&P 500, złota i M2 oraz progu 2,4% rocznie (Saylor: stopa „bez ryzyka” po inflacji).
  */
 const HURDLE = 2.4;
+/** Próg zysku Strategy (Saylor, rozmowa z Cowenem): powyżej 10,5% rocznie zyskują i akcjonariusze, i posiadacze kredytu. */
+const HURDLE_HI = 10.5;
 let gold: Point[] = [];
 let goldTried = false;
 function buildArr(): { lines: LineSeries[]; html: string } {
@@ -164,7 +199,7 @@ function buildArr(): { lines: LineSeries[]; html: string } {
   const btc = rows.find((x) => x.n === 'BTC');
   const html = `<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px"><tr class="sm"><th style="text-align:left">Aktywo</th><th style="text-align:right">teraz</th><th style="text-align:right">najgorsze okno</th><th style="text-align:right">okien &gt; ${fx(HURDLE, 1)}%</th></tr>
     ${rows.map((x) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 2px"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${x.c};margin-right:6px"></i>${x.n}</td><td style="text-align:right">${pct(x.s.now)}</td><td style="text-align:right">${pct(x.s.min)}${x.s.minAt ? ` <span class="sm">${new Date(x.s.minAt).getUTCFullYear()}</span>` : ''}</td><td style="text-align:right">${x.s.shareAbove == null ? '—' : Math.round(x.s.shareAbove * 100) + '%'}</td></tr>`).join('')}</table>
-    <p class="sm">Każdy punkt to średnioroczny zwrot z kupna 4 lata wcześniej. ${btc?.s.min != null ? `Najgorsze 4-letnie okno BTC dało ${pct(btc.s.min)} rocznie: ${btc.s.min > 0 ? 'w historii nikt, kto trzymał 4 lata, nie stracił.' : 'było okno ze stratą.'} ` : ''}Linia ${fx(HURDLE, 1)}% to próg, który aktywo powinno bić (Saylor). Złoto z PAXG od 2019 r., S&P 500 z FRED od 2016 r., Nasdaq od 1985 r., M2 od 2010 r. Przeszłość nie gwarantuje przyszłości.</p>`;
+    <p class="sm">Każdy punkt to średnioroczny zwrot z kupna 4 lata wcześniej. ${btc?.s.min != null ? `Najgorsze 4-letnie okno BTC dało ${pct(btc.s.min)} rocznie: ${btc.s.min > 0 ? 'w historii nikt, kto trzymał 4 lata, nie stracił.' : 'było okno ze stratą.'} ` : ''}Linia ${fx(HURDLE, 1)}% to próg, który aktywo powinno bić (Saylor), niebieska ${fx(HURDLE_HI, 1)}% to próg zysku Strategy. Złoto z PAXG od 2019 r., S&P 500 z FRED od 2016 r., Nasdaq od 1985 r., M2 od 2010 r. Przeszłość nie gwarantuje przyszłości.</p>`;
   return { lines, html };
 }
 
@@ -187,7 +222,7 @@ export function mountCycles(el: HTMLElement): void {
       yBox.style.display = 'none';
       if (!goldTried) { goldTried = true; loadPair('XAU/USD', '1d').then((r) => { gold = r.rows.map((k) => [k[0], k[4]] as Point); if (anchor === 'arr') refresh(); }).catch(() => undefined); }
       const a = buildArr();
-      chart.setOptions({ xMode: 'time', logR: false, vlines: [], readoutAt: undefined, hlinesR: [{ y: 0 }, { y: HURDLE, color: 'rgba(34,197,94,.6)' }], fmtR: (v) => sgn(v, 0, '%') });
+      chart.setOptions({ xMode: 'time', logR: false, vlines: [], readoutAt: undefined, hlinesR: [{ y: 0 }, { y: HURDLE, color: 'rgba(34,197,94,.6)' }, { y: HURDLE_HI, color: 'rgba(56,189,248,.5)' }], fmtR: (v) => sgn(v, 0, '%') });
       chart.setSeries(a.lines, keep);
       if (!keep) chart.setView(Date.UTC(2014, 0, 1), Date.now() + 60 * DAY);
       tab.innerHTML = a.lines.length ? a.html : '<p class="sm">Czekam na historię cen.</p>';
@@ -205,7 +240,11 @@ export function mountCycles(el: HTMLElement): void {
         `<div class="pills" style="width:100%;padding:2px 0"><span class="sm" style="align-self:center;flex:none">Cykl prezydencki:</span>${PRESETS.map(([k, l]) => `<button data-ypre="${k}">${l}</button>`).join('')}</div>` +
         `<div class="pills" style="width:100%;padding:2px 0"><span class="sm" style="align-self:center;flex:none">Średnia:</span>${([['off', 'brak'], ['avg', 'linia'], ['band', 'linia + pas']] as const).map(([k, l]) => `<button data-cyavg="${k}" class="${avgMode() === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
       yBox.querySelectorAll<HTMLButtonElement>('[data-yas]').forEach((bt) => {
-        bt.onclick = () => { yAsset = bt.dataset.yas as YAsset; refresh(false); };
+        bt.onclick = () => {
+          yAsset = bt.dataset.yas as YAsset;
+          if (yAsset === 'dxy' && !dxyTried) { dxyTried = true; void loadEquity('DXY').then((p) => { if (p.length && yAsset === 'dxy') refresh(false); }); }
+          refresh(false);
+        };
       });
       yBox.querySelectorAll<HTMLButtonElement>('[data-ypre]').forEach((bt) => {
         // lata tego samego roku kadencji co wybrany + bieżący rok, żeby porównać go ze średnią
@@ -239,7 +278,9 @@ export function mountCycles(el: HTMLElement): void {
       tab.innerHTML = f.html;
       return;
     }
-    yBox.style.display = 'none';
+    yBox.style.display = 'flex';
+    yBox.innerHTML = `<div class="pills" style="width:100%;padding:2px 0"><span class="sm" style="align-self:center;flex:none">Średnia cykli:</span>${([['off', 'brak'], ['avg', 'linia'], ['band', 'linia + pas ±1σ']] as const).map(([k, l]) => `<button data-cyavg="${k}" class="${avgMode() === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+    yBox.querySelectorAll<HTMLButtonElement>('[data-cyavg]').forEach((bt) => { bt.onclick = () => { localStorage.setItem(AVG_KEY, bt.dataset.cyavg!); refresh(); }; });
     b = build();
     chart.setOptions({ vlines: vl(), readoutAt: b.today ?? undefined, xLabel: (x) => String(Math.round(x)), fmtR: mult });
     chart.setSeries(b.lines, keep);

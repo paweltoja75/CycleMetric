@@ -20,7 +20,7 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'WTREGEN', name: 'Konto Skarbu USA (TGA)', unit: 'mld USD', freq: 'W', since: '2015-01-01' },
   { id: 'RRPONTSYD', name: 'Reverse repo (ON RRP)', unit: 'mld USD', freq: 'D', since: '2015-01-01' },
   { id: 'M2SL', name: 'Podaż pieniądza M2', unit: 'mld USD', freq: 'M', since: '2010-01-01' },
-  { id: 'DTWEXBGS', name: 'Dolar (szeroki indeks)', unit: 'pkt', freq: 'D', since: '2015-01-01' },
+  { id: 'DTWEXBGS', name: 'Dolar (szeroki indeks)', unit: 'pkt', freq: 'D', since: '2006-01-01' },
   { id: 'DGS10', name: 'Rentowność 10Y', unit: '%', freq: 'D', since: '2015-01-01' },
   { id: 'DGS3MO', name: 'Rentowność bonu 3M', unit: '%', freq: 'D', since: '2015-01-01' },
   { id: 'DGS6MO', name: 'Rentowność bonu 6M', unit: '%', freq: 'D', since: '2015-01-01' },
@@ -42,6 +42,8 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'DJIA', name: 'Dow Jones Industrial', unit: 'pkt', freq: 'D', since: '2016-01-01' },
   { id: 'DJTA', name: 'Dow Jones Transportation', unit: 'pkt', freq: 'D', since: '2016-01-01' },
   { id: 'NASDAQCOM', name: 'Nasdaq Composite', unit: 'pkt', freq: 'D', since: '1985-01-01' },
+  // sugestie 21.12.2026 (#239, #240, #244): Nasdaq-100 i jego 150-dniowa średnia (reżim rynku technologii)
+  { id: 'NASDAQ100', name: 'Nasdaq-100', unit: 'pkt', freq: 'D', since: '2015-01-01' },
   { id: 'CPIAUCSL', name: 'CPI', unit: 'indeks', freq: 'M', since: '1985-01-01' },
   { id: 'HOUST', name: 'Rozpoczęte budowy domów', unit: 'tys. rocznie', freq: 'M', since: '1990-01-01' },
   { id: 'CPILFESL', name: 'CPI bazowa', unit: 'indeks', freq: 'M', since: '2018-01-01' },
@@ -94,6 +96,11 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'IR3TIB01DEM156N', name: 'Stopa 3M strefa euro', unit: '%', freq: 'M', since: '2000-01-01' },
   { id: 'IRLTLT01GBM156N', name: 'Rentowność 10Y Wielka Brytania', unit: '%', freq: 'M', since: '2000-01-01' },
   { id: 'IR3TIB01GBM156N', name: 'Stopa 3M Wielka Brytania', unit: '%', freq: 'M', since: '2000-01-01' },
+  // sugestia #218: Korea Płd. jako czwarta krzywa świata (OECD przez FRED)
+  { id: 'IRLTLT01KRM156N', name: 'Rentowność 10Y Korea Płd.', unit: '%', freq: 'M', since: '2000-01-01' },
+  { id: 'IR3TIB01KRM156N', name: 'Stopa 3M Korea Płd.', unit: '%', freq: 'M', since: '2000-01-01' },
+  // sugestie #227, #239, #240: inwestycje firm w sprzęt IT (serwery, centra danych AI), BEA przez FRED
+  { id: 'Y033RC1Q027SBEA', name: 'Inwestycje w sprzęt IT (BEA)', unit: 'mld USD rocznie', freq: 'Q', since: '1990-01-01' },
   { id: 'CSUSHPINSA', name: 'Ceny domów Case-Shiller', unit: 'indeks', freq: 'M', since: '1987-01-01' },
   { id: 'CPIAUCNS', name: 'CPI od 1913 (bez korekty sezonowej)', unit: 'indeks', freq: 'M', since: '1913-01-01' },
 ];

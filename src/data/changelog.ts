@@ -20,6 +20,20 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.36.13',
+    changes: ['new'],
+    date: '21.12.2026',
+    title: 'Sugestie 19–21.12: 200W SMA, cykle, QT, dolar, ETH i ETF',
+    items: [
+      'Historia i średnie: mnożnik 200W SMA (strefa okazji poniżej 5% premii, euforia od 3×, szczyty mnożnika w każdym cyklu) i linie 200W SMA oraz 3× na wykresie. Oba progi liczą się w Obserwacji dna i szczytu.',
+      'Porównywarka cykli: średnia zamkniętych cykli z pasem ±1σ, zwrot szczyt → szczyt i dno → dno ze średnią 3 ostatnich, dolar DXY w trybie Rok do roku (cykl prezydencki), próg 10,5% w zwrocie 4-letnim.',
+      'Płynność: przełącznik „Analogia QT” (BTC i płynność netto od startu QT 2017–2019 i 2022–2025). Stopy: DXY przy oporze 106–107, koszt alternatywy BTC a bon 1-letni, reżim dezinflacji. Krzywa: Korea Płd. i spread 5Y–2Y.',
+      'Kompas: flaga dolara przy oporze. Kolejność dołków: SMA 150 Nasdaq-100 i BTC; warstwa SMA 150 w Chart Lab. Zegar koniunktury: inwestycje w sprzęt IT do PKB (CapEx AI).',
+      'Altcoiny: ETH na tle BTC (faza cyklu, zmienność 30 dni, ETH/BTC i jego poziomy). ETF: widok tygodniowy i skarbiec Strategy. Nastroje: szczyt apatyczny czy mania. Złoto: zmienność BTC, MSTR, SPY i GLD.',
+      'Nowa notatka ITC: model fortecy Saylora. Automat artykułów dostaje ETH, przepływy ETF, ryzyko płynności i skarbiec Strategy.',
+    ],
+  },
+  {
     version: '1.35.13',
     changes: ['new'],
     date: '21.12.2026',

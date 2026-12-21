@@ -4,6 +4,7 @@ import { activeRisk } from '../../core/riskSelect';
 import { valueAt, type Point } from '../../math/stats';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { premium200w, premiumPercentileSeries } from '../../math/cycleMetrics';
+import { FROTH_HIGH, FROTH_LOW, froth200w } from '../../math/signals2112';
 import { DAY, esc, fx, live, sgn, usd } from '../ui';
 
 /**
@@ -38,7 +39,11 @@ function premiumHtml(weekly: Point[]): string {
   if (p.now == null || p.shareAbove == null) return '';
   const below = 1 - p.shareAbove;
   const txt = p.now < 0 ? 'Cena pod 200W SMA: w historii zdarzało się to tylko przy dnach cykli.' : below <= 0.15 ? 'Rzadko bywało taniej względem średniej. Strefa, w której cierpliwe zakupy w historii się opłacały.' : below >= 0.7 ? 'Premia wysoka na tle historii: cena daleko od podłogi.' : 'Premia w środku historii.';
-  return `<div class="row" style="min-height:52px;border-top:1px solid var(--d);margin-top:8px"><span>Premia do 200W SMA<br><span class="sm">przez ${fx(p.shareAbove * 100, 0)}% tygodni historii premia była wyższa niż dziś. ${txt}</span></span><b>${sgn(p.now, 0, '%')}</b></div>`;
+  const fr = froth200w(p.series);
+  const zoneTxt = !fr ? '' : fr.zone === 'okazja' ? `<b class="ok">Strefa ekstremalnej okazji</b>: premia poniżej ${FROTH_LOW}%.` : fr.zone === 'euforia' ? `<b class="er">Strefa euforii</b>: ${fx(FROTH_HIGH, 0)}× średnia i więcej, tu kończyły się hossy.` : `Do strefy okazji (premia &lt; ${FROTH_LOW}%) i euforii (${fx(FROTH_HIGH, 0)}×) daleko.`;
+  const peaks = fr?.peaks.length ? ` Szczyty mnożnika: ${fr.peaks.map(([y, m]) => `${y} ${fx(m, 1)}×`).join(', ')} (każdy cykl niżej, więc ${fx(FROTH_HIGH, 0)}× to już realny opór).` : '';
+  return `<div class="row" style="min-height:52px;border-top:1px solid var(--d);margin-top:8px"><span>Premia do 200W SMA<br><span class="sm">przez ${fx(p.shareAbove * 100, 0)}% tygodni historii premia była wyższa niż dziś. ${txt}</span></span><b>${sgn(p.now, 0, '%')}</b></div>` +
+    (fr ? `<div class="row" style="min-height:52px;border-top:1px solid var(--d)"><span>Mnożnik 200W SMA (Froth Index)<br><span class="sm">${zoneTxt}${peaks} Na wykresie niżej: 200W SMA i linia ${fx(FROTH_HIGH, 0)}×. Ten sam próg liczy się w Obserwacji dna i szczytu.</span></span><b>${fx(fr.mult, 2)}×</b></div>` : '');
 }
 
 export function mountRiskHistory(el: HTMLElement): void {
@@ -47,7 +52,7 @@ export function mountRiskHistory(el: HTMLElement): void {
   <div class="card"><div class="row"><h2>Cena a kluczowe średnie</h2><button class="i" data-info="ma" aria-label="Informacje">ⓘ</button></div><div data-rh-ma></div>
   <details><summary class="sm">Jak czytać</summary><p class="sm">20W SMA i 21W EMA tworzą wstęgę wsparcia hossy (BMSB): w hossie cena trzyma się nad nią, utrata wstęgi często zaczynała bessę. 200W SMA to historyczna podłoga bessy. Mayer Multiple = cena / 200D SMA: poniżej 1 to historycznie tanio, powyżej 2,4 przegrzanie.</p></details></div>
   <div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Historia ryzyka i cena</h2><span class="chip">pinch-zoom</span></div><div data-rh-ch style="padding:0 4px"></div><div class="sm" data-rh-ro style="padding:4px 12px"></div>
-  <p class="sm" style="padding:0 12px">Niebieska: ryzyko 0–1 (lewa oś). Pomarańczowa: cena BTC (prawa oś, log). Szara przerywana: trend Power Law. Fioletowa kropkowana: percentyl premii nad 200W SMA (0 = najbliżej średniej w historii, liczony tylko z danych do tamtego dnia). Zielona linia 0,2 i czerwona 0,8 to progi stref.</p></div>`;
+  <p class="sm" style="padding:0 12px">Niebieska: ryzyko 0–1 (lewa oś). Pomarańczowa: cena BTC (prawa oś, log). Szara przerywana: trend Power Law. Zielona: 200W SMA (podłoga), czerwona kreskowana: 3× 200W SMA (opór euforii wg Saylora). Fioletowa kropkowana: percentyl premii nad 200W SMA (0 = najbliżej średniej w historii, liczony tylko z danych do tamtego dnia). Zielona linia 0,2 i czerwona 0,8 to progi stref.</p></div>`;
   const chart = new MultiChart(el.querySelector<HTMLElement>('[data-rh-ch]')!, [], {
     height: 260,
     xMode: 'time',
@@ -109,12 +114,18 @@ export function mountRiskHistory(el: HTMLElement): void {
       lastLen = rs.length;
       const fair: Point[] = [];
       for (let t = pts[0][0]; t <= now + 365 * DAY; t += 14 * DAY) fair.push([t, powerLawFair(t)]);
-      const pp = premiumPercentileSeries(premium200w(pts as Point[]).series);
+      const prem = premium200w(pts as Point[]).series;
+      const pp = premiumPercentileSeries(prem);
+      // 200W SMA i 3× 200W SMA (sugestie #215, #232): cena / (1 + premia)
+      const pm = new Map(pts.map(([t, v]) => [t, v]));
+      const sma: Point[] = prem.map(([t, v]) => [t, (pm.get(t) ?? 0) / (1 + v / 100)] as Point).filter((x) => x[1] > 0);
       chart.setSeries([
         { name: 'Ryzyko', color: '#38bdf8', pts: rs, axis: 'L', width: 2, fmt: (v) => fx(v, 2) },
         { name: 'Percentyl premii 200W', color: '#c084fc', pts: pp, axis: 'L', dash: [2, 3], fmt: (v) => fx(v * 100, 0) + '%' },
         { name: 'BTC', color: '#f59e0b', pts: pts as Point[], axis: 'R', fmt: (v) => usd(v) },
         { name: 'Trend PL', color: '#94a3b8', pts: fair, axis: 'R', dash: [5, 4], fmt: (v) => usd(v) },
+        { name: '200W SMA', color: '#22c55e', pts: sma, axis: 'R', width: 1.2, fmt: (v) => usd(v) },
+        { name: `${FROTH_HIGH}× 200W SMA`, color: '#ef4444', pts: sma.map(([t, v]) => [t, v * FROTH_HIGH] as Point), axis: 'R', width: 1, dash: [3, 3], fmt: (v) => usd(v) },
       ]);
     }
   };

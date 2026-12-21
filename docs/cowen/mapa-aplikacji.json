@@ -13,7 +13,7 @@
         {
           "id": "compass",
           "nazwa": "Przypływ i łódka",
-          "co_pokazuje": "Werdykt: ryzyko płynności (przypływ: dolar, płynność globalna Fed+EBC+BoJ, HY, 10Y nominalna i realna, S&P a 200W) i ryzyko łączne BTC (łódka: cena 50%, on-chain 30%, nastroje 20% = F&G, uwaga tłumu, dźwignia). Ślad przypływ × łódka z 18 miesięcy i strzałki zmian składników w 30 dni."
+          "co_pokazuje": "Werdykt: ryzyko płynności (przypływ: dolar, płynność globalna Fed+EBC+BoJ, HY, 10Y nominalna i realna, S&P a 200W) i ryzyko łączne BTC (łódka: cena 50%, on-chain 30%, nastroje 20% = F&G, uwaga tłumu, dźwignia). Ślad przypływ × łódka z 18 miesięcy i strzałki zmian składników w 30 dni; flaga dolara DXY przy oporze 106–107."
         },
         {
           "id": "memo",
@@ -49,7 +49,7 @@
         {
           "id": "watch",
           "nazwa": "Obserwacja dna i szczytu",
-          "co_pokazuje": "Lista warunków dna i szczytu (procedura Cowena, Mean Reversion Index w skrajnym decylu, True Market Mean, apatia i euforia tłumu, kapitulacje, dni pod ceną realizowaną na tle 2015/2018/2022, cena przy CVDD Willy’ego Woo, CBBI) z potwierdzeniem; pod listą zwinięte „Kapitulacje i dryf”; krzyż śmierci SMA50/200 w oknie dna z bess i tabela „Krzyż śmierci a dno”."
+          "co_pokazuje": "Lista warunków dna i szczytu (procedura Cowena, Mean Reversion Index w skrajnym decylu, True Market Mean, apatia i euforia tłumu, kapitulacje, dni pod ceną realizowaną na tle 2015/2018/2022, cena przy CVDD Willy’ego Woo, CBBI) z potwierdzeniem; pod listą zwinięte „Kapitulacje i dryf”; krzyż śmierci SMA50/200 w oknie dna z bess i tabela „Krzyż śmierci a dno”; premia do 200W SMA poniżej 5% (strefa okazji) i 3× 200W SMA (strefa euforii)."
         }
       ]
     },
@@ -65,7 +65,7 @@
         {
           "id": "know",
           "nazwa": "Wnioski z ITC 2026",
-          "co_pokazuje": "Notatki z wystąpień ITC 2026 (Check, Yusko, McGlone, Pizzino, Wolff, Turner, Hipper, Cowen) z przyciskiem do miejsca w aplikacji, Cardone (nieruchomości + BTC), panel Karsan/Yusko/Cowen (przekonanie i elastyczność, trzy koszyki), Saylor (pieniądz, kredyt, kapitał)."
+          "co_pokazuje": "Notatki z wystąpień ITC 2026 (Check, Yusko, McGlone, Pizzino, Wolff, Turner, Hipper, Cowen) z przyciskiem do miejsca w aplikacji, Cardone (nieruchomości + BTC), panel Karsan/Yusko/Cowen (przekonanie i elastyczność, trzy koszyki), Saylor (pieniądz, kredyt, kapitał); Saylor × Cowen: model fortecy, cyfrowy kredyt STRC, próg 2,4% i 3× 200W SMA."
         }
       ]
     },
@@ -75,7 +75,7 @@
         {
           "id": "chartlab",
           "nazwa": "Chart Lab",
-          "co_pokazuje": "Wykres świecowy z interwałami, wskaźnikami, rysunkami, nakładką cykli, replayem i paskiem zdarzeń (⚡ wiadomości, dane makro z odczytem)."
+          "co_pokazuje": "Wykres świecowy z interwałami, wskaźnikami, rysunkami, nakładką cykli, replayem i paskiem zdarzeń (⚡ wiadomości, dane makro z odczytem); warstwa SMA 150 (reżim Nasdaq i BTC), mnożnik 200W SMA z liniami 1,05 i 3."
         },
         {
           "id": "markers",
@@ -116,7 +116,7 @@
         {
           "id": "riskhist",
           "nazwa": "Historia ryzyka i średnie",
-          "co_pokazuje": "Ryzyko teraz/6 mies./rok/4 lata, cena a średnie 20W/21W/50W/200W/Mayer; premia do 200W SMA i jej percentyl w historii (Saylor: ile historii było wyżej)."
+          "co_pokazuje": "Ryzyko teraz/6 mies./rok/4 lata, cena a średnie 20W/21W/50W/200W/Mayer; premia do 200W SMA i jej percentyl w historii (Saylor: ile historii było wyżej); mnożnik 200W SMA (Froth Index: strefa okazji < 5%, euforii od 3×, szczyty mnożnika w cyklach), linie 200W SMA i 3× 200W SMA na wykresie."
         },
         {
           "id": "quantfan",
@@ -147,7 +147,7 @@
         {
           "id": "interest",
           "nazwa": "Zainteresowanie publiczne",
-          "co_pokazuje": "Odsłony Wikipedii „Bitcoin” od 2015; przełącznik „Ryzyko społeczne” (0–1, apatia < 0,10) z Wikipedii i obrotu Binance."
+          "co_pokazuje": "Odsłony Wikipedii „Bitcoin” od 2015; przełącznik „Ryzyko społeczne” (0–1, apatia < 0,10) z Wikipedii i obrotu Binance; szczyt apatyczny czy mania: ryzyko społeczne w miesiącu szczytu każdego cyklu."
         },
         {
           "id": "street",
@@ -214,7 +214,7 @@
         {
           "id": "etf",
           "nazwa": "Przepływy ETF",
-          "co_pokazuje": "Dzienne i skumulowane przepływy ETF spot BTC."
+          "co_pokazuje": "Dzienne i skumulowane przepływy ETF spot BTC; przełącznik dziennie/tygodniowo, ostatnie 4 tygodnie, skarbiec Strategy i wszystkich spółek (CoinGecko) na tle ETF."
         }
       ]
     },
@@ -224,7 +224,7 @@
         {
           "id": "altseason",
           "nazwa": "Sezon altów",
-          "co_pokazuje": "Indeks sezonu altcoinów i wieloletnie wsparcia ETH (dołki z 2 i 4 lat, 200W SMA)."
+          "co_pokazuje": "Indeks sezonu altcoinów i wieloletnie wsparcia ETH (dołki z 2 i 4 lat, 200W SMA); ETH na tle BTC: faza cyklu ETH, zmienność 30 dni, ETH/BTC względem 200W SMA pary, dołek 4 lat i szczyt pary."
         },
         {
           "id": "altrisk",
@@ -239,7 +239,7 @@
         {
           "id": "liquidity",
           "nazwa": "Płynność netto Fed",
-          "co_pokazuje": "Bilans Fed − TGA − RRP, płynność globalna (Fed + EBC + BoJ, metoda Howella), udział Fed w długu USA (SOMA), składowe (M2, juan i jen, DXY, rentowności) i płynność a cena BTC; M2 a BTC w tempie rocznym (4 i 10 lat), dolar r/r na wykresie i w składowych."
+          "co_pokazuje": "Bilans Fed − TGA − RRP, płynność globalna (Fed + EBC + BoJ, metoda Howella), udział Fed w długu USA (SOMA), składowe (M2, juan i jen, DXY, rentowności) i płynność a cena BTC; M2 a BTC w tempie rocznym (4 i 10 lat), dolar r/r na wykresie i w składowych; przełącznik „Analogia QT”: BTC i płynność netto od startu QT 2017–2019 i 2022–2025."
         }
       ]
     },
@@ -250,12 +250,12 @@
         {
           "id": "rates",
           "nazwa": "Stopy i spready",
-          "co_pokazuje": "Fed, 2Y, 10Y, realna 10Y (TIPS), premia terminowa, inflacja oczekiwana, różnica 2Y−Fed, Fed i EBC względem stopy neutralnej, obligacje a zwrot BTC i złota, czego rynek oczekuje od Fed (bony 3M–2Y), spready HY i CCC; szczyt 2Y → pierwsza obniżka (historia 2000–2024 i okno cięcia), seria 2Y−Fed, percentyl cyklu kredytowego HY i CCC."
+          "co_pokazuje": "Fed, 2Y, 10Y, realna 10Y (TIPS), premia terminowa, inflacja oczekiwana, różnica 2Y−Fed, Fed i EBC względem stopy neutralnej, obligacje a zwrot BTC i złota, czego rynek oczekuje od Fed (bony 3M–2Y), spready HY i CCC; szczyt 2Y → pierwsza obniżka (historia 2000–2024 i okno cięcia), seria 2Y−Fed, percentyl cyklu kredytowego HY i CCC; indeks dolara DXY przy oporze 106–107, koszt alternatywy (BTC 12 mies. i 4 lata a bon 1Y), reżim dezinflacji (podażowa czy popytowa), odnośniki do Liquidity Risk Score i cyklu Fed."
         },
         {
           "id": "curve",
           "nazwa": "Krzywa rentowności USA",
-          "co_pokazuje": "Cała krzywa 1M–30Y dziś na tle roku i 3 lat temu (suwak czasu), reżim krzywej (bull/bear steepener/flattener), licznik odwrócenia 10Y–3M, krzywe Niemiec i Wielkiej Brytanii, prawdopodobieństwo recesji z modelu NY Fed."
+          "co_pokazuje": "Cała krzywa 1M–30Y dziś na tle roku i 3 lat temu (suwak czasu), reżim krzywej (bull/bear steepener/flattener), licznik odwrócenia 10Y–3M, krzywe Niemiec i Wielkiej Brytanii, prawdopodobieństwo recesji z modelu NY Fed; krzywa Korei Płd., spread 5Y–2Y (2s5s) w wierszu i na wykresie."
         },
         {
           "id": "stress",
@@ -275,7 +275,7 @@
         {
           "id": "business",
           "nazwa": "Zegar koniunktury USA",
-          "co_pokazuje": "Reguła Sahm, wnioski o zasiłek, produkcja przemysłowa, krzywa 10Y–2Y, presja cen PPI a PCE, rozpoczęte budowy, ceny domów po inflacji, faza 18-letniego cyklu nieruchomości (7 faz), faza koniunktury i co w niej historycznie działało."
+          "co_pokazuje": "Reguła Sahm, wnioski o zasiłek, produkcja przemysłowa, krzywa 10Y–2Y, presja cen PPI a PCE, rozpoczęte budowy, ceny domów po inflacji, faza 18-letniego cyklu nieruchomości (7 faz), faza koniunktury i co w niej historycznie działało; inwestycje w sprzęt IT / PKB (CapEx AI, BEA)."
         }
       ]
     },
@@ -291,7 +291,7 @@
         {
           "id": "gold",
           "nazwa": "Siła względem złota i akcji",
-          "co_pokazuje": "BTC, Nasdaq i S&P 500 w uncjach złota; przełączniki „W akcjach” (BTC/S&P 500, BTC/Nasdaq, BTC/Dow Jones, złoto/S&P 500) i „Po inflacji” (ceny realne wg CPI, siła nabywcza dolara od 1913); zmienność złota do akcji; zwrot i Sharpe: BTC, złoto, S&P 500, Nasdaq, REIT (VNQ), chipy (SOXX)."
+          "co_pokazuje": "BTC, Nasdaq i S&P 500 w uncjach złota; przełączniki „W akcjach” (BTC/S&P 500, BTC/Nasdaq, BTC/Dow Jones, złoto/S&P 500) i „Po inflacji” (ceny realne wg CPI, siła nabywcza dolara od 1913); zmienność złota do akcji; zwrot i Sharpe: BTC, złoto, S&P 500, Nasdaq, REIT (VNQ), chipy (SOXX); zmienność 30 dni BTC, MSTR, SPY i GLD (transformator zmienności Saylora)."
         },
         {
           "id": "commodities",
@@ -301,7 +301,7 @@
         {
           "id": "bottomorder",
           "nazwa": "Kolejność dołków",
-          "co_pokazuje": "Kolejność dołków: złoto → akcje → BTC; S&P 500 a 50-dniowa SMA (kapitulacja akcji) i uproszczona teoria Dowa; BTC w uncjach złota (rejon 10 oz dna 2022), półprzewodniki SOXX: obsunięcie, siła do S&P 500, krzyż śmierci."
+          "co_pokazuje": "Kolejność dołków: złoto → akcje → BTC; S&P 500 a 50-dniowa SMA (kapitulacja akcji) i uproszczona teoria Dowa; BTC w uncjach złota (rejon 10 oz dna 2022), półprzewodniki SOXX: obsunięcie, siła do S&P 500, krzyż śmierci; SMA 150 dni: Nasdaq-100 i BTC (reżim risk-on/off)."
         }
       ]
     },
@@ -327,7 +327,7 @@
         {
           "id": "cycles",
           "nazwa": "Porównywarka cykli BTC",
-          "co_pokazuje": "Nałożone cykle BTC od dołka, szczytu, cyklu Fed albo rok do roku (BTC, S&P 500, Nasdaq) z wyborem lat cyklu prezydenckiego: midterm, przedwyborcze, wyborcze, po wyborach; zwrot 4-letni (kroczący CAGR) BTC, Nasdaq, S&P 500, złota i M2 na tle progu 2,4%."
+          "co_pokazuje": "Nałożone cykle BTC od dołka, szczytu, cyklu Fed albo rok do roku (BTC, S&P 500, Nasdaq) z wyborem lat cyklu prezydenckiego: midterm, przedwyborcze, wyborcze, po wyborach; zwrot 4-letni (kroczący CAGR) BTC, Nasdaq, S&P 500, złota i M2 na tle progu 2,4%; średnia zamkniętych cykli z pasem ±1σ, zwrot szczyt → szczyt i dno → dno (średnia 3 ostatnich), dolar DXY w trybie Rok do roku, próg 10,5% w zwrocie 4-letnim."
         },
         {
           "id": "drawdown",

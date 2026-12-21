@@ -349,14 +349,135 @@ def market_snapshot():
         snap["dni_od_halvingu"] = int((time.time() - 1713571200) // 86400)
     except Exception:
         pass
+    # sugestie 21.12.2026 (#243.3–#243.6): ETH, przepływy ETF, ryzyko płynności, skarbiec Strategy
+    try:
+        snap.update(eth_snapshot())
+    except Exception as e:
+        print("stan rynku, ETH:", e, file=sys.stderr)
+    try:
+        snap.update(etf_snapshot())
+    except Exception as e:
+        print("stan rynku, ETF:", e, file=sys.stderr)
+    try:
+        lr = liquidity_score()
+        if lr is not None:
+            snap["ryzyko_plynnosci_0_1"] = lr
+    except Exception as e:
+        print("stan rynku, płynność:", e, file=sys.stderr)
+    try:
+        t = json.loads(http("https://api.coingecko.com/api/v3/companies/public_treasury/bitcoin", timeout=20))
+        m = next((c for c in t.get("companies", []) if str(c.get("symbol", "")).upper().startswith("MSTR")), None)
+        if m:
+            snap["strategy_btc"] = round(m["total_holdings"])
+        if t.get("total_holdings"):
+            snap["spolki_btc_razem"] = round(t["total_holdings"])
+    except Exception as e:
+        print("stan rynku, skarbce:", e, file=sys.stderr)
     MARKET.write_text(json.dumps(snap, ensure_ascii=False, indent=1) + "\n")
     return snap
+
+
+def _kraken_closes(pair, interval):
+    r = json.loads(http(f"https://api.kraken.com/0/public/OHLC?pair={pair}&interval={interval}", timeout=30))
+    rows = next(v for k, v in r["result"].items() if k != "last")
+    return [(int(c[0]), float(c[4])) for c in rows]
+
+
+def _vol30(closes):
+    import math
+    r = [math.log(closes[i] / closes[i - 1]) for i in range(len(closes) - 30, len(closes))]
+    m = sum(r) / len(r)
+    return math.sqrt(sum((x - m) ** 2 for x in r) / (len(r) - 1)) * math.sqrt(365) * 100
+
+
+def eth_snapshot():
+    """ETH: cena, zmienność 30 dni na tle BTC, obsunięcie od szczytu (zamknięcia tygodni), ETH/BTC."""
+    out = {}
+    ed = [c for _, c in _kraken_closes("ETHUSD", 1440)]
+    bd = [c for _, c in _kraken_closes("XBTUSD", 1440)]
+    ew = [c for _, c in _kraken_closes("ETHUSD", 10080)]
+    out["eth_usd"] = round(ed[-1])
+    out["eth_zmiennosc_30d_proc"] = round(_vol30(ed))
+    out["btc_zmiennosc_30d_proc"] = round(_vol30(bd))
+    out["eth_od_szczytu_proc"] = round((ed[-1] / max(ew + ed) - 1) * 100, 1)
+    out["eth_btc"] = round(ed[-1] / bd[-1], 5)
+    out["eth_btc_zmiana_90d_proc"] = round(((ed[-1] / bd[-1]) / (ed[-91] / bd[-91]) - 1) * 100, 1)
+    return out
+
+
+def etf_snapshot():
+    """Przepływy ETF spot BTC (BGeometrics): ostatnie 5 sesji i 4 tygodnie, w BTC."""
+    raw = json.loads(http("https://bitcoin-data.com/v1/etf-flow-btc", timeout=30))
+    rows = []
+    for r in raw if isinstance(raw, list) else [raw]:
+        k = next((x for x in r if x not in ("d", "unixTs") and r[x] is not None), None)
+        if k and r.get("d"):
+            rows.append((r["d"], float(r[k])))
+    rows.sort()
+    if not rows:
+        return {}
+    out = {"etf_przeplyw_5_sesji_btc": round(sum(v for _, v in rows[-5:])), "etf_przeplyw_20_sesji_btc": round(sum(v for _, v in rows[-20:]))}
+    weeks = {}
+    import datetime as _dt
+    for d, v in rows[-40:]:
+        dt = _dt.date.fromisoformat(d[:10])
+        wk = (dt - _dt.timedelta(days=dt.weekday())).isoformat()
+        weeks[wk] = weeks.get(wk, 0) + v
+    out["etf_tygodnie_btc"] = ", ".join(f"{k}: {round(v):+d}" for k, v in sorted(weeks.items())[-4:])
+    return out
+
+
+def _fred(series_id, since):
+    txt = http(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={series_id}&cosd={since}", timeout=30).decode()
+    out = []
+    for line in txt.strip().splitlines()[1:]:
+        d, _, v = line.partition(",")
+        try:
+            out.append((d, float(v)))
+        except ValueError:
+            pass
+    return out
+
+
+def _pct_rank(vals, v):
+    return sum(1 for x in vals if x < v) / len(vals) if vals else None
+
+
+def liquidity_score():
+    """Ryzyko płynności 0–1 jak w Kompasie (bez EBC/BoJ i S&P 500): percentyle 10 lat dolara, spreadu HY,
+    rentowności 10Y (nominalnej i realnej) i odwrócony percentyl zmiany r/r płynności netto (bilans Fed − TGA − RRP)."""
+    since = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 11 * 365 * 86400))
+    parts = []
+    for sid in ("DTWEXBGS", "BAMLH0A0HYM2"):
+        s = [v for _, v in _fred(sid, since)]
+        if s:
+            parts.append(_pct_rank(s[-2520:], s[-1]))
+    ys = [[v for _, v in _fred(sid, since)] for sid in ("DGS10", "DFII10")]
+    yr = [_pct_rank(s[-2520:], s[-1]) for s in ys if s]
+    if yr:
+        parts.append(sum(yr) / len(yr))
+    w, g, r = (dict(_fred(sid, since)) for sid in ("WALCL", "WTREGEN", "RRPONTSYD"))
+    net = []
+    for d in sorted(w):
+        if d in g and d in r:
+            tga = g[d] / 1000 if g[d] > 20000 else g[d]
+            net.append(w[d] / 1000 - tga - r[d])
+    yoy = [net[i] - net[i - 52] for i in range(52, len(net))]
+    if yoy:
+        parts.append(1 - _pct_rank(yoy[-520:], yoy[-1]))
+    parts = [p for p in parts if p is not None]
+    return round(sum(parts) / len(parts), 2) if len(parts) >= 2 else None
 
 
 def market_text(snap):
     names = {"btc_usd": "BTC (USD)", "btc_do_sma200w": "cena / średnia 200-tyg.", "sma200w_usd": "średnia 200-tyg.", "sma20w_usd": "średnia 20-tyg.",
              "spadek_od_szczytu_proc": "od szczytu (%)", "zmiana_4tyg_proc": "zmiana 4 tyg. (%)", "fear_greed": "Fear & Greed",
-             "dominacja_btc_proc": "dominacja BTC (%)", "stablecoiny_usdt_usdc_proc": "udział USDT+USDC (%)", "dni_od_halvingu": "dni od halvingu"}
+             "dominacja_btc_proc": "dominacja BTC (%)", "stablecoiny_usdt_usdc_proc": "udział USDT+USDC (%)", "dni_od_halvingu": "dni od halvingu",
+             "eth_usd": "ETH (USD)", "eth_zmiennosc_30d_proc": "zmienność ETH 30 dni (%, rocznie)", "btc_zmiennosc_30d_proc": "zmienność BTC 30 dni (%, rocznie)",
+             "eth_od_szczytu_proc": "ETH od szczytu (%)", "eth_btc": "ETH/BTC", "eth_btc_zmiana_90d_proc": "ETH/BTC zmiana 90 dni (%)",
+             "etf_przeplyw_5_sesji_btc": "ETF BTC: przepływ 5 sesji (BTC)", "etf_przeplyw_20_sesji_btc": "ETF BTC: przepływ 20 sesji (BTC)",
+             "etf_tygodnie_btc": "ETF BTC: ostatnie tygodnie (BTC)", "ryzyko_plynnosci_0_1": "ryzyko płynności 0–1 (Liquidity Risk Score, Kompas)",
+             "strategy_btc": "BTC w skarbcu Strategy", "spolki_btc_razem": "BTC wszystkich spółek giełdowych"}
     rows = [f"- {names.get(k, k)}: {v}" for k, v in snap.items() if k != "czas"]
     return ("STAN RYNKU WG CYCLEMETRIC (" + snap.get("czas", "") + "):\n" + "\n".join(rows)) if rows else "STAN RYNKU: brak danych."
 

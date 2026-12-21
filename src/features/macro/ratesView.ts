@@ -2,10 +2,13 @@ import { getData } from '../../core/store';
 import { changeOver, pctOver, type Point } from '../../math/stats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { rateExpectations } from '../../math/fedCycles';
-import { fedVsNeutral, percentileLast } from '../../math/macroStress';
+import { disinflationRegime, fedVsNeutral, percentileLast } from '../../math/macroStress';
+import { DXY_RESIST, dxyState, opportunitySeries } from '../../math/signals2112';
+import { cachedEquity, loadEquity } from '../../core/equityData';
+import { cagr } from '../../math/cycleMetrics';
 import { TWO_Y_PEAKS, peakToCutMonths, twoYearPeak } from '../../math/cycleMetrics';
 import { loadPair } from '../../core/pairData';
-import { DAY, dateUtc, esc, fredWait, fx, live, sgn, spark } from '../ui';
+import { DAY, dateUtc, esc, fredWait, fx, live, navAttr, sgn, spark } from '../ui';
 
 /**
  * Stopy i kredyt. Fed zwykle podąża za rentownością 2Y (rynek wycenia przyszłą stopę),
@@ -106,6 +109,40 @@ function riskFreeHtml(M: Record<string, { pts: Point[] } | undefined>, btc: Poin
   return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Obligacje a BTC i złoto (12 mies.)<br><span class="sm">5Y ${y5 == null ? '—' : fx(y5, 2) + '%'} · 10Y ${fx(y10, 2)}% · BTC ${sgn(b, 0, '%')} · złoto ${g == null ? '—' : sgn(g, 0, '%')}. ${txt}</span></span><b>${beat}/2</b></div>`;
 }
 
+/**
+ * Koszt alternatywy (sugestie #226, #242.7, #244.3; Ecoinometrics „Bitcoin Is Losing the Competition for Capital”):
+ * zwrot BTC z 12 mies. i tempo 4-letnie wobec bonu 1-letniego, który płaci bez ryzyka.
+ */
+function opportunityHtml(M: Record<string, { pts: Point[] } | undefined>, btc: Point[]): string {
+  const y1 = M.DGS1?.pts ?? [];
+  const s = opportunitySeries(btc, y1);
+  if (!s.length) return '';
+  const now = s[s.length - 1][1];
+  const neg = s.filter((p) => p[1] < 0).length / s.length;
+  const c4 = cagr(btc, 4), y = last(y1)!;
+  const txt = now < 0 ? 'Bon 1-letni dał w ostatnim roku więcej niż BTC: kapitał nie musi ryzykować. Tak było w bessach 2018 i 2022, ale też tuż przed nowymi hossami.' : 'BTC wyprzedza bon 1-letni: premia za ryzyko się opłaca.';
+  return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Koszt alternatywy: BTC a bon 1-letni<br><span class="sm">BTC 12 mies. minus rentowność 1Y (${fx(y, 2)}%). 4 lata: BTC ${c4 == null ? '—' : sgn(c4, 0, '%')} rocznie vs bon ${fx(y, 2)}%. ${txt} Od 2016 r. BTC przegrywał z bonem w ${Math.round(neg * 100)}% tygodni.</span></span><b class="${now < 0 ? 'er' : 'ok'}">${sgn(now, 0, ' pp')}</b></div>`;
+}
+
+/** Reżim dezinflacji przy TIPS (sugestia #230): dobra (podażowa) czy zła (popytowa). */
+function disinflationHtml(): string {
+  const d = disinflationRegime((id) => getData().macro?.[id]?.pts);
+  if (!d) return '';
+  return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Reżim inflacji (przy realnej 10Y)<br><span class="sm">CPI r/r ${fx(d.cpiNow, 1)}%, 6 mies. ${sgn(d.cpiCh, 1, ' pp')} · bezrobocie 6 mies. ${d.unCh == null ? '—' : sgn(d.unCh, 1, ' pp')}. ${esc(d.text)}</span></span><b class="${d.tone}">${esc(d.label.split(' (')[0])}</b></div>`;
+}
+
+let dxyTried = false;
+/** DXY a 2Y i Fed (sugestia #240.1): dolar podąża za różnicą stóp; strefa 106–107 to opór z odcinka „DXY Faces Resistance”. */
+function dxyHtml(el: HTMLElement): string {
+  const d = dxyState(cachedEquity('DXY'));
+  if (!d) {
+    if (!dxyTried) { dxyTried = true; void loadEquity('DXY').then((p) => { if (p.length) el.dispatchEvent(new Event('cm-redraw')); }); }
+    return '';
+  }
+  const z = d.zone === 'opór' ? 'w strefie oporu: stąd dolar historycznie zawracał' : d.zone === 'nad' ? 'nad oporem: dolar dalej zaciska płynność' : 'pod strefą oporu';
+  return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Indeks dolara DXY<br><span class="sm">${z} (${DXY_RESIST[0]}–${DXY_RESIST[1]}) · 3 mies. ${d.ch3m == null ? '—' : sgn(d.ch3m, 1, '%')}. Dolar zwykle idzie za 2Y: gdy 2Y spada pod stopę Fed, rynek wycenia cięcia i dolar słabnie, co luzuje płynność dla BTC. Flaga dolara jest też w Kompasie.</span></span><b class="${d.zone === 'pod' ? '' : 'wa'}">${fx(d.now, 1)}</b></div>`;
+}
+
 export function mountRates(el: HTMLElement): void {
   el.innerHTML = `<div class="card"><div class="row"><h2>Stopy procentowe</h2><span class="chip">FRED</span></div><div data-r-tiles></div>
   <details><summary class="row" style="min-height:44px;cursor:pointer"><span>Czego rynek oczekuje od Fed<br><span class="sm" data-r-exs>3, 6, 12 i 24 mies.</span></span><span class="chip">bony</span></summary><div data-r-exp></div>
@@ -140,7 +177,8 @@ export function mountRates(el: HTMLElement): void {
       tile('Rentowność 10Y', last(y10), y10 ? changeOver(y10, 91) : null, '%', 2, y10) +
       tile('Realna 10Y (TIPS)', last(M.DFII10?.pts), M.DFII10?.pts ? changeOver(M.DFII10.pts, 91) : null, '%', 2, M.DFII10?.pts) +
       tile('Premia terminowa 10Y', last(M.THREEFYTP10?.pts), M.THREEFYTP10?.pts ? changeOver(M.THREEFYTP10.pts, 91) : null, ' pp', 2, M.THREEFYTP10?.pts) +
-      `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>2Y minus Fed<br><span class="sm">${gapText(gap)}</span></span><b>${gap == null ? '—' : sgn(gap, 2, ' pp')}</b></div>` + peakHtml(M) + neutralHtml(M) + riskFreeHtml(M, getData().closes) + btcLine(M);
+      `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>2Y minus Fed<br><span class="sm">${gapText(gap)}</span></span><b>${gap == null ? '—' : sgn(gap, 2, ' pp')}</b></div>` + peakHtml(M) + dxyHtml(el) + neutralHtml(M) + riskFreeHtml(M, getData().closes) + opportunityHtml(M, getData().closes) + disinflationHtml() + btcLine(M) +
+      `<p class="sm" style="margin-top:6px">Wynik płynności liczbowo (0–1, Liquidity Risk Score): <a href="#" ${navAttr({ page: 'analiza', feat: 'compass' })}>Kompas → Ryzyko płynności</a>. Wpływ zwrotów Fed na BTC: <a href="#" ${navAttr({ page: 'analiza', feat: 'cycles' })}>Porównywarka → Od cyklu Fed</a>.</p>`;
     const effr = last(M.DFF?.pts) ?? (last(fed) != null && last(M.DFEDTARL?.pts) != null ? ((last(fed) as number) + (last(M.DFEDTARL?.pts) as number)) / 2 : null);
     const ex = effr == null ? [] : rateExpectations(effr, [
       { label: '3 mies.', months: 3, v: last(M.DGS3MO?.pts) },

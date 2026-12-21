@@ -14,8 +14,10 @@ import { activeRisk } from '../../core/riskSelect';
 import { chainRiskNow } from '../../core/chainRisk';
 import { CBBI_PARTS, cachedCbbi, cachedCbbiParts, cachedWooCvdd, loadCycleGauges } from '../../core/chainExtra';
 import { SUM_WEIGHTS, summaryHistory } from '../../math/riskTools';
-import { crossState, deathCrosses } from '../../math/cycleMetrics';
+import { crossState, deathCrosses, premium200w } from '../../math/cycleMetrics';
 import { valueAt } from '../../math/stats';
+import { DXY_RESIST, dxyState } from '../../math/signals2112';
+import { cachedEquity, loadEquity } from '../../core/equityData';
 import { loadFng } from '../sentiment/fngView';
 // jedna skala kolorów ryzyka w całej aplikacji (ta sama co na wykresach ryzyka, w stresie i surowcach)
 import { riskColor } from '../risk/riskChartView';
@@ -107,8 +109,18 @@ export function watchInput(): WatchInput {
     mri: (() => { const m = mriNow(); return m ? { last: m.last, q10: m.q10, q90: m.q90 } : null; })(),
     tmm: lastV(chain('true-market-mean')),
     cross: crossInput(closes),
+    prem200: prem200Now(),
     ...gaugesNow(),
   };
+}
+
+/** Premia ceny nad 200W SMA (%), z zamkniętych tygodni i bieżącej ceny. */
+function prem200Now(): number | null {
+  const D = getData();
+  const w = D.weekly.filter((k) => k[0] + 7 * DAY <= Date.now()).map((k) => [k[0], k[4]] as Point);
+  const px = D.price ?? lastV(D.closes);
+  if (px != null) w.push([Date.now(), px]);
+  return premium200w(w).now;
 }
 
 let crossMemo: { n: number; v: WatchInput['cross'] } | null = null;
@@ -217,6 +229,19 @@ function trailHtml(): string {
     <p class="sm">Oś pozioma: przypływ (lewo luźno, prawo ciasno). Oś pionowa: łódka (dół tanio, góra drogo). Kropki to koniec każdego miesiąca (18 mies.), biała to dziś. Od ${new Date(a.t).toLocaleDateString('pl-PL', { month: 'long', year: 'numeric', timeZone: 'UTC' })}: <b>${dir}</b>.</p>`;
 }
 
+/**
+ * Flaga dolara (sugestia #241.4, odcinek „DXY Faces Resistance”): DXY przy oporze 106–107 to miejsce,
+ * z którego dolar historycznie zawracał, a słabnący dolar luzuje płynność świata.
+ */
+let dxyTried = false;
+function dxyFlag(): string {
+  const d = dxyState(cachedEquity('DXY'));
+  if (!d) { if (dxyTried) return ''; dxyTried = true; void loadEquity('DXY').then((p) => { if (p.length) document.querySelector<HTMLElement>('[data-feat="compass"]')?.dispatchEvent(new Event('cm-redraw')); }); return ''; }
+  const ch = d.ch3m == null ? '' : ` · 3 mies. ${sgn(d.ch3m, 1, '%')}`;
+  const txt = d.zone === 'opór' ? `<b class="wa">DXY przy kluczowym oporze ${DXY_RESIST[0]}–${DXY_RESIST[1]}</b>: możliwe wyhamowanie drenażu płynności, jeśli dolar stąd zawróci.` : d.zone === 'nad' ? `<b class="er">DXY nad oporem ${DXY_RESIST[0]}–${DXY_RESIST[1]}</b>: silny dolar dalej zaciska płynność świata.` : `DXY pod strefą oporu ${DXY_RESIST[0]}–${DXY_RESIST[1]}.`;
+  return `<p class="sm" style="margin-top:6px">Dolar: DXY ${fx(d.now, 1)}${ch}. ${txt}</p>`;
+}
+
 function compassHtml(): string {
   const sum = summaryNow();
   const liq = liquidityRisk(liqInput());
@@ -224,6 +249,7 @@ function compassHtml(): string {
   const verdict = tb
     ? `<div class="card"><div class="row"><h2>Przypływ i łódka</h2><span class="chip ${tb.cls}">teraz</span></div><div class="big ${tb.cls}" style="margin-top:6px;font-size:20px">${esc(tb.title)}</div><p class="sm">${esc(tb.text)}</p>
       <div class="row sm" style="margin-top:6px"><span>Przypływ (płynność): <b>${fx(liq.total, 2)}</b></span><span>Łódka (ryzyko łączne): <b>${fx(sum.total, 2)}</b></span></div>
+      ${dxyFlag()}
       <details class="rw" data-cp-trail-d ${trailOpen ? 'open' : ''}><summary><span class="sm">Ślad w czasie: skąd przyszliśmy i dokąd idziemy</span></summary><div data-cp-trail>${trailHtml()}</div></details>
       <p class="sm">„Czytaj przypływ, nie łódkę”: ten sam wykres BTC znaczy co innego przy luźnych i przy ciasnych warunkach. To kompas, nie prognoza ceny.</p></div>`
     : `<div class="card"><h2>Przypływ i łódka</h2><p class="sm">Czekam na dane makro (FRED) i on-chain. Bez nich nie pokazuję werdyktu.</p></div>`;

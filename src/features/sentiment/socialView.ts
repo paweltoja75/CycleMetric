@@ -3,6 +3,8 @@ import { cachedWikiMonthly, cachedInterestMonthly, loadWikiMonthly } from '../..
 import { APATHY, apathyRun, socialLabel } from '../../math/socialRisk';
 import { socialSeries } from './crowdSignals';
 import type { Point } from '../../math/stats';
+import { detectCycles } from '../../math/cycleStats';
+import { peakMoods } from '../../math/signals2112';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { DAY, fx, live, usd } from '../ui';
 
@@ -10,6 +12,20 @@ import { DAY, fx, live, usd } from '../ui';
  * Ryzyko społeczne i indeks apatii (sugestie z odcinka Cowena „The Nature of Capitulations”).
  * Składniki: Wikipedia „Bitcoin” i „Cryptocurrency” + obrót BTC na Binance. Opis w math/socialRisk.ts.
  */
+/**
+ * Szczyt apatyczny czy mania (sugestia #241.6, odcinek „Bitcoin Market Cycles”): ryzyko społeczne w miesiącu
+ * szczytu każdego cyklu. Szczyt przy niskiej uwadze tłumu to znak dojrzałego rynku i malejących zwrotów:
+ * nie czekaj na manię jak w 2017, żeby rozpoznać szczyt.
+ */
+function moodHtml(s: Point[], closes: Point[]): string {
+  if (!s.length) return '';
+  const m = peakMoods(s, detectCycles(closes));
+  if (!m.length) return '';
+  const word = { apatia: 'apatyczny', mania: 'mania', umiarkowanie: 'umiarkowany' } as const;
+  const lastP = m[m.length - 1];
+  return `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>Szczyt apatyczny czy mania<br><span class="sm">ryzyko społeczne w miesiącu szczytu: ${m.map((x) => `${x.year} ${fx(x.social, 2)} (${word[x.kind]})`).join(' · ')}. ${lastP.kind === 'apatia' ? 'Ostatni szczyt przyszedł bez euforii tłumu: rynek dojrzewa, a szczyty są coraz cichsze.' : lastP.kind === 'mania' ? 'Ostatni szczyt miał manię uwagi jak dawne cykle.' : ''}</span></span><b>${word[lastP.kind]}</b></div>`;
+}
+
 export function mountSocial(el: HTMLElement): void {
   el.dataset.on = '1';
   el.innerHTML = `<div data-so-t style="padding:0 12px"></div><div data-so-ch style="padding:0 4px"></div><div class="sm" data-so-ro style="padding:4px 12px"></div>
@@ -28,7 +44,7 @@ export function mountSocial(el: HTMLElement): void {
     const run = apathyRun(s);
     el.querySelector<HTMLElement>('[data-so-t]')!.innerHTML = last
       ? `<div class="row" style="min-height:48px"><span>${new Date(last[0]).toLocaleDateString('pl-PL', { month: 'long', year: 'numeric' })}<br><span class="sm">${socialLabel(last[1])}${run ? ` · apatia od ${run} mies.` : ''}</span></span><b class="big">${fx(last[1], 2)}</b></div>
-         <p class="sm" style="margin:2px 0 6px">Składniki: ${nParts}/3${nParts < 3 ? ' (reszta jeszcze się pobiera albo brak sieci)' : ''}.</p>`
+         <p class="sm" style="margin:2px 0 6px">Składniki: ${nParts}/3${nParts < 3 ? ' (reszta jeszcze się pobiera albo brak sieci)' : ''}.</p>${moodHtml(s, D.closes)}`
       : '<p class="sm">Pobieram dane z Wikimedia…</p>';
     const mon = new Map<number, Point>();
     for (const [t, v] of D.closes) if (t >= Date.UTC(2015, 6, 1)) { const d = new Date(t); const k = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1); mon.set(k, [k, v]); }

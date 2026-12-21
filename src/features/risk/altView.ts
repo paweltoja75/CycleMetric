@@ -6,6 +6,7 @@ import { getData } from '../../core/store';
 import { altSeasonLabel, bleeds } from '../../math/altseason';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { DAY, dateStr, esc, fx, live, sgn } from '../ui';
+import { ethStats, type EthStats } from '../../math/signals2112';
 
 const rc = (r: number | null): string => (r == null ? 'var(--t3)' : zoneColor(r));
 const price = (p: number): string => (p >= 100 ? Math.round(p).toLocaleString('pl-PL') : p >= 1 ? fx(p, 2) : p.toPrecision(3).replace('.', ','));
@@ -30,14 +31,38 @@ function ethHtml(e: NonNullable<ReturnType<typeof ethSupports>>): string {
   <p class="sm">Zamknięcie tygodnia ${Math.round(e.last).toLocaleString('pl-PL')} USD. Złamanie wsparcia z kilku lat to sygnał słabości całego rynku altów, który zwykle traci wtedy więcej niż BTC.</p></div>`;
 }
 
+/**
+ * ETH na tle BTC (sugestie #239.7, #239.8, #242.4, #243.8, #244.1; Cowen „Ethereum Letters”): zmienność 30 dni,
+ * obsunięcie od szczytu i faza cyklu ETH, para ETH/BTC z poziomami do obserwacji.
+ */
+function ethStatsHtml(e: EthStats): string {
+  const r4 = (v: number | null) => (v == null ? '—' : fx(v, 4));
+  const row = (l: string, v: string, sub = '') => `<div class="row sm" style="min-height:30px"><span>${l}${sub ? `<br><span class="sm">${sub}</span>` : ''}</span><b>${v}</b></div>`;
+  const rel = e.vol30 != null && e.btcVol30 ? e.vol30 / e.btcVol30 : null;
+  const vsSma = e.ratio != null && e.ratioSma200w ? (e.ratio / e.ratioSma200w - 1) * 100 : null;
+  return `<div style="border-top:1px solid var(--d);margin-top:8px;padding-top:6px"><div class="row"><b>ETH na tle BTC</b><span class="chip ${e.ddAth < -50 ? 'er' : e.ddAth > -15 ? 'wa' : ''}">${sgn(e.ddAth, 0, '%')} od szczytu</span></div>
+  ${row('Faza cyklu ETH', esc(e.phase.split(':')[0]), `${e.daysFromAth} dni od szczytu (${dateStr(e.athT)}). ${esc(e.phase.split(':')[1]?.trim() ?? '')}`)}
+  ${row('Zmienność 30 dni (roczna)', e.vol30 == null ? '—' : fx(e.vol30, 0) + '%', `BTC ${e.btcVol30 == null ? '—' : fx(e.btcVol30, 0) + '%'}${rel ? ` · ETH ma ${fx(rel, 1)}× zmienności BTC${rel < 1 ? ' (rzadko: zwykle jest bardziej zmienny)' : ''}` : ''}`)}
+  ${row('ETH/BTC teraz', r4(e.ratio), vsSma == null ? '' : `${sgn(vsSma, 0, '%')} względem 200W SMA pary (${r4(e.ratioSma200w)})`)}
+  ${row('Poziomy ETH/BTC do obserwacji', `${r4(e.ratioLow4y)} / ${r4(e.ratioAth)}`, 'dołek 4 lat (wsparcie) / szczyt historii pary')}
+  <p class="sm">Cowen: ETH jest bardziej zmienny i mniej przewidywalny niż BTC, więc wymaga podejścia przez ryzyko i makro. Gdy ETH/BTC jest pod 200W SMA pary, pieniądz woli BTC; trwały powrót nad nią zaczynał sezony altów.</p></div>`;
+}
+
 export function mountAltSeason(el: HTMLElement): void {
+  void Promise.all([loadPair('ETH/USD', '1d'), loadPair('ETH/USD', '1w').catch(() => null)]).then(([r, w]) => {
+    const D = getData();
+    const cl = (rows: Array<[number, number, number, number, number, number]>) => rows.map((k) => [k[0], k[4]] as [number, number]);
+    const e = ethStats(cl(r.rows), D.closes, w ? cl(w.rows) : [], cl(D.weekly));
+    const box = el.querySelector<HTMLElement>('[data-as-eth2]');
+    if (box && e) box.innerHTML = ethStatsHtml(e);
+  }).catch(() => undefined);
   void loadPair('ETH/USD', '1w').then((r) => {
     const e = ethSupports(r.rows.filter((k) => k[0] + 7 * DAY <= Date.now()).map((k) => [k[0], k[4]] as [number, number]));
     const box = el.querySelector<HTMLElement>('[data-as-eth]');
     if (box && e) box.innerHTML = ethHtml(e);
   }).catch(() => undefined);
   el.innerHTML = `<div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Sezon altów</h2><span class="chip">Binance · CoinGecko</span></div>
-  <div data-as-t style="padding:0 12px"></div><div data-as-ch style="padding:0 4px"></div><div class="sm" data-as-ro style="padding:4px 12px"></div><div data-as-eth style="padding:0 12px"></div>
+  <div data-as-t style="padding:0 12px"></div><div data-as-ch style="padding:0 4px"></div><div class="sm" data-as-ro style="padding:4px 12px"></div><div data-as-eth style="padding:0 12px"></div><div data-as-eth2 style="padding:0 12px"></div>
   <details style="padding:0 12px"><summary class="sm">Jak czytać</summary><p class="sm">Indeks pokazuje, jaki procent z 50 największych altcoinów (bez stablecoinów, złota i tokenów opakowanych) zarobił w ostatnich 90 dniach więcej niż bitcoin. 75 i więcej to sezon altów, 25 i mniej to sezon bitcoina. W cyklach BTC sezony altów były krótkie i zwykle pod koniec hossy, a przez większość czasu alty traciły względem BTC. Lista monet z CoinGecko według kapitalizacji, ceny z Binance, więc monety spoza Binance są pomijane. Definicja publiczna (jak Blockchaincenter), liczona tutaj samodzielnie.</p></details></div>`;
   const chart = new MultiChart(el.querySelector<HTMLElement>('[data-as-ch]')!, [], { height: 170, xMode: 'time', fixedL: [0, 100], fmtL: (v) => fx(v, 0), hlinesL: [{ y: 75, color: '#ef4444' }, { y: 25, color: '#22c55e' }], readout: el.querySelector<HTMLElement>('[data-as-ro]'), view: [Date.now() - 365 * DAY, Date.now() + 5 * DAY] });
   let d: AltCache | null = cachedAlt();

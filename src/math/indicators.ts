@@ -737,10 +737,10 @@ export const INDICATORS: IndicatorDef[] = [
   },
   {
     id: 'sma200wh', name: 'Mnożnik 200W SMA', kind: 'pane', color: '#fb923c', params: [P('weeks', 'Średnia (tygodnie)', 200, 20, 400)],
-    info: 'Cena / 200-tygodniowa SMA. Blisko 1 historycznie dna bessy, powyżej 5–6 szczyty starszych cykli.',
+    info: 'Cena / 200-tygodniowa SMA (Froth Index). Do 1,05 strefa okazji (Saylor), 3 to opór euforii; szczyty starszych cykli były wyżej, każdy kolejny niżej.',
     compute: (b, p, ctx) => {
       const m = sma(b.map((k) => k.c), bars(p.weeks * 7, ctx));
-      return { lines: [{ name: '× 200W', color: '', vals: m.map((v, i) => (v == null ? null : b[i].c / v)), width: 1.6 }], hlines: [{ y: 1, color: 'rgba(34,197,94,.6)' }] };
+      return { lines: [{ name: '× 200W', color: '', vals: m.map((v, i) => (v == null ? null : b[i].c / v)), width: 1.6 }], hlines: [{ y: 1, color: 'rgba(34,197,94,.6)' }, { y: 1.05, color: 'rgba(34,197,94,.35)' }, { y: 3, color: 'rgba(239,68,68,.6)' }] };
     },
   },
   {
