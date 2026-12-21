@@ -256,14 +256,14 @@ async function keepAwake(): Promise<() => void> {
   } catch { return () => undefined; }
 }
 
-const PHONE_PROMPT = (ch: string, mapa = '', odczyty = '') => `Obejrzyj CAŁY film (obraz i dźwięk) twórcy ${ch}. Zwróć WYŁĄCZNIE JSON, teksty po polsku:
+const PHONE_PROMPT = (ch: string, mapa = '', odczyty = '', znane = '') => `Obejrzyj CAŁY film (obraz i dźwięk) twórcy ${ch}. Zwróć WYŁĄCZNIE JSON, teksty po polsku:
 {"streszczenie":"5-8 zdań","teza_glowna":"1 zdanie","nastawienie":"byczy|niedzwiedzi|neutralny|mieszany","horyzont":"...",
 "kluczowe_punkty":["5-10 rzeczy, które tłumaczy"],
 "wskazniki":[{"nazwa":"...","odczyt_teraz":"...","interpretacja":"...","nowy":false}],
 "warunki_scenariusze":[{"jesli":"...","to":"..."}],
 "os_czasu":[{"czas":"mm:ss","co_widac":"jaki wykres/wskaźnik jest na ekranie","co_mowi":"..."}],
-"sekcje_aplikacji":[{"sekcja":"Pulpit|Terminal/DCA|Chart Lab|Ryzyko|Nastroje|On-chain|Makro|Cykle|Kompas|Akademia|BRIEF|Surowce|Nowa sekcja","co_wyjasnia":"...","sugestia":"...","gdzie":"dokładna ścieżka z MAPY: zakładka → podzakładka → karta","laczy_z":"istniejąca karta/wskaźnik, który to wspiera lub dubluje","forma":"rozbudowa karty|przełącznik w karcie|seria na wykresie|scalenie/średnia z istniejącym|nowa karta obok|nowa sekcja"}],
-"pomysly_dla_cyclemetric":[{"pomysl":"...","dane_darmowe":"...","priorytet":"wysoki|sredni|niski","gdzie":"...","laczy_z":"...","forma":"..."}],
+"sekcje_aplikacji":[{"sekcja":"Pulpit|Terminal/DCA|Chart Lab|Ryzyko|Nastroje|On-chain|Makro|Cykle|Kompas|Akademia|BRIEF|Surowce|Nowa sekcja","co_wyjasnia":"...","sugestia":"...","gdzie":"dokładna ścieżka z MAPY: zakładka → podzakładka → karta","laczy_z":"istniejąca karta/wskaźnik, który to wspiera lub dubluje","forma":"rozbudowa karty|przełącznik w karcie|seria na wykresie|scalenie/średnia z istniejącym|nowa karta obok|nowa sekcja","status":"nowe|rozszerza|juz_jest","istnieje":"istniejąca karta/funkcja, którą to dubluje lub rozszerza"}],
+"pomysly_dla_cyclemetric":[{"pomysl":"...","dane_darmowe":"...","priorytet":"wysoki|sredni|niski","gdzie":"...","laczy_z":"...","forma":"...","status":"nowe|rozszerza|juz_jest","istnieje":"..."}],
 "porownanie_z_aplikacja":[{"wskaznik":"...","u_tworcy":"odczyt/teza w filmie","w_cyclemetric":"nasz odczyt z listy AKTUALNE ODCZYTY albo 'brak'","wniosek":"zgodne / rozbieżne i dlaczego"}],
 "potrzebne_dane":[{"dane":"jakich danych brakuje aplikacji, żeby lepiej odtworzyć analizę z filmu","po_co":"co by to poprawiło","zrodlo_darmowe":"skąd wziąć za darmo albo 'brak'","gdzie":"miejsce z MAPY"}]}
 Opisuj tylko to, co naprawdę słychać i widać.
@@ -271,7 +271,33 @@ Porównaj liczby z filmu z AKTUALNYMI ODCZYTAMI CYCLEMETRIC (jeśli są poniżej
 Każdą sugestię przypisz do miejsca z MAPY. Najpierw szukaj istniejącej karty i proponuj rozbudowę, przełącznik albo scalenie obok podobnych danych; nową kartę tylko, gdy nic nie pasuje.
 Jeśli film NIE dotyczy rynków, inwestowania, ekonomii ani krypto (np. gry, rozrywka), zwróć puste listy "sekcje_aplikacji" i "pomysly_dla_cyclemetric", a resztę wypełnij normalnie (wtedy też puste "porownanie_z_aplikacja" i "potrzebne_dane").
 ${mapa}
+${znane}
 ${odczyty}`;
+
+/** Zasada statusu sugestii: ta sama, której używają automaty w repo (scripts/znane.py). */
+const STATUS_RULE = `Zanim zaproponujesz cokolwiek, sprawdź MAPĘ APLIKACJI, JUŻ W APLIKACJI i JUŻ ZGŁOSZONE.
+- Jeśli aplikacja to już ma albo to już zgłoszono: NIE dodawaj tej sugestii (gdy mimo to ją wpiszesz, "status":"juz_jest").
+- Rozbudowa czegoś, co istnieje: "status":"rozszerza", w "istnieje" nazwa karty, w sugestii tylko to, co dochodzi.
+- "status":"nowe" tylko dla rzeczy, których w aplikacji naprawdę nie ma. Lepiej zero sugestii niż powtórka.`;
+
+/** Co już jest (ostatnie wydania z „Co nowego”) i co już zgłoszono (sugestie z odcinków i artykułów w skrzynce). */
+export function knownTextFrom(rel: Array<{ version: string; date: string; title: string; items: string[] }>, asked: string[]): string {
+  const built = rel.slice(0, 6).map((r) => `- ${r.version} (${r.date}) ${r.title}: ${r.items.map((i) => i.slice(0, 200)).join(' ')}`).join('\n').slice(0, 3000);
+  const seen = new Set<string>();
+  const uniq = asked.filter((t) => { const k = normSugg(t); if (!k || seen.has(k)) return false; seen.add(k); return true; }).slice(0, 35);
+  return [STATUS_RULE, built && `JUŻ W APLIKACJI (ostatnie wydania; tego nie proponuj ponownie):\n${built}`,
+    uniq.length ? `JUŻ ZGŁOSZONE SUGESTIE (nie powtarzaj):\n${uniq.map((t) => `- ${t.slice(0, 150)}`).join('\n')}` : ''].filter(Boolean).join('\n');
+}
+/** Tekst sugestii do porównań: małe litery, bez nawiasów i znaków, pierwsze 80 znaków. */
+export const normSugg = (t: string): string => t.toLowerCase().replace(/\[[^\]]*\]|\([^)]*\)/g, ' ').replace(/[^a-ząćęłńóśźż0-9]+/g, ' ').trim().slice(0, 80);
+async function knownText(): Promise<string> {
+  try {
+    const [{ CHANGELOG }, feed] = await Promise.all([import('../data/changelog'), import('./cowenFeed')]);
+    const eps = feed.cachedCowen()?.episodes ?? [];
+    const asked = eps.flatMap((e) => [...(e.sekcje ?? []).map((x) => x.sugestia ?? ''), ...(e.pomysly ?? []).map((x) => x.pomysl ?? '')]).filter(Boolean);
+    return knownTextFrom(CHANGELOG, asked);
+  } catch { return STATUS_RULE; }
+}
 
 /** Wynik Gemini → karta odcinka (ta sama postać co z automatu w repo). */
 export function toEpisode(v: Video, d: Record<string, unknown>): Episode {
@@ -381,7 +407,7 @@ async function analyzeWith(v: Video, key: string, model: string): Promise<Episod
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
-      body: JSON.stringify({ contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${v.id}` } }, { text: PHONE_PROMPT(v.ch, await appMapText(), appSnapshotText()) }] }],
+      body: JSON.stringify({ contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${v.id}` } }, { text: PHONE_PROMPT(v.ch, await appMapText(), appSnapshotText(), await knownText()) }] }],
         generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }),
     });
     if (!r.ok) {

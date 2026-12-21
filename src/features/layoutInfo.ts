@@ -3,15 +3,16 @@
  * Z tego (razem z LAYOUT) powstaje docs/cowen/mapa-aplikacji.json, którą czyta analiza odcinków,
  * żeby każda sugestia od razu wiedziała, do której istniejącej karty dołożyć nowe dane.
  */
+import { CHANGELOG } from '../data/changelog';
 import { LAYOUT, LIMITS, type Block } from './layout';
 
 export const INFO: Record<string, [nazwa: string, coPokazuje: string]> = {
   compass: ['Przypływ i łódka', 'Werdykt: ryzyko płynności (przypływ: dolar, płynność globalna Fed+EBC+BoJ, HY, 10Y nominalna i realna, S&P a 200W) i ryzyko łączne BTC (łódka: cena 50%, on-chain 30%, nastroje 20% = F&G, uwaga tłumu, dźwignia). Ślad przypływ × łódka z 18 miesięcy i strzałki zmian składników w 30 dni; flaga dolara DXY przy oporze 106–107.'],
-  memo: ['Memo dnia', 'Krótkie podsumowanie dnia: cena, łódka, przypływ (z największą zmianą w 30 dni), cykl, obligacje (reżim krzywej, recesja NY Fed, faza zegara koniunktury), nastroje, makro 7 dni.'],
+  memo: ['Memo dnia', 'Krótkie podsumowanie dnia: cena, łódka, przypływ (z największą zmianą w 30 dni), cykl (z najtrafniejszym spełnionym sygnałem dna/szczytu), „przypomina” (najbliższy okres z historii), obligacje (reżim krzywej, recesja NY Fed, faza zegara koniunktury), nastroje, makro 7 dni.'],
   wycena: ['Szczegóły wyceny', 'Wycena cyklu, dystans do średnich, tempo DCA, zegar cyklu, spadek od ATH.'],
   poziomy: ['Poziomy do obserwacji', 'Ceny-klucze: cena realizowana, kwantyle, golden pocket, wsparcia; pasmo wartości sieci z prawa Metcalfe’a (aktywne adresy, CoinMetrics).'],
   kalkulator: ['Szybki kalkulator', 'Ile BTC za daną kwotę i cenę wejścia; horyzont Saylora: pieniądz, kredyt czy kapitał.'],
-  watch: ['Obserwacja dna i szczytu', 'Lista warunków dna i szczytu (procedura Cowena, Mean Reversion Index w skrajnym decylu, True Market Mean, apatia i euforia tłumu, kapitulacje, dni pod ceną realizowaną na tle 2015/2018/2022, cena przy CVDD Willy’ego Woo, CBBI) z potwierdzeniem; pod listą zwinięte „Kapitulacje i dryf”; krzyż śmierci SMA50/200 w oknie dna z bess i tabela „Krzyż śmierci a dno”; premia do 200W SMA poniżej 5% (strefa okazji) i 3× 200W SMA (strefa euforii).'],
+  watch: ['Obserwacja dna i szczytu', 'Lista warunków dna i szczytu (procedura Cowena, Mean Reversion Index w skrajnym decylu, True Market Mean, apatia i euforia tłumu, kapitulacje, dni pod ceną realizowaną na tle 2015/2018/2022, cena przy CVDD Willy’ego Woo, CBBI) z potwierdzeniem; pod listą zwinięte „Kapitulacje i dryf”; krzyż śmierci SMA50/200 w oknie dna z bess i tabela „Krzyż śmierci a dno”; premia do 200W SMA poniżej 5% (strefa okazji) i 3× 200W SMA (strefa euforii); przy każdym warunku trafność w historii i zwinięty „Ranking trafności sygnałów” (jak często trafiał od 2012 r. i czy jest spełniony teraz).'],
   academy: ['Akademia', 'Poziom 0 dla początkujących (Bitcoin od zera, drabina, lista kontrolna bezpiecznego przechowywania) i 5 poziomów metody Cowena z quizami, w tym pieniądz i stock-to-flow.'],
   know: ['Wnioski z ITC 2026', 'Notatki z wystąpień ITC 2026 (Check, Yusko, McGlone, Pizzino, Wolff, Turner, Hipper, Cowen) z przyciskiem do miejsca w aplikacji, Cardone (nieruchomości + BTC), panel Karsan/Yusko/Cowen (przekonanie i elastyczność, trzy koszyki), Saylor (pieniądz, kredyt, kapitał); Saylor × Cowen: model fortecy, cyfrowy kredyt STRC, próg 2,4% i 3× 200W SMA.'],
   chartlab: ['Chart Lab', 'Wykres świecowy z interwałami, wskaźnikami, rysunkami, nakładką cykli, replayem i paskiem zdarzeń (⚡ wiadomości, dane makro z odczytem); warstwa SMA 150 (reżim Nasdaq i BTC), mnożnik 200W SMA z liniami 1,05 i 3.'],
@@ -50,6 +51,7 @@ export const INFO: Record<string, [nazwa: string, coPokazuje: string]> = {
   commodities: ['Surowce i energia', 'Ropa, diesel, gaz, metale i złoto z ryzykiem 0–1; destrukcja popytu (miedź + ropa vs inflacja oczekiwana), kaskada BTC → miedź → ropa → akcje; proporcje cyklu; miedź/złoto jako „uczciwa” rentowność 10Y (Gundlach).'],
   bottomorder: ['Kolejność dołków', 'Kolejność dołków: złoto → akcje → BTC; S&P 500 a 50-dniowa SMA (kapitulacja akcji) i uproszczona teoria Dowa; BTC w uncjach złota (rejon 10 oz dna 2022), półprzewodniki SOXX: obsunięcie, siła do S&P 500, krzyż śmierci; SMA 150 dni: Nasdaq-100 i BTC (reżim risk-on/off).'],
   where: ['Gdzie jesteśmy', 'Zegary cykli na żywych danych: halving, szczyt, okno dna, Fed, sezonowość, kruchość późnego cyklu.'],
+  analog: ['Dziś przypomina…', 'Najbardziej podobne okresy z historii BTC: wykres ostatniego pół roku nałożony na tamten okres, z datami pod palcem i tym, co działo się dalej.'],
   cycleclock: ['Zegar cyklu', 'Pozycja w cyklu 4-letnim na tarczy.'],
   cycles: ['Porównywarka cykli BTC', 'Nałożone cykle BTC od dołka, szczytu, cyklu Fed albo rok do roku (BTC, S&P 500, Nasdaq) z wyborem lat cyklu prezydenckiego: midterm, przedwyborcze, wyborcze, po wyborach; zwrot 4-letni (kroczący CAGR) BTC, Nasdaq, S&P 500, złota i M2 na tle progu 2,4%; średnia zamkniętych cykli z pasem ±1σ, zwrot szczyt → szczyt i dno → dno (średnia 3 ostatnich), dolar DXY w trybie Rok do roku, próg 10,5% w zwrocie 4-letnim.'],
   drawdown: ['Obsunięcie od szczytu', 'Spadek od szczytu każdego cyklu w dniach od szczytu.'],
@@ -84,7 +86,10 @@ export interface MapEntry { sciezka: string; przelacznik?: string; karty: MapCar
 const card = (id: string): MapCard => ({ id, nazwa: INFO[id]?.[0] ?? id, co_pokazuje: INFO[id]?.[1] ?? '' });
 
 /** Mapa aplikacji dla analizy odcinków: gdzie co leży i do czego dołożyć nowe dane. */
-export function buildAppMap(): { zasady: string[]; sekcje: MapEntry[] } {
+/** Ostatnie wydania aplikacji: automaty sugestii czytają je, żeby nie proponować tego, co już jest. */
+export interface BuiltEntry { wersja: string; data: string; tytul: string; punkty: string[] }
+
+export function buildAppMap(): { zasady: string[]; sekcje: MapEntry[]; ostatnio_dodane: BuiltEntry[] } {
   const sekcje: MapEntry[] = [];
   for (const t of LAYOUT) for (const s of t.subs) {
     const base = [t.page === 'analiza' ? 'Analiza' : '', t.label, t.subs.length > 1 ? s.label : ''].filter(Boolean).join(' → ');
@@ -102,7 +107,9 @@ export function buildAppMap(): { zasady: string[]; sekcje: MapEntry[] } {
       `Limity: ${LIMITS.tabs} zakładek Analizy, ${LIMITS.subs} podzakładki na zakładkę, ${LIMITS.blocks} bloki na ekran, ${LIMITS.items} pozycji w przełączniku.`,
       'Start → Pulpit → Agregat rynku: jedna biała linia rynku światowego bez krypto, z sześciu filarów (dodruk i ilość pieniądza, Fed i dolar, giełda i wycena, stres finansowy, gospodarka, inflacja) na osi kryzys (0, czerwień) – dodruk i pompowanie (1, zieleń). BTC tylko do porównania. Nowy wskaźnik makro dołóż jako składnik filaru w src/math/worldPulse.ts.',
       'Przy każdej zmianie sprawdź, czy coś przenieść, scalić albo schować w przełącznik. Źródło prawdy: src/features/layout.ts.',
+      'Nie proponuj tego, co już jest: sprawdź opisy kart i „ostatnio_dodane”. Rozbudowę istniejącej karty oznacz statusem „rozszerza” i opisz tylko to, co dochodzi.',
     ],
     sekcje,
+    ostatnio_dodane: CHANGELOG.slice(0, 8).map((r) => ({ wersja: r.version, data: r.date, tytul: r.title, punkty: r.items })),
   };
 }

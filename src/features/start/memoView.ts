@@ -13,6 +13,8 @@ import { upcoming } from '../macro/events';
 import { bondSentence } from '../../math/yieldCurve';
 import { clockTrail, PHASES } from '../../math/businessCycle';
 import { esc, fx, live, navAttr, sgn } from '../ui';
+import { bestNowLine } from '../compass/signalRank';
+import { analogLine } from '../cycles/analogView';
 import { aggregate30dAgo, aggregateNowValue } from './aggregateView';
 import { pulseTrend, pulseZone } from '../../math/marketAggregate';
 import { consensusSentence, expertConsensus } from '../../math/expertTheses';
@@ -122,7 +124,8 @@ function memoLines(): { head: string; cls: string; rows: Array<[string, string, 
     ['Cena', `${Math.round(cur.price).toLocaleString('pl-PL')} USD${p7 ? `, 7 dni ${sgn((cur.price / p7 - 1) * 100, 1, '%')}` : ''}${ath ? `, ${sgn((cur.price / ath - 1) * 100, 0, '%')} od ATH` : ''}${band}.`, { page: 'analiza', an: 'chart' }],
     ['Łódka', cur.risk == null ? 'Brak ryzyka ceny.' : `Ryzyko ceny ${fx(cur.risk, 2)} (${zone(cur.risk)})${cur.sum == null ? '' : `, łączne ${fx(cur.sum, 2)}`}${cur.z == null ? '' : `, MVRV Z ${fx(cur.z, 2)}`}${(() => { const m = mriNow(); return m ? `, Mean Reversion decyl ${m.decile}/10` : ''; })()}${w.cbbi == null ? '' : `, CBBI ${Math.round(w.cbbi)}/100`}${w.cvdd == null ? '' : `, ${sgn((cur.price / w.cvdd - 1) * 100, 0, '%')} nad CVDD`}.`, { page: 'analiza', an: 'kompas' }],
     ['Przypływ', cur.liq == null ? 'Czekam na dane FRED.' : `Ryzyko płynności ${fx(cur.liq, 2)}${w.liquidity3mAgo != null ? `, 3 mies. temu ${fx(w.liquidity3mAgo, 2)}` : ''}: ${cur.liq < 0.45 ? 'warunki sprzyjają' : cur.liq > 0.6 ? 'warunki ciasne' : 'warunki mieszane'}.${(() => { const m = liqMover(); return m ? ' ' + m : ''; })()}`, { page: 'analiza', an: 'kompas' }],
-    ['Cykl', w.daysFromTop == null ? '—' : `Dzień ${w.daysFromTop} od szczytu cyklu${w.bottomWindow ? `, dna poprzednich cykli w dniach ${w.bottomWindow[0]}–${w.bottomWindow[1]}` : ''}. Lista dna: ${b.met}/${b.known}, szczytu: ${t.met}/${t.known}.`, { page: 'analiza', an: 'kompas' }],
+    ['Cykl', w.daysFromTop == null ? '—' : `Dzień ${w.daysFromTop} od szczytu cyklu${w.bottomWindow ? `, dna poprzednich cykli w dniach ${w.bottomWindow[0]}–${w.bottomWindow[1]}` : ''}. Lista dna: ${b.met}/${b.known}, szczytu: ${t.met}/${t.known}.${bestNowLine([...b.items, b.confirm, ...t.items, t.confirm])}`, { page: 'analiza', feat: 'watch' }],
+    ...((): Array<[string, string, Record<string, unknown>]> => { const l = analogLine(); return l ? [['Przypomina', l, { page: 'analiza', feat: 'analog' }]] : []; })(),
     ['Obligacje', (bondSentence((id) => D.macro?.[id]?.pts) ?? 'Czekam na dane FRED.') + (() => {
       const M = D.macro ?? {};
       if (!M.UNRATE?.pts?.length || !M.CPIAUCSL?.pts?.length) return '';

@@ -89,7 +89,7 @@ export const LAYOUT: Tab[] = [
     ] },
   ] },
   { page: 'analiza', id: 'cycles', label: 'Cykle', subs: [
-    { id: 'gdzie', label: 'Gdzie jesteśmy', blocks: ['where', 'cycleclock'] },
+    { id: 'gdzie', label: 'Gdzie jesteśmy', blocks: ['where', 'analog', 'cycleclock'] },
     { id: 'btc', label: 'Cykle BTC', blocks: [
       { sw: 'cy-btc', title: 'Cykle BTC', items: [
         ['Porównywarka', 'cycles'], ['Obsunięcie', 'drawdown'], ['Rytm Loukasa', 'loukas'],

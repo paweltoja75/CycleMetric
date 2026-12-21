@@ -24,6 +24,7 @@ import { riskColor } from '../risk/riskChartView';
 import { socialSeries } from '../sentiment/crowdSignals';
 import { dateUtc, esc, fx, live, navAttr, sgn } from '../ui';
 import { academyHtml, bindAcademy } from './academy';
+import { annotate, rankHtml, setFngHistory } from './signalRank';
 
 /**
  * Zakładka „Kompas” (Analiza): przypływ (płynność) + łódka (BTC), obserwacja dna i szczytu,
@@ -199,8 +200,19 @@ function trailPoints(): Array<{ t: number; liq: number; sum: number }> {
   return out;
 }
 
+/** Historia F&G (ślad Kompasu i ranking trafności); pobierana raz, potem odświeża oba widoki. */
+function ensureFng(): void {
+  if (fngAsked) return;
+  fngAsked = true;
+  loadFng().then((r) => {
+    fngHist = r.pts;
+    setFngHistory(r.pts);
+    document.querySelectorAll<HTMLElement>('[data-feat="compass"], [data-feat="watch"]').forEach((x) => x.dispatchEvent(new Event('cm-redraw')));
+  }).catch(() => undefined);
+}
+
 function trailHtml(): string {
-  if (!fngAsked) { fngAsked = true; loadFng().then((r) => { fngHist = r.pts; document.querySelectorAll<HTMLElement>('[data-feat="compass"]').forEach((x) => x.dispatchEvent(new Event('cm-redraw'))); }).catch(() => undefined); }
+  ensureFng();
   const pts = trailPoints();
   if (pts.length < 2) return '<p class="sm">Za mało historii, żeby narysować ślad (potrzebne dane FRED i on-chain z kilku miesięcy).</p>';
   const W = 300, H = 220, P = 8;
@@ -279,7 +291,7 @@ function watchCard(title: string, w: ReturnType<typeof bottomWatch>, note: strin
 
 function watchHtml(): string {
   const [b, t] = watchCards();
-  return `<div data-cw>${b}</div><div data-feat='capit'></div><div data-cw2>${t}</div>${crossHtml()}`;
+  return `<div data-cw>${b}</div><div data-feat='capit'></div><div data-cw2>${t}</div><div data-cw3>${rankNow()}</div>${crossHtml()}`;
 }
 
 /** Tabela krzyży śmierci BTC: dno przed czy po przecięciu (sugestie #182, #191). */
@@ -292,10 +304,22 @@ function crossHtml(): string {
     <p class="sm">Dołek = najniższe zamknięcie od 90 dni przed krzyżem do krzyża złotego. Bessa = dołek ponad 50% pod szczytem. Cowen: w bessach dno przychodziło dopiero wiele miesięcy po krzyżu śmierci, w korektach hossy blisko niego. Ten sam warunek liczy się na liście Obserwacja dna.</p></details></div>`;
 }
 
+let rankOpen = false;
+function bindRank(el: HTMLElement): void {
+  el.querySelector('[data-rank-d]')?.addEventListener('toggle', (e) => { rankOpen = (e.currentTarget as HTMLDetailsElement).open; });
+}
+/** Ranking trafności z bieżącymi listami (kolumna „teraz”). */
+function rankNow(): string {
+  const i = watchInput();
+  const b = bottomWatch(i), t = topWatch(i);
+  return rankHtml([...b.items, b.confirm, ...t.items, t.confirm]).replace('<details data-rank-d>', `<details data-rank-d${rankOpen ? ' open' : ''}>`);
+}
+
 function watchCards(): [string, string] {
   const i = watchInput();
-  return [watchCard('Obserwacja dna', bottomWatch(i), 'Warunki z procedury, którą Cowen opisał w memo z 2026 r. Im więcej spełnionych, tym bliżej strefy akumulacji. Potwierdzenie przychodzi po fakcie: samo odzyskanie 200W SMA w 2022 r. było fałszywym sygnałem.'),
-    watchCard('Obserwacja szczytu', topWatch(i), 'Szczyty kolejnych cykli były niższe w MVRV Z i ryzyku (malejące zwroty), więc nie czekaj, aż wszystko zaświeci się na czerwono. Sprzedawaj w krokach.')];
+  const ann = (w: ReturnType<typeof bottomWatch>) => ({ ...w, items: annotate(w.items), confirm: annotate([w.confirm])[0] });
+  return [watchCard('Obserwacja dna', ann(bottomWatch(i)), 'Warunki z procedury, którą Cowen opisał w memo z 2026 r. Im więcej spełnionych, tym bliżej strefy akumulacji. Potwierdzenie przychodzi po fakcie: samo odzyskanie 200W SMA w 2022 r. było fałszywym sygnałem.'),
+    watchCard('Obserwacja szczytu', ann(topWatch(i)), 'Szczyty kolejnych cykli były niższe w MVRV Z i ryzyku (malejące zwroty), więc nie czekaj, aż wszystko zaświeci się na czerwono. Sprzedawaj w krokach.')];
 }
 
 const CYCLE_COLORS = ['#7f8ca1', '#a78bfa', '#38bdf8', '#f59e0b'];
@@ -355,11 +379,14 @@ export function mountWatch(el: HTMLElement): void {
   live(el, () => {
     // Listy odświeżamy w miejscu, żeby zagnieżdżone „Kapitulacje i dryf” nie traciły stanu.
     const cw = el.querySelector<HTMLElement>('[data-cw]'), cw2 = el.querySelector<HTMLElement>('[data-cw2]');
-    if (cw && cw2) { const [b, t] = watchCards(); cw.innerHTML = b; cw2.innerHTML = t; return; }
+    const cw3 = el.querySelector<HTMLElement>('[data-cw3]');
+    if (cw && cw2) { const [b, t] = watchCards(); cw.innerHTML = b; cw2.innerHTML = t; if (cw3) { cw3.innerHTML = rankNow(); bindRank(el); } return; }
     el.innerHTML = watchHtml();
+    bindRank(el);
     window.__CM_FEAT__?.(el);
   });
   void loadCycleGauges().then((got) => got && el.dispatchEvent(new Event('cm-redraw')));
+  ensureFng();
 }
 
 export function mountMidtermMonths(el: HTMLElement): void {
