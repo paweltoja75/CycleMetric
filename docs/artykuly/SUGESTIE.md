@@ -9,6 +9,9 @@ Generowane automatycznie (automat artykułów, Groq).
 - dodanie serii "Quantum Risk Indicator" prezentującej stopień zagrożenia kwantowego · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z-Score i Hash Ribbons · forma: nowa seria na istniejącym wykresie ([2026-12-19 · Przegląd newsów](wpisy/2026-12-19_przegl-d-news-w_news-2.md))
 - dodanie wykresu "Whale Address Migration Tracker" pokazującego przepływy między typami adresów · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Przepływy ETF i Podaż stablecoinów · forma: nowa seria na istniejącym wykresie ([2026-12-19 · Przegląd newsów](wpisy/2026-12-19_przegl-d-news-w_news-2.md))
 
+## Chart Lab
+- Dodanie warstwy "Floor Support" z możliwością zaznaczenia poziomu 40 k i 42,5 k jako stałych linii na wykresie · gdzie: Analiza → Chart Lab → Opcje wykresu · łączy z: istniejąca karta "Chart Lab" (dodatek do istniejących linii trendu) · forma: nowa karta obok wskazanej ([2026-12-21 · Ecoinometrics](wpisy/2026-12-21_ecoinometrics_1f7353.md))
+
 ## Cykle
 - dodaj marker "Cryptographic Risk Phase" w zakładce "Gdzie jesteśmy" wskazujący na potrzebę aktualizacji protokołu · gdzie: Analiza → Cykle → Gdzie jesteśmy · łączy z: Zegar cyklu, Porównywarka cykli BTC · forma: przełącznik/opcja w karcie ([2026-12-18 · Checkonchain](wpisy/2026-12-18_checkonchain_07fc5f.md))
 - dodaj sekcję "Reżimy cyklu" prezentującą prawdopodobieństwo korzystnego reżimu na podstawie historycznych wskaźników (volatility, realized price) · gdzie: Analiza → Cykle → Gdzie jesteśmy · łączy z: Zegar cyklu, Porównywarka cykli BTC · forma: rozbudowa istniejącej karty ([2020-01-05 · Benjamin Cowen: raporty](wpisy/2020-01-05_benjamin-cowen-raporty_1eadb3.md))
@@ -54,6 +57,7 @@ Generowane automatycznie (automat artykułów, Groq).
 - dodaj przełącznik "Status soft‑forków" umożliwiający podgląd postępu implementacji i daty planowanych aktywacji · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z-Score i cena; Koszt nabycia holderów · forma: przełącznik/opcja w karcie ([2026-12-21 · Checkonchain](wpisy/2026-12-21_checkonchain_4c8f51.md))
 
 ## On-chain i ETF
+- Rozszerzyć kartę "Szczegóły on-chain" o serię "ETF net outflow (Nov 2026)" z podkreśleniem jednorazowego odpływu > 5 bn USD · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: istniejąca karta "Przepływy ETF" · forma: rozbudowa istniejącej karty ([2026-12-21 · Ecoinometrics](wpisy/2026-12-21_ecoinometrics_1f7353.md))
 - rozbuduj kartę "Realized price" o wykres miesięcznej liczby dni poniżej tego poziomu oraz historię bear marketów · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z‑Score, Koszt nabycia holderów · forma: nowa seria na istniejącym wykresie ([2020-01-05 · Benjamin Cowen: raporty](wpisy/2020-01-05_benjamin-cowen-raporty_1eadb3.md))
 
 ## On-chain i ETF → Szczegóły on-chain
@@ -97,5 +101,6 @@ Generowane automatycznie (automat artykułów, Groq).
 - Wprowadź dodatkowy parametr "Late‑Cycle Risk" oparty na kombinacji CPI i initial claims · gdzie: Analiza → Ryzyko → Ryzyko · łączy z: Wskaźnik ryzyka · forma: rozbudowa istniejącej karty ([2026-05-18 · Benjamin Cowen: raporty](wpisy/2026-05-18_benjamin-cowen-raporty_6456ef.md))
 
 ## Ryzyko → Sentyment → Nastroje
+- Wprowadzić wskaźnik "ETF sentiment shift" oparty na stosunku inflow/outflow w ostatnich 14 dniach, wyświetlany w sekcji Nastroje · gdzie: Analiza → Ryzyko → Sentyment → Nastroje · łączy z: istniejąca karta "Strach i chciwość w czasie" · forma: nowa seria na istniejącym wykresie ([2026-12-21 · Ecoinometrics](wpisy/2026-12-21_ecoinometrics_1f7353.md))
 - Dodanie krótkiego alertu o ryzyku technologicznym (Quantum Risk) z linkiem do analizy · gdzie: Analiza → Ryzyko → Sentyment → Nastroje · łączy z: Obecny wskaźnik Fear & Greed · forma: nowa karta obok wskazanego wskaźnika ([2026-12-21 · Przegląd newsów](wpisy/2026-12-21_przegl-d-news-w_news-2.md))
 - Nowy przełącznik „Social Risk” w sekcji Nastroje · gdzie: Analiza → Ryzyko → Sentyment → Nastroje · łączy z: F&G Index · forma: przełącznik/opcja w karcie ([2026-01-15 · Benjamin Cowen: raporty](wpisy/2026-01-15_benjamin-cowen-raporty_c97e64.md))

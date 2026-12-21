@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-21T16:11:18Z",
+"updated": "2026-12-21T21:12:26Z",
 "articles": [
 {
 "id": "a-fec1e08b2360",
@@ -90,6 +90,113 @@
 ],
 "zgodnosc": "",
 "sekcje": [],
+"pomysly": []
+},
+{
+"id": "a-1f735320d201",
+"kind": "art",
+"title": "Is Bitcoin Finding a Floor at $40K?",
+"date": "2026-12-21",
+"pub": "2026-12-21T13:31:13Z",
+"ch": "Ecoinometrics",
+"url": "https://ecoinometrics.substack.com/p/is-bitcoin-finding-a-floor-at-40k",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-21_ecoinometrics_1f7353.md",
+"teza": "Bitcoin ma większe szanse utrzymać się powyżej 40 000 USD niż początkowo zakładano.",
+"nastawienie": "mieszany",
+"horyzont": "tygodnie",
+"streszczenie": "Artykuł analizuje, czy Bitcoin może utrzymać się powyżej 40 000 USD po silnym odpływie ponad 6 mld USD z ETF‑ów w listopadzie oraz po odbiciu od 41 000 USD na początku grudnia. Autor wskazuje, że po krótkiej korekcie pod 42 500 USD popyt powrócił, co zwiększa prawdopodobieństwo utrzymania się poziomu 40 000 USD, choć nie ocenia, czy jest to atrakcyjny punkt wejścia przy cenie 46 000 USD. Wnioskiem jest, że floor może się utrzymać, ale dalsze potwierdzenie wymaga obserwacji przepływów ETF i reakcji kupujących.",
+"punkty": [
+"Na początku grudnia Bitcoin odbił się od 41 000 USD, co początkowo budziło sceptycyzm co do utrzymania poziomu 40 000 USD.",
+"W listopadzie z ETF‑ów wypłynęło ponad 6 mld USD, co wywołało silną presję sprzedażową.",
+"Po dwóch tygodniach cena wciąż utrzymywała się w okolicach 40 000 USD, a po kolejnej korekcie kupujący wkroczyli przy 42 500 USD.",
+"Autor podkreśla, że kluczowe będzie dalsze zachowanie się inwestorów ETF‑owych oraz potwierdzenie poziomu wsparcia.",
+"Pełna decyzja inwestycyjna jest dostępna w płatnej subskrypcji Ecoinometrics."
+],
+"liczby": [
+"Bounce price at start of December: 41 000 USD (beginning of December 2026)",
+"ETF outflows in November: 6 billion USD (November 2026)",
+"Current trading range after two weeks: ≈40 000 USD (late December 2026)",
+"Buyers entry level after sell‑off: 42 500 USD (Wednesday 2026‑12‑18)"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "ETF net outflow (Nov 2026)",
+"o": "‑6 bn USD",
+"i": "Wysoki odpływ zwiększa presję spadkową i osłabia wsparcie flooru 40 k",
+"nowy": false
+},
+{
+"n": "Buyers entry level",
+"o": "42 500 USD",
+"i": "Poziom ten może pełnić funkcję nowego wsparcia powyżej 40 k.",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli ETF net outflow > 5 bn USD → Cena BTC spadnie poniżej 38 000 USD",
+"Jeśli ETF net inflow > 5 bn USD → Cena BTC wzrośnie powyżej 46 000 USD",
+"Jeśli btc_cena < 38 000 USD → Utrata flooru 40 k, dalsze spadki"
+],
+"scen": [
+{
+"jesli": "ETF net outflow > 5 bn USD",
+"to": "Cena BTC spadnie poniżej 38 000 USD",
+"kierunek": "niedzwiedzi",
+"mierniki": []
+},
+{
+"jesli": "ETF net inflow > 5 bn USD",
+"to": "Cena BTC wzrośnie powyżej 46 000 USD",
+"kierunek": "byczy",
+"mierniki": []
+},
+{
+"jesli": "btc_cena < 38 000 USD",
+"to": "Utrata flooru 40 k, dalsze spadki",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 38000.0
+}
+]
+}
+],
+"zgodnosc": "",
+"sekcje": [
+{
+"sekcja": "Chart Lab",
+"co_wyjasnia": "Poziom wsparcia 40 k oraz wejściowy poziom 42,5 k z artykułu",
+"sugestia": "Dodanie warstwy \"Floor Support\" z możliwością zaznaczenia poziomu 40 k i 42,5 k jako stałych linii na wykresie",
+"gdzie": "Analiza → Chart Lab → Opcje wykresu",
+"laczy_z": "istniejąca karta \"Chart Lab\" (dodatek do istniejących linii trendu)",
+"forma": "nowa karta obok wskazanej",
+"status": "nowe",
+"istnieje": ""
+},
+{
+"sekcja": "On-chain i ETF",
+"co_wyjasnia": "Wykres przepływów ETF pokazuje duży odpływ w listopadzie, co jest kluczowe w analizie artykułu",
+"sugestia": "Rozszerzyć kartę \"Szczegóły on-chain\" o serię \"ETF net outflow (Nov 2026)\" z podkreśleniem jednorazowego odpływu > 5 bn USD",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "istniejąca karta \"Przepływy ETF\"",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Przepływy ETF"
+},
+{
+"sekcja": "Ryzyko → Sentyment → Nastroje",
+"co_wyjasnia": "Ocena, czy inwestorzy ETF‑owi „łagodzą” sprzedaż, co wpływa na nastroje rynkowe",
+"sugestia": "Wprowadzić wskaźnik \"ETF sentiment shift\" oparty na stosunku inflow/outflow w ostatnich 14 dniach, wyświetlany w sekcji Nastroje",
+"gdzie": "Analiza → Ryzyko → Sentyment → Nastroje",
+"laczy_z": "istniejąca karta \"Strach i chciwość w czasie\"",
+"forma": "nowa seria na istniejącym wykresie",
+"status": "nowe",
+"istnieje": ""
+}
+],
 "pomysly": []
 },
 {
