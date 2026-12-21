@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GROUPS, TOOL_DEFS, barPatternCandles, forecastStatus, ghostCandles, hitGeometry, toolPoints, volumeProfile, type View } from '../src/ui/chart/drawTools';
+import { GROUPS, TOOL_DEFS, barPatternCandles, circleThrough, forecastStatus, forkOrigin, ghostCandles, hitGeometry, postHandle, rotRectCorners, tableRows, toolPoints, volumeProfile, type View } from '../src/ui/chart/drawTools';
 
 const view = { plotW: 400, plotH: 300, bars: [], pt: (a: { t: number; p: number }) => ({ x: a.t, y: a.p }), xOfT: (t: number) => t, yOf: (p: number) => p, pOf: (y: number) => y, idxOf: (t: number) => t, timeOfI: (i: number) => i } as unknown as View;
 
@@ -67,5 +67,63 @@ describe('prognozowanie (panel jak w TradingView)', () => {
     expect(pocPrice).toBeLessThanOrEqual(bars[10].h);
     expect(pr.va[0]).toBeLessThanOrEqual(pr.poc);
     expect(pr.va[1]).toBeGreaterThanOrEqual(pr.poc);
+  });
+});
+
+describe('lewy pasek jak w TradingView (kolejność z zrzutów Saz, 21.12.2026)', () => {
+  const names = (g: string, sec: string) => TOOL_DEFS.filter((t) => t.group === g && t.section === sec).map((t) => t.name);
+  it('Linie', () => {
+    expect(names('lines', 'Linie')).toEqual(['Linia trendu', 'Promień', 'Linia informacyjna', 'Linia rozszerzona', 'Kąt trendu', 'Linia pozioma', 'Promień poziomy', 'Linia pionowa', 'Linia krzyżowa']);
+    expect(names('lines', 'Kanały')).toEqual(['Kanał równoległy', 'Trend regresji', 'Płaski szczyt/dołek', 'Kanał rozłączny']);
+    expect(names('lines', 'Widły')).toEqual(['Widły', 'Schiff pitchfork', 'Zmodyfikowane widły Schiffa', 'Inside pitchfork']);
+  });
+  it('Fibonacci i Gann', () => {
+    expect(names('fib', 'Fibonacci')).toEqual(['Zniesienie Fibonacciego', 'Rozszerzenie fib oparte na trendzie', 'Kanał Fibonacciego', 'Strefy czasowe Fibonacciego', 'Wachlarz oporu prędkości Fibonacciego', 'Czas fib oparty na trendzie', 'Okręgi Fibonacciego', 'Spirala Fibonacciego', 'Łuki oporu prędkości Fibonacciego', 'Klin Fibonacciego', 'Wachlarz']);
+    expect(names('fib', 'Gann')).toEqual(['Prostokąt Ganna', 'Stały kwadrat Ganna', 'Kwadrat Ganna', 'Wachlarz Ganna']);
+  });
+  it('Formacje', () => {
+    expect(names('patterns', 'Formacje wykresu')).toEqual(['Formacja XABCD', 'Formacja Cypher', 'Głowa i ramiona', 'Formacja ABCD', 'Formacja trójkąta', 'Formacja three drives']);
+    expect(names('patterns', 'Cykle')).toEqual(['Linie cykliczne', 'Cykle czasowe', 'Linia sinusoidalna']);
+  });
+  it('Kształty', () => {
+    expect(names('shapes', 'Pędzle')).toEqual(['Pędzel', 'Zakreślacz']);
+    expect(names('shapes', 'Strzałki')).toEqual(['Znacznik strzałki', 'Strzałka', 'Znacznik strzałki w górę', 'Znacznik strzałki w dół']);
+    expect(names('shapes', 'Kształty')).toEqual(['Prostokąt', 'Obrócony prostokąt', 'Ścieżka', 'Okrąg', 'Elipsa', 'Polilinia', 'Trójkąt', 'Łuk', 'Krzywa', 'Podwójna krzywa']);
+  });
+  it('Tekst', () => {
+    expect(names('text', 'Tekst i notatki')).toEqual(['Tekst', 'Notatka', 'Notatka cenowa', 'Pinezka', 'Tabela', 'Dymek', 'Komentarz', 'Etykieta ceny', 'Drogowskaz', 'Znacznik flagi']);
+    expect(names('text', 'Zawartość')).toEqual(['Obraz', 'Post', 'Pomysł']);
+    expect(toolPoints('path')).toBe(-1);
+    expect(toolPoints('polyline')).toBe(-1);
+  });
+});
+
+describe('geometria nowych narzędzi', () => {
+  it('widły: Andrews z A, Schiff w połowie ceny, zmodyfikowane w połowie A–B', () => {
+    const a = { x: 0, y: 100 };
+    const b = { x: 40, y: 20 };
+    expect(forkOrigin('pitchfork', a, b)).toEqual(a);
+    expect(forkOrigin('schiff', a, b)).toEqual({ x: 0, y: 60 });
+    expect(forkOrigin('mschiff', a, b)).toEqual({ x: 20, y: 60 });
+  });
+  it('okrąg przez 3 punkty i obrócony prostokąt', () => {
+    const k = circleThrough({ x: -10, y: 0 }, { x: 0, y: 10 }, { x: 10, y: 0 })!;
+    expect(k.x).toBeCloseTo(0);
+    expect(k.y).toBeCloseTo(0);
+    expect(k.r).toBeCloseTo(10);
+    expect(circleThrough({ x: 0, y: 0 }, { x: 1, y: 1 }, { x: 2, y: 2 })).toBeNull();
+    const r = rotRectCorners({ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 5, y: 4 });
+    expect(r[2].x).toBeCloseTo(10);
+    expect(r[2].y).toBeCloseTo(4);
+  });
+  it('tabela i post', () => {
+    expect(tableRows('A|B;1|2\n3|4')).toEqual([['A', 'B'], ['1', '2'], ['3', '4']]);
+    expect(postHandle('https://x.com/BenjaminCowen/status/1')).toBe('@BenjaminCowen');
+    expect(postHandle('')).toBe('Post z X');
+  });
+  it('trafianie: polilinia zamknięta, obrócony prostokąt', () => {
+    const d = { id: 'p', type: 'polyline', tf: '1D', closed: true, pts: [{ t: 0, p: 0 }, { t: 100, p: 0 }, { t: 100, p: 100 }] };
+    expect(hitGeometry(view, d, 50, 50, 4)).toBe(true);
+    expect(hitGeometry(view, { ...d, closed: false }, 50, 50, 4)).toBe(false);
   });
 });

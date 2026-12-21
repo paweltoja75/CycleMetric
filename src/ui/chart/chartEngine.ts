@@ -17,6 +17,9 @@ export interface Bar {
 /** 'cursor' albo id narzędzia z przybornika (drawTools.ts). */
 export type ToolId = string;
 export type DrawingType = string;
+export type CursorStyle = 'cross' | 'hcross' | 'vcross' | 'dot' | 'arrow' | 'demo' | 'magic' | 'eraser';
+/** narzędzia bez rysunku: powiększanie i Zakres AI */
+export const TEMP_TOOLS = new Set(['zoom', 'airange']);
 
 export interface Anchor {
   t: number;
@@ -35,6 +38,14 @@ export interface Drawing {
   color?: string;
   /** tekst dla narzędzi tekstowych */
   text?: string;
+  /** link (post z X, pomysł) */
+  url?: string;
+  /** obraz jako data URL (pomniejszony) */
+  img?: string;
+  /** wielkość emotikony, naklejki, ikony (px) */
+  size?: number;
+  /** polilinia zamknięta w wielokąt */
+  closed?: boolean;
 }
 
 export interface ChartMarker {
@@ -55,7 +66,7 @@ export interface ChartEvent {
   past?: boolean;
 }
 
-import { hitGeometry, paintTool, toolPoints, TEXT_TOOLS, type View } from './drawTools';
+import { EMOJI_TOOLS, hitGeometry, paintTool, toolPoints, TEXT_TOOLS, type View } from './drawTools';
 import { type ActiveIndicator, type IndOut, indicatorDef, runIndicator, visGroup, volumeProfile } from '../../math/indicators';
 
 export interface LayerFlags {
@@ -75,6 +86,14 @@ export interface ChartOptions {
   timeframe: string;
   pair?: string;
   magnet?: boolean;
+  /** silny magnes: zawsze przyciąga do O/H/L/C (słaby tylko blisko świecy) */
+  magnetStrong?: boolean;
+  /** magnes przyciąga także do linii wskaźników na wykresie */
+  magnetInd?: boolean;
+  /** po narysowaniu narzędzie zostaje włączone (Kontynuuj rysowanie) */
+  keepDrawing?: boolean;
+  /** zaznaczony zakres dat dla Zakresu AI */
+  onAiRange?: (fromT: number, toT: number) => void;
   decimals?: number;
   unit?: string;
   layers?: LayerFlags;
@@ -113,7 +132,9 @@ type Drag =
   | { kind: 'draw'; id: string }
   | { kind: 'move'; id: string; start: Anchor; orig: Anchor[] }
   | { kind: 'handle'; id: string; idx: number }
-  | { kind: 'cross' };
+  | { kind: 'cross' }
+  | { kind: 'sel' }
+  | { kind: 'trail' };
 
 function css(name: string, fallback: string): string {
   const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -175,6 +196,19 @@ export class ChartEngine {
   private selected: string | null = null;
   private pending: string | null = null;
   private cross: { x: number; y: number } | null = null;
+  /** styl kursora (menu Kursor): krzyżyk, sam poziom, sam pion, kropka, strzałka, demonstracyjny, magia, gumka */
+  private cursorStyle: CursorStyle = 'cross';
+  /** ślad kursora demonstracyjnego i magii (znika po chwili) */
+  private trail: Array<{ x: number; y: number; at: number }> = [];
+  /** dymek z wartościami świecy po dłuższym naciśnięciu */
+  private valTip = true;
+  private crossLong = false;
+  /** tymczasowe zaznaczenie: powiększanie albo Zakres AI (w indeksach świec i cenach) */
+  private sel: { kind: 'zoom' | 'ai'; i0: number; i1: number; p0: number; p1: number } | null = null;
+  private aiBand: { t0: number; t1: number } | null = null;
+  private zoomStack: Array<{ from: number; to: number; auto: boolean; yMin: number; yMax: number }> = [];
+  /** typy rysunków ukryte z menu Oko (np. pozycje) */
+  private hiddenTypes = new Set<string>();
   private pointers = new Map<number, PointerEvent>();
   private drag: Drag | null = null;
   private downAt = { x: 0, y: 0, time: 0 };
@@ -357,6 +391,81 @@ export class ChartEngine {
 
   isMagnet(): boolean {
     return !!this.opts.magnet;
+  }
+
+  /** Magnes: 'off', 'weak' (tylko blisko świecy) albo 'strong' (zawsze); ind = także linie wskaźników. */
+  setMagnetMode(mode: 'off' | 'weak' | 'strong', ind = false): void {
+    this.opts.magnet = mode !== 'off';
+    this.opts.magnetStrong = mode === 'strong';
+    this.opts.magnetInd = ind;
+  }
+
+  setKeepDrawing(on: boolean): void {
+    this.opts.keepDrawing = on;
+  }
+
+  setCursorStyle(s: CursorStyle): void {
+    this.cursorStyle = s;
+    this.tool = 'cursor';
+    this.pending = null;
+    this.trail = [];
+    this.canvas.style.cursor = s === 'arrow' ? 'default' : s === 'eraser' ? 'cell' : s === 'dot' || s === 'demo' || s === 'magic' ? 'none' : 'crosshair';
+    this.draw();
+  }
+
+  getCursorStyle(): CursorStyle {
+    return this.cursorStyle;
+  }
+
+  setValueTip(on: boolean): void {
+    this.valTip = on;
+    this.draw();
+  }
+
+  setHiddenTypes(types: string[]): void {
+    this.hiddenTypes = new Set(types);
+    this.draw();
+  }
+
+  /** Ile rysunków jest na tym wykresie (para + interwał), z zablokowanymi albo bez. */
+  drawingCount(withLocked = true): number {
+    return this.visibleDrawings().filter((d) => withLocked || !d.locked).length;
+  }
+
+  /** Usuwa rysunki tego wykresu; zablokowane tylko, gdy withLocked. */
+  removeDrawings(withLocked: boolean): void {
+    this.snapshot();
+    const mine = new Set(this.visibleDrawings().filter((d) => withLocked || !d.locked).map((d) => d.id));
+    this.all = this.all.filter((d) => !mine.has(d.id));
+    saveDrawings(this.all);
+    this.select(null);
+    this.draw();
+  }
+
+  /** Oddala do widoku sprzed ostatniego powiększenia. */
+  zoomOut(): boolean {
+    const z = this.zoomStack.pop();
+    if (!z) return false;
+    Object.assign(this, { from: z.from, to: z.to, auto: z.auto, yMin: z.yMin, yMax: z.yMax });
+    this.clampView();
+    this.emitRange();
+    this.draw();
+    return true;
+  }
+
+  canZoomOut(): boolean {
+    return this.zoomStack.length > 0;
+  }
+
+  /** Pasek Zakresu AI zostaje na wykresie, dopóki panel z odpowiedzią jest otwarty. */
+  setAiBand(t0: number | null, t1?: number): void {
+    this.aiBand = t0 == null ? null : { t0, t1: t1 ?? t0 };
+    this.draw();
+  }
+
+  /** Świece z przedziału czasu (dla Zakresu AI). */
+  barsBetween(t0: number, t1: number): Bar[] {
+    return this.bars.filter((b) => b.t >= Math.min(t0, t1) && b.t <= Math.max(t0, t1));
   }
 
   setLayers(l: LayerFlags): void {
@@ -639,7 +748,7 @@ export class ChartEngine {
 
   private visibleDrawings(): Drawing[] {
     const pair = this.opts.pair ?? 'BTC/USD';
-    return this.all.filter((d) => (d.pair ?? 'BTC/USD') === pair && (d.tf === this.opts.timeframe || d.pinned));
+    return this.all.filter((d) => (d.pair ?? 'BTC/USD') === pair && (d.tf === this.opts.timeframe || d.pinned) && !this.hiddenTypes.has(d.type));
   }
 
   private snapshot(): void {
@@ -657,10 +766,15 @@ export class ChartEngine {
     let p = this.pOf(y);
     // Magnes: przyciąganie do O/H/L/C najbliższej świecy, gdy palec jest blisko (do 24 px).
     if (this.opts.magnet && this.opts.tools) {
-      const k = this.bars[Math.max(0, Math.min(this.bars.length - 1, Math.round(i)))];
+      const ki = Math.max(0, Math.min(this.bars.length - 1, Math.round(i)));
+      const k = this.bars[ki];
       if (k) {
-        let best = 24;
-        for (const v of [k.o, k.h, k.l, k.c]) {
+        let best = this.opts.magnetStrong ? Infinity : 24;
+        const cand = [k.o, k.h, k.l, k.c];
+        if (this.opts.magnetInd)
+          for (const o of this.indOut)
+            if (o.kind === 'overlay') for (const ln of o.out.lines) { const val = ln.vals[ki]; if (val != null && Number.isFinite(val)) cand.push(val); }
+        for (const v of cand) {
           const dy = Math.abs(this.yOf(v) - y);
           if (dy < best) {
             best = dy;
@@ -669,6 +783,8 @@ export class ChartEngine {
         }
       }
     }
+    // silny magnes przyciąga też w czasie: do środka świecy
+    if (this.opts.magnet && this.opts.magnetStrong && this.opts.tools && this.bars.length) return { t: this.timeOf(Math.round(i)), p };
     return { t: this.timeOf(i), p };
   }
 
@@ -789,8 +905,34 @@ export class ChartEngine {
       return;
     }
 
+    if (this.opts.tools && TEMP_TOOLS.has(this.tool)) {
+      const i = this.iOf(x);
+      const p = this.pOf(y);
+      this.sel = { kind: this.tool === 'zoom' ? 'zoom' : 'ai', i0: i, i1: i, p0: p, p1: p };
+      this.drag = { kind: 'sel' };
+      this.draw();
+      return;
+    }
     if (this.opts.tools && this.tool !== 'cursor') {
       this.startOrFinishDrawing(x, y);
+      return;
+    }
+    if (this.cursorStyle === 'eraser' && this.opts.tools) {
+      const h = this.hitDrawing(x, y);
+      if (h && !h.d.locked) {
+        this.snapshot();
+        this.all = this.all.filter((d) => d.id !== h.d.id);
+        saveDrawings(this.all);
+        this.select(null);
+        this.draw();
+        return;
+      }
+    }
+    if (this.cursorStyle === 'demo' || this.cursorStyle === 'magic') {
+      this.cross = null;
+      this.trail.push({ x, y, at: Date.now() });
+      this.drag = { kind: 'trail' };
+      this.draw();
       return;
     }
 
@@ -813,6 +955,7 @@ export class ChartEngine {
       this.longPress = window.setTimeout(() => {
         if (this.drag && this.drag.kind === 'pan' && !this.drag.moved) {
           this.drag = { kind: 'cross' };
+          this.crossLong = true;
           this.cross = { x, y };
           this.draw();
         }
@@ -851,7 +994,7 @@ export class ChartEngine {
 
   private finishDrawing(id: string): void {
     this.pending = null;
-    this.tool = 'cursor';
+    if (!this.opts.keepDrawing) this.tool = 'cursor';
     const d = this.all.find((k) => k.id === id);
     if (d && (d.type === 'long' || d.type === 'short') && d.pts.length === 2) {
       // stop symetrycznie do celu (R:R 1:1), można przesunąć uchwytem
@@ -865,7 +1008,39 @@ export class ChartEngine {
     saveDrawings(this.all);
     this.select(id);
     this.opts.onToolDone?.();
-    if (d && TEXT_TOOLS.has(d.type)) this.opts.onText?.(d);
+    if (d && (TEXT_TOOLS.has(d.type) || EMOJI_TOOLS.has(d.type))) this.opts.onText?.(d);
+    this.draw();
+  }
+
+  private finishSel(): void {
+    const s = this.sel;
+    this.sel = null;
+    this.tool = 'cursor';
+    if (s) {
+      const i0 = Math.min(s.i0, s.i1);
+      const i1 = Math.max(s.i0, s.i1);
+      if (s.kind === 'zoom' && i1 - i0 >= 2) {
+        this.zoomStack.push({ from: this.from, to: this.to, auto: this.auto, yMin: this.yMin, yMax: this.yMax });
+        this.from = i0;
+        this.to = i1;
+        const lo = Math.min(s.p0, s.p1);
+        const hi = Math.max(s.p0, s.p1);
+        // pionowo powiększamy tylko, gdy zaznaczenie ma sensowną wysokość
+        if (hi > lo && Math.abs(this.yOf(hi) - this.yOf(lo)) > 20) {
+          this.auto = false;
+          this.yMin = lo;
+          this.yMax = hi;
+        } else this.auto = true;
+        this.clampView();
+        this.emitRange();
+      } else if (s.kind === 'ai' && i1 - i0 >= 1) {
+        const t0 = this.timeOf(i0);
+        const t1 = this.timeOf(i1);
+        this.aiBand = { t0, t1 };
+        this.opts.onAiRange?.(t0, t1);
+      }
+    }
+    this.opts.onToolDone?.();
     this.draw();
   }
 
@@ -952,6 +1127,15 @@ export class ChartEngine {
       case 'cross':
         this.cross = { x, y };
         break;
+      case 'sel':
+        if (this.sel) {
+          this.sel.i1 = this.iOf(x);
+          this.sel.p1 = this.pOf(y);
+        }
+        break;
+      case 'trail':
+        this.trail.push({ x, y, at: Date.now() });
+        break;
       case 'draw': {
         const d = this.all.find((k) => k.id === g.id);
         if (!d) break;
@@ -1006,9 +1190,37 @@ export class ChartEngine {
     if (this.pointers.size) return;
     this.drag = null;
 
+    if (g?.kind === 'sel') {
+      this.finishSel();
+      return;
+    }
+    if (g?.kind === 'trail') {
+      this.draw();
+      return;
+    }
     if (g?.kind === 'draw') {
       const d = this.all.find((k) => k.id === g.id);
       const n = d ? toolPoints(d.type) : 2;
+      if (d && n < 0) {
+        // ścieżka i polilinia: koniec ponownym dotknięciem ostatniego punktu (polilinia: pierwszego, wtedy się zamyka)
+        const P = d.pts.map((q) => this.pt(q));
+        const last = P[P.length - 1];
+        const prev = P[P.length - 2];
+        if (tap && !this.pending && d.pts.length === 2) this.pending = g.id;
+        else if (d.pts.length >= 3 && prev && Math.hypot(last.x - prev.x, last.y - prev.y) < 14) {
+          d.pts.pop();
+          this.finishDrawing(g.id);
+        } else if (d.type === 'polyline' && d.pts.length >= 4 && Math.hypot(last.x - P[0].x, last.y - P[0].y) < 14) {
+          d.pts.pop();
+          d.closed = true;
+          this.finishDrawing(g.id);
+        } else {
+          d.pts.push({ ...d.pts[d.pts.length - 1] });
+          this.pending = g.id;
+        }
+        this.draw();
+        return;
+      }
       if (!d || n === 0) {
         if (d && d.pts.length < 2) this.all = this.all.filter((k) => k !== d);
         else this.finishDrawing(g.id);
@@ -1046,7 +1258,8 @@ export class ChartEngine {
         }
         this.opts.onEvent?.(null, x, y);
         this.select(null);
-        this.cross = this.cross ? null : { x, y };
+        this.crossLong = false;
+        this.cross = this.cross || this.cursorStyle === 'arrow' || this.cursorStyle === 'eraser' ? null : { x, y };
       }
       this.emitRange();
       this.draw();
@@ -1391,6 +1604,36 @@ export class ChartEngine {
     }
   }
 
+  /** Dymek z wartościami świecy przy palcu (po dłuższym naciśnięciu). */
+  private paintValueTip(k: Bar, x: number, y: number, pw: number, ph: number): void {
+    const c = this.ctx;
+    const ch = ((k.c - k.o) / (k.o || 1)) * 100;
+    const rows: Array<[string, string]> = [
+      ['Data', this.dateText(k.t)],
+      ['Otwarcie', this.fmt(k.o)],
+      ['Maks.', this.fmt(k.h)],
+      ['Min.', this.fmt(k.l)],
+      ['Zamknięcie', this.fmt(k.c)],
+      ['Zmiana', `${ch >= 0 ? '+' : ''}${ch.toFixed(2).replace('.', ',')}%`],
+    ];
+    if (k.v) rows.push(['Wolumen', this.short(k.v)]);
+    const w = 150;
+    const h = rows.length * 16 + 10;
+    const bx = x + 18 + w > pw ? x - 18 - w : x + 18;
+    const by = Math.max(4, Math.min(ph - h - 4, y - h - 14));
+    c.fillStyle = 'rgba(17,27,43,.94)';
+    c.strokeStyle = 'rgba(127,140,161,.5)';
+    c.lineWidth = 1;
+    c.beginPath();
+    c.roundRect(bx, by, w, h, 8);
+    c.fill();
+    c.stroke();
+    rows.forEach(([l, v], i) => {
+      this.label(l, bx + 8, by + 13 + i * 16, 'left', '#9aa6b8', 11);
+      this.label(v, bx + w - 8, by + 13 + i * 16, 'right', i === 5 ? (ch >= 0 ? '#24c58a' : '#e45d68') : '#ffffff', 11);
+    });
+  }
+
   private pill(text: string, x: number, y: number, bg: string, align: 'right' | 'center' = 'right'): void {
     const c = this.ctx;
     c.font = '600 11px Roboto, system-ui, sans-serif';
@@ -1627,19 +1870,85 @@ export class ChartEngine {
     // rysunki
     if (!this.hidden && this.opts.tools) for (const d of this.visibleDrawings()) this.paintDrawing(d, col);
 
-    // krzyż
-    if (this.cross) {
+    // zaznaczenie powiększania / Zakresu AI i pasek Zakresu AI
+    if (this.sel) {
+      const x0 = this.xOf(Math.min(this.sel.i0, this.sel.i1));
+      const x1 = this.xOf(Math.max(this.sel.i0, this.sel.i1));
+      c.fillStyle = this.sel.kind === 'ai' ? 'rgba(167,139,250,.18)' : 'rgba(49,140,231,.16)';
+      if (this.sel.kind === 'ai') c.fillRect(x0, 0, x1 - x0, ph);
+      else {
+        const y0 = this.yOf(Math.max(this.sel.p0, this.sel.p1));
+        const y1 = this.yOf(Math.min(this.sel.p0, this.sel.p1));
+        c.fillRect(x0, y0, x1 - x0, y1 - y0);
+        c.strokeStyle = col.p;
+        c.setLineDash([4, 3]);
+        c.strokeRect(x0, y0, x1 - x0, y1 - y0);
+        c.setLineDash([]);
+      }
+    }
+    if (this.aiBand) {
+      const x0 = this.xOf(this.indexOf(this.aiBand.t0));
+      const x1 = this.xOf(this.indexOf(this.aiBand.t1));
+      c.fillStyle = 'rgba(167,139,250,.14)';
+      c.fillRect(x0, 0, x1 - x0, ph);
+      c.strokeStyle = 'rgba(167,139,250,.8)';
+      c.beginPath();
+      c.moveTo(x0, 0);
+      c.lineTo(x0, ph);
+      c.moveTo(x1, 0);
+      c.lineTo(x1, ph);
+      c.stroke();
+    }
+
+    // krzyż w stylu z menu Kursor
+    const cs = this.cursorStyle;
+    if (this.cross && (cs === 'cross' || cs === 'hcross' || cs === 'vcross')) {
       c.strokeStyle = col.t2;
       c.setLineDash([3, 3]);
       c.beginPath();
-      c.moveTo(this.cross.x, 0);
-      c.lineTo(this.cross.x, ph);
-      if (this.cross.y < ph) {
+      if (cs !== 'hcross') {
+        c.moveTo(this.cross.x, 0);
+        c.lineTo(this.cross.x, ph);
+      }
+      if (this.cross.y < ph && cs !== 'vcross') {
         c.moveTo(0, this.cross.y);
         c.lineTo(pw, this.cross.y);
       }
       c.stroke();
       c.setLineDash([]);
+    } else if (this.cross && cs === 'dot') {
+      c.fillStyle = col.t2;
+      c.beginPath();
+      c.arc(this.cross.x, this.cross.y, 3.5, 0, Math.PI * 2);
+      c.fill();
+    }
+    // ślad kursora demonstracyjnego (jasna linia) i magii (iskry w kolorach tęczy); znika po 1,5 s
+    if (this.trail.length) {
+      const now = Date.now();
+      this.trail = this.trail.filter((q) => now - q.at < 1500);
+      const magic = cs === 'magic';
+      for (let i = 1; i < this.trail.length; i++) {
+        const q0 = this.trail[i - 1];
+        const q1 = this.trail[i];
+        const al = Math.max(0, 1 - (now - q1.at) / 1500);
+        c.strokeStyle = magic ? `hsla(${(q1.at / 4) % 360},90%,65%,${al})` : `rgba(255,214,10,${al})`;
+        c.lineWidth = magic ? 4 : 3;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(q0.x, q0.y);
+        c.lineTo(q1.x, q1.y);
+        c.stroke();
+        if (magic && i % 3 === 0) {
+          c.fillStyle = `rgba(255,255,255,${al})`;
+          const r = 1.5 + ((q1.at % 7) / 7) * 2.5;
+          c.beginPath();
+          c.arc(q1.x + ((q1.at % 13) - 6), q1.y + ((q1.at % 11) - 5), r, 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+      c.lineCap = 'butt';
+      c.lineWidth = 1.6;
+      if (this.trail.length) this.draw();
     }
     c.restore();
 
@@ -1690,9 +1999,10 @@ export class ChartEngine {
     if (this.cross) {
       const i = Math.round(this.iOf(this.cross.x));
       const p = this.pOf(this.cross.y);
-      if (this.cross.y < ph) this.pill(this.fmt(p), pw + 2, this.cross.y, 'rgba(60,70,90,.95)');
+      const pills = cs === 'cross' || cs === 'hcross' || cs === 'vcross' || cs === 'dot';
+      if (pills && this.cross.y < ph && cs !== 'vcross') this.pill(this.fmt(p), pw + 2, this.cross.y, 'rgba(60,70,90,.95)');
       const dt = new Date(this.timeOf(i));
-      this.pill(this.dateText(dt.getTime()), this.cross.x, ph + AXIS_H / 2, 'rgba(60,70,90,.95)', 'center');
+      if (pills && cs !== 'hcross') this.pill(this.dateText(dt.getTime()), this.cross.x, ph + AXIS_H / 2, 'rgba(60,70,90,.95)', 'center');
       const k = this.bars[Math.max(0, Math.min(this.bars.length - 1, i))];
       if (k) {
         const ch = ((k.c - k.o) / k.o) * 100;
@@ -1701,12 +2011,19 @@ export class ChartEngine {
             ? `${this.dateText(k.t)}  ${this.fmt(k.c)}`
             : `${this.dateText(k.t)}  O ${this.fmt(k.o)}  H ${this.fmt(k.h)}  L ${this.fmt(k.l)}  C ${this.fmt(k.c)}  ${ch >= 0 ? '+' : ''}${ch.toFixed(2).replace('.', ',')}%`;
         this.label(txt, 8, 12, 'left', '#ffffff', 11);
+        if (this.valTip && this.crossLong) this.paintValueTip(k, this.cross.x, this.cross.y, pw, ph);
       }
     }
 
     if (this.pending || (this.tool !== 'cursor' && this.opts.tools)) {
       const pd = this.pending ? this.all.find((k) => k.id === this.pending) : null;
-      const hint = pd
+      const hint = TEMP_TOOLS.has(this.tool)
+        ? this.tool === 'zoom'
+          ? 'Zaznacz palcem obszar do powiększenia'
+          : 'Zaznacz palcem zakres dat, o który chcesz zapytać AI'
+        : (pd && toolPoints(pd.type) < 0) || toolPoints(this.tool) < 0
+          ? 'Dotykaj kolejne punkty; dotknij ostatni jeszcze raz, żeby zakończyć'
+          : pd
         ? `Dotknij punkt ${pd.pts.length} z ${toolPoints(pd.type)}`
         : toolPoints(this.tool) === 0
           ? 'Rysuj palcem'
@@ -1741,6 +2058,7 @@ export class ChartEngine {
       label: (t, x, y, al, color, size) => this.label(t, x, y, al, color, size),
       up: col.up,
       down: col.down,
+      redraw: () => this.draw(),
     };
   }
 

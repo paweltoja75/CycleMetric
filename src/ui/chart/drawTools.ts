@@ -8,13 +8,14 @@ import { volumeProfile as profileOf, type IBar } from '../../math/indicators';
 export interface ToolDef {
   id: string;
   name: string;
-  group: 'lines' | 'fib' | 'patterns' | 'forecast' | 'shapes' | 'text';
+  group: 'lines' | 'fib' | 'patterns' | 'forecast' | 'shapes' | 'text' | 'emoji';
   section: string;
-  /** liczba punktów; 0 = pędzel (dowolnie wiele, przeciąganiem) */
+  /** liczba punktów; 0 = pędzel (dowolnie wiele, przeciąganiem); -1 = kolejne dotknięcia, koniec ponownym dotknięciem ostatniego punktu */
   points: number;
 }
 
 export const TOOL_DEFS: ToolDef[] = [
+  // kolejność i grupy jak w lewym pasku TradingView
   { id: 'trend', name: 'Linia trendu', group: 'lines', section: 'Linie', points: 2 },
   { id: 'ray', name: 'Promień', group: 'lines', section: 'Linie', points: 2 },
   { id: 'infoline', name: 'Linia informacyjna', group: 'lines', section: 'Linie', points: 2 },
@@ -26,18 +27,31 @@ export const TOOL_DEFS: ToolDef[] = [
   { id: 'cross', name: 'Linia krzyżowa', group: 'lines', section: 'Linie', points: 1 },
   { id: 'channel', name: 'Kanał równoległy', group: 'lines', section: 'Kanały', points: 3 },
   { id: 'regression', name: 'Trend regresji', group: 'lines', section: 'Kanały', points: 2 },
-  { id: 'pitchfork', name: 'Widły (Andrews)', group: 'lines', section: 'Widły', points: 3 },
+  { id: 'flattop', name: 'Płaski szczyt/dołek', group: 'lines', section: 'Kanały', points: 3 },
+  { id: 'disjoint', name: 'Kanał rozłączny', group: 'lines', section: 'Kanały', points: 3 },
+  { id: 'pitchfork', name: 'Widły', group: 'lines', section: 'Widły', points: 3 },
+  { id: 'schiff', name: 'Schiff pitchfork', group: 'lines', section: 'Widły', points: 3 },
+  { id: 'mschiff', name: 'Zmodyfikowane widły Schiffa', group: 'lines', section: 'Widły', points: 3 },
+  { id: 'inside', name: 'Inside pitchfork', group: 'lines', section: 'Widły', points: 3 },
   { id: 'fib', name: 'Zniesienie Fibonacciego', group: 'fib', section: 'Fibonacci', points: 2 },
   { id: 'fibext', name: 'Rozszerzenie fib oparte na trendzie', group: 'fib', section: 'Fibonacci', points: 3 },
   { id: 'fibchannel', name: 'Kanał Fibonacciego', group: 'fib', section: 'Fibonacci', points: 3 },
   { id: 'fibtime', name: 'Strefy czasowe Fibonacciego', group: 'fib', section: 'Fibonacci', points: 2 },
-  { id: 'fibfan', name: 'Wachlarz Fibonacciego', group: 'fib', section: 'Fibonacci', points: 2 },
+  { id: 'fibfan', name: 'Wachlarz oporu prędkości Fibonacciego', group: 'fib', section: 'Fibonacci', points: 2 },
+  { id: 'fibtrendtime', name: 'Czas fib oparty na trendzie', group: 'fib', section: 'Fibonacci', points: 3 },
   { id: 'fibcircle', name: 'Okręgi Fibonacciego', group: 'fib', section: 'Fibonacci', points: 2 },
-  { id: 'gannfan', name: 'Wachlarz Ganna', group: 'fib', section: 'Gann', points: 2 },
+  { id: 'fibspiral', name: 'Spirala Fibonacciego', group: 'fib', section: 'Fibonacci', points: 2 },
+  { id: 'fibarcs', name: 'Łuki oporu prędkości Fibonacciego', group: 'fib', section: 'Fibonacci', points: 2 },
+  { id: 'fibwedge', name: 'Klin Fibonacciego', group: 'fib', section: 'Fibonacci', points: 3 },
+  { id: 'pitchfan', name: 'Wachlarz', group: 'fib', section: 'Fibonacci', points: 3 },
   { id: 'gannbox', name: 'Prostokąt Ganna', group: 'fib', section: 'Gann', points: 2 },
+  { id: 'gannsqfixed', name: 'Stały kwadrat Ganna', group: 'fib', section: 'Gann', points: 2 },
+  { id: 'gannsq', name: 'Kwadrat Ganna', group: 'fib', section: 'Gann', points: 2 },
+  { id: 'gannfan', name: 'Wachlarz Ganna', group: 'fib', section: 'Gann', points: 2 },
   { id: 'xabcd', name: 'Formacja XABCD', group: 'patterns', section: 'Formacje wykresu', points: 5 },
-  { id: 'abcd', name: 'Formacja ABCD', group: 'patterns', section: 'Formacje wykresu', points: 4 },
+  { id: 'cypher', name: 'Formacja Cypher', group: 'patterns', section: 'Formacje wykresu', points: 5 },
   { id: 'hs', name: 'Głowa i ramiona', group: 'patterns', section: 'Formacje wykresu', points: 7 },
+  { id: 'abcd', name: 'Formacja ABCD', group: 'patterns', section: 'Formacje wykresu', points: 4 },
   { id: 'tripat', name: 'Formacja trójkąta', group: 'patterns', section: 'Formacje wykresu', points: 4 },
   { id: 'threedrives', name: 'Formacja three drives', group: 'patterns', section: 'Formacje wykresu', points: 7 },
   { id: 'ew5', name: 'Fala impulsu Elliotta (1-2-3-4-5)', group: 'patterns', section: 'Fale Elliotta', points: 6 },
@@ -57,33 +71,49 @@ export const TOOL_DEFS: ToolDef[] = [
   { id: 'avwap', name: 'Zakotwiczony VWAP', group: 'forecast', section: 'Wolumenowe', points: 1 },
   { id: 'fvp', name: 'Profil wolumenu dla stałego zakresu', group: 'forecast', section: 'Wolumenowe', points: 2 },
   { id: 'avp', name: 'Zakotwiczony profil wolumenu', group: 'forecast', section: 'Wolumenowe', points: 1 },
-  // pomiar jest w panelu Prognozy (jak w TradingView); linijka „Pomiar” na pasku włącza od razu 'measure'
+  // pomiar jest w panelu Prognozy (jak w TradingView); linijka na pasku włącza od razu 'measure'
   { id: 'prange', name: 'Zakres cen', group: 'forecast', section: 'Narzędzia pomiarowe', points: 2 },
   { id: 'drange', name: 'Zakres dat', group: 'forecast', section: 'Narzędzia pomiarowe', points: 2 },
   { id: 'measure', name: 'Zakres daty i ceny', group: 'forecast', section: 'Narzędzia pomiarowe', points: 2 },
   { id: 'brush', name: 'Pędzel', group: 'shapes', section: 'Pędzle', points: 0 },
   { id: 'highlighter', name: 'Zakreślacz', group: 'shapes', section: 'Pędzle', points: 0 },
+  { id: 'arrowmark', name: 'Znacznik strzałki', group: 'shapes', section: 'Strzałki', points: 2 },
   { id: 'arrow', name: 'Strzałka', group: 'shapes', section: 'Strzałki', points: 2 },
   { id: 'arrowup', name: 'Znacznik strzałki w górę', group: 'shapes', section: 'Strzałki', points: 1 },
   { id: 'arrowdown', name: 'Znacznik strzałki w dół', group: 'shapes', section: 'Strzałki', points: 1 },
   { id: 'zone', name: 'Prostokąt', group: 'shapes', section: 'Kształty', points: 2 },
+  { id: 'rotrect', name: 'Obrócony prostokąt', group: 'shapes', section: 'Kształty', points: 3 },
+  { id: 'path', name: 'Ścieżka', group: 'shapes', section: 'Kształty', points: -1 },
   { id: 'circle', name: 'Okrąg', group: 'shapes', section: 'Kształty', points: 2 },
   { id: 'ellipse', name: 'Elipsa', group: 'shapes', section: 'Kształty', points: 2 },
+  { id: 'polyline', name: 'Polilinia', group: 'shapes', section: 'Kształty', points: -1 },
   { id: 'triangle', name: 'Trójkąt', group: 'shapes', section: 'Kształty', points: 3 },
-  { id: 'path', name: 'Ścieżka (4 punkty)', group: 'shapes', section: 'Kształty', points: 4 },
+  { id: 'arc', name: 'Łuk', group: 'shapes', section: 'Kształty', points: 3 },
+  { id: 'curve', name: 'Krzywa', group: 'shapes', section: 'Kształty', points: 3 },
+  { id: 'dcurve', name: 'Podwójna krzywa', group: 'shapes', section: 'Kształty', points: 4 },
   { id: 'text', name: 'Tekst', group: 'text', section: 'Tekst i notatki', points: 1 },
   { id: 'note', name: 'Notatka', group: 'text', section: 'Tekst i notatki', points: 1 },
   { id: 'pricenote', name: 'Notatka cenowa', group: 'text', section: 'Tekst i notatki', points: 2 },
   { id: 'pin', name: 'Pinezka', group: 'text', section: 'Tekst i notatki', points: 1 },
+  { id: 'table', name: 'Tabela', group: 'text', section: 'Tekst i notatki', points: 1 },
   { id: 'callout', name: 'Dymek', group: 'text', section: 'Tekst i notatki', points: 2 },
+  { id: 'comment', name: 'Komentarz', group: 'text', section: 'Tekst i notatki', points: 1 },
   { id: 'pricelabel', name: 'Etykieta ceny', group: 'text', section: 'Tekst i notatki', points: 1 },
   { id: 'signpost', name: 'Drogowskaz', group: 'text', section: 'Tekst i notatki', points: 1 },
   { id: 'flag', name: 'Znacznik flagi', group: 'text', section: 'Tekst i notatki', points: 1 },
+  { id: 'image', name: 'Obraz', group: 'text', section: 'Zawartość', points: 2 },
+  { id: 'post', name: 'Post', group: 'text', section: 'Zawartość', points: 1 },
+  { id: 'idea', name: 'Pomysł', group: 'text', section: 'Zawartość', points: 1 },
+  // emotikony, naklejki i ikony mają własny panel z kartami (wybrany znak trafia do d.text)
+  { id: 'emoji', name: 'Emotikona', group: 'emoji', section: 'Emotikony', points: 1 },
+  { id: 'sticker', name: 'Naklejka', group: 'emoji', section: 'Naklejki', points: 1 },
+  { id: 'icon', name: 'Ikona', group: 'emoji', section: 'Ikony', points: 1 },
 ];
 
 export const toolDef = (id: string): ToolDef | undefined => TOOL_DEFS.find((t) => t.id === id);
 export const toolPoints = (id: string): number => toolDef(id)?.points ?? 2;
-export const TEXT_TOOLS = new Set(['text', 'note', 'pricenote', 'pin', 'callout', 'signpost']);
+export const TEXT_TOOLS = new Set(['text', 'note', 'pricenote', 'pin', 'callout', 'signpost', 'table', 'comment', 'post', 'idea', 'image']);
+export const EMOJI_TOOLS = new Set(['emoji', 'sticker', 'icon']);
 
 export const GROUPS: Array<{ id: ToolDef['group']; name: string }> = [
   { id: 'lines', name: 'Linie' },
@@ -92,6 +122,7 @@ export const GROUPS: Array<{ id: ToolDef['group']; name: string }> = [
   { id: 'forecast', name: 'Prognozy' },
   { id: 'shapes', name: 'Kształty' },
   { id: 'text', name: 'Tekst' },
+  { id: 'emoji', name: 'Emotikony' },
 ];
 
 const FIB_RETR = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1, 1.618, 2.618];
@@ -100,6 +131,7 @@ const FIB_EXT = [0, 0.382, 0.618, 1, 1.272, 1.618, 2, 2.618];
 const FIB_SEQ = [0, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144];
 const PATTERN_LABELS: Record<string, string[]> = {
   xabcd: ['X', 'A', 'B', 'C', 'D'],
+  cypher: ['X', 'A', 'B', 'C', 'D'],
   abcd: ['A', 'B', 'C', 'D'],
   hs: ['', 'LS', '', 'H', '', 'RS', ''],
   tripat: ['A', 'B', 'C', 'D'],
@@ -109,7 +141,6 @@ const PATTERN_LABELS: Record<string, string[]> = {
   ewtri: ['0', 'A', 'B', 'C', 'D', 'E'],
   ewwxy: ['0', 'W', 'X', 'Y'],
   ewwxyxz: ['0', 'W', 'X', 'Y', 'X', 'Z'],
-  path: [],
   triangle: [],
 };
 
@@ -129,6 +160,8 @@ export interface View {
   label(text: string, x: number, y: number, align?: CanvasTextAlign, color?: string, size?: number): void;
   up: string;
   down: string;
+  /** odśwież wykres (np. gdy wczytał się obraz) */
+  redraw?: () => void;
 }
 
 type Seg = [number, number, number, number];
@@ -327,6 +360,84 @@ function sectorAngles(a: { x: number; y: number }, b: { x: number; y: number }, 
   return { r, s, e, ccw: sweep < 0 };
 }
 
+type Pt = { x: number; y: number };
+
+/** Początek rękojeści wideł: Andrews z punktu A, Schiff w połowie ceny A–B, zmodyfikowany i inside w połowie A–B. */
+export function forkOrigin(type: string, a: Pt, b: Pt): Pt {
+  if (type === 'schiff') return { x: a.x, y: (a.y + b.y) / 2 };
+  if (type === 'mschiff' || type === 'inside') return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  return a;
+}
+
+/** Okrąg przez trzy punkty (dla łuku); null, gdy punkty leżą na prostej. */
+export function circleThrough(a: Pt, b: Pt, c: Pt): { x: number; y: number; r: number } | null {
+  const d = 2 * (a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y));
+  if (Math.abs(d) < 1e-6) return null;
+  const a2 = a.x * a.x + a.y * a.y;
+  const b2 = b.x * b.x + b.y * b.y;
+  const c2 = c.x * c.x + c.y * c.y;
+  const x = (a2 * (b.y - c.y) + b2 * (c.y - a.y) + c2 * (a.y - b.y)) / d;
+  const y = (a2 * (c.x - b.x) + b2 * (a.x - c.x) + c2 * (b.x - a.x)) / d;
+  return { x, y, r: Math.hypot(a.x - x, a.y - y) };
+}
+
+/** Rogi obróconego prostokąta: bok A–B, szerokość to odległość C od prostej A–B. */
+export function rotRectCorners(a: Pt, b: Pt, c: Pt): Pt[] {
+  const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+  const nx = -(b.y - a.y) / len;
+  const ny = (b.x - a.x) / len;
+  const w = (c.x - a.x) * nx + (c.y - a.y) * ny;
+  return [a, b, { x: b.x + nx * w, y: b.y + ny * w }, { x: a.x + nx * w, y: a.y + ny * w }];
+}
+
+/** Kwadrat Ganna o stałych proporcjach: drugi róg tak, żeby bok w pionie równał się bokowi w poziomie. */
+function squareB(a: Pt, b: Pt): Pt {
+  const side = Math.abs(b.x - a.x);
+  return { x: b.x, y: a.y + (b.y >= a.y ? side : -side) };
+}
+
+const TABLE_DEFAULT = 'Kolumna 1|Kolumna 2;Wartość|Wartość';
+/** Tabela: wiersze rozdzielone średnikiem albo nową linią, komórki pionową kreską. */
+export function tableRows(text: string | undefined): string[][] {
+  return (text || TABLE_DEFAULT)
+    .split(/\n|;/)
+    .map((r) => r.split('|').map((x) => x.trim()))
+    .filter((r) => r.some((x) => x));
+}
+
+/** Konto i skrót z linku do posta na X (x.com albo twitter.com). */
+export function postHandle(url: string | undefined): string {
+  const m = (url ?? '').match(/(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})/i);
+  return m ? `@${m[1]}` : 'Post z X';
+}
+
+const imgCache = new Map<string, HTMLImageElement>();
+function imageFor(src: string, redraw?: () => void): HTMLImageElement | null {
+  let im = imgCache.get(src);
+  if (!im) {
+    im = new Image();
+    im.onload = () => redraw?.();
+    im.src = src;
+    imgCache.set(src, im);
+  }
+  return im.complete && im.naturalWidth ? im : null;
+}
+
+/** Szerokość i wysokość karty tekstowej (tabela, post, pomysł) do trafiania palcem. */
+function cardSize(d: Drawing): [number, number] {
+  if (d.type === 'table') {
+    const rows = tableRows(d.text);
+    const cols = Math.max(...rows.map((r) => r.length));
+    const w = Array.from({ length: cols }, (_, k) => Math.max(...rows.map((r) => (r[k] ?? '').length)) * 7 + 16).reduce((x, y) => x + y, 0);
+    return [w, rows.length * 22];
+  }
+  if (d.type === 'post' || d.type === 'idea') return [230, 74];
+  if (d.type === 'comment') return [Math.max(60, (d.text || 'Komentarz').length * 7 + 20), 30];
+  const sz = d.size ?? 32;
+  if (d.type === 'sticker') return [Math.max(50, (d.text ?? '').length * sz * 0.55 + 24), sz + 12];
+  return [sz, sz];
+}
+
 /** Odcinki i prostokąty do trafiania palcem. */
 export function geometry(v: View, d: Drawing): { segs: Seg[]; boxes: Array<[number, number, number, number]> } {
   const P = d.pts.map((p) => v.pt(p));
@@ -396,6 +507,88 @@ export function geometry(v: View, d: Drawing): { segs: Seg[]; boxes: Array<[numb
       const pr = n ? volumeProfile(v.bars, Math.max(0, Math.round(v.idxOf(d.pts[0].t))), n - 1) : null;
       if (pr) boxes.push([a.x, v.yOf(pr.hi), v.xOfT(v.bars[n - 1].t), v.yOf(pr.lo)]);
       else boxes.push([a.x - 8, a.y - 8, a.x + 8, a.y + 8]);
+      break;
+    }
+    case 'flattop':
+    case 'disjoint': {
+      const c = P[2] ?? b;
+      if (d.type === 'flattop') segs.push([a.x, a.y, b.x, b.y], [a.x, c.y, b.x, c.y]);
+      else segs.push([a.x, a.y, b.x, b.y], [a.x, c.y, b.x, c.y - (b.y - a.y)]);
+      break;
+    }
+    case 'schiff':
+    case 'mschiff':
+    case 'inside': {
+      const c = P[2] ?? b;
+      const o = forkOrigin(d.type, a, b);
+      segs.push(extend(o, { x: (b.x + c.x) / 2, y: (b.y + c.y) / 2 }, W, false), [a.x, a.y, b.x, b.y], [b.x, b.y, c.x, c.y]);
+      break;
+    }
+    case 'pitchfan':
+    case 'fibwedge': {
+      const c = P[2] ?? b;
+      segs.push(extend(a, b, W, false), extend(a, c, W, false), [b.x, b.y, c.x, c.y]);
+      break;
+    }
+    case 'fibtrendtime': {
+      const c = P[2] ?? b;
+      boxes.push([Math.min(a.x, b.x, c.x), 0, Math.min(W, c.x + Math.abs(b.x - a.x) * 4.3), 24]);
+      segs.push([a.x, a.y, b.x, b.y], [b.x, b.y, c.x, c.y]);
+      break;
+    }
+    case 'fibspiral':
+    case 'fibarcs': {
+      const r = Math.hypot(b.x - a.x, b.y - a.y);
+      boxes.push([a.x - r, a.y - r, a.x + r, a.y + r]);
+      break;
+    }
+    case 'gannsq':
+    case 'gannsqfixed': {
+      const q = d.type === 'gannsqfixed' ? squareB(a, b) : b;
+      boxes.push([Math.min(a.x, q.x), Math.min(a.y, q.y), Math.max(a.x, q.x), Math.max(a.y, q.y)]);
+      break;
+    }
+    case 'rotrect': {
+      const k = rotRectCorners(a, b, P[2] ?? b);
+      for (let i = 0; i < 4; i++) segs.push([k[i].x, k[i].y, k[(i + 1) % 4].x, k[(i + 1) % 4].y]);
+      break;
+    }
+    case 'arc':
+    case 'curve':
+    case 'dcurve': {
+      const xs = P.map((q) => q.x);
+      const ys = P.map((q) => q.y);
+      boxes.push([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]);
+      break;
+    }
+    case 'path':
+    case 'polyline':
+      poly();
+      if (d.closed && P.length > 2) segs.push([P[P.length - 1].x, P[P.length - 1].y, P[0].x, P[0].y]);
+      break;
+    case 'arrowmark':
+      segs.push([a.x, a.y, b.x, b.y]);
+      break;
+    case 'image':
+      boxes.push([Math.min(a.x, b.x), Math.min(a.y, b.y), Math.max(a.x, b.x), Math.max(a.y, b.y)]);
+      break;
+    case 'table':
+    case 'post':
+    case 'idea': {
+      const [w, h] = cardSize(d);
+      boxes.push([a.x, a.y, a.x + w, a.y + h]);
+      break;
+    }
+    case 'comment': {
+      const [w, h] = cardSize(d);
+      boxes.push([a.x - 6, a.y - h - 12, a.x + w, a.y]);
+      break;
+    }
+    case 'emoji':
+    case 'icon':
+    case 'sticker': {
+      const [w, h] = cardSize(d);
+      boxes.push([a.x - w / 2, a.y - h / 2, a.x + w / 2, a.y + h / 2]);
       break;
     }
     case 'fib':
@@ -603,6 +796,415 @@ export function paintTool(v: View, d: Drawing, color: string, sel: boolean): boo
       c.fill();
       return true;
     }
+    case 'flattop':
+    case 'disjoint': {
+      const cc = P[2] ?? b;
+      const q1 = { x: a.x, y: cc.y };
+      const q2 = d.type === 'flattop' ? { x: b.x, y: cc.y } : { x: b.x, y: cc.y - (b.y - a.y) };
+      c.fillStyle = alpha(color, 0.08);
+      c.beginPath();
+      c.moveTo(a.x, a.y);
+      c.lineTo(b.x, b.y);
+      c.lineTo(q2.x, q2.y);
+      c.lineTo(q1.x, q1.y);
+      c.closePath();
+      c.fill();
+      line(c, [a.x, a.y, b.x, b.y]);
+      line(c, [q1.x, q1.y, q2.x, q2.y]);
+      return true;
+    }
+    case 'schiff':
+    case 'mschiff':
+    case 'inside': {
+      const cc = P[2] ?? b;
+      const o = forkOrigin(d.type, a, b);
+      const m = { x: (b.x + cc.x) / 2, y: (b.y + cc.y) / 2 };
+      const med = extend(o, m, W, false);
+      const dx = med[2] - o.x;
+      const dy = med[3] - o.y;
+      c.fillStyle = alpha(color, 0.07);
+      c.beginPath();
+      c.moveTo(b.x, b.y);
+      c.lineTo(b.x + dx, b.y + dy);
+      c.lineTo(cc.x + dx, cc.y + dy);
+      c.lineTo(cc.x, cc.y);
+      c.closePath();
+      c.fill();
+      line(c, med);
+      line(c, [b.x, b.y, b.x + dx, b.y + dy]);
+      line(c, [cc.x, cc.y, cc.x + dx, cc.y + dy]);
+      c.setLineDash([3, 3]);
+      line(c, [b.x, b.y, cc.x, cc.y]);
+      line(c, [a.x, a.y, b.x, b.y]);
+      if (d.type === 'inside') {
+        // inside: dodatkowe linie w połowie między rękojeścią a zębami
+        for (const k of [0.5]) {
+          for (const e of [b, cc]) {
+            const sx = m.x + (e.x - m.x) * k;
+            const sy = m.y + (e.y - m.y) * k;
+            line(c, [sx, sy, sx + dx, sy + dy]);
+          }
+        }
+      }
+      c.setLineDash([]);
+      return true;
+    }
+    case 'fibtrendtime': {
+      const cc = d.pts[2] ?? d.pts[1] ?? d.pts[0];
+      const step = (d.pts[1] ?? d.pts[0]).t - d.pts[0].t;
+      c.setLineDash([4, 4]);
+      for (let i = 1; i < P.length; i++) line(c, [P[i - 1].x, P[i - 1].y, P[i].x, P[i].y]);
+      c.setLineDash([]);
+      if (!step) return true;
+      [0, 0.382, 0.5, 0.618, 1, 1.382, 1.618, 2, 2.382, 2.618, 3, 3.618, 4.236].forEach((l, k) => {
+        const x = v.xOfT(cc.t + Math.abs(step) * l);
+        if (x > W + 5) return;
+        c.strokeStyle = FIB_COLORS[k % FIB_COLORS.length];
+        c.lineWidth = 1;
+        line(c, [x, 0, x, H]);
+        v.label(String(l), x + 3, 12, 'left', FIB_COLORS[k % FIB_COLORS.length], 10);
+      });
+      return true;
+    }
+    case 'fibspiral': {
+      // złota spirala: promień rośnie φ razy co ćwierć obrotu i przechodzi przez punkt B
+      const r0 = Math.hypot(b.x - a.x, b.y - a.y);
+      if (r0 < 2) return true;
+      const th0 = Math.atan2(b.y - a.y, b.x - a.x);
+      const PHI = 1.6180339887;
+      c.beginPath();
+      let first = true;
+      for (let th = -8 * Math.PI; th <= 2.5 * Math.PI; th += 0.05) {
+        const r = r0 * Math.pow(PHI, th / (Math.PI / 2));
+        if (r < 0.5) continue;
+        if (r > 6000) break;
+        const x = a.x + r * Math.cos(th0 + th);
+        const y = a.y + r * Math.sin(th0 + th);
+        if (first) c.moveTo(x, y);
+        else c.lineTo(x, y);
+        first = false;
+      }
+      c.stroke();
+      c.setLineDash([3, 3]);
+      line(c, [a.x, a.y, b.x, b.y]);
+      c.setLineDash([]);
+      return true;
+    }
+    case 'fibarcs': {
+      const r = Math.hypot(b.x - a.x, b.y - a.y);
+      const ang = Math.atan2(b.y - a.y, b.x - a.x);
+      c.setLineDash([3, 3]);
+      line(c, [a.x, a.y, b.x, b.y]);
+      c.setLineDash([]);
+      [0.236, 0.382, 0.5, 0.618, 0.786, 1].forEach((l, k) => {
+        c.strokeStyle = FIB_COLORS[(k + 1) % FIB_COLORS.length];
+        c.lineWidth = 1;
+        c.beginPath();
+        c.arc(a.x, a.y, r * l, ang - Math.PI / 2, ang + Math.PI / 2);
+        c.stroke();
+        v.label(String(l), a.x + r * l * Math.cos(ang) + 3, a.y + r * l * Math.sin(ang) - 6, 'left', FIB_COLORS[(k + 1) % FIB_COLORS.length], 10);
+      });
+      return true;
+    }
+    case 'fibwedge': {
+      const cc = P[2] ?? b;
+      const g = sectorAngles(a, b, cc);
+      line(c, [a.x, a.y, b.x, b.y]);
+      line(c, [a.x, a.y, a.x + g.r * Math.cos(g.e), a.y + g.r * Math.sin(g.e)]);
+      [0.236, 0.382, 0.5, 0.618, 0.786, 1].forEach((l, k) => {
+        c.strokeStyle = FIB_COLORS[(k + 1) % FIB_COLORS.length];
+        c.fillStyle = alpha(FIB_COLORS[(k + 1) % FIB_COLORS.length], 0.05);
+        c.lineWidth = 1;
+        c.beginPath();
+        c.moveTo(a.x, a.y);
+        c.arc(a.x, a.y, g.r * l, g.s, g.e, g.ccw);
+        c.closePath();
+        c.fill();
+        c.beginPath();
+        c.arc(a.x, a.y, g.r * l, g.s, g.e, g.ccw);
+        c.stroke();
+      });
+      return true;
+    }
+    case 'pitchfan': {
+      const cc = P[2] ?? b;
+      c.setLineDash([3, 3]);
+      line(c, [b.x, b.y, cc.x, cc.y]);
+      c.setLineDash([]);
+      [0, 0.25, 0.382, 0.5, 0.618, 0.75, 1].forEach((l, k) => {
+        const q = { x: b.x + (cc.x - b.x) * l, y: b.y + (cc.y - b.y) * l };
+        c.strokeStyle = l === 0.5 ? color : FIB_COLORS[k % FIB_COLORS.length];
+        c.lineWidth = l === 0.5 ? 1.6 : 1;
+        line(c, extend(a, q, W, false));
+      });
+      return true;
+    }
+    case 'gannsq':
+    case 'gannsqfixed': {
+      const q = d.type === 'gannsqfixed' ? squareB(a, b) : b;
+      const x0 = Math.min(a.x, q.x);
+      const x1 = Math.max(a.x, q.x);
+      const y0 = Math.min(a.y, q.y);
+      const y1 = Math.max(a.y, q.y);
+      const w = x1 - x0;
+      const h = y1 - y0;
+      c.lineWidth = 1;
+      c.fillStyle = alpha(color, 0.05);
+      c.fillRect(x0, y0, w, h);
+      for (const l of [0, 0.25, 0.5, 0.75, 1]) {
+        c.strokeStyle = alpha(color, l === 0 || l === 1 ? 1 : 0.4);
+        line(c, [x0 + w * l, y0, x0 + w * l, y1]);
+        line(c, [x0, y0 + h * l, x1, y0 + h * l]);
+      }
+      // wachlarz i łuki z rogu A
+      const sx = q.x >= a.x ? 1 : -1;
+      const sy = q.y >= a.y ? 1 : -1;
+      c.strokeStyle = alpha(color, 0.75);
+      for (const l of [0.25, 0.5, 1]) {
+        line(c, [a.x, a.y, a.x + sx * w, a.y + sy * h * l]);
+        line(c, [a.x, a.y, a.x + sx * w * l, a.y + sy * h]);
+      }
+      c.save();
+      c.beginPath();
+      c.rect(x0, y0, w, h);
+      c.clip();
+      c.strokeStyle = alpha('#f59e0b', 0.7);
+      for (const l of [0.5, 1]) {
+        c.beginPath();
+        c.ellipse(a.x, a.y, w * l, h * l, 0, 0, Math.PI * 2);
+        c.stroke();
+      }
+      c.restore();
+      return true;
+    }
+    case 'arrowmark': {
+      const len = Math.hypot(b.x - a.x, b.y - a.y);
+      if (len < 2) return true;
+      const ux = (b.x - a.x) / len;
+      const uy = (b.y - a.y) / len;
+      const hw = 5;
+      const head = Math.min(22, len * 0.6);
+      const bx = b.x - ux * head;
+      const by = b.y - uy * head;
+      c.beginPath();
+      c.moveTo(a.x - uy * hw, a.y + ux * hw);
+      c.lineTo(bx - uy * hw, by + ux * hw);
+      c.lineTo(bx - uy * hw * 2.6, by + ux * hw * 2.6);
+      c.lineTo(b.x, b.y);
+      c.lineTo(bx + uy * hw * 2.6, by - ux * hw * 2.6);
+      c.lineTo(bx + uy * hw, by - ux * hw);
+      c.lineTo(a.x + uy * hw, a.y - ux * hw);
+      c.closePath();
+      c.fill();
+      if (d.text) v.label(d.text, a.x, a.y + (uy > 0 ? -14 : 14), 'center', color, 11);
+      return true;
+    }
+    case 'rotrect': {
+      const k = rotRectCorners(a, b, P[2] ?? b);
+      c.fillStyle = alpha(color, 0.12);
+      c.beginPath();
+      k.forEach((q, i) => (i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)));
+      c.closePath();
+      c.fill();
+      c.stroke();
+      return true;
+    }
+    case 'path':
+    case 'polyline': {
+      if (P.length < 2) return true;
+      if (d.type === 'polyline' && d.closed && P.length > 2) {
+        c.fillStyle = alpha(color, 0.12);
+        c.beginPath();
+        P.forEach((q, i) => (i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)));
+        c.closePath();
+        c.fill();
+      }
+      c.beginPath();
+      P.forEach((q, i) => (i ? c.lineTo(q.x, q.y) : c.moveTo(q.x, q.y)));
+      if (d.closed) c.closePath();
+      c.stroke();
+      const z = P[P.length - 1];
+      const y = P[P.length - 2];
+      if (d.type === 'path' && Math.hypot(z.x - y.x, z.y - y.y) > 3) arrowHead(c, y.x, y.y, z.x, z.y, 11);
+      return true;
+    }
+    case 'arc': {
+      const cc = P[2] ?? b;
+      const k = circleThrough(a, cc, b);
+      if (!k || P.length < 3) {
+        line(c, [a.x, a.y, b.x, b.y]);
+        return true;
+      }
+      const s0 = Math.atan2(a.y - k.y, a.x - k.x);
+      const s1 = Math.atan2(b.y - k.y, b.x - k.x);
+      const sm = Math.atan2(cc.y - k.y, cc.x - k.x);
+      // kierunek tak, żeby łuk przechodził przez punkt C
+      const norm = (x: number) => ((x % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+      const ccw = norm(sm - s0) > norm(s1 - s0);
+      c.fillStyle = alpha(color, 0.12);
+      c.beginPath();
+      c.arc(k.x, k.y, k.r, s0, s1, ccw);
+      c.closePath();
+      c.fill();
+      c.beginPath();
+      c.arc(k.x, k.y, k.r, s0, s1, ccw);
+      c.stroke();
+      return true;
+    }
+    case 'curve':
+    case 'dcurve': {
+      c.beginPath();
+      c.moveTo(a.x, a.y);
+      if (d.type === 'curve') {
+        const k = P[2] ?? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        c.quadraticCurveTo(k.x, k.y, b.x, b.y);
+      } else {
+        const k1 = P[2] ?? a;
+        const k2 = P[3] ?? b;
+        c.bezierCurveTo(k1.x, k1.y, k2.x, k2.y, b.x, b.y);
+      }
+      c.stroke();
+      if (sel) {
+        c.setLineDash([2, 3]);
+        c.strokeStyle = alpha(color, 0.5);
+        c.lineWidth = 1;
+        for (let i = 2; i < P.length; i++) line(c, [P[i].x, P[i].y, (i === 2 ? a : b).x, (i === 2 ? a : b).y]);
+        c.setLineDash([]);
+      }
+      return true;
+    }
+    case 'table': {
+      const rows = tableRows(d.text);
+      const cols = Math.max(...rows.map((r) => r.length));
+      c.font = '12px Roboto, system-ui, sans-serif';
+      const ws = Array.from({ length: cols }, (_, k) => Math.max(...rows.map((r) => c.measureText(r[k] ?? '').width)) + 16);
+      const W2 = ws.reduce((x, y) => x + y, 0);
+      const rh = 22;
+      c.fillStyle = 'rgba(17,27,43,.92)';
+      c.fillRect(a.x, a.y, W2, rows.length * rh);
+      c.fillStyle = alpha(color, 0.3);
+      c.fillRect(a.x, a.y, W2, rh);
+      c.strokeStyle = alpha(color, 0.7);
+      c.lineWidth = 1;
+      c.strokeRect(a.x, a.y, W2, rows.length * rh);
+      let x = a.x;
+      ws.forEach((w, k) => {
+        if (k) line(c, [x, a.y, x, a.y + rows.length * rh]);
+        rows.forEach((r, i) => v.label(r[k] ?? '', x + 8, a.y + i * rh + rh / 2, 'left', i ? '#e6ebf2' : '#ffffff', 12));
+        x += w;
+      });
+      for (let i = 1; i < rows.length; i++) line(c, [a.x, a.y + i * rh, a.x + W2, a.y + i * rh]);
+      return true;
+    }
+    case 'comment': {
+      const txt = d.text || 'Komentarz';
+      c.font = '600 12px Roboto, system-ui, sans-serif';
+      const w = c.measureText(txt).width + 20;
+      const h = 30;
+      c.fillStyle = alpha(color, 0.92);
+      c.beginPath();
+      c.roundRect(a.x - 6, a.y - h - 10, w, h, 15);
+      c.fill();
+      c.beginPath();
+      c.moveTo(a.x, a.y);
+      c.lineTo(a.x + 4, a.y - 12);
+      c.lineTo(a.x + 14, a.y - 12);
+      c.closePath();
+      c.fill();
+      v.label(txt, a.x - 6 + w / 2, a.y - 10 - h / 2, 'center', '#ffffff', 12);
+      return true;
+    }
+    case 'image': {
+      const x0 = Math.min(a.x, b.x);
+      const y0 = Math.min(a.y, b.y);
+      const w = Math.abs(b.x - a.x);
+      const h = Math.abs(b.y - a.y);
+      const im = d.img ? imageFor(d.img, v.redraw) : null;
+      if (im && w > 2 && h > 2) c.drawImage(im, x0, y0, w, h);
+      else {
+        c.fillStyle = alpha(color, 0.1);
+        c.fillRect(x0, y0, w, h);
+        v.label(d.img ? 'Ładowanie obrazu…' : 'Obraz: wybierz plik', x0 + w / 2, y0 + h / 2, 'center', color, 11);
+      }
+      c.strokeStyle = alpha(color, sel ? 1 : 0.4);
+      c.lineWidth = 1;
+      c.strokeRect(x0, y0, w, h);
+      return true;
+    }
+    case 'post':
+    case 'idea': {
+      const [w, h] = cardSize(d);
+      c.fillStyle = 'rgba(17,27,43,.95)';
+      c.strokeStyle = alpha(color, 0.8);
+      c.lineWidth = 1;
+      c.beginPath();
+      c.roundRect(a.x, a.y, w, h, 10);
+      c.fill();
+      c.stroke();
+      const head = d.type === 'post' ? `𝕏  ${postHandle(d.url)}` : '💡  Pomysł';
+      v.label(head, a.x + 10, a.y + 14, 'left', '#ffffff', 12);
+      const body = (d.text || (d.type === 'post' ? 'Wklej link i treść posta' : 'Opisz pomysł')).replace(/\s+/g, ' ');
+      c.font = '11px Roboto, system-ui, sans-serif';
+      const words = body.split(' ');
+      const lines: string[] = [];
+      let cur = '';
+      for (const wd of words) {
+        const t = cur ? `${cur} ${wd}` : wd;
+        if (c.measureText(t).width > w - 20 && cur) {
+          lines.push(cur);
+          cur = wd;
+        } else cur = t;
+        if (lines.length === 2) break;
+      }
+      if (lines.length < 3 && cur) lines.push(cur);
+      lines.slice(0, 3).forEach((l, i) => v.label(i === 2 && words.length > 1 ? `${l.slice(0, 34)}…` : l, a.x + 10, a.y + 32 + i * 14, 'left', '#c8d1de', 11));
+      if (d.url) v.label(d.url.replace(/^https?:\/\/(www\.)?/, '').slice(0, 34), a.x + 10, a.y + h - 8, 'left', color, 9);
+      return true;
+    }
+    case 'emoji':
+    case 'icon': {
+      const sz = d.size ?? 32;
+      c.font = `${sz}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",Roboto,system-ui,sans-serif`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillStyle = d.type === 'icon' ? color : '#ffffff';
+      c.fillText(d.text || '🙂', a.x, a.y);
+      c.textAlign = 'left';
+      c.textBaseline = 'alphabetic';
+      if (sel) {
+        c.strokeStyle = alpha(color, 0.6);
+        c.setLineDash([3, 3]);
+        c.strokeRect(a.x - sz / 2 - 3, a.y - sz / 2 - 3, sz + 6, sz + 6);
+        c.setLineDash([]);
+      }
+      return true;
+    }
+    case 'sticker': {
+      const sz = d.size ?? 32;
+      const txt = d.text || 'HODL';
+      c.font = `800 ${Math.round(sz * 0.6)}px Roboto, system-ui, sans-serif`;
+      const w = c.measureText(txt).width + 24;
+      const h = sz + 12;
+      c.save();
+      c.translate(a.x, a.y);
+      c.rotate(-0.06);
+      c.fillStyle = '#ffffff';
+      c.beginPath();
+      c.roundRect(-w / 2 - 3, -h / 2 - 3, w + 6, h + 6, h / 2 + 3);
+      c.fill();
+      c.fillStyle = color;
+      c.beginPath();
+      c.roundRect(-w / 2, -h / 2, w, h, h / 2);
+      c.fill();
+      c.fillStyle = '#ffffff';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(txt, 0, 1);
+      c.restore();
+      c.textAlign = 'left';
+      c.textBaseline = 'alphabetic';
+      return true;
+    }
     case 'fib': {
       const p0 = d.pts[0].p;
       const p1 = (d.pts[1] ?? d.pts[0]).p;
@@ -688,9 +1290,26 @@ export function paintTool(v: View, d: Drawing, color: string, sel: boolean): boo
       c.stroke();
       return true;
     }
-    case 'fibfan':
+    case 'fibfan': {
+      // wachlarz oporu prędkości: siatka A–B, promienie z A do poziomów ceny (prawy bok) i czasu (dolny bok)
+      const lv = [0, 0.25, 0.382, 0.5, 0.618, 0.75, 1];
+      c.lineWidth = 1;
+      c.strokeStyle = alpha(color, 0.35);
+      for (const l of lv) {
+        line(c, [a.x, a.y + (b.y - a.y) * l, b.x, a.y + (b.y - a.y) * l]);
+        line(c, [a.x + (b.x - a.x) * l, a.y, a.x + (b.x - a.x) * l, b.y]);
+      }
+      lv.forEach((l, k) => {
+        const col = FIB_COLORS[k % FIB_COLORS.length];
+        c.strokeStyle = col;
+        if (l > 0) line(c, extend(a, { x: b.x, y: b.y + (a.y - b.y) * (1 - l) }, W, false));
+        if (l > 0 && l < 1) line(c, extend(a, { x: a.x + (b.x - a.x) * l, y: b.y }, W, false));
+        v.label(String(l), b.x + 4, b.y + (a.y - b.y) * (1 - l), 'left', col, 10);
+      });
+      return true;
+    }
     case 'gannfan': {
-      const levels = d.type === 'fibfan' ? [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1] : [1 / 8, 1 / 4, 1 / 3, 1 / 2, 1, 2, 3, 4, 8];
+      const levels = d.type !== 'gannfan' ? [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1] : [1 / 8, 1 / 4, 1 / 3, 1 / 2, 1, 2, 3, 4, 8];
       c.lineWidth = 1;
       levels.forEach((l, k) => {
         const y = d.type === 'fibfan' ? b.y + (a.y - b.y) * l : a.y + (b.y - a.y) * l;
@@ -994,7 +1613,7 @@ export function paintTool(v: View, d: Drawing, color: string, sel: boolean): boo
       if (labelsFor) {
         // formacje i fale: łamana z podpisami punktów
         const closed = d.type === 'triangle';
-        if (d.type === 'xabcd' && P.length >= 3) {
+        if ((d.type === 'xabcd' || d.type === 'cypher') && P.length >= 3) {
           c.fillStyle = alpha(color, 0.12);
           for (const tri of [[0, 1, 2], [2, 3, 4]]) {
             if (!P[tri[2]]) continue;
@@ -1025,7 +1644,7 @@ export function paintTool(v: View, d: Drawing, color: string, sel: boolean): boo
           const above = !prev || q.y <= prev.y;
           v.pill(l, q.x, q.y + (above ? -14 : 14), alpha(color, 0.9), 'center');
         });
-        if (d.type === 'xabcd' || d.type === 'abcd') {
+        if (d.type === 'xabcd' || d.type === 'cypher' || d.type === 'abcd') {
           // współczynniki Fibonacciego odcinków (np. AB/XA)
           const pr = d.pts.map((p) => p.p);
           const ratio = (i: number, j: number, k: number) => Math.abs(pr[k] - pr[j]) / (Math.abs(pr[j] - pr[i]) || 1);
