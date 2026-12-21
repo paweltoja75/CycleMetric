@@ -1,4 +1,4 @@
-import { EMOJI_TOOLS, GROUPS, TEXT_TOOLS, TOOL_DEFS, toolDef } from './drawTools';
+import { BAR_PATTERN_MODES, EMOJI_TOOLS, GROUPS, TEXT_TOOLS, TOOL_DEFS, toolDef } from './drawTools';
 import { EMOJI_CATS, ICON_SET, STICKERS } from './emojiSets';
 import { AI_SUGGESTIONS, aiPrompt } from '../../math/aiRange';
 import { askGemini, geminiKey, setGeminiKey } from '../../core/creators';
@@ -584,10 +584,11 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
     }
     selBox.style.display = 'flex';
     selBox.innerHTML = `<span class="sm" style="align-self:center;max-width:100%">${esc(toolDef(d.type)?.name ?? d.type)}${d.locked ? ' · zablokowany' : ' · przeciągnij, aby przesunąć; kropki zmieniają końce'}</span>
-<button class="chip" data-s="lock" style="min-height:40px">${d.locked ? 'Odblokuj' : 'Zablokuj'}</button>
-<button class="chip" data-s="pin" style="min-height:40px">${d.pinned ? 'Tylko ten interwał' : 'Przypnij do wszystkich'}</button>
-<button class="chip" data-s="color" style="min-height:40px">Kolor</button>${TEXT_TOOLS.has(d.type) || ['arrowup', 'arrowdown', 'flag', 'arrowmark'].includes(d.type) ? `<button class="chip" data-s="text" style="min-height:40px">${d.type === 'image' ? 'Zmień obraz' : d.type === 'post' || d.type === 'idea' ? 'Link i treść' : 'Tekst'}</button>` : ''}${d.url ? '<button class="chip" data-s="open" style="min-height:40px">Otwórz link</button>' : ''}${EMOJI_TOOLS.has(d.type) ? '<button class="chip" data-s="big" style="min-height:40px">A+</button><button class="chip" data-s="small" style="min-height:40px">A−</button>' : ''}
-<button class="chip" data-s="del" style="min-height:40px;color:var(--er)">Usuń</button>`;
+<button class="chip" data-s="color" style="min-height:40px" title="Kolor"><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:${esc(d.color ?? '#318ce7')};vertical-align:-2px"></span> Kolor</button>
+<button class="chip" data-s="set" style="min-height:40px" title="Ustawienia">⚙ Ustawienia</button>
+<button class="chip" data-s="lock" style="min-height:40px">${d.locked ? '🔒 Odblokuj' : '🔓 Zablokuj'}</button>${TEXT_TOOLS.has(d.type) || ['arrowup', 'arrowdown', 'flag', 'arrowmark'].includes(d.type) ? `<button class="chip" data-s="text" style="min-height:40px">${d.type === 'image' ? 'Zmień obraz' : d.type === 'post' || d.type === 'idea' ? 'Link i treść' : 'Tekst'}</button>` : ''}${d.url ? '<button class="chip" data-s="open" style="min-height:40px">Otwórz link</button>' : ''}${EMOJI_TOOLS.has(d.type) ? '<button class="chip" data-s="big" style="min-height:40px">A+</button><button class="chip" data-s="small" style="min-height:40px">A−</button>' : ''}
+<button class="chip" data-s="del" style="min-height:40px;color:var(--er)">Usuń</button>
+<button class="chip" data-s="more" style="min-height:40px" aria-label="Więcej">⋯</button>`;
     selBox.querySelectorAll<HTMLButtonElement>('[data-s]').forEach((b) => {
       b.onclick = () => {
         const s = b.dataset.s;
@@ -595,12 +596,73 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
         if (!cur) return;
         if (s === 'lock') e.updateSelected({ locked: !cur.locked });
         else if (s === 'pin') e.updateSelected({ pinned: !cur.pinned });
-        else if (s === 'color') e.cycleColor();
+        else if (s === 'color' || s === 'set') return showDrawSet();
+        else if (s === 'more') return showDrawMore();
         else if (s === 'text') askText();
         else if (s === 'open' && cur.url) window.open(/^https?:/.test(cur.url) ? cur.url : `https://${cur.url}`, '_blank');
         else if (s === 'big' || s === 'small') e.updateSelected({ size: Math.max(14, Math.min(120, (cur.size ?? 32) + (s === 'big' ? 8 : -8))) });
         else if (s === 'del') e.updateSelected('delete');
         showSel(e.getSelected());
+      };
+    });
+  };
+
+  const SWATCHES = ['#ffffff', '#b2b5be', '#2962ff', '#318ce7', '#00bcd4', '#089981', '#24c58a', '#cddc39', '#ffeb3b', '#ff9800', '#f23645', '#e91e63', '#9c27b0', '#a78bfa', '#795548'];
+  /** Ustawienia zaznaczonego rysunku: kolor (Styl), a dla formacji słupków tryb, lustro i odwrócenie. */
+  const showDrawSet = (): void => {
+    const d = e.getSelected();
+    if (!d) return;
+    const name = toolDef(d.type)?.name ?? d.type;
+    const bp = d.type === 'barpattern';
+    openPanel(
+      'dset',
+      `<div style="font-weight:700;margin-bottom:6px">${esc(name)}</div>
+<div class="sm" style="font-weight:700;margin:6px 0 4px">Styl · Kolor</div>
+<div style="display:flex;flex-wrap:wrap;gap:6px">${SWATCHES.map((c) => `<button data-sw="${c}" aria-label="Kolor ${c}" style="width:30px;height:30px;border-radius:8px;border:2px solid ${(d.color ?? '#318ce7') === c ? 'var(--p)' : 'var(--b)'};background:${c}"></button>`).join('')}</div>
+${bp ? `<label class="sm" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 4px">Tryb<select class="cl-bpmode" style="min-height:36px;border:1px solid var(--b);border-radius:8px;background:var(--s,#111b2b);color:var(--t);padding:0 6px">${BAR_PATTERN_MODES.map(([k, l]) => `<option value="${k}" ${(d.mode ?? 'hl') === k ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select></label>
+<label class="src" style="width:100%;display:flex;align-items:center;justify-content:space-between">Lustrzane odbicie<input type="checkbox" data-bpf="mirror" ${d.mirror ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--p)"></label>
+<label class="src" style="width:100%;display:flex;align-items:center;justify-content:space-between">Odwrócone<input type="checkbox" data-bpf="flip" ${d.flip ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--p)"></label>
+<div class="sm" style="margin-top:6px">Przeciągnij kopię, żeby ją przenieść. Kółka na końcach rozciągają ją w prawo i w lewo, w górę i w dół; koniec poniżej początku odwraca ruch.</div>` : ''}
+<div class="sm" style="font-weight:700;margin:10px 0 4px">Widoczność</div>
+<label class="src" style="width:100%;display:flex;align-items:center;justify-content:space-between">Na wszystkich interwałach<input type="checkbox" data-pinall ${d.pinned ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--p)"></label>
+<div style="display:flex;gap:6px;margin-top:8px"><button class="chip" data-ok="1" style="min-height:38px">Gotowe</button></div>`,
+    );
+    panel.querySelectorAll<HTMLButtonElement>('[data-sw]').forEach((b) => (b.onclick = () => (e.updateSelected({ color: b.dataset.sw }), showDrawSet())));
+    const md = panel.querySelector<HTMLSelectElement>('.cl-bpmode');
+    if (md) md.onchange = () => e.updateSelected({ mode: md.value });
+    panel.querySelectorAll<HTMLInputElement>('[data-bpf]').forEach((x) => (x.onchange = () => e.updateSelected({ [x.dataset.bpf as 'mirror' | 'flip']: x.checked })));
+    (panel.querySelector('[data-pinall]') as HTMLInputElement).onchange = (ev) => e.updateSelected({ pinned: (ev.target as HTMLInputElement).checked });
+    (panel.querySelector('[data-ok]') as HTMLButtonElement).onclick = () => closePanel();
+  };
+  /** Menu ⋯ rysunku: kolejność wyświetlania, widoczność w interwałach, klonuj, lustro, odwrócenie, ukryj. */
+  const showDrawMore = (): void => {
+    const d = e.getSelected();
+    if (!d) return;
+    const it = (k: string, l: string) => `<button class="src" data-mo="${k}" style="width:100%;text-align:left">${l}</button>`;
+    const hd = (l: string) => `<div class="sm" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:8px 0 4px">${l}</div>`;
+    openPanel(
+      'dmore',
+      hd('Kolejność wyświetlania') + it('front', 'Przenieś na pierwszy plan') + it('back', 'Wyślij wstecz') + it('up', 'Przenieś poziom wyżej') + it('down', 'Przenieś poziom niżej') +
+        hd('Widoczność w interwałach') + it('pin', d.pinned ? 'Pokaż tylko na tym interwale' : 'Pokaż na wszystkich interwałach') +
+        hd('Inne') + it('clone', 'Klonuj') + (d.type === 'barpattern' ? it('mirror', `Lustrzane odbicie${d.mirror ? ' ✓' : ''}`) + it('flip', `Odwrócone${d.flip ? ' ✓' : ''}`) : '') + it('hide', 'Ukryj'),
+    );
+    panel.querySelectorAll<HTMLButtonElement>('[data-mo]').forEach((b) => {
+      b.onclick = () => {
+        const k = b.dataset.mo as string;
+        const cur = e.getSelected();
+        if (!cur) return closePanel();
+        if (k === 'front' || k === 'back' || k === 'up' || k === 'down') e.reorderSelected(k);
+        else if (k === 'pin') e.updateSelected({ pinned: !cur.pinned });
+        else if (k === 'clone') e.cloneSelected();
+        else if (k === 'mirror') e.updateSelected({ mirror: !cur.mirror });
+        else if (k === 'flip') e.updateSelected({ flip: !cur.flip });
+        else if (k === 'hide') {
+          e.updateSelected({ off: true });
+          window.__CM_TOAST__?.('Rysunek ukryty. Pokażesz go w Oko ▾ → Pokaż ukryte rysunki');
+          showSel(null);
+          return closePanel();
+        }
+        if (['clone', 'pin', 'mirror', 'flip'].includes(k)) showDrawMore();
       };
     });
   };
@@ -1040,7 +1102,8 @@ ${atEnd(rep) ? '<div class="sm" style="margin-top:4px">Koniec historii: to już 
       ['ev', 'Ukryj wiadomości i wydarzenia makro', !evs],
       ['all', 'Ukryj wszystko', e.isHidden() && e.isIndicatorsHidden() && pos && !marks && !evs],
     ];
-    openPanel('eye', opts.map(([k, l, on]) => `<button class="src" style="width:100%" data-eye="${k}">${l}<span class="s ${on ? 'ok' : ''}">${on ? 'UKRYTE' : 'WIDOCZNE'}</span></button>`).join('') + '<div class="sm" style="margin-top:6px">Pozycje i zlecenia to rysunki pozycji długiej, krótkiej i prognozy pozycji.</div>');
+    const nh = e.hiddenCount();
+    openPanel('eye', opts.map(([k, l, on]) => `<button class="src" style="width:100%" data-eye="${k}">${l}<span class="s ${on ? 'ok' : ''}">${on ? 'UKRYTE' : 'WIDOCZNE'}</span></button>`).join('') + (nh ? `<button class="src" style="width:100%" data-eye="unhide">Pokaż ukryte rysunki<span class="s">${nh}</span></button>` : '') + '<div class="sm" style="margin-top:6px">Pozycje i zlecenia to rysunki pozycji długiej, krótkiej i prognozy pozycji.</div>');
     panel.querySelectorAll<HTMLButtonElement>('[data-eye]').forEach((b) => {
       b.onclick = () => {
         const k = b.dataset.eye;
@@ -1056,7 +1119,8 @@ ${atEnd(rep) ? '<div class="sm" style="margin-top:4px">Koniec historii: to już 
           save(HIDEPOS_KEY, on);
           e.setHiddenTypes(on ? POS_TYPES : []);
         };
-        if (k === 'draw') e.setHidden(!e.isHidden());
+        if (k === 'unhide') e.showHiddenDrawings();
+        else if (k === 'draw') e.setHidden(!e.isHidden());
         else if (k === 'ind') e.setIndicatorsHidden(!e.isIndicatorsHidden());
         else if (k === 'pos') setPos(!pos);
         else if (k === 'marks') setMarks(!marks);

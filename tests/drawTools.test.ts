@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GROUPS, TOOL_DEFS, barPatternCandles, circleThrough, forecastStatus, forkOrigin, ghostCandles, hitGeometry, postHandle, rotRectCorners, tableRows, toolPoints, volumeProfile, type View } from '../src/ui/chart/drawTools';
+import { GROUPS, TOOL_DEFS, barPatternCandles, captureSource, patternSeries, circleThrough, forecastStatus, forkOrigin, ghostCandles, hitGeometry, postHandle, rotRectCorners, tableRows, toolPoints, volumeProfile, type View } from '../src/ui/chart/drawTools';
 
 const view = { plotW: 400, plotH: 300, bars: [], pt: (a: { t: number; p: number }) => ({ x: a.t, y: a.p }), xOfT: (t: number) => t, yOf: (p: number) => p, pOf: (y: number) => y, idxOf: (t: number) => t, timeOfI: (i: number) => i } as unknown as View;
 
@@ -39,13 +39,24 @@ describe('prognozowanie (panel jak w TradingView)', () => {
     expect(forecastStatus(bars, { t: 5, p: 106 }, { t: 9, p: 90 })).toBe('miss');
   });
 
-  it('formacja słupków kopiuje świece procentowo w nowe miejsce', () => {
-    const d = { id: 'bp', type: 'barpattern', tf: '1D', pts: [{ t: 2, p: 0 }, { t: 5, p: 0 }, { t: 20, p: 204 }] };
-    const cs = barPatternCandles(v, d);
-    expect(cs).toHaveLength(4);
-    expect(cs[0].t).toBe(20);
-    expect(cs[0].o).toBeCloseTo(204);
-    expect(cs[3].c / cs[0].o).toBeCloseTo(bars[5].c / bars[2].o);
+  it('formacja słupków: kopia leży na źródle, uchwyty ją rozciągają i odwracają', () => {
+    const src = captureSource(bars, 2, 5);
+    expect(src).toHaveLength(4);
+    const base = { id: 'bp', type: 'barpattern', tf: '1D', src, pts: [{ t: 2, p: bars[2].o }, { t: 5, p: bars[5].c }] };
+    const same = barPatternCandles(v, base);
+    expect(same.map((k) => k.t)).toEqual([2, 3, 4, 5]);
+    same.forEach((k, i) => expect(k.c).toBeCloseTo(bars[2 + i].c));
+    // przeniesiona i rozciągnięta 2× w czasie i w cenie
+    const moved = barPatternCandles(v, { ...base, pts: [{ t: 20, p: 200 }, { t: 26, p: 200 + 2 * (bars[5].c - bars[2].o) }] });
+    expect(moved.map((k) => k.t)).toEqual([20, 22, 24, 26]);
+    expect(moved[3].c).toBeCloseTo(200 + 2 * (bars[5].c - bars[2].o));
+    // koniec poniżej początku: ruch w dół
+    const down = barPatternCandles(v, { ...base, pts: [{ t: 20, p: 200 }, { t: 23, p: 190 }] });
+    expect(down[3].c).toBeLessThan(down[0].o);
+    // lustrzane odbicie odwraca kolejność, odwrócone zamienia wzrost na spadek
+    expect(patternSeries(src, true)[0][3]).toBe(src[3][0]);
+    const f = patternSeries(src, false, true);
+    expect(f[3][3] - f[0][0]).toBeCloseTo(-(src[3][3] - src[0][0]));
   });
 
   it('ghost feed prowadzi świece przez punkty i kończy dokładnie w ostatnim', () => {
