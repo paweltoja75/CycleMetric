@@ -20,6 +20,16 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.35.13',
+    changes: ['new'],
+    date: '21.12.2026',
+    title: 'Sugestie: Akceptuj wszystkie',
+    items: [
+      'Wiadomości → Sugestie: przycisk „Akceptuj wszystkie” akceptuje naraz wszystkie sugestie czekające na decyzję.',
+      'W trybie autora otwiera jedno zgłoszenie na GitHubie z całą listą: każda sugestia rozpisana osobno (sekcja, miejsce w aplikacji, forma, źródło), notatki źródeł raz na dole. Gdy wszystko się nie mieści, sugestie dzielą się na kilka pakietów.',
+    ],
+  },
+  {
     version: '1.34.13',
     changes: ['new'],
     date: '19.12.2026',

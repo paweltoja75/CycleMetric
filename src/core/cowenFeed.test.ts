@@ -119,3 +119,24 @@ describe('kanał do automatu z aplikacji', () => {
     expect(u.searchParams.get('title')).toMatch(/^\[kanał\+\] UC[\w-]{22} Coin Bureau$/);
   });
 });
+
+describe('akceptuj wszystkie', () => {
+  it('jedno zgłoszenie rozpisuje każdą sugestię, a za długie dzieli na pakiety bez gubienia sugestii', async () => {
+    const { bulkIssues } = await import('./cowenFeed');
+    const ep = { id: 'abc', title: 'Bitcoin: X', date: '2026-12-17', url: 'https://www.youtube.com/watch?v=abc', thumb: '', teza: 'Teza '.repeat(50) };
+    const items = Array.from({ length: 3 }, (_, i) => ({ section: 'Ryzyko', text: `Sugestia ${i}`, ep, place: { gdzie: 'Analiza → Ryzyko' }, key: 'k' + i }));
+    const one = bulkIssues(items);
+    expect(one).toHaveLength(1);
+    const b = decodeURIComponent(one[0].url);
+    expect(one[0].url).toContain('labels=sugestia-cowen');
+    expect(b).toContain('[Sugestia Cowen] Pakiet 3 sugestii: Ryzyko');
+    for (let i = 0; i < 3; i++) expect(b).toContain(`### ${i + 1}. Ryzyko\n**Sugestia:** Sugestia ${i}`);
+    expect(b).toContain('**Gdzie w aplikacji:** Analiza → Ryzyko');
+    expect(b.match(/\[Bitcoin: X\]\(/g)).toHaveLength(1); // źródło raz
+    const many = Array.from({ length: 60 }, (_, i) => ({ ...items[0], text: `Dłuższa sugestia numer ${i} `.repeat(4), key: 'm' + i }));
+    const parts = bulkIssues(many);
+    expect(parts.length).toBeGreaterThan(1);
+    expect(parts.every((p) => p.url.length <= 7500)).toBe(true);
+    expect(parts.flatMap((p) => p.keys)).toEqual(many.map((m) => m.key));
+  });
+});
