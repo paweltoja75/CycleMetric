@@ -20,6 +20,18 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.37.13',
+    changes: ['new'],
+    date: '21.12.2026',
+    title: 'Trafność sygnałów, „Dziś przypomina…” i sugestie bez powtórek',
+    items: [
+      'Dno i szczyt: przy każdym warunku widać, jak często trafiał w historii („w historii 6 z 7, po roku mediana +120%”). Pod listami zwinięty „Ranking trafności sygnałów”: trafność od 2012 r., co BTC zrobił po 90 dniach i po roku, i czy warunek jest spełniony teraz.',
+      'Cykle → Gdzie jesteśmy: nowa karta „Dziś przypomina…”. Ostatnie pół roku BTC nałożone na trzy najbardziej podobne okresy z historii. Przesuwasz palcem i widzisz dzień dziś i ten sam dzień wtedy, z datami i cenami, a za linią „dziś” to, co działo się dalej.',
+      'Memo dnia: najtrafniejszy spełniony sygnał i jedno zdanie „przypomina…” z linkiem do wykresu.',
+      'Automaty YouTube i artykułów (i analiza w telefonie) dostają listę tego, co już jest w aplikacji, i sugestii już zgłoszonych. Powtórki i rzeczy, które już mamy, nie trafiają do Sugestii ani do „Akceptuj wszystkie”; rozbudowa istniejącej karty ma znacznik „rozszerza”.',
+    ],
+  },
+  {
     version: '1.36.13',
     changes: ['new'],
     date: '21.12.2026',

@@ -21,6 +21,8 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+import znane  # noqa: E402  wspólna wiedza automatów: co już jest w aplikacji i co już zgłoszono
 OUT = ROOT / "docs" / "artykuly"
 ENTRY_DIR = OUT / "wpisy"
 STATE = OUT / "stan.json"
@@ -80,7 +82,7 @@ PREFERRED = ["openai/gpt-oss-120b", "llama-3.3-70b-versatile", "moonshotai/kimi-
 PLACE = ('"gdzie":"DOKŁADNA ścieżka z MAPY APLIKACJI: zakładka → podzakładka → nazwa karty",'
          '"laczy_z":"istniejąca karta/wskaźnik z mapy, który to wspiera, uzupełnia albo dubluje",'
          '"forma":"rozbudowa istniejącej karty | przełącznik/opcja w karcie | nowa seria na istniejącym wykresie | '
-         'scalenie lub średnia z istniejącym wskaźnikiem | nowa karta obok wskazanej"')
+         'scalenie lub średnia z istniejącym wskaźnikiem | nowa karta obok wskazanej",' + znane.STATUS_FIELDS)
 
 SCHEMA = """{
  "streszczenie": "4-7 zdań po polsku: teza i wniosek",
@@ -117,6 +119,7 @@ Schemat odpowiedzi:
 {mierniki}
 {rynek}
 {mapa}
+{znane}
 
 ARTYKUŁ:
 {text}"""
@@ -132,6 +135,7 @@ Schemat odpowiedzi:
 {mierniki}
 {rynek}
 {mapa}
+{znane}
 
 NEWSY:
 {text}"""
@@ -601,7 +605,7 @@ def analyze_article(it, key, models, mapa):
         except Exception as ex:
             print("  strona niedostępna, zostaje zajawka:", ex, file=sys.stderr)
     prompt = ARTICLE_PROMPT.format(src=it["src"], opis=it.get("opis", ""), title=it["title"], date=it["pub"][:10],
-                                   schema=SCHEMA, rules=RULES, mierniki=metrics_text(), rynek=RYNEK, mapa=mapa, text=text[:ARTICLE_CHARS])
+                                   schema=SCHEMA, rules=RULES, mierniki=metrics_text(), rynek=RYNEK, mapa=mapa, znane=znane.known_text(short=True), text=text[:ARTICLE_CHARS])
     d = groq(prompt, key, models)
     save({"id": it["id"], "kind": "art", "title": it["title"], "ch": it["src"], "date": it["pub"][:10], "pub": it["pub"], "url": it["url"]}, d)
 
@@ -611,7 +615,7 @@ def analyze_digest(news, key, models, mapa):
     for x in sorted(news, key=lambda x: x["pub"], reverse=True)[:60]:
         lines.append(f"- [{x['src']}] {x['title']} :: {x['text'][:220]} :: {x['url']}")
     today = time.strftime("%Y-%m-%d")
-    d = groq(DIGEST_PROMPT.format(schema=SCHEMA, rules=RULES, mierniki=metrics_text(), rynek=RYNEK, mapa=mapa, text="\n".join(lines)[:ARTICLE_CHARS]), key, models)
+    d = groq(DIGEST_PROMPT.format(schema=SCHEMA, rules=RULES, mierniki=metrics_text(), rynek=RYNEK, mapa=mapa, znane=znane.known_text(short=True), text="\n".join(lines)[:ARTICLE_CHARS]), key, models)
     srcs = sorted({x["src"] for x in news})
     save({"id": "a-news-" + today, "kind": "digest", "title": f"Przegląd newsów o Bitcoinie, {today}", "ch": "Przegląd newsów",
           "date": today, "pub": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "url": REPO_BLOB + "wpisy/", "zrodla": srcs}, d)
@@ -651,19 +655,19 @@ def rebuild():
             "scenariusze": [f"Jeśli {x.get('jesli','')} → {x.get('to','')}" for x in d.get("warunki_scenariusze") or []],
             "scen": scen_feed(d),
             "zgodnosc": d.get("zgodnosc_z_aplikacja", ""),
-            "sekcje": (d.get("sekcje_aplikacji") or []) + data_requests(d),
-            "pomysly": d.get("pomysly_dla_cyclemetric") or [],
+            "sekcje": znane.drop_known(d.get("sekcje_aplikacji")) + data_requests(d),
+            "pomysly": znane.drop_known(d.get("pomysly_dla_cyclemetric")),
         })
     (OUT / "feed.json").write_text(json.dumps({"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "articles": items}, ensure_ascii=False, indent=0))
     by = {}
     for d in entries:
         e = d["_wpis"]
         ref = f"([{e['date']} · {e['ch']}]({e['file']}))"
-        for x in d.get("sekcje_aplikacji") or []:
+        for x in znane.drop_known(d.get("sekcje_aplikacji")):
             if x.get("sugestia"):
                 where = "".join(f" · {lab}: {x.get(k)}" for k, lab in (("gdzie", "gdzie"), ("laczy_z", "łączy z"), ("forma", "forma")) if x.get(k))
                 by.setdefault(x.get("sekcja") or "Inne", []).append(f"- {x['sugestia']}{where} {ref}")
-        for x in d.get("pomysly_dla_cyclemetric") or []:
+        for x in znane.drop_known(d.get("pomysly_dla_cyclemetric")):
             by.setdefault("Pomysły ogólne", []).append(f"- [{x.get('priorytet','?')}] {x.get('pomysl','')} · dane: {x.get('dane_darmowe','?')} {ref}")
         for x in data_requests(d):
             by.setdefault("Dane dla automatu", []).append(f"- {x['sugestia']} {ref}")

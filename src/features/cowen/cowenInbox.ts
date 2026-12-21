@@ -138,7 +138,7 @@ function suggestionsHtml(eps: Episode[]): string {
       : d === 'no'
         ? `<button class="cw-b" data-dec="" data-k="${esc(k)}">Przywróć</button>`
         : (gh ? `<a class="cw-b ok" data-dec="ok" data-k="${esc(k)}" href="${esc(issueUrl(sec, s.text, s.ep, s.place))}" target="_blank" rel="noopener">Akceptuj</a>` : `<button class="cw-b ok" data-dec="ok" data-k="${esc(k)}">Akceptuj</button>`) + ` <button class="cw-b" data-dec="no" data-k="${esc(k)}">Odrzuć</button>`;
-    const pl = s.place ? `<br><span class="sm">📍 ${esc(s.place.gdzie || '')}${s.place.forma ? ` · ${esc(s.place.forma)}` : ''}${s.place.laczy_z ? ` · łączy z: ${esc(s.place.laczy_z)}` : ''}</span>` : '';
+    const pl = s.place ? `<br><span class="sm">📍 ${esc(s.place.gdzie || '')}${s.place.forma ? ` · ${esc(s.place.forma)}` : ''}${s.place.laczy_z ? ` · łączy z: ${esc(s.place.laczy_z)}` : ''}</span>${s.place.status === 'rozszerza' && s.place.istnieje ? ` <span class="chip">rozszerza: ${esc(s.place.istnieje)}</span>` : ''}` : '';
     return `<li>${esc(s.text)} <span class="sm">· ${esc(s.ep.date)}</span>${pl}<div class="cw-act">${btns}</div></li>`;
   };
   const open = g.map(([k, v]) => {

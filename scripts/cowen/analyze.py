@@ -14,6 +14,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+import znane  # noqa: E402  wspólna wiedza automatów: co już jest w aplikacji i co już zgłoszono
 OUT = ROOT / "docs" / "cowen"
 EP_DIR = OUT / "odcinki"
 STATE = OUT / "stan.json"
@@ -76,8 +78,8 @@ cytaty i transkrypcja w oryginalnym języku filmu):
  "cytaty": [{"czas":"mm:ss","tekst":"dosłowny cytat EN"}],
  "co_nowego": ["rzeczy, których wcześniej raczej nie pokazywał / nowe narzędzia"],
  "kluczowe_punkty": ["5-10 najważniejszych rzeczy, które tłumaczy, każda 1-2 zdania"],
- "sekcje_aplikacji": [{"sekcja":"jedna z: Pulpit, Terminal/DCA, Chart Lab, Ryzyko, Nastroje, On-chain, Makro, Cykle, Kompas, Akademia, BRIEF, Surowce, Nowa sekcja","co_wyjasnia":"co z odcinka wyjaśnia lub uzupełnia tę sekcję","sugestia":"konkretne usprawnienie tej sekcji","gdzie":"DOKŁADNA ścieżka z MAPY APLIKACJI: zakładka → podzakładka → nazwa karty","laczy_z":"istniejąca karta/wskaźnik z mapy, który to wspiera, uzupełnia albo dubluje","forma":"rozbudowa istniejącej karty | przełącznik/opcja w karcie | nowa seria na istniejącym wykresie | scalenie lub średnia z istniejącym wskaźnikiem | nowa karta obok wskazanej | nowa sekcja (tylko gdy nic nie pasuje)"}],
- "pomysly_dla_cyclemetric": [{"pomysl":"...","dane_darmowe":"skąd wziąć dane za darmo albo 'brak'","priorytet":"wysoki|sredni|niski","gdzie":"jak wyżej","laczy_z":"jak wyżej","forma":"jak wyżej"}],
+ "sekcje_aplikacji": [{"sekcja":"jedna z: Pulpit, Terminal/DCA, Chart Lab, Ryzyko, Nastroje, On-chain, Makro, Cykle, Kompas, Akademia, BRIEF, Surowce, Nowa sekcja","co_wyjasnia":"co z odcinka wyjaśnia lub uzupełnia tę sekcję","sugestia":"konkretne usprawnienie tej sekcji","gdzie":"DOKŁADNA ścieżka z MAPY APLIKACJI: zakładka → podzakładka → nazwa karty","laczy_z":"istniejąca karta/wskaźnik z mapy, który to wspiera, uzupełnia albo dubluje","forma":"rozbudowa istniejącej karty | przełącznik/opcja w karcie | nowa seria na istniejącym wykresie | scalenie lub średnia z istniejącym wskaźnikiem | nowa karta obok wskazanej | nowa sekcja (tylko gdy nic nie pasuje)","status":"nowe | rozszerza | juz_jest","istnieje":"istniejąca karta/funkcja, którą to dubluje lub rozszerza, albo pusto"}],
+ "pomysly_dla_cyclemetric": [{"pomysl":"...","dane_darmowe":"skąd wziąć dane za darmo albo 'brak'","priorytet":"wysoki|sredni|niski","gdzie":"jak wyżej","laczy_z":"jak wyżej","forma":"jak wyżej","status":"jak wyżej","istnieje":"jak wyżej"}],
  "potrzebne_dane": [{"dane":"jakich danych brakuje aplikacji CycleMetric, żeby odtworzyć analizę z filmu (np. konkretna seria on-chain, wskaźnik, rynek)","po_co":"co by to poprawiło w aplikacji","zrodlo_darmowe":"skąd wziąć za darmo albo 'brak'","gdzie":"miejsce z MAPY APLIKACJI"}],
  "transkrypcja": "PEŁNA dosłowna transkrypcja całego odcinka w oryginalnym języku, z znacznikiem [mm:ss] co ok. 30 s"
 }
@@ -87,7 +89,8 @@ karty, którą to wspiera lub dubluje, i proponuj rozbudowę, przełącznik, dod
 w tym samym miejscu lub tuż obok. Nową kartę lub sekcję proponuj tylko, gdy nic podobnego nie istnieje.
 Jeśli film NIE dotyczy rynków, inwestowania, ekonomii ani krypto, zwróć puste "sekcje_aplikacji" i "pomysly_dla_cyclemetric".
 {mierniki}
-{mapa}"""
+{mapa}
+{znane}"""
 
 MAP_FILE = ROOT / "docs" / "cowen" / "mapa-aplikacji.json"
 
@@ -131,7 +134,7 @@ def scen_feed(d):
     return out[:6]
 
 
-def app_map_text(limit=9000):
+def app_map_text(limit=14000):
     """Zwięzła mapa zakładek i kart aplikacji (docs/cowen/mapa-aplikacji.json, generowana z układu aplikacji)."""
     try:
         raw = json.loads(MAP_FILE.read_text())
@@ -144,7 +147,7 @@ def app_map_text(limit=9000):
         for k in sec.get("karty") or []:
             n = k.get("nazwa") or k.get("id") or ""
             d = k.get("co_pokazuje") or k.get("opis") or ""
-            cards.append(n + (f" ({d[:90]})" if d else ""))
+            cards.append(n + (f" ({d[:200]})" if d else ""))
         lines.append(f"- {sec.get('sciezka', '?')}: " + "; ".join(cards))
     txt = "MAPA APLIKACJI (zakładka → podzakładka: karty):\n" + "\n".join(lines)
     return txt[:limit]
@@ -195,7 +198,7 @@ Output plain text only."""
 
 
 def gemini(video_url, key, models, prompt=None, as_json=True, kanal="Benjamin Cowen"):
-    prompt = prompt or PROMPT.replace("{kanal}", kanal).replace("{mierniki}", metrics_text()).replace("{mapa}", app_map_text())
+    prompt = prompt or PROMPT.replace("{kanal}", kanal).replace("{mierniki}", metrics_text()).replace("{mapa}", app_map_text()).replace("{znane}", znane.known_text())
     cfg = {"temperature": 0.2 if as_json else 0.0, "maxOutputTokens": 65536}
     if as_json:
         cfg["responseMimeType"] = "application/json"
@@ -306,22 +309,22 @@ def write_feed(eps):
             "wskazniki": [{"n": w.get("nazwa", ""), "o": w.get("odczyt_teraz", ""), "i": w.get("interpretacja", ""), "nowy": bool(w.get("nowy"))} for w in d.get("wskazniki") or []],
             "scenariusze": [f"Jeśli {x.get('jesli','')} → {x.get('to','')}" for x in d.get("warunki_scenariusze") or []],
             "scen": scen_feed(d),
-            "sekcje": d.get("sekcje_aplikacji") or [],
-            "pomysly": d.get("pomysly_dla_cyclemetric") or [],
+            "sekcje": znane.drop_known(d.get("sekcje_aplikacji")),
+            "pomysly": znane.drop_known(d.get("pomysly_dla_cyclemetric")),
             "dane": d.get("potrzebne_dane") or [],
         })
     (OUT / "feed.json").write_text(json.dumps({"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "episodes": items}, ensure_ascii=False, indent=0))
     by = {}
     for d in eps:
         v = d["_video"]
-        for x in d.get("sekcje_aplikacji") or []:
+        for x in znane.drop_known(d.get("sekcje_aplikacji")):
             if x.get("sugestia"):
-                where = "".join(f" · {lab}: {x.get(k)}" for k, lab in (("gdzie", "gdzie"), ("laczy_z", "łączy z"), ("forma", "forma")) if x.get(k))
+                where = "".join(f" · {lab}: {x.get(k)}" for k, lab in (("gdzie", "gdzie"), ("laczy_z", "łączy z"), ("forma", "forma"), ("istnieje", "rozszerza")) if x.get(k))
                 by.setdefault(x.get("sekcja") or "Inne", []).append(f"- {x['sugestia']}{where} ([{v['published']}]({v['file']}))")
         for x in d.get("potrzebne_dane") or []:
             if x.get("dane"):
                 by.setdefault("Dane do pozyskania", []).append(f"- {x['dane']} · po co: {x.get('po_co','?')} · źródło: {x.get('zrodlo_darmowe','?')} ([{v['published']}]({v['file']}))")
-        for x in d.get("pomysly_dla_cyclemetric") or []:
+        for x in znane.drop_known(d.get("pomysly_dla_cyclemetric")):
             by.setdefault("Pomysły ogólne", []).append(f"- [{x.get('priorytet','?')}] {x.get('pomysl','')} · dane: {x.get('dane_darmowe','?')} ([{v['published']}]({v['file']}))")
     (OUT / "SUGESTIE.md").write_text("# Sugestie usprawnień CycleMetric z odcinków twórców\n\nGenerowane automatycznie.\n\n" +
                                      "\n\n".join(f"## {k}\n" + "\n".join(v) for k, v in sorted(by.items())) + "\n")

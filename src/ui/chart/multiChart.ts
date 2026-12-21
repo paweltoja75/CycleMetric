@@ -35,6 +35,8 @@ export interface MultiChartOptions {
   readout?: HTMLElement | null;
   /** Gdzie pokazać odczyt, gdy kursor nie jest ustawiony (domyślnie ostatnie wartości). */
   readoutAt?: number;
+  /** Własny nagłówek odczytu dla pozycji x (np. dwie daty przy nakładaniu dwóch okresów). */
+  xReadout?: (x: number) => string;
 }
 
 const MONTHS = (() => { try { if (JSON.parse(localStorage.getItem('cm_lang') ?? '"pl"') === 'en') return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']; } catch { /* pl */ } return ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru']; })();
@@ -391,6 +393,7 @@ export class MultiChart {
       const fmt = s.fmt ?? ((s.axis === 'L' ? this.o.fmtL : this.o.fmtR) ?? compactNum);
       return `<span style="white-space:nowrap"><i style="display:inline-block;width:10px;height:3px;border-radius:2px;background:${s.color};vertical-align:middle;margin-right:4px"></i>${s.name}: <b>${p ? fmt(p[1]) : '—'}</b></span>`;
     });
-    el.innerHTML = `<b>${this.cross == null ? (this.o.readoutAt == null ? 'Ostatnio' : 'Teraz') : this.xText(x, true)}</b> · ${parts.join(' · ')}`;
+    const head = this.o.xReadout && (this.cross != null || this.o.readoutAt != null) ? this.o.xReadout(x) : `<b>${this.cross == null ? (this.o.readoutAt == null ? 'Ostatnio' : 'Teraz') : this.xText(x, true)}</b>`;
+    el.innerHTML = `${head} · ${parts.join(' · ')}`;
   }
 }

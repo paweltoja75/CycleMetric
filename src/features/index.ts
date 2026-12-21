@@ -36,6 +36,7 @@ import { mountRiskHistory } from './risk/riskHistoryView';
 import { mountLeverage } from './sentiment/leverageView';
 import { mountFng } from './sentiment/fngView';
 import { mountLedger } from './portfolio/ledgerView';
+import { mountAnalog } from './cycles/analogView';
 import { mountAcademy, mountCompass, mountDrawdown, mountMidtermMonths, mountWatch } from './compass/compassView';
 import { mountHoldAdd } from './portfolio/holdAddView';
 import { mountSnowChart } from './portfolio/snowChartView';
@@ -126,6 +127,7 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   riskbands: mountRiskBands,
   onchainrisk: mountOnchainRisk,
   cycleclock: mountCycleClock,
+  analog: mountAnalog,
   stress: mountStress,
   commodities: mountCommodities,
   sumhist: mountSummaryHist,

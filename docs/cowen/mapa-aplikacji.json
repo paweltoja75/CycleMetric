@@ -4,7 +4,8 @@
     "Jeśli dane są podobne do istniejących, połącz je (średnia, składnik syntezy, wspólny wykres) zamiast duplikować.",
     "Limity: 5 zakładek Analizy, 4 podzakładki na zakładkę, 4 bloki na ekran, 6 pozycji w przełączniku.",
     "Start → Pulpit → Agregat rynku: jedna biała linia rynku światowego bez krypto, z sześciu filarów (dodruk i ilość pieniądza, Fed i dolar, giełda i wycena, stres finansowy, gospodarka, inflacja) na osi kryzys (0, czerwień) – dodruk i pompowanie (1, zieleń). BTC tylko do porównania. Nowy wskaźnik makro dołóż jako składnik filaru w src/math/worldPulse.ts.",
-    "Przy każdej zmianie sprawdź, czy coś przenieść, scalić albo schować w przełącznik. Źródło prawdy: src/features/layout.ts."
+    "Przy każdej zmianie sprawdź, czy coś przenieść, scalić albo schować w przełącznik. Źródło prawdy: src/features/layout.ts.",
+    "Nie proponuj tego, co już jest: sprawdź opisy kart i „ostatnio_dodane”. Rozbudowę istniejącej karty oznacz statusem „rozszerza” i opisz tylko to, co dochodzi."
   ],
   "sekcje": [
     {
@@ -18,7 +19,7 @@
         {
           "id": "memo",
           "nazwa": "Memo dnia",
-          "co_pokazuje": "Krótkie podsumowanie dnia: cena, łódka, przypływ (z największą zmianą w 30 dni), cykl, obligacje (reżim krzywej, recesja NY Fed, faza zegara koniunktury), nastroje, makro 7 dni."
+          "co_pokazuje": "Krótkie podsumowanie dnia: cena, łódka, przypływ (z największą zmianą w 30 dni), cykl (z najtrafniejszym spełnionym sygnałem dna/szczytu), „przypomina” (najbliższy okres z historii), obligacje (reżim krzywej, recesja NY Fed, faza zegara koniunktury), nastroje, makro 7 dni."
         }
       ]
     },
@@ -49,7 +50,7 @@
         {
           "id": "watch",
           "nazwa": "Obserwacja dna i szczytu",
-          "co_pokazuje": "Lista warunków dna i szczytu (procedura Cowena, Mean Reversion Index w skrajnym decylu, True Market Mean, apatia i euforia tłumu, kapitulacje, dni pod ceną realizowaną na tle 2015/2018/2022, cena przy CVDD Willy’ego Woo, CBBI) z potwierdzeniem; pod listą zwinięte „Kapitulacje i dryf”; krzyż śmierci SMA50/200 w oknie dna z bess i tabela „Krzyż śmierci a dno”; premia do 200W SMA poniżej 5% (strefa okazji) i 3× 200W SMA (strefa euforii)."
+          "co_pokazuje": "Lista warunków dna i szczytu (procedura Cowena, Mean Reversion Index w skrajnym decylu, True Market Mean, apatia i euforia tłumu, kapitulacje, dni pod ceną realizowaną na tle 2015/2018/2022, cena przy CVDD Willy’ego Woo, CBBI) z potwierdzeniem; pod listą zwinięte „Kapitulacje i dryf”; krzyż śmierci SMA50/200 w oknie dna z bess i tabela „Krzyż śmierci a dno”; premia do 200W SMA poniżej 5% (strefa okazji) i 3× 200W SMA (strefa euforii); przy każdym warunku trafność w historii i zwinięty „Ranking trafności sygnałów” (jak często trafiał od 2012 r. i czy jest spełniony teraz)."
         }
       ]
     },
@@ -314,6 +315,11 @@
           "co_pokazuje": "Zegary cykli na żywych danych: halving, szczyt, okno dna, Fed, sezonowość, kruchość późnego cyklu."
         },
         {
+          "id": "analog",
+          "nazwa": "Dziś przypomina…",
+          "co_pokazuje": "Najbardziej podobne okresy z historii BTC: wykres ostatniego pół roku nałożony na tamten okres, z datami pod palcem i tym, co działo się dalej."
+        },
+        {
           "id": "cycleclock",
           "nazwa": "Zegar cyklu",
           "co_pokazuje": "Pozycja w cyklu 4-letnim na tarczy."
@@ -478,6 +484,96 @@
           "nazwa": "Co nowego",
           "co_pokazuje": "Lista zmian w wersjach."
         }
+      ]
+    }
+  ],
+  "ostatnio_dodane": [
+    {
+      "wersja": "1.37.13",
+      "data": "21.12.2026",
+      "tytul": "Trafność sygnałów, „Dziś przypomina…” i sugestie bez powtórek",
+      "punkty": [
+        "Dno i szczyt: przy każdym warunku widać, jak często trafiał w historii („w historii 6 z 7, po roku mediana +120%”). Pod listami zwinięty „Ranking trafności sygnałów”: trafność od 2012 r., co BTC zrobił po 90 dniach i po roku, i czy warunek jest spełniony teraz.",
+        "Cykle → Gdzie jesteśmy: nowa karta „Dziś przypomina…”. Ostatnie pół roku BTC nałożone na trzy najbardziej podobne okresy z historii. Przesuwasz palcem i widzisz dzień dziś i ten sam dzień wtedy, z datami i cenami, a za linią „dziś” to, co działo się dalej.",
+        "Memo dnia: najtrafniejszy spełniony sygnał i jedno zdanie „przypomina…” z linkiem do wykresu.",
+        "Automaty YouTube i artykułów (i analiza w telefonie) dostają listę tego, co już jest w aplikacji, i sugestii już zgłoszonych. Powtórki i rzeczy, które już mamy, nie trafiają do Sugestii ani do „Akceptuj wszystkie”; rozbudowa istniejącej karty ma znacznik „rozszerza”."
+      ]
+    },
+    {
+      "wersja": "1.36.13",
+      "data": "21.12.2026",
+      "tytul": "Sugestie 19–21.12: 200W SMA, cykle, QT, dolar, ETH i ETF",
+      "punkty": [
+        "Historia i średnie: mnożnik 200W SMA (strefa okazji poniżej 5% premii, euforia od 3×, szczyty mnożnika w każdym cyklu) i linie 200W SMA oraz 3× na wykresie. Oba progi liczą się w Obserwacji dna i szczytu.",
+        "Porównywarka cykli: średnia zamkniętych cykli z pasem ±1σ, zwrot szczyt → szczyt i dno → dno ze średnią 3 ostatnich, dolar DXY w trybie Rok do roku (cykl prezydencki), próg 10,5% w zwrocie 4-letnim.",
+        "Płynność: przełącznik „Analogia QT” (BTC i płynność netto od startu QT 2017–2019 i 2022–2025). Stopy: DXY przy oporze 106–107, koszt alternatywy BTC a bon 1-letni, reżim dezinflacji. Krzywa: Korea Płd. i spread 5Y–2Y.",
+        "Kompas: flaga dolara przy oporze. Kolejność dołków: SMA 150 Nasdaq-100 i BTC; warstwa SMA 150 w Chart Lab. Zegar koniunktury: inwestycje w sprzęt IT do PKB (CapEx AI).",
+        "Altcoiny: ETH na tle BTC (faza cyklu, zmienność 30 dni, ETH/BTC i jego poziomy). ETF: widok tygodniowy i skarbiec Strategy. Nastroje: szczyt apatyczny czy mania. Złoto: zmienność BTC, MSTR, SPY i GLD.",
+        "Nowa notatka ITC: model fortecy Saylora. Automat artykułów dostaje ETH, przepływy ETF, ryzyko płynności i skarbiec Strategy."
+      ]
+    },
+    {
+      "wersja": "1.35.13",
+      "data": "21.12.2026",
+      "tytul": "Sugestie: Akceptuj wszystkie",
+      "punkty": [
+        "Wiadomości → Sugestie: przycisk „Akceptuj wszystkie” akceptuje naraz wszystkie sugestie czekające na decyzję.",
+        "W trybie autora otwiera jedno zgłoszenie na GitHubie z całą listą: każda sugestia rozpisana osobno (sekcja, miejsce w aplikacji, forma, źródło), notatki źródeł raz na dole. Gdy wszystko się nie mieści, sugestie dzielą się na kilka pakietów."
+      ]
+    },
+    {
+      "wersja": "1.34.13",
+      "data": "19.12.2026",
+      "tytul": "Sugestie z odcinków 19.12: Fed, kredyt, późny cykl i horyzont",
+      "punkty": [
+        "Stopy i spready: szczyt rentowności 2Y a pierwsza obniżka Fed (historia 2000–2024, okno cięcia), seria „2Y − Fed” na wykresie i percentyl cyklu kredytowego HY i CCC.",
+        "Stres i recesja: kruchość późnego cyklu (inflacja, energia, zasiłki, bezrobocie; „pułapka Fed”) oraz dwa nowe wiersze: zasiłki ponad dołkiem roku i inflacja energii. Ten sam wynik w Gdzie jesteśmy.",
+        "Historia i średnie: premia do 200W SMA i jak rzadko było taniej (metryka Saylora), percentyl premii na wykresie.",
+        "Porównywarka cykli: tryb „Zwrot 4-letni” (BTC, Nasdaq, S&P 500, złoto, M2 na tle progu 2,4%). Płynność: M2 a BTC w tempie rocznym i dolar r/r.",
+        "Obserwacja dna: warunek krzyża śmierci SMA50/200 i tabela „Krzyż śmierci a dno”. Strach i chciwość: dni poniżej 10 w bessach 2018, 2022 i teraz.",
+        "On-chain: indeks kapitulacji, stabilizacja zamknięć względem ceny realizowanej i zmienność hashrate. Kolejność dołków: BTC w uncjach złota i półprzewodniki SOXX. Złoto: zwrot i Sharpe z REIT.",
+        "Kalkulatory: horyzont Saylora w Szybkim kalkulatorze, przepływ gotówki w DCA ważonym ryzykiem, trzy koszyki Yusko w Moich celach, pasmo Metcalfe’a w Poziomach. Nowe notatki ITC: Cardone, panel Karsan/Yusko/Cowen, Saylor."
+      ]
+    },
+    {
+      "wersja": "1.33.13",
+      "data": "19.12.2026",
+      "tytul": "Wiadomości: analiza sama ponawia przy przeciążeniu Google",
+      "punkty": [
+        "Przy przeciążeniu serwerów Google telefon sam ponawia analizę: 3 próby w ciągu minuty na kilku modelach, a potem w tle po 15, 30, 60 i 120 minutach, gdy aplikacja jest otwarta. Na karcie widać, kiedy będzie następna próba."
+      ]
+    },
+    {
+      "wersja": "1.33.12",
+      "data": "19.12.2026",
+      "tytul": "Darmowe CVDD i CBBI",
+      "punkty": [
+        "CVDD bierzemy teraz gotowe, od autora wskaźnika Willy’ego Woo (darmowy plik woocharts.com). Płatny klucz Bitbo nie jest już potrzebny, a przybliżenie z CoinMetrics zostaje jako zapas.",
+        "CBBI (indeks 9 wskaźników szczytu hossy, 0–100) z pełną historią, z publicznego pliku twórców CBBI.",
+        "Obserwacja dna ma dwa nowe warunki: cena najwyżej 20% nad CVDD i CBBI poniżej 20. Obserwacja szczytu: CBBI powyżej 85 z dwoma najgorętszymi składnikami. Memo dnia pokazuje CBBI i odległość od CVDD.",
+        "Chart Lab: CVDD Bands domyślnie na danych Woo, nowy wskaźnik w panelu „CBBI”. Centrum danych pokazuje oba źródła."
+      ]
+    },
+    {
+      "wersja": "1.32.12",
+      "data": "19.12.2026",
+      "tytul": "Tezy i scenariusze ekspertów w Notatkach",
+      "punkty": [
+        "Raporty → Notatki → BRIEF ma teraz zakładkę „Eksperci”: najważniejsze tezy z przeanalizowanych filmów i artykułów analityków w jednym miejscu, od najnowszej, z nastawieniem, horyzontem i najważniejszymi punktami.",
+        "Na górze „Głos ekspertów”: ile tez z ostatnich 30 dni jest byczych, niedźwiedzich i mieszanych. To samo zdanie trafia do Memo dnia.",
+        "„Śledź tezę” zapisuje tezę eksperta w Moich notatkach z terminem oceny (3, 6 albo 12 mies. według horyzontu). Po ocenie widać skuteczność każdego eksperta.",
+        "Notatki → Scenariusze: nowa karta „Scenariusze ekspertów”. Automaty zapisują z filmów i artykułów scenariusze „jeśli → to” z warunkami (np. inflacja CPI powyżej 3,5%, cena pod 40 tys.), a aplikacja liczy na naszych danych, jak blisko jest ich spełnienie i czy się zbliżają.",
+        "Na górze karty kierunek rynku: czy dane są bliżej scenariuszy byczych, czy niedźwiedzich. Ten sam wniosek trafia do Memo dnia."
+      ]
+    },
+    {
+      "wersja": "1.31.12",
+      "data": "19.12.2026",
+      "tytul": "Artykuły: przycisk Odśwież i raporty Cowena",
+      "punkty": [
+        "W Wiadomości → Artykuły jest przycisk Odśwież z godziną sprawdzenia: od razu widać, czy przyszły nowe notatki.",
+        "Automat czyta darmowe raporty Benjamina Cowena (z PDF) i porównuje każdy tekst z bieżącymi danymi aplikacji.",
+        "Poprawka: raporty Cowena mają krótkie tytuły zamiast całego opisu."
       ]
     }
   ]

@@ -5,7 +5,7 @@
  */
 import { fetchWithTimeout } from './dataClient';
 import { type Video } from './streetData';
-import { COWEN_ID, analyzeManual, analyzeNext, analyzingNow, creatorFeeds, creators, dueRetry, geminiKey, interruptedRun, localAnalyses, notifyRun } from './creators';
+import { COWEN_ID, normSugg, analyzeManual, analyzeNext, analyzingNow, creatorFeeds, creators, dueRetry, geminiKey, interruptedRun, localAnalyses, notifyRun } from './creators';
 export { interruptedRun };
 
 export const FEED_URL = 'https://raw.githubusercontent.com/paweltoja75/CycleMetric/main/docs/cowen/feed.json';
@@ -18,7 +18,13 @@ const TTL = 30 * 60_000;
 const PENDING_DAYS = 14;
 
 /** Gdzie w aplikacji umieścić sugestię (bot wskazuje według docs/cowen/mapa-aplikacji.json). */
-export interface Place { gdzie?: string; laczy_z?: string; forma?: string }
+export interface Place {
+  gdzie?: string; laczy_z?: string; forma?: string;
+  /** nowe | rozszerza | juz_jest: czy automat znalazł to już w aplikacji (scripts/znane.py) */
+  status?: string;
+  /** istniejąca karta, którą sugestia rozszerza */
+  istnieje?: string;
+}
 export interface Section extends Place { sekcja?: string; co_wyjasnia?: string; sugestia?: string }
 export interface Idea extends Place { pomysl?: string; dane_darmowe?: string; priorytet?: string }
 export interface Episode {
@@ -209,16 +215,38 @@ export function markSeen(eps: Episode[]): void {
 
 /** Wszystkie sugestie usprawnień z odcinków, pogrupowane po sekcji aplikacji. */
 export interface Sugg { text: string; ep: Episode; place?: Place }
-const placeOf = (x: Place): Place | undefined => (x.gdzie || x.laczy_z || x.forma ? { gdzie: x.gdzie, laczy_z: x.laczy_z, forma: x.forma } : undefined);
+const placeOf = (x: Place): Place | undefined => (x.gdzie || x.laczy_z || x.forma || x.istnieje || x.status ? { gdzie: x.gdzie, laczy_z: x.laczy_z, forma: x.forma, status: x.status, istnieje: x.istnieje } : undefined);
+/** Sugestia, którą automat sam oznaczył jako już istniejącą w aplikacji. */
+export const isKnown = (x: Place): boolean => /^ju[zż][ _]jest$/i.test((x.status ?? '').trim());
+/**
+ * Sugestie pogrupowane po sekcji. Pomijamy te, które automat oznaczył „juz_jest”, i powtórki tej samej
+ * sugestii z kolejnych odcinków (zostaje najstarsza, żeby nie zgubić już podjętej decyzji).
+ */
 export function suggestionsBySection(eps: Episode[]): Array<[string, Sugg[]]> {
   const by = new Map<string, Sugg[]>();
-  const add = (k: string, text: string, ep: Episode, place?: Place) => { if (!text) return; if (!by.has(k)) by.set(k, []); by.get(k)!.push({ text, ep, place }); };
+  const dec = decisions();
+  const seen = new Map<string, Sugg>();
+  const add = (k: string, text: string, ep: Episode, place?: Place) => {
+    if (!text || (place && isKnown(place))) return;
+    const n = normSugg(text);
+    const prev = n ? seen.get(n) : undefined;
+    // powtórka: zostaje ta, o której już zdecydowano, a gdy żadna, starsza
+    if (prev) {
+      const keepNew = !dec[suggKey(prev.ep.id, prev.text)] && (!!dec[suggKey(ep.id, text)] || ep.date < prev.ep.date);
+      if (!keepNew) return;
+      for (const l of by.values()) { const i = l.indexOf(prev); if (i >= 0) l.splice(i, 1); }
+    }
+    const s: Sugg = { text, ep, place };
+    if (n) seen.set(n, s);
+    if (!by.has(k)) by.set(k, []);
+    by.get(k)!.push(s);
+  };
   for (const e of eps) {
     for (const s of e.sekcje ?? []) add(s.sekcja || 'Inne', s.sugestia ?? '', e, placeOf(s));
     for (const x of e.dane ?? []) add('Dane do pozyskania', (x.dane ?? '') + (x.po_co ? ` · po co: ${x.po_co}` : '') + (x.zrodlo_darmowe ? ` · źródło: ${x.zrodlo_darmowe}` : ''), e, placeOf(x));
-    for (const p of e.pomysly ?? []) add('Nowe pomysły', (p.priorytet ? `[${p.priorytet}] ` : '') + (p.pomysl ?? '') + (p.dane_darmowe ? ` · dane: ${p.dane_darmowe}` : ''), e, placeOf(p));
+    for (const p of e.pomysly ?? []) if (!isKnown(p)) add('Nowe pomysły', (p.priorytet ? `[${p.priorytet}] ` : '') + (p.pomysl ?? '') + (p.dane_darmowe ? ` · dane: ${p.dane_darmowe}` : ''), e, placeOf(p));
   }
-  return [...by.entries()].sort((a, b) => b[1].length - a[1].length);
+  return [...by.entries()].filter(([, v]) => v.length).sort((a, b) => b[1].length - a[1].length);
 }
 
 /* ---------- Akceptacja sugestii (bez AI): decyzja zostaje w telefonie, akceptacja otwiera zgłoszenie na GitHubie ---------- */
@@ -243,7 +271,7 @@ export function decide(key: string, d: Decision | null): void {
 export function issueUrl(section: string, text: string, ep: Episode, place?: Place): string {
   const title = `[Sugestia Cowen] ${section}: ${text}`.slice(0, 120);
   const where = place
-    ? ['', place.gdzie ? `**Gdzie w aplikacji:** ${place.gdzie}` : '', place.laczy_z ? `**Łączy się z:** ${place.laczy_z}` : '', place.forma ? `**Forma:** ${place.forma}` : '',
+    ? ['', place.gdzie ? `**Gdzie w aplikacji:** ${place.gdzie}` : '', place.laczy_z ? `**Łączy się z:** ${place.laczy_z}` : '', place.forma ? `**Forma:** ${place.forma}` : '', place.istnieje ? `**Rozszerza istniejące:** ${place.istnieje}` : '',
       '_Przy wdrożeniu sprawdź, czy to miejsce jest trafne. Jeśli lepiej pasuje gdzie indziej (obok podobnych danych), przenieś i scal._'].filter(Boolean)
     : [];
   const from = ep.kind ? `**Z artykułu (${ep.ch ?? ''}):**` : '**Z odcinka:**';
@@ -266,7 +294,7 @@ function bulkUrl(items: BulkItem[], noteMax: number): string {
   const secs = [...new Set(items.map((i) => i.section))];
   const title = cut(`[Sugestia Cowen] Pakiet ${items.length} sugestii: ${secs.join(', ')}`, 120);
   const one = (it: BulkItem, i: number) => [`### ${i + 1}. ${it.section}`, `**Sugestia:** ${it.text}`,
-    it.place?.gdzie ? `**Gdzie w aplikacji:** ${it.place.gdzie}` : '', it.place?.laczy_z ? `**Łączy się z:** ${it.place.laczy_z}` : '', it.place?.forma ? `**Forma:** ${it.place.forma}` : '',
+    it.place?.gdzie ? `**Gdzie w aplikacji:** ${it.place.gdzie}` : '', it.place?.laczy_z ? `**Łączy się z:** ${it.place.laczy_z}` : '', it.place?.forma ? `**Forma:** ${it.place.forma}` : '', it.place?.istnieje ? `**Rozszerza istniejące:** ${it.place.istnieje}` : '',
     `**Źródło:** [${srcs.indexOf(it.ep) + 1}] ${it.ep.title} (${it.ep.date})`].filter(Boolean).join('\n');
   const src = (e: Episode, i: number) => [`**[${i + 1}] ${e.kind ? `Artykuł (${e.ch ?? ''})` : 'Odcinek'}:** [${e.title}](${e.url}) (${e.date})`,
     e.note && noteMax ? `${e.kind ? 'Notatka' : 'Notatka i transkrypcja'}: ${e.note}` : '', e.teza && noteMax ? `Teza: ${cut(e.teza, noteMax)}` : ''].filter(Boolean).join('\n');
