@@ -42,7 +42,7 @@ function ethStatsHtml(e: EthStats): string {
   const vsSma = e.ratio != null && e.ratioSma200w ? (e.ratio / e.ratioSma200w - 1) * 100 : null;
   return `<div style="border-top:1px solid var(--d);margin-top:8px;padding-top:6px"><div class="row"><b>ETH na tle BTC</b><span class="chip ${e.ddAth < -50 ? 'er' : e.ddAth > -15 ? 'wa' : ''}">${sgn(e.ddAth, 0, '%')} od szczytu</span></div>
   ${row('Faza cyklu ETH', esc(e.phase.split(':')[0]), `${e.daysFromAth} dni od szczytu (${dateStr(e.athT)}). ${esc(e.phase.split(':')[1]?.trim() ?? '')}`)}
-  ${row('Zmienność 30 dni (roczna)', e.vol30 == null ? '—' : fx(e.vol30, 0) + '%', `BTC ${e.btcVol30 == null ? '—' : fx(e.btcVol30, 0) + '%'}${rel ? ` · ETH ${fx(rel, 1)}× bardziej zmienny` : ''}`)}
+  ${row('Zmienność 30 dni (roczna)', e.vol30 == null ? '—' : fx(e.vol30, 0) + '%', `BTC ${e.btcVol30 == null ? '—' : fx(e.btcVol30, 0) + '%'}${rel ? ` · ETH ma ${fx(rel, 1)}× zmienności BTC${rel < 1 ? ' (rzadko: zwykle jest bardziej zmienny)' : ''}` : ''}`)}
   ${row('ETH/BTC teraz', r4(e.ratio), vsSma == null ? '' : `${sgn(vsSma, 0, '%')} względem 200W SMA pary (${r4(e.ratioSma200w)})`)}
   ${row('Poziomy ETH/BTC do obserwacji', `${r4(e.ratioLow4y)} / ${r4(e.ratioAth)}`, 'dołek 4 lat (wsparcie) / szczyt historii pary')}
   <p class="sm">Cowen: ETH jest bardziej zmienny i mniej przewidywalny niż BTC, więc wymaga podejścia przez ryzyko i makro. Gdy ETH/BTC jest pod 200W SMA pary, pieniądz woli BTC; trwały powrót nad nią zaczynał sezony altów.</p></div>`;
