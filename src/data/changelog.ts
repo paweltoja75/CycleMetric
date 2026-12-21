@@ -20,6 +20,22 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.38.13',
+    changes: ['new'],
+    date: '21.12.2026',
+    title: 'Chart Lab: lewy pasek narzędzi jak w TradingView',
+    items: [
+      'Pasek narzędzi w kolejności TradingView: Kursor, Linie, Fib, Formacje, Prognozy, Kształty, Tekst, Emotki, Zakres AI, Linijka, Powiększ, Magnes, Kontynuuj rysowanie, Blokada, Oko i Usuń. Każda grupa ma te same pozycje co w TradingView.',
+      'Kursor ▾: krzyżyk, kursor poziomy i pionowy, kropka, strzałka, demonstracyjny (ślad, który znika), magia, gumka (dotknij rysunek, żeby go usunąć) i dymek z wartościami świecy po dłuższym naciśnięciu.',
+      'Nowe narzędzia: płaski szczyt/dołek, kanał rozłączny, widły Schiffa, zmodyfikowane i inside; wachlarz i łuki oporu prędkości, czas fib oparty na trendzie, spirala, klin i wachlarz Fibonacciego, stały kwadrat i kwadrat Ganna; formacja Cypher; znacznik strzałki, obrócony prostokąt, ścieżka i polilinia z dowolną liczbą punktów, łuk, krzywa, podwójna krzywa; tabela, komentarz, obraz z telefonu, post z X i pomysł.',
+      'Prognozy: prognoza pozycji („Sukces” albo „Porażka”), formacja słupków, ghost feed, sektor i zakotwiczony profil wolumenu (z POC i obszarem wartości). Narzędzia pomiarowe są w tym samym panelu.',
+      'Emotki: emotikony w kategoriach, naklejki rynkowe (HODL, KUP, ATH…) i ikony. A+ i A− zmieniają wielkość.',
+      'Zakres AI: zaznacz zakres dat i zapytaj AI o ruch, wydarzenia albo technikę (Gemini na Twoim darmowym kluczu). Powiększ: zaznacz obszar, „Oddal” wraca. Magnes ▾: słaby, silny i dopasowanie do wskaźników.',
+      'Blokada ▾ (rysunki, wskaźniki, wszystko), Oko ▾ (także pozycje), Usuń ▾ (rysunki, wskaźniki albo oba, opcja usuwania zablokowanych).',
+      'Markery na wykresie pod Chart Lab są domyślnie zwinięte: widać tylko nagłówek i ile markerów jest włączonych. Dotknij, żeby rozwinąć.',
+    ],
+  },
+  {
     version: '1.37.13',
     changes: ['new'],
     date: '21.12.2026',

@@ -2146,3 +2146,65 @@ Obsunięcie od szczytu|Drawdown from peak|Rückgang vom Hoch|Caída desde el má
 Dni od halvingu|Days since halving|Tage seit Halving|Días desde el halving|Jours depuis le halving|Giorni dall’halving|Dias desde o halving
 Zgodność kształtu ceny|Price shape match|Übereinstimmung der Preisform|Coincidencia de la forma del precio|Concordance de la forme du prix|Corrispondenza della forma del prezzo|Correspondência da forma do preço
 Trafność sygnałów, „Dziś przypomina…” i sugestie bez powtórek|Signal hit rates, “Today resembles…” and suggestions without repeats|Signal-Trefferquoten, „Heute erinnert an…“ und Vorschläge ohne Wiederholungen|Acierto de señales, «Hoy se parece a…» y sugerencias sin repeticiones|Fiabilité des signaux, « Aujourd’hui rappelle… » et suggestions sans répétitions|Affidabilità dei segnali, «Oggi ricorda…» e suggerimenti senza ripetizioni|Acerto dos sinais, «Hoje lembra…» e sugestões sem repetições
+Prognoza pozycji|Forecast
+Formacja słupków|Bars pattern
+Sektor|Sector
+Zakotwiczony profil wolumenu|Anchored volume profile
+Prognozowanie|Forecasting
+Wolumenowe|Volume-based
+Narzędzia pomiarowe|Measurers
+Sukces|Success
+Porażka|Failure
+W toku|In progress
+# z # włączonych ▾|# of # on ▾
+Krzyżyk|Cross
+Kursor poziomy|Horizontal cursor
+Kursor pionowy|Vertical cursor
+Kropka|Dot
+Demonstracyjny|Demonstration
+Magia|Magic
+Gumka|Eraser
+Dymek z wartościami po dłuższym naciśnięciu|Values tooltip on long press
+Zakres AI|AI range
+Linijka|Ruler
+Powiększ|Zoom in
+Kontynuuj|Keep drawing
+Emotki|Emojis
+Emotikony|Emojis
+Naklejki|Stickers
+Ikony|Icons
+Słaby magnes|Weak magnet
+Silny magnes|Strong magnet
+Dopasuj do wskaźników|Snap to indicators
+Zablokuj rysunki|Lock drawings
+Zablokuj wskaźniki|Lock indicators
+Zablokuj wszystko|Lock all
+Ukryj pozycje i zlecenia|Hide positions and orders
+Zawsze usuwaj zablokowane rysunki|Always remove locked drawings
+Płaski szczyt/dołek|Flat top/bottom
+Kanał rozłączny|Disjoint channel
+Zmodyfikowane widły Schiffa|Modified Schiff pitchfork
+Wachlarz oporu prędkości Fibonacciego|Fib speed resistance fan
+Czas fib oparty na trendzie|Trend-based fib time
+Spirala Fibonacciego|Fib spiral
+Łuki oporu prędkości Fibonacciego|Fib speed resistance arcs
+Klin Fibonacciego|Fib wedge
+Wachlarz|Pitchfan
+Stały kwadrat Ganna|Gann square fixed
+Kwadrat Ganna|Gann square
+Formacja Cypher|Cypher pattern
+Znacznik strzałki|Arrow marker
+Obrócony prostokąt|Rotated rectangle
+Polilinia|Polyline
+Łuk|Arc
+Krzywa|Curve
+Podwójna krzywa|Double curve
+Tabela|Table
+Komentarz|Comment
+Obraz|Image
+Pomysł|Idea
+Zawartość|Content
+Wyjaśnij ten ruch ceny|Explain this price move
+Znajdź wydarzenia stojące za tym ruchem|Find events behind this move
+Przeanalizuj wskaźniki techniczne w tym obszarze|Analyze technicals in this area
+Zapytaj|Ask

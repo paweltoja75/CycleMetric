@@ -1,6 +1,9 @@
-import { GROUPS, TEXT_TOOLS, TOOL_DEFS, toolDef } from './drawTools';
+import { EMOJI_TOOLS, GROUPS, TEXT_TOOLS, TOOL_DEFS, toolDef } from './drawTools';
+import { EMOJI_CATS, ICON_SET, STICKERS } from './emojiSets';
+import { AI_SUGGESTIONS, aiPrompt } from '../../math/aiRange';
+import { askGemini, geminiKey, setGeminiKey } from '../../core/creators';
 import { atEnd, closePos, newReplay, openPos, posPnl, startIndex, stepReplay, totalPnl, type ReplayState } from '../../math/barReplay';
-import { ChartEngine, type Bar, type ChartMarker, type Drawing, type LayerFlags, type ToolId } from './chartEngine';
+import { ChartEngine, type Bar, type ChartMarker, type CursorStyle, type Drawing, type LayerFlags, type ToolId } from './chartEngine';
 import type { Kline } from '../../core/dataClient';
 import { getData } from '../../core/store';
 import { INTERVALS, PAIRS, aggregate, loadInterval, loadPair, monthlyFromDaily, pairDef, quickQuote, refreshEvery, type PairId } from '../../core/pairData';
@@ -374,10 +377,35 @@ const ICONS: Record<string, string> = {
   shapes: I('<path d="M4 20c4-1 5-6 9-8s6-6 7-8"/><path d="M15 4l5 5"/>'),
   text: I('<path d="M5 5h14M12 5v15"/>'),
   lock: I('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>'),
+  emoji: I('<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5a4.5 4.5 0 007 0"/><path d="M9 10h.01M15 10h.01"/>'),
+  ai: I('<path d="M5 4v16M19 4v16"/><path d="M12 7l1.3 3.2L16.5 11.5l-3.2 1.3L12 16l-1.3-3.2L7.5 11.5l3.2-1.3z"/>'),
+  ruler: I('<path d="M3 17L17 3l4 4L7 21z"/><path d="M7 13l2 2M10 10l2 2M13 7l2 2"/>'),
+  zoom: I('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M11 8v6M8 11h6"/>'),
+  magnet: I('<path d="M6 4v8a6 6 0 0012 0V4"/><path d="M6 8h4M14 8h4"/>'),
+  keep: I('<path d="M4 20l1-4L15 6l3 3L8 19z"/><rect x="14" y="14" width="7" height="6" rx="1"/><path d="M15.5 14v-1.5a2 2 0 014 0V14"/>'),
+  trash: I('<path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13"/>'),
 };
 
-const GROUP_LABEL: Record<string, string> = { lines: 'Linie', fib: 'Fib', patterns: 'Formacje', forecast: 'Prognozy', measure: 'Pomiar', shapes: 'Kształty', text: 'Tekst' };
-const GROUP_DEFAULT: Record<string, string> = { lines: 'trend', fib: 'fib', patterns: 'xabcd', forecast: 'long', measure: 'measure', shapes: 'zone', text: 'text' };
+const GROUP_LABEL: Record<string, string> = { lines: 'Linie', fib: 'Fib', patterns: 'Formacje', forecast: 'Prognozy', shapes: 'Kształty', text: 'Tekst', emoji: 'Emotki' };
+const GROUP_DEFAULT: Record<string, string> = { lines: 'trend', fib: 'fib', patterns: 'xabcd', forecast: 'long', shapes: 'zone', text: 'text', emoji: 'emoji' };
+const CURSORS: Array<[CursorStyle, string]> = [
+  ['cross', 'Krzyżyk'],
+  ['hcross', 'Kursor poziomy'],
+  ['vcross', 'Kursor pionowy'],
+  ['dot', 'Kropka'],
+  ['arrow', 'Strzałka'],
+  ['demo', 'Demonstracyjny'],
+  ['magic', 'Magia'],
+];
+const CURSOR_KEY = 'cm_lab_cursor';
+const VALTIP_KEY = 'cm_lab_valtip';
+const KEEP_KEY = 'cm_lab_keep';
+const MAG_MODE_KEY = 'cm_lab_magnet_mode';
+const MAG_IND_KEY = 'cm_lab_magnet_ind';
+const LOCKIND_KEY = 'cm_lab_lockind';
+const HIDEPOS_KEY = 'cm_lab_hidepos';
+const DELLOCK_KEY = 'cm_lab_dellocked';
+const POS_TYPES = ['long', 'short', 'forecast'];
 const lastTool = (g: string): string => {
   const t = load<string>(`cm_lab_last_${g}`, GROUP_DEFAULT[g]);
   return toolDef(t)?.group === g ? t : GROUP_DEFAULT[g];
@@ -443,17 +471,17 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
   ${fullscreen ? '<button class="ib cl-x" aria-label="Zamknij"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' : ''}
   <select class="cl-pair" aria-label="Para" style="min-height:40px;border:1px solid var(--b);border-radius:10px;background:var(--s2,transparent);color:var(--t);padding:0 8px;font-weight:700">${pairOptions()}</select>
   <div class="pills" style="padding:0;gap:6px;flex-wrap:wrap;overflow:visible">
-    <button data-tf="1D">1D</button><button data-tf="1W">1T</button><button data-tf="1M">1M</button><button data-act="tf" class="cl-tfbtn" title="Własny interwał">Interwał ▾</button><button data-log="1">Log</button><button data-mag="1" title="Magnes: przyciąga do O/H/L/C świecy">Magnes</button><button data-rep="1" title="Replay: odtwarzanie świeca po świecy">▶ Replay</button>
+    <button data-tf="1D">1D</button><button data-tf="1W">1T</button><button data-tf="1M">1M</button><button data-act="tf" class="cl-tfbtn" title="Własny interwał">Interwał ▾</button><button data-log="1">Log</button><button data-rep="1" title="Replay: odtwarzanie świeca po świecy">▶ Replay</button>
   </div>
   ${fullscreen ? '' : '<button class="chip cl-full" style="min-height:36px;margin-left:auto">Pełny ekran</button>'}
 </div>
 <div class="sm cl-note" style="padding:4px ${fullscreen ? '8px' : '12px'} 0"></div>
 <div class="cl-rep" style="display:none;padding:6px ${fullscreen ? '8px' : '12px'} 0"></div>
-<div style="position:relative;${fullscreen ? 'flex:1;min-height:0;display:flex;flex-direction:column' : ''}"><div class="cl-host" style="${fullscreen ? 'flex:1;min-height:0' : 'height:460px'};margin-top:6px"></div><button class="cl-markeye" aria-label="Pokaż lub ukryj znaczniki" title="Znaczniki: szczyty, dna, halvingi" style="position:absolute;top:30px;right:68px;width:36px;height:36px;border-radius:18px;border:1px solid var(--b);background:rgba(17,27,43,.85);color:var(--t);display:flex;align-items:center;justify-content:center;padding:0;z-index:2"></button></div>
+<div style="position:relative;${fullscreen ? 'flex:1;min-height:0;display:flex;flex-direction:column' : ''}"><div class="cl-host" style="${fullscreen ? 'flex:1;min-height:0' : 'height:460px'};margin-top:6px"></div><button class="cl-markeye" aria-label="Pokaż lub ukryj znaczniki" title="Znaczniki: szczyty, dna, halvingi" style="position:absolute;top:30px;right:68px;width:36px;height:36px;border-radius:18px;border:1px solid var(--b);background:rgba(17,27,43,.85);color:var(--t);display:flex;align-items:center;justify-content:center;padding:0;z-index:2"></button><button class="cl-zoomout chip" style="display:none;position:absolute;top:30px;left:10px;min-height:34px;z-index:2;background:rgba(17,27,43,.9)">－ Oddal</button></div>
 <div class="cl-sel" style="display:none;gap:6px;padding:8px;flex-wrap:wrap;justify-content:center"></div>
 <div class="cl-panel" style="display:none;padding:8px 12px;max-height:${fullscreen ? '45vh' : 'none'};overflow:auto"></div>
-<div class="tb8 cl-tools" style="grid-template-columns:repeat(7,1fr)">${btn('data-tool="cursor"', 'cursor', 'Kursor')}${GROUPS.map((g) => btn(`data-grp="${g.id}"`, g.id === 'measure' ? 'measure' : g.id, `${GROUP_LABEL[g.id]} ▾`)).join('')}${btn('data-act="ind"', 'ind', 'Wskaźniki')}${btn('data-act="layers"', 'layers', 'Warstwy')}${btn('data-act="marks"', 'marks', 'Znaczniki')}${btn('data-act="eye"', 'eye', 'Oko ▾')}${btn('data-act="lock"', 'lock', 'Blokada')}${btn('data-act="undo"', 'undo', 'Cofnij')}</div>
-<div class="sm" style="padding:0 12px 6px">Narzędzia: dotknij grupę, żeby użyć ostatniego narzędzia; przytrzymaj albo dotknij ponownie, żeby wybrać inne.</div>`;
+<div class="tb8 cl-tools" style="grid-template-columns:repeat(7,1fr)">${btn('data-act="cursor"', 'cursor', 'Kursor ▾')}${GROUPS.map((g) => btn(`data-grp="${g.id}"`, g.id, `${GROUP_LABEL[g.id]} ▾`)).join('')}${btn('data-tool="airange"', 'ai', 'Zakres AI')}${btn('data-tool="measure"', 'ruler', 'Linijka')}${btn('data-tool="zoom"', 'zoom', 'Powiększ')}${btn('data-act="mag"', 'magnet', 'Magnes ▾')}${btn('data-act="keep"', 'keep', 'Kontynuuj')}${btn('data-act="lock"', 'lock', 'Blokada ▾')}${btn('data-act="eye"', 'eye', 'Oko ▾')}${btn('data-act="trash"', 'trash', 'Usuń ▾')}${btn('data-act="ind"', 'ind', 'Wskaźniki')}${btn('data-act="layers"', 'layers', 'Warstwy')}${btn('data-act="marks"', 'marks', 'Znaczniki')}${btn('data-act="undo"', 'undo', 'Cofnij')}</div>
+<div class="sm" style="padding:0 12px 6px">Pasek jak w TradingView. Dotknij grupę, żeby użyć ostatniego narzędzia; przytrzymaj albo dotknij ponownie, żeby wybrać inne.</div>`;
   if (fullscreen) root.style.cssText += ';display:flex;flex-direction:column;height:100%';
   const host = root.querySelector<HTMLElement>('.cl-host') as HTMLElement;
   const selBox = root.querySelector<HTMLElement>('.cl-sel') as HTMLElement;
@@ -469,7 +497,16 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
       const sp = b.querySelector('span');
       if (sp) sp.textContent = active && active.group === b.dataset.grp ? `${shortName(active.name)} ▾` : `${GROUP_LABEL[b.dataset.grp as string]} ▾`;
     });
-    (root.querySelector('[data-act=lock]') as HTMLElement).classList.toggle('on', load<boolean>('cm_lab_lockall', false));
+    (root.querySelector('[data-act=lock]') as HTMLElement).classList.toggle('on', load<boolean>('cm_lab_lockall', false) || load<boolean>(LOCKIND_KEY, false) || panelMode === 'lock');
+    const cb = root.querySelector('[data-act=cursor]') as HTMLElement;
+    cb.classList.toggle('on', e.getTool() === 'cursor' || panelMode === 'cursor');
+    const cl = cb.querySelector('span');
+    if (cl) cl.textContent = `${shortName(e.getCursorStyle() === 'eraser' ? 'Gumka' : (CURSORS.find(([k]) => k === e.getCursorStyle())?.[1] ?? 'Kursor'))} ▾`;
+    (root.querySelector('[data-act=mag]') as HTMLElement).classList.toggle('on', e.isMagnet() || panelMode === 'mag');
+    (root.querySelector('[data-act=keep]') as HTMLElement).classList.toggle('on', load<boolean>(KEEP_KEY, false));
+    (root.querySelector('[data-act=trash]') as HTMLElement).classList.toggle('on', panelMode === 'trash');
+    const zo = root.querySelector('.cl-zoomout') as HTMLElement;
+    zo.style.display = e.canZoomOut() ? '' : 'none';
     root.querySelectorAll<HTMLButtonElement>('[data-tf]').forEach((b) => b.classList.toggle('on', b.dataset.tf === tf));
     const tfBtn = root.querySelector('.cl-tfbtn') as HTMLElement;
     tfBtn.classList.toggle('on', !QUICK_TF.includes(tf) || panelMode === 'tf');
@@ -483,15 +520,62 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
     me.style.opacity = mOn ? '1' : '.7';
     (root.querySelector('[data-act=ind]') as HTMLElement).classList.toggle('on', inds.some((a) => !a.hidden) || panelMode === 'ind');
     (root.querySelector('[data-act=layers]') as HTMLElement).classList.toggle('on', panelMode === 'layers');
-    (root.querySelector('[data-mag]') as HTMLElement).classList.toggle('on', e.isMagnet());
     root.querySelector<HTMLElement>('[data-rep]')?.classList.toggle('on', root.querySelector<HTMLElement>('.cl-rep')?.style.display === '');
   };
 
+  // wybrana w panelu emotikona, naklejka albo ikona (trafia do rysunku po postawieniu)
+  let emojiPick: { type: string; text: string; color?: string } = load(`cm_lab_emoji_pick`, { type: 'emoji', text: '🚀' });
+  const pickImage = (): void => {
+    const inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = 'image/*';
+    inp.onchange = () => {
+      const f = inp.files?.[0];
+      if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        const im = new Image();
+        im.onload = () => {
+          // pomniejszamy, żeby rysunki zmieściły się w pamięci telefonu
+          const k = Math.min(1, 480 / Math.max(im.width, im.height));
+          const cv = document.createElement('canvas');
+          cv.width = Math.max(1, Math.round(im.width * k));
+          cv.height = Math.max(1, Math.round(im.height * k));
+          cv.getContext('2d')?.drawImage(im, 0, 0, cv.width, cv.height);
+          e.updateSelected({ img: cv.toDataURL('image/jpeg', 0.75) });
+        };
+        im.src = String(rd.result);
+      };
+      rd.readAsDataURL(f);
+    };
+    inp.click();
+  };
   const askText = (): void => {
     const cur = e.getSelected();
     if (!cur) return;
+    if (cur.type === 'image') return pickImage();
+    if (cur.type === 'table') {
+      const t = window.prompt('Tabela: wiersze oddziel średnikiem (;), komórki kreską (|)', cur.text ?? 'Kolumna 1|Kolumna 2;Wartość|Wartość');
+      if (t != null) e.updateSelected({ text: t.slice(0, 600) });
+      return;
+    }
+    if (cur.type === 'post' || cur.type === 'idea') {
+      const u = window.prompt(cur.type === 'post' ? 'Link do posta na X (x.com/…)' : 'Link do pomysłu (np. tradingview.com/chart/…), może być pusty', cur.url ?? '');
+      if (u == null) return;
+      const t = window.prompt(cur.type === 'post' ? 'Treść posta (skrót)' : 'Opis pomysłu', cur.text ?? '');
+      e.updateSelected({ url: u.trim().slice(0, 300), text: (t ?? cur.text ?? '').slice(0, 280) });
+      return;
+    }
     const t = window.prompt('Tekst na wykresie', cur.text ?? '');
     if (t != null) e.updateSelected({ text: t.slice(0, 120) });
+  };
+  /** Rysunek postawiony: emotikona dostaje wybrany znak, tekstowe pytają o treść. */
+  const placed = (d: Drawing): void => {
+    if (EMOJI_TOOLS.has(d.type)) {
+      e.updateSelected({ text: emojiPick.text, ...(emojiPick.color ? { color: emojiPick.color } : {}), size: d.type === 'sticker' ? 28 : 32 });
+      return;
+    }
+    askText();
   };
   const showSel = (d: Drawing | null): void => {
     if (!d) {
@@ -502,7 +586,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
     selBox.innerHTML = `<span class="sm" style="align-self:center;max-width:100%">${esc(toolDef(d.type)?.name ?? d.type)}${d.locked ? ' · zablokowany' : ' · przeciągnij, aby przesunąć; kropki zmieniają końce'}</span>
 <button class="chip" data-s="lock" style="min-height:40px">${d.locked ? 'Odblokuj' : 'Zablokuj'}</button>
 <button class="chip" data-s="pin" style="min-height:40px">${d.pinned ? 'Tylko ten interwał' : 'Przypnij do wszystkich'}</button>
-<button class="chip" data-s="color" style="min-height:40px">Kolor</button>${TEXT_TOOLS.has(d.type) || d.type === 'arrowup' || d.type === 'arrowdown' || d.type === 'flag' ? '<button class="chip" data-s="text" style="min-height:40px">Tekst</button>' : ''}
+<button class="chip" data-s="color" style="min-height:40px">Kolor</button>${TEXT_TOOLS.has(d.type) || ['arrowup', 'arrowdown', 'flag', 'arrowmark'].includes(d.type) ? `<button class="chip" data-s="text" style="min-height:40px">${d.type === 'image' ? 'Zmień obraz' : d.type === 'post' || d.type === 'idea' ? 'Link i treść' : 'Tekst'}</button>` : ''}${d.url ? '<button class="chip" data-s="open" style="min-height:40px">Otwórz link</button>' : ''}${EMOJI_TOOLS.has(d.type) ? '<button class="chip" data-s="big" style="min-height:40px">A+</button><button class="chip" data-s="small" style="min-height:40px">A−</button>' : ''}
 <button class="chip" data-s="del" style="min-height:40px;color:var(--er)">Usuń</button>`;
     selBox.querySelectorAll<HTMLButtonElement>('[data-s]').forEach((b) => {
       b.onclick = () => {
@@ -513,6 +597,8 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
         else if (s === 'pin') e.updateSelected({ pinned: !cur.pinned });
         else if (s === 'color') e.cycleColor();
         else if (s === 'text') askText();
+        else if (s === 'open' && cur.url) window.open(/^https?:/.test(cur.url) ? cur.url : `https://${cur.url}`, '_blank');
+        else if (s === 'big' || s === 'small') e.updateSelected({ size: Math.max(14, Math.min(120, (cur.size ?? 32) + (s === 'big' ? 8 : -8))) });
         else if (s === 'del') e.updateSelected('delete');
         showSel(e.getSelected());
       };
@@ -526,6 +612,10 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
       timeframe: tf,
       pair,
       magnet: load<boolean>(MAGNET_KEY, true),
+      magnetStrong: load<string>(MAG_MODE_KEY, 'weak') === 'strong',
+      magnetInd: load<boolean>(MAG_IND_KEY, false),
+      keepDrawing: load<boolean>(KEEP_KEY, false),
+      onAiRange: (t0, t1) => showAi(t0, t1),
       decimals: defOf(pair).decimals,
       layers: layers(),
       markers: labMarkers(),
@@ -533,7 +623,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
       indicators: inds,
       onSelect: showSel,
       onToolDone: () => refreshTools(),
-      onText: () => window.setTimeout(askText, 30),
+      onText: (d) => window.setTimeout(() => placed(d), 30),
     }),
   );
   const evWrap = host.parentElement as HTMLElement;
@@ -737,11 +827,6 @@ ${atEnd(rep) ? '<div class="sm" style="margin-top:4px">Koniec historii: to już 
   };
   repBtn.onclick = () => (rep || repBox.style.display !== 'none' ? stopReplay(true) : pickStart());
 
-  (root.querySelector('[data-mag]') as HTMLButtonElement).onclick = () => {
-    e.setMagnet(!e.isMagnet());
-    save(MAGNET_KEY, e.isMagnet());
-    refreshTools();
-  };
   setTf(tf);
 
   root.querySelectorAll<HTMLButtonElement>('[data-tf]').forEach((b) => (b.onclick = () => setTf(b.dataset.tf as string)));
@@ -768,7 +853,36 @@ ${atEnd(rep) ? '<div class="sm" style="margin-top:4px">Koniec historii: to już 
     closePanel();
     refreshTools();
   };
+  let emojiTab = 'emoji';
+  let emojiCat = EMOJI_CATS[0].id;
+  const showEmoji = (): void => {
+    const tab = (id: string, l: string) => `<button class="chip" data-etab="${id}" style="min-height:34px;${emojiTab === id ? 'border-color:var(--p);color:var(--p)' : ''}">${l}</button>`;
+    const cell = 'font-size:24px;line-height:1;padding:6px 0;background:none;border:0;cursor:pointer';
+    let body = '';
+    if (emojiTab === 'emoji') {
+      const cat = EMOJI_CATS.find((c) => c.id === emojiCat) ?? EMOJI_CATS[0];
+      body = `<div style="display:flex;gap:4px;flex-wrap:wrap;margin:6px 0">${EMOJI_CATS.map((c) => `<button class="chip" data-ecat="${c.id}" title="${esc(c.name)}" style="min-height:34px;font-size:18px;${c.id === cat.id ? 'border-color:var(--p)' : ''}">${c.icon}</button>`).join('')}</div>
+<div class="sm" style="font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin:4px 0">${esc(cat.name)}</div>
+<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:2px">${cat.items.map((x) => `<button data-epick="${esc(x)}" style="${cell}">${x}</button>`).join('')}</div>`;
+    } else if (emojiTab === 'sticker') {
+      body = `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">${STICKERS.map((x, i) => `<button data-espick="${i}" style="border:0;border-radius:16px;padding:6px 12px;font-weight:800;color:#fff;background:${x.color};cursor:pointer">${esc(x.text)}</button>`).join('')}</div>`;
+    } else {
+      body = `<div style="display:grid;grid-template-columns:repeat(8,1fr);gap:2px;margin-top:8px">${ICON_SET.map((x) => `<button data-eipick="${esc(x)}" style="${cell};color:var(--t)">${x}</button>`).join('')}</div>`;
+    }
+    openPanel('grp-emoji', `<div style="display:flex;gap:6px">${tab('emoji', 'Emotikony')}${tab('sticker', 'Naklejki')}${tab('icon', 'Ikony')}</div>${body}<div class="sm" style="margin-top:8px">Wybierz znak, potem dotknij miejsce na wykresie. A+ i A− po zaznaczeniu zmieniają wielkość.</div>`);
+    const choose = (type: string, text: string, color?: string): void => {
+      emojiPick = { type, text, color };
+      save('cm_lab_emoji_pick', emojiPick);
+      pickTool(type);
+    };
+    panel.querySelectorAll<HTMLButtonElement>('[data-etab]').forEach((b) => (b.onclick = () => ((emojiTab = b.dataset.etab as string), showEmoji())));
+    panel.querySelectorAll<HTMLButtonElement>('[data-ecat]').forEach((b) => (b.onclick = () => ((emojiCat = b.dataset.ecat as string), showEmoji())));
+    panel.querySelectorAll<HTMLButtonElement>('[data-epick]').forEach((b) => (b.onclick = () => choose('emoji', b.dataset.epick as string)));
+    panel.querySelectorAll<HTMLButtonElement>('[data-eipick]').forEach((b) => (b.onclick = () => choose('icon', b.dataset.eipick as string)));
+    panel.querySelectorAll<HTMLButtonElement>('[data-espick]').forEach((b) => (b.onclick = () => { const x = STICKERS[Number(b.dataset.espick)]; choose('sticker', x.text, x.color); }));
+  };
   const showGroup = (g: string): void => {
+    if (g === 'emoji') return showEmoji();
     const tools = TOOL_DEFS.filter((t) => t.group === g);
     const sections = [...new Set(tools.map((t) => t.section))];
     openPanel(
@@ -808,7 +922,7 @@ ${atEnd(rep) ? '<div class="sm" style="margin-top:4px">Koniec historii: to już 
         return;
       }
       const cur = toolDef(e.getTool());
-      if (cur?.group === g) showGroup(g);
+      if (cur?.group === g || g === 'emoji') showGroup(g);
       else {
         e.setTool(lastTool(g));
         if (panelMode.startsWith('grp-')) closePanel();
@@ -817,22 +931,116 @@ ${atEnd(rep) ? '<div class="sm" style="margin-top:4px">Koniec historii: to już 
     };
   });
 
-  // ---------------------------------------------------- oko i blokada
+  // ---------------------------------------------------- kursor, magnes, blokada, oko, kosz (menu jak w TradingView)
+  const toggleRow = (key: string, label: string, on: boolean): string =>
+    `<label class="src" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px">${label}<input type="checkbox" data-tg="${key}" ${on ? 'checked' : ''} style="width:22px;height:22px;flex:none;accent-color:var(--p)"></label>`;
+  const item = (attr: string, label: string, on = false, right = ''): string =>
+    `<button class="src" ${attr} style="width:100%;text-align:left${on ? ';border-color:var(--p);color:var(--p)' : ''}">${label}<span class="s">${right}</span></button>`;
+  const sep = '<div style="border-top:1px solid var(--b);margin:8px 0"></div>';
+  const applyCursor = (st: CursorStyle): void => {
+    save(CURSOR_KEY, st);
+    e.setCursorStyle(st);
+    closePanel();
+  };
+  const showCursor = (): void => {
+    const cur = e.getCursorStyle();
+    openPanel('cursor', CURSORS.map(([k, l]) => item(`data-cur="${k}"`, l, cur === k && e.getTool() === 'cursor')).join('') + sep + item('data-cur="eraser"', 'Gumka', cur === 'eraser', 'dotknij rysunek') + sep + toggleRow('valtip', 'Dymek z wartościami po dłuższym naciśnięciu', load<boolean>(VALTIP_KEY, true)));
+    panel.querySelectorAll<HTMLButtonElement>('[data-cur]').forEach((b) => (b.onclick = () => applyCursor(b.dataset.cur as CursorStyle)));
+    (panel.querySelector('[data-tg=valtip]') as HTMLInputElement).onchange = (ev) => {
+      const on = (ev.target as HTMLInputElement).checked;
+      save(VALTIP_KEY, on);
+      e.setValueTip(on);
+    };
+  };
+  const cursorBtn = root.querySelector('[data-act=cursor]') as HTMLButtonElement;
+  {
+    let timer = 0;
+    let long = false;
+    cursorBtn.onpointerdown = () => {
+      long = false;
+      timer = window.setTimeout(() => ((long = true), showCursor()), 450);
+    };
+    cursorBtn.onpointerup = cursorBtn.onpointerleave = () => clearTimeout(timer);
+    cursorBtn.oncontextmenu = (ev) => ev.preventDefault();
+    cursorBtn.onclick = () => {
+      if (long) return;
+      if (panelMode === 'cursor') return closePanel();
+      if (e.getTool() !== 'cursor') {
+        e.setTool('cursor');
+        if (panelMode.startsWith('grp-')) closePanel();
+        refreshTools();
+      } else showCursor();
+    };
+  }
+
+  const magMode = (): 'off' | 'weak' | 'strong' => (load<boolean>(MAGNET_KEY, true) ? (load<string>(MAG_MODE_KEY, 'weak') === 'strong' ? 'strong' : 'weak') : 'off');
+  const applyMag = (): void => e.setMagnetMode(magMode(), load<boolean>(MAG_IND_KEY, false));
+  const showMag = (): void => {
+    const m = magMode();
+    openPanel('mag', item('data-mg="weak"', 'Słaby magnes', m === 'weak', 'blisko świecy') + item('data-mg="strong"', 'Silny magnes', m === 'strong', 'zawsze O/H/L/C') + toggleRow('magind', 'Dopasuj do wskaźników', load<boolean>(MAG_IND_KEY, false)) + '<div class="sm" style="margin-top:6px">Dotknij włączony magnes jeszcze raz, żeby go wyłączyć.</div>');
+    panel.querySelectorAll<HTMLButtonElement>('[data-mg]').forEach((b) => {
+      b.onclick = () => {
+        const want = b.dataset.mg as 'weak' | 'strong';
+        if (magMode() === want) save(MAGNET_KEY, false);
+        else {
+          save(MAGNET_KEY, true);
+          save(MAG_MODE_KEY, want);
+        }
+        applyMag();
+        showMag();
+      };
+    });
+    (panel.querySelector('[data-tg=magind]') as HTMLInputElement).onchange = (ev) => {
+      save(MAG_IND_KEY, (ev.target as HTMLInputElement).checked);
+      applyMag();
+    };
+  };
+  (root.querySelector('[data-act=mag]') as HTMLButtonElement).onclick = () => (panelMode === 'mag' ? closePanel() : showMag());
+  (root.querySelector('[data-act=keep]') as HTMLButtonElement).onclick = () => {
+    const on = !load<boolean>(KEEP_KEY, false);
+    save(KEEP_KEY, on);
+    e.setKeepDrawing(on);
+    window.__CM_TOAST__?.(on ? 'Kontynuuj rysowanie: narzędzie zostaje po narysowaniu' : 'Po narysowaniu wracasz do kursora');
+    refreshTools();
+  };
+
+  const showLock = (): void => {
+    const dr = load<boolean>('cm_lab_lockall', false);
+    const ind = load<boolean>(LOCKIND_KEY, false);
+    openPanel('lock', item('data-lk="draw"', 'Zablokuj rysunki', dr, dr ? 'WŁ' : '') + item('data-lk="ind"', 'Zablokuj wskaźniki', ind, ind ? 'WŁ' : '') + item('data-lk="all"', 'Zablokuj wszystko', dr && ind, dr && ind ? 'WŁ' : ''));
+    panel.querySelectorAll<HTMLButtonElement>('[data-lk]').forEach((b) => {
+      b.onclick = () => {
+        const k = b.dataset.lk;
+        const setDraw = (on: boolean) => {
+          save('cm_lab_lockall', on);
+          e.lockAll(on);
+        };
+        if (k === 'draw') setDraw(!dr);
+        else if (k === 'ind') save(LOCKIND_KEY, !ind);
+        else {
+          const on = !(dr && ind);
+          setDraw(on);
+          save(LOCKIND_KEY, on);
+        }
+        showLock();
+      };
+    });
+  };
+  (root.querySelector('[data-act=lock]') as HTMLButtonElement).onclick = () => (panelMode === 'lock' ? closePanel() : showLock());
+
   const showEye = (): void => {
     const marks = load<boolean>(MARKS_KEY, true);
     const evs = load<boolean>(LAB_EV_KEY, true);
+    const pos = load<boolean>(HIDEPOS_KEY, false);
     const opts: Array<[string, string, boolean]> = [
       ['draw', 'Ukryj rysunki', e.isHidden()],
       ['ind', 'Ukryj wskaźniki', e.isIndicatorsHidden()],
+      ['pos', 'Ukryj pozycje i zlecenia', pos],
       ['marks', 'Ukryj znaczniki (szczyty, dna, halvingi)', !marks],
       ['ev', 'Ukryj wiadomości i wydarzenia makro', !evs],
-      ['all', 'Ukryj wszystko', e.isHidden() && e.isIndicatorsHidden() && !marks && !evs],
+      ['all', 'Ukryj wszystko', e.isHidden() && e.isIndicatorsHidden() && pos && !marks && !evs],
     ];
-    openPanel(
-      'eye',
-      opts.map(([k, l, on]) => `<button class="src" style="width:100%" data-eye="${k}">${l}<span class="s ${on ? 'ok' : ''}">${on ? 'UKRYTE' : 'WIDOCZNE'}</span></button>`).join('') +
-        `<button class="sbtn cl-clear2" style="margin-top:8px">Usuń wszystkie rysunki (zablokowane zostają)</button>`,
-    );
+    openPanel('eye', opts.map(([k, l, on]) => `<button class="src" style="width:100%" data-eye="${k}">${l}<span class="s ${on ? 'ok' : ''}">${on ? 'UKRYTE' : 'WIDOCZNE'}</span></button>`).join('') + '<div class="sm" style="margin-top:6px">Pozycje i zlecenia to rysunki pozycji długiej, krótkiej i prognozy pozycji.</div>');
     panel.querySelectorAll<HTMLButtonElement>('[data-eye]').forEach((b) => {
       b.onclick = () => {
         const k = b.dataset.eye;
@@ -844,39 +1052,126 @@ ${atEnd(rep) ? '<div class="sm" style="margin-top:4px">Koniec historii: to już 
           save(LAB_EV_KEY, on);
           setChartEvents(slot, e, evWrap, on);
         };
+        const setPos = (on: boolean) => {
+          save(HIDEPOS_KEY, on);
+          e.setHiddenTypes(on ? POS_TYPES : []);
+        };
         if (k === 'draw') e.setHidden(!e.isHidden());
         else if (k === 'ind') e.setIndicatorsHidden(!e.isIndicatorsHidden());
-        else if (k === 'marks') setMarks(!load<boolean>(MARKS_KEY, true));
-        else if (k === 'ev') setEv(!load<boolean>(LAB_EV_KEY, true));
+        else if (k === 'pos') setPos(!pos);
+        else if (k === 'marks') setMarks(!marks);
+        else if (k === 'ev') setEv(!evs);
         else {
-          const hideAll = !(e.isHidden() && e.isIndicatorsHidden() && !load<boolean>(MARKS_KEY, true) && !load<boolean>(LAB_EV_KEY, true));
+          const hideAll = !(e.isHidden() && e.isIndicatorsHidden() && pos && !marks && !evs);
           e.setHidden(hideAll);
           e.setIndicatorsHidden(hideAll);
+          setPos(hideAll);
           setMarks(!hideAll);
           setEv(!hideAll);
         }
         showEye();
       };
     });
-    const clr = panel.querySelector<HTMLButtonElement>('.cl-clear2') as HTMLButtonElement;
-    clr.onclick = () => {
-      if (clr.dataset.sure !== '1') {
-        clr.dataset.sure = '1';
-        clr.textContent = 'Na pewno? Dotknij jeszcze raz';
-        return;
-      }
-      e.clearAll();
-      closePanel();
-    };
   };
   (root.querySelector('[data-act=eye]') as HTMLButtonElement).onclick = () => (panelMode === 'eye' ? closePanel() : showEye());
-  (root.querySelector('[data-act=lock]') as HTMLButtonElement).onclick = () => {
-    const on = !load<boolean>('cm_lab_lockall', false);
-    save('cm_lab_lockall', on);
-    e.lockAll(on);
-    window.__CM_TOAST__?.(on ? 'Wszystkie rysunki zablokowane' : 'Rysunki odblokowane');
+
+  const showTrash = (sure = ''): void => {
+    const withLocked = load<boolean>(DELLOCK_KEY, false);
+    const nd = e.drawingCount(withLocked);
+    const ni = inds.length;
+    const lab = (k: string, t: string) => (sure === k ? 'Na pewno? Dotknij jeszcze raz' : t);
+    openPanel(
+      'trash',
+      item('data-tr="draw"', lab('draw', `Usuń ${nd} rysunków`)) +
+        item('data-tr="ind"', lab('ind', `Usuń ${ni} wskaźników`)) +
+        item('data-tr="all"', lab('all', `Usuń ${nd} rysunków i ${ni} wskaźników`)) +
+        sep +
+        toggleRow('dellock', 'Zawsze usuwaj zablokowane rysunki', withLocked) +
+        '<div class="sm" style="margin-top:6px">Usuwa rysunki tej pary i tego interwału. Przycisk Cofnij przywraca rysunki.</div>',
+    );
+    panel.querySelectorAll<HTMLButtonElement>('[data-tr]').forEach((b) => {
+      b.onclick = () => {
+        const k = b.dataset.tr as string;
+        if (sure !== k) return showTrash(k);
+        if (k !== 'ind') e.removeDrawings(withLocked);
+        if (k !== 'draw') {
+          if (load<boolean>(LOCKIND_KEY, false)) window.__CM_TOAST__?.('Wskaźniki są zablokowane (Blokada ▾)');
+          else {
+            inds = [];
+            saveInds();
+          }
+        }
+        showTrash();
+      };
+    });
+    (panel.querySelector('[data-tg=dellock]') as HTMLInputElement).onchange = (ev) => {
+      save(DELLOCK_KEY, (ev.target as HTMLInputElement).checked);
+      showTrash();
+    };
+  };
+  (root.querySelector('[data-act=trash]') as HTMLButtonElement).onclick = () => (panelMode === 'trash' ? closePanel() : showTrash());
+  (root.querySelector('.cl-zoomout') as HTMLButtonElement).onclick = () => {
+    e.zoomOut();
     refreshTools();
   };
+
+  // ---------------------------------------------------- Zakres AI
+  let aiRange: [number, number] | null = null;
+  let aiAnswer = '';
+  let aiBusy = false;
+  const showAi = (t0?: number, t1?: number): void => {
+    if (t0 != null && t1 != null) {
+      aiRange = [t0, t1];
+      aiAnswer = '';
+    }
+    if (!aiRange) return;
+    const [a, b] = aiRange;
+    const d = (t: number) => new Date(t).toLocaleDateString('pl-PL');
+    const key = geminiKey();
+    openPanel(
+      'ai',
+      `<div style="font-weight:700">Zakres AI · ${esc(pair)} · ${d(a)} – ${d(b)}</div>
+${key ? '' : `<div class="sm" style="margin:6px 0">Odpowiada Gemini na Twoim darmowym kluczu (ten sam co w Wiadomościach). Wklej go raz:</div><div style="display:flex;gap:6px"><input class="fld cl-aikey" type="password" placeholder="Klucz Gemini" style="flex:1;min-height:40px"><button class="chip cl-aikeyok" style="min-height:40px">Zapisz</button></div>`}
+<div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">${AI_SUGGESTIONS.map((x) => `<button class="src" data-aiq="${x.id}" style="width:100%;text-align:left" ${aiBusy || !key ? 'disabled' : ''}>${esc(x.label)}</button>`).join('')}</div>
+<div style="display:flex;gap:6px;margin-top:6px"><input class="fld cl-aiown" placeholder="Albo zapytaj własnymi słowami…" style="flex:1;min-height:40px" ${aiBusy || !key ? 'disabled' : ''}><button class="chip cl-aigo" style="min-height:40px" ${aiBusy || !key ? 'disabled' : ''}>Zapytaj</button></div>
+<div class="cl-aians" style="margin-top:8px;white-space:pre-wrap;font-size:13px;line-height:1.45">${aiBusy ? '<span class="sm">AI analizuje zakres…</span>' : esc(aiAnswer)}</div>
+<div class="sm" style="margin-top:6px">Zaznaczenie jest tymczasowe i znika po zamknięciu panelu. To nie jest porada inwestycyjna.</div>`,
+    );
+    const ask = (q: string): void => {
+      if (!q.trim() || !aiRange) return;
+      aiBusy = true;
+      showAi();
+      void askGemini(aiPrompt(pair, tfLabel(tf), e.barsBetween(aiRange[0], aiRange[1]), q))
+        .then((t) => (aiAnswer = t))
+        .catch((err) => (aiAnswer = `Nie udało się zapytać AI: ${err instanceof Error ? err.message : String(err)}. Spróbuj za chwilę.`))
+        .finally(() => {
+          aiBusy = false;
+          if (panelMode === 'ai') showAi();
+        });
+    };
+    panel.querySelectorAll<HTMLButtonElement>('[data-aiq]').forEach((x) => (x.onclick = () => ask(AI_SUGGESTIONS.find((s2) => s2.id === x.dataset.aiq)?.ask ?? '')));
+    const own = panel.querySelector<HTMLInputElement>('.cl-aiown');
+    const go = panel.querySelector<HTMLButtonElement>('.cl-aigo');
+    if (go && own) {
+      go.onclick = () => ask(own.value);
+      own.onkeydown = (ev) => ev.key === 'Enter' && ask(own.value);
+    }
+    const kb = panel.querySelector<HTMLButtonElement>('.cl-aikeyok');
+    if (kb)
+      kb.onclick = () => {
+        const v = (panel.querySelector('.cl-aikey') as HTMLInputElement).value.trim();
+        if (v) {
+          setGeminiKey(v);
+          showAi();
+        }
+      };
+  };
+
+  // ustawienia z poprzedniej sesji
+  e.setCursorStyle(load<CursorStyle>(CURSOR_KEY, 'cross'));
+  e.setValueTip(load<boolean>(VALTIP_KEY, true));
+  if (load<boolean>(HIDEPOS_KEY, false)) e.setHiddenTypes(POS_TYPES);
+
   (root.querySelector('.cl-markeye') as HTMLButtonElement).onclick = () => (root.querySelector('[data-act=marks]') as HTMLButtonElement).click();
   (root.querySelector('[data-act=marks]') as HTMLButtonElement).onclick = () => {
     const on = !load<boolean>(MARKS_KEY, true);
@@ -888,6 +1183,7 @@ ${atEnd(rep) ? '<div class="sm" style="margin-top:4px">Koniec historii: to już 
   (root.querySelector('[data-act=undo]') as HTMLButtonElement).onclick = () => e.undo();
 
   const closePanel = (): void => {
+    if (panelMode === 'ai') e.setAiBand(null);
     panel.style.display = 'none';
     panelMode = '';
     refreshTools();
@@ -1079,8 +1375,14 @@ ${atEnd(rep) ? '<div class="sm" style="margin-top:4px">Koniec historii: to już 
         showInd();
       };
     });
+    const indLocked = (): boolean => {
+      if (!load<boolean>(LOCKIND_KEY, false)) return false;
+      window.__CM_TOAST__?.('Wskaźniki są zablokowane (Blokada ▾)');
+      return true;
+    };
     panel.querySelectorAll<HTMLButtonElement>('[data-del]').forEach((b) => {
       b.onclick = () => {
+        if (indLocked()) return;
         inds = inds.filter((a) => a.uid !== b.dataset.del);
         saveInds();
         showInd();
@@ -1088,6 +1390,7 @@ ${atEnd(rep) ? '<div class="sm" style="margin-top:4px">Koniec historii: to już 
     });
     panel.querySelectorAll<HTMLButtonElement>('[data-edit]').forEach((b) => {
       b.onclick = () => {
+        if (indLocked()) return;
         editUid = editUid === b.dataset.edit ? '' : (b.dataset.edit as string);
         editTab = 'arg';
         showInd();

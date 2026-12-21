@@ -361,6 +361,29 @@ async function models(key: string): Promise<string[]> {
   return ['gemini-3.5-flash', 'gemini-3.5-flash-lite'];
 }
 
+/** Krótkie pytanie tekstowe do Gemini (np. Zakres AI w Chart Lab). Próbuje kolejnych dostępnych modeli. */
+export async function askGemini(prompt: string, key = geminiKey()): Promise<string> {
+  if (!key) throw new Error('Brak klucza Gemini');
+  let last: unknown;
+  for (const m of await models(key)) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3 } }),
+      });
+      if (!r.ok) throw new Error(`Gemini: HTTP ${r.status}`);
+      const j = (await r.json()) as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> };
+      const text = j.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('').trim() ?? '';
+      if (text) return text;
+      throw new Error('Gemini: pusta odpowiedź');
+    } catch (e) {
+      last = e;
+      if (!/HTTP (404|429|500|503)|pusta/.test(String(e))) break;
+    }
+  }
+  throw last instanceof Error ? last : new Error('Gemini niedostępny');
+}
+
 export function analyzeOnPhone(v: Video, key = geminiKey()): Promise<Episode> {
   // Ten sam odcinek analizowany drugi raz (automat + przycisk albo podwójne kliknięcie) zużyłby limit dwa razy.
   const cur = inflight.get(v.id);
