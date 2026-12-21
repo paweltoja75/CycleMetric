@@ -4,6 +4,10 @@ Lista kanałów: [kanaly.json](kanaly.json).
 
 Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odcinki/`, zbiór wskaźników w [WSKAZNIKI.md](WSKAZNIKI.md), surowe dane w `odcinki/*.json`.
 
+## 2026-12-21 · Benjamin Cowen · [Bitcoin: The Capitulation Process](odcinki/2026-12-21_2PoKzD_fWJQ.md)
+- neutralny: Bitcoin wszedł w fazę kapitulacji po wybiciu wolumenowym i spadku poniżej ceny realizowanej, a ewentualne pogłębienie dołka w rejon 30k–40k USD zależy od powtórzenia przez S&P 500 testu 200-tygodniowej średniej kroczącej z 2018 roku.
+- 💡 Dodanie dedykowanego wskaźnika 'Dystans S&P 500 do 200W SMA' z progami kapitulacji rynkowej, który bezpośrednio ostrzega przed ryzykiem zjazdu BTC do dolnego przedziału bessy.
+
 ## 2026-12-21 · Benjamin Cowen · [DXY Faces Resistance](odcinki/2026-12-21_M8SuPxnk5Cw.md)
 - mieszany: Indeks dolara (DXY) osiągnął docelowy opór na poziomie 106–107, skąd najbardziej prawdopodobne jest krótkoterminowe lokalne odrzucenie i konsolidacja, zanim spróbuje wybić tę barierę w roku przedwyborczym.
 - 💡 Automatyczny wskaźnik '2Y Spread vs Fed Funds' sygnalizujący presję rynkową na podwyżki/obniżki stóp przez Fed.

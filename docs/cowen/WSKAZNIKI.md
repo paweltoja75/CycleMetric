@@ -4,7 +4,10 @@ Generowane automatycznie z odcinków.
 
 | Wskaźnik | Ile razy | Ostatnio | Ostatni odczyt | Definicja | Odcinki |
 |---|---|---|---|---|---|
+| Realized Price | 2 | 2026-12-21 | Powyżej ceny rynkowej (BTC spadł poniżej Realized Price) | Średnia cena zakupu wszystkich monet w sieci w oparciu o ostatni ruch UTXO | [2026-12-21](odcinki/2026-12-21_2PoKzD_fWJQ.md), [2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md) |
 | 200-Week Simple Moving Average (200W SMA) | 2 | 2026-12-20 | Kotwica fundamentalna | Średnia arytmetyczna cen zamknięcia Bitcoina z ostatnich 200 tygodni, traktowana jako długoterminowa linia bazowa i fundamentalne wsparcie sieci. | [2026-12-20](odcinki/2026-12-20_N9aNyK85_mA.md), [2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md) |
+| On-Chain Risk Metric | 1 | 2026-12-21 | 0,085 | Zagregowany wskaźnik ryzyka on-chain platformy ITC znormalizowany w skali od 0 do 1 | [2026-12-21](odcinki/2026-12-21_2PoKzD_fWJQ.md) |
+| 200W SMA na S&P 500 | 1 | 2026-12-21 | Poniżej obecnego kursu SPX | 200-tygodniowa prosta średnia krocząca dla indeksu S&P 500 | [2026-12-21](odcinki/2026-12-21_2PoKzD_fWJQ.md) |
 | DXY 106-107 Resistance Band | 1 | 2026-12-21 | 106.45 | Poziom oporu wynikający z przecięcia linii trendu bessy 2022-2023 oraz analogii znormalizowanego cyklu prezydenckiego 2018. | [2026-12-21](odcinki/2026-12-21_M8SuPxnk5Cw.md) |
 | 2Y Yield vs Fed Funds Spread | 1 | 2026-12-21 | Rentowność 2Y powyżej 5.0%, wyżej niż stopa Fedu | Różnica pomiędzy rentownością obligacji skarbowych 2Y a główną stopą procentową Fed Funds. | [2026-12-21](odcinki/2026-12-21_M8SuPxnk5Cw.md) |
 | CPI YoY (Uporczywość inflacji) | 1 | 2026-12-21 | 3.68% (wobec 2.18% pod koniec 2018 r.) | Roczna dynamika wskaźnika cen towarów i usług konsumpcyjnych. | [2026-12-21](odcinki/2026-12-21_M8SuPxnk5Cw.md) |
@@ -41,7 +44,6 @@ Generowane automatycznie z odcinków.
 | Benner Cycle Formula | 1 | 2026-12-16 | Zbliżanie się do punktu zwrotnego B (High Prices / Time to Sell) wyznaczonego na 2026 r. | XIX-wieczny model cykli paniki (16-18-20 lat) i dobrych czasów (8-9-10 lat) Samuela Bennera. | [2026-12-16](odcinki/2026-12-16_3dueKjG3bXo.md) |
 | Cost Segregation Write-off (Odpis separacji kosztów) | 1 | 2026-12-15 | 20-25% wartości zakupu nieruchomości (np. 120k USD przy cenie 600k USD) | Rekwalifikacja elementów wyposażenia (meble, sprzęt AGD, podłogi - 5 lat) i ulepszeń terenu (ogrodzenia, chodniki - 15 lat) z 27,5-letniego standardowego okresu amortyzacji nieruchomości na natychmiastowy odpis w roku zakupu | [2026-12-15](odcinki/2026-12-15_Fky5pOl-lsc.md) |
 | Act 60 Capital Gain Rate (Stawka podatku od zysków kapitałowych w Portoryko) | 1 | 2026-12-15 | 0% (dla wniosków do 31 grudnia 2026 r.) / 4% (od 1 stycznia 2027 r.) | Preferencyjna stawka podatkowa dla rezydentów Portoryko spełniających wymóg min. 183 dni pobytu w roku | [2026-12-15](odcinki/2026-12-15_Fky5pOl-lsc.md) |
-| Realized Price | 1 | 2026-12-15 | Poniżej ceny rynkowej | Średnia cena zakupu każdego Bitcoina w oparciu o ostatni ruch na łańcuchu. | [2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md) |
 | On-Chain Risk | 1 | 2026-12-15 | 0.09 | Zagregowany wskaźnik ryzyka oparty na metrykach on-chain (0-1). | [2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md) |
 | Balanced Price | 1 | 2026-12-15 | W pobliżu aktualnych poziomów | Cena wyznaczona jako różnica między zrealizowaną a zdyskontowaną ceną. | [2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md) |
 | 18-Year Real Estate & Economic Cycle | 1 | 2026-12-14 | Faza 5: Winner's Curse (około 16-17 rok cyklu) | Makroekonomiczny model cyklu nieruchomościowego trwającego średnio 18,2 roku, składający się z 14 lat wzrostu (podzielonych na dwie 7-letnie fazy rozdzielone spowolnieniem śródcyklowym) oraz 4-letniego załamania/recesji. | [2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md) |
@@ -60,7 +62,14 @@ Generowane automatycznie z odcinków.
 | Loan-to-Value (LTV) w finansowaniu hybrydowym | 1 | 2026-12-13 | Maksymalnie 20% na Bitcoinie; ok. 50-60% na nieruchomościach | Stosunek wartości zaciągniętego długu do wartości zabezpieczenia. | [2026-12-13](odcinki/2026-12-13_kv-m8EFYvi8.md) |
 
 ## Wykresy
+- Bitcoin Realized Price (2×)
 - CME FedWatch Tool (2×)
+- BTCUSD Weekly Capitulation and Volume (1×)
+- Cyclic Peak ROI (1×)
+- Historical On-Chain Metrics Risk (1×)
+- S&P 500 Two-Week Candle Analogy (1×)
+- CME FedWatch Conditional Probabilities (1×)
+- Year To Date ROI Pre-Halving Years (1×)
 - Wykres indeksu dolara (DXY) z linią trendu (1×)
 - Presidential Term Return Paths - DXY (1×)
 - DXY Year-To-Date ROI w latach przedwyborczych (1×)
@@ -109,7 +118,6 @@ Generowane automatycznie z odcinków.
 - The Interest Snowball (1×)
 - Symulacja podatkowa: Zysk krypto vs odpis amortyzacyjny nieruchomości (Cost Segregation) (1×)
 - Porównanie rocznego podatku od nieruchomości (dom o wartości 1,5 mln USD) (1×)
-- Bitcoin Realized Price (1×)
 - S&P 500 Year-To-Date ROI (1×)
 - On-Chain Metrics Historical Risk (1×)
 - Bitcoin Balanced Price (1×)

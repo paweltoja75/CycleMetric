@@ -1,6 +1,172 @@
 {
-"updated": "2026-12-21T14:57:33Z",
+"updated": "2026-12-21T22:47:01Z",
 "episodes": [
+{
+"id": "2PoKzD_fWJQ",
+"title": "Bitcoin: The Capitulation Process",
+"date": "2026-12-21",
+"pub": "2026-12-21T20:41:42+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=2PoKzD_fWJQ",
+"thumb": "https://i.ytimg.com/vi/2PoKzD_fWJQ/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-21_2PoKzD_fWJQ.md",
+"teza": "Bitcoin wszedł w fazę kapitulacji po wybiciu wolumenowym i spadku poniżej ceny realizowanej, a ewentualne pogłębienie dołka w rejon 30k–40k USD zależy od powtórzenia przez S&P 500 testu 200-tygodniowej średniej kroczącej z 2018 roku.",
+"nastawienie": "neutralny",
+"horyzont": "tygodnie do wiosny (1-4 miesiące)",
+"streszczenie": "Benjamin Cowen analizuje proces kapitulacji Bitcoina, który przy cenie około 45 500 USD znajduje się w zaawansowanej fazie bessy po 67-procentowym spadku od szczytu cyklu. Głównym warunkiem technicznym kapitulacji jest pojawienie się potężnego wolumenu obrotu na świecach tygodniowych, co właśnie nastąpiło, powtarzając schematy z lat 2018 i 2022, gdzie ostateczne dno formowało się 2–3 tygodnie po pierwszej wielkiej fali wyprzedaży. Wskaźnik ryzyka on-chain spadł poniżej kluczowego poziomu 0,10 (obecnie 0,085), a kurs zszedł poniżej ceny realizowanej, co historycznie oznaczało wielotygodniowy okres akumulacji i braku dynamiki. Kluczowym czynnikiem ryzyka dla pogłębienia spadków w rejon 30 000–40 000 USD pozostaje zachowanie indeksu S&P 500, którego formacja świec 2-tygodniowych idealnie odwzorowuje załamanie z IV kwartału 2018 roku i grozi testem 200-tygodniowej średniej kroczącej. Jeśli indeks akcji skoryguje się do 200W SMA, pociągnie Bitcoina niżej, a dodatkową presję wywierają wyceniane przez rynek podwyżki stóp Fed na początku 2027 roku. Cowen nie spodziewa się powrotu trwałej siły przed wiosną, kiedy to wyjaśni się ścieżka stóp procentowych, a sezonowość lat przedhalvingowych wskazuje na lokalny szczyt dopiero w okolicach czerwca lub lipca.",
+"punkty": [
+"Wystąpienie potężnego wolumenu na świecach tygodniowych BTC jest pierwszym i niezbędnym sygnałem wejścia w fazę kapitulacji.",
+"W poprzednich cyklach (2018, 2022) ostateczne dno rynkowe pojawiało się 2 do 3 tygodni po pierwszej wielkiej świecy wolumenowej.",
+"Spadek ceny Bitcoina o 67% od szczytu mieści się w modelowym przedziale bessy zakładanym przez autora (66–74%).",
+"Wskaźnik On-Chain Risk Metric spadł do 0,085 (poniżej progu 0,10), potwierdzając wejście rynku w strefę skrajnego niedowartościowania.",
+"Zejście kursu poniżej ceny realizowanej (Realized Price) zazwyczaj oznacza kilkumiesięczną, uśpioną konsolidację bez dynamicznych wzrostów.",
+"S&P 500 odwzorowuje strukturę świec 2-tygodniowych z IV kwartału 2018 r.; ewentualny test 200W SMA na akcjach ściągnie BTC do poziomu 30k–40k USD.",
+"Oczekiwania na podwyżki stóp Fed w I kwartale tworzą presję makro, która opóźni silniejsze odbicie rynku kryptowalut do wiosny.",
+"Zgodnie z cyklem lat przedhalvingowych, lokalnego szczytu odbicia należy oczekiwać dopiero w okolicach czerwca lub lipca."
+],
+"wskazniki": [
+{
+"n": "On-Chain Risk Metric",
+"o": "0,085",
+"i": "Wartość poniżej 0,10 oznacza strefę głębokiej kapitulacji i skrajnego niedowartościowania, w której historycznie formowały się dołki bessy",
+"nowy": false
+},
+{
+"n": "Realized Price",
+"o": "Powyżej ceny rynkowej (BTC spadł poniżej Realized Price)",
+"i": "Zejście poniżej ceny realizowanej oznacza stan ogólnej straty na rynku i zazwyczaj rozpoczyna kilkumiesięczną fazę akumulacji",
+"nowy": false
+},
+{
+"n": "200W SMA na S&P 500",
+"o": "Poniżej obecnego kursu SPX",
+"i": "Ostateczne wsparcie w trakcie głębokich korekt na rynkach tradycyjnych; jej retest w 2018 i 2022 roku zbiegał się w czasie z ostatecznym dnem na BTC",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli S&P 500 spadnie do swojej 200-tygodniowej średniej kroczącej w ciągu najbliższych 2–4 tygodni → Bitcoin pogłębi spadki i ustanowi makro dołek w przedziale 30 000 – 40 000 USD",
+"Jeśli S&P 500 obroni obecne poziomy i nie zrealizuje fraktala z 2018 roku → Obecne poziomy wokół 45 500 USD (lub lekko niższe) okażą się ostatecznym dnem, po czym nastąpi wielotygodniowa konsolidacja",
+"Jeśli Rynek wejdzie w kwiecień, a podwyżki stóp Fed zostaną zrealizowane lub wycofane z wyceny → Przeciwności makroekonomiczne zamienią się w impuls wzrostowy, a BTC powróci trwale ponad Realized Price kierując się ku lokalnemu szczytowi w lecie"
+],
+"scen": [
+{
+"jesli": "S&P 500 spadnie do swojej 200-tygodniowej średniej kroczącej w ciągu najbliższych 2–4 tygodni",
+"to": "Bitcoin pogłębi spadki i ustanowi makro dołek w przedziale 30 000 – 40 000 USD",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "sp500",
+"op": "<",
+"prog": 5000.0
+},
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 40000.0
+}
+]
+},
+{
+"jesli": "S&P 500 obroni obecne poziomy i nie zrealizuje fraktala z 2018 roku",
+"to": "Obecne poziomy wokół 45 500 USD (lub lekko niższe) okażą się ostatecznym dnem, po czym nastąpi wielotygodniowa konsolidacja",
+"kierunek": "neutralny",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": ">",
+"prog": 42000.0
+}
+]
+},
+{
+"jesli": "Rynek wejdzie w kwiecień, a podwyżki stóp Fed zostaną zrealizowane lub wycofane z wyceny",
+"to": "Przeciwności makroekonomiczne zamienią się w impuls wzrostowy, a BTC powróci trwale ponad Realized Price kierując się ku lokalnemu szczytowi w lecie",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": ">",
+"prog": 50000.0
+},
+{
+"m": "stopa_fed",
+"op": "<",
+"prog": 4.5
+}
+]
+}
+],
+"sekcje": [
+{
+"sekcja": "Kompas",
+"co_wyjasnia": "Cowen definiuje regułę 2-3 tygodni opóźnienia dna względem świecy o najwyższym wolumenie kapitulacyjnym oraz rolę 200W SMA na S&P 500 jako wyzwalacza ostatecznego dołka BTC.",
+"sugestia": "Dodanie parametru 'Licznik dni od świecy kapitulacyjnej wolumenu (okno 14-21 dni do dna)' oraz warunku 'Retest 200W SMA przez S&P 500' do listy kryteriów makro dołka.",
+"gdzie": "Analiza → Kompas → Dno i szczyt: Obserwacja dna i szczytu",
+"laczy_z": "Obserwacja dna i szczytu",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Obserwacja dna i szczytu"
+},
+{
+"sekcja": "Makro",
+"co_wyjasnia": "Wpływ załamania indeksu S&P 500 do 200-tygodniowej średniej kroczącej na wymuszenie kapitulacji na Bitcoinie.",
+"sugestia": "Dodanie wskaźnika odległości S&P 500 od 200-tygodniowej średniej kroczącej (SPX vs 200W SMA) jako sygnału ostrzegawczego przed kapitulacją BTC w przedział 30k-40k.",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Kolejność dołków",
+"laczy_z": "Kolejność dołków",
+"forma": "nowa seria na istniejącym wykresie",
+"status": "rozszerza",
+"istnieje": "Kolejność dołków"
+},
+{
+"sekcja": "Cykle",
+"co_wyjasnia": "Charakterystyka zachowania Bitcoina w latach przedhalvingowych (YTD ROI): uśpienie na początku roku, wyznaczenie szczytu w czerwcu/lipcu i spadek na przełomie sierpnia/września.",
+"sugestia": "Wprowadzenie widoku krzywych YTD dla lat przedhalvingowych (2011, 2015, 2019, 2023) z zaznaczeniem typowego okna lokalnego szczytu (czerwiec-lipiec).",
+"gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC: Kontekst sezonowy",
+"laczy_z": "Kontekst sezonowy",
+"forma": "przełącznik/opcja w karcie",
+"status": "rozszerza",
+"istnieje": "Kontekst sezonowy"
+}
+],
+"pomysly": [
+{
+"pomysl": "Dodanie dedykowanego wskaźnika 'Dystans S&P 500 do 200W SMA' z progami kapitulacji rynkowej, który bezpośrednio ostrzega przed ryzykiem zjazdu BTC do dolnego przedziału bessy.",
+"dane_darmowe": "Stooq / Yahoo Finance dla indeksu ^SPX / SPY",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Siła względem złota i akcji",
+"laczy_z": "Siła względem złota i akcji",
+"forma": "nowa seria na istniejącym wykresie",
+"status": "rozszerza",
+"istnieje": "Siła względem złota i akcji"
+},
+{
+"pomysl": "Wprowadzenie alertu i licznika 'Okno Dna po Kapitulacji Wolumenowej': automatyczne odliczanie 14–21 dni od momentu odnotowania tygodniowego wolumenu przekraczającego 3-krotność średniej 20-tygodniowej.",
+"dane_darmowe": "Dane giełdowe wolumenu spot z darmowych API (np. Binance, Kraken)",
+"priorytet": "sredni",
+"gdzie": "Analiza → Kompas → Dno i szczyt: Obserwacja dna i szczytu",
+"laczy_z": "Obserwacja dna i szczytu",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Obserwacja dna i szczytu"
+}
+],
+"dane": [
+{
+"dane": "Tygodniowy zagregowany wolumen obrotu BTC ze wszystkich głównych giełd spot",
+"po_co": "Precyzyjne identyfikowanie anomalii wolumenowych sygnalizujących kapitulację",
+"zrodlo_darmowe": "CoinGecko API / CryptoCompare",
+"gdzie": "Analiza → Chart Lab"
+},
+{
+"dane": "Wycena implikowanych stóp procentowych z Fed Funds Futures na najbliższe 6 miesięcy",
+"po_co": "Śledzenie momentu usunięcia wyceny podwyżek stóp jako katalizatora zakończenia kapitulacji",
+"zrodlo_darmowe": "CME Group API lub FRED",
+"gdzie": "Analiza → Makro → Płynność → Stopy i stres: Stopy i spready"
+}
+]
+},
 {
 "id": "M8SuPxnk5Cw",
 "title": "DXY Faces Resistance",

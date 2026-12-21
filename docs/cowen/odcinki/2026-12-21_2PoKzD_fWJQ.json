@@ -1,0 +1,412 @@
+{
+ "streszczenie": "Benjamin Cowen analizuje proces kapitulacji Bitcoina, który przy cenie około 45 500 USD znajduje się w zaawansowanej fazie bessy po 67-procentowym spadku od szczytu cyklu. Głównym warunkiem technicznym kapitulacji jest pojawienie się potężnego wolumenu obrotu na świecach tygodniowych, co właśnie nastąpiło, powtarzając schematy z lat 2018 i 2022, gdzie ostateczne dno formowało się 2–3 tygodnie po pierwszej wielkiej fali wyprzedaży. Wskaźnik ryzyka on-chain spadł poniżej kluczowego poziomu 0,10 (obecnie 0,085), a kurs zszedł poniżej ceny realizowanej, co historycznie oznaczało wielotygodniowy okres akumulacji i braku dynamiki. Kluczowym czynnikiem ryzyka dla pogłębienia spadków w rejon 30 000–40 000 USD pozostaje zachowanie indeksu S&P 500, którego formacja świec 2-tygodniowych idealnie odwzorowuje załamanie z IV kwartału 2018 roku i grozi testem 200-tygodniowej średniej kroczącej. Jeśli indeks akcji skoryguje się do 200W SMA, pociągnie Bitcoina niżej, a dodatkową presję wywierają wyceniane przez rynek podwyżki stóp Fed na początku 2027 roku. Cowen nie spodziewa się powrotu trwałej siły przed wiosną, kiedy to wyjaśni się ścieżka stóp procentowych, a sezonowość lat przedhalvingowych wskazuje na lokalny szczyt dopiero w okolicach czerwca lub lipca.",
+ "teza_glowna": "Bitcoin wszedł w fazę kapitulacji po wybiciu wolumenowym i spadku poniżej ceny realizowanej, a ewentualne pogłębienie dołka w rejon 30k–40k USD zależy od powtórzenia przez S&P 500 testu 200-tygodniowej średniej kroczącej z 2018 roku.",
+ "nastawienie": "neutralny",
+ "horyzont": "tygodnie do wiosny (1-4 miesiące)",
+ "os_czasu": [
+  {
+   "czas": "00:00",
+   "co_mowi": "Powitanie, wprowadzenie do tematu procesu kapitulacji na Bitcoinie oraz zapowiedź promocji świątecznej na platformie Into The Cryptoverse.",
+   "co_widac": "Benjamin Cowen w lewym górnym rogu na tle biblioteczki; wykres tygodniowy BTCUSD na TradingView z naniesioną białą linią 200W SMA, kurs BTC wynosi 45 532,50 USD.",
+   "wniosek": "Rozpoczęcie analizy struktury obecnej kapitulacji Bitcoina."
+  },
+  {
+   "czas": "00:53",
+   "co_mowi": "Tłumaczy, że pierwszym elementem procesu kapitulacji jest pojawienie się bardzo wysokiego wolumenu, który historycznie poprzedza poszukiwanie dna.",
+   "co_widac": "Wyszukiwanie wskaźnika wolumenu w oknie wyszukiwarki wskaźników TradingView.",
+   "wniosek": "Wysoki wolumen jest warunkiem koniecznym do rozpoczęcia poszukiwania makro dołka."
+  },
+  {
+   "czas": "01:15",
+   "co_mowi": "Wskazuje, że przez cały rok wolumen na świecach tygodniowych był niski. Porównuje to do 2022 roku, gdzie wystąpiły dwa skoki wolumenu latem i jeszcze większy pod koniec roku.",
+   "co_widac": "Wykres BTCUSD z włączonym słupkowym wskaźnikiem wolumenu na dole, autor wskazuje żółtymi strzałkami skoki wolumenu z maja, czerwca i listopada 2022 roku.",
+   "wniosek": "Brak wolumenu w trakcie spadków wykluczał wcześniejsze formowanie trwałego dna."
+  },
+  {
+   "czas": "02:30",
+   "co_mowi": "Podkreśla, że w 2018 roku również panował niski wolumen aż do ostatecznej świecy kapitulacyjnej; zauważa, że obecna świeca tygodniowa ma gigantyczny wolumen, znacznie wyższy niż w 2018 roku.",
+   "co_widac": "Zaznaczenie żółtymi strzałkami słupków wolumenu kapitulacji z listopada 2018 r. oraz potężnego słupka wolumenu z obecnego tygodnia pod koniec 2026 r.",
+   "wniosek": "Obecna świeca wyprzedażowa spełnia kryterium wolumenowe kapitulacji rynkowej."
+  },
+  {
+   "czas": "03:15",
+   "co_mowi": "Wyjaśnia, że w 2018 r. sama świeca z potężnym wolumenem nie była jeszcze absolutnym dołkiem – właściwe dno uformowało się około 3 tygodnie później. W marcu 2020 rano dno wypadło od razu, a w 2022 r. dwa tygodnie później.",
+   "co_widac": "Przybliżenie na wykresie okresu listopada/grudnia 2018 roku, zaznaczenie żółtą strzałką świecy o najwyższym wolumenie oraz dołka 3 tygodnie później przy 3100 USD.",
+   "wniosek": "Po wystąpieniu świecy o rekordowym wolumenie rynek zazwyczaj potrzebuje 2–3 tygodni na ustanowienie ostatecznego minimum."
+  },
+  {
+   "czas": "03:55",
+   "co_mowi": "Przypomina swoją prognozę obsunięcia o 66–74% w tej bessie. Zauważa, że spadek osiągnął już 67%, co oznacza znalezienie się wewnątrz modelowego przedziału.",
+   "co_widac": "Autor pisze odręcznie żółtym kolorem '66-74%' na wykresie oraz rozciąga narzędzie Price Range od szczytu do obecnego dołka, pokazujące -67.14%.",
+   "wniosek": "Zasięg przeceny zrealizował minimalne założenia pełnej bessy Bitcoina."
+  },
+  {
+   "czas": "04:36",
+   "co_mowi": "Prezentuje wykres Cyclic Peak ROI na platformie IntoTheCryptoverse, pokazujący, że BTC w obecnym cyklu radzi sobie lepiej od szczytu niż w poprzednich cyklach i minął już typowy czas trwania bessy.",
+   "co_widac": "Wykres na platformie ITC: 'Cyclic Peak ROI', linie zwrotu z inwestycji liczone od szczytów dla cykli 1, 2, 3 i 4. Oś X to dni od szczytu, obecna linia biała powyżej poprzednich minimów.",
+   "wniosek": "Czas trwania spadków zrównał się z historycznymi oknami wyznaczania dołków cyklu."
+  },
+  {
+   "czas": "05:23",
+   "co_mowi": "Omawia zagregowany wskaźnik On-Chain Risk Metric, który spadł poniżej 0,10 do wartości 0,085. Porównuje to do dołków z 2018 (0,012), 2022 (0,06) i 2015 (0,02).",
+   "co_widac": "Wykres 'Historical Risk' (On-Chain Metrics Risk) na ITC, niebieska linia ceny i czerwona linia ryzyka on-chain w skali 0-1. Wartość obecna: 0,085.",
+   "wniosek": "Wskaźniki fundamentalne on-chain weszły w strefę skrajnego niedowartościowania, potwierdzając fazę kapitulacji."
+  },
+  {
+   "czas": "06:30",
+   "co_mowi": "Wskazuje, że inwestorzy, którzy trzymali monety przez całą bessę, skapitulowali na obecnej świecy tygodniowej. Przypomina swój film 'Blueprint for a crash' nagrany przy cenie 60k USD.",
+   "co_widac": "Wykres tygodniowy BTCUSD z żółtą strzałką na ostatniej czerwonej świecy spadkowej przecinającej białą linię 200W SMA w dół, narysowane poziomy wsparcia.",
+   "wniosek": "Następuje wymuszone zamykanie pozycji przez długoterminowych uczestników rynku."
+  },
+  {
+   "czas": "07:12",
+   "co_mowi": "Analizuje zachowanie indeksu S&P 500 jako kluczowy czynnik determinujący dalszy ruch Bitcoina. Wskazuje na uderzającą analogię formacji świecowej z 2018 roku.",
+   "co_widac": "Wykres S&P 500 (SPX) w interwale 2-tygodniowym (2W). Oznaczenie żółtą obwódką sekwencji z IV kwartału 2018: 3 świece czerwone, 2 zielone z długimi knotami, a potem 2 czerwone.",
+   "wniosek": "S&P 500 wykazuje fraktalne podobieństwo do załamania z końcówki 2018 roku."
+  },
+  {
+   "czas": "07:50",
+   "co_mowi": "Zestawia strukturę świec 2-tygodniowych SPX z 2018 i 2026 roku: obecnie mamy 3 czerwone świece, potem 2 zielone z długimi knotami, a przed nami potencjalne 2 kolejne spadkowe świece na przełomie grudnia i stycznia.",
+   "co_widac": "Wykres SPX 2W, zbliżenie na świece z listopada-grudnia 2026 r., wskazanie dat świec: 21 grudnia, 4 stycznia, 19 stycznia.",
+   "wniosek": "Słabość na giełdzie tradycyjnej może utrzymać się przez pierwsze tygodnie nowego roku."
+  },
+  {
+   "czas": "08:30",
+   "co_mowi": "Tłumaczy, że jeśli S&P 500 powtórzy spadek do 200-tygodniowej średniej kroczącej, jak miało to miejsce w grudniu 2018 i październiku 2022 roku, pociągnie Bitcoina w dół do poziomu 30k–40k USD.",
+   "co_widac": "Wykres tygodniowy S&P 500 z białą linią 200W SMA. Żółte strzałki wskazują testy 200W SMA w grudniu 2018 r. oraz w październiku 2022 r. Żółta strzałka prognozująca spadek SPX do 200W SMA obecnie.",
+   "wniosek": "Spadek SPX do 200W SMA to główny scenariusz niedźwiedzi, który zepchnąłby BTC do przedziału 30 000–40 000 USD."
+  },
+  {
+   "czas": "10:20",
+   "co_mowi": "Omawia cenę realizowaną Bitcoina. Zauważa, że kurs właśnie spadł poniżej Realized Price. Poza krachem pandemicznym w 2020 r., zejście poniżej ceny realizowanej oznaczało spędzenie tam kilku miesięcy (aż do kwietnia następnego roku).",
+   "co_widac": "Wykres platformy ITC: 'Realized Price' dla Bitcoina. Cena BTC (niebieska) przecina od góry zieloną linię Realized Price. Zaznaczony obszar spędzenia czasu pod linią w 2018/2019 r.",
+   "wniosek": "Pobyt poniżej ceny realizowanej zazwyczaj wiąże się z nudną, wielomiesięczną konsolidacją dna."
+  },
+  {
+   "czas": "10:50",
+   "co_mowi": "Prezentuje oczekiwania dotyczące stóp procentowych z kontraktów terminowych Fed Funds na styczeń i marzec 2027 r., gdzie wyceniane są podwyżki.",
+   "co_widac": "Tabela CME FedWatch Tool: prawdopodobieństwa stóp procentowych na posiedzenia w 2027 roku (1/20/2027, 3/17/2027, 4/28/2027).",
+   "wniosek": "Jastrzębia presja stóp Fed potrwa do wiosny, opóźniając jakiekolwiek trwałe odbicie na krypto."
+  },
+  {
+   "czas": "12:00",
+   "co_mowi": "Przedstawia wykres 'Year to Date ROI' dla lat przedhalvingowych (2011, 2015, 2019, 2023). Podkreśla, że początek roku w latach przedhalvingowych bywa słaby, a lokalny szczyt następuje zwykle w okolicach czerwca lub lipca.",
+   "co_widac": "Wykres na ITC: 'Year to Date ROI' z nałożonymi krzywymi dla lat 2011, 2015, 2019 i 2023. Kursor najeżdża na miesiące czerwiec-lipiec, gdzie krzywe osiągają szczyty.",
+   "wniosek": "Wzorzec sezonowy wskazuje na uśpienie rynku w I kwartale i uformowanie lokalnego szczytu odbicia w lecie."
+  },
+  {
+   "czas": "13:30",
+   "co_mowi": "Podsumowuje sytuację: rynek jest w fazie kapitulacji, nie należy spodziewać się gwałtownej siły przed wiosną, a usunięcie ryzyka podwyżek stóp może zamienić opory makro w silne wsparcie w II kwartale.",
+   "co_widac": "Wykres BTCUSD z zaznaczonym żółtą strzałką odbiciem z kwietnia 2019 r., powrót kamery na twarz Benjamina Cowena i planszę końcową.",
+   "wniosek": "Konkluzja: cierpliwe oczekiwanie na wygaszenie słabości w I kwartale i sygnały pivotu makroekonomicznego."
+  }
+ ],
+ "wykresy": [
+  {
+   "nazwa": "BTCUSD Weekly Capitulation and Volume",
+   "zrodlo": "TradingView",
+   "symbol": "BTCUSD",
+   "interwal": "1W",
+   "wskazniki": [
+    "Volume",
+    "200W SMA"
+   ],
+   "co_pokazuje": "Spadek ceny BTC do poziomu 45 500 USD z gigantyczną świecą wolumenową oraz testem/przebiciem 200W SMA",
+   "czas": "01:15"
+  },
+  {
+   "nazwa": "Cyclic Peak ROI",
+   "zrodlo": "ITC app",
+   "symbol": "BTC",
+   "interwal": "1D",
+   "wskazniki": [
+    "Peak-to-Peak ROI",
+    "Cycle normalization"
+   ],
+   "co_pokazuje": "Ścieżki zwrotu z inwestycji mierzone od szczytu cyklu w dniach dla wszystkich 4 cykli Bitcoina",
+   "czas": "04:36"
+  },
+  {
+   "nazwa": "Historical On-Chain Metrics Risk",
+   "zrodlo": "ITC app",
+   "symbol": "BTC",
+   "interwal": "1D",
+   "wskazniki": [
+    "On-Chain Risk Metric (0-1)",
+    "Cena BTC"
+   ],
+   "co_pokazuje": "Zagregowany wskaźnik ryzyka on-chain schodzący poniżej poziomu 0,10 (do 0,085) w strefę absolutnego dna",
+   "czas": "05:26"
+  },
+  {
+   "nazwa": "S&P 500 Two-Week Candle Analogy",
+   "zrodlo": "TradingView",
+   "symbol": "SPX",
+   "interwal": "2W",
+   "wskazniki": [
+    "Świece 2-tygodniowe",
+    "200W SMA"
+   ],
+   "co_pokazuje": "Sekwencja 3 świec czerwonych, 2 zielonych z knotami i kolejnych spadków w 2018 r. vs analogiczny układ w 2026 r.",
+   "czas": "07:35"
+  },
+  {
+   "nazwa": "Bitcoin Realized Price",
+   "zrodlo": "ITC app",
+   "symbol": "BTC",
+   "interwal": "1D",
+   "wskazniki": [
+    "Realized Price",
+    "Cena rynkowa"
+   ],
+   "co_pokazuje": "Zejście ceny rynkowej poniżej ceny realizowanej i czas trwania akumulacji pod tą linią w poprzednich cyklach",
+   "czas": "10:30"
+  },
+  {
+   "nazwa": "CME FedWatch Conditional Probabilities",
+   "zrodlo": "inne",
+   "symbol": "Fed Funds Futures",
+   "interwal": "brak",
+   "wskazniki": [
+    "Prawdopodobieństwa stóp Fed"
+   ],
+   "co_pokazuje": "Wycena prawdopodobieństwa podwyżek stóp procentowych przez Fed na posiedzeniach w styczniu, marcu i kwietniu 2027 r.",
+   "czas": "10:50"
+  },
+  {
+   "nazwa": "Year To Date ROI Pre-Halving Years",
+   "zrodlo": "ITC app",
+   "symbol": "BTC",
+   "interwal": "1D",
+   "wskazniki": [
+    "YTD ROI",
+    "Lata przedhalvingowe: 2011, 2015, 2019, 2023"
+   ],
+   "co_pokazuje": "Sezonowość stóp zwrotu w latach przedhalvingowych, wyznaczająca lokalne szczyty w okolicach czerwca/lipca",
+   "czas": "12:05"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "On-Chain Risk Metric",
+   "definicja": "Zagregowany wskaźnik ryzyka on-chain platformy ITC znormalizowany w skali od 0 do 1",
+   "odczyt_teraz": "0,085",
+   "interpretacja": "Wartość poniżej 0,10 oznacza strefę głębokiej kapitulacji i skrajnego niedowartościowania, w której historycznie formowały się dołki bessy",
+   "nowy": false
+  },
+  {
+   "nazwa": "Realized Price",
+   "definicja": "Średnia cena zakupu wszystkich monet w sieci w oparciu o ostatni ruch UTXO",
+   "odczyt_teraz": "Powyżej ceny rynkowej (BTC spadł poniżej Realized Price)",
+   "interpretacja": "Zejście poniżej ceny realizowanej oznacza stan ogólnej straty na rynku i zazwyczaj rozpoczyna kilkumiesięczną fazę akumulacji",
+   "nowy": false
+  },
+  {
+   "nazwa": "200W SMA na S&P 500",
+   "definicja": "200-tygodniowa prosta średnia krocząca dla indeksu S&P 500",
+   "odczyt_teraz": "Poniżej obecnego kursu SPX",
+   "interpretacja": "Ostateczne wsparcie w trakcie głębokich korekt na rynkach tradycyjnych; jej retest w 2018 i 2022 roku zbiegał się w czasie z ostatecznym dnem na BTC",
+   "nowy": false
+  }
+ ],
+ "poziomy_cenowe": [
+  {
+   "aktywo": "BTC",
+   "poziom": "45500",
+   "rola": "aktualny kurs w trakcie kapitulacji"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "30000 - 40000",
+   "rola": "potencjalny ostateczny cel dołka, jeśli S&P 500 spadnie do 200W SMA"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "60000",
+   "rola": "dawny poziom załamania struktury z analizy 'Blueprint for a crash'"
+  }
+ ],
+ "daty_i_analogie": [
+  "Bessa 2018: dno uformowane 3 tygodnie po pierwszej dużej świecy wolumenowej kapitulacji",
+  "Bessa 2022: dno uformowane 2 tygodnie po potężnym wolumenie w listopadzie",
+  "Marzec 2020: natychmiastowe dno na świecy o rekordowym wolumenie",
+  "IV kwartał 2018 vs IV kwartał 2026 na S&P 500: analogiczny układ świec 2-tygodniowych zapowiadający spadek do 200W SMA",
+  "Kwiecień 2019 vs Kwiecień 2027: potencjalny moment wyjścia ponad cenę realizowaną po wygaszeniu presji stóp procentowych",
+  "Sezonowość lat przedhalvingowych (2011, 2015, 2019, 2023): słaby I kwartał, lokalny szczyt w czerwcu/lipcu, korekta w sierpniu/wrześniu"
+ ],
+ "makro": [
+  "S&P 500 w układzie 2-tygodniowym sugeruje ryzyko dalszego spadku o kolejne 2 świece w kierunku 200-tygodniowej średniej kroczącej",
+  "Wycena stóp Fed według CME FedWatch wskazuje na ryzyko dwóch podwyżek stóp na początku 2027 roku (styczeń i marzec)",
+  "Presja zacieśniania polityki pieniężnej opóźnia odbicie ryzykownych aktywów co najmniej do kwietnia, kiedy sytuacja ze stopami się wyklaruje",
+  "Korelacja BTC z rynkiem akcji w fazie paniki wymusza obserwację indeksu SPX jako głównego wskaźnika wyprzedzającego dla krypto"
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "S&P 500 spadnie do swojej 200-tygodniowej średniej kroczącej w ciągu najbliższych 2–4 tygodni",
+   "to": "Bitcoin pogłębi spadki i ustanowi makro dołek w przedziale 30 000 – 40 000 USD",
+   "prawdopodobienstwo": "umiarkowane",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "sp500",
+     "op": "<",
+     "prog": 5000
+    },
+    {
+     "m": "btc_cena",
+     "op": "<",
+     "prog": 40000
+    }
+   ]
+  },
+  {
+   "jesli": "S&P 500 obroni obecne poziomy i nie zrealizuje fraktala z 2018 roku",
+   "to": "Obecne poziomy wokół 45 500 USD (lub lekko niższe) okażą się ostatecznym dnem, po czym nastąpi wielotygodniowa konsolidacja",
+   "prawdopodobienstwo": "umiarkowane",
+   "kierunek": "neutralny",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": ">",
+     "prog": 42000
+    }
+   ]
+  },
+  {
+   "jesli": "Rynek wejdzie w kwiecień, a podwyżki stóp Fed zostaną zrealizowane lub wycofane z wyceny",
+   "to": "Przeciwności makroekonomiczne zamienią się w impuls wzrostowy, a BTC powróci trwale ponad Realized Price kierując się ku lokalnemu szczytowi w lecie",
+   "prawdopodobienstwo": "wysokie",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": ">",
+     "prog": 50000
+    },
+    {
+     "m": "stopa_fed",
+     "op": "<",
+     "prog": 4.5
+    }
+   ]
+  }
+ ],
+ "cytaty": [
+  {
+   "czas": "00:57",
+   "tekst": "A lot of volume has historically been one of the signs that needs to occur before you even start looking for a low."
+  },
+  {
+   "czas": "03:17",
+   "tekst": "When Bitcoin had that large capitulation on high volume, it wasn't even the low... Bitcoin actually bottomed about 3 weeks later."
+  },
+  {
+   "czas": "04:14",
+   "tekst": "So we've already dropped to within the range that I thought we were going to drop. That doesn't mean it can't drop more, but because we're in that range, I have to start being a little bit more considerate of the bottoming process."
+  },
+  {
+   "czas": "08:48",
+   "tekst": "If Bitcoin does go lower into the 30 to 40K range, it will likely be accompanied by a drop in the stock market to near the 200-week moving average."
+  },
+  {
+   "czas": "13:13",
+   "tekst": "I'm not expecting a lot of strength by Bitcoin until probably the springtime."
+  }
+ ],
+ "co_nowego": [
+  "Analiza formacji świec 2-tygodniowych (2W) na S&P 500 w relacji do 200W SMA jako bezpośredniego wyzwalacza pogłębienia kapitulacji BTC do 30k–40k USD",
+  "Konkretne zestawienie wycen kontraktów Fed Funds na I kwartał kolejnego roku z analogicznym pivotem stóp z kwietnia 2019 r."
+ ],
+ "kluczowe_punkty": [
+  "Wystąpienie potężnego wolumenu na świecach tygodniowych BTC jest pierwszym i niezbędnym sygnałem wejścia w fazę kapitulacji.",
+  "W poprzednich cyklach (2018, 2022) ostateczne dno rynkowe pojawiało się 2 do 3 tygodni po pierwszej wielkiej świecy wolumenowej.",
+  "Spadek ceny Bitcoina o 67% od szczytu mieści się w modelowym przedziale bessy zakładanym przez autora (66–74%).",
+  "Wskaźnik On-Chain Risk Metric spadł do 0,085 (poniżej progu 0,10), potwierdzając wejście rynku w strefę skrajnego niedowartościowania.",
+  "Zejście kursu poniżej ceny realizowanej (Realized Price) zazwyczaj oznacza kilkumiesięczną, uśpioną konsolidację bez dynamicznych wzrostów.",
+  "S&P 500 odwzorowuje strukturę świec 2-tygodniowych z IV kwartału 2018 r.; ewentualny test 200W SMA na akcjach ściągnie BTC do poziomu 30k–40k USD.",
+  "Oczekiwania na podwyżki stóp Fed w I kwartale tworzą presję makro, która opóźni silniejsze odbicie rynku kryptowalut do wiosny.",
+  "Zgodnie z cyklem lat przedhalvingowych, lokalnego szczytu odbicia należy oczekiwać dopiero w okolicach czerwca lub lipca."
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Kompas",
+   "co_wyjasnia": "Cowen definiuje regułę 2-3 tygodni opóźnienia dna względem świecy o najwyższym wolumenie kapitulacyjnym oraz rolę 200W SMA na S&P 500 jako wyzwalacza ostatecznego dołka BTC.",
+   "sugestia": "Dodanie parametru 'Licznik dni od świecy kapitulacyjnej wolumenu (okno 14-21 dni do dna)' oraz warunku 'Retest 200W SMA przez S&P 500' do listy kryteriów makro dołka.",
+   "gdzie": "Analiza → Kompas → Dno i szczyt: Obserwacja dna i szczytu",
+   "laczy_z": "Obserwacja dna i szczytu",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Obserwacja dna i szczytu"
+  },
+  {
+   "sekcja": "Makro",
+   "co_wyjasnia": "Wpływ załamania indeksu S&P 500 do 200-tygodniowej średniej kroczącej na wymuszenie kapitulacji na Bitcoinie.",
+   "sugestia": "Dodanie wskaźnika odległości S&P 500 od 200-tygodniowej średniej kroczącej (SPX vs 200W SMA) jako sygnału ostrzegawczego przed kapitulacją BTC w przedział 30k-40k.",
+   "gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Kolejność dołków",
+   "laczy_z": "Kolejność dołków",
+   "forma": "nowa seria na istniejącym wykresie",
+   "status": "rozszerza",
+   "istnieje": "Kolejność dołków"
+  },
+  {
+   "sekcja": "Cykle",
+   "co_wyjasnia": "Charakterystyka zachowania Bitcoina w latach przedhalvingowych (YTD ROI): uśpienie na początku roku, wyznaczenie szczytu w czerwcu/lipcu i spadek na przełomie sierpnia/września.",
+   "sugestia": "Wprowadzenie widoku krzywych YTD dla lat przedhalvingowych (2011, 2015, 2019, 2023) z zaznaczeniem typowego okna lokalnego szczytu (czerwiec-lipiec).",
+   "gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC: Kontekst sezonowy",
+   "laczy_z": "Kontekst sezonowy",
+   "forma": "przełącznik/opcja w karcie",
+   "status": "rozszerza",
+   "istnieje": "Kontekst sezonowy"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Dodanie dedykowanego wskaźnika 'Dystans S&P 500 do 200W SMA' z progami kapitulacji rynkowej, który bezpośrednio ostrzega przed ryzykiem zjazdu BTC do dolnego przedziału bessy.",
+   "dane_darmowe": "Stooq / Yahoo Finance dla indeksu ^SPX / SPY",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Siła względem złota i akcji",
+   "laczy_z": "Siła względem złota i akcji",
+   "forma": "nowa seria na istniejącym wykresie",
+   "status": "rozszerza",
+   "istnieje": "Siła względem złota i akcji"
+  },
+  {
+   "pomysl": "Wprowadzenie alertu i licznika 'Okno Dna po Kapitulacji Wolumenowej': automatyczne odliczanie 14–21 dni od momentu odnotowania tygodniowego wolumenu przekraczającego 3-krotność średniej 20-tygodniowej.",
+   "dane_darmowe": "Dane giełdowe wolumenu spot z darmowych API (np. Binance, Kraken)",
+   "priorytet": "sredni",
+   "gdzie": "Analiza → Kompas → Dno i szczyt: Obserwacja dna i szczytu",
+   "laczy_z": "Obserwacja dna i szczytu",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Obserwacja dna i szczytu"
+  }
+ ],
+ "potrzebne_dane": [
+  {
+   "dane": "Tygodniowy zagregowany wolumen obrotu BTC ze wszystkich głównych giełd spot",
+   "po_co": "Precyzyjne identyfikowanie anomalii wolumenowych sygnalizujących kapitulację",
+   "zrodlo_darmowe": "CoinGecko API / CryptoCompare",
+   "gdzie": "Analiza → Chart Lab"
+  },
+  {
+   "dane": "Wycena implikowanych stóp procentowych z Fed Funds Futures na najbliższe 6 miesięcy",
+   "po_co": "Śledzenie momentu usunięcia wyceny podwyżek stóp jako katalizatora zakończenia kapitulacji",
+   "zrodlo_darmowe": "CME Group API lub FRED",
+   "gdzie": "Analiza → Makro → Płynność → Stopy i stres: Stopy i spready"
+  }
+ ],
+ "transkrypcja": "[00:00] Hey everyone, and thanks for jumping back into the cryptoverse. Today, we're going to talk about Bitcoin and the capitulation process. If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and we just did launch a holiday sale on IntoTheCryptoverse Premium at intothecryptoverse.com, at least for the longer-term subscriptions. So, make sure you guys check that out. Link is in the description below.\n\n[00:30] Let's go ahead and jump in. Bitcoin is currently trading at around $45,000, and I want to talk about the capitulation process that we're currently in that we're currently in right now, and you know, what might we expect over over some of the coming weeks. So, one of the things as I've mentioned is that the first thing in a sort of in a capitulation process that you look for is you look for a lot of volume, right? A lot of volume has historically been one of the signs\n\n[01:03] that needs to occur before you even start looking for a low. Okay? So when you actually show volume, and you wonder like why I was so bearish this year, if you actually look at the volume in the candle sorry, in the weekly candles by Bitcoin this year, they were relatively low, and you can see that in 2022 we had two pretty large spikes in volume in the summer, and then another one that was even larger at the end of the year.\n\n[01:34] And it didn't really make sense to even start considering a low for Bitcoin until you had your initial volume spikes. Right? Before that, there wasn't even a reason to argue the other way. And you can see that the first volume spike occurred when Bitcoin only had dropped to 25,000. We know it actually dropped $10,000 below that level eventually. But it didn't even make sense to even start calling for a low\n\n[02:02] or even thinking about it until we were got that first major increase in volume. So what happens is that Bitcoin's volume is relatively low for the bear market, and then once you kind of hit these walls in volume, that's when you start sort of looking for, okay, where are we in in the sort of this in this bear market? Now you can see the same thing happen over here. We've finally had a large we had a large we had a weekly candle with a lot of volume. We talked about, you know, seeing high volume on these on these capitulations.\n\n[02:36] And in 2018, you can see that there was relatively low volume until that final capitulation and then and by the way, the capitulation here is obviously more volume actually than we had here in 2018. Of course, price of Bitcoin is higher uh than it was back then, about 10x higher. But it just goes to show you like how these bear markets play out. Until you get a lot of volume,\n\n[03:01] it doesn't even make that much sense to be that considerate of a low even being in. And what's interesting is that in 2018, when Bitcoin had that large capitulation on high volume, it wasn't even the low, right? I mean it wasn't. Bitcoin actually bottomed about 3 weeks later. Not that much lower, right? But a little bit lower than it had already gone.\n\n[03:27] With the pandemic, on the first high-volume candle following the apathetic top, that was the bottom, right? That was the bottom. And then if you look at 2022, the this high-volume candle over here, the bottom was 2 weeks later. So, when we talk about the capitulation process and people always want to know like is the bottom in or is it not in,\n\n[03:52] reality is no one knows. Right, like I don't know. What I have communicated to you guys this year was that I thought that Bitcoin would drop between 66 to 74% in this bear market, right? That's what I thought. And it's now dropped 67%. So we've already dropped to within the range that I thought we were going to drop. That doesn't mean it can't drop more,\n\n[04:24] but because we're in that range, I have to start being a little bit more considerate of the bottoming process and and kind of like thinking, okay, where are we within this capitulation process? If you if you look at Bitcoin, you know, as measured from peak to peak, we're actually outperforming prior cycles and we've also sort of gone past where prior cycles have bottomed historically. Now, if you compare the bear market from 20 uh 13, the end of 2013 to the beginning of 2015, obviously, that was also a longer bear market as well.\n\n[04:57] And if you include the wick that Bitcoin had in August of 2015, you could argue that bear market lasted even longer, right? Because technically on some exchanges, we went below the 4-year cycle low later on in the pre-halving year. So that is certainly a consideration to make. But when I think about the capitulation process, I think, all right, the first thing we'd want to see is we would want to see the on-chain risk going below 0.1.\n\n[05:27] Okay, the on-chain risk is below 0.1. It's currently sitting at around 0.085. In 2018, the on-chain risk bottomed at around 0.012. In 2022, it bottomed a bit higher at around 0.06 or so. About about 0.06. Again, we're currently at around 0.08. In 2014, 2015, you can see it bottomed out at around 0.02 or so.\n\n[05:54] So to me, we're in the capitulation, right? Like we're in the capitulation now. We don't necessarily need another high-volume candle for Bitcoin to even go lower. Because in 2018, we went a little bit lower after the high-volume candle. And in 2022, we went a little bit lower after the high-volume candle. So I'm not even necessarily looking for another high-volume candle. Of course, mid-2022 would show us that you could have another one,\n\n[06:24] but I don't think it's necessarily needed at this point. I think that this weekly candle right here is where a lot of people that had kind of been holding on for the entire bear market finally capitulated. And and we even put out a video when Bitcoin was around 60k, and I don't know if you guys remember it, but it was called The Blueprint for a Crash. And now we're in it, right? Like now we're in the crash. Now, there's been a lot of discussions as to like what even could take Bitcoin lower from here,\n\n[06:56] whether it's AI or quantum risk, or whether it's whatever, freezing Satoshi's coins, uh rate hikes, it could be a lot of things. I think the main the main issue in the short term, it's just what does the stock market do from here, right? And I was looking at at these patterns, and by the way, when I find these patterns, it's not to say that they will play out. It's just to say, you know what, this is a pattern,\n\n[07:22] and with markets, I typically do enjoy pattern recognition and and trying to find these patterns. And when I was looking at 2018 at these two-week candles, I was noticing that or sorry, that the S&P had three two-week candles that were red, and then two green ones with long wicks, and then two more red ones. So it was three and then two and then two.\n\n[07:49] And then if you look at 2026, you can see it's very similar, right? Three and then two with long wicks. Now we're going into maybe the next two, the first one starting the week of December 21st, um, and then the next one being the week of January 4th, and then after that, you have the week of January 19th. I've often said that it's possible that the weakness in Bitcoin could even persist into the early part of the new year. It doesn't have to, but that is the way in which it could happen\n\n[08:16] is if the S&P were to continue to show weakness like it did near the end of 2018, right? Like, so if that happens, if the S&P shows weakness, and if it were to drop to say the 200-week moving average, then that that's the way in which this could play out because in uh in at the end of 2018, you can see the S&P went to the 200-week moving average. We also went to the 200-week moving average near the end of 2022.\n\n[08:43] And so, you know, it could come into play once again here at the end of 2026. So if Bitcoin does go lower into the 30 to 40k range, it will likely be accompanied by a drop in the stock market to near the 200-week moving average. And then that could likely be sort of the the the final part of the of the capitulation. If we don't get that drop by the S&P,\n\n[09:08] then you could argue Bitcoin has dropped enough going to 40k. Okay? So in my opinion, the 30 to 40k range was where the low would be. We've already gone to 40k approximately, which is why I've considerably softened my stance on on, you know, do we have to have another low? Do we need to be as deterministic about it as we were back in the summer and as we were back in Q1?\n\n[09:36] In the short term, right, in the short term, I think it's fair to say that we are in the capitulation process now. And if you look at some of the prior capitulations after major moves to the downside, you often don't see really Bitcoin do anything for about three to four weeks. Sometimes the low is in, like in June of 2022, at least for a while, right? Like the low held for about almost half a year.\n\n[10:03] And then other cases, the low wasn't in, but we still didn't really go anywhere for a while. And then if you look at 2018, you can see that we the low was not in, but we just barely went lower and then kind of bounced around for a bit. We Bitcoin just went below the realized price, right? So it just went below the realized price, and with the exception of the pandemic, when we had a major policy response,\n\n[10:33] Bitcoin, when it goes below the realized price, normally spends a considerable amount of time below it. Sometimes it'll pop back above briefly, but even if you look at 2018, like once we got below the realized price, we didn't get back above it until April of the following year. And so, and given the fact that we're potentially looking at some rate hikes uh going into January and March, it makes sense to think like, all right, well, Bitcoin could stay, you know, relatively subdued until the spring,\n\n[11:00] even if the low is in well before then, it could just not really make any major moves. You can see in 2018 it didn't really go anywhere for several months after dropping below the realized price. So I think that Bitcoin remains in this capitulation process. No one really knows exactly where the low is. If the S&P were to drop to the 200-week moving average, kind of like it did at the end of 2018, then I do think Bitcoin at that point would likely go into the 30-40k range.\n\n[11:28] Um and and that alone would be enough to draw to sort of drag a lot of the altcoins down with it. And and so keep an eye on on what the S&P is doing. Right? Keep an eye on what the S&P is doing because I think that is really the main risk here. It's not in the short term, it's not all this other stuff in the news. It's just does the stock market continue that drop over the next say 2 to 4 weeks, and if it does,\n\n[11:53] then it could drag Bitcoin down with it. Now, Bitcoin has had the the the main three pre-halving years that we've talked about, right, are 2015, 2019, and 2023. Technically, there is 2011 as well, um, but that was, you know, much further back, right? You can actually see that 2011 and 2019 look somewhat similar, in the sense that they both went up for the first half of the year and then kind of faded in the back half of the year.\n\n[12:18] But what you'll notice is that um What you'll notice is that if you look at 2015 and 2019, Bitcoin was still weak until really It didn't really get going in 2019 until, again, March, April. And then in 2015, it went up into March, but then sort of faded again into into May and June, and then went up again into July. What you'll notice, though, across a lot of the pre-halving years is that around June, July marks a top.\n\n[12:47] So, I would guess that that will be sort of a narrative for next year, that the summer time will mark a local top for Bitcoin, and then you'll likely see weakness going into the August to September time frame. So, those are my views on Bitcoin right now. I think it makes sense to be open-minded to the window of weakness for Bitcoin extending just for a few more weeks.\n\n[13:09] And then ideally after that, hopefully we can start to see a little bit of strength. But I'm not expecting a lot of strength by Bitcoin until probably the spring time. That doesn't mean we have to wait until then for the low to be in or anything like that, but I'm just not really expecting any major strength before then, because what happened again in 2019 is we had there were calls for two rate hikes, and then by April, it was clear we weren't getting those rate hikes, and then Bitcoin went up by April.\n\n[13:36] Now, going into 2027, it's the same thing, right? Like the the Fed's calling for two rate hikes. Markets are pricing in two rate hikes. We don't know if we're going to get them or not. By April, we're either going to have had the rate hikes already or we're not going to have had them. And then I think that'll be a headwind that can then become a tailwind for Bitcoin. So, I think Bitcoin is it's in this capitulation process.\n\n[13:56] I don't have a crystal ball to tell you exactly where the low is. I I did as good of a job as I think I could have done this year in in trying to help keep people, you know, kind of understanding what what was really going on in the market. And in the short term, I think the window of weakness will just persist for a little bit longer, and then in the next few weeks, we can start talking about what, you know, what does it look like as we get closer to the spring\n\n[14:19] um for Bitcoin. So, those are my views. If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up. And again, you can check out the holiday sale on IntoTheCryptoverse Premium at intothecryptoverse.com. And I would encourage you to to utilize that primarily for the longer subscriptions is it uh it because that's what we're having it for, right? For the longer-term subscriptions, for those that want to sign up for a longer period of time.\n\n[14:43] So link to that is in the description below uh or the pinned comment. Make sure you guys check it out. We'll run that through the holidays. Thank you guys for being here. I'll see you guys next time. Bye.",
+ "_model": "gemini-3.7-flash",
+ "_model_transkrypcji": "gemini-3.8-flash",
+ "_video": {
+  "id": "2PoKzD_fWJQ",
+  "title": "Bitcoin: The Capitulation Process",
+  "published": "2026-12-21",
+  "published_at": "2026-12-21T20:41:42+00:00",
+  "url": "https://www.youtube.com/watch?v=2PoKzD_fWJQ",
+  "short": false,
+  "ch": "Benjamin Cowen",
+  "chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+  "file": "odcinki/2026-12-21_2PoKzD_fWJQ.md"
+ }
+}
