@@ -1,13 +1,13 @@
 {
- "czas": "2026-12-20T19:25Z",
- "btc_usd": 46799,
- "btc_do_sma200w": 0.68,
- "sma200w_usd": 69067,
- "sma20w_usd": 70968,
- "spadek_od_szczytu_proc": -62.1,
- "zmiana_4tyg_proc": -22.5,
- "fear_greed": "13 (Extreme Fear)",
- "dominacja_btc_proc": 54.3,
- "stablecoiny_usdt_usdc_proc": 13.8,
- "dni_od_halvingu": 974
+ "czas": "2026-12-21T00:31Z",
+ "btc_usd": 46235,
+ "btc_do_sma200w": 0.67,
+ "sma200w_usd": 69065,
+ "sma20w_usd": 70940,
+ "spadek_od_szczytu_proc": -62.5,
+ "zmiana_4tyg_proc": -23.4,
+ "fear_greed": "14 (Extreme Fear)",
+ "dominacja_btc_proc": 54.2,
+ "stablecoiny_usdt_usdc_proc": 13.9,
+ "dni_od_halvingu": 975
 }

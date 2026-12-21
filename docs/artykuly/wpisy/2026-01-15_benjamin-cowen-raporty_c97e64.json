@@ -1,0 +1,153 @@
+{
+ "streszczenie": "Memo z 15 stycznia 2026 r. opisuje, że Bitcoin po szczycie w Q4 2025 wszedł w fazę późnokcyklowego trawienia, napędzaną apatią uczestników, ograniczoną płynnością i dystrybucją przez długoterminowych posiadaczy. Autor wskazuje, że obecny klimat jest „risk‑off”, co uzasadnia postawę ochrony kapitału i jedynie taktyczne pozycje. Podobieństwa do połowy 2019 r. – słaba szerokość rynku, niska aktywność społeczna i brak euforii – sugerują, że dalsze wzrosty będą krótkotrwałe, a strukturalny upside pozostaje ograniczony do momentu odnowienia płynności i uczestnictwa. Autor podkreśla, że model ryzyka on‑chain nie osiągnął poziomu euforii, co potwierdza fazę dystrybucji.",
+ "teza_glowna": "Bitcoin znajduje się w późnokcyklowym, ryzykownym środowisku apatii, co wymaga ochrony kapitału i ostrożnych, taktycznych pozycji.",
+ "nastawienie": "niedzwiedzi",
+ "horyzont": "miesiące",
+ "kluczowe_punkty": [
+  "Szczyt BTC w Q4 2025 był napędzany apatią, a nie euforią, co ogranicza szerokość rynku.",
+  "Warunki makro – ograniczona ekspansja płynności i zakończenie luzowania ilościowego w grudniu 2025 – przypominają sytuację z 2019 r.",
+  "Model ryzyka on‑chain nie osiągnął euforycznego poziomu, wskazując na dystrybucję przez długoterminowych holderów.",
+  "Indeks Social Risk Index wykazuje najniższe wartości w historii względem ceny, potwierdzając brak szerokiego zainteresowania.",
+  "Rynkowe wskaźniki (F&G 14 – skrajny strach) oraz niska dominacja BTC (54 %) potwierdzają klimat risk‑off.",
+  "Rallye będą raczej taktyczne niż początek nowego, trwałego trendu byczego."
+ ],
+ "liczby": [
+  {
+   "co": "Cena BTC (referencyjna)",
+   "wartosc": "97 153 USD (15 01 2026)"
+  },
+  {
+   "co": "Data szczytu BTC",
+   "wartosc": "Q4 2025"
+  },
+  {
+   "co": "Data zakończenia luzowania ilościowego (QT)",
+   "wartosc": "grudzień 2025"
+  },
+  {
+   "co": "F&G Index",
+   "wartosc": "14 (Extreme Fear, 2026‑12‑21)"
+  },
+  {
+   "co": "Dominacja BTC",
+   "wartosc": "54.2 % (2026‑12‑21)"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "Social Risk Index",
+   "definicja": "Kompozytowy wskaźnik oparty na konsumpcji treści, aktywności na giełdach i dyskursie społecznościowym",
+   "odczyt_teraz": "najniższy w historii względem ceny",
+   "interpretacja": "Wskazuje na apatię rynku i ograniczoną szerokość uczestnictwa",
+   "nowy": false
+  },
+  {
+   "nazwa": "On‑chain Composite Risk Model",
+   "definicja": "Agregat wskaźników wyceny, zachowań inwestorów i aktywności sieciowej (realized price, cost basis dispersion, HODL waves, supply turnover)",
+   "odczyt_teraz": "poziom poniżej euforii, w strefie dystrybucji",
+   "interpretacja": "Potwierdza fazę późnokcyklowego rozproszenia i brak silnego popytu marginalnego",
+   "nowy": false
+  },
+  {
+   "nazwa": "Advance‑Decline Index (crypto breadth)",
+   "definicja": "Stosunek liczby rosnących do spadających kryptowalut",
+   "odczyt_teraz": "niskie wartości, wskazujące słabą szerokość rynku",
+   "interpretacja": "Dodatkowy sygnał ryzyka, podobny do Social Risk Index",
+   "nowy": false
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "btc_ryzyko > 0.6",
+   "to": "Możliwość krótkotrwałych rallye, ale strukturalny trend pozostaje risk‑off",
+   "kierunek": "neutralny",
+   "mierniki": [
+    {
+     "m": "btc_ryzyko",
+     "op": "<",
+     "prog": "0.6"
+    }
+   ]
+  },
+  {
+   "jesli": "realna_10y < 0.5 i plynnosc_ryzyko < 0.3",
+   "to": "Poprawa makro‑płynności może umożliwić przejście do fazy byczej",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "realna_10y",
+     "op": "<",
+     "prog": "0.5"
+    },
+    {
+     "m": "plynnosc_ryzyko",
+     "op": "<",
+     "prog": "0.3"
+    }
+   ]
+  }
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "co_wyjasnia": "Dodanie Social Risk Index oraz jego historycznych poziomów w stosunku do ceny BTC",
+   "sugestia": "Rozbudowa karty o wykres Social Risk Index z możliwością nakładania na wykres ceny",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "On-chain Composite Risk Model",
+   "forma": "rozbudowa istniejącej karty"
+  },
+  {
+   "sekcja": "Ryzyko → Sentyment → Nastroje",
+   "co_wyjasnia": "Prezentacja aktualnego poziomu Social Risk Index i porównanie z historycznymi minimami",
+   "sugestia": "Nowy przełącznik „Social Risk” w sekcji Nastroje",
+   "gdzie": "Analiza → Ryzyko → Sentyment → Nastroje",
+   "laczy_z": "F&G Index",
+   "forma": "przełącznik/opcja w karcie"
+  },
+  {
+   "sekcja": "Kompas → Teraz → Szczegóły",
+   "co_wyjasnia": "Wskazanie, że rynek znajduje się w fazie post‑cycle digestion podobnej do 2019 r.",
+   "sugestia": "Dodanie krótkiego podsumowania „Post‑Cycle Digestion” z odnośnikiem do analogii 2019",
+   "gdzie": "Analiza → Kompas → Teraz → Szczegóły",
+   "laczy_z": "Obserwacja dna i szczytu",
+   "forma": "nowa seria na istniejącym wykresie"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Integracja darmowego wskaźnika Social Risk Index z danych LunarCRUSH (API darmowe do 500 zapytań/dzień)",
+   "dane_darmowe": "LunarCRUSH API",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Ryzyko → Sentyment → Nastroje",
+   "laczy_z": "F&G Index",
+   "forma": "rozbudowa istniejącej karty"
+  },
+  {
+   "pomysl": "Uzupełnienie On‑chain Composite Risk Model o darmowe dane z Glassnode (free tier) – realized price, cost basis dispersion, HODL waves",
+   "dane_darmowe": "Glassnode Free API",
+   "priorytet": "sredni",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "On-chain Composite Risk Model",
+   "forma": "nowa seria na istniejącym wykresie"
+  }
+ ],
+ "zgodnosc_z_aplikacja": "Tezy Cowena (ryzyko‑off, niska szerokość rynku, apatia) są spójne z aktualnym stanem CycleMetric (F&G 14, dominacja 54 %, cena 46 k poniżej 200‑tygodniowej średniej). Różnica polega jedynie na wycenie – autor używa ceny ~97 k, co odzwierciedla szczyt z Q4 2025, natomiast obecna cena jest niższa, co potwierdza jego prognozę dalszych spadków.",
+ "potrzebne_dane": [
+  {
+   "dane": "Aktualny poziom Social Risk Index",
+   "po_co": "Porównanie z historycznymi minimami i weryfikacja apatii rynku",
+   "zrodlo_darmowe": "LunarCRUSH API"
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-c97e640c2fe7",
+  "kind": "art",
+  "title": "Crypto Macro Risk Memo - Q1 2026",
+  "ch": "Benjamin Cowen: raporty",
+  "date": "2026-01-15",
+  "pub": "2026-01-15T12:00:00Z",
+  "url": "https://benjamincowen.com/reports/crypto-macro-risk-memo-q1-2026",
+  "file": "wpisy/2026-01-15_benjamin-cowen-raporty_c97e64.md"
+ }
+}

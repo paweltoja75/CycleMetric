@@ -17,10 +17,17 @@ Generowane automatycznie (automat artykułów, Groq).
 
 ## Cykle → Gdzie jesteśmy
 - Uzupełnij opis aktualnego etapu o wskaźnik "Late‑Cycle Fragility" wyliczany z danych inflacji i rynku pracy · gdzie: Analiza → Cykle → Gdzie jesteśmy · łączy z: Zegar cyklu · forma: przełącznik/opcja w karcie ([2026-05-18 · Benjamin Cowen: raporty](wpisy/2026-05-18_benjamin-cowen-raporty_6456ef.md))
+- Dodaj nową serię danych na istniejącym wykresie cyklu, pokazującą fazę cyklu ETH. · gdzie: Analiza → Cykle → Gdzie jesteśmy · łączy z: Zegar cyklu · forma: nowa seria na istniejącym wykresie ([2020-02-20 · Benjamin Cowen: raporty](wpisy/2020-02-20_benjamin-cowen-raporty_b1ed9b.md))
 
 ## Dane dla automatu
 - Podawaj automatowi: Dokładne kwoty netto napływów/odpływów do ETF‑ów Bitcoinowych w ostatnich tygodniach (po co: Ocena siły kapitałowej i potwierdzenie scenariuszy inflows/outflows) · źródło: CoinShares API lub CryptoQuant (darmowy tier) ([2026-12-16 · Ecoinometrics](wpisy/2026-12-16_ecoinometrics_4ac774.md))
 - Podawaj automatowi: dokładna wartość Liquidity Risk Score (liczbowo) (po co: ocena, czy warunek "Score < dolna połowa" jest spełniony) · źródło: FRED – dane o bilansie Fed, realne stopy i M2 (można wyliczyć) ([2026-02-15 · Benjamin Cowen: raporty](wpisy/2026-02-15_benjamin-cowen-raporty_fe5a12.md))
+- Podawaj automatowi: Aktualny poziom Social Risk Index (po co: Porównanie z historycznymi minimami i weryfikacja apatii rynku) · źródło: LunarCRUSH API ([2026-01-15 · Benjamin Cowen: raporty](wpisy/2026-01-15_benjamin-cowen-raporty_c97e64.md))
+- Podawaj automatowi: Ethereum price history, volatility, drawdown, relative performance vs BTC (po co: Pozwala ocenić ryzyko i dyspersję wyników ETH w kontekście BTC) · źródło: CoinGecko API, CryptoCompare API ([2020-02-20 · Benjamin Cowen: raporty](wpisy/2020-02-20_benjamin-cowen-raporty_b1ed9b.md))
+
+## Kompas → Teraz → Szczegóły
+- Dodanie krótkiego podsumowania „Post‑Cycle Digestion” z odnośnikiem do analogii 2019 · gdzie: Analiza → Kompas → Teraz → Szczegóły · łączy z: Obserwacja dna i szczytu · forma: nowa seria na istniejącym wykresie ([2026-01-15 · Benjamin Cowen: raporty](wpisy/2026-01-15_benjamin-cowen-raporty_c97e64.md))
+- Dodaj nową opcję w istniejącej karcie, umożliwiającą wyświetlanie poziomów do obserwacji dla Ethereum. · gdzie: Analiza → Kompas → Teraz → Szczegóły · łączy z: Poziomy do obserwacji · forma: przełącznik/opcja w karcie ([2020-02-20 · Benjamin Cowen: raporty](wpisy/2020-02-20_benjamin-cowen-raporty_b1ed9b.md))
 
 ## Makro
 - rozbuduj kartę "Stopy i stres" o wskaźnik "Global Debt Refinancing Pressure" oparty na danych IMF (darmowe) oraz wykres siły dolara (DXY) · gdzie: Analiza → Makro → Płynność → Stopy i stres · łączy z: Stopy i spready, Krzywa rentowności USA · forma: rozbudowa istniejącej karty ([2026-12-18 · Checkonchain](wpisy/2026-12-18_checkonchain_07fc5f.md))
@@ -49,6 +56,10 @@ Generowane automatycznie (automat artykułów, Groq).
 - [sredni] Wprowadzenie wskaźnika "Inflacja energii" (EIA) jako komponentu oceny późnokcyklowej inflacji · dane: U.S. Energy Information Administration (EIA) ([2026-05-18 · Benjamin Cowen: raporty](wpisy/2026-05-18_benjamin-cowen-raporty_6456ef.md))
 - [wysoki] Wprowadzenie wskaźnika "Liquidity Risk Score" opierającego się na darmowych danych Fed (balance sheet, policy rate) i M2 · dane: FRED (Federal Reserve Economic Data) – balance sheet, policy rate, M2 ([2026-02-15 · Benjamin Cowen: raporty](wpisy/2026-02-15_benjamin-cowen-raporty_fe5a12.md))
 - [sredni] Dodanie automatycznego importu DXY (Dollar Index) z FRED do sekcji Makro → Płynność · dane: FRED – DXY (US Dollar Index) ([2026-02-15 · Benjamin Cowen: raporty](wpisy/2026-02-15_benjamin-cowen-raporty_fe5a12.md))
+- [wysoki] Integracja darmowego wskaźnika Social Risk Index z danych LunarCRUSH (API darmowe do 500 zapytań/dzień) · dane: LunarCRUSH API ([2026-01-15 · Benjamin Cowen: raporty](wpisy/2026-01-15_benjamin-cowen-raporty_c97e64.md))
+- [sredni] Uzupełnienie On‑chain Composite Risk Model o darmowe dane z Glassnode (free tier) – realized price, cost basis dispersion, HODL waves · dane: Glassnode Free API ([2026-01-15 · Benjamin Cowen: raporty](wpisy/2026-01-15_benjamin-cowen-raporty_c97e64.md))
+- [wysoki] Dodanie wskaźnika zmienności Ethereum (np. 30‑dniowa SMA zmienności) oraz wskaźnika drawdownu w stosunku do BTC. · dane: CoinGecko API, CryptoCompare API ([2020-02-20 · Benjamin Cowen: raporty](wpisy/2020-02-20_benjamin-cowen-raporty_b1ed9b.md))
+- [średni] Wprowadzenie wskaźnika relatywnej wydajności ETH/BTC oraz poziomów do obserwacji w sekcji Kompas. · dane: CoinGecko API, CoinMarketCap API ([2020-02-20 · Benjamin Cowen: raporty](wpisy/2020-02-20_benjamin-cowen-raporty_b1ed9b.md))
 
 ## Ryzyko
 - dodaj serię "Capitulation Index" wyliczaną jako stosunek realized price do market price, z progami ostrzegawczymi · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z-Score i koszt nabycia holderów · forma: nowa seria na istniejącym wykresie ([2026-12-18 · Checkonchain](wpisy/2026-12-18_checkonchain_07fc5f.md))
@@ -58,7 +69,12 @@ Generowane automatycznie (automat artykułów, Groq).
 - Wprowadź wykres netto napływów do ETF‑ów BTC z możliwością filtrowania tygodniowego · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Przepływy ETF · forma: nowa seria na istniejącym wykresie ([2026-12-16 · Ecoinometrics](wpisy/2026-12-16_ecoinometrics_4ac774.md))
 - Dodaj serię realizowanej ceny Bitcoina oraz wskaźnik stabilizacji zamknięć · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Wskaźnik realizowanej ceny Bitcoina · forma: rozbudowa istniejącej karty ([2026-11-28 · Benjamin Cowen: raporty](wpisy/2026-11-28_benjamin-cowen-raporty_94c5c7.md))
 - Dodaj serię wskaźnika ITC Social Risk Metric oraz aktualizację Bitcoin Dominance · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Wskaźnik ryzyka w sekcji Ryzyko → Ryzyko · forma: rozbudowa istniejącej karty ([2026-03-15 · Benjamin Cowen: raporty](wpisy/2026-03-15_benjamin-cowen-raporty_49a148.md))
+- Rozbudowa karty o wykres Social Risk Index z możliwością nakładania na wykres ceny · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: On-chain Composite Risk Model · forma: rozbudowa istniejącej karty ([2026-01-15 · Benjamin Cowen: raporty](wpisy/2026-01-15_benjamin-cowen-raporty_c97e64.md))
+- Rozbudować istniejącą kartę o nową serię danych dla Ethereum, z możliwością przełączania pomiędzy BTC i ETH. · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Wskaźnik ryzyka on-chain · forma: rozbudowa istniejącej karty ([2020-02-20 · Benjamin Cowen: raporty](wpisy/2020-02-20_benjamin-cowen-raporty_b1ed9b.md))
 
 ## Ryzyko → Ryzyko
 - Dodaj wykres spreadów CCC i broad high-yield w czasie · gdzie: Analiza → Ryzyko → Ryzyko · łączy z: Wskaźnik spreadów wysokiego ryzyka · forma: rozbudowa istniejącej karty ([2026-11-28 · Benjamin Cowen: raporty](wpisy/2026-11-28_benjamin-cowen-raporty_94c5c7.md))
 - Wprowadź dodatkowy parametr "Late‑Cycle Risk" oparty na kombinacji CPI i initial claims · gdzie: Analiza → Ryzyko → Ryzyko · łączy z: Wskaźnik ryzyka · forma: rozbudowa istniejącej karty ([2026-05-18 · Benjamin Cowen: raporty](wpisy/2026-05-18_benjamin-cowen-raporty_6456ef.md))
+
+## Ryzyko → Sentyment → Nastroje
+- Nowy przełącznik „Social Risk” w sekcji Nastroje · gdzie: Analiza → Ryzyko → Sentyment → Nastroje · łączy z: F&G Index · forma: przełącznik/opcja w karcie ([2026-01-15 · Benjamin Cowen: raporty](wpisy/2026-01-15_benjamin-cowen-raporty_c97e64.md))

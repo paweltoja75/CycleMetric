@@ -1,0 +1,79 @@
+{
+ "streszczenie": "Artykuł \"Ethereum Letters\" opisuje, że Ethereum jest znacznie bardziej zmienne i mniej przewidywalne niż Bitcoin, co wymaga podejścia opartego na ryzyku i makroekonomii. Autor podkreśla, że nie można traktować ETH jako wyższej beta wersji BTC, lecz analizować go w kontekście względnej wydajności, zachowań spadków i wrażliwości na warunki rynkowe. Kluczowym elementem jest model niepewności, który prowadzi do probabilistycznych wniosków zamiast deterministycznych prognoz. Autor zauważa, że większa innowacyjność ETH prowadzi do większego rozproszenia wyników, zwłaszcza w okresach napięcia finansowego. Wnioskiem jest, że aktywa o większej opcjonalności technologicznej wykazują większą zależność od reżimu i wyższą dyspersję ryzyka.",
+ "teza_glowna": "Ethereum jest bardziej zmienne i mniej przewidywalne niż Bitcoin, co wymaga podejścia opartego na ryzyku i makroekonomii.",
+ "nastawienie": "neutralny",
+ "horyzont": "cykl",
+ "kluczowe_punkty": [
+  "1. Ethereum ma krótszą historię i wyższą zmienność niż Bitcoin, co utrudnia porównania.",
+  "2. Autor nie zakłada, że ETH zachowa się jak wyższa beta BTC, lecz analizuje go w kontekście względnej wydajności i spadków.",
+  "3. Model niepewności prowadzi do probabilistycznych wniosków, a nie deterministycznych prognoz.",
+  "4. Większa innowacyjność ETH powoduje większe rozproszenie wyników, szczególnie w okresach napięcia finansowego.",
+  "5. Kluczowe jest uwzględnienie ryzyka i makroekonomii przy analizie aktywów o zmiennym charakterze."
+ ],
+ "liczby": [],
+ "wskazniki": [],
+ "warunki_scenariusze": [],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "co_wyjasnia": "Dodanie danych o Ethereum, takich jak zmienność, drawdown i relatywna wydajność vs BTC, pozwoli użytkownikom analizować ryzyko ETH w kontekście BTC.",
+   "sugestia": "Rozbudować istniejącą kartę o nową serię danych dla Ethereum, z możliwością przełączania pomiędzy BTC i ETH.",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "Wskaźnik ryzyka on-chain",
+   "forma": "rozbudowa istniejącej karty"
+  },
+  {
+   "sekcja": "Kompas → Teraz → Szczegóły",
+   "co_wyjasnia": "Wprowadzenie sekcji porównującej ETH/BTC oraz poziomy do obserwacji dla ETH.",
+   "sugestia": "Dodaj nową opcję w istniejącej karcie, umożliwiającą wyświetlanie poziomów do obserwacji dla Ethereum.",
+   "gdzie": "Analiza → Kompas → Teraz → Szczegóły",
+   "laczy_z": "Poziomy do obserwacji",
+   "forma": "przełącznik/opcja w karcie"
+  },
+  {
+   "sekcja": "Cykle → Gdzie jesteśmy",
+   "co_wyjasnia": "Rozszerzenie o analizę cyklu Ethereum, w tym porównanie z cyklem BTC i identyfikację fazy cyklu ETH.",
+   "sugestia": "Dodaj nową serię danych na istniejącym wykresie cyklu, pokazującą fazę cyklu ETH.",
+   "gdzie": "Analiza → Cykle → Gdzie jesteśmy",
+   "laczy_z": "Zegar cyklu",
+   "forma": "nowa seria na istniejącym wykresie"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Dodanie wskaźnika zmienności Ethereum (np. 30‑dniowa SMA zmienności) oraz wskaźnika drawdownu w stosunku do BTC.",
+   "dane_darmowe": "CoinGecko API, CryptoCompare API",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "Wskaźnik ryzyka on-chain",
+   "forma": "rozbudowa istniejącej karty"
+  },
+  {
+   "pomysl": "Wprowadzenie wskaźnika relatywnej wydajności ETH/BTC oraz poziomów do obserwacji w sekcji Kompas.",
+   "dane_darmowe": "CoinGecko API, CoinMarketCap API",
+   "priorytet": "średni",
+   "gdzie": "Analiza → Kompas → Teraz → Szczegóły",
+   "laczy_z": "Poziomy do obserwacji",
+   "forma": "przełącznik/opcja w karcie"
+  }
+ ],
+ "zgodnosc_z_aplikacja": "Teza o wysokiej zmienności i rozproszeniu wyników ETH jest zgodna z obserwacją, że ryzyko BTC jest wysokie w długim spadku, ale brak danych o ETH ogranicza pełne porównanie.",
+ "potrzebne_dane": [
+  {
+   "dane": "Ethereum price history, volatility, drawdown, relative performance vs BTC",
+   "po_co": "Pozwala ocenić ryzyko i dyspersję wyników ETH w kontekście BTC",
+   "zrodlo_darmowe": "CoinGecko API, CryptoCompare API"
+  }
+ ],
+ "_model": "openai/gpt-oss-20b",
+ "_wpis": {
+  "id": "a-b1ed9b89ea1f",
+  "kind": "art",
+  "title": "Ethereum Letters (2020)",
+  "ch": "Benjamin Cowen: raporty",
+  "date": "2020-02-20",
+  "pub": "2020-02-20T12:00:00Z",
+  "url": "https://benjamincowen.com/reports/ethereum-letters-2020",
+  "file": "wpisy/2020-02-20_benjamin-cowen-raporty_b1ed9b.md"
+ }
+}
