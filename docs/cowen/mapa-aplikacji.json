@@ -489,7 +489,7 @@
   ],
   "ostatnio_dodane": [
     {
-      "wersja": "1.40.14",
+      "wersja": "1.40.15",
       "data": "22.12.2026",
       "tytul": "Reżim ryzyka, strategia trendu i nowe sugestie z odcinków",
       "punkty": [
@@ -500,6 +500,14 @@
         "Makro: kontrakty SOFR kwartał po kwartale, mapa cieplna stresu, lepkość rynku pieniężnego, macierz reżimów, kapitał od szczytu złota, najlepsze i najgorsze dni oraz czas powrotu do szczytu.",
         "Protokół Bitcoina i ryzyko kwantowe w Hash Ribbons: status soft forków prosto z oficjalnej listy. W Chart Lab nowy wskaźnik Podłoga ceny.",
         "Naprawa: pobrane dane zajmowały całą pamięć aplikacji i nowe mogły się nie zapisywać. Teraz są zapisywane dużo zwięźlej."
+      ]
+    },
+    {
+      "wersja": "1.39.14",
+      "data": "22.12.2026",
+      "tytul": "Chart Lab: formacja słupków nie przejmuje już przesuwania wykresu",
+      "punkty": [
+        "Formację słupków (i ghost feed) łapiesz tylko dotykając samych słupków albo linii albo kółek na końcach. Dotknięcie pustego miejsca w jej obrębie przesuwa i powiększa wykres jak zwykle."
       ]
     },
     {
@@ -572,14 +580,6 @@
         "Obserwacja dna: warunek krzyża śmierci SMA50/200 i tabela „Krzyż śmierci a dno”. Strach i chciwość: dni poniżej 10 w bessach 2018, 2022 i teraz.",
         "On-chain: indeks kapitulacji, stabilizacja zamknięć względem ceny realizowanej i zmienność hashrate. Kolejność dołków: BTC w uncjach złota i półprzewodniki SOXX. Złoto: zwrot i Sharpe z REIT.",
         "Kalkulatory: horyzont Saylora w Szybkim kalkulatorze, przepływ gotówki w DCA ważonym ryzykiem, trzy koszyki Yusko w Moich celach, pasmo Metcalfe’a w Poziomach. Nowe notatki ITC: Cardone, panel Karsan/Yusko/Cowen, Saylor."
-      ]
-    },
-    {
-      "wersja": "1.33.13",
-      "data": "19.12.2026",
-      "tytul": "Wiadomości: analiza sama ponawia przy przeciążeniu Google",
-      "punkty": [
-        "Przy przeciążeniu serwerów Google telefon sam ponawia analizę: 3 próby w ciągu minuty na kilku modelach, a potem w tle po 15, 30, 60 i 120 minutach, gdy aplikacja jest otwarta. Na karcie widać, kiedy będzie następna próba."
       ]
     }
   ]

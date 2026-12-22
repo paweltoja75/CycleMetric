@@ -20,7 +20,7 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
-    version: '1.40.14',
+    version: '1.40.15',
     changes: ['new', 'fix'],
     date: '22.12.2026',
     title: 'Reżim ryzyka, strategia trendu i nowe sugestie z odcinków',
@@ -32,6 +32,15 @@ export const CHANGELOG: Release[] = [
       'Makro: kontrakty SOFR kwartał po kwartale, mapa cieplna stresu, lepkość rynku pieniężnego, macierz reżimów, kapitał od szczytu złota, najlepsze i najgorsze dni oraz czas powrotu do szczytu.',
       'Protokół Bitcoina i ryzyko kwantowe w Hash Ribbons: status soft forków prosto z oficjalnej listy. W Chart Lab nowy wskaźnik Podłoga ceny.',
       'Naprawa: pobrane dane zajmowały całą pamięć aplikacji i nowe mogły się nie zapisywać. Teraz są zapisywane dużo zwięźlej.',
+      ],
+    },
+    {
+    version: '1.39.14',
+    changes: ['fix'],
+    date: '22.12.2026',
+    title: 'Chart Lab: formacja słupków nie przejmuje już przesuwania wykresu',
+    items: [
+      'Formację słupków (i ghost feed) łapiesz tylko dotykając samych słupków albo linii albo kółek na końcach. Dotknięcie pustego miejsca w jej obrębie przesuwa i powiększa wykres jak zwykle.',
     ],
   },
   {

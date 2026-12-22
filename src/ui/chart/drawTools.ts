@@ -566,13 +566,21 @@ export function geometry(v: View, d: Drawing): { segs: Seg[]; boxes: Array<[numb
       break;
     case 'barpattern':
     case 'ghostfeed': {
+      // trafienie tylko w sam narysowany kształt (słupki albo linia) i w kółka na końcach,
+      // a nie w cały prostokąt pod kopią: wtedy przesuwanie wykresu w jej obrębie nadal działa
       const cs = d.type === 'barpattern' ? barPatternCandles(v, d) : ghostCandles(v, d);
-      if (d.type === 'barpattern') segs.push([a.x, a.y, b.x, b.y]);
-      else poly();
-      if (cs.length) {
-        const xs = cs.map((k) => v.xOfT(k.t));
-        boxes.push([Math.min(...xs), v.yOf(Math.max(...cs.map((k) => k.h))), Math.max(...xs), v.yOf(Math.min(...cs.map((k) => k.l)))]);
+      if (d.type === 'ghostfeed') poly();
+      const mode = d.type === 'barpattern' ? (d.mode ?? 'hl') : 'hl';
+      const key = mode === 'lo' ? 'o' : mode === 'lh' ? 'h' : mode === 'll' ? 'l' : 'c';
+      let prev: [number, number] | null = null;
+      for (const k of cs) {
+        const x = v.xOfT(k.t);
+        if (mode === 'hl' || mode === 'oc') segs.push([x, v.yOf(mode === 'hl' ? k.h : Math.max(k.o, k.c)), x, v.yOf(mode === 'hl' ? k.l : Math.min(k.o, k.c))]);
+        const y = v.yOf(k[key]);
+        if (prev) segs.push([prev[0], prev[1], x, y]);
+        prev = [x, y];
       }
+      if (d.type === 'barpattern') for (const q of [a, b]) boxes.push([q.x - 7, q.y - 7, q.x + 7, q.y + 7]);
       break;
     }
     case 'sector': {
@@ -733,6 +741,8 @@ export function geometry(v: View, d: Drawing): { segs: Seg[]; boxes: Array<[numb
 }
 
 export function hitGeometry(v: View, d: Drawing, x: number, y: number, tol: number): boolean {
+  // formacja słupków i ghost feed: tylko bardzo blisko kształtu, żeby nie przejmowały przesuwania wykresu
+  if (d.type === 'barpattern' || d.type === 'ghostfeed') tol = Math.min(tol, 6);
   const g = geometry(v, d);
   for (const [x1, y1, x2, y2] of g.segs) {
     const dx = x2 - x1;
