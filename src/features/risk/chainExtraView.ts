@@ -6,6 +6,10 @@ import { hashRibbons } from '../../math/hashRibbons';
 import { pctOver, type Point } from '../../math/stats';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { DAY, dateUtc, fx, live, sgn, usd } from '../ui';
+import { loadProtocol } from '../../core/protocolData';
+import { protocolHtml } from './trendView';
+
+let protoOpen = false;
 
 /** Hash Ribbons (mempool.space) i podaż stablecoinów (DefiLlama) w zakładce On-chain. */
 /** Zmienność hashrate 30 dni i jej miejsce w historii (sugestia #162). Skoki zmienności = niepewność górników. */
@@ -20,7 +24,12 @@ function volRow(pts: Point[]): string {
 export function mountHashRibbons(el: HTMLElement): void {
   el.innerHTML = `<div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Hash Ribbons</h2><span class="chip">mempool.space</span></div>
   <div data-hr-t style="padding:0 12px"></div><div data-hr-ch style="padding:0 4px"></div><div class="sm" data-hr-ro style="padding:4px 12px"></div>
-  <details style="padding:0 12px"><summary class="sm">Jak czytać</summary><p class="sm">Średnia 30-dniowa hashrate pod 60-dniową oznacza kapitulację górników: wyłączają maszyny i sprzedają BTC. Powrót 30D nad 60D kończy kapitulację. W przeszłości takie odbicia wypadały blisko dołków (np. 01.2019, 08.2022, 01.2023). Koncepcja publiczna (Charles Edwards), liczona tu z danych mempool.space. Kontekst, nie sygnał.</p></details></div>`;
+  <details style="padding:0 12px"><summary class="sm">Jak czytać</summary><p class="sm">Średnia 30-dniowa hashrate pod 60-dniową oznacza kapitulację górników: wyłączają maszyny i sprzedają BTC. Powrót 30D nad 60D kończy kapitulację. W przeszłości takie odbicia wypadały blisko dołków (np. 01.2019, 08.2022, 01.2023). Koncepcja publiczna (Charles Edwards), liczona tu z danych mempool.space. Kontekst, nie sygnał.</p></details><div data-hr-proto style="padding:0 12px"></div></div>`;
+  const proto = el.querySelector<HTMLElement>('[data-hr-proto]')!;
+  void loadProtocol().then(() => {
+    proto.innerHTML = protocolHtml(protoOpen);
+    proto.querySelector('[data-hr-p]')?.addEventListener('toggle', (e) => { protoOpen = (e.currentTarget as HTMLDetailsElement).open; });
+  });
   const chart = new MultiChart(el.querySelector<HTMLElement>('[data-hr-ch]')!, [], { height: 200, xMode: 'time', fmtL: (v) => fx(v, 0) + ' EH/s', readout: el.querySelector<HTMLElement>('[data-hr-ro]'), view: [Date.now() - 3 * 365 * DAY, Date.now() + 20 * DAY] });
   let pts: Point[] = cachedHashrate()?.pts ?? [];
   const draw = (): void => {

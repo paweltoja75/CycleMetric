@@ -4,6 +4,9 @@ import { MultiChart, compactNum, type LineSeries } from '../../ui/chart/multiCha
 import { dateUtc, esc, freshChip, fx, sgn, usd } from '../ui';
 import { capitulationIndex, closesVsLevel } from '../../math/cycleMetrics';
 import { weeklySums } from '../../math/signals2112';
+import { belowByBear, etfSentiment, flowsUsd, monthlyDaysBelow, monthlySums } from '../../math/signals2212';
+import { detectCycles } from '../../math/cycleStats';
+import { ensureRealized, realizedHistory } from '../../core/realized';
 import { cachedTreasury, loadTreasury, treasuryHistory } from '../../core/treasuryData';
 
 const DAY = 86_400_000;
@@ -32,11 +35,38 @@ function rpExtra(rp: number, price: number): string {
   return `<br>Indeks kapitulacji <b class="${cls}">${fx(ci.v, 2)}</b> (${ci.zone})${st ? ` · zamknięcia: ${Math.abs(st.streak)} dni z rzędu ${st.streak > 0 ? 'nad' : 'pod'} ceną realizowaną, ${st.aboveOfN}/${st.n} ostatnich nad nią` : ''}`;
 }
 
+type OcMode = 'mvrv' | 'gap' | 'below';
+let ocMode: OcMode = 'mvrv';
+const OC_MODES: Array<[OcMode, string]> = [['mvrv', 'MVRV Z'], ['gap', 'Luka do realizowanej'], ['below', 'Dni pod realizowaną']];
+
+/** Luka cena / cena realizowana w %, z całej historii (sugestia #248.5). */
+function gapSeries(): Point[] {
+  const rp = new Map(realizedHistory().map(([t, v]) => [Math.floor(t / DAY), v]));
+  return getData().closes.filter(([t]) => rp.has(Math.floor(t / DAY))).map(([t, p]) => [t, (p / rp.get(Math.floor(t / DAY))! - 1) * 100] as Point);
+}
+
+/** Bessy pod ceną realizowaną: dni, miesiące i głębokość (sugestie #250.3, #249.5). */
+function belowTable(): string {
+  const rp = realizedHistory(), C = getData().closes;
+  if (!rp.length || !C.length) return '';
+  const rows = belowByBear(C, rp, detectCycles(C).filter((c) => c.top).map((c) => c.top!.t)).filter((r) => r.days || r.current);
+  return `<table style="width:100%;border-collapse:collapse;font-size:13px"><tr class="sm"><th style="text-align:left">Po szczycie</th><th style="text-align:right">dni pod</th><th style="text-align:right">miesiące</th><th style="text-align:right">najgłębiej</th></tr>${rows.map((r) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 0">${r.year}${r.current ? ' (trwa)' : ''}</td><td style="text-align:right">${r.days}</td><td style="text-align:right">${r.months}</td><td style="text-align:right">${r.days ? sgn(r.deepest, 0, '%') : '—'}</td></tr>`).join('')}</table>
+  <p class="sm">Dni z zamknięciem pod ceną realizowaną między kolejnymi szczytami. Cena realizowana: CoinMetrics (cała historia), zapas: BGeometrics (4 lata).</p>`;
+}
+
 export function mountOnchain(el: HTMLElement): void {
-  el.innerHTML = `<div data-oc-cards></div><div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>MVRV Z-Score i cena BTC</h2><span class="chip">pinch-zoom</span></div><div data-oc-ch style="padding:0 4px"></div><div class="sm" data-oc-ro style="padding:4px 12px"></div><p class="sm" style="padding:0 12px">Źródło: BGeometrics (bitcoin-data.com), darmowy plan: ostatnie 4 lata, odświeżane raz na dobę.</p></div>`;
+  el.innerHTML = `<div data-oc-cards></div><div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>MVRV Z-Score i cena BTC</h2><span class="chip">pinch-zoom</span></div><div class="pills" style="padding:4px 12px 0">${OC_MODES.map(([k, l]) => `<button data-ocm="${k}" class="${k === ocMode ? 'on' : ''}">${l}</button>`).join('')}</div><div data-oc-ch style="padding:0 4px"></div><div class="sm" data-oc-ro style="padding:4px 12px"></div><div data-oc-tab style="padding:0 12px"></div><p class="sm" style="padding:0 12px">Źródło: BGeometrics (bitcoin-data.com), darmowy plan: ostatnie 4 lata, odświeżane raz na dobę.</p></div>`;
   const cards = el.querySelector<HTMLElement>('[data-oc-cards]')!;
   const lines = (): LineSeries[] => {
     const out: LineSeries[] = [];
+    if (ocMode !== 'mvrv') {
+      const g = ocMode === 'gap' ? gapSeries() : monthlyDaysBelow(getData().closes, realizedHistory());
+      if (g.length) out.push(ocMode === 'gap'
+        ? { name: 'Luka do ceny realizowanej', color: '#38bdf8', axis: 'L', pts: g, fmt: (v) => sgn(v, 0, '%') }
+        : { name: 'Dni pod w miesiącu', color: '#22c55e', axis: 'L', width: 1.6, pts: g, fmt: (v) => `${Math.round(v)} dni` });
+      out.push({ name: 'BTC', color: '#f59e0b', axis: 'R', pts: getData().closes, fmt: (v) => Math.round(v).toLocaleString('pl-PL') });
+      return out;
+    }
     if (S('mvrv-zscore').length) out.push({ name: 'MVRV Z', color: '#38bdf8', axis: 'L', pts: S('mvrv-zscore'), fmt: (v) => fx(v, 2) });
     if (S('realized-price').length) out.push({ name: 'Cena realizowana', color: '#a78bfa', axis: 'R', pts: S('realized-price'), fmt: (v) => Math.round(v).toLocaleString('pl-PL') });
     const btc = getData().closes.filter(([t]) => t > Date.now() - 4.2 * 365 * DAY);
@@ -44,6 +74,16 @@ export function mountOnchain(el: HTMLElement): void {
     return out;
   };
   const chart = new MultiChart(el.querySelector<HTMLElement>('[data-oc-ch]')!, lines(), { height: 240, xMode: 'time', logR: true, fmtR: compactNum, hlinesL: [{ y: 0, color: 'rgba(34,197,94,.5)' }], readout: el.querySelector<HTMLElement>('[data-oc-ro]') });
+  const tab = (): void => { el.querySelector<HTMLElement>('[data-oc-tab]')!.innerHTML = ocMode === 'mvrv' ? '' : belowTable(); };
+  el.querySelectorAll<HTMLElement>('[data-ocm]').forEach((b) => (b.onclick = () => {
+    ocMode = b.dataset.ocm as OcMode;
+    el.querySelectorAll('[data-ocm]').forEach((x) => x.classList.toggle('on', x === b));
+    chart.setSeries(lines(), false);
+    tab();
+  }));
+  el.addEventListener('cm-redraw', () => { chart.setSeries(lines()); tab(); });
+  ensureRealized(el);
+  tab();
   const draw = () => {
     const oc = getData().onchain;
     const chip = freshChip(oc?.fetchedAt, oc?.ok, last(S('nupl'))?.[0], 4);
@@ -80,11 +120,26 @@ function treasuryHtml(etfTotal: number | null, price: number): string {
   return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Skarbiec Strategy (MSTR)<br><span class="sm">${Math.round(t.strategy).toLocaleString('pl-PL')} BTC${price ? ` (ok. ${fx((t.strategy * price) / 1e9, 1)} mld USD)` : ''}${share}${pace}. Wszystkie spółki giełdowe: ${t.companies == null ? '—' : Math.round(t.companies).toLocaleString('pl-PL') + ' BTC'}. Firmy i ETF razem wchłaniają podaż z wydobycia; gdy kupują mniej, rynek traci największego kupca. Źródło: CoinGecko, ${dateUtc(t.at)}.</span></span><b>${fx((t.strategy / 21e6) * 100, 1)}%<br><span class="sm">podaży</span></b></div>`;
 }
 
-let etfWeekly = false;
+type EtfMode = 'd' | 'w' | 'm';
+let etfMode: EtfMode = 'd';
+
+/** Miesięczne przepływy: bieżący, rekordowy odpływ i napływ, udział napływów z 14 dni (#250.2, #256.8, #257.1). */
+function monthsHtml(f: Point[]): string {
+  const b = monthlySums(f), u = new Map(monthlySums(flowsUsd(f, getData().closes)));
+  if (b.length < 3) return '';
+  const nm = (t: number): string => new Date(t).toLocaleDateString('pl-PL', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const mld = (t: number): string => (u.has(t) ? ' · ' + sgn(u.get(t)! / 1e9, 1, ' mld USD') : '');
+  const byUsd = [...b].sort((x, y) => (u.get(x[0]) ?? x[1]) - (u.get(y[0]) ?? y[1]));
+  const lo = byUsd[0], hi = byUsd[byUsd.length - 1], cur = b[b.length - 1];
+  const s = etfSentiment(f), now = s[s.length - 1]?.[1], prev = s.length > 10 ? s[s.length - 11][1] : null;
+  const line = (l: string, p: Point, cls: string) => `<div class="row sm" style="min-height:34px;border-top:1px solid var(--d)"><span>${l}: ${nm(p[0])}</span><b class="${cls}">${sgn(p[1], 0, ' BTC')}${mld(p[0])}</b></div>`;
+  return line('Ten miesiąc', cur, cur[1] >= 0 ? 'up' : 'er') + (lo[1] < 0 ? line('Rekordowy odpływ', lo, 'er') : '') + (hi[1] > 0 ? line('Rekordowy napływ', hi, 'up') : '') +
+    (now == null ? '' : `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Nastrój ETF (14 dni)<br><span class="sm">jaka część ruchu to napływy; 50% = równowaga. ${prev == null ? '' : `10 sesji temu ${fx(prev, 0)}%.`} Linia jest też przy Strachu i chciwości.</span></span><b class="${now >= 50 ? 'up' : 'er'}">${fx(now, 0)}%</b></div>`);
+}
 
 export function mountEtf(el: HTMLElement): void {
   el.innerHTML = `<div data-etf-c></div><div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Przepływy ETF w czasie</h2><span class="chip">pinch-zoom</span></div>
-  <div class="pills" style="padding:0 12px"><button data-etfw="0" class="${etfWeekly ? '' : 'on'}">Dziennie</button><button data-etfw="1" class="${etfWeekly ? 'on' : ''}">Tygodniowo</button></div>
+  <div class="pills" style="padding:0 12px">${([['d', 'Dziennie'], ['w', 'Tygodniowo'], ['m', 'Miesięcznie']] as const).map(([k, l]) => `<button data-etfw="${k}" class="${k === etfMode ? 'on' : ''}">${l}</button>`).join('')}</div>
   <div data-etf-ch style="padding:0 4px"></div><div class="sm" data-etf-ro style="padding:4px 12px"></div></div>`;
   const c = el.querySelector<HTMLElement>('[data-etf-c]')!;
   const cum = (): Point[] => { let s = 0; return S('etf-flow-btc').map(([t, v]) => [t, (s += v)] as Point); };
@@ -92,8 +147,9 @@ export function mountEtf(el: HTMLElement): void {
   const lines = (): LineSeries[] => {
     const out: LineSeries[] = [];
     // tygodniowe sumy (sugestie #225, #242.1): mniej szumu, widać, czy fundusze kupują czy oddają w trendzie
-    if (S('etf-flow-btc').length) out.push(etfWeekly
-      ? { name: 'Przepływ tygodniowy', color: '#38bdf8', axis: 'L', pts: weeklySums(S('etf-flow-btc')), width: 1.6, fmt: (v) => sgn(v, 0, ' BTC') }
+    if (S('etf-flow-btc').length) out.push(etfMode === 'm'
+      ? { name: 'Przepływ miesięczny', color: '#38bdf8', axis: 'L', pts: monthlySums(S('etf-flow-btc')), width: 1.8, fmt: (v) => sgn(v, 0, ' BTC') }
+      : etfMode === 'w' ? { name: 'Przepływ tygodniowy', color: '#38bdf8', axis: 'L', pts: weeklySums(S('etf-flow-btc')), width: 1.6, fmt: (v) => sgn(v, 0, ' BTC') }
       : { name: 'Przepływ dzienny', color: '#38bdf8', axis: 'L', pts: S('etf-flow-btc'), width: 1, fmt: (v) => sgn(v, 0, ' BTC') });
     if (S('etf-btc-total').length) out.push({ name: 'BTC w ETF', color: '#f59e0b', axis: 'R', pts: S('etf-btc-total'), fmt: (v) => Math.round(v).toLocaleString('pl-PL') + ' BTC' });
     else if (S('etf-flow-btc').length) out.push({ name: 'Suma przepływów', color: '#f59e0b', axis: 'R', pts: cum(), fmt: (v) => Math.round(v).toLocaleString('pl-PL') + ' BTC' });
@@ -101,7 +157,7 @@ export function mountEtf(el: HTMLElement): void {
   };
   const chart = new MultiChart(el.querySelector<HTMLElement>('[data-etf-ch]')!, lines(), { height: 220, xMode: 'time', hlinesL: [{ y: 0 }], readout: el.querySelector<HTMLElement>('[data-etf-ro]'), view: [Date.now() - 365 * DAY, Date.now() + 10 * DAY] });
   el.querySelectorAll<HTMLElement>('[data-etfw]').forEach((b) => (b.onclick = () => {
-    etfWeekly = b.dataset.etfw === '1';
+    etfMode = b.dataset.etfw as EtfMode;
     el.querySelectorAll('[data-etfw]').forEach((x) => x.classList.toggle('on', x === b));
     chart.setSeries(lines(), true);
   }));
@@ -123,7 +179,7 @@ export function mountEtf(el: HTMLElement): void {
     ${f.length >= 5 ? (sum(5) >= 0
       ? `<p class="sm">5 sesji ETF = <b>${fx((sum(5) / issuance5) * 100, 0)}%</b> nowej podaży z wydobycia w tym czasie (ok. 450 BTC dziennie). Powyżej 100% fundusze wchłaniają więcej, niż kopacze wydobywają.</p>`
       : `<p class="sm">5 sesji: fundusze <b>oddały na rynek ${fx(-sum(5) / issuance5, 1)}×</b> tyle BTC, ile w tym czasie wydobyto (ok. 450 BTC dziennie). Do podaży z kopalni dochodzi więc podaż z ETF.</p>`) : ''}
-    ${weeksHtml(f)}${treasuryHtml(tot ? tot[1] : null, price)}
+    ${weeksHtml(f)}${monthsHtml(f)}${treasuryHtml(tot ? tot[1] : null, price)}
     <p class="sm">Źródło: BGeometrics (bitcoin-data.com). Dane z dnia poprzedniego, sesje giełdowe USA.</p></div>`;
   }
   draw();

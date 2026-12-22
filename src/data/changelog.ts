@@ -20,6 +20,20 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.40.13',
+    changes: ['new'],
+    date: '22.12.2026',
+    title: 'Reżim ryzyka, strategia trendu i nowe sugestie z odcinków',
+    items: [
+      'Reżim ryzyka: przycisk na Wykresie ryzyka koloruje cenę na zielono, żółto i czerwono, a tabela mówi, jak często BTC rósł po każdym reżimie. Reżim widać też w Gdzie jesteśmy.',
+      'Strategia trendu w Koszcie nabycia holderów: BTC nad kosztem nowych kupujących, gotówka pod nim, porównane z kup i trzymaj (z prowizją i podatkiem). W DCA ważonym ryzykiem porównasz te same wpłaty w sześciu wariantach, także w S&P 500 i złoto.',
+      'On-chain i ETF: luka do ceny realizowanej w procentach, dni pod nią w każdej bessie, miesięczne przepływy ETF z rekordami i nastrój ETF z 14 dni.',
+      'Dno: okno 14–21 dni po wyrzucie wolumenu, obrót ze wszystkich giełd, S&P 500 przy 200-tygodniowej średniej i próg 50% zniesienia w Poziomach.',
+      'Makro: kontrakty SOFR kwartał po kwartale, mapa cieplna stresu, lepkość rynku pieniężnego, macierz reżimów, kapitał od szczytu złota, najlepsze i najgorsze dni oraz czas powrotu do szczytu.',
+      'Protokół Bitcoina i ryzyko kwantowe w Hash Ribbons: status soft forków prosto z oficjalnej listy. W Chart Lab nowy wskaźnik Podłoga ceny.',
+    ],
+  },
+  {
     version: '1.39.13',
     changes: ['new'],
     date: '21.12.2026',

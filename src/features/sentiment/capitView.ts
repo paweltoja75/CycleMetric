@@ -2,6 +2,8 @@ import { getData } from '../../core/store';
 import type { Kline } from '../../core/dataClient';
 import { CAPIT_DAILY, CAPIT_WEEKLY, capitStats, findCapitulations, type CapitEvent, type CapitOpts } from '../../math/capitulation';
 import type { Point } from '../../math/stats';
+import { cachedAggVolume, loadAggVolume } from '../../core/aggVolume';
+import { FLUSH_WINDOW, volumeFlush, weekVolumeRatio } from '../../math/signals2212';
 import { SPLIT, dailyCapitulations } from './crowdSignals';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { dateUtc, esc, fx, live, sgn, usd } from '../ui';
@@ -29,6 +31,15 @@ function medianPath(k: Kline[], ev: CapitEvent[], len: number): Point[] {
     if (m != null && v.length >= 3) out.push([b, m]);
   }
   return out;
+}
+
+/** Licznik okna 14–21 dni po tygodniu z wolumenem ≥ 3× średniej i potwierdzenie ze wszystkich giełd (#256.2, #256.5, #256.7). */
+function flushHtml(weekly: Kline[]): string {
+  const f = volumeFlush(weekly, Date.now(), 3, 20, SPLIT);
+  const all = weekVolumeRatio(cachedAggVolume());
+  const st = f && { przed: `okno otworzy się za ${FLUSH_WINDOW[0] - f.days} dni`, okno: `okno trwa, zamknie się za ${FLUSH_WINDOW[1] - f.days} dni`, po: 'okno minęło' }[f.phase];
+  return `<div class="row" style="min-height:52px;border-top:1px solid var(--d)"><span>Okno dna 14–21 dni po wyrzucie wolumenu<br><span class="sm">${f ? `tydzień od ${dateUtc(f.t)}: wolumen ${fx(f.ratio, 1)}× średniej z 20 tygodni, ${f.days} dni od zamknięcia` : 'brak spadkowego tygodnia z wolumenem 3× średniej na Binance (od 2017)'}</span></span><b class="${f?.phase === 'okno' ? 'ok' : ''}" style="text-align:right">${st ?? '—'}</b></div>
+  ${all ? `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Obrót na wszystkich giełdach<br><span class="sm">ostatnie 7 dni do średniej z 20 tygodni (CoinMarketCap); potwierdza, czy skok nie jest tylko na Binance</span></span><b class="${all.ratio >= 2 ? 'ok' : ''}">${fx(all.ratio, 2)}×</b></div>` : ''}`;
 }
 
 export function mountCapitulation(el: HTMLElement): void {
@@ -69,7 +80,7 @@ export function mountCapitulation(el: HTMLElement): void {
       now = `<div class="row" style="min-height:52px"><span>Ostatnia kapitulacja<br><span class="sm">${dateUtc(lastEv.t)} · ${ago} ${unit} temu · wolumen ${fx(lastEv.z, 1)}σ</span></span><span style="text-align:right"><b>${sgn(drift, 1, '%')}</b><br><span class="sm">od zamknięcia ${usd(lastEv.close)}</span></span></div>
       <p class="sm" style="margin:4px 0">${active ? `Trwa okno dryfu (${o.depthWin} ${unit}). Historycznie mediana dołka po kapitulacji to ${st.medDepth == null ? '—' : sgn(st.medDepth, 1, '%')} po ok. ${st.medBarsToLow == null ? '—' : fx(st.medBarsToLow, 0)} ${unit}.` : 'Okno dryfu po ostatniej kapitulacji już minęło.'}</p>`;
     }
-    el.querySelector<HTMLElement>('[data-cp-now]')!.innerHTML = now || '<p class="sm">Brak kapitulacji w historii przy tym progu.</p>';
+    el.querySelector<HTMLElement>('[data-cp-now]')!.innerHTML = (now || '<p class="sm">Brak kapitulacji w historii przy tym progu.</p>') + flushHtml(D.weekly);
     const hl = o.horizons.map((h) => `${h} ${unit}`);
     el.querySelector<HTMLElement>('[data-cp-stats]')!.innerHTML = `<div class="sm" style="margin-top:6px">Na ${st.n} zakończonych kapitulacjach:</div>
       ${hl.map((h, i) => `<div class="row" style="min-height:40px;border-top:1px solid var(--d)"><span>Po ${esc(h)}</span><span style="text-align:right"><b>${st.medFwd[i] == null ? '—' : sgn(st.medFwd[i]!, 1, '%')}</b> <span class="sm">mediana · niżej w ${st.lowerPct[i] == null ? '—' : fx(st.lowerPct[i]!, 0)}%</span></span></div>`).join('')}
@@ -87,7 +98,7 @@ export function mountCapitulation(el: HTMLElement): void {
     el.querySelector<HTMLElement>('[data-cp-list]')!.innerHTML = ev.slice(-8).reverse().map((e) =>
       `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>${dateUtc(e.t)}<br><span class="sm">świeca ${sgn(e.candlePct, 1, '%')} · ${fx(e.z, 1)}σ</span></span><span style="text-align:right"><b>${e.fwd[o.horizons.length - 1] == null ? 'w toku' : sgn(e.fwd[o.horizons.length - 1]!, 1, '%')}</b><br><span class="sm">po ${o.horizons[o.horizons.length - 1]} ${unit} · dołek ${e.depth == null ? '—' : sgn(e.depth, 1, '%')}</span></span></div>`).join('') || '<p class="sm">Brak.</p>';
   };
-  box.addEventListener('toggle', draw);
+  box.addEventListener('toggle', () => { draw(); if (box.open) void loadAggVolume().then(draw); });
   el.querySelectorAll<HTMLElement>('[data-cpt]').forEach((b) => (b.onclick = () => {
     tf = b.dataset.cpt as 'D' | 'W';
     el.querySelectorAll('[data-cpt]').forEach((x) => x.classList.toggle('on', x === b));

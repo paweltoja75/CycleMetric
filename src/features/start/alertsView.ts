@@ -5,6 +5,7 @@ import { mriNow } from '../risk/mriNow';
 import { sahmSeries } from '../../math/businessCycle';
 import { hashRibbons } from '../../math/hashRibbons';
 import { inversionClock, recessionProbNow } from '../../math/yieldCurve';
+import { diff } from '../macro/curveView';
 import { crowdInputs } from '../sentiment/crowdSignals';
 import { esc, fx, live, navAttr } from '../ui';
 
@@ -14,7 +15,7 @@ import { esc, fx, live, navAttr } from '../ui';
  */
 export interface Alert { text: string; cls: 'ok' | 'wa' | 'er'; nav: Record<string, unknown> }
 
-export interface AlertInput { risk?: number | null; fng?: number | null; levHot?: boolean; hashCap?: boolean; sahm?: number | null; sthRatio?: number | null; social?: number | null; capitAgo?: number | null; uninvDays?: number | null; recProb?: number | null; mri?: { last: number; q10: number; q90: number } | null; tmmGap?: number | null; stableOff?: boolean }
+export interface AlertInput { risk?: number | null; fng?: number | null; levHot?: boolean; hashCap?: boolean; sahm?: number | null; sthRatio?: number | null; social?: number | null; capitAgo?: number | null; uninvDays?: number | null; recProb?: number | null; mri?: { last: number; q10: number; q90: number } | null; tmmGap?: number | null; stableOff?: boolean; mid?: { now: number; days: number } | null }
 
 export function buildAlerts(i: AlertInput): Alert[] {
   const a: Alert[] = [];
@@ -29,6 +30,8 @@ export function buildAlerts(i: AlertInput): Alert[] {
   if (i.sahm != null && i.sahm >= 0.5) a.push({ text: `Reguła Sahm wyzwolona (${fx(i.sahm, 2)} pp)`, cls: 'er', nav: { page: 'analiza', feat: 'business' } });
   // pomysł 18.12.2026: powrót krzywej nad zero po długim odwróceniu (recesje zaczynały się zwykle w tej fazie)
   if (i.uninvDays != null && i.uninvDays <= 90) a.push({ text: `Krzywa 10Y–3M wróciła nad zero ${i.uninvDays} dni temu: faza, w której zwykle zaczynały się recesje`, cls: 'wa', nav: { page: 'analiza', feat: 'curve' } });
+  // sugestie #248.1, #249.1: środek krzywej (5Y–2Y) schodzi pod zero jako pierwszy
+  if (i.mid && i.mid.now < 0 && i.mid.days <= 60) a.push({ text: `Krzywa 5Y–2Y odwrócona od ${i.mid.days} dni: rynek zaczyna wyceniać cięcia stóp`, cls: 'wa', nav: { page: 'analiza', feat: 'curve' } });
   if (i.recProb != null && i.recProb >= 0.5) a.push({ text: `Model NY Fed: recesja w 12 mies. ${Math.round(i.recProb * 100)}%`, cls: 'wa', nav: { page: 'analiza', feat: 'curve' } });
   // sugestie #76, #107: Mean Reversion Index w skrajnym decylu
   if (i.mri && i.mri.last <= i.mri.q10) a.push({ text: `Mean Reversion Index ${fx(i.mri.last, 2)}: dolny decyl, statystyczne wyprzedanie`, cls: 'ok', nav: { page: 'analiza', feat: 'riskchart' } });
@@ -55,6 +58,7 @@ export function mountAlerts(el: HTMLElement): void {
       hashCap: h?.length ? hashRibbons(h)?.state === 'capitulation' : false,
       sahm,
       ...(() => { const s3 = D.macro?.T10Y3M?.pts ?? []; const inv = inversionClock(s3); return { uninvDays: inv?.uninvertedAt ? Math.round((Date.now() - inv.uninvertedAt) / 86_400_000) : null, recProb: recessionProbNow(s3) }; })(),
+      mid: (() => { const c = inversionClock(diff(D.macro?.DGS5?.pts ?? [], D.macro?.DGS2?.pts ?? [])); return c?.inverted && c.since ? { now: c.now, days: Math.round((Date.now() - c.since) / 86_400_000) } : null; })(),
       ...(() => { try { return crowdInputs(); } catch { return {}; } })(),
       mri: (() => { const m = mriNow(); return m ? { last: m.last, q10: m.q10, q90: m.q90 } : null; })(),
       tmmGap: (() => { const t = D.onchain?.series['true-market-mean']?.at(-1)?.[1]; const p = D.price ?? D.closes.at(-1)?.[1]; return t && p ? p / t - 1 : null; })(),

@@ -559,6 +559,17 @@ export const INDICATORS: IndicatorDef[] = [
     },
   },
   {
+    id: 'floor', name: 'Podłoga ceny (Floor Support)', kind: 'overlay', color: '#22c55e', params: [P('lo', 'Dół strefy (USD)', 40000, 0, 1000000, 500), P('hi', 'Góra strefy (USD)', 42500, 0, 1000000, 500)],
+    info: 'Strefa wsparcia z odcinka: 40 000–42 500 USD dla BTC. Poziomy są stałe i ustawiasz je ręcznie. To opinia autora odcinka, a nie wynik obliczeń; na innych parach ustaw własne liczby.',
+    compute: (b, p) => ({
+      lines: [
+        { name: 'Podłoga: góra', color: '#22c55e', vals: b.map(() => Math.max(p.lo, p.hi)), dash: [6, 4] },
+        { name: 'Podłoga: dół', color: '#22c55e', vals: b.map(() => Math.min(p.lo, p.hi)), width: 2 },
+      ],
+      bands: [{ upper: b.map(() => Math.max(p.lo, p.hi)), lower: b.map(() => Math.min(p.lo, p.hi)), color: 'rgba(34,197,94,.12)' }],
+    }),
+  },
+  {
     id: 'fvg', name: 'Luki wartości (FVG)', kind: 'overlay', color: '#22c55e', params: [P('count', 'Ile ostatnich luk', 15, 1, 60), P('minPct', 'Min. wielkość %', 0.2, 0, 10, 0.05)],
     info: 'Fair Value Gap: luka między knotem świecy sprzed dwóch świec a bieżącą. Niezamknięte luki rozciągają się w prawo, często działają jak magnes dla ceny.',
     compute: (b, p) => {

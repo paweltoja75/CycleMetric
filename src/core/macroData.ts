@@ -101,6 +101,11 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'IR3TIB01KRM156N', name: 'Stopa 3M Korea Płd.', unit: '%', freq: 'M', since: '2000-01-01' },
   // sugestie #227, #239, #240: inwestycje firm w sprzęt IT (serwery, centra danych AI), BEA przez FRED
   { id: 'Y033RC1Q027SBEA', name: 'Inwestycje w sprzęt IT (BEA)', unit: 'mld USD rocznie', freq: 'Q', since: '1990-01-01' },
+  // sugestie 22.12.2026 (#258): lepkość rynku pieniężnego (repo, stopa od rezerw, krótki dług banków)
+  { id: 'SOFR', name: 'SOFR (repo)', unit: '%', freq: 'D', since: '2023-07-01' },
+  { id: 'SOFR99', name: 'SOFR, 99. percentyl', unit: '%', freq: 'D', since: '2023-07-01' },
+  { id: 'IORB', name: 'Stopa od rezerw (IORB)', unit: '%', freq: 'D', since: '2023-07-01' },
+  { id: 'DCPF3M', name: 'Krótki dług banków 3M (AA)', unit: '%', freq: 'D', since: '2023-07-01' },
   { id: 'CSUSHPINSA', name: 'Ceny domów Case-Shiller', unit: 'indeks', freq: 'M', since: '1987-01-01' },
   { id: 'CPIAUCNS', name: 'CPI od 1913 (bez korekty sezonowej)', unit: 'indeks', freq: 'M', since: '1913-01-01' },
 ];

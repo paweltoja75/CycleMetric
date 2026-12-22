@@ -3,6 +3,7 @@ import { loadPair } from '../../core/pairData';
 import { assetTurn, claimsSignal, clockTrail, curveState, PHASES, sahmSeries, type ClockPoint, type Phase } from '../../math/businessCycle';
 import { ratioSeries, valueAt, yoy, type Point } from '../../math/stats';
 import { leaderState } from '../../math/cycleMetrics';
+import { dist200w } from '../../math/signals2212';
 import { capexShare, smaState } from '../../math/signals2112';
 import { cachedEquity, loadEquity } from '../../core/equityData';
 import { realEstatePhase, yearNow } from '../../math/cycleWaves';
@@ -99,6 +100,26 @@ function capexRow(M: Record<string, { pts: Point[] } | undefined>): string {
   return row('Inwestycje w sprzęt IT / PKB (CapEx AI)', fx(l[1], 2) + '%', `rok temu ${fx(y[1], 2)}% · r/r ${g == null ? '—' : sgn(g, 0, '%')} · szczyt ${fx(max[1], 2)}% (${new Date(max[0]).getUTCFullYear()}). ${rec ? 'Blisko rekordu: gospodarka mocno opiera się na budowie AI, a spowolnienie tych wydatków uderzało w Nasdaq i płynność dla ryzyka.' : 'Poniżej szczytu: wydatki na AI nie są dziś głównym motorem PKB.'} Dane BEA kwartalne (${dateUtc(l[0])}).`);
 }
 
+/** Macierz reżimów: cztery fazy, co w nich zwykle prowadzi, i cztery potwierdzenia z rynku (sugestie #258.1, #258.3). */
+let matrixOpen = false;
+function matrixHtml(M: Record<string, { pts: Point[] } | undefined>, now: Phase): string {
+  const ch = (id: string, d: number, pct = false): number | null => { const p = M[id]?.pts ?? []; const l = p[p.length - 1]; const a = l ? valueAt(p, l[0] - d * 86_400_000) : null; return l && a != null ? (pct ? (l[1] / a - 1) * 100 : l[1] - a) : null; };
+  const ppi = yoy(M.PPIFIS?.pts ?? []), pp = ppi.length > 3 ? ppi[ppi.length - 1][1] - ppi[ppi.length - 4][1] : null;
+  const y10 = ch('DGS10', 91), hy = ch('BAMLH0A0HYM2', 91), fed = ch('WALCL', 91, true);
+  const inflUp = now === 'overheat' || now === 'stagflation', growUp = now === 'recovery' || now === 'overheat';
+  const sig: Array<[string, string, boolean | null]> = [
+    ['PPI r/r, 3 mies.', pp == null ? '—' : sgn(pp, 1, ' pp'), pp == null ? null : pp > 0 === inflUp],
+    ['Rentowność 10Y, 3 mies.', y10 == null ? '—' : sgn(y10, 2, ' pp'), y10 == null ? null : y10 > 0 === inflUp],
+    ['Spread HY, 3 mies.', hy == null ? '—' : sgn(hy, 2, ' pp'), hy == null ? null : hy < 0 === growUp],
+    ['Bilans Fed, 3 mies.', fed == null ? '—' : sgn(fed, 1, '%'), null],
+  ];
+  const known = sig.filter((x) => x[2] != null), ok = known.filter((x) => x[2]).length;
+  return `<details data-bc-m style="border-top:1px solid var(--d)"${matrixOpen ? ' open' : ''}><summary class="row" style="min-height:48px;cursor:pointer"><span>Macierz reżimów i potwierdzenia<br><span class="sm">rynek potwierdza fazę w ${ok} z ${known.length} odczytów</span></span><span class="chip ${ok === known.length && ok ? 'ok' : ''}">${ok}/${known.length}</span></summary>
+    ${sig.map(([n, v, k]) => `<div class="row sm" style="min-height:34px"><span>${esc(n)}</span><span><b>${v}</b> · ${k == null ? 'kontekst' : k ? '<span class="ok">potwierdza</span>' : '<span class="wa">przeczy</span>'}</span></div>`).join('')}
+    ${(['recovery', 'overheat', 'stagflation', 'reflation'] as Phase[]).map((p) => `<div style="padding:6px 0;border-top:1px solid var(--d)${p === now ? '' : ';opacity:.7'}"><b>${PHASES[p].name}${p === now ? ' (teraz)' : ''}</b><br><span class="sm">${esc(PHASES[p].best)}</span></div>`).join('')}
+    <p class="sm">Fazy przeciwne do siebie mają przeciwnych liderów, więc niepewną fazę lepiej traktować jak mieszankę dwóch sąsiednich. To opis historii, nie porada.</p></details>`;
+}
+
 export function mountBusinessClock(el: HTMLElement): void {
   live(el, () => {
     const M = getData().macro ?? {};
@@ -120,6 +141,7 @@ export function mountBusinessClock(el: HTMLElement): void {
     ${trail.length ? clockSvg(trail) : ''}
     <p class="sm">Kropki to ostatnie 12 miesięcy, duża kropka to teraz. Oś pozioma: kierunek wzrostu (bezrobocie, wnioski o zasiłek i produkcja przemysłowa). Oś pionowa: czy inflacja r/r przyspiesza.</p>
     <div class="sm" style="margin:6px 0;color:var(--t1)"><b>${esc(verdict)}</b></div>
+    ${now ? matrixHtml(M, now.phase) : ''}
     ${row('Reguła Sahm', sh == null ? '—' : fx(sh, 2) + ' pp', 'Próg 0,50 pp. Od 1970 r. przekroczenie prawie zawsze oznaczało recesję. W 2024 r. dała pierwszy fałszywy alarm.', { page: 'analiza', an: 'macro', mc: 1 })}
     ${row('Wnioski o zasiłek (4 tyg.)', cl ? Math.round(cl.avg4 / 1000) + ' tys.' : '—', cl ? `${sgn(cl.vsLow, 0, '%')} nad dołkiem z roku, trend ${cl.trend === 'up' ? 'rosnący' : cl.trend === 'down' ? 'malejący' : 'płaski'}. Ostrzeżenie powyżej +20%.` : 'brak danych')}
     ${row('Krzywa 10Y–2Y', cs ? sgn(cs.now, 2, ' pp') : '—', cs ? (cs.phase === 'inverted' ? 'Odwrócona. Klasyczny sygnał wyprzedzający.' : cs.phase === 'steepening' ? `Wróciła nad zero po odwróceniu (ostatnio pod kreską ${dateUtc(cs.lastInverted!)}). Recesje zwykle zaczynały się w tej fazie.` : 'Normalna, bez niedawnego odwrócenia.') + ` Dni odwrócenia w 2 latach: ${cs.invertedDays}. Cała krzywa i ryzyko recesji: Krzywa rentowności.` : 'brak danych', { page: 'analiza', feat: 'curve' })}
@@ -127,6 +149,7 @@ export function mountBusinessClock(el: HTMLElement): void {
     ${capexRow(M)}
     ${housingRows(M)}
     <details><summary class="sm">Skąd ten zegar</summary><p class="sm">To uproszczony „zegar inwestycyjny”: cztery fazy z kierunku wzrostu i inflacji. Wzrost liczymy z rynku pracy i produkcji przemysłowej, bo publikują się często (co tydzień i co miesiąc), a PKB jest kwartalny i późny. Podpis „najlepiej w tej fazie” pochodzi z „Investment Clock” Merrill Lynch (USA 1973–2004); podobnie reżimy opisuje 42 Macro. Reguła Sahm to metoda ekonomistki Claudii Sahm. To opis stanu, nie prognoza.</p></details></div>`;
+    el.querySelector('[data-bc-m]')?.addEventListener('toggle', (e) => { matrixOpen = (e.currentTarget as HTMLDetailsElement).open; });
   });
 }
 
@@ -210,6 +233,12 @@ export function mountBottomOrder(el: HTMLElement): void {
     ${turns.map(([n, t]) => row(n, t ? (t.turned ? '<span class="chip ok" style="white-space:nowrap">odbiło</span>' : '<span class="chip wa" style="white-space:nowrap">czeka</span>') : '—', t ? `Dołek 2 lat ${dateUtc(t.low[0])} (${t.daysSinceLow} dni temu), cena ${sgn(t.offLow, 0, '%')} nad nim, ${sgn(t.fromHigh, 0, '%')} od szczytu.` : 'brak danych')).join('')}
     ${sma150Row(D.macro?.NASDAQ100?.pts ?? [], D.closes)}
     ${(() => { const x = spx.length > 60 ? sma50Stretch(spx) : null; return x == null ? '' : row('S&P 500 a 50-dniowa SMA', `<span class="chip ${x <= -0.1 ? 'ok' : ''}" style="white-space:nowrap">${sgn(x * 100, 1, '%')}</span>`, x <= -0.1 ? 'Ponad 10% pod 50-dniową średnią: kapitulacja na akcjach. Takie wyciągnięcie zwykle było blisko lokalnego dna.' : 'Kapitulacja akcji zaczyna się dopiero ponad 10% pod 50-dniową średnią (sygnał z odcinka ITC 2026).'); })()}
+    ${(() => {
+      const s = dist200w(spx);
+      if (!s.length) return '';
+      const x = s[s.length - 1][1], lo = s.reduce((a, p) => (p[1] < a[1] ? p : a), s[0]);
+      return row('S&P 500 a 200-tygodniowa SMA', `<span class="chip ${x <= 5 ? 'ok' : ''}" style="white-space:nowrap">${sgn(x, 0, '%')}</span>`, `${x <= 5 ? 'Przy średniej z 200 tygodni: tu zwykle kończyły się bessy bez kryzysu.' : `Do średniej z 200 tygodni brakuje spadku o ${fx((1 - 1 / (1 + x / 100)) * 100, 0)}%.`} Najniżej od ${new Date(s[0][0]).getUTCFullYear()} r.: ${sgn(lo[1], 0, '%')} (${dateUtc(lo[0])}). To też warunek w Obserwacji dna.`, { page: 'analiza', feat: 'watch' });
+    })()}
     ${(() => { const M = D.macro ?? {}; const d = dowSignal(M.DJIA?.pts ?? [], M.DJTA?.pts ?? []); if (!d) return ''; const w = (v: number) => (v < 0 ? 'pod dołkiem 3 mies.' : v > 0 ? 'nad szczytem 3 mies.' : 'w zakresie'); return row('Teoria Dowa (Dow przemysł i transport)', `<span class="chip ${d.state === 'bear' ? 'er' : d.state === 'bull' ? 'ok' : ''}" style="white-space:nowrap">${d.state === 'bear' ? 'sygnał spadkowy' : d.state === 'bull' ? 'sygnał wzrostowy' : 'brak sygnału'}</span>`, `Przemysł: ${w(d.a)}, transport: ${w(d.b)}. Sygnał liczy się tylko, gdy oba indeksy potwierdzają się nawzajem. Uproszczona wersja klasycznej reguły.`); })()}
     ${extra}
     <div class="sm" style="margin-top:8px">${have.length === 3 ? `Kolejność dołków teraz: <b>${order.map(esc).join(' → ')}</b>. ` : ''}<b>${esc(verdict)}</b></div>

@@ -59,7 +59,7 @@ export function worldSpreads(get: (id: string) => Point[] | undefined): Array<{ 
 }
 
 /** Różnica dwóch serii dziennych w tych samych dniach. */
-function diff(a: Point[], b: Point[]): Point[] {
+export function diff(a: Point[], b: Point[]): Point[] {
   const m = new Map(b.map(([t, v]) => [t, v]));
   return a.filter(([t]) => m.has(t)).map(([t, v]) => [t, v - m.get(t)!] as Point);
 }
@@ -115,7 +115,7 @@ export function mountCurve(el: HTMLElement): void {
     el.querySelector<HTMLElement>('[data-yc-rows]')!.innerHTML =
       row('10Y–3M (miara NY Fed)', inv ? fp(inv.now) : '—', invTxt, spark(s3, 730, '#a78bfa')) +
       row('10Y–2Y', s2.length ? fp(s2[s2.length - 1][1]) : '—', 'Najczęściej cytowana miara krzywej. Szczegóły w zegarze koniunktury.', spark(s2, 730, '#38bdf8')) +
-      (s25.length ? row('5Y–2Y (2s5s)', fp(s25[s25.length - 1][1]), `Środek krzywej. ${s25[s25.length - 1][1] < 0 ? 'Odwrócony: rynek widzi niższe stopy za kilka lat niż za dwa.' : 'Dodatni.'} Odwracał się jako pierwszy przed recesjami i pierwszy wracał nad zero, gdy rynek zaczynał wyceniać cięcia.`, spark(s25, 730, '#22c55e')) : '') +
+      (s25.length ? row('5Y–2Y (2s5s)', fp(s25[s25.length - 1][1]), `Środek krzywej. ${s25[s25.length - 1][1] < 0 ? 'Odwrócony: rynek widzi niższe stopy za kilka lat niż za dwa.' : 'Dodatni.'} ${(() => { const c = inversionClock(s25); return !c ? '' : c.inverted ? `Pod zerem od ${dateUtc(c.since!)}.` : c.uninvertedAt ? `Nad zero wrócił ${dateUtc(c.uninvertedAt)}, po ${c.lastLength} dniach odwrócenia.` : ''; })()} Odwracał się jako pierwszy przed recesjami i pierwszy wracał nad zero, gdy rynek zaczynał wyceniać cięcia.`, spark(s25, 730, '#22c55e')) : '') +
       (() => {
         const w = worldSpreads(get).filter((x) => x.now != null);
         if (!w.length) return '';

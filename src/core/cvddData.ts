@@ -75,7 +75,7 @@ export async function loadCvdd(force = false): Promise<{ pts: CvddPoint[]; error
 
 // ------------------------------------------------- darmowe źródło: CoinMetrics
 
-const CM_CACHE = 'cm_rcap_v2';
+const CM_CACHE = 'cm_rcap_v3';
 const CM_URL =
   'https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=CapMrktCurUSD,CapMVRVCur,SplyCur&frequency=1d&start_time=2010-09-01&page_size=10000';
 const CM_CSV = 'https://raw.githubusercontent.com/coinmetrics/data/master/csv/btc.csv';
@@ -119,15 +119,21 @@ export function parseCoinMetricsCsv(csv: string): OnchainSeries {
   return build(rows);
 }
 
+/** Zapis w pamięci telefonu: dzień i liczba w tablicach, 2–3× mniej miejsca niż obiekty (limit pamięci to ok. 5 MB). */
+const pack = (p: CvddPoint[], d: number): Array<[number, number]> => p.map((x) => [Math.round(x.t / 86_400_000), +x.v.toFixed(d)]);
+const unpack = (p: Array<[number, number]>): CvddPoint[] => p.map(([t, v]) => ({ t: t * 86_400_000, v }));
+
+export function cachedOnchain(): (OnchainSeries & { at: number; note: string }) | null {
+  try {
+    const c = JSON.parse(localStorage.getItem(CM_CACHE) || 'null') as { rcap: Array<[number, number]>; rprice: Array<[number, number]>; at: number; note: string } | null;
+    return c ? { ...c, rcap: unpack(c.rcap), rprice: unpack(c.rprice) } : null;
+  } catch { return null; }
+}
+
 /** Realized cap i realized price BTC od 2010 (CoinMetrics Community API, bez klucza; zapas: ich publiczny CSV). */
 export async function loadOnchain(): Promise<OnchainSeries & { note: string }> {
-  try {
-    const raw = localStorage.getItem(CM_CACHE);
-    const c = raw ? (JSON.parse(raw) as OnchainSeries & { at: number; note: string }) : null;
-    if (c && Date.now() - c.at < TTL && c.rcap.length) return c;
-  } catch {
-    /* brak cache */
-  }
+  const c = cachedOnchain();
+  if (c && Date.now() - c.at < TTL && c.rcap.length) return c;
   let d: OnchainSeries = { rcap: [], rprice: [] };
   let note = '';
   try {
@@ -148,7 +154,8 @@ export async function loadOnchain(): Promise<OnchainSeries & { note: string }> {
   }
   if (d.rcap.length) {
     try {
-      localStorage.setItem(CM_CACHE, JSON.stringify({ ...d, at: Date.now(), note }));
+      localStorage.removeItem('cm_rcap_v2');
+      localStorage.setItem(CM_CACHE, JSON.stringify({ rcap: pack(d.rcap, 0), rprice: pack(d.rprice, 2), at: Date.now(), note }));
     } catch {
       /* za dużo danych */
     }

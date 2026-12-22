@@ -3,6 +3,8 @@ import { changeOver, pctOver, type Point } from '../../math/stats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { rateExpectations } from '../../math/fedCycles';
 import { disinflationRegime, fedVsNeutral, percentileLast } from '../../math/macroStress';
+import { cachedSofr, loadSofr } from '../../core/sofrFutures';
+import { sofrShape } from '../../math/signals2212';
 import { DXY_RESIST, dxyState, opportunitySeries } from '../../math/signals2112';
 import { cachedEquity, loadEquity } from '../../core/equityData';
 import { cagr } from '../../math/cycleMetrics';
@@ -143,6 +145,18 @@ function dxyHtml(el: HTMLElement): string {
   return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Indeks dolara DXY<br><span class="sm">${z} (${DXY_RESIST[0]}–${DXY_RESIST[1]}) · 3 mies. ${d.ch3m == null ? '—' : sgn(d.ch3m, 1, '%')}. Dolar zwykle idzie za 2Y: gdy 2Y spada pod stopę Fed, rynek wycenia cięcia i dolar słabnie, co luzuje płynność dla BTC. Flaga dolara jest też w Kompasie.</span></span><b class="${d.zone === 'pod' ? '' : 'wa'}">${fx(d.now, 1)}</b></div>`;
 }
 
+/** Ścieżka stóp z kontraktów SOFR, kwartał po kwartale (sugestie #248.2, #248.8, #249.2, #256.6). */
+let sofrTried = false;
+function sofrHtml(el: HTMLElement): string {
+  if (!sofrTried) { sofrTried = true; void loadSofr().then((c) => { if (c) el.dispatchEvent(new Event('cm-redraw')); }).catch(() => undefined); }
+  const c = cachedSofr(), s = c ? sofrShape(c.pts) : null;
+  if (!c || !s) return '';
+  const lo = Math.min(...c.pts.map((p) => p.rate)), hi = Math.max(...c.pts.map((p) => p.rate)), base = lo - Math.max(0.1, (hi - lo) * 0.4);
+  return `<div class="row" style="margin-top:8px;border-top:1px solid var(--d);min-height:44px"><span>Kontrakty SOFR kwartał po kwartale<br><span class="sm">kształt: ${esc(s.shape)}. ${esc(s.text)}</span></span><span class="chip">CME, opóźnione</span></div>
+  <div style="display:flex;gap:4px;align-items:flex-end;height:110px;margin:4px 0">${c.pts.map((p) => `<div style="flex:1;text-align:center;font-size:10px"><b>${fx(p.rate, 2)}</b><div style="height:${Math.round(((p.rate - base) / (hi - base || 1)) * 64)}px;border-radius:3px 3px 0 0;background:${p === s.peak ? '#ef4444' : p === s.low ? '#22c55e' : '#38bdf8'}"></div><span class="sm" style="font-size:9px">${esc(p.label.replace(/ 20/, ' '))}</span></div>`).join('')}</div>
+  <p class="sm">Szczyt ${fx(s.peak.rate, 2)}% (${esc(s.peak.label)}), dołek ${fx(s.low.rate, 2)}% (${esc(s.low.label)}). ${s.inverted.length ? `Odwrócone kwartały: ${s.inverted.map(([a, b]) => `${esc(a)} → ${esc(b)}`).join(', ')}.` : 'Żaden kwartał nie jest odwrócony.'} Stopa = 100 minus cena kontraktu na 3-miesięczny SOFR. Gdy dalsze kontrakty płacą mniej niż bliższe, rynek obstawia cięcia. Dane z ${dateUtc(c.at)}.</p>`;
+}
+
 export function mountRates(el: HTMLElement): void {
   el.innerHTML = `<div class="card"><div class="row"><h2>Stopy procentowe</h2><span class="chip">FRED</span></div><div data-r-tiles></div>
   <details><summary class="row" style="min-height:44px;cursor:pointer"><span>Czego rynek oczekuje od Fed<br><span class="sm" data-r-exs>3, 6, 12 i 24 mies.</span></span><span class="chip">bony</span></summary><div data-r-exp></div>
@@ -191,7 +205,7 @@ export function mountRates(el: HTMLElement): void {
     el.querySelector<HTMLElement>('[data-r-exs]')!.textContent = y12 ? `za rok: ${mv(y12.moves)} (≈ ${fx(effr! + 2 * y12.diff, 2)}%)` : '3, 6, 12 i 24 mies.';
     el.querySelector<HTMLElement>('[data-r-exp]')!.innerHTML = effr == null || !ex.length ? '<p class="sm">Czekam na dane FRED.</p>' :
       `<div class="row sm" style="min-height:32px"><span>EFFR dziś: <b>${fx(effr, 2)}%</b></span></div>` +
-      ex.map((e) => `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>Za ${esc(e.label)}<br><span class="sm">bon ${fx(e.yield, 2)}% · ${sgn(e.diff, 2, ' pp')} vs EFFR</span></span><span style="text-align:right"><b>≈ ${fx(effr + 2 * e.diff, 2)}%</b><br><span class="sm">${mv(e.moves)}</span></span></div>`).join('');
+      ex.map((e) => `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>Za ${esc(e.label)}<br><span class="sm">bon ${fx(e.yield, 2)}% · ${sgn(e.diff, 2, ' pp')} vs EFFR</span></span><span style="text-align:right"><b>≈ ${fx(effr + 2 * e.diff, 2)}%</b><br><span class="sm">${mv(e.moves)}</span></span></div>`).join('') + sofrHtml(el);
     el.querySelector<HTMLElement>('[data-r-cr]')!.innerHTML =
       tile('Spread HY', last(hy), hy ? changeOver(hy, 91) : null, ' pp', 2, hy) + tile('Spread CCC i niżej', last(ccc), ccc ? changeOver(ccc, 91) : null, ' pp', 2, ccc) + creditCycleHtml(hy, ccc);
     const l1: LineSeries[] = [

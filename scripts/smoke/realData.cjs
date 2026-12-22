@@ -38,6 +38,24 @@ const [, , url = 'http://localhost:4173/', out = 'smoke-out'] = process.argv;
     report.push(`${bad ? '⚠' : '✓'} ${k}: ${txt}`);
     await p.screenshot({ path: `${out}/${k}.png` });
   }
+  // Widoki ukryte za przełącznikami i rozwijane (sugestie 22.12.2026): kliknij, rozwiń i odczytaj
+  const extra = [['riskchart', '[data-rct=r]'], ['costbasis', '[data-cbm=trend]'], ['onchain', '[data-ocm=below]'], ['etf', '[data-etfw=m]'], ['correlation', '[data-com=days]'], ['correlation', '[data-com=ath]'], ['riskdca'], ['hashribbons'], ['fng'], ['watch'], ['rates'], ['stress'], ['gold'], ['business'], ['bottomorder']];
+  for (const [k, sel] of extra) {
+    const known = await p.evaluate((k) => { window.__CM_NAV__({ page: 'analiza', feat: k }); return true; }, k);
+    await p.waitForTimeout(1500);
+    const txt = await p.evaluate(([k, sel]) => {
+      const el = document.querySelector(`[data-feat='${k}']`);
+      if (!el) return '(brak karty)';
+      if (sel) el.querySelector(sel)?.click();
+      el.querySelectorAll('details').forEach((d) => { d.open = true; });
+      return null;
+    }, [k, sel]);
+    await p.waitForTimeout(sel?.includes('com=') ? 5000 : 1200);
+    const t2 = txt ?? await p.evaluate((k) => document.querySelector(`[data-feat='${k}']`)?.innerText.replace(/\s+/g, ' ').slice(0, 6000) ?? '', k);
+    report.push(`${known && !/NaN|undefined|Infinity|\(brak karty\)/.test(t2) ? '✓' : '⚠'} szczegóły ${k} ${sel ?? ''}: ${t2}`);
+  }
+  // Pamięć przeglądarki: limit to ok. 5,2 mln znaków, po przekroczeniu nowe dane się nie zapisują
+  report.push('PAMIĘĆ: ' + await p.evaluate(() => { const a = Object.entries(localStorage).map(([k, v]) => [v.length, k]).sort((x, y) => y[0] - x[0]); return `${a.reduce((s, x) => s + x[0], 0)} znaków; najwięcej: ${a.slice(0, 15).map((x) => `${x[1]} ${x[0]}`).join(', ')}`; }));
   await p.evaluate(() => window.__CM_NAV__({ page: 'start' }));
   await p.waitForTimeout(2000);
   await p.screenshot({ path: `${out}/_start.png`, fullPage: true });

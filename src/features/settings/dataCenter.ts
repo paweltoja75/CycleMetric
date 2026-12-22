@@ -1,3 +1,4 @@
+import { cachedOnchain } from '../../core/cvddData';
 import { cachedCbbi, cachedWooCvdd } from '../../core/chainExtra';
 import { APP_LABEL } from './changelogView';
 import { Capacitor } from '@capacitor/core';
@@ -61,15 +62,10 @@ export function sources(now = Date.now()): SourceRow[] {
   const ocLast = oc?.series['nupl']?.slice(-1)[0]?.[0];
   out.push({ name: 'On-chain i ETF · BGeometrics', status: !oc ? 'err' : !oc.ok ? 'cache' : lagStatus(ocLast, 4, now), detail: `pobrane ${dt(oc?.fetchedAt)} · ostatni dzień ${d(ocLast)}`, why: 'Darmowy plan: ok. 15 zapytań dziennie, dlatego zapis na dobę.' });
 
-  const cm = cacheAt('cm_rcap_v2');
-  let cmLast: number | undefined;
-  try {
-    const v = JSON.parse(localStorage.getItem('cm_rcap_v2') || 'null') as { rprice?: Array<{ t: number }>; note?: string } | null;
-    cmLast = v?.rprice?.slice(-1)[0]?.t;
-  } catch {
-    /* brak */
-  }
-  out.push({ name: 'Cena realizowana · CoinMetrics', status: !cm ? 'off' : lagStatus(cmLast, 5, now), detail: cm ? `pobrane ${dt(cm)} · ostatni dzień ${d(cmLast)}` : 'pobiera się po włączeniu wskaźnika w Chart Lab', why: cmLast && now - cmLast > 5 * DAY ? 'API niedostępne, użyto archiwum CSV z GitHuba, które jest aktualizowane rzadko.' : 'Community API, od 2011 r., bez klucza.' });
+  const co = cachedOnchain();
+  const cm = co?.at;
+  const cmLast = co?.rprice.at(-1)?.t;
+  out.push({ name: 'Cena realizowana · CoinMetrics', status: !cm ? 'off' : lagStatus(cmLast, 5, now), detail: cm ? `pobrane ${dt(cm)} · ostatni dzień ${d(cmLast)}` : 'pobiera się po otwarciu Ryzyka, Cykli albo On-chain', why: cmLast && now - cmLast > 5 * DAY ? 'API niedostępne, użyto archiwum CSV z GitHuba, które jest aktualizowane rzadko.' : 'Community API, od 2011 r., bez klucza.' });
 
   const X = D.ext;
   out.push({ name: 'Fear & Greed · alternative.me', status: X?.fng ? 'ok' : 'err', detail: X?.fng ? `${X.fng.value}/100 · ${X.fng.label}` : 'brak odczytu', why: 'Odświeżane raz dziennie przez dostawcę.' });

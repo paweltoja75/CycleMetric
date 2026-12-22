@@ -2226,3 +2226,192 @@ Klonuj|Clone
 Ukryj|Hide
 Pokaż ukryte rysunki|Show hidden drawings
 Na wszystkich interwałach|On all intervals
+# sugestie 22.12.2026
+Reżim|Regime
+Reżim ryzyka|Risk regime
+Reżim cyklu|Cycle regime
+niski|low
+średni|medium
+wysoki|high
+niski · #|low · #
+średni · #|medium · #
+wysoki · #|high · #
+czasu|of time
+wyżej po #d|higher after #d
+po roku|after a year
+mediana roku|1-year median
+Luka do ceny realizowanej|Gap to realized price
+Kompresja zmienności (#/ #dni)|Volatility compression (#/ #days)
+#· rynek się ściska, zwykle przed większym ruchem|#· market is coiling, usually before a bigger move
+#· zmienność się rozkręca|#· volatility is picking up
+#· normalnie|#· normal
+Koszt i cena|Cost and price
+Strategia trendu|Trend strategy
+Kup i trzymaj|Buy and hold
+Filtr: koszt STH|Filter: STH cost
+Filtr: SMA #dni|Filter: #days SMA
+SMA #dni od #r.|#days SMA since #
+Filtr STH|STH filter
+Filtr SMA #|SMA # filter
+Reguła: BTC, gdy cena zamyka się nad poziomem, gotówka, gdy pod nim.|Rule: hold BTC when price closes above the level, cash when below.
+Za mało danych, żeby policzyć strategię.|Not enough data to compute the strategy.
+W tym okresie filtr (koszt STH) zmniejszył obsunięcie, ale kosztem zysku.|In this period the filter (STH cost) reduced the drawdown but at the cost of profit.
+W tym okresie filtr (koszt STH) dał więcej i mniejsze obsunięcie.|In this period the filter (STH cost) returned more with a smaller drawdown.
+W tym okresie filtr (koszt STH) dał więcej, ale obsunięcie było podobne.|In this period the filter (STH cost) returned more, but the drawdown was similar.
+W tym okresie filtr (koszt STH) nie pomógł: częste przecięcia, prowizje i podatek zjadły przewagę.|In this period the filter (STH cost) did not help: frequent crossings, fees and tax ate the edge.
+#transakcji · teraz w gotówce (cena pod poziomem)|#trades · now in cash (price below the level)
+#transakcji · teraz w BTC (cena nad poziomem)|#trades · now in BTC (price above the level)
+Reżim STH|STH regime
+Próg #% zniesienia|#% retracement level
+Zmiany w protokole Bitcoina|Bitcoin protocol changes
+Protokół i ryzyko kwantowe|Protocol and quantum risk
+ochrona kwantowa (BIP #): szkic|quantum protection (BIP #): draft
+ochrona kwantowa (BIP #): gotowa propozycja|quantum protection (BIP #): completed proposal
+szkic|draft
+gotowa propozycja|completed proposal
+wdrożona|deployed
+zamknięta|closed
+Ostatnie wydanie Bitcoin Core|Latest Bitcoin Core release
+Strach przed komputerem kwantowym|Fear of quantum computers
+sprawdź, co naprawdę dzieje się w protokole|see what is really happening in the protocol
+Luka do realizowanej|Gap to realized
+Dni pod realizowaną|Days below realized
+Dni pod w miesiącu|Days below in month
+Po szczycie|After the top
+dni pod|days below
+miesiące|months
+najgłębiej|deepest
+Miesięcznie|Monthly
+Przepływ miesięczny|Monthly flow
+Nastrój ETF (#dni)|ETF sentiment (#days)
+ETF #dni|ETF #days
+udział napływów w ruchu funduszy; instytucje kupują|share of inflows in fund flows; institutions are buying
+udział napływów w ruchu funduszy; instytucje wypłacają|share of inflows in fund flows; institutions are withdrawing
+Rekordowy strach (F&G #i mniej)|Record fear (F&G #and below)
+Początek|Start
+najniżej|lowest
+BTC po #d|BTC after #d
+po #d|after #d
+w toku|in progress
+Okno dna #–#dni po wyrzucie wolumenu|Bottom window #–#days after a volume flush
+okno minęło|window has passed
+okno otworzy się za #dni|window opens in #days
+okno trwa, zamknie się za #dni|window is open, closes in #days
+brak spadkowego tygodnia z wolumenem #× średniej na Binance (od #)|no down week with volume #× the average on Binance (since #)
+Obrót na wszystkich giełdach|Volume on all exchanges
+ostatnie #dni do średniej z #tygodni (CoinMarketCap); potwierdza, czy skok nie jest tylko na Binance|last #days vs the average of #weeks (CoinMarketCap); shows whether a spike is not only on Binance
+S&P #przy #W SMA (najwyżej #% nad nią)|S&P #at #W SMA (at most #% above it)
+S&P #a #-tygodniowa SMA|S&P #vs #-week SMA
+Kontrakty SOFR kwartał po kwartale|SOFR futures quarter by quarter
+CME, opóźnione|CME, delayed
+Żaden kwartał nie jest odwrócony.|No quarter is inverted.
+Lepkość rynku pieniężnego|Money market viscosity
+gotówka płynie swobodnie|cash flows freely
+trochę ciaśniej niż zwykle|slightly tighter than usual
+gotówka płynie ciężko, banki dopłacają za finansowanie|cash flows heavily, banks pay up for funding
+SOFR minus stopa od rezerw (IORB)|SOFR minus interest on reserves (IORB)
+Najdroższe #% repo minus SOFR|Most expensive #% of repo minus SOFR
+Krótki dług banków #M minus bon #M|#M bank commercial paper minus #M bill
+Mapa cieplna #miesięcy|heat map, #months
+gdzie napięcie narasta, a gdzie schodzi|where stress is building and where it is easing
+Najlepsze i najgorsze dni|Best and worst days
+Powrót do szczytu|Return to the peak
+cały czas|all days
+bez #najlepszych|without #best
+bez #najgorszych|without #worst
+Aktywo|Asset
+Zachwianie równowagi (overbalance)|Overbalance
+cena i czas|price and time
+tylko cena|price only
+tylko czas|time only
+w normie|normal
+brak takiego spadku w danych|no such drop in the data
+spadki o ponad #%, dane od #|drops of more than #%, data since #
+Od szczytu złota: gdzie poszedł kapitał|Since the gold peak: where capital went
+S&P #z dywidendami|S&P #with dividends
+Gotówka (bony #M)|Cash (#M bills)
+Macierz reżimów i potwierdzenia|Regime matrix and confirmations
+rynek potwierdza fazę w #z #odczytów|the market confirms the phase in #of #readings
+PPI r/r, #mies.|PPI y/y, #mo.
+Rentowność #Y, #mies.|#Y yield, #mo.
+Spread HY, #mies.|HY spread, #mo.
+Bilans Fed, #mies.|Fed balance sheet, #mo.
+potwierdza|confirms
+przeczy|contradicts
+kontekst|context
+Reżim gospodarki teraz (dane, nie model)|Economic regime now (data, not a model)
+Te same wpłaty inaczej|Same deposits, other rules
+filtr trendu, czekanie na wybicie, S&P #złoto|trend filter, waiting for a breakout, S&P #gold
+porównaj|compare
+Sposób|Method
+wynik|result
+najgorzej|worst
+BTC: zwykłe DCA|BTC: plain DCA
+BTC: tylko nad SMA #dni|BTC: only above #days SMA
+BTC: tylko nad kosztem STH|BTC: only above STH cost
+BTC: czekaj na wybicie #%|BTC: wait for the #% breakout
+Złoto (GLD)|Gold (GLD)
+#USD z #USD|#USD from #USD
+Prosty filtr trendu jako punkt odniesienia|Simple trend filter as a benchmark
+liczy aplikacja, nie bot|computed by the app, not the bot
+Lata przedwyborcze (####)|Pre-election years (####)
+Porównywarka → Rok do roku → Przedwyborcze: krzywe i okno lokalnego szczytu|Comparison → Year over year → Pre-election: curves and local top window
+Podłoga ceny (Floor Support)|Price floor (Floor Support)
+Dół strefy (USD)|Zone bottom (USD)
+Góra strefy (USD)|Zone top (USD)
+Krzywa #Y–#Y odwrócona od #dni: rynek zaczyna wyceniać cięcia stóp|#Y–#Y curve inverted for #days: the market starts pricing rate cuts
+Reżim ryzyka, strategia trendu i nowe sugestie z odcinków|Risk regime, trend strategy and new suggestions from episodes
+Porównuję obecną korektę z największą korektą w tej samej fali wzrostu (ostatnie #lata). Gdy jest głębsza i dłuższa niż wszystkie poprzednie, trend zmienił charakter.|I compare the current correction with the largest one in the same upswing (last #years). When it is deeper and longer than all earlier ones, the trend has changed character.
+Spółki liczę po kursie, bez dywidend. Apple, Microsoft i IBM to firmy, które przetrwały; wiele innych nigdy nie wróciło do szczytu.|Stocks are measured by price, without dividends. Apple, Microsoft and IBM are survivors; many others never returned to their peak.
+Fazy przeciwne do siebie mają przeciwnych liderów, więc niepewną fazę lepiej traktować jak mieszankę dwóch sąsiednich. To opis historii, nie porada.|Opposite phases have opposite leaders, so treat an uncertain phase as a mix of its two neighbours. This describes history, it is not advice.
+Status czytam z oficjalnej listy bitcoin/bips. „Gotowa propozycja” znaczy tylko, że autorzy skończyli opis. Aktywacja wymaga jeszcze zgody górników i użytkowników, dlatego nie pokazuję dat: lista ich nie podaje. Komputer kwantowy, który złamałby podpisy Bitcoina, dziś nie istnieje; ryzyko rośnie, jeśli ochrona zostanie szkicem przez lata. To temat na dekadę, nie sygnał do kupna ani sprzedaży.|Status comes from the official bitcoin/bips list. “Completed proposal” only means the authors finished the text. Activation still needs miners and users to agree, so no dates are shown: the list gives none. No quantum computer able to break Bitcoin signatures exists today; the risk grows if protection stays a draft for years. This is a topic for a decade, not a buy or sell signal.
+obsunięcie −#%|drawdown −#%
+#transakcji · obsunięcie −#% zamiast −#%|#trades · drawdown −#% instead of −#%
+trzymanie #×|holding #×
+Ten miesiąc: styczeń #|This month: January #
+Ten miesiąc: luty #|This month: February #
+Ten miesiąc: marzec #|This month: March #
+Ten miesiąc: kwiecień #|This month: April #
+Ten miesiąc: maj #|This month: May #
+Ten miesiąc: czerwiec #|This month: June #
+Ten miesiąc: lipiec #|This month: July #
+Ten miesiąc: sierpień #|This month: August #
+Ten miesiąc: wrzesień #|This month: September #
+Ten miesiąc: październik #|This month: October #
+Ten miesiąc: listopad #|This month: November #
+Ten miesiąc: grudzień #|This month: December #
+Rekordowy odpływ: styczeń #|Record outflow: January #
+Rekordowy odpływ: luty #|Record outflow: February #
+Rekordowy odpływ: marzec #|Record outflow: March #
+Rekordowy odpływ: kwiecień #|Record outflow: April #
+Rekordowy odpływ: maj #|Record outflow: May #
+Rekordowy odpływ: czerwiec #|Record outflow: June #
+Rekordowy odpływ: lipiec #|Record outflow: July #
+Rekordowy odpływ: sierpień #|Record outflow: August #
+Rekordowy odpływ: wrzesień #|Record outflow: September #
+Rekordowy odpływ: październik #|Record outflow: October #
+Rekordowy odpływ: listopad #|Record outflow: November #
+Rekordowy odpływ: grudzień #|Record outflow: December #
+Rekordowy napływ: styczeń #|Record inflow: January #
+Rekordowy napływ: luty #|Record inflow: February #
+Rekordowy napływ: marzec #|Record inflow: March #
+Rekordowy napływ: kwiecień #|Record inflow: April #
+Rekordowy napływ: maj #|Record inflow: May #
+Rekordowy napływ: czerwiec #|Record inflow: June #
+Rekordowy napływ: lipiec #|Record inflow: July #
+Rekordowy napływ: sierpień #|Record inflow: August #
+Rekordowy napływ: wrzesień #|Record inflow: September #
+Rekordowy napływ: październik #|Record inflow: October #
+Rekordowy napływ: listopad #|Record inflow: November #
+Rekordowy napływ: grudzień #|Record inflow: December #
+BIP #porządki w zasadach konsensusu (stare błędy)|BIP #consensus rules cleanup (old bugs)
+BIP #CTV: z góry ustalone wydatki, skarbce|BIP #CTV: pre-committed spends, vaults
+BIP #CSFS: podpis pod dowolną wiadomością|BIP #CSFS: signature over any message
+BIP #OP_CAT: bogatsze skrypty|BIP #OP_CAT: richer scripts
+BIP #tymczasowe ograniczenie danych w transakcjach|BIP #temporary limit on data in transactions
+BIP #nowy typ adresu, który nie ujawnia klucza publicznego|BIP #new address type that does not reveal the public key
+BIP #plan przejścia na podpisy odporne na komputery kwantowe|BIP #migration plan to quantum-resistant signatures
+surowce i energia, akcje cykliczne; najsłabiej obligacje|commodities and energy, cyclical stocks; weakest: bonds
+gotówka i krótkie bony, złoto; najsłabiej akcje|cash and short bills, gold; weakest: stocks
+długie obligacje, potem akcje defensywne; najsłabiej surowce|long bonds, then defensive stocks; weakest: commodities
+akcje (zwłaszcza wzrostowe i technologiczne), BTC; najsłabiej surowce|stocks (especially growth and tech), BTC; weakest: commodities
