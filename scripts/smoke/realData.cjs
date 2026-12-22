@@ -39,7 +39,7 @@ const [, , url = 'http://localhost:4173/', out = 'smoke-out'] = process.argv;
     await p.screenshot({ path: `${out}/${k}.png` });
   }
   // Widoki ukryte za przełącznikami i rozwijane (sugestie 22.12.2026): kliknij, rozwiń i odczytaj
-  const extra = [['riskchart', '[data-rct=r]'], ['costbasis', '[data-cbm=trend]'], ['onchain', '[data-ocm=below]'], ['etf', '[data-etfw=m]'], ['correlation', '[data-com=days]'], ['correlation', '[data-com=ath]'], ['riskdca'], ['hashribbons'], ['fng'], ['watch'], ['rates'], ['stress'], ['gold'], ['business'], ['bottomorder']];
+  const extra = [['riskchart', '[data-rct=r]'], ['costbasis', '[data-cbm=trend]'], ['onchain', '[data-ocm=below]'], ['etf', '[data-etfw=m]'], ['correlation', '[data-com=days]'], ['correlation', '[data-com=ath]'], ['riskdca'], ['hashribbons'], ['fng'], ['watch'], ['rates', '[data-rx=ai]'], ['stress'], ['calendar', '[data-calf="5"]'], ['kalkulator'], ['commodities'], ['gold'], ['business'], ['bottomorder']];
   for (const [k, sel] of extra) {
     const known = await p.evaluate((k) => { window.__CM_NAV__({ page: 'analiza', feat: k }); return true; }, k);
     await p.waitForTimeout(1500);
@@ -56,6 +56,7 @@ const [, , url = 'http://localhost:4173/', out = 'smoke-out'] = process.argv;
   }
   // Historia spółek i indeksów: liczba punktów (kilkadziesiąt albo ok. 180 = Yahoo oddało świece miesięczne)
   report.push('NOTOWANIA: ' + await p.evaluate(() => Object.entries(localStorage).filter(([k]) => k.startsWith('cm_eq_')).map(([k, v]) => { const x = JSON.parse(v).pts; return `${k.slice(6)} ${x.p ? x.p.length / 2 : x.length}`; }).join(', ')));
+  report.push('STABLECOINY I BIG TECH: ' + await p.evaluate(() => `${(localStorage.cm_sty_v1 ?? 'brak').slice(0, 120)} | ${localStorage.cm_btcx_v1 ?? 'brak'}`));
   // Pamięć przeglądarki: limit to ok. 5,2 mln znaków, po przekroczeniu nowe dane się nie zapisują
   report.push('PAMIĘĆ: ' + await p.evaluate(() => { const a = Object.entries(localStorage).map(([k, v]) => [v.length, k]).sort((x, y) => y[0] - x[0]); return `${a.reduce((s, x) => s + x[0], 0)} znaków; najwięcej: ${a.slice(0, 15).map((x) => `${x[1]} ${x[0]}`).join(', ')}`; }));
   await p.evaluate(() => window.__CM_NAV__({ page: 'start' }));

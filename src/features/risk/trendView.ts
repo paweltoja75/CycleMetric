@@ -1,8 +1,8 @@
 import { getData } from '../../core/store';
-import { cachedProtocol, loadProtocol, statusPl, TRACKED_BIPS } from '../../core/protocolData';
+import { cachedProtocol, EXPOSED, EXPOSED_BTC, EXPOSED_P2PK, loadProtocol, statusPl, TRACKED_BIPS } from '../../core/protocolData';
 import { drawdownByRegime, halfRetrace, smaSeries, trendFilter, type TrendCompare, type TrendRun } from '../../math/signals2212';
 import type { Point } from '../../math/stats';
-import { dateUtc, esc, live, navAttr, sgn, usd } from '../ui';
+import { dateUtc, esc, fx, live, navAttr, sgn, usd } from '../ui';
 
 /**
  * Filtr trendu (issue #252): „w BTC nad poziomem, w gotówce pod nim” dla kosztu STH i SMA 100 dni.
@@ -65,16 +65,22 @@ export function protocolSummary(): string {
 }
 
 /** Status protokołu i ryzyko kwantowe w karcie Hash Ribbons (dane o sieci). */
+function exposedHtml(): string {
+  const l = EXPOSED[EXPOSED.length - 1], price = getData().price ?? getData().closes.at(-1)?.[1];
+  return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Kwantowy wskaźnik ryzyka podaży<br><span class="sm">monety, których klucz publiczny widać w sieci: ok. ${fx(EXPOSED_BTC / 1e6, 2)} mln BTC${price ? `, dziś ${fx((EXPOSED_BTC * price) / 1e9, 0)} mld USD` : ''}</span></span><b class="wa">${fx(l.pct, 1)}%</b></div>
+    ${EXPOSED.map((e) => `<div class="row" style="min-height:28px;gap:8px"><span class="sm" style="width:104px">${esc(e.label)}</span><span style="flex:1;height:7px;border-radius:3px;background:var(--d)"><span style="display:block;height:7px;border-radius:3px;background:#f59e0b;width:${e.pct}%"></span></span><b style="font-size:13px">${fx(e.pct, 1)}%</b></div>`).join('')}
+    <p class="sm">Z tego ok. ${fx(EXPOSED_P2PK / 1e6, 2)} mln BTC leży na najstarszych adresach i nie da się ich zabezpieczyć bez ruchu właściciela. Większość reszty to adresy użyte ponownie, które wystarczy zmienić na nowe. <b>Dla Ciebie:</b> nie używaj drugi raz adresu, z którego już wysyłałeś. Pomiary Glassnode, wpisane na stałe, bo darmowego API nie ma.</p>`;
+}
+
 export function protocolHtml(open: boolean): string {
-  const p = cachedProtocol();
-  if (!p) return '';
+  const p = cachedProtocol() ?? { bips: [], core: null };
   const row = (b: (typeof TRACKED_BIPS)[number]): string => {
     const x = p.bips.find((y) => y.n === b.n);
     return x ? `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>BIP ${b.n}: ${esc(b.what)}<br><span class="sm">${esc(x.title)}</span></span><span class="chip ${statusPl(x.status) === 'wdrożona' ? 'ok' : ''}" style="white-space:nowrap">${esc(statusPl(x.status))}</span></div>` : '';
   };
   const q = p.bips.find((x) => x.n === 360);
-  return `<details data-hr-p style="border-top:1px solid var(--d);margin-top:6px"${open ? ' open' : ''}><summary class="row" style="min-height:48px;cursor:pointer"><span>Protokół i ryzyko kwantowe<br><span class="sm">${q ? `ochrona kwantowa (BIP 360): ${esc(statusPl(q.status))}` : 'status soft forków'}</span></span><span class="chip">GitHub</span></summary>
-    ${TRACKED_BIPS.map(row).join('')}
+  return `<details data-hr-p style="border-top:1px solid var(--d);margin-top:6px"${open ? ' open' : ''}><summary class="row" style="min-height:48px;cursor:pointer"><span>Protokół i ryzyko kwantowe<br><span class="sm">${q ? `ujawnione klucze ${fx(EXPOSED[EXPOSED.length - 1].pct, 1)}% podaży · ochrona (BIP 360): ${esc(statusPl(q.status))}` : `ujawnione klucze ${fx(EXPOSED[EXPOSED.length - 1].pct, 1)}% podaży`}</span></span><span class="chip">GitHub</span></summary>
+    ${exposedHtml()}${TRACKED_BIPS.map(row).join('')}
     ${p.core ? `<div class="row sm" style="min-height:36px;border-top:1px solid var(--d)"><span>Ostatnie wydanie Bitcoin Core</span><b>${esc(p.core.tag)} · ${dateUtc(p.core.t)}</b></div>` : ''}
     <p class="sm">Status czytam z oficjalnej listy bitcoin/bips. „Gotowa propozycja” znaczy tylko, że autorzy skończyli opis. Aktywacja wymaga jeszcze zgody górników i użytkowników, dlatego nie pokazuję dat: lista ich nie podaje. Komputer kwantowy, który złamałby podpisy Bitcoina, dziś nie istnieje; ryzyko rośnie, jeśli ochrona zostanie szkicem przez lata. To temat na dekadę, nie sygnał do kupna ani sprzedaży.</p></details>`;
 }

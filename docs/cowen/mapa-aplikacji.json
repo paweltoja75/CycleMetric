@@ -40,7 +40,7 @@
         {
           "id": "kalkulator",
           "nazwa": "Szybki kalkulator",
-          "co_pokazuje": "Ile BTC za daną kwotę i cenę wejścia; horyzont Saylora: pieniądz, kredyt czy kapitał."
+          "co_pokazuje": "Ile BTC za daną kwotę i cenę wejścia; horyzont Saylora: pieniądz, kredyt czy kapitał. Bon USA czy stablecoin: odsetki po roku i jakie ryzyko pokrywa premia."
         }
       ]
     },
@@ -205,7 +205,7 @@
         {
           "id": "hashribbons",
           "nazwa": "Hash Ribbons",
-          "co_pokazuje": "Kapitulacja i odbicie górników z hashrate; zmienność hashrate 30 dni i jej percentyl. Protokół i ryzyko kwantowe: status soft forków (BIP 54, 110, 119, 347, 348, 360, 361) i ostatnie wydanie Bitcoin Core."
+          "co_pokazuje": "Kapitulacja i odbicie górników z hashrate; zmienność hashrate 30 dni i jej percentyl. Protokół i ryzyko kwantowe: status soft forków (BIP 54, 110, 119, 347, 348, 360, 361) i ostatnie wydanie Bitcoin Core. Udział podaży BTC z ujawnionym kluczem publicznym (Glassnode)."
         },
         {
           "id": "stables",
@@ -251,7 +251,7 @@
         {
           "id": "rates",
           "nazwa": "Stopy i spready",
-          "co_pokazuje": "Fed, 2Y, 10Y, realna 10Y (TIPS), premia terminowa, inflacja oczekiwana, różnica 2Y−Fed, Fed i EBC względem stopy neutralnej, obligacje a zwrot BTC i złota, czego rynek oczekuje od Fed (bony 3M–2Y), spready HY i CCC; szczyt 2Y → pierwsza obniżka (historia 2000–2024 i okno cięcia), seria 2Y−Fed, percentyl cyklu kredytowego HY i CCC; indeks dolara DXY przy oporze 106–107, koszt alternatywy (BTC 12 mies. i 4 lata a bon 1Y), reżim dezinflacji (podażowa czy popytowa), odnośniki do Liquidity Risk Score i cyklu Fed. Kontrakty SOFR kwartał po kwartale: kształt krzywej, szczyt, dołek, odwrócone kwartały."
+          "co_pokazuje": "Fed, 2Y, 10Y, realna 10Y (TIPS), premia terminowa, inflacja oczekiwana, różnica 2Y−Fed, Fed i EBC względem stopy neutralnej, obligacje a zwrot BTC i złota, czego rynek oczekuje od Fed (bony 3M–2Y), spready HY i CCC; szczyt 2Y → pierwsza obniżka (historia 2000–2024 i okno cięcia), seria 2Y−Fed, percentyl cyklu kredytowego HY i CCC; indeks dolara DXY przy oporze 106–107, koszt alternatywy (BTC 12 mies. i 4 lata a bon 1Y), reżim dezinflacji (podażowa czy popytowa), odnośniki do Liquidity Risk Score i cyklu Fed. Kontrakty SOFR kwartał po kwartale: kształt krzywej, szczyt, dołek, odwrócone kwartały. Bon 3M a oprocentowanie USDC i USDT (Aave) w wierszu i na wykresie. Presja długu AI na 10Y: indeks 0–100, CapEx i nowy dług Big Tech, prognoza podaży obligacji."
         },
         {
           "id": "curve",
@@ -271,7 +271,7 @@
         {
           "id": "calendar",
           "nazwa": "Kalendarz makro",
-          "co_pokazuje": "Najbliższe publikacje (CPI, FOMC, NFP…), ostatnie odczyty i znaczenie dla BTC. Te same terminy widać jako kółka z liczbą na wykresach Startu i Chart Lab."
+          "co_pokazuje": "Najbliższe publikacje (CPI, FOMC, NFP…), ostatnie odczyty i znaczenie dla BTC. Te same terminy widać jako kółka z liczbą na wykresach Startu i Chart Lab. Przełącznik „Regulacje krypto”: odliczanie do GENIUS Act, AMLR i terminów FCA (w Memo dnia, gdy bliżej niż 30 dni)."
         },
         {
           "id": "business",
@@ -297,7 +297,7 @@
         {
           "id": "commodities",
           "nazwa": "Surowce i energia",
-          "co_pokazuje": "Ropa, diesel, gaz, metale i złoto z ryzykiem 0–1; destrukcja popytu (miedź + ropa vs inflacja oczekiwana), kaskada BTC → miedź → ropa → akcje; proporcje cyklu; miedź/złoto jako „uczciwa” rentowność 10Y (Gundlach)."
+          "co_pokazuje": "Ropa, diesel, gaz, metale i złoto z ryzykiem 0–1; destrukcja popytu (miedź + ropa vs inflacja oczekiwana), kaskada BTC → miedź → ropa → akcje; proporcje cyklu; miedź/złoto jako „uczciwa” rentowność 10Y (Gundlach). Napięcie surowcowo-handlowe 0–100 (metale + niepewność handlowa)."
         },
         {
           "id": "bottomorder",
@@ -498,7 +498,10 @@
         "On-chain i ETF: luka do ceny realizowanej w procentach, dni pod nią w każdej bessie, miesięczne przepływy ETF z rekordami i nastrój ETF z 14 dni.",
         "Dno: okno 14–21 dni po wyrzucie wolumenu, obrót ze wszystkich giełd, S&P 500 przy 200-tygodniowej średniej i próg 50% zniesienia w Poziomach.",
         "Makro: kontrakty SOFR kwartał po kwartale, mapa cieplna stresu, lepkość rynku pieniężnego, macierz reżimów, kapitał od szczytu złota, najlepsze i najgorsze dni oraz czas powrotu do szczytu.",
-        "Protokół Bitcoina i ryzyko kwantowe w Hash Ribbons: status soft forków prosto z oficjalnej listy. W Chart Lab nowy wskaźnik Podłoga ceny.",
+        "Protokół Bitcoina i ryzyko kwantowe w Hash Ribbons: status soft forków prosto z oficjalnej listy i udział monet z ujawnionym kluczem. W Chart Lab nowy wskaźnik Podłoga ceny.",
+        "Kalendarz makro: przycisk Regulacje krypto odlicza dni do GENIUS Act, AMLR i terminów FCA. Najbliższy termin trafia do Memo dnia.",
+        "Bon USA czy stablecoin: porównanie stawek w Stopach i spreadach oraz kalkulator, który mówi, jakie ryzyko pokrywa premia.",
+        "Presja długu AI na rentowności 10Y z wydatkami Big Tech, a w Surowcach napięcie surowcowo-handlowe.",
         "Naprawa: pobrane dane zajmowały całą pamięć aplikacji i nowe mogły się nie zapisywać. Teraz są zapisywane dużo zwięźlej."
       ]
     },

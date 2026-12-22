@@ -30,11 +30,14 @@ export const CHANGELOG: Release[] = [
       'On-chain i ETF: luka do ceny realizowanej w procentach, dni pod nią w każdej bessie, miesięczne przepływy ETF z rekordami i nastrój ETF z 14 dni.',
       'Dno: okno 14–21 dni po wyrzucie wolumenu, obrót ze wszystkich giełd, S&P 500 przy 200-tygodniowej średniej i próg 50% zniesienia w Poziomach.',
       'Makro: kontrakty SOFR kwartał po kwartale, mapa cieplna stresu, lepkość rynku pieniężnego, macierz reżimów, kapitał od szczytu złota, najlepsze i najgorsze dni oraz czas powrotu do szczytu.',
-      'Protokół Bitcoina i ryzyko kwantowe w Hash Ribbons: status soft forków prosto z oficjalnej listy. W Chart Lab nowy wskaźnik Podłoga ceny.',
+      'Protokół Bitcoina i ryzyko kwantowe w Hash Ribbons: status soft forków prosto z oficjalnej listy i udział monet z ujawnionym kluczem. W Chart Lab nowy wskaźnik Podłoga ceny.',
+      'Kalendarz makro: przycisk Regulacje krypto odlicza dni do GENIUS Act, AMLR i terminów FCA. Najbliższy termin trafia do Memo dnia.',
+      'Bon USA czy stablecoin: porównanie stawek w Stopach i spreadach oraz kalkulator, który mówi, jakie ryzyko pokrywa premia.',
+      'Presja długu AI na rentowności 10Y z wydatkami Big Tech, a w Surowcach napięcie surowcowo-handlowe.',
       'Naprawa: pobrane dane zajmowały całą pamięć aplikacji i nowe mogły się nie zapisywać. Teraz są zapisywane dużo zwięźlej.',
-      ],
-    },
-    {
+    ],
+  },
+  {
     version: '1.39.14',
     changes: ['fix'],
     date: '22.12.2026',

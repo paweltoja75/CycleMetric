@@ -1,7 +1,7 @@
 /** Kopia zapasowa: eksport i import danych użytkownika jako wersjonowany JSON (spec. pkt 9). */
 
 export const BACKUP_SCHEMA = 1;
-const CACHE_KEYS = /^(cm_market_cache_v1|cm_extra_cache_v1|cm_onchain_v1|cm_fred_.*|cm_eq_.*|cm_rcap_v\d|cm_sr3_v1|cm_aggvol_v1|cm_proto_v1|cm_backup_prev|cm_gemini_key|cm_cowen_v1|cm_creator_mode|cm_app_map|cm_bot_token|cm_bot_v1)$/;
+const CACHE_KEYS = /^(cm_market_cache_v1|cm_extra_cache_v1|cm_onchain_v1|cm_fred_.*|cm_eq_.*|cm_rcap_v\d|cm_sr3_v1|cm_aggvol_v1|cm_proto_v1|cm_sty_v1|cm_btcx_v1|cm_backup_prev|cm_gemini_key|cm_cowen_v1|cm_creator_mode|cm_app_map|cm_bot_token|cm_bot_v1)$/;
 
 export interface BackupFile {
   app: 'CycleMetric by SAZ';

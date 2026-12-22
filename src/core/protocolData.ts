@@ -20,6 +20,15 @@ export const TRACKED_BIPS: Array<{ n: number; what: string; quantum?: boolean }>
   { n: 110, what: 'tymczasowe ograniczenie danych w transakcjach' },
 ];
 
+/**
+ * Udział podaży BTC z ujawnionym kluczem publicznym (sugestie #263.6, #263.7). Pomiary Glassnode cytowane w prasie
+ * 26.11.2026; darmowego API nie ma, więc wartości wpisane na stałe i datowane.
+ */
+export const EXPOSED: Array<{ label: string; pct: number }> = [{ label: 'początek 2021', pct: 24.8 }, { label: 'maj 2026', pct: 30.2 }, { label: '10.11.2026', pct: 35.4 }];
+export const EXPOSED_BTC = 7.12e6;
+/** Najstarsze adresy (P2PK, m.in. z czasów Satoshiego): klucz widoczny od początku. */
+export const EXPOSED_P2PK = 1.71e6;
+
 const STATUS: Record<string, string> = {
   Draft: 'szkic', Complete: 'gotowa propozycja', Deployed: 'wdrożona', Closed: 'zamknięta',
   Proposed: 'gotowa propozycja', Final: 'wdrożona', Active: 'wdrożona', Rejected: 'odrzucona', Withdrawn: 'wycofana', Deferred: 'odłożona',

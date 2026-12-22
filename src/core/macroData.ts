@@ -81,6 +81,7 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'DHHNGSP', name: 'Gaz ziemny Henry Hub', unit: 'USD/MMBtu', freq: 'D', since: '2005-01-01' },
   { id: 'PURANUSDM', name: 'Uran', unit: 'USD/lb', freq: 'M', since: '1990-01-01' },
   { id: 'PCOPPUSDM', name: 'Miedź', unit: 'USD/t', freq: 'M', since: '1990-01-01' },
+  { id: 'PTINUSDM', name: 'Cyna', unit: 'USD/t', freq: 'M', since: '1990-01-01' },
   { id: 'PNICKUSDM', name: 'Nikiel', unit: 'USD/t', freq: 'M', since: '1990-01-01' },
   { id: 'PALUMUSDM', name: 'Aluminium', unit: 'USD/t', freq: 'M', since: '1990-01-01' },
   { id: 'DHOILNYH', name: 'Olej opałowy / diesel (NY Harbor)', unit: 'USD/gal', freq: 'D', since: '2005-01-01' },
@@ -102,6 +103,8 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'IR3TIB01KRM156N', name: 'Stopa 3M Korea Płd.', unit: '%', freq: 'M', since: '2000-01-01' },
   // sugestie #227, #239, #240: inwestycje firm w sprzęt IT (serwery, centra danych AI), BEA przez FRED
   { id: 'Y033RC1Q027SBEA', name: 'Inwestycje w sprzęt IT (BEA)', unit: 'mld USD rocznie', freq: 'Q', since: '1990-01-01' },
+  // sugestie #262: nowe obligacje firm netto (stopa roczna, Fed Z.1), składnik indeksu presji długu AI
+  { id: 'NCBCBLQ027S', name: 'Nowe obligacje firm netto', unit: 'mln USD rocznie', freq: 'Q', since: '1980-01-01' },
   // sugestie 22.12.2026 (#258): lepkość rynku pieniężnego (repo, stopa od rezerw, krótki dług banków)
   { id: 'SOFR', name: 'SOFR (repo)', unit: '%', freq: 'D', since: '2023-07-01' },
   { id: 'SOFR99', name: 'SOFR, 99. percentyl', unit: '%', freq: 'D', since: '2023-07-01' },

@@ -442,3 +442,49 @@ export function viscosity(get: Get, now = Date.now()): { score: number; parts: V
   }
   return parts.length >= 2 ? { score: parts.reduce((a, p) => a + p.score, 0) / parts.length, parts } : null;
 }
+
+/* ---------- Pakiety #262 i #263: dług AI, napięcie surowcowe, bon a stablecoin, klucze publiczne ---------- */
+
+/** Percentyl każdego punktu liczony tylko z przeszłości (0–100), od `min` obserwacji. */
+export function pastPercentile(p: Point[], min = 20): Point[] {
+  const out: Point[] = [];
+  for (let i = min; i < p.length; i++) {
+    let below = 0;
+    for (let k = 0; k < i; k++) if (p[k][1] < p[i][1]) below++;
+    out.push([p[i][0], (below / i) * 100]);
+  }
+  return out;
+}
+
+/**
+ * Indeks presji długu AI 0–100 (#262.1): średnia percentyli (1) inwestycji w sprzęt IT do PKB
+ * i (2) nowych obligacji firm netto do PKB (średnia 4 kwartałów, stopa roczna, mln USD).
+ */
+export function aiDebtIndex(it: Point[], bonds: Point[], gdp: Point[]): { idx: Point[]; itShare: number; bondShare: number; at: number } | null {
+  const g = new Map(gdp);
+  const a = it.filter(([t]) => g.has(t)).map(([t, v]) => [t, (v / g.get(t)!) * 100] as Point);
+  const b = bonds.slice(3).map(([t], i) => [t, bonds.slice(i, i + 4).reduce((s, x) => s + x[1], 0) / 4 / 1000] as Point)
+    .filter(([t]) => g.has(t)).map(([t, v]) => [t, (v / g.get(t)!) * 100] as Point);
+  const pb = new Map(pastPercentile(b));
+  const idx = pastPercentile(a).filter(([t]) => pb.has(t)).map(([t, v]) => [t, (v + pb.get(t)!) / 2] as Point);
+  if (!idx.length) return null;
+  const t = idx[idx.length - 1][0];
+  return { idx, itShare: a.find((x) => x[0] === t)![1], bondShare: b.find((x) => x[0] === t)![1], at: t };
+}
+
+/** Napięcie surowcowo-handlowe 0–100 (#262.2): percentyl zmiany r/r koszyka metali i percentyl niepewności handlowej. */
+export function mineralTension(metals: Point[][], trade: Point[]): { score: number; metals: number; metalsYoy: number; trade: number; at: number } | null {
+  const yo = metals.filter((m) => m.length > 32).map((m) => new Map(m.slice(12).map(([t, v], i) => [t, (v / m[i][1] - 1) * 100] as Point)));
+  if (yo.length < 2 || trade.length < 21) return null;
+  const basket = [...yo[0].keys()].filter((t) => yo.every((y) => y.has(t))).map((t) => [t, yo.reduce((s, y) => s + y.get(t)!, 0) / yo.length] as Point);
+  const m = pastPercentile(basket).at(-1), e = pastPercentile(trade).at(-1);
+  if (!m || !e) return null;
+  return { score: (m[1] + e[1]) / 2, metals: m[1], metalsYoy: basket.at(-1)![1], trade: e[1], at: Math.min(m[0], e[0]) };
+}
+
+/** Bon skarbowy a stablecoin (#263.1): odsetki po roku i jaką roczną szansę utraty całości pokrywa premia. */
+export function billVsStable(amount: number, bill: number, stable: number): { bill: number; stable: number; premium: number; breakEven: number } {
+  // oczekiwany wynik równy, gdy (1 − p)(1 + s) = 1 + b
+  const breakEven = Math.max(0, 1 - (1 + bill / 100) / (1 + stable / 100)) * 100;
+  return { bill: (amount * bill) / 100, stable: (amount * stable) / 100, premium: stable - bill, breakEven };
+}

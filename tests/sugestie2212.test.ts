@@ -9,6 +9,9 @@ import { bottomWatch } from '../src/math/compass';
 import { INDICATORS } from '../src/math/indicators';
 import { yahooSpan } from '../src/core/equityData';
 import { packPts, unpackPts } from '../src/core/packPts';
+import { parseYield, weeklyYield } from '../src/core/stableYield';
+import { parseTimeseries, sumTech } from '../src/core/bigTechCapex';
+import { CRYPTO_REGS, regDays, regsSoon } from '../src/data/cryptoRegs';
 import type { Point } from '../src/math/stats';
 
 const DAY = 86_400_000;
@@ -172,5 +175,47 @@ describe('zwarty zapis serii w pamięci telefonu', () => {
     expect(unpackPts(packPts(p))).toEqual(p);
     expect(unpackPts(p)).toBe(p);
     expect(unpackPts(null)).toEqual([]);
+  });
+});
+
+describe('pakiety #262 i #263', () => {
+  const q = (v: number[]): Point[] => v.map((x, i) => [Date.UTC(1990 + Math.floor(i / 4), (i % 4) * 3, 1), x] as Point);
+  it('percentyl patrzy tylko w przeszłość', () => {
+    const p = pts([...Array(20).keys()].map((x) => x + 1).concat([100, 0]));
+    expect(S.pastPercentile(p).map((x) => x[1])).toEqual([100, 0]);
+  });
+  it('indeks długu AI rośnie, gdy rosną oba składniki; bez danych = null', () => {
+    const n = 40, up = q(Array.from({ length: n }, (_, i) => 100 + i * i)), gdp = q(Array(n).fill(10_000));
+    const r = S.aiDebtIndex(up, up.map(([t, v]) => [t, v * 1000] as Point), gdp)!;
+    expect(r.idx.at(-1)![1]).toBe(100);
+    expect(r.itShare).toBeCloseTo((100 + 39 * 39) / 100, 5);
+    expect(S.aiDebtIndex([], up, gdp)).toBeNull();
+  });
+  it('napięcie surowcowe łączy metale i niepewność handlową', () => {
+    const m = pts(Array.from({ length: 60 }, (_, i) => 100 * 1.001 ** (i * i)));
+    expect(S.mineralTension([m, m], pts(Array.from({ length: 60 }, (_, i) => i)))!.score).toBe(100);
+    expect(S.mineralTension([m], [])).toBeNull();
+  });
+  it('bon a stablecoin: premia i próg ryzyka', () => {
+    const r = S.billVsStable(1000, 4, 5);
+    expect([r.bill, r.stable, r.premium]).toEqual([40, 50, 1]);
+    expect(1000 * (1 - r.breakEven / 100) * 1.05).toBeCloseTo(1040, 6);
+    expect(S.billVsStable(1000, 5, 4).breakEven).toBe(0);
+  });
+  it('czyta stawki z DefiLlama i uśrednia tygodniami', () => {
+    const y = parseYield({ data: [{ timestamp: '2026-12-01T23:01:00.000Z', apyBase: 4, apy: 5 }, { timestamp: 'x', apyBase: 1 }, { timestamp: '2026-12-02T23:01:00.000Z', apyBase: null, apy: 3 }] });
+    expect(y).toEqual([[Date.UTC(2026, 11, 1), 4], [Date.UTC(2026, 11, 2), 3]]);
+    expect(weeklyYield(pts([9, 1, 2, 3, 4, 5, 6, 7]))).toEqual([[T0 + 7 * DAY, 4]]);
+  });
+  it('CapEx i dług Big Tech: suma tylko z lat, które podały wszystkie spółki', () => {
+    const j = (y: string, c: number): unknown => ({ timeseries: { result: [{ annualCapitalExpenditure: [null, { asOfDate: `${y}-12-31`, reportedValue: { raw: -c * 1e9 } }] }, { trailingCapitalExpenditure: [{ asOfDate: '2026-09-30', reportedValue: { raw: -9e9 } }] }, { annualIssuanceOfDebt: [{ asOfDate: `${y}-12-31`, reportedValue: { raw: 2e9 } }] }] } });
+    expect(sumTech([parseTimeseries(j('2025', 5)), parseTimeseries(j('2025', 6))])).toEqual([{ y: '2025', capex: 11, debt: 4 }, { y: 'ttm', capex: 18, debt: 0 }]);
+    expect(sumTech([parseTimeseries(j('2025', 5)), parseTimeseries(j('2024', 6))]).map((r) => r.y)).toEqual(['ttm']);
+  });
+  it('terminy regulacji: odliczanie i okno do Memo', () => {
+    const now = Date.UTC(2026, 11, 22, 12);
+    expect(regDays(CRYPTO_REGS[0], now)).toBe(27);
+    expect(regsSoon(30, now).map((r) => r.date)).toEqual(['2027-01-18']);
+    expect(CRYPTO_REGS.map((r) => r.date)).toEqual([...CRYPTO_REGS.map((r) => r.date)].sort());
   });
 });

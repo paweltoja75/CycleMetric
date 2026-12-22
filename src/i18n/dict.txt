@@ -2415,3 +2415,46 @@ surowce i energia, akcje cykliczne; najsłabiej obligacje|commodities and energy
 gotówka i krótkie bony, złoto; najsłabiej akcje|cash and short bills, gold; weakest: stocks
 długie obligacje, potem akcje defensywne; najsłabiej surowce|long bonds, then defensive stocks; weakest: commodities
 akcje (zwłaszcza wzrostowe i technologiczne), BTC; najsłabiej surowce|stocks (especially growth and tech), BTC; weakest: commodities
+Regulacje krypto|Crypto regulation
+Harmonogram regulacji krypto|Crypto regulation timeline
+wszystkie w mocy|all in force
+obowiązuje|in force
+GENIUS Act wchodzi w życie|GENIUS Act takes effect
+FCA: koniec okna wniosków|FCA: application window closes
+AMLR: koniec anonimowych kont krypto|AMLR: end of anonymous crypto accounts
+FCA: start pełnego systemu|FCA: full regime starts
+Dla Ciebie:|For you:
+Stablecoiny dolarowe mogą emitować tylko podmioty z zezwoleniem, z pełnym pokryciem w gotówce i bonach.|Only licensed entities may issue dollar stablecoins, fully backed by cash and T-bills.
+Emitent nie może płacić odsetek posiadaczom. Nagrody giełd to osobna sprawa i mogą się zmienić, więc sprawdź warunki swojej.|The issuer may not pay interest to holders. Exchange rewards are a separate matter and may change, so check your exchange's terms.
+Do tego dnia firmy krypto składają wnioski o zezwolenie w nowym systemie.|Crypto firms must apply for authorisation under the new regime by this day.
+Giełda bez wniosku może ograniczyć usługi dla klientów z Wielkiej Brytanii.|An exchange that has not applied may limit services for UK customers.
+Giełdy i kantory w UE nie mogą prowadzić anonimowych kont ani obsługiwać monet ukrywających transakcje (np. Monero). Limit płatności gotówką w firmach: # EUR.|EU exchanges may not keep anonymous accounts or handle coins that hide transactions (e.g. Monero). Cash payment limit in business: EUR #.
+Dotyczy też Polski. Portfel, do którego sam masz klucze, pozostaje legalny.|Applies in Poland too. A wallet whose keys you hold yourself stays legal.
+Działalność krypto wymaga zezwolenia FCA.|Crypto business requires FCA authorisation.
+Firmy bez zgody mogą stracić prawo do obsługi klientów.|Firms without approval may lose the right to serve customers.
+Daty z ustaw i komunikatów urzędów (stan #), mogą zostać przesunięte. To opis, nie porada prawna. Termin bliższy niż #dni pojawia się też w Memo dnia.|Dates from laws and official notices (as of #), they may be moved. A description, not legal advice. A deadline closer than # days also appears in the Daily memo.
+Bon USA czy stablecoin?|US T-bill or stablecoin?
+ile dostajesz za dodatkowe ryzyko|what you are paid for the extra risk
+Stawka Twojej giełdy, % rocznie|Your exchange's rate, % a year
+Bon skarbowy USA 3M|US 3M T-bill
+Stablecoin (Twoja stawka)|Stablecoin (your rate)
+USDC w Aave (średnia 7 dni)|USDC on Aave (7-day average)
+USDC w Aave|USDC on Aave
+Bon 3M|3M bill
+Presja długu AI|AI debt pressure
+Presja długu AI na 10Y|AI debt pressure on 10Y
+Bon płaci tyle samo lub więcej|The bill pays the same or more
+, a nie ma ryzyka emitenta, giełdy ani kodu.|, with no issuer, exchange or code risk.
+, czyli #USD rocznie. Pokrywa ryzyko tylko wtedy, gdy szansa utraty całości w ciągu roku jest niższa niż #%.|, i.e. # USD a year. It covers the risk only if the chance of losing everything within a year is below #%.
+Bez podatku i kosztów wymiany. Oba warianty są w dolarze, więc kurs USD/PLN działa na nie tak samo. Giełdy nie podają stawek w publicznym API, dlatego swoją wpisujesz ręcznie.|Before tax and conversion costs. Both options are in dollars, so USD/PLN affects them equally. Exchanges do not publish rates in a public API, so you enter yours by hand.
+Bon 3M a stablecoiny|3M bill vs stablecoins
+Podaż długu nie jest dziś wyjątkowa.|Debt supply is not exceptional today.
+Dużo nowego długu szuka kupców.|A lot of new debt is looking for buyers.
+Dużo nowego długu i rosnąca premia terminowa: podaż prawdopodobnie podbija 10Y, co ciąży BTC.|A lot of new debt and a rising term premium: supply is probably pushing 10Y up, which weighs on BTC.
+Dużo nowego długu, ale premia terminowa nie rośnie: rynek na razie go wchłania.|A lot of new debt, but the term premium is not rising: the market is absorbing it so far.
+Napięcie surowcowo-handlowe|Commodity and trade tension
+Podaż obligacji i dług AI: Stopy i spready ›|Bond supply and AI debt: Rates and spreads ›
+Cyna|Tin
+Kwantowy wskaźnik ryzyka podaży|Quantum supply-risk indicator
+początek 2021|early 2021
+maj 2026|May 2026
