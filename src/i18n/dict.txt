@@ -2428,33 +2428,65 @@ Stablecoiny dolarowe mogą emitować tylko podmioty z zezwoleniem, z pełnym pok
 Emitent nie może płacić odsetek posiadaczom. Nagrody giełd to osobna sprawa i mogą się zmienić, więc sprawdź warunki swojej.|The issuer may not pay interest to holders. Exchange rewards are a separate matter and may change, so check your exchange's terms.
 Do tego dnia firmy krypto składają wnioski o zezwolenie w nowym systemie.|Crypto firms must apply for authorisation under the new regime by this day.
 Giełda bez wniosku może ograniczyć usługi dla klientów z Wielkiej Brytanii.|An exchange that has not applied may limit services for UK customers.
-Giełdy i kantory w UE nie mogą prowadzić anonimowych kont ani obsługiwać monet ukrywających transakcje (np. Monero). Limit płatności gotówką w firmach: # EUR.|EU exchanges may not keep anonymous accounts or handle coins that hide transactions (e.g. Monero). Cash payment limit in business: EUR #.
-Dotyczy też Polski. Portfel, do którego sam masz klucze, pozostaje legalny.|Applies in Poland too. A wallet whose keys you hold yourself stays legal.
+Dotyczy też Polski. Portfel z własnymi kluczami pozostaje legalny.|Applies in Poland too. A wallet whose keys you hold yourself stays legal.
 Działalność krypto wymaga zezwolenia FCA.|Crypto business requires FCA authorisation.
 Firmy bez zgody mogą stracić prawo do obsługi klientów.|Firms without approval may lose the right to serve customers.
-Daty z ustaw i komunikatów urzędów (stan #), mogą zostać przesunięte. To opis, nie porada prawna. Termin bliższy niż #dni pojawia się też w Memo dnia.|Dates from laws and official notices (as of #), they may be moved. A description, not legal advice. A deadline closer than # days also appears in the Daily memo.
 Bon USA czy stablecoin?|US T-bill or stablecoin?
 ile dostajesz za dodatkowe ryzyko|what you are paid for the extra risk
 Stawka Twojej giełdy, % rocznie|Your exchange's rate, % a year
-Bon skarbowy USA 3M|US 3M T-bill
 Stablecoin (Twoja stawka)|Stablecoin (your rate)
-USDC w Aave (średnia 7 dni)|USDC on Aave (7-day average)
 USDC w Aave|USDC on Aave
-Bon 3M|3M bill
 Presja długu AI|AI debt pressure
-Presja długu AI na 10Y|AI debt pressure on 10Y
 Bon płaci tyle samo lub więcej|The bill pays the same or more
 , a nie ma ryzyka emitenta, giełdy ani kodu.|, with no issuer, exchange or code risk.
-, czyli #USD rocznie. Pokrywa ryzyko tylko wtedy, gdy szansa utraty całości w ciągu roku jest niższa niż #%.|, i.e. # USD a year. It covers the risk only if the chance of losing everything within a year is below #%.
 Bez podatku i kosztów wymiany. Oba warianty są w dolarze, więc kurs USD/PLN działa na nie tak samo. Giełdy nie podają stawek w publicznym API, dlatego swoją wpisujesz ręcznie.|Before tax and conversion costs. Both options are in dollars, so USD/PLN affects them equally. Exchanges do not publish rates in a public API, so you enter yours by hand.
-Bon 3M a stablecoiny|3M bill vs stablecoins
 Podaż długu nie jest dziś wyjątkowa.|Debt supply is not exceptional today.
 Dużo nowego długu szuka kupców.|A lot of new debt is looking for buyers.
-Dużo nowego długu i rosnąca premia terminowa: podaż prawdopodobnie podbija 10Y, co ciąży BTC.|A lot of new debt and a rising term premium: supply is probably pushing 10Y up, which weighs on BTC.
 Dużo nowego długu, ale premia terminowa nie rośnie: rynek na razie go wchłania.|A lot of new debt, but the term premium is not rising: the market is absorbing it so far.
 Napięcie surowcowo-handlowe|Commodity and trade tension
 Podaż obligacji i dług AI: Stopy i spready ›|Bond supply and AI debt: Rates and spreads ›
 Cyna|Tin
 Kwantowy wskaźnik ryzyka podaży|Quantum supply-risk indicator
-początek 2021|early 2021
-maj 2026|May 2026
+bon #% · USDC #% · USDT #% (Aave, średnia #dni). Bon płaci więcej i nie ma ryzyka emitenta ani kodu: trzymanie stablecoinów dla odsetek się dziś nie opłaca.|bill #% · USDC #% · USDT #% (Aave, # day average). The bill pays more and has no issuer or code risk: holding stablecoins for interest does not pay off today.
+bon #% · USDC #% · USDT — (Aave, średnia #dni). Bon płaci więcej i nie ma ryzyka emitenta ani kodu: trzymanie stablecoinów dla odsetek się dziś nie opłaca.|bill #% · USDC #% · USDT — (Aave, # day average). The bill pays more and has no issuer or code risk: holding stablecoins for interest does not pay off today.
+bon #% · USDC #% · USDT #% (Aave, średnia #dni). Premia jest mała jak na ryzyko emitenta, giełdy i kodu.|bill #% · USDC #% · USDT #% (Aave, # day average). The premium is small for the issuer, exchange and code risk.
+bon #% · USDC #% · USDT — (Aave, średnia #dni). Premia jest mała jak na ryzyko emitenta, giełdy i kodu.|bill #% · USDC #% · USDT — (Aave, # day average). The premium is small for the issuer, exchange and code risk.
+bon #% · USDC #% · USDT #% (Aave, średnia #dni). Premia jest wyraźna: rynek chce pożyczać dolary pod krypto, a to zwykle znak rosnącego apetytu na dźwignię.|bill #% · USDC #% · USDT #% (Aave, # day average). The premium is clear: the market wants to borrow dollars against crypto, usually a sign of growing appetite for leverage.
+bon #% · USDC #% · USDT — (Aave, średnia #dni). Premia jest wyraźna: rynek chce pożyczać dolary pod krypto, a to zwykle znak rosnącego apetytu na dźwignię.|bill #% · USDC #% · USDT — (Aave, # day average). The premium is clear: the market wants to borrow dollars against crypto, usually a sign of growing appetite for leverage.
+Średnia z dwóch percentyli liczonych tylko z przeszłości: inwestycje w sprzęt IT (#% PKB) i nowe obligacje firm netto (#% PKB, średnia #kwartałów). Obligacje obejmują wszystkie firmy niefinansowe, bo darmowej serii samego długu AI nie ma. Stan na kwartał od #|Average of two percentiles computed from past data only: IT equipment investment (#% of GDP) and net new corporate bonds (#% of GDP, # quarter average). Bonds cover all non-financial companies, as there is no free series for AI debt alone. Quarter starting #
+Amazon, Microsoft, Alphabet, Meta i Oracle razem, mld USD:|Amazon, Microsoft, Alphabet, Meta and Oracle combined, USD bn:
+nowy dług|new debt
+Lata obrotowe spółek, ze sprawozdań (Yahoo Finance). Nowy dług to kwota brutto, bez odejmowania spłat.|Company fiscal years, from filings (Yahoo Finance). New debt is gross, before repayments.
+Prognoza JPMorgan z #w #r. rekordowe ok. #bln USD nowych obligacji firm o dobrym ratingu, w tym ok. #mld USD na AI. To prognoza banku, wpisana na stałe.|JPMorgan forecast from #in #a record of about # trillion USD of new investment-grade corporate bonds, including about # billion USD for AI. A bank forecast, entered by hand.
+to stawka za pożyczanie dolarów pod krypto: gdy rośnie wysoko nad bon #M, rynek bierze dźwignię.|is the rate for borrowing dollars against crypto: when it rises far above the #M bill, the market is taking on leverage.
+(lewa oś, #–#) pokazuje, ile nowego długu i inwestycji w sprzęt musi wchłonąć rynek.|(left axis, #–#) shows how much new debt and equipment investment the market must absorb.
+Bon skarbowy USA #M|US #M T-bill
+USDC w Aave (średnia #dni)|USDC on Aave (#day average)
+Bon #M|#M bill
+Bon #M a stablecoiny|#M bill vs stablecoins
+Presja długu AI na #Y|AI debt pressure on #Y
+Dużo nowego długu i rosnąca premia terminowa: podaż prawdopodobnie podbija #Y, co ciąży BTC.|A lot of new debt and a rising term premium: supply is probably pushing #Y up, which weighs on BTC.
+początek #|early #
+maj #|May #
+#% rocznie|#% a year
+#mies.|# mo.
+Giełdy i kantory w UE nie mogą prowadzić anonimowych kont ani obsługiwać monet ukrywających transakcje (np. Monero). Limit płatności gotówką w firmach: #EUR.|EU exchanges may not keep anonymous accounts or handle coins that hide transactions (e.g. Monero). Business cash payment limit: #EUR.
+Daty z ustaw i komunikatów urzędów (stan #), mogą zostać przesunięte. To opis, nie porada prawna. Termin bliższy niż #dni pojawia się też w Memo dnia.|Dates from laws and official notices (as of #), they may be moved. A description, not legal advice. A deadline within #days also appears in the Daily memo.
+, czyli #USD rocznie. Pokrywa ryzyko tylko wtedy, gdy szansa utraty całości w ciągu roku jest niższa niż #%.|, i.e. #USD a year. It covers the risk only if the chance of losing everything within a year is below #%.
+Premia +#pp|Premium +#pp
+monety, których klucz publiczny widać w sieci: ok. #mln BTC, dziś #mld USD|coins whose public key is visible on-chain: about #million BTC, today #billion USD
+monety, których klucz publiczny widać w sieci: ok. #mln BTC|coins whose public key is visible on-chain: about #million BTC
+Z tego ok. #mln BTC leży na najstarszych adresach i nie da się ich zabezpieczyć bez ruchu właściciela. Większość reszty to adresy użyte ponownie, które wystarczy zmienić na nowe.|Of these, about #million BTC sit on the oldest addresses and cannot be secured unless the owner moves them. Most of the rest are reused addresses that only need replacing with new ones.
+nie używaj drugi raz adresu, z którego szła już wypłata. Pomiary Glassnode, wpisane na stałe, bo darmowego API nie ma.|do not reuse an address that has already sent coins. Glassnode measurements, entered by hand, as there is no free API.
+ujawnione klucze #% podaży · ochrona (BIP #): szkic|exposed keys #% of supply · protection (BIP #): draft
+ujawnione klucze #% podaży · ochrona (BIP #): gotowa propozycja|exposed keys #% of supply · protection (BIP #): completed proposal
+ujawnione klucze #% podaży · ochrona (BIP #): wdrożona|exposed keys #% of supply · protection (BIP #): deployed
+ujawnione klucze #% podaży|exposed keys #% of supply
+Metale do elektroniki i sieci (miedź, nikiel, cyna, aluminium) r/r +#%, wyżej niż w #% historii · niepewność handlowa wyżej niż w #%. Metale drożeją i trwa spór handlowy: ryzyko inflacji kosztowej i opóźnień w dostawach chipów. Darmowych danych o zapasach minerałów krytycznych nie ma. Dane do #|Metals for electronics and grids (copper, nickel, tin, aluminium) y/y +#%, higher than in #% of history · trade uncertainty higher than in #%. Metals are rising and the trade dispute goes on: risk of cost inflation and chip delivery delays. There is no free data on critical mineral stockpiles. Data to #
+Metale do elektroniki i sieci (miedź, nikiel, cyna, aluminium) r/r +#%, wyżej niż w #% historii · niepewność handlowa wyżej niż w #%. Spór handlowy trwa, ale metale nie drożeją: rynek nie widzi niedoboru. Darmowych danych o zapasach minerałów krytycznych nie ma. Dane do #|Metals for electronics and grids (copper, nickel, tin, aluminium) y/y +#%, higher than in #% of history · trade uncertainty higher than in #%. The trade dispute goes on but metals are not rising: the market sees no shortage. There is no free data on critical mineral stockpiles. Data to #
+Metale do elektroniki i sieci (miedź, nikiel, cyna, aluminium) r/r +#%, wyżej niż w #% historii · niepewność handlowa wyżej niż w #%. Bez wyraźnego napięcia w obu miejscach naraz. Darmowych danych o zapasach minerałów krytycznych nie ma. Dane do #|Metals for electronics and grids (copper, nickel, tin, aluminium) y/y +#%, higher than in #% of history · trade uncertainty higher than in #%. No clear tension in both places at once. There is no free data on critical mineral stockpiles. Data to #
+Metale do elektroniki i sieci (miedź, nikiel, cyna, aluminium) r/r −#%, wyżej niż w #% historii · niepewność handlowa wyżej niż w #%. Metale drożeją i trwa spór handlowy: ryzyko inflacji kosztowej i opóźnień w dostawach chipów. Darmowych danych o zapasach minerałów krytycznych nie ma. Dane do #|Metals for electronics and grids (copper, nickel, tin, aluminium) y/y −#%, higher than in #% of history · trade uncertainty higher than in #%. Metals are rising and the trade dispute goes on: risk of cost inflation and chip delivery delays. There is no free data on critical mineral stockpiles. Data to #
+Metale do elektroniki i sieci (miedź, nikiel, cyna, aluminium) r/r −#%, wyżej niż w #% historii · niepewność handlowa wyżej niż w #%. Spór handlowy trwa, ale metale nie drożeją: rynek nie widzi niedoboru. Darmowych danych o zapasach minerałów krytycznych nie ma. Dane do #|Metals for electronics and grids (copper, nickel, tin, aluminium) y/y −#%, higher than in #% of history · trade uncertainty higher than in #%. The trade dispute goes on but metals are not rising: the market sees no shortage. There is no free data on critical mineral stockpiles. Data to #
+Metale do elektroniki i sieci (miedź, nikiel, cyna, aluminium) r/r −#%, wyżej niż w #% historii · niepewność handlowa wyżej niż w #%. Bez wyraźnego napięcia w obu miejscach naraz. Darmowych danych o zapasach minerałów krytycznych nie ma. Dane do #|Metals for electronics and grids (copper, nickel, tin, aluminium) y/y −#%, higher than in #% of history · trade uncertainty higher than in #%. No clear tension in both places at once. There is no free data on critical mineral stockpiles. Data to #
+Wielka Brytania|United Kingdom
+UE|EU

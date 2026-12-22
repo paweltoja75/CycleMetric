@@ -69,7 +69,7 @@ function exposedHtml(): string {
   const l = EXPOSED[EXPOSED.length - 1], price = getData().price ?? getData().closes.at(-1)?.[1];
   return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Kwantowy wskaźnik ryzyka podaży<br><span class="sm">monety, których klucz publiczny widać w sieci: ok. ${fx(EXPOSED_BTC / 1e6, 2)} mln BTC${price ? `, dziś ${fx((EXPOSED_BTC * price) / 1e9, 0)} mld USD` : ''}</span></span><b class="wa">${fx(l.pct, 1)}%</b></div>
     ${EXPOSED.map((e) => `<div class="row" style="min-height:28px;gap:8px"><span class="sm" style="width:104px">${esc(e.label)}</span><span style="flex:1;height:7px;border-radius:3px;background:var(--d)"><span style="display:block;height:7px;border-radius:3px;background:#f59e0b;width:${e.pct}%"></span></span><b style="font-size:13px">${fx(e.pct, 1)}%</b></div>`).join('')}
-    <p class="sm">Z tego ok. ${fx(EXPOSED_P2PK / 1e6, 2)} mln BTC leży na najstarszych adresach i nie da się ich zabezpieczyć bez ruchu właściciela. Większość reszty to adresy użyte ponownie, które wystarczy zmienić na nowe. <b>Dla Ciebie:</b> nie używaj drugi raz adresu, z którego już wysyłałeś. Pomiary Glassnode, wpisane na stałe, bo darmowego API nie ma.</p>`;
+    <p class="sm">Z tego ok. ${fx(EXPOSED_P2PK / 1e6, 2)} mln BTC leży na najstarszych adresach i nie da się ich zabezpieczyć bez ruchu właściciela. Większość reszty to adresy użyte ponownie, które wystarczy zmienić na nowe. <b>Dla Ciebie:</b> nie używaj drugi raz adresu, z którego szła już wypłata. Pomiary Glassnode, wpisane na stałe, bo darmowego API nie ma.</p>`;
 }
 
 export function protocolHtml(open: boolean): string {

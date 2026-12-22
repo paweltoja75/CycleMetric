@@ -8,7 +8,7 @@ export interface CryptoReg { date: string; region: string; title: string; what: 
 export const CRYPTO_REGS: CryptoReg[] = [
   { date: '2027-01-18', region: 'USA', title: 'GENIUS Act wchodzi w życie', what: 'Stablecoiny dolarowe mogą emitować tylko podmioty z zezwoleniem, z pełnym pokryciem w gotówce i bonach.', you: 'Emitent nie może płacić odsetek posiadaczom. Nagrody giełd to osobna sprawa i mogą się zmienić, więc sprawdź warunki swojej.' },
   { date: '2027-02-28', region: 'Wielka Brytania', title: 'FCA: koniec okna wniosków', what: 'Do tego dnia firmy krypto składają wnioski o zezwolenie w nowym systemie.', you: 'Giełda bez wniosku może ograniczyć usługi dla klientów z Wielkiej Brytanii.' },
-  { date: '2027-07-10', region: 'UE', title: 'AMLR: koniec anonimowych kont krypto', what: 'Giełdy i kantory w UE nie mogą prowadzić anonimowych kont ani obsługiwać monet ukrywających transakcje (np. Monero). Limit płatności gotówką w firmach: 10 000 EUR.', you: 'Dotyczy też Polski. Portfel, do którego sam masz klucze, pozostaje legalny.' },
+  { date: '2027-07-10', region: 'UE', title: 'AMLR: koniec anonimowych kont krypto', what: 'Giełdy i kantory w UE nie mogą prowadzić anonimowych kont ani obsługiwać monet ukrywających transakcje (np. Monero). Limit płatności gotówką w firmach: 10 000 EUR.', you: 'Dotyczy też Polski. Portfel z własnymi kluczami pozostaje legalny.' },
   { date: '2027-10-25', region: 'Wielka Brytania', title: 'FCA: start pełnego systemu', what: 'Działalność krypto wymaga zezwolenia FCA.', you: 'Firmy bez zgody mogą stracić prawo do obsługi klientów.' },
 ];
 
