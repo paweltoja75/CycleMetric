@@ -20,8 +20,8 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
-    version: '1.40.13',
-    changes: ['new'],
+    version: '1.40.14',
+    changes: ['new', 'fix'],
     date: '22.12.2026',
     title: 'Reżim ryzyka, strategia trendu i nowe sugestie z odcinków',
     items: [
@@ -31,6 +31,7 @@ export const CHANGELOG: Release[] = [
       'Dno: okno 14–21 dni po wyrzucie wolumenu, obrót ze wszystkich giełd, S&P 500 przy 200-tygodniowej średniej i próg 50% zniesienia w Poziomach.',
       'Makro: kontrakty SOFR kwartał po kwartale, mapa cieplna stresu, lepkość rynku pieniężnego, macierz reżimów, kapitał od szczytu złota, najlepsze i najgorsze dni oraz czas powrotu do szczytu.',
       'Protokół Bitcoina i ryzyko kwantowe w Hash Ribbons: status soft forków prosto z oficjalnej listy. W Chart Lab nowy wskaźnik Podłoga ceny.',
+      'Naprawa: pobrane dane zajmowały całą pamięć aplikacji i nowe mogły się nie zapisywać. Teraz są zapisywane dużo zwięźlej.',
     ],
   },
   {

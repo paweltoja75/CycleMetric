@@ -50,7 +50,7 @@ const [, , url = 'http://localhost:4173/', out = 'smoke-out'] = process.argv;
       el.querySelectorAll('details').forEach((d) => { d.open = true; });
       return null;
     }, [k, sel]);
-    await p.waitForTimeout(sel?.includes('com=') ? 5000 : 1200);
+    await p.waitForTimeout(sel?.includes('com=') ? 12000 : 1200);
     const t2 = txt ?? await p.evaluate((k) => document.querySelector(`[data-feat='${k}']`)?.innerText.replace(/\s+/g, ' ').slice(0, 6000) ?? '', k);
     report.push(`${known && !/NaN|undefined|Infinity|\(brak karty\)/.test(t2) ? '✓' : '⚠'} szczegóły ${k} ${sel ?? ''}: ${t2}`);
   }

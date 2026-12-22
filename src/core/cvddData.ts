@@ -3,6 +3,7 @@
  * użytkownika (plan Bitbo Pro++). Klucz jest wpisywany w aplikacji i zostaje
  * tylko w pamięci telefonu, nigdy w repozytorium.
  */
+import { packPts, unpackPts, type Packed } from './packPts';
 export const CVDD_KEY = 'cm_bitbo_key';
 const CACHE = 'cm_cvdd_v1';
 const TTL = 12 * 3600_000;
@@ -119,14 +120,13 @@ export function parseCoinMetricsCsv(csv: string): OnchainSeries {
   return build(rows);
 }
 
-/** Zapis w pamięci telefonu: dzień i liczba w tablicach, 2–3× mniej miejsca niż obiekty (limit pamięci to ok. 5 MB). */
-const pack = (p: CvddPoint[], d: number): Array<[number, number]> => p.map((x) => [Math.round(x.t / 86_400_000), +x.v.toFixed(d)]);
-const unpack = (p: Array<[number, number]>): CvddPoint[] => p.map(([t, v]) => ({ t: t * 86_400_000, v }));
+const toP = (p: CvddPoint[], d: number): Packed => packPts(p.map((x) => [x.t, +x.v.toFixed(d)]));
+const fromP = (p: Packed): CvddPoint[] => unpackPts(p).map(([t, v]) => ({ t, v }));
 
 export function cachedOnchain(): (OnchainSeries & { at: number; note: string }) | null {
   try {
-    const c = JSON.parse(localStorage.getItem(CM_CACHE) || 'null') as { rcap: Array<[number, number]>; rprice: Array<[number, number]>; at: number; note: string } | null;
-    return c ? { ...c, rcap: unpack(c.rcap), rprice: unpack(c.rprice) } : null;
+    const c = JSON.parse(localStorage.getItem(CM_CACHE) || 'null') as { rcap: Packed; rprice: Packed; at: number; note: string } | null;
+    return c ? { ...c, rcap: fromP(c.rcap), rprice: fromP(c.rprice) } : null;
   } catch { return null; }
 }
 
@@ -155,7 +155,7 @@ export async function loadOnchain(): Promise<OnchainSeries & { note: string }> {
   if (d.rcap.length) {
     try {
       localStorage.removeItem('cm_rcap_v2');
-      localStorage.setItem(CM_CACHE, JSON.stringify({ rcap: pack(d.rcap, 0), rprice: pack(d.rprice, 2), at: Date.now(), note }));
+      localStorage.setItem(CM_CACHE, JSON.stringify({ rcap: toP(d.rcap, 0), rprice: toP(d.rprice, 2), at: Date.now(), note }));
     } catch {
       /* za dużo danych */
     }

@@ -6,6 +6,7 @@
  */
 import { fetchWithTimeout } from './dataClient';
 import type { Point } from '../math/stats';
+import { packPts, unpackPts } from './packPts';
 
 export const EQUITIES = {
   SOXX: 'Półprzewodniki (SOXX)', VNQ: 'Nieruchomości REIT (VNQ)',
@@ -60,8 +61,15 @@ export function thinOld(pts: Point[], keepMs = 3 * 365 * 86_400_000): Point[] {
   return pts.filter((p, i) => p[0] >= cut || i % 5 === 0);
 }
 
+function readEq(id: EquityId): Cached | null {
+  try {
+    const c = JSON.parse(localStorage.getItem(KEY + id) || 'null') as Cached | null;
+    return c ? { at: c.at, pts: unpackPts(c.pts) } : null;
+  } catch { return null; }
+}
+
 export function cachedEquity(id: EquityId): Point[] {
-  try { return (JSON.parse(localStorage.getItem(KEY + id) || 'null') as Cached | null)?.pts ?? mem.get(id) ?? []; } catch { return mem.get(id) ?? []; }
+  return readEq(id)?.pts ?? mem.get(id) ?? [];
 }
 
 /** Ostatnio pobrane serie w pamięci: karta działa także wtedy, gdy w telefonie brakuje miejsca na zapis. */
@@ -70,8 +78,7 @@ const mem = new Map<EquityId, Point[]>();
 const inflight = new Map<EquityId, Promise<Point[]>>();
 
 export function loadEquity(id: EquityId): Promise<Point[]> {
-  let c: Cached | null = null;
-  try { c = JSON.parse(localStorage.getItem(KEY + id) || 'null') as Cached | null; } catch { /* brak */ }
+  const c = readEq(id);
   if (c && Date.now() - c.at < TTL && c.pts.length) return Promise.resolve(c.pts);
   if (inflight.has(id)) return inflight.get(id)!;
   const p = (async () => {
@@ -86,7 +93,7 @@ export function loadEquity(id: EquityId): Promise<Point[]> {
     if (pts.length >= 100) {
       pts = pts.map(([t, v]) => [t, +v.toPrecision(6)] as Point);
       mem.set(id, pts);
-      try { localStorage.setItem(KEY + id, JSON.stringify({ at: Date.now(), pts })); } catch { /* brak miejsca */ }
+      try { localStorage.setItem(KEY + id, JSON.stringify({ at: Date.now(), pts: packPts(pts) })); } catch { /* brak miejsca */ }
       return pts;
     }
     return c?.pts ?? [];

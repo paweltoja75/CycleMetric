@@ -7,6 +7,7 @@ import { cashFrom } from '../src/features/macro/goldView';
 import { buildAlerts } from '../src/features/start/alertsView';
 import { bottomWatch } from '../src/math/compass';
 import { INDICATORS } from '../src/math/indicators';
+import { packPts, unpackPts } from '../src/core/packPts';
 import type { Point } from '../src/math/stats';
 
 const DAY = 86_400_000;
@@ -152,5 +153,19 @@ describe('źródła i podpięcia', () => {
     const d = INDICATORS.find((x) => x.id === 'floor')!;
     const o = d.compute([{ t: 0, o: 1, h: 1, l: 1, c: 1, v: 1 }], { lo: 40000, hi: 42500 });
     expect(o.lines.map((l) => l.vals[0])).toEqual([42500, 40000]);
+  });
+});
+
+describe('zwarty zapis serii w pamięci telefonu', () => {
+  it('odtwarza punkty i jest co najmniej 2× krótszy', () => {
+    const p = pts(Array.from({ length: 500 }, (_, i) => 4 + (i % 50) / 100));
+    expect(unpackPts(packPts(p))).toEqual(p);
+    expect(JSON.stringify(packPts(p)).length * 2).toBeLessThan(JSON.stringify(p).length);
+  });
+  it('godziny sesji (Yahoo) i stary format też działają', () => {
+    const p: Point[] = [[T0 + 52_200_000, 1.5], [T0 + DAY + 52_200_000, 2]];
+    expect(unpackPts(packPts(p))).toEqual(p);
+    expect(unpackPts(p)).toBe(p);
+    expect(unpackPts(null)).toEqual([]);
   });
 });

@@ -5,6 +5,7 @@
  */
 import { fetchWithTimeout } from './dataClient';
 import type { Point } from '../math/stats';
+import { packPts, unpackPts } from './packPts';
 
 export const ONCHAIN_SERIES: Array<{ id: string; name: string }> = [
   { id: 'mvrv-zscore', name: 'MVRV Z-Score' },
@@ -43,7 +44,9 @@ export function parseOnchain(raw: unknown): Point[] {
 export function cachedOnchain(): OnchainBundle | undefined {
   try {
     const raw = localStorage.getItem(KEY);
-    return raw ? { ...(JSON.parse(raw) as OnchainBundle), ok: false } : undefined;
+    if (!raw) return undefined;
+    const b = JSON.parse(raw) as OnchainBundle;
+    return { ...b, series: Object.fromEntries(Object.entries(b.series).map(([k, p]) => [k, unpackPts(p)])), ok: false };
   } catch {
     return undefined;
   }
@@ -66,7 +69,7 @@ export async function loadOnchain(force = false): Promise<OnchainBundle | undefi
   if (!got) return c;
   const b: OnchainBundle = { series, fetchedAt: Date.now(), ok: true };
   try {
-    localStorage.setItem(KEY, JSON.stringify(b));
+    localStorage.setItem(KEY, JSON.stringify({ ...b, series: Object.fromEntries(Object.entries(series).map(([k, p]) => [k, packPts(p)])) }));
   } catch {
     /* brak miejsca */
   }

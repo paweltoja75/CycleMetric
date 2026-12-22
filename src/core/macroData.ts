@@ -6,6 +6,7 @@
  */
 import { fetchWithTimeout } from './dataClient';
 import type { Point } from '../math/stats';
+import { packPts, unpackPts } from './packPts';
 
 export interface SeriesMeta {
   id: string;
@@ -137,7 +138,9 @@ export function parseFredCsv(text: string): Point[] {
 function readCache(id: string): SeriesData | null {
   try {
     const raw = localStorage.getItem(CACHE_PREFIX + id);
-    return raw ? (JSON.parse(raw) as SeriesData) : null;
+    if (!raw) return null;
+    const d = JSON.parse(raw) as SeriesData;
+    return { ...d, pts: unpackPts(d.pts) };
   } catch {
     return null;
   }
@@ -145,7 +148,7 @@ function readCache(id: string): SeriesData | null {
 
 function writeCache(id: string, d: SeriesData): void {
   try {
-    localStorage.setItem(CACHE_PREFIX + id, JSON.stringify(d));
+    localStorage.setItem(CACHE_PREFIX + id, JSON.stringify({ ...d, pts: packPts(d.pts) }));
   } catch {
     /* brak miejsca */
   }
