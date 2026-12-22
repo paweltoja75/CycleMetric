@@ -1,19 +1,14 @@
+# TYLKO na gałęzi badawczej (nie scalać): jednorazowe obejrzenie filmów Krafera, wynik w logu.
 name: Cowen Watcher (notatki z odcinków YouTube)
-
 on:
-  schedule:
-    - cron: "7 * * * *"   # co godzinę; Gemini startuje tylko gdy jest nowy odcinek
   workflow_dispatch:
     inputs:
       video:
-        description: "Opcjonalnie: ID jednego filmu (np. oGzMA9J2Qr0)"
+        description: "ID filmów rozdzielone spacją"
         required: false
-
 permissions:
-  contents: write
-
-concurrency: cowen-watcher
-
+  contents: read
+concurrency: krafer-badanie
 jobs:
   watch:
     runs-on: ubuntu-latest
@@ -23,21 +18,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Obejrzyj nowe odcinki
+      - name: Obejrzyj filmy
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-        run: |
-          if [ -n "${{ github.event.inputs.video }}" ]; then
-            python scripts/cowen/analyze.py --video "${{ github.event.inputs.video }}"
-          else
-            python scripts/cowen/analyze.py
-          fi
-      - name: Zapisz notatki w repo
-        run: |
-          git config user.name "cowen-watcher"
-          git config user.email "actions@users.noreply.github.com"
-          git add docs/cowen
-          git diff --cached --quiet || git commit -m "Cowen: nowe notatki z odcinków [skip ci]"
-          git pull --rebase -q || true
-          git push
+          FILMY: ${{ github.event.inputs.video }}
+        run: python research/krafer/ogladaj.py
