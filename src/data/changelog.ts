@@ -20,6 +20,15 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.39.14',
+    changes: ['fix'],
+    date: '22.12.2026',
+    title: 'Chart Lab: formacja słupków nie przejmuje już przesuwania wykresu',
+    items: [
+      'Formację słupków (i ghost feed) łapiesz tylko dotykając samych słupków albo linii albo kółek na końcach. Dotknięcie pustego miejsca w jej obrębie przesuwa i powiększa wykres jak zwykle.',
+    ],
+  },
+  {
     version: '1.39.13',
     changes: ['new'],
     date: '21.12.2026',

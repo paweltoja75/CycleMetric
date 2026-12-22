@@ -138,3 +138,18 @@ describe('geometria nowych narzędzi', () => {
     expect(hitGeometry(view, { ...d, closed: false }, 50, 50, 4)).toBe(false);
   });
 });
+
+describe('trafianie formacji słupków (Saz 22.12: za duży hitbox)', () => {
+  const bars = Array.from({ length: 20 }, (_, i) => ({ t: i, o: 100 + i, h: 102 + i, l: 98 + i, c: 101 + i, v: 1 }));
+  const v = { ...view, bars, xOfT: (t: number) => t * 10, yOf: (p: number) => 300 - p, idxOf: (t: number) => t, timeOfI: (i: number) => i } as unknown as View;
+  const src = captureSource(bars, 0, 10);
+  const d = { id: 'bp', type: 'barpattern', tf: '1D', src, mode: 'lc', pts: [{ t: 0, p: 100 }, { t: 10, p: 200 }] };
+  it('pusty środek pod kopią nie łapie dotyku, linia i kółka tak', () => {
+    // linia zamknięć idzie od ok. (0,191) do (100,100); (20,120) leży w prostokącie kopii, ale daleko od linii
+    expect(hitGeometry(v, d, 20, 120, 10)).toBe(false);
+    expect(hitGeometry(v, d, 0, 200, 10)).toBe(true);
+    expect(hitGeometry(v, d, 100, 100, 10)).toBe(true);
+    expect(hitGeometry(v, d, 50, 150, 10)).toBe(true);
+    expect(hitGeometry(v, d, 50, 125, 10)).toBe(false);
+  });
+});

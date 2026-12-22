@@ -489,6 +489,14 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.39.14",
+      "data": "22.12.2026",
+      "tytul": "Chart Lab: formacja słupków nie przejmuje już przesuwania wykresu",
+      "punkty": [
+        "Formację słupków (i ghost feed) łapiesz tylko dotykając samych słupków albo linii albo kółek na końcach. Dotknięcie pustego miejsca w jej obrębie przesuwa i powiększa wykres jak zwykle."
+      ]
+    },
+    {
       "wersja": "1.39.13",
       "data": "21.12.2026",
       "tytul": "Chart Lab: Formacja słupków jak w TradingView i menu rysunku",
@@ -566,17 +574,6 @@
       "tytul": "Wiadomości: analiza sama ponawia przy przeciążeniu Google",
       "punkty": [
         "Przy przeciążeniu serwerów Google telefon sam ponawia analizę: 3 próby w ciągu minuty na kilku modelach, a potem w tle po 15, 30, 60 i 120 minutach, gdy aplikacja jest otwarta. Na karcie widać, kiedy będzie następna próba."
-      ]
-    },
-    {
-      "wersja": "1.33.12",
-      "data": "19.12.2026",
-      "tytul": "Darmowe CVDD i CBBI",
-      "punkty": [
-        "CVDD bierzemy teraz gotowe, od autora wskaźnika Willy’ego Woo (darmowy plik woocharts.com). Płatny klucz Bitbo nie jest już potrzebny, a przybliżenie z CoinMetrics zostaje jako zapas.",
-        "CBBI (indeks 9 wskaźników szczytu hossy, 0–100) z pełną historią, z publicznego pliku twórców CBBI.",
-        "Obserwacja dna ma dwa nowe warunki: cena najwyżej 20% nad CVDD i CBBI poniżej 20. Obserwacja szczytu: CBBI powyżej 85 z dwoma najgorętszymi składnikami. Memo dnia pokazuje CBBI i odległość od CVDD.",
-        "Chart Lab: CVDD Bands domyślnie na danych Woo, nowy wskaźnik w panelu „CBBI”. Centrum danych pokazuje oba źródła."
       ]
     }
   ]
