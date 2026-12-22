@@ -7,6 +7,7 @@ import { cashFrom } from '../src/features/macro/goldView';
 import { buildAlerts } from '../src/features/start/alertsView';
 import { bottomWatch } from '../src/math/compass';
 import { INDICATORS } from '../src/math/indicators';
+import { yahooSpan } from '../src/core/equityData';
 import { packPts, unpackPts } from '../src/core/packPts';
 import type { Point } from '../src/math/stats';
 
@@ -120,6 +121,10 @@ describe('stopy: kontrakty SOFR (#248.2, #256.6)', () => {
     expect(parseSofrPrice(j(96.25))).toBe(96.25);
     expect(parseSofrPrice(j(12))).toBeNull();
     expect(parseSofrPrice({ chart: { result: null } })).toBeNull();
+  });
+  it('długa historia Yahoo idzie przez daty, nie range=max', () => {
+    expect(yahooSpan('AAPL', 1_800_000_000_000)).toBe('period1=0&period2=1800000000');
+    expect(yahooSpan('SPY')).toBe('range=10y');
   });
   it('rozpoznaje kształt krzywej', () => {
     const c = (r: number[]) => r.map((rate, i) => ({ label: `k${i}`, t: i, rate }));

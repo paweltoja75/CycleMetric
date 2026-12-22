@@ -54,6 +54,8 @@ const [, , url = 'http://localhost:4173/', out = 'smoke-out'] = process.argv;
     const t2 = txt ?? await p.evaluate((k) => document.querySelector(`[data-feat='${k}']`)?.innerText.replace(/\s+/g, ' ').slice(0, 6000) ?? '', k);
     report.push(`${known && !/NaN|undefined|Infinity|\(brak karty\)/.test(t2) ? '✓' : '⚠'} szczegóły ${k} ${sel ?? ''}: ${t2}`);
   }
+  // Historia spółek i indeksów: liczba punktów (kilkadziesiąt albo ok. 180 = Yahoo oddało świece miesięczne)
+  report.push('NOTOWANIA: ' + await p.evaluate(() => Object.entries(localStorage).filter(([k]) => k.startsWith('cm_eq_')).map(([k, v]) => { const x = JSON.parse(v).pts; return `${k.slice(6)} ${x.p ? x.p.length / 2 : x.length}`; }).join(', ')));
   // Pamięć przeglądarki: limit to ok. 5,2 mln znaków, po przekroczeniu nowe dane się nie zapisują
   report.push('PAMIĘĆ: ' + await p.evaluate(() => { const a = Object.entries(localStorage).map(([k, v]) => [v.length, k]).sort((x, y) => y[0] - x[0]); return `${a.reduce((s, x) => s + x[0], 0)} znaków; najwięcej: ${a.slice(0, 15).map((x) => `${x[1]} ${x[0]}`).join(', ')}`; }));
   await p.evaluate(() => window.__CM_NAV__({ page: 'start' }));

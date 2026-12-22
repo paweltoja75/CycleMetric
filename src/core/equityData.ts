@@ -30,6 +30,9 @@ const SYM: Partial<Record<EquityId, { y: string; s: string; range: string; raw?:
 const yahooSym = (id: EquityId): string => SYM[id]?.y ?? id;
 const stooqSym = (id: EquityId): string => SYM[id]?.s ?? id.toLowerCase() + '.us';
 
+/** Przy `range=max` Yahoo samo przechodzi na świece miesięczne, więc całą historię dzienną bierzemy przez daty. */
+export const yahooSpan = (id: EquityId, now = Date.now()): string => (SYM[id]?.range === 'max' ? `period1=0&period2=${Math.floor(now / 1000)}` : 'range=10y');
+
 const KEY = 'cm_eq_';
 const TTL = 12 * 3600_000;
 
@@ -84,7 +87,7 @@ export function loadEquity(id: EquityId): Promise<Point[]> {
   const p = (async () => {
     let pts: Point[] = [];
     try {
-      pts = parseYahoo(await (await fetchWithTimeout(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym(id))}?range=${SYM[id]?.range ?? '10y'}&interval=1d`, 12000)).json(), SYM[id]?.raw);
+      pts = parseYahoo(await (await fetchWithTimeout(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym(id))}?${yahooSpan(id)}&interval=1d`, 12000)).json(), SYM[id]?.raw);
     } catch { /* zapas niżej */ }
     if (pts.length < 100 && stooqSym(id)) {
       try { pts = parseStooq(await (await fetchWithTimeout(`https://stooq.com/q/d/l/?s=${stooqSym(id)}&i=d`, 12000)).text()); } catch { /* oba źródła milczą */ }
