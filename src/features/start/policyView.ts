@@ -6,9 +6,9 @@
  */
 import { loadForecasts } from '../../core/macroForecast';
 import { getData } from '../../core/store';
-import type { EventKind } from '../../data/macroSchedule';
+import { KIND_META, type EventKind } from '../../data/macroSchedule';
 import { pushLabel, releasePush, stanceAt, stanceZone, type Stance } from '../../math/policyStance';
-import { allEvents, fmtReading, forecastOf, pubDates, reading, readingNum, rememberGdp, upcoming, type MacroEvent } from '../macro/events';
+import { allEvents, fmtReading, forecastOf, pubDates, reading, readingNum, rememberGdp, type MacroEvent } from '../macro/events';
 import { countdown, DAY, esc, fredWait, live, navAttr } from '../ui';
 
 const at = (t: number): Stance | null => {
@@ -42,6 +42,12 @@ const MEANING: Record<EventKind, [hawk: string, dove: string, flat: string]> = {
   ppi: ['Ceny producentów wyżej: inflacja może wrócić do sklepów.', 'Ceny producentów niżej: presja na inflację słabnie.', 'Ceny producentów bez niespodzianki.'],
   nfp: ['Rynek pracy mocniejszy: Fed nie musi pomagać gospodarce.', 'Rynek pracy słabszy: rosną szanse na obniżki stóp.', 'Rynek pracy bez niespodzianki.'],
   jolts: ['Więcej wolnych etatów: rynek pracy jest napięty.', 'Mniej wolnych etatów: rynek pracy się schładza.', 'Wolne etaty bez niespodzianki.'],
+  ccpi: ['Inflacja wyżej: Fed ma mniej miejsca na obniżki stóp.', 'Inflacja niżej: Fed ma więcej miejsca na obniżki stóp.', 'Inflacja bez niespodzianki: nie zmienia planów Fed.'],
+  unrate: ['Bezrobocie niżej: Fed nie musi pomagać gospodarce.', 'Bezrobocie wyżej: rosną szanse na obniżki stóp.', 'Bezrobocie bez niespodzianki.'],
+  wages: ['Płace rosną szybciej: to podtrzymuje inflację.', 'Płace rosną wolniej: presja na inflację słabnie.', 'Płace bez niespodzianki.'],
+  retail: ['Ludzie wydają więcej: Fed może trzymać stopy wysoko.', 'Ludzie wydają mniej: rosną szanse na obniżki stóp.', 'Sprzedaż bez niespodzianki.'],
+  eci: ['Praca drożeje szybciej: to podtrzymuje inflację.', 'Praca drożeje wolniej: presja na inflację słabnie.', 'Koszty pracy bez niespodzianki.'],
+  claims: ['Mniej zwolnień: rynek pracy jest mocny.', 'Więcej zwolnień: rynek pracy słabnie.', 'Zasiłki bez niespodzianki.'],
   gdp: ['Gospodarka mocniejsza: Fed może trzymać stopy wysoko.', 'Gospodarka słabsza: rosną szanse na obniżki stóp.', 'PKB bez niespodzianki.'],
 };
 
@@ -81,18 +87,39 @@ function releaseRow(e: MacroEvent, now: number): string {
     <div class="evg"><span>Było<b>${esc(r.prev)}</b></span><span>Prognoza<b>${f ? esc(fmtReading(e.kind, f.value)) : '—'}</b></span><span>Jest<b>${esc(r.actual ?? '—')}</b></span></div>${why}</div>`;
 }
 
-function nextRow(e: MacroEvent, now: number): string {
-  const M = getData().macro;
-  const f = forecastOf(e, M);
-  return `<div class="row" style="min-height:48px;border-top:1px solid var(--d);gap:10px"><span style="flex:none;width:46px"><b>${day(e.t)}</b><br><span class="sm">${time(e.t)}</span></span>
-    <span style="flex:1"><span>${esc(e.title)}</span><br><span class="sm"><span>Było</span> ${esc(reading(e, M, now).prev)}${f ? ` · <span>prognoza</span> ${esc(fmtReading(e.kind, f.value))}` : ''}</span></span><span class="sm" style="white-space:nowrap">${countdown(e.t, now)}</span></div>`;
+/** Jeden termin: dane publikowane o tej samej godzinie są w jednym wierszu z datą. */
+function nextRow(evs: MacroEvent[], now: number): string {
+  const M = getData().macro, t = evs[0].t;
+  const item = (e: MacroEvent): string => {
+    const f = forecastOf(e, M);
+    return `<div style="padding:3px 0"><span>${esc(e.title)}</span><br><span class="sm"><span>Było</span> <span>${esc(reading(e, M, now).prev)}</span>${f ? ` · <span>prognoza</span> <span>${esc(fmtReading(e.kind, f.value))}</span>` : ''}</span></div>`;
+  };
+  return `<div class="row" style="align-items:flex-start;border-top:1px solid var(--d);gap:10px;padding:7px 0"><span style="flex:none;width:46px;padding-top:3px"><b>${day(t)}</b><br><span class="sm">${time(t)}</span></span>
+    <div style="flex:1">${evs.map(item).join('')}</div><span class="sm" style="white-space:nowrap;padding-top:5px">${countdown(t, now)}</span></div>`;
 }
 
+const ORDER = Object.keys(KIND_META) as EventKind[];
+const LAST_N = 4;
+let showAll = false;
+
 function dataHtml(now: number): string {
-  const past = allEvents().filter((e) => e.t <= now).slice(-3).reverse();
-  const next = upcoming(4, now).filter((e) => e.t > now).slice(0, 4);
-  return `<div class="eb" style="margin-top:10px">Ostatnie dane</div>${past.map((e) => releaseRow(e, now)).join('')}
-    <div class="eb" style="margin:10px 0 6px">Następne dane</div>${next.map((e) => nextRow(e, now)).join('')}
+  const evs = allEvents();
+  // najnowsza publikacja każdego rodzaju, od najświeższej; przy tej samej godzinie ważniejsze wyżej
+  const latest = new Map<EventKind, MacroEvent>();
+  for (const e of evs) if (e.t <= now) latest.set(e.kind, e);
+  const past = [...latest.values()].sort((a, b) => b.t - a.t || ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
+  let weekly = false;
+  const groups = new Map<number, MacroEvent[]>();
+  for (const e of evs) {
+    if (e.t <= now || (e.kind === 'claims' && weekly)) continue;
+    if (!groups.has(e.t) && groups.size === 4) break;
+    if (e.kind === 'claims') weekly = true; // cotygodniowe: tylko najbliższy termin
+    groups.set(e.t, [...(groups.get(e.t) ?? []), e]);
+  }
+  const next = [...groups.values()].map((g) => g.sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind)));
+  return `<div class="eb" style="margin-top:10px">Ostatnie dane</div>${past.slice(0, showAll ? 99 : LAST_N).map((e) => releaseRow(e, now)).join('')}
+    ${past.length > LAST_N ? `<button class="sbtn" data-pol-all style="background:transparent">${showAll ? 'Pokaż mniej' : `Pokaż wszystkie (${past.length})`}</button>` : ''}
+    <div class="eb" style="margin:14px 0 6px">Następne dane</div>${next.map((g) => nextRow(g, now)).join('')}
     <button class="sbtn" ${navAttr({ page: 'analiza', feat: 'calendar' })} style="margin-top:10px;background:transparent">Cały kalendarz ›</button>`;
 }
 
@@ -110,7 +137,7 @@ function partsHtml(s: Stance): string {
     return `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span><span>${p.name}</span> <span class="sm">${p.weight}%</span></span><b class="${l?.cls ?? ''}">${l ? (l.text === 'bez zmian' ? 'neutralnie' : l.text) : 'brak danych'}</b></div>`;
   }).join('')}</div>
     <p class="sm">Licznik patrzy na poziom i kierunek z 3 miesięcy. Etykieta przy pojedynczej publikacji porównuje ją z prognozą i poprzednim odczytem, więc może wskazywać w inną stronę niż cały licznik.</p>
-    <p class="sm">Sprawdzone na danych od 2009 r.: przy wyniku poniżej 40 Fed w ciągu 6 miesięcy podniósł stopy w 39 z 67 miesięcy, a obniżył w 2. To opis, nie prognoza.</p>`;
+    <p class="sm">Sprawdzone na danych od 2009 r.: przy wyniku poniżej 40 Fed w ciągu 6 miesięcy podniósł stopy w 41 z 61 miesięcy, a nie obniżył ani razu. To opis, nie prognoza.</p>`;
 }
 
 type View = 'data' | 'hist' | 'parts';
@@ -124,7 +151,7 @@ export function mountPolicy(el: HTMLElement): void {
     rememberGdp(getData().macro, now);
     const s = at(now);
     const head = '<div class="row"><h2>Jastrząb czy gołąb</h2><span class="chip">polityka Fed</span></div>';
-    if (!s) { el.innerHTML = head + fredWait('stopy, inflacja, praca') + dataHtml(now); return; }
+    if (!s) { el.innerHTML = head + fredWait('stopy, inflacja, praca'); return; }
     const z = stanceZone(s.score);
     const dir = direction(s.score, at(now - 30 * DAY)?.score ?? null);
     el.innerHTML = `${head}
@@ -134,6 +161,8 @@ export function mountPolicy(el: HTMLElement): void {
       ${dir ? `<p class="${dir.cls}" style="margin:8px 0 0">${dir.text}</p>` : ''}
       <div class="pills" style="padding:0;margin-top:10px">${VIEWS.map(([k, n]) => `<button data-pol="${k}" class="${k === view ? 'on' : ''}">${n}</button>`).join('')}</div>
       ${view === 'data' ? dataHtml(now) : view === 'hist' ? histHtml(s, now) : partsHtml(s)}`;
+    const all = el.querySelector<HTMLElement>('[data-pol-all]');
+    if (all) all.onclick = () => { showAll = !showAll; el.dispatchEvent(new Event('cm-redraw')); };
     el.querySelectorAll<HTMLElement>('[data-pol]').forEach((b) => (b.onclick = () => { view = b.dataset.pol as View; el.dispatchEvent(new Event('cm-redraw')); }));
   }, 60_000);
 }

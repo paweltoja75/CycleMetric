@@ -2553,11 +2553,53 @@ Inflacja CPI bazowa|Core CPI inflation
 Rynek pracy|Labor market
 Ceny producentów PPI|PPI producer prices
 Licznik patrzy na poziom i kierunek z 3 miesięcy. Etykieta przy pojedynczej publikacji porównuje ją z prognozą i poprzednim odczytem, więc może wskazywać w inną stronę niż cały licznik.|The gauge looks at the level and the 3-month direction. The label on a single release compares it with the forecast and the previous reading, so it can point the other way than the whole gauge.
-Sprawdzone na danych od 2009 r.: przy wyniku poniżej 40 Fed w ciągu 6 miesięcy podniósł stopy w 39 z 67 miesięcy, a obniżył w 2. To opis, nie prognoza.|Checked on data since 2009: with a score below 40 the Fed raised rates within 6 months in 39 of 67 months and cut in 2. This is a description, not a forecast.
-Godziny w Twojej strefie czasowej. Prognoza to konsensus rynku (dla pierwszego odczytu PKB model GDPNow), możesz wpisać własną. Odczyt to dane z FRED. Terminy: Fed, BLS, BEA (stan 15.12.2026).|Times are in your time zone. The forecast is the market consensus (for the first GDP reading, the GDPNow model); you can enter your own. The reading is FRED data. Dates: Fed, BLS, BEA (as of 15.12.2026).
+Sprawdzone na danych od 2009 r.: przy wyniku poniżej 40 Fed w ciągu 6 miesięcy podniósł stopy w 41 z 61 miesięcy, a nie obniżył ani razu. To opis, nie prognoza.|Checked on data since 2009: with a score below 40 the Fed raised rates within 6 months in 41 of 61 months and never cut. This is a description, not a forecast.
+Godziny w Twojej strefie czasowej. Prognoza to konsensus rynku (dla pierwszego odczytu PKB model GDPNow), możesz wpisać własną. Odczyt to dane z FRED. Terminy: Fed, BLS, BEA, Census (stan 23.12.2026).|Times are in your time zone. The forecast is the market consensus (for the first GDP reading, the GDPNow model); you can enter your own. The reading is FRED data. Dates: Fed, BLS, BEA, Census (as of 23.12.2026).
 Jastrząb czy gołąb: licznik polityki Fed|Hawk or dove: a Fed policy gauge
 Nowa karta na Starcie, pod Agregatem rynku: tarcza 0–100 z jastrzębiem po lewej i gołębiem po prawej pokazuje, czy polityka Fed się zaostrza, czy luzuje.|New card on Start, below the Market aggregate: a 0–100 dial with a hawk on the left and a dove on the right shows whether Fed policy is tightening or easing.
 Pod tarczą ostatnie dane (PKB, PCE, CPI, praca, decyzje Fed): było, prognoza, jest i jedno zdanie, co to znaczy dla stóp. Niżej następne terminy z odliczaniem.|Below the dial, the latest data (GDP, PCE, CPI, jobs, Fed decisions): previous, forecast, actual and one sentence on what it means for rates. Then the next dates with a countdown.
 Przyciski „Historia” (tydzień, miesiąc, kwartał, rok temu) i „Z czego liczony”. Karta zastąpiła „Najbliższe wydarzenie makro”, a jej skrót jest w Memo dnia.|“History” (a week, month, quarter, year ago) and “What it is made of” buttons. The card replaced “Next macro event”, and its summary is in the Daily memo.
 Kalendarz makro i kółka na wykresach same pokazują prognozę, gdy jest dostępna. Własną nadal możesz wpisać.|The macro calendar and the circles on charts now show the forecast by themselves when available. You can still enter your own.
 Naprawa: po publikacji poprawionego PKB aplikacja przez chwilę pokazywała stary odczyt jako nowy. Nowe dane pobierają się też szybciej po publikacji.|Fix: after a revised GDP release the app briefly showed the old reading as new. New data also loads faster after a release.
+Zatrudnienie NFP|NFP payrolls
+Stopa bezrobocia|Unemployment rate
+Płace godzinowe|Hourly earnings
+Sprzedaż detaliczna|Retail sales
+Koszty pracy ECI|Employment cost index (ECI)
+Wnioski o zasiłek|Jobless claims
+CPI bazowa|Core CPI
+Bezrobocie|Unemployment
+Płace|Wages
+Zasiłki|Claims
+Departament Pracy|Labor Department
+Rynek: 2-latki a stopa Fed|Market: 2-year yield vs Fed rate
+Rynek: oczekiwana inflacja|Market: expected inflation
+#% m/m|#% m/m
+#% kw/kw|#% q/q
+Pokaż wszystkie (#)|Show all (#)
+Bezrobocie niżej: Fed nie musi pomagać gospodarce.|Unemployment lower: the Fed does not need to help the economy.
+Bezrobocie wyżej: rosną szanse na obniżki stóp.|Unemployment higher: the odds of rate cuts rise.
+Bezrobocie bez niespodzianki.|No surprise in unemployment.
+Płace rosną szybciej: to podtrzymuje inflację.|Wages growing faster: this keeps inflation up.
+Płace rosną wolniej: presja na inflację słabnie.|Wages growing slower: inflation pressure is easing.
+Płace bez niespodzianki.|No surprise in wages.
+Ludzie wydają więcej: Fed może trzymać stopy wysoko.|People are spending more: the Fed can keep rates high.
+Ludzie wydają mniej: rosną szanse na obniżki stóp.|People are spending less: the odds of rate cuts rise.
+Sprzedaż bez niespodzianki.|No surprise in retail sales.
+Praca drożeje szybciej: to podtrzymuje inflację.|Labor costs rising faster: this keeps inflation up.
+Praca drożeje wolniej: presja na inflację słabnie.|Labor costs rising slower: inflation pressure is easing.
+Koszty pracy bez niespodzianki.|No surprise in labor costs.
+Mniej zwolnień: rynek pracy jest mocny.|Fewer layoffs: the labor market is strong.
+Więcej zwolnień: rynek pracy słabnie.|More layoffs: the labor market is weakening.
+Zasiłki bez niespodzianki.|No surprise in claims.
+Ile miejsc pracy przybyło w miesiącu. Słabszy rynek pracy zwiększa szanse na obniżki stóp.|How many jobs were added in the month. A weaker labor market raises the odds of rate cuts.
+Inflacja bez żywności i energii. Lepiej pokazuje trend, więc Fed patrzy na nią uważniej.|Inflation excluding food and energy. It shows the trend better, so the Fed watches it more closely.
+Rosnące bezrobocie skłania Fed do obniżek, spadające pozwala trzymać stopy wysoko.|Rising unemployment pushes the Fed toward cuts, falling unemployment lets it keep rates high.
+Szybko rosnące płace podtrzymują inflację usług.|Fast wage growth keeps services inflation up.
+Ile wydają konsumenci, czyli około dwie trzecie gospodarki USA. Mocne wydatki to mniej powodów do obniżek.|How much consumers spend, about two thirds of the US economy. Strong spending means fewer reasons to cut.
+Kwartalny koszt płac i świadczeń, ulubiona miara presji płacowej w Fed.|Quarterly cost of wages and benefits, the Fed's favorite gauge of wage pressure.
+Cotygodniowy, najszybszy sygnał z rynku pracy. Wzrost oznacza więcej zwolnień.|The weekly and fastest labor market signal. A rise means more layoffs.
+Jastrząb czy gołąb: wszystkie dane ważne dla Fed|Hawk or dove: all the data that matters to the Fed
+Licznik polityki Fed liczy się teraz z 15 składników. Doszły: bezrobocie, płace, bazowa CPI, sprzedaż detaliczna, koszty pracy ECI, cotygodniowe wnioski o zasiłek oraz to, czego spodziewa się rynek obligacji.|The Fed policy gauge now uses 15 components. New: unemployment, wages, core CPI, retail sales, the ECI labor cost index, weekly jobless claims and what the bond market expects.
+Ostatnie dane: najnowszy odczyt każdego rodzaju z oceną jastrzębie/gołębie. Widać cztery najświeższe, resztę rozwija przycisk „Pokaż wszystkie”.|Latest data: the newest reading of each kind, rated hawkish or dovish. The four most recent are visible, the “Show all” button opens the rest.
+Następne dane: publikacje z tej samej godziny są w jednym wierszu. Te same dane trafiły do Kalendarza makro.|Next data: releases at the same hour share one row. The same data is now in the Macro calendar.

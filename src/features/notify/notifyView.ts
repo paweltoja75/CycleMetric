@@ -1,7 +1,7 @@
 import { bottomChange } from '../../math/riskTools';
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
-import { KIND_META, type EventKind } from '../../data/macroSchedule';
+import { KIND_META, MINOR_KINDS, type EventKind } from '../../data/macroSchedule';
 import { allEvents } from '../macro/events';
 import { dcaBand } from '../widgets/widgetSync';
 import { esc } from '../ui';
@@ -145,7 +145,7 @@ export function mountNotify(el: HTMLElement): void {
     const s = getNotify();
     const tog = (k: keyof NotifySettings, label: string, sub: string) =>
       `<label class="row" style="min-height:48px;gap:10px"><span style="flex:1"><b>${label}</b><br><span class="sm">${sub}</span></span><input type="checkbox" data-nt="${k}" ${s[k] ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--p)"></label>`;
-    const kinds = (Object.keys(KIND_META) as EventKind[]).map((k) => `<button data-nk="${k}" class="${s.kinds.includes(k) ? 'on' : ''}">${esc(KIND_META[k].short)}</button>`).join('');
+    const kinds = (Object.keys(KIND_META) as EventKind[]).filter((k) => !MINOR_KINDS.includes(k)).map((k) => `<button data-nk="${k}" class="${s.kinds.includes(k) ? 'on' : ''}">${esc(KIND_META[k].short)}</button>`).join('');
     const leads = [15, 60, 180, 1440].map((m) => `<button data-nl="${m}" class="${s.leadMin === m ? 'on' : ''}">${m < 60 ? m + ' min' : m < 1440 ? m / 60 + ' godz.' : '1 dzień'}</button>`).join('');
     const days = [2, 3, 4, 5, 6, 7, 1].map((d) => `<button data-nd="${d}" class="${s.dcaWeekday === d ? 'on' : ''}">${DAYS[d - 1].slice(0, 3)}</button>`).join('');
     const hours = [7, 9, 12, 18, 21].map((h) => `<button data-nh="${h}" class="${s.dcaHour === h ? 'on' : ''}">${h}:00</button>`).join('');

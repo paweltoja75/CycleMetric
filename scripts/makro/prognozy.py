@@ -15,11 +15,17 @@ from pathlib import Path
 
 URL = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
 OUT = Path(__file__).resolve().parents[2] / "docs" / "makro" / "prognozy.json"
-KEEP = 150
+KEEP = 250
 
 # tytuł w kalendarzu → (rodzaj w aplikacji, jednostka); tylko miary, które aplikacja pokazuje
 TITLES = {
     "CPI y/y": ("cpi", "yy"),
+    "Core CPI m/m": ("ccpi", "mm"),
+    "Unemployment Rate": ("unrate", "pct"),
+    "Average Hourly Earnings m/m": ("wages", "mm"),
+    "Retail Sales m/m": ("retail", "pct"),
+    "Employment Cost Index q/q": ("eci", "pct"),
+    "Unemployment Claims": ("claims", "tys"),
     "PPI m/m": ("ppi", "mm"),
     "Core PCE Price Index m/m": ("pce", "mm"),
     "Non-Farm Employment Change": ("nfp", "tys"),

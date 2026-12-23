@@ -16,7 +16,7 @@ describe('harmonogram makro', () => {
   it('terminy mają poprawny format i są w przyszłości względem 2026', () => {
     for (const e of SCHEDULE) {
       expect(e.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      expect(e.ref).toMatch(/^\d{4}-(\d{2}|Q\d)$/);
+      expect(e.ref).toMatch(e.kind === 'claims' ? /^\d{4}-\d{2}-\d{2}$/ : /^\d{4}-(\d{2}|Q\d)$/);
     }
     expect(SCHEDULE.filter((e) => e.kind === 'fomc' && e.date.startsWith('2027')).length).toBe(8);
   });

@@ -271,7 +271,7 @@
         {
           "id": "calendar",
           "nazwa": "Kalendarz makro",
-          "co_pokazuje": "Najbliższe publikacje (CPI, FOMC, NFP…) z prognozą rynku, ostatnie odczyty z oceną jastrzębie/gołębie i znaczenie dla BTC. Skrót i licznik polityki Fed „Jastrząb czy gołąb” (0–100) są na Starcie (src/features/start/policyView.ts). Te same terminy widać jako kółka z liczbą na wykresach Startu i Chart Lab. Przełącznik „Regulacje krypto”: odliczanie do GENIUS Act, AMLR i terminów FCA (w Memo dnia, gdy bliżej niż 30 dni)."
+          "co_pokazuje": "Najbliższe publikacje (FOMC, CPI i bazowa, PCE, PPI, NFP, bezrobocie, płace, zasiłki, JOLTS, ECI, PKB, sprzedaż detaliczna) z prognozą rynku, ostatnie odczyty z oceną jastrzębie/gołębie i znaczenie dla BTC. Skrót i licznik polityki Fed „Jastrząb czy gołąb” (0–100) są na Starcie (src/features/start/policyView.ts). Te same terminy widać jako kółka z liczbą na wykresach Startu i Chart Lab. Przełącznik „Regulacje krypto”: odliczanie do GENIUS Act, AMLR i terminów FCA (w Memo dnia, gdy bliżej niż 30 dni)."
         },
         {
           "id": "business",
@@ -489,6 +489,16 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.42.16",
+      "data": "23.12.2026",
+      "tytul": "Jastrząb czy gołąb: wszystkie dane ważne dla Fed",
+      "punkty": [
+        "Licznik polityki Fed liczy się teraz z 15 składników. Doszły: bezrobocie, płace, bazowa CPI, sprzedaż detaliczna, koszty pracy ECI, cotygodniowe wnioski o zasiłek oraz to, czego spodziewa się rynek obligacji.",
+        "Ostatnie dane: najnowszy odczyt każdego rodzaju z oceną jastrzębie/gołębie. Widać cztery najświeższe, resztę rozwija przycisk „Pokaż wszystkie”.",
+        "Następne dane: publikacje z tej samej godziny są w jednym wierszu. Te same dane trafiły do Kalendarza makro."
+      ]
+    },
+    {
       "wersja": "1.41.16",
       "data": "23.12.2026",
       "tytul": "Jastrząb czy gołąb: licznik polityki Fed",
@@ -572,15 +582,6 @@
         "Kompas: flaga dolara przy oporze. Kolejność dołków: SMA 150 Nasdaq-100 i BTC; warstwa SMA 150 w Chart Lab. Zegar koniunktury: inwestycje w sprzęt IT do PKB (CapEx AI).",
         "Altcoiny: ETH na tle BTC (faza cyklu, zmienność 30 dni, ETH/BTC i jego poziomy). ETF: widok tygodniowy i skarbiec Strategy. Nastroje: szczyt apatyczny czy mania. Złoto: zmienność BTC, MSTR, SPY i GLD.",
         "Nowa notatka ITC: model fortecy Saylora. Automat artykułów dostaje ETH, przepływy ETF, ryzyko płynności i skarbiec Strategy."
-      ]
-    },
-    {
-      "wersja": "1.35.13",
-      "data": "21.12.2026",
-      "tytul": "Sugestie: Akceptuj wszystkie",
-      "punkty": [
-        "Wiadomości → Sugestie: przycisk „Akceptuj wszystkie” akceptuje naraz wszystkie sugestie czekające na decyzję.",
-        "W trybie autora otwiera jedno zgłoszenie na GitHubie z całą listą: każda sugestia rozpisana osobno (sekcja, miejsce w aplikacji, forma, źródło), notatki źródeł raz na dole. Gdy wszystko się nie mieści, sugestie dzielą się na kilka pakietów."
       ]
     }
   ]
