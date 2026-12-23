@@ -48,8 +48,8 @@ export function mountCalendar(el: HTMLElement): void {
       const now = Date.now();
       const kinds = FILTERS[filter]?.[1] ?? null;
       const evs = allEvents().filter((e) => !kinds || kinds.includes(e.kind));
-      const next = evs.filter((e) => e.t > now - 3600_000 && (e.kind !== 'claims' || e.t < now + 7 * 86_400_000)).slice(0, 12);
-      const past = evs.filter((e) => e.t <= now && (e.kind !== 'claims' || e.t > now - 7 * 86_400_000)).slice(-12).reverse();
+      const next = evs.filter((e) => e.t > now - 3600_000 && (e.kind !== 'claims' || e.t < now + 8.5 * 86_400_000)).slice(0, 12);
+      const past = evs.filter((e) => e.t <= now && (e.kind !== 'claims' || e.t > now - 8.5 * 86_400_000)).slice(-12).reverse();
       const m = getData().macro;
       const fresh = m && Object.values(m).some((s) => s.ok);
       el.innerHTML = `<div class="pills">${[...FILTERS.map((f) => f[0]), 'Regulacje krypto'].map((f, i) => `<button data-calf="${i}" class="${i === filter ? 'on' : ''}">${f}</button>`).join('')}</div>
