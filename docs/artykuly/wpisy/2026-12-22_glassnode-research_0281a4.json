@@ -1,0 +1,106 @@
+{
+ "streszczenie": "Bitcoin utrzymuje się w zakresie 41‑51 k USD po gwałtownym spadku z 60 k do 41 k. Trend pozostaje spadkowy, ale rynek jest w fazie konsolidacji z niskim wolumenem i umiarkowaną zmiennością. Autorzy przewidują, że wyjście z trójkąta może nastąpić wkrótce, lecz wymaga potwierdzenia utrzymania się ceny powyżej 51 k przy odpowiednim wolumenie. W razie dalszego spadku kluczowe wsparcie znajduje się w okolicach 40 k, gdzie zgromadzone są duże zlecenia kupna. Wartość stablecoinów spadła o 4 b USD, co wskazuje na ograniczony napływ kapitału. Opcje i max pain pozostają poniżej ceny, co potwierdza pesymistyczny sentyment. W sumie autorzy pozostają neutralni, oczekując dalszej konsolidacji w okresie świątecznym.",
+ "teza_glowna": "Trend spadkowy utrzymuje się w zakresie 41‑51 k USD, a wyjście z trójkąta wymaga potwierdzenia utrzymania się ceny powyżej 51 k przy odpowiednim wolumenie.",
+ "nastawienie": "neutralny",
+ "horyzont": "tygodnie",
+ "kluczowe_punkty": [
+  "1. Bitcoin konsoliduje się w zakresie 41‑51 k USD po spadku z 60 k do 41 k.",
+  "2. Trend pozostaje spadkowy, ale rynek jest w fazie konsolidacji z niskim wolumenem i umiarkowaną zmiennością.",
+  "3. Wyjście z trójkąta wymaga potwierdzenia utrzymania się ceny powyżej 51 k przy odpowiednim wolumenie.",
+  "4. Kluczowe wsparcie znajduje się w okolicach 40 k, gdzie zgromadzone są duże zlecenia kupna.",
+  "5. Stablecoin supply spadła o 4 b USD, co wskazuje na ograniczony napływ kapitału.",
+  "6. Opcje i max pain pozostają poniżej ceny, co potwierdza pesymistyczny sentyment.",
+  "7. Autorzy pozostają neutralni, oczekując dalszej konsolidacji w okresie świątecznym."
+ ],
+ "liczby": [
+  {
+   "co": "max pain",
+   "wartosc": "$61 k (2026‑12‑22)"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "max pain",
+   "definicja": "Cena, przy której najwięcej opcji wygasa bez wartości; zachowuje się jak średnia 50‑dniowa",
+   "odczyt_teraz": "$61 k",
+   "interpretacja": "Cena poniżej max pain potwierdza trend spadkowy",
+   "nowy": false
+  },
+  {
+   "nazwa": "stablecoin supply",
+   "definicja": "Łączna podaż USDT+USDC; spadek wskazuje na ograniczony napływ kapitału",
+   "odczyt_teraz": "-4 b USD (30 dni)",
+   "interpretacja": "Ograniczony napływ kapitału może utrudnić wzrost BTC",
+   "nowy": false
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "btc_cena > 51000",
+   "to": "potencjalny breakout z trójkąta",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": ">",
+     "prog": 51000
+    }
+   ]
+  }
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Makro → Płynność",
+   "co_wyjasnia": "Trend stablecoin supply i jego wpływ na napływ kapitału",
+   "sugestia": "dodaj serię stablecoin supply (USDT+USDC)",
+   "gdzie": "Analiza → Makro → Płynność",
+   "laczy_z": "Płynność netto Fed",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Płynność netto Fed"
+  },
+  {
+   "sekcja": "Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "co_wyjasnia": "Spikes w Coin Days Destroyed i Realized Loss",
+   "sugestia": "dodaj serie Coin Days Destroyed oraz Realized Loss",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": ""
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Dodaj serię stablecoin supply (USDT+USDC) do sekcji Makro → Płynność",
+   "dane_darmowe": "Glassnode API (free tier)",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Makro → Płynność",
+   "laczy_z": "Płynność netto Fed",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Płynność netto Fed"
+  },
+  {
+   "pomysl": "Dodaj serie Coin Days Destroyed i Realized Loss do Szczegóły on-chain",
+   "dane_darmowe": "Glassnode API (free tier)",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": ""
+  }
+ ],
+ "_model": "openai/gpt-oss-20b",
+ "_wpis": {
+  "id": "a-0281a4d75edd",
+  "kind": "art",
+  "title": "Holiday Range",
+  "ch": "Glassnode Research",
+  "date": "2026-12-22",
+  "pub": "2026-12-22T16:13:10Z",
+  "url": "https://research.glassnode.com/the-week-onchain-week-51-2026/",
+  "file": "wpisy/2026-12-22_glassnode-research_0281a4.md"
+ }
+}

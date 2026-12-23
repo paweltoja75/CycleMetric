@@ -1,6 +1,217 @@
 {
-"updated": "2026-12-22T19:30:06Z",
+"updated": "2026-12-23T01:31:09Z",
 "articles": [
+{
+"id": "a-news-2026-12-23",
+"kind": "digest",
+"title": "Przegląd newsów o Bitcoinie, 2026-12-23",
+"date": "2026-12-23",
+"pub": "2026-12-23T01:29:35Z",
+"ch": "Przegląd newsów",
+"url": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-23_przegl-d-news-w_news-2.md",
+"teza": "Duże wyjścia kapitału i rosnące obawy kwantowe hamują krótkoterminowy wzrost BTC, mimo chwilowych impulsów cenowych.",
+"nastawienie": "mieszany",
+"horyzont": "tygodnie / miesiące",
+"streszczenie": "W ostatniej dobie Bitcoin podlega silnym presjom zarówno ze strony wycieków kapitału (ETF‑y, duży sprzedawca Bitmax), jak i obawom technologicznym związanym z kwantowym ryzykiem, co potęguje niepewność rynkową. Jednocześnie krótkoterminowy impuls cenowy powyżej 48 000 USD po notatkach Anthropic pokazuje, że pozytywne informacje mogą chwilowo podnieść cenę. Ogólna sytuacja wskazuje na mieszane nastawienie: ryzyko płynności (0,79) i duże wyjścia kapitału sugerują dalsze spadki, ale techniczne i on‑chain sygnały mogą wywołać krótkotrwałe odbicia. W perspektywie tygodni‑miesięcy kluczowe będą dalsze przepływy ETF, działania dużych podmiotów oraz rozwój post‑kwantowych rozwiązań.",
+"punkty": [
+"ETF‑y odnotowały wyjścia blisko 2 mld USD w grudniu, co osłabia popyt.",
+"Bitmax planuje sprzedaż 551,5 BTC, co wprowadza znaczną podaż na rynek.",
+"Ruch 1,56 mln BTC z portfeli narażonych na atak kwantowy podkreśla rosnące ryzyko on‑chain.",
+"Notatki Anthropic o obronie kwantowej podniosły cenę powyżej 48 000 USD, ale efekt może być krótkotrwały.",
+"Wintermute ostrzega przed spadkiem poniżej 40 000 USD przy likwidacjach ~300 mln USD i niskiej płynności."
+],
+"liczby": [
+"cena BTC: 48,336.82 USD (5:05 p.m. ET)",
+"ETF outflow grudzień: ~2,000,000,000 USD (przybliżone)",
+"Bitmax sprzedaż BTC: 551.5 BTC",
+"przepływ BTC z portfeli kwantowych: 1.56 mln BTC w 30 dni",
+"likwidacje Wintermute: 300,000,000 USD"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "ETF net outflow (grudzień)",
+"o": "~2 mld USD wyjścia",
+"i": "silny presja sprzedażowa na rynku spot",
+"nowy": false
+},
+{
+"n": "Quantum‑exposed BTC movement",
+"o": "1.56 mln BTC w 30 dni",
+"i": "wzrost niepokoju bezpieczeństwa on‑chain",
+"nowy": true
+},
+{
+"n": "Liquidity Risk Score",
+"o": "0.79",
+"i": "wysokie ryzyko płynności, sprzyja spadkom",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli ETF net outflow > 1.5 mld USD w ciągu 5 sesji → spadek ceny poniżej 45k USD",
+"Jeśli Bitmax sprzeda 500+ BTC w ciągu tygodnia → dodatkowy spadek ceny o 3‑5%",
+"Jeśli Quantum‑exposed BTC movement > 1 mln BTC w 30 dni → wzrost niepewności on‑chain, możliwy spadek ceny",
+"Jeśli Pozytywne notatki techniczne (np. Anthropic) podniosą cenę > 48k USD → krótkotrwałe odbicie"
+],
+"scen": [
+{
+"jesli": "ETF net outflow > 1.5 mld USD w ciągu 5 sesji",
+"to": "spadek ceny poniżej 45k USD",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 45000.0
+}
+]
+},
+{
+"jesli": "Bitmax sprzeda 500+ BTC w ciągu tygodnia",
+"to": "dodatkowy spadek ceny o 3‑5%",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 46000.0
+}
+]
+},
+{
+"jesli": "Quantum‑exposed BTC movement > 1 mln BTC w 30 dni",
+"to": "wzrost niepewności on‑chain, możliwy spadek ceny",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "btc_ryzyko",
+"op": ">",
+"prog": 0.6
+}
+]
+},
+{
+"jesli": "Pozytywne notatki techniczne (np. Anthropic) podniosą cenę > 48k USD",
+"to": "krótkotrwałe odbicie",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": ">",
+"prog": 48000.0
+}
+]
+}
+],
+"zgodnosc": "",
+"sekcje": [],
+"pomysly": []
+},
+{
+"id": "a-0281a4d75edd",
+"kind": "art",
+"title": "Holiday Range",
+"date": "2026-12-22",
+"pub": "2026-12-22T16:13:10Z",
+"ch": "Glassnode Research",
+"url": "https://research.glassnode.com/the-week-onchain-week-51-2026/",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-22_glassnode-research_0281a4.md",
+"teza": "Trend spadkowy utrzymuje się w zakresie 41‑51 k USD, a wyjście z trójkąta wymaga potwierdzenia utrzymania się ceny powyżej 51 k przy odpowiednim wolumenie.",
+"nastawienie": "neutralny",
+"horyzont": "tygodnie",
+"streszczenie": "Bitcoin utrzymuje się w zakresie 41‑51 k USD po gwałtownym spadku z 60 k do 41 k. Trend pozostaje spadkowy, ale rynek jest w fazie konsolidacji z niskim wolumenem i umiarkowaną zmiennością. Autorzy przewidują, że wyjście z trójkąta może nastąpić wkrótce, lecz wymaga potwierdzenia utrzymania się ceny powyżej 51 k przy odpowiednim wolumenie. W razie dalszego spadku kluczowe wsparcie znajduje się w okolicach 40 k, gdzie zgromadzone są duże zlecenia kupna. Wartość stablecoinów spadła o 4 b USD, co wskazuje na ograniczony napływ kapitału. Opcje i max pain pozostają poniżej ceny, co potwierdza pesymistyczny sentyment. W sumie autorzy pozostają neutralni, oczekując dalszej konsolidacji w okresie świątecznym.",
+"punkty": [
+"1. Bitcoin konsoliduje się w zakresie 41‑51 k USD po spadku z 60 k do 41 k.",
+"2. Trend pozostaje spadkowy, ale rynek jest w fazie konsolidacji z niskim wolumenem i umiarkowaną zmiennością.",
+"3. Wyjście z trójkąta wymaga potwierdzenia utrzymania się ceny powyżej 51 k przy odpowiednim wolumenie.",
+"4. Kluczowe wsparcie znajduje się w okolicach 40 k, gdzie zgromadzone są duże zlecenia kupna.",
+"5. Stablecoin supply spadła o 4 b USD, co wskazuje na ograniczony napływ kapitału.",
+"6. Opcje i max pain pozostają poniżej ceny, co potwierdza pesymistyczny sentyment.",
+"7. Autorzy pozostają neutralni, oczekując dalszej konsolidacji w okresie świątecznym."
+],
+"liczby": [
+"max pain: $61 k (2026‑12‑22)"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "max pain",
+"o": "$61 k",
+"i": "Cena poniżej max pain potwierdza trend spadkowy",
+"nowy": false
+},
+{
+"n": "stablecoin supply",
+"o": "-4 b USD (30 dni)",
+"i": "Ograniczony napływ kapitału może utrudnić wzrost BTC",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli btc_cena > 51000 → potencjalny breakout z trójkąta"
+],
+"scen": [
+{
+"jesli": "btc_cena > 51000",
+"to": "potencjalny breakout z trójkąta",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": ">",
+"prog": 51000.0
+}
+]
+}
+],
+"zgodnosc": "",
+"sekcje": [
+{
+"sekcja": "Makro → Płynność",
+"co_wyjasnia": "Trend stablecoin supply i jego wpływ na napływ kapitału",
+"sugestia": "dodaj serię stablecoin supply (USDT+USDC)",
+"gdzie": "Analiza → Makro → Płynność",
+"laczy_z": "Płynność netto Fed",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Płynność netto Fed"
+},
+{
+"sekcja": "Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"co_wyjasnia": "Spikes w Coin Days Destroyed i Realized Loss",
+"sugestia": "dodaj serie Coin Days Destroyed oraz Realized Loss",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": ""
+}
+],
+"pomysly": [
+{
+"pomysl": "Dodaj serię stablecoin supply (USDT+USDC) do sekcji Makro → Płynność",
+"dane_darmowe": "Glassnode API (free tier)",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Makro → Płynność",
+"laczy_z": "Płynność netto Fed",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Płynność netto Fed"
+},
+{
+"pomysl": "Dodaj serie Coin Days Destroyed i Realized Loss do Szczegóły on-chain",
+"dane_darmowe": "Glassnode API (free tier)",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": ""
+}
+]
+},
 {
 "id": "a-fec1e08b2360",
 "kind": "art",

@@ -22,20 +22,22 @@
   "a-4c8f51780743",
   "a-1eadb395f48c",
   "a-fec1e08b2360",
-  "a-1f735320d201"
+  "a-1f735320d201",
+  "a-0281a4d75edd"
  ],
  "bledy": {},
  "dzis": [
-  1797887511.8127308
+  1797989375.9650745,
+  1797989434.293034
  ],
  "proby": {
   "a-994927734899": 1797644799.9623845,
   "a-fabba1bb0ea7": 1797744294.254361
  },
  "rss_bledy": {
-  "Ecoinometrics": "2026-12-22: HTTP Error 403: Forbidden",
-  "CoinDesk": "2026-12-22: HTTP Error 429: Too Many Requests"
+  "Ecoinometrics": "2026-12-23: HTTP Error 403: Forbidden",
+  "CoinDesk": "2026-12-23: HTTP Error 429: Too Many Requests"
  },
- "przeglad_at": 1797850547.1515791,
+ "przeglad_at": 1797989375.9650729,
  "pauza_do": 1797971406.951439
 }

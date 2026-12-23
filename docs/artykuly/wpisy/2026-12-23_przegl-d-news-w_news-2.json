@@ -1,0 +1,124 @@
+{
+ "streszczenie": "W ostatniej dobie Bitcoin podlega silnym presjom zarówno ze strony wycieków kapitału (ETF‑y, duży sprzedawca Bitmax), jak i obawom technologicznym związanym z kwantowym ryzykiem, co potęguje niepewność rynkową. Jednocześnie krótkoterminowy impuls cenowy powyżej 48 000 USD po notatkach Anthropic pokazuje, że pozytywne informacje mogą chwilowo podnieść cenę. Ogólna sytuacja wskazuje na mieszane nastawienie: ryzyko płynności (0,79) i duże wyjścia kapitału sugerują dalsze spadki, ale techniczne i on‑chain sygnały mogą wywołać krótkotrwałe odbicia. W perspektywie tygodni‑miesięcy kluczowe będą dalsze przepływy ETF, działania dużych podmiotów oraz rozwój post‑kwantowych rozwiązań.",
+ "teza_glowna": "Duże wyjścia kapitału i rosnące obawy kwantowe hamują krótkoterminowy wzrost BTC, mimo chwilowych impulsów cenowych.",
+ "nastawienie": "mieszany",
+ "horyzont": "tygodnie / miesiące",
+ "kluczowe_punkty": [
+  "ETF‑y odnotowały wyjścia blisko 2 mld USD w grudniu, co osłabia popyt.",
+  "Bitmax planuje sprzedaż 551,5 BTC, co wprowadza znaczną podaż na rynek.",
+  "Ruch 1,56 mln BTC z portfeli narażonych na atak kwantowy podkreśla rosnące ryzyko on‑chain.",
+  "Notatki Anthropic o obronie kwantowej podniosły cenę powyżej 48 000 USD, ale efekt może być krótkotrwały.",
+  "Wintermute ostrzega przed spadkiem poniżej 40 000 USD przy likwidacjach ~300 mln USD i niskiej płynności."
+ ],
+ "liczby": [
+  {
+   "co": "cena BTC",
+   "wartosc": "48,336.82 USD (5:05 p.m. ET)"
+  },
+  {
+   "co": "ETF outflow grudzień",
+   "wartosc": "~2,000,000,000 USD (przybliżone)"
+  },
+  {
+   "co": "Bitmax sprzedaż BTC",
+   "wartosc": "551.5 BTC"
+  },
+  {
+   "co": "przepływ BTC z portfeli kwantowych",
+   "wartosc": "1.56 mln BTC w 30 dni"
+  },
+  {
+   "co": "likwidacje Wintermute",
+   "wartosc": "300,000,000 USD"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "ETF net outflow (grudzień)",
+   "definicja": "różnica inflow‑outflow w sesjach ETF w grudniu",
+   "odczyt_teraz": "~2 mld USD wyjścia",
+   "interpretacja": "silny presja sprzedażowa na rynku spot",
+   "nowy": false
+  },
+  {
+   "nazwa": "Quantum‑exposed BTC movement",
+   "definicja": "ilość BTC przeniesionych z portfeli uznanych za podatne na atak kwantowy",
+   "odczyt_teraz": "1.56 mln BTC w 30 dni",
+   "interpretacja": "wzrost niepokoju bezpieczeństwa on‑chain",
+   "nowy": true
+  },
+  {
+   "nazwa": "Liquidity Risk Score",
+   "definicja": "wskaźnik ryzyka płynności (0‑1)",
+   "odczyt_teraz": "0.79",
+   "interpretacja": "wysokie ryzyko płynności, sprzyja spadkom",
+   "nowy": false
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "ETF net outflow > 1.5 mld USD w ciągu 5 sesji",
+   "to": "spadek ceny poniżej 45k USD",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": "<",
+     "prog": 45000
+    }
+   ]
+  },
+  {
+   "jesli": "Bitmax sprzeda 500+ BTC w ciągu tygodnia",
+   "to": "dodatkowy spadek ceny o 3‑5%",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": "<",
+     "prog": 46000
+    }
+   ]
+  },
+  {
+   "jesli": "Quantum‑exposed BTC movement > 1 mln BTC w 30 dni",
+   "to": "wzrost niepewności on‑chain, możliwy spadek ceny",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "btc_ryzyko",
+     "op": ">",
+     "prog": 0.6
+    }
+   ]
+  },
+  {
+   "jesli": "Pozytywne notatki techniczne (np. Anthropic) podniosą cenę > 48k USD",
+   "to": "krótkotrwałe odbicie",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": ">",
+     "prog": 48000
+    }
+   ]
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-news-2026-12-23",
+  "kind": "digest",
+  "title": "Przegląd newsów o Bitcoinie, 2026-12-23",
+  "ch": "Przegląd newsów",
+  "date": "2026-12-23",
+  "pub": "2026-12-23T01:29:35Z",
+  "url": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/",
+  "zrodla": [
+   "Bitcoin Magazine",
+   "Bitcoin.com News",
+   "Cointelegraph"
+  ],
+  "file": "wpisy/2026-12-23_przegl-d-news-w_news-2.md"
+ }
+}

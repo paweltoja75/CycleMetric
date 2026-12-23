@@ -41,6 +41,7 @@ Generowane automatycznie (automat artykułów, Groq).
 - rozbuduj kartę "Stopy i stres" o wskaźnik "Global Debt Refinancing Pressure" oparty na danych IMF (darmowe) oraz wykres siły dolara (DXY) · gdzie: Analiza → Makro → Płynność → Stopy i stres · łączy z: Stopy i spready, Krzywa rentowności USA · forma: rozbudowa istniejącej karty ([2026-12-18 · Checkonchain](wpisy/2026-12-18_checkonchain_07fc5f.md))
 
 ## Makro → Płynność
+- dodaj serię stablecoin supply (USDT+USDC) · gdzie: Analiza → Makro → Płynność · łączy z: Płynność netto Fed · forma: rozbudowa istniejącej karty ([2026-12-22 · Glassnode Research](wpisy/2026-12-22_glassnode-research_0281a4.md))
 - Dodaj wskaźnik "Inflacja energii (EIA)" jako dodatkową serię w wykresie płynności · gdzie: Analiza → Makro → Płynność · łączy z: Płynność netto Fed · forma: nowa seria na istniejącym wykresie ([2026-05-18 · Benjamin Cowen: raporty](wpisy/2026-05-18_benjamin-cowen-raporty_6456ef.md))
 
 ## Makro → Płynność → Stopy i stres
@@ -64,6 +65,8 @@ Generowane automatycznie (automat artykułów, Groq).
 - Dodanie wykresu dziennych przepływów ETF (inflow/outflow) z możliwością filtrowania po funduszach · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Istniejący wskaźnik MVRV Z‑Score oraz przepływy ETF · forma: rozbudowa istniejącej karty | nowa seria na wykresie ([2026-12-21 · Przegląd newsów](wpisy/2026-12-21_przegl-d-news-w_news-2.md))
 
 ## Pomysły ogólne
+- [wysoki] Dodaj serię stablecoin supply (USDT+USDC) do sekcji Makro → Płynność · dane: Glassnode API (free tier) ([2026-12-22 · Glassnode Research](wpisy/2026-12-22_glassnode-research_0281a4.md))
+- [wysoki] Dodaj serie Coin Days Destroyed i Realized Loss do Szczegóły on-chain · dane: Glassnode API (free tier) ([2026-12-22 · Glassnode Research](wpisy/2026-12-22_glassnode-research_0281a4.md))
 - [wysoki] zintegruj darmowe dane o statusie i harmonogramie soft‑forków z repozytorium Bitcoin Core na GitHubie · dane: GitHub (bitcoin/bitcoin) – pliki BIP i roadmapy ([2026-12-21 · Checkonchain](wpisy/2026-12-21_checkonchain_4c8f51.md))
 - [sredni] dodaj kalendarz nadchodzących aktualizacji protokołu w sekcji Kompas → Teraz → Szczegóły · dane: GitHub releases oraz komunikaty Bitcoin Core ([2026-12-21 · Checkonchain](wpisy/2026-12-21_checkonchain_4c8f51.md))
 - [wysoki] Monitorowanie zamrożonych aktywów w ramach działań DOJ i innych organów regulacyjnych · dane: API SEC/DOJ (publiczne raporty) lub serwisy agregujące zamrożone kryptowaluty ([2026-12-20 · Przegląd newsów](wpisy/2026-12-20_przegl-d-news-w_news-2.md))
@@ -89,6 +92,7 @@ Generowane automatycznie (automat artykułów, Groq).
 - dodaj przełącznik "Reżim ryzyka" z opcjami: wysoki, średni, niski, oparty na połączeniu realized price, volatility compression i risk metric · gdzie: Analiza → Ryzyko → Ryzyko → Ryzyko w czasie · łączy z: Wskaźnik ryzyka, DCA ważone ryzykiem · forma: przełącznik w istniejącej karcie ([2020-01-05 · Benjamin Cowen: raporty](wpisy/2020-01-05_benjamin-cowen-raporty_1eadb3.md))
 
 ## Ryzyko → On-chain i ETF → Szczegóły on-chain
+- dodaj serie Coin Days Destroyed oraz Realized Loss · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · forma: rozbudowa istniejącej karty ([2026-12-22 · Glassnode Research](wpisy/2026-12-22_glassnode-research_0281a4.md))
 - Dodanie podkarty "Regulacje i ryzyka prawne" z wykresem zamrożonych aktywów oraz wskaźnikiem liczby spraw DOJ · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z-Score i Przepływy ETF (już istniejące) · forma: rozbudowa istniejącej karty ([2026-12-20 · Przegląd newsów](wpisy/2026-12-20_przegl-d-news-w_news-2.md))
 - Wprowadź wykres netto napływów do ETF‑ów BTC z możliwością filtrowania tygodniowego · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Przepływy ETF · forma: nowa seria na istniejącym wykresie ([2026-12-16 · Ecoinometrics](wpisy/2026-12-16_ecoinometrics_4ac774.md))
 - Dodaj serię realizowanej ceny Bitcoina oraz wskaźnik stabilizacji zamknięć · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Wskaźnik realizowanej ceny Bitcoina · forma: rozbudowa istniejącej karty ([2026-11-28 · Benjamin Cowen: raporty](wpisy/2026-11-28_benjamin-cowen-raporty_94c5c7.md))
