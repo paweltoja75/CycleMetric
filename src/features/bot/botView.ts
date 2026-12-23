@@ -1,6 +1,17 @@
 import { BOT_SOURCES, BOT_TYPES, BotNotPublished, botBase, botSummary, botToken, cachedBot, dayT, loadBot, setBotSource, typeColor, type BotBundle, type BotDecision } from '../../core/botData';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { dateUtc, esc, fx, sgn, usd } from '../ui';
+import { trendFilter } from '../../math/signals2212';
+import { FEE_NOTE, sma100, sthLevel, trendRows } from '../risk/trendView';
+
+/** Punkt odniesienia dla bota, liczony w aplikacji na tych samych świecach (sugestia #252.2). Bot go nie widzi i nie używa. */
+function benchHtml(candles: Array<[number, number]>): string {
+  if (candles.length < 60) return '';
+  const from = candles[0][0], l = sthLevel();
+  const sma = trendFilter(candles, sma100(), { from }), sth = l.length && l[0][0] <= from ? trendFilter(candles, l, { from }) : null;
+  if (!sma && !sth) return '';
+  return `<div class="card"><details><summary class="row" style="min-height:44px;cursor:pointer"><span><b>Prosty filtr trendu jako punkt odniesienia</b><br><span class="sm">liczy aplikacja, nie bot</span></span><span class="chip">porównaj</span></summary>${trendRows(sth, sma)}<p class="sm">Jednorazowy zakup na początku okresu bota, bez dopłat, więc procentów nie porównuj wprost z wynikiem bota z wpłatami. ${FEE_NOTE}</p></details></div>`;
+}
 
 /**
  * Podgląd bota CycleMetric (Raporty → Trening i bot). Tylko do oglądania: wykres BTC z kropkami decyzji bota
@@ -59,6 +70,7 @@ export function mountBot(el: HTMLElement): void {
         ${meta['Zasada uczenia'] ? `<p class="sm">${esc(meta['Zasada uczenia'])}</p>` : ''}</div>` : ''}
       ${b.arena.length ? `<div class="card"><div class="row"><h2>Historia od 2019 (symulacja)</h2><span class="chip">te same wpłaty</span></div>
         ${b.arena.map((r) => `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>${esc(r.bot)}<br><span class="sm">${r.transakcje} transakcji · koszty ${usdS(r.koszty)} · największy spadek ${fx(r.spadek_proc, 0)}%</span></span><span style="text-align:right"><b>${usdS(r.wartosc)}</b><br><span class="sm ${r.zysk >= 0 ? 'ok' : 'er'}">zysk ${usdS(r.zysk)}</span></span></div>`).join('')}</div>` : ''}
+      ${benchHtml(b.candles.map((c) => [dayT(c.data), c.zamkniecie] as [number, number]))}
       ${b.checks.length ? `<div class="card"><h2>Kontrole zasad</h2>${b.checks.map((k) => `<div class="row" style="min-height:44px;border-top:1px solid var(--d);gap:8px"><span>${esc(k.kontrola)}<br><span class="sm">${esc(k.opis)}</span></span><span class="chip ${k.stan === 'ok' ? 'ok' : 'wa'}">${esc(k.stan)}</span></div>`).join('')}</div>` : ''}
       <div class="card"><h2>Ostatnie decyzje</h2>${rows.slice(-12).reverse().map(decisionRow).join('')}</div>`;
     el.querySelectorAll<HTMLElement>('[data-bs]').forEach((x) => (x.onclick = () => { src = x.dataset.bs!; render(); el.dispatchEvent(new Event('cm-bot-bind')); }));

@@ -3,6 +3,8 @@ import { costBasisState } from '../../math/costBasis';
 import { valueAt, type Point } from '../../math/stats';
 import { MultiChart, compactNum, type LineSeries } from '../../ui/chart/multiChart';
 import { fx, live, sgn, usd } from '../ui';
+import { compareFrom, FEE_NOTE, sma100, trendRows, trendVerdict } from './trendView';
+import { trendFilter } from '../../math/signals2212';
 
 /** Karta „Koszt nabycia holderów” (STH, LTH, cena realizowana) z oceną struktury rynku. */
 const S = (id: string): Point[] => getData().onchain?.series[id] ?? [];
@@ -16,8 +18,11 @@ export function tmmText(price: number, tmm: number): string {
   return `Cena ${sgn(d * 100, 0, '%')} nad True Market Mean, czyli nad kosztem aktywnych inwestorów.`;
 }
 
+let mode: 'cost' | 'trend' = 'cost';
+
 export function mountCostBasis(el: HTMLElement): void {
   el.innerHTML = `<div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Koszt nabycia holderów</h2><span class="chip" data-cb-chip>on-chain</span></div>
+  <div class="pills" style="padding:4px 12px 0">${([['cost', 'Koszt i cena'], ['trend', 'Strategia trendu']] as const).map(([k, l]) => `<button data-cbm="${k}" class="${k === mode ? 'on' : ''}">${l}</button>`).join('')}</div>
   <div data-cb-top style="padding:0 12px"></div><div data-cb-ch style="padding:0 4px"></div><div class="sm" data-cb-ro style="padding:4px 12px"></div>
   <details class="rw" style="padding:0 12px"><summary><span class="sm">Jak czytać (metoda Jamesa Checka)</span></summary><p class="sm">STH to monety kupione w ostatnich ok. 155 dniach, czyli nowi kupujący. Ich średni koszt to granica między hossą a bessą: nad nim nowi są w zysku i bronią poziomu, pod nim sprzedają przy powrotach do kosztu. LTH to cierpliwi holderzy. Ich koszt i cena realizowana (koszt wszystkich monet) wyznaczały w historii strefy den. Stosunek ceny do kosztu STH powyżej 1,3 oznaczał przegrzanie, poniżej 0,85 kapitulację nowych. True Market Mean (Check, ITC 2026) to koszt tylko aktywnych inwestorów: cena realizowana bez monet uśpionych od lat, które zaniżają średnią. Check uważa ją za lepszą „wartość godziwą” niż klasyczna cena realizowana; spadek pod nią to głęboka faza kapitulacji. Cenę zbalansowaną (Balanced Price) zastępuje tu TMM, bo darmowe API jej nie podaje.</p></details>
   <p class="sm" style="padding:0 12px">Źródło: BGeometrics (bitcoin-data.com), darmowe dane z 4 lat.</p></div>`;
@@ -32,8 +37,36 @@ export function mountCostBasis(el: HTMLElement): void {
     return out;
   };
   let chart: MultiChart | null = null;
+  const show = (s: LineSeries[], keep = true): void => {
+    if (!chart) chart = new MultiChart(el.querySelector<HTMLElement>('[data-cb-ch]')!, s, { height: 230, xMode: 'time', logR: true, fmtR: compactNum, readout: el.querySelector<HTMLElement>('[data-cb-ro]') });
+    else chart.setSeries(s, keep);
+  };
+  let shown = mode;
+  /** Strategia „nad kosztem STH w BTC, pod nim w gotówce” na tle kup i trzymaj oraz SMA 100 dni (issue #252). */
+  const drawTrend = (top: HTMLElement): void => {
+    const { sth, sma } = compareFrom(0);
+    const long = trendFilter(getData().closes, sma100(), { from: Date.UTC(2012, 0, 1) });
+    top.innerHTML = `<p class="sm" style="margin:6px 0">Reguła: BTC, gdy cena zamyka się nad poziomem, gotówka, gdy pod nim.</p>${trendRows(sth, sma)}
+    ${sth ? `<p class="sm"><b>${trendVerdict(sth, 'koszt STH')}</b></p>` : ''}
+    ${long ? `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>SMA 100 dni od 2012 r.<br><span class="sm">${long.filter.trades} transakcji · obsunięcie ${sgn(long.filter.maxDd, 0, '%')} zamiast ${sgn(long.hold.maxDd, 0, '%')}</span></span><span style="text-align:right"><b>${fx(1 + long.filter.ret / 100, 0)}×</b><br><span class="sm">trzymanie ${fx(1 + long.hold.ret / 100, 0)}×</span></span></div>` : ''}
+    <p class="sm">${FEE_NOTE} Koszt STH mam za darmo tylko z 4 lat, czyli z jednego cyklu, więc to mała próba.</p>`;
+    const s: LineSeries[] = [];
+    const mul = (v: number): string => fx(v, 2) + '×';
+    const any = sth ?? sma;
+    if (any) s.push({ name: 'Kup i trzymaj', color: '#f59e0b', axis: 'R', pts: any.hold.equity, fmt: mul });
+    if (sth) s.push({ name: 'Filtr STH', color: '#22c55e', axis: 'R', width: 2, pts: sth.filter.equity, fmt: mul });
+    if (sma) s.push({ name: 'Filtr SMA 100', color: '#38bdf8', axis: 'R', pts: sma.filter.equity, fmt: mul });
+    show(s, shown === mode);
+    shown = mode;
+  };
+  el.querySelectorAll<HTMLElement>('[data-cbm]').forEach((b) => (b.onclick = () => {
+    mode = b.dataset.cbm as typeof mode;
+    el.querySelectorAll('[data-cbm]').forEach((x) => x.classList.toggle('on', x === b));
+    el.dispatchEvent(new Event('cm-redraw'));
+  }));
   live(el, () => {
     const top = el.querySelector<HTMLElement>('[data-cb-top]')!;
+    if (mode === 'trend') { drawTrend(top); return; }
     const D = getData();
     const price = D.price ?? D.closes.at(-1)?.[1];
     const sth = S('sth-realized-price').at(-1)?.[1] ?? null;
@@ -47,7 +80,7 @@ export function mountCostBasis(el: HTMLElement): void {
     <div class="sm">cena do kosztu STH</div><p class="sm">${st.text}</p>
     <div class="grid"><div class="m"><span class="l">Koszt STH</span><b>${usd(sth)}</b><span class="sm">${sth && sth30 ? 'trend 30 dni ' + sgn((sth / sth30 - 1) * 100, 1, '%') : ''}</span></div><div class="m"><span class="l">Koszt LTH</span><b>${usd(lth)}</b><span class="sm">${lth ? 'cena ' + sgn((price / lth - 1) * 100, 0, '%') : ''}</span></div><div class="m"><span class="l">Cena realizowana</span><b>${usd(rp)}</b><span class="sm">${rp ? 'cena ' + sgn((price / rp - 1) * 100, 0, '%') : ''}</span></div>${tmm ? `<div class="m"><span class="l">True Market Mean</span><b>${usd(tmm)}</b><span class="sm">cena ${sgn((price / tmm - 1) * 100, 0, '%')}</span></div>` : ''}</div>
     ${tmm ? `<p class="sm">${tmmText(price, tmm)}</p>` : ''}`;
-    if (!chart) chart = new MultiChart(el.querySelector<HTMLElement>('[data-cb-ch]')!, lines(), { height: 230, xMode: 'time', logR: true, fmtR: compactNum, readout: el.querySelector<HTMLElement>('[data-cb-ro]') });
-    else chart.setSeries(lines());
+    show(lines(), shown === mode);
+    shown = mode;
   });
 }

@@ -259,6 +259,10 @@ export interface WatchInput {
   cross?: { death: boolean; since: number | null; bearLags: number[] } | null;
   /** premia ceny nad 200W SMA w % (sugestie #215, #222, #232: strefa okazji poniżej 5%, euforii od 3×) */
   prem200?: number | null;
+  /** S&P 500 względem średniej z 200 tygodni, w % (sugestia #256.7) */
+  spx200w?: number | null;
+  /** opis okna 14–21 dni po wyrzucie wolumenu (sugestia #256.2) */
+  flushTxt?: string | null;
 }
 
 /**
@@ -320,7 +324,8 @@ export function bottomWatch(i: WatchInput): { items: CheckItem[]; confirm: Check
     { label: 'Cena najwyżej 5% nad 200W SMA (strefa okazji)', ok: i.prem200 == null ? null : i.prem200 < 5, detail: i.prem200 == null ? 'brak danych' : `premia ${f(i.prem200, 0)}% · Saylor: tak blisko średniej cena bywała rzadko, w dnach 2015, 2018–19, 2020 i 2022` },
     { label: 'Skrajny strach (F&G poniżej 25)', ok: i.fng == null ? null : i.fng < 25, detail: `F&G ${i.fng == null ? '—' : Math.round(i.fng)}` },
     { label: 'Apatia tłumu (ryzyko społeczne poniżej 0,10)', ok: i.social == null ? null : i.social < 0.1, detail: `teraz ${n2(i.social)} · Wikipedia i obrót, dna cykli wypadały przy niskiej uwadze` },
-    { label: 'Była kapitulacja z dużym wolumenem (ostatnie 8 tyg.)', ok: i.capitAgo == null ? null : i.capitAgo <= 56, detail: i.capitAgo == null ? 'brak danych' : `ostatnia ${i.capitAgo} dni temu · potem zwykle 2–4 tyg. słabości, zanim przyjdzie dno` },
+    { label: 'Była kapitulacja z dużym wolumenem (ostatnie 8 tyg.)', ok: i.capitAgo == null ? null : i.capitAgo <= 56, detail: i.capitAgo == null ? 'brak danych' : `ostatnia ${i.capitAgo} dni temu · potem zwykle 2–4 tyg. słabości, zanim przyjdzie dno${i.flushTxt ? ` · ${i.flushTxt}` : ''}` },
+    { label: 'S&P 500 przy 200W SMA (najwyżej 5% nad nią)', ok: i.spx200w == null ? null : i.spx200w <= 5, detail: i.spx200w == null ? 'brak danych' : `teraz ${f(i.spx200w, 0)}% nad średnią z 200 tygodni · przy tej średniej skończyła się bessa akcji w X 2022` },
     {
       label: 'W historycznym oknie dna od szczytu',
       ok: i.daysFromTop == null || !i.bottomWindow ? null : i.daysFromTop >= i.bottomWindow[0] - 30 && i.daysFromTop <= i.bottomWindow[1] + 30,

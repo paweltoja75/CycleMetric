@@ -3,7 +3,8 @@ import { loadPair } from '../../core/pairData';
 import { assetRisk, COMMODITIES, demandDestruction, dominoChain, fairYieldFromRatio, momentum, monthly, ratioMonthly } from '../../math/commodities';
 import type { Point } from '../../math/stats';
 import { MultiChart } from '../../ui/chart/multiChart';
-import { esc, fx, live, sgn } from '../ui';
+import { mineralTension } from '../../math/signals2212';
+import { dateUtc, esc, fx, live, navAttr, sgn } from '../ui';
 import { riskColor } from '../risk/riskChartView';
 
 /**
@@ -57,6 +58,11 @@ export function mountCommodities(el: HTMLElement): void {
     if (dd.risk != null) lead.innerHTML += `<div style="margin-top:8px;padding-top:6px;border-top:1px solid var(--d)"><div class="row"><span>Surowce przemysłowe (miedź + ropa)</span><b style="color:${riskColor(dd.risk)}">ryzyko ${fx(dd.risk, 2)}</b></div>
       <div class="sm">6 mies.: miedź ${sgn(dd.cu6, 0, '%')}, ropa ${sgn(dd.oil6, 0, '%')} · oczekiwana inflacja 3 mies. ${dd.be3 == null ? '—' : sgn(dd.be3, 2, ' pp')}. ${dd.state === 'destruction' ? '<b>Destrukcja popytu:</b> metale i paliwo tanieją razem z oczekiwaną inflacją, gospodarka hamuje.' : dd.state === 'reflation' ? 'Reflacja: popyt na surowce rośnie razem z oczekiwaną inflacją.' : 'Obraz mieszany, bez wyraźnej destrukcji popytu.'}</div>
       <div class="sm" style="margin-top:4px">Kaskada (3 mies.): ${dom.map((d) => `${d.down ? '▼' : '▲'} ${esc(d.name)} ${sgn(d.mom, 0, '%')}`).join(' → ')}. ${nDown === 0 ? 'Żadna kostka nie upadła.' : dom.every((d, i) => i >= nDown ? !d.down : d.down) ? `Domino przewraca się po kolei (${nDown} z 4): BTC często prowadzi resztę.` : `${nDown} z 4 w trendzie spadkowym, nie po kolei.`}</div></div>`;
+    // sugestia #262.2: napięcie surowcowo-handlowe. Darmowych danych o zapasach minerałów nie ma, więc ceny metali + cła.
+    const mt = mineralTension(['PCOPPUSDM', 'PNICKUSDM', 'PTINUSDM', 'PALUMUSDM'].map(seriesOf), M.EPUTRADE?.pts ?? []);
+    if (mt) lead.innerHTML += `<div style="margin-top:8px;padding-top:6px;border-top:1px solid var(--d)"><div class="row"><span>Napięcie surowcowo-handlowe</span><b class="${mt.score >= 75 ? 'er' : mt.score >= 55 ? 'wa' : ''}">${fx(mt.score, 0)}/100</b></div>
+      <div class="sm">Metale do elektroniki i sieci (miedź, nikiel, cyna, aluminium) r/r ${sgn(mt.metalsYoy, 0, '%')}, wyżej niż w ${fx(mt.metals, 0)}% historii · niepewność handlowa wyżej niż w ${fx(mt.trade, 0)}%. ${mt.score >= 75 && mt.metals >= 50 ? 'Metale drożeją i trwa spór handlowy: ryzyko inflacji kosztowej i opóźnień w dostawach chipów.' : mt.metals < 50 && mt.trade >= 75 ? 'Spór handlowy trwa, ale metale nie drożeją: rynek nie widzi niedoboru.' : 'Bez wyraźnego napięcia w obu miejscach naraz.'} Darmowych danych o zapasach minerałów krytycznych nie ma. Dane do ${dateUtc(mt.at)}.</div>
+      <a href="#" class="sm" ${navAttr({ page: 'analiza', feat: 'rates' })}>Podaż obligacji i dług AI: Stopy i spready ›</a></div>`;
     el.querySelector<HTMLElement>('[data-cm-list]')!.innerHTML = ['energia', 'metale', 'szlachetne'].map((g) => `<div class="sm" style="margin:8px 0 2px;text-transform:uppercase;letter-spacing:.05em">${g}</div>` + rows.filter((r) => r.c.group === g).map((r) => `<div style="padding:6px 0;border-top:1px solid var(--d)"><div class="row"><span>${esc(r.c.name)}</span><span><b>${r.last ? fx(r.last[1], r.last[1] < 20 ? 2 : 0) : '—'}</b> <span class="sm">${esc(r.c.unit)}</span></span></div>
       <div style="height:6px;background:var(--d);border-radius:3px;margin:4px 0"><div style="height:6px;width:${(r.risk ?? 0) * 100}%;background:${riskColor(r.risk ?? 0)};border-radius:3px"></div></div>
       <div class="sm">ryzyko ${r.risk == null ? '—' : fx(r.risk, 2)} · 12 mies. ${sgn(r.mom, 0, '%')} · ${esc(r.c.note)}</div></div>`).join('')).join('');

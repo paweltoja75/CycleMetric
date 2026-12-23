@@ -3,6 +3,10 @@ import { changeOver, pctOver, type Point } from '../../math/stats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { rateExpectations } from '../../math/fedCycles';
 import { disinflationRegime, fedVsNeutral, percentileLast } from '../../math/macroStress';
+import { cachedSofr, loadSofr } from '../../core/sofrFutures';
+import { aiDebtIndex, sofrShape } from '../../math/signals2212';
+import { cachedStableYield, loadStableYield } from '../../core/stableYield';
+import { cachedBigTech, loadBigTech } from '../../core/bigTechCapex';
 import { DXY_RESIST, dxyState, opportunitySeries } from '../../math/signals2112';
 import { cachedEquity, loadEquity } from '../../core/equityData';
 import { cagr } from '../../math/cycleMetrics';
@@ -36,12 +40,15 @@ function btcLine(M: Record<string, { pts: Point[] } | undefined>): string {
 }
 
 /** Serie dokładane na wykres stóp (pomysł 18.12.2026: realne stopy i premia terminowa). */
-const EXTRA: Array<[string, string, string]> = [['gap', '2Y − Fed', '#e879f9'], ['real', 'Realna 10Y', '#22c55e'], ['tp', 'Premia terminowa', '#f472b6'], ['be', 'Inflacja oczek.', '#eab308']];
+const EXTRA: Array<[string, string, string]> = [['gap', '2Y − Fed', '#e879f9'], ['real', 'Realna 10Y', '#22c55e'], ['tp', 'Premia terminowa', '#f472b6'], ['be', 'Inflacja oczek.', '#eab308'], ['bill', 'Bon 3M', '#94a3b8'], ['usdc', 'USDC w Aave', '#2dd4bf'], ['ai', 'Presja długu AI', '#fb7185']];
 const extra = new Set<string>(['real']);
 
 function extraPts(k: string, M: Record<string, { pts: Point[] } | undefined>): Point[] {
   if (k === 'real') return M.DFII10?.pts ?? [];
   if (k === 'tp') return M.THREEFYTP10?.pts ?? [];
+  if (k === 'bill') return M.DGS3MO?.pts ?? [];
+  if (k === 'usdc') return cachedStableYield().USDC ?? [];
+  if (k === 'ai') return aiDebtIndex(M.Y033RC1Q027SBEA?.pts ?? [], M.NCBCBLQ027S?.pts ?? [], M.GDP?.pts ?? [])?.idx ?? [];
   if (k === 'gap') return spreadOf(M.DGS2?.pts ?? [], M.DFEDTARU?.pts ?? []);
   return M.T10YIE?.pts ?? [];
 }
@@ -143,18 +150,57 @@ function dxyHtml(el: HTMLElement): string {
   return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Indeks dolara DXY<br><span class="sm">${z} (${DXY_RESIST[0]}–${DXY_RESIST[1]}) · 3 mies. ${d.ch3m == null ? '—' : sgn(d.ch3m, 1, '%')}. Dolar zwykle idzie za 2Y: gdy 2Y spada pod stopę Fed, rynek wycenia cięcia i dolar słabnie, co luzuje płynność dla BTC. Flaga dolara jest też w Kompasie.</span></span><b class="${d.zone === 'pod' ? '' : 'wa'}">${fx(d.now, 1)}</b></div>`;
 }
 
+/** Ścieżka stóp z kontraktów SOFR, kwartał po kwartale (sugestie #248.2, #248.8, #249.2, #256.6). */
+let sofrTried = false;
+function sofrHtml(el: HTMLElement): string {
+  if (!sofrTried) { sofrTried = true; void loadSofr().then((c) => { if (c) el.dispatchEvent(new Event('cm-redraw')); }).catch(() => undefined); }
+  const c = cachedSofr(), s = c ? sofrShape(c.pts) : null;
+  if (!c || !s) return '';
+  const lo = Math.min(...c.pts.map((p) => p.rate)), hi = Math.max(...c.pts.map((p) => p.rate)), base = lo - Math.max(0.1, (hi - lo) * 0.4);
+  return `<div class="row" style="margin-top:8px;border-top:1px solid var(--d);min-height:44px"><span>Kontrakty SOFR kwartał po kwartale<br><span class="sm">kształt: ${esc(s.shape)}. ${esc(s.text)}</span></span><span class="chip">CME, opóźnione</span></div>
+  <div style="display:flex;gap:4px;align-items:flex-end;height:110px;margin:4px 0">${c.pts.map((p) => `<div style="flex:1;text-align:center;font-size:10px"><b>${fx(p.rate, 2)}</b><div style="height:${Math.round(((p.rate - base) / (hi - base || 1)) * 64)}px;border-radius:3px 3px 0 0;background:${p === s.peak ? '#ef4444' : p === s.low ? '#22c55e' : '#38bdf8'}"></div><span class="sm" style="font-size:9px">${esc(p.label.replace(/ 20/, ' '))}</span></div>`).join('')}</div>
+  <p class="sm">Szczyt ${fx(s.peak.rate, 2)}% (${esc(s.peak.label)}), dołek ${fx(s.low.rate, 2)}% (${esc(s.low.label)}). ${s.inverted.length ? `Odwrócone kwartały: ${s.inverted.map(([a, b]) => `${esc(a)} → ${esc(b)}`).join(', ')}.` : 'Żaden kwartał nie jest odwrócony.'} Stopa = 100 minus cena kontraktu na 3-miesięczny SOFR. Gdy dalsze kontrakty płacą mniej niż bliższe, rynek obstawia cięcia. Dane z ${dateUtc(c.at)}.</p>`;
+}
+
+/** Bon 3M a stablecoiny (sugestie #263.3, #263.5): ile rynek dopłaca za ryzyko emitenta i protokołu. */
+let stableTried = false;
+function stableHtml(M: Record<string, { pts: Point[] } | undefined>, el: HTMLElement): string {
+  if (!stableTried) { stableTried = true; void loadStableYield().then((y) => { if (y.USDC?.length || y.USDT?.length) el.dispatchEvent(new Event('cm-redraw')); }); }
+  const y = cachedStableYield(), b = last(M.DGS3MO?.pts), c = last(y.USDC), t = last(y.USDT);
+  if (b == null || c == null) return '';
+  const p = c - b;
+  const txt = p < 0 ? 'Bon płaci więcej i nie ma ryzyka emitenta ani kodu: trzymanie stablecoinów dla odsetek się dziś nie opłaca.' : p < 1 ? 'Premia jest mała jak na ryzyko emitenta, giełdy i kodu.' : 'Premia jest wyraźna: rynek chce pożyczać dolary pod krypto, a to zwykle znak rosnącego apetytu na dźwignię.';
+  return `<button ${navAttr({ page: 'analiza', feat: 'kalkulator' })} class="row" style="width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--d);color:inherit;min-height:48px;padding:0"><span>Bon 3M a stablecoiny<br><span class="sm">bon ${fx(b, 2)}% · USDC ${fx(c, 2)}% · USDT ${t == null ? '—' : fx(t, 2) + '%'} (Aave, średnia 7 dni). ${txt}</span></span><b class="${p < 0 ? 'er' : p < 1 ? 'wa' : 'ok'}" style="white-space:nowrap">${sgn(p, 2, ' pp')} ›</b></button>`;
+}
+
+/** Presja długu AI na rentowności (sugestie #262.1–#262.3): indeks z FRED, CapEx i dług Big Tech, prognoza podaży obligacji. */
+let techTried = false;
+let aiOpen = false;
+function aiDebtHtml(M: Record<string, { pts: Point[] } | undefined>, el: HTMLElement): string {
+  if (!techTried) { techTried = true; void loadBigTech().then((d) => { if (d) el.dispatchEvent(new Event('cm-redraw')); }); }
+  const x = aiDebtIndex(M.Y033RC1Q027SBEA?.pts ?? [], M.NCBCBLQ027S?.pts ?? [], M.GDP?.pts ?? []);
+  if (!x) return '';
+  const now = x.idx[x.idx.length - 1][1], tp = M.THREEFYTP10?.pts, ch = tp?.length ? changeOver(tp, 91) : null;
+  const txt = now < 60 ? 'Podaż długu nie jest dziś wyjątkowa.' : ch == null ? 'Dużo nowego długu szuka kupców.' : ch > 0.1 ? 'Dużo nowego długu i rosnąca premia terminowa: podaż prawdopodobnie podbija 10Y, co ciąży BTC.' : 'Dużo nowego długu, ale premia terminowa nie rośnie: rynek na razie go wchłania.';
+  const t = cachedBigTech()?.rows ?? [], mx = Math.max(1, ...t.map((r) => Math.max(r.capex, r.debt)));
+  const bars = t.length ? `<div class="sm" style="margin-top:6px">Amazon, Microsoft, Alphabet, Meta i Oracle razem, mld USD: <b style="color:#38bdf8">CapEx</b> i <b style="color:#fb7185">nowy dług</b></div>${t.map((r) => `<div class="row" style="min-height:36px;gap:8px"><span class="sm" style="width:64px">${r.y === 'ttm' ? '12 mies.' : esc(r.y)}</span><span style="flex:1"><span style="display:block;height:7px;border-radius:3px;background:#38bdf8;width:${(r.capex / mx) * 100}%"></span><span style="display:block;height:7px;margin-top:3px;border-radius:3px;background:#fb7185;width:${(r.debt / mx) * 100}%"></span></span><b style="font-size:13px">${fx(r.capex, 0)} / ${fx(r.debt, 0)}</b></div>`).join('')}<p class="sm">Lata obrotowe spółek, ze sprawozdań (Yahoo Finance). Nowy dług to kwota brutto, bez odejmowania spłat.</p>` : '';
+  return `<details data-r-ai${aiOpen ? ' open' : ''} style="border-top:1px solid var(--d)"><summary class="row" style="min-height:48px;cursor:pointer"><span>Presja długu AI na 10Y<br><span class="sm">${txt}</span></span><b class="${now >= 80 ? 'er' : now >= 60 ? 'wa' : ''}" style="white-space:nowrap">${fx(now, 0)}/100</b></summary>
+  <p class="sm">Średnia z dwóch percentyli liczonych tylko z przeszłości: inwestycje w sprzęt IT (${fx(x.itShare, 2)}% PKB) i nowe obligacje firm netto (${fx(x.bondShare, 2)}% PKB, średnia 4 kwartałów). Obligacje obejmują wszystkie firmy niefinansowe, bo darmowej serii samego długu AI nie ma. Stan na kwartał od ${dateUtc(x.at)}.</p>${bars}
+  <p class="sm">Prognoza JPMorgan z 13.11.2026: w 2027 r. rekordowe ok. 2,1 bln USD nowych obligacji firm o dobrym ratingu, w tym ok. 450 mld USD na AI. To prognoza banku, wpisana na stałe.</p></details>`;
+}
+
 export function mountRates(el: HTMLElement): void {
   el.innerHTML = `<div class="card"><div class="row"><h2>Stopy procentowe</h2><span class="chip">FRED</span></div><div data-r-tiles></div>
   <details><summary class="row" style="min-height:44px;cursor:pointer"><span>Czego rynek oczekuje od Fed<br><span class="sm" data-r-exs>3, 6, 12 i 24 mies.</span></span><span class="chip">bony</span></summary><div data-r-exp></div>
   <p class="sm">Rentowność bonu na 3, 6, 12 i 24 miesiące to mniej więcej średnia stopa, jakiej rynek oczekuje do tego terminu. Porównuję ją z dzisiejszą efektywną stopą Fed (EFFR). Zakładam, że stopa zmienia się równomiernie, więc stopa na końcu terminu ≈ EFFR + 2 × różnica. Liczba ruchów to ta zmiana w krokach po 0,25 pp (minus = obniżki). To przybliżenie z darmowych danych FRED, nie CME FedWatch (ono jest płatne), i nie uwzględnia premii terminowej.</p></details>
   <details><summary class="sm">Jak czytać</summary><p class="sm">Rentowność 2-letnich obligacji to dobre przybliżenie, gdzie rynek widzi stopę Fed za rok. Gdy 2Y jest wyraźnie nad stopą Fed, rynek wycenia podwyżki. Fed historycznie podąża za 2Y. Wysoka i rosnąca 10Y dyskontuje przyszłe zyski wszystkich aktywów, co zwykle szkodzi BTC i akcjom wzrostowym. Szczyt jastrzębiego tonu Fed często zbiegał się z dołkiem BTC.</p></details></div>
   <div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Fed, 2Y i 10Y</h2><span class="chip">pinch-zoom</span></div><div class="pills" style="padding:6px 12px 0" data-r-extra></div><div data-r-ch1 style="padding:0 4px"></div><div class="sm" data-r-ro1 style="padding:4px 12px"></div>
-  <p class="sm" style="padding:0 12px">Dodatkowe serie: <b>2Y − Fed</b>: ujemne = rynek wycenia obniżki; zwrot w dół po szczycie 2Y wyprzedzał pierwsze cięcie. <b>realna 10Y</b> (rentowność obligacji chronionych przed inflacją, TIPS) to prawdziwy koszt pieniądza: złoto i BTC zwykle rosną, gdy spada. <b>Premia terminowa</b> (model Kim–Wright, Fed) to dopłata za ryzyko trzymania długu przez 10 lat: rośnie, gdy rynek boi się deficytów i inflacji. <b>Inflacja oczekiwana</b> = 10Y − realna 10Y.</p></div>
+  <p class="sm" style="padding:0 12px">Dodatkowe serie: <b>2Y − Fed</b>: ujemne = rynek wycenia obniżki; zwrot w dół po szczycie 2Y wyprzedzał pierwsze cięcie. <b>realna 10Y</b> (rentowność obligacji chronionych przed inflacją, TIPS) to prawdziwy koszt pieniądza: złoto i BTC zwykle rosną, gdy spada. <b>Premia terminowa</b> (model Kim–Wright, Fed) to dopłata za ryzyko trzymania długu przez 10 lat: rośnie, gdy rynek boi się deficytów i inflacji. <b>Inflacja oczekiwana</b> = 10Y − realna 10Y. <b>USDC w Aave</b> to stawka za pożyczanie dolarów pod krypto: gdy rośnie wysoko nad bon 3M, rynek bierze dźwignię. <b>Presja długu AI</b> (lewa oś, 0–100) pokazuje, ile nowego długu i inwestycji w sprzęt musi wchłonąć rynek.</p></div>
   <div class="card"><div class="row"><h2>Stres kredytowy</h2><span class="chip">spready</span></div><div data-r-cr></div>
   <p class="sm">Różnica oprocentowania obligacji śmieciowych i rządowych. Rosnący spread = rynek boi się bankructw, ryzyko ucieka. Najpierw zwykle rośnie CCC (najsłabsze firmy).</p></div>
   <div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Spready HY i CCC</h2><span class="chip">pinch-zoom</span></div><div data-r-ch2 style="padding:0 4px"></div><div class="sm" data-r-ro2 style="padding:4px 12px"></div></div>`;
   const view: [number, number] = [Date.now() - 5 * 365 * DAY, Date.now() + 20 * DAY];
-  const c1 = new MultiChart(el.querySelector<HTMLElement>('[data-r-ch1]')!, [], { height: 220, xMode: 'time', fmtR: (v) => fx(v, 1) + '%', readout: el.querySelector<HTMLElement>('[data-r-ro1]'), view });
+  const c1 = new MultiChart(el.querySelector<HTMLElement>('[data-r-ch1]')!, [], { height: 220, xMode: 'time', fixedL: [0, 100], fmtL: (v) => fx(v, 0), fmtR: (v) => fx(v, 1) + '%', readout: el.querySelector<HTMLElement>('[data-r-ro1]'), view });
   const c2 = new MultiChart(el.querySelector<HTMLElement>('[data-r-ch2]')!, [], { height: 200, xMode: 'time', fmtR: (v) => fx(v, 1), readout: el.querySelector<HTMLElement>('[data-r-ro2]'), view });
   const tile = (name: string, v: number | null, ch: number | null, suf: string, d = 2, sp?: Array<[number, number]>): string =>
     `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>${esc(name)}</span><span style="text-align:right;white-space:nowrap">${spark(sp)}<span style="display:inline-block;vertical-align:middle"><b>${v == null ? '—' : fx(v, d) + suf}</b><br><span class="sm">3 mies.: ${ch == null ? '—' : sgn(ch, 2, ' pp')}</span></span></span></div>`;
@@ -177,8 +223,9 @@ export function mountRates(el: HTMLElement): void {
       tile('Rentowność 10Y', last(y10), y10 ? changeOver(y10, 91) : null, '%', 2, y10) +
       tile('Realna 10Y (TIPS)', last(M.DFII10?.pts), M.DFII10?.pts ? changeOver(M.DFII10.pts, 91) : null, '%', 2, M.DFII10?.pts) +
       tile('Premia terminowa 10Y', last(M.THREEFYTP10?.pts), M.THREEFYTP10?.pts ? changeOver(M.THREEFYTP10.pts, 91) : null, ' pp', 2, M.THREEFYTP10?.pts) +
-      `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>2Y minus Fed<br><span class="sm">${gapText(gap)}</span></span><b>${gap == null ? '—' : sgn(gap, 2, ' pp')}</b></div>` + peakHtml(M) + dxyHtml(el) + neutralHtml(M) + riskFreeHtml(M, getData().closes) + opportunityHtml(M, getData().closes) + disinflationHtml() + btcLine(M) +
+      `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>2Y minus Fed<br><span class="sm">${gapText(gap)}</span></span><b>${gap == null ? '—' : sgn(gap, 2, ' pp')}</b></div>` + peakHtml(M) + dxyHtml(el) + neutralHtml(M) + riskFreeHtml(M, getData().closes) + opportunityHtml(M, getData().closes) + stableHtml(M, el) + aiDebtHtml(M, el) + disinflationHtml() + btcLine(M) +
       `<p class="sm" style="margin-top:6px">Wynik płynności liczbowo (0–1, Liquidity Risk Score): <a href="#" ${navAttr({ page: 'analiza', feat: 'compass' })}>Kompas → Ryzyko płynności</a>. Wpływ zwrotów Fed na BTC: <a href="#" ${navAttr({ page: 'analiza', feat: 'cycles' })}>Porównywarka → Od cyklu Fed</a>.</p>`;
+    el.querySelector('[data-r-ai]')?.addEventListener('toggle', (e) => { aiOpen = (e.currentTarget as HTMLDetailsElement).open; });
     const effr = last(M.DFF?.pts) ?? (last(fed) != null && last(M.DFEDTARL?.pts) != null ? ((last(fed) as number) + (last(M.DFEDTARL?.pts) as number)) / 2 : null);
     const ex = effr == null ? [] : rateExpectations(effr, [
       { label: '3 mies.', months: 3, v: last(M.DGS3MO?.pts) },
@@ -191,14 +238,14 @@ export function mountRates(el: HTMLElement): void {
     el.querySelector<HTMLElement>('[data-r-exs]')!.textContent = y12 ? `za rok: ${mv(y12.moves)} (≈ ${fx(effr! + 2 * y12.diff, 2)}%)` : '3, 6, 12 i 24 mies.';
     el.querySelector<HTMLElement>('[data-r-exp]')!.innerHTML = effr == null || !ex.length ? '<p class="sm">Czekam na dane FRED.</p>' :
       `<div class="row sm" style="min-height:32px"><span>EFFR dziś: <b>${fx(effr, 2)}%</b></span></div>` +
-      ex.map((e) => `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>Za ${esc(e.label)}<br><span class="sm">bon ${fx(e.yield, 2)}% · ${sgn(e.diff, 2, ' pp')} vs EFFR</span></span><span style="text-align:right"><b>≈ ${fx(effr + 2 * e.diff, 2)}%</b><br><span class="sm">${mv(e.moves)}</span></span></div>`).join('');
+      ex.map((e) => `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>Za ${esc(e.label)}<br><span class="sm">bon ${fx(e.yield, 2)}% · ${sgn(e.diff, 2, ' pp')} vs EFFR</span></span><span style="text-align:right"><b>≈ ${fx(effr + 2 * e.diff, 2)}%</b><br><span class="sm">${mv(e.moves)}</span></span></div>`).join('') + sofrHtml(el);
     el.querySelector<HTMLElement>('[data-r-cr]')!.innerHTML =
       tile('Spread HY', last(hy), hy ? changeOver(hy, 91) : null, ' pp', 2, hy) + tile('Spread CCC i niżej', last(ccc), ccc ? changeOver(ccc, 91) : null, ' pp', 2, ccc) + creditCycleHtml(hy, ccc);
     const l1: LineSeries[] = [
       { name: 'Fed', color: '#f2f5fa', pts: fed ?? [], axis: 'R', width: 2, fmt: (v) => fx(v, 2) + '%' },
       { name: '2Y', color: '#f59e0b', pts: y2 ?? [], axis: 'R', fmt: (v) => fx(v, 2) + '%' },
       { name: '10Y', color: '#38bdf8', pts: y10 ?? [], axis: 'R', fmt: (v) => fx(v, 2) + '%' },
-      ...EXTRA.filter(([k]) => extra.has(k)).map(([k, n, c]): LineSeries => ({ name: n, color: c, pts: extraPts(k, M), axis: 'R', dash: [4, 3], fmt: (v) => fx(v, 2) + (k === 'tp' || k === 'gap' ? ' pp' : '%') })),
+      ...EXTRA.filter(([k]) => extra.has(k)).map(([k, n, c]): LineSeries => ({ name: n, color: c, pts: extraPts(k, M), axis: k === 'ai' ? 'L' : 'R', dash: [4, 3], fmt: (v) => k === 'ai' ? fx(v, 0) + '/100' : fx(v, 2) + (k === 'tp' || k === 'gap' ? ' pp' : '%') })),
     ];
     el.querySelector<HTMLElement>('[data-r-extra]')!.innerHTML = EXTRA.map(([k, n]) => `<button data-rx="${k}" class="${extra.has(k) ? 'on' : ''}">${n}</button>`).join('');
     el.querySelectorAll<HTMLElement>('[data-rx]').forEach((b) => (b.onclick = () => { const k = b.dataset.rx!; if (extra.has(k)) extra.delete(k); else extra.add(k); draw(); }));

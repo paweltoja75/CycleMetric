@@ -4,7 +4,7 @@ import { pctOver, ratioSeries, valueAt, type Point } from '../../math/stats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { returnSharpe } from '../../math/cycleMetrics';
 import { cachedEquity, loadEquity } from '../../core/equityData';
-import { DAY, esc, fx, live, sgn } from '../ui';
+import { DAY, dateUtc, esc, fx, live, sgn } from '../ui';
 
 /**
  * „Złoty kompas”: BTC, Nasdaq i S&P 500 mierzone w uncjach złota zamiast w dolarach.
@@ -147,6 +147,31 @@ function norm(s: Point[], from: number): Point[] {
  * Zwrot i Sharpe: BTC, złoto, akcje i nieruchomości (sugestia #193, Cardone na ITC 2026: „nieruchomości + BTC”).
  * REIT = ETF VNQ, półprzewodniki = SOXX (Yahoo/Stooq). Sharpe liczony ponad rentowność bonu 3M.
  */
+/**
+ * Od szczytu złota (sugestie #253.2, #253.4): zwrot od dnia najwyższej ceny złota do dziś dla BTC, S&P 500
+ * z dywidendami, gotówki w bonach 3M i samego złota.
+ */
+let peakOpen = false;
+export function cashFrom(bill: Point[], from: number, to: number): number | null {
+  const p = bill.filter(([t]) => t <= to);
+  if (!p.length || valueAt(bill, from) == null) return null;
+  let v = 1, t = from, r = valueAt(bill, from)!;
+  for (const [x, y] of p) if (x > from) { v *= 1 + (r / 100) * ((x - t) / (365 * DAY)); t = x; r = y; }
+  return (v * (1 + (r / 100) * (Math.max(0, to - t) / (365 * DAY))) - 1) * 100;
+}
+function goldPeakHtml(): string {
+  if (!gold.length) return '';
+  const top = gold.reduce((a, p) => (p[1] >= a[1] ? p : a), gold[0]);
+  const now = Date.now(), days = Math.round((now - top[0]) / DAY);
+  const ret = (p: Point[]): number | null => { const a = valueAt(p, top[0]), b = p[p.length - 1]?.[1]; return a && b ? (b / a - 1) * 100 : null; };
+  const spx = cachedEquity('SPXTR').length ? cachedEquity('SPXTR') : cachedEquity('SPY');
+  const rows: Array<[string, number | null]> = [['BTC', ret(getData().closes)], ['S&P 500 z dywidendami', ret(spx)], ['Gotówka (bony 3M)', cashFrom(getData().macro?.DGS3MO?.pts ?? [], top[0], now)], ['Złoto', ret(gold)]];
+  const best = rows.filter((r) => r[1] != null).sort((a, b) => b[1]! - a[1]!)[0];
+  return `<details data-g-pk style="margin-top:8px;border-top:1px solid var(--d)"${peakOpen ? ' open' : ''}><summary class="row" style="min-height:44px;cursor:pointer"><span>Od szczytu złota: gdzie poszedł kapitał<br><span class="sm">${dateUtc(top[0])} · ${days} dni temu</span></span><span class="chip">${best && days > 20 ? esc(best[0]) : '—'}</span></summary>
+    ${rows.map(([n, v]) => `<div class="row" style="min-height:40px;border-top:1px solid var(--d)"><span>${esc(n)}</span><b class="${v == null ? '' : v >= 0 ? 'ok' : 'er'}">${v == null ? '—' : sgn(v, 1, '%')}</b></div>`).join('')}
+    <p class="sm">${days <= 20 ? 'Złoto jest przy szczycie, więc porównanie jest jeszcze za krótkie. ' : ''}Szczyt to najwyższe dzienne zamknięcie złota (PAXG od 2019 r.). Teza z odcinka: po szczycie złota kapitał przechodzi do akcji, a na końcu do BTC.</p></details>`;
+}
+
 let eqTried = false;
 let sharpeOpen = false;
 function sharpeHtml(): string {
@@ -161,7 +186,7 @@ function sharpeHtml(): string {
 }
 
 export function mountGold(el: HTMLElement): void {
-  if (!eqTried) { eqTried = true; Promise.all([loadEquity('VNQ'), loadEquity('SOXX'), loadEquity('MSTR'), loadEquity('SPY'), loadEquity('GLD')]).then(() => el.dispatchEvent(new Event('cm-redraw'))).catch(() => undefined); }
+  if (!eqTried) { eqTried = true; Promise.all([loadEquity('VNQ'), loadEquity('SOXX'), loadEquity('MSTR'), loadEquity('SPY'), loadEquity('GLD'), loadEquity('SPXTR')]).then(() => el.dispatchEvent(new Event('cm-redraw'))).catch(() => undefined); }
   el.innerHTML = `<div class="card"><div class="row"><h2>Siła względem złota i akcji</h2><span class="chip" data-g-src>PAXG · FRED</span></div>
   <div class="pills" style="padding:6px 0 0">${[['gold', 'W złocie'], ['stocks', 'W akcjach'], ['real', 'Po inflacji']].map(([k, l]) => `<button data-gb="${k}" class="${k === base ? 'on' : ''}">${l}</button>`).join('')}</div>
   <div class="pills" style="padding:4px 0 4px">${[[90, '90 dni'], [365, '1 rok'], [730, '2 lata']].map(([d, l], i) => `<button data-gw="${d}" class="${i === 1 ? 'on' : ''}">${l}</button>`).join('')}</div>
@@ -197,7 +222,8 @@ export function mountGold(el: HTMLElement): void {
       const color = v == null ? 'var(--t2)' : v >= 0 ? 'var(--ok,#22c55e)' : 'var(--er,#ef4444)';
       return `<div style="padding:8px 0;border-top:1px solid var(--d)"><div class="row"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${r.color};margin-right:6px"></i>${esc(r.name)}</span><span><b>${last ? fx(last[1], r.dec) + ' ' + r.unit : '—'}</b> <span class="sm" style="color:${color}">${v == null ? '—' : sgn(v, 1, '%')}</span></span></div>
       <div style="position:relative;height:8px;background:var(--d);border-radius:4px;margin-top:6px"><div style="position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--t2)"></div><div style="position:absolute;top:0;bottom:0;${v != null && v < 0 ? `right:50%` : `left:50%`};width:${w}%;background:${color};border-radius:4px"></div></div></div>`;
-    }).join('') + (base === 'real' ? powerHtml() : '') + volRatioHtml(getData().macro?.SP500?.pts ?? []) + volTransformHtml() + sharpeHtml();
+    }).join('') + (base === 'real' ? powerHtml() : '') + volRatioHtml(getData().macro?.SP500?.pts ?? []) + volTransformHtml() + goldPeakHtml() + sharpeHtml();
+    list.querySelector('[data-g-pk]')?.addEventListener('toggle', (e) => { peakOpen = (e.currentTarget as HTMLDetailsElement).open; });
     list.querySelector('[data-g-sh]')?.addEventListener('toggle', (e) => { sharpeOpen = (e.currentTarget as HTMLDetailsElement).open; });
     const from = Date.now() - win * DAY;
     const lines: LineSeries[] = R.filter((r) => r.id !== 'xau' && r.series.length)

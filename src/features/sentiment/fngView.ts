@@ -4,7 +4,25 @@ import { valueAt, type Point } from '../../math/stats';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { daysBelow } from '../../math/cycleMetrics';
 import { detectCycles } from '../../math/cycleStats';
-import { DAY, esc, fx, sgn, usd } from '../ui';
+import { etfSentiment, fearEpisodes } from '../../math/signals2212';
+import { DAY, dateUtc, esc, fx, navAttr, sgn, usd } from '../ui';
+
+/** Wejścia F&G w ≤ 5 i zmiana BTC po 90 i 180 dniach (sugestie #251.3, #251.5). */
+function fearTable(f: Point[]): string {
+  const ep = fearEpisodes(f, getData().closes);
+  if (!ep.length) return '';
+  const c = (v: number | null): string => (v == null ? 'w toku' : sgn(v, 0, '%'));
+  return `<details style="border-top:1px solid var(--d)"><summary class="row" style="min-height:44px;cursor:pointer"><span>Rekordowy strach (F&amp;G 5 i mniej)</span><b>${ep.length}×</b></summary>
+  <table style="width:100%;border-collapse:collapse;font-size:13px"><tr class="sm"><th style="text-align:left">Początek</th><th style="text-align:right">najniżej</th><th style="text-align:right">BTC po 90 d</th><th style="text-align:right">po 180 d</th></tr>${ep.slice(-8).reverse().map((e) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 0">${dateUtc(e.t)}</td><td style="text-align:right">${e.value}</td><td style="text-align:right">${c(e.r90)}</td><td style="text-align:right">${c(e.r180)}</td></tr>`).join('')}</table>
+  <p class="sm">Tylko ${ep.length} takich epizodów od 2018 r., więc to opis przypadków, nie reguła.</p></details>`;
+}
+
+/** Udział napływów do ETF w 14 dni i skrót do ryzyka kwantowego (sugestie #256.8, #250.1). */
+function moodExtras(etf: Point[]): string {
+  const v = etf[etf.length - 1]?.[1];
+  return (v == null ? '' : `<button ${navAttr({ page: 'analiza', feat: 'etf' })} class="row" style="width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--d);color:inherit;min-height:48px;padding:0"><span>Nastrój ETF (14 dni)<br><span class="sm">udział napływów w ruchu funduszy; ${v >= 50 ? 'instytucje kupują' : 'instytucje wypłacają'}</span></span><b class="${v >= 50 ? 'ok' : 'er'}">${fx(v, 0)}% ›</b></button>`)
+    + `<button ${navAttr({ page: 'analiza', feat: 'hashribbons' })} class="row" style="width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--d);color:inherit;min-height:44px;padding:0"><span>Strach przed komputerem kwantowym<br><span class="sm">sprawdź, co naprawdę dzieje się w protokole</span></span><b>›</b></button>`;
+}
 
 /** Historia indeksu Fear & Greed (alternative.me) na tle ceny BTC. */
 
@@ -21,7 +39,7 @@ export async function loadFng(): Promise<{ at: number; pts: Point[] }> {
       const j = (await res.json()) as { data: Array<{ value: string; timestamp: string }> };
       const pts = j.data.map((x) => [Number(x.timestamp) * 1000, Number(x.value)] as Point).sort((a, b) => a[0] - b[0]);
       const out = { at: Date.now(), pts };
-      localStorage.setItem(KEY, JSON.stringify(out));
+      try { localStorage.setItem(KEY, JSON.stringify(out)); } catch { /* brak miejsca: karta działa bez zapisu */ }
       return out;
     } catch (e) {
       if (c) return c;
@@ -76,6 +94,7 @@ export function mountFng(el: HTMLElement): void {
       const m365 = mean(r.pts.filter((p) => p[0] > now - 365 * DAY));
       const fear = r.pts.filter((p) => p[0] > now - 365 * DAY && p[1] < 25).length;
       const ex = extremeFear(r.pts, getData().closes);
+      const etf = etfSentiment(getData().onchain?.series['etf-flow-btc'] ?? []);
       const age = Math.round((now - r.at) / 60000);
       el.querySelector<HTMLElement>('[data-fg-st]')!.textContent = age < 2 ? 'na żywo' : `${age} min temu`;
       el.querySelector<HTMLElement>('[data-fg-s]')!.innerHTML = [
@@ -89,10 +108,11 @@ export function mountFng(el: HTMLElement): void {
         ['BTC 180 dni po wejściu w ≤ 10', ex.med180 == null ? '—' : `mediana ${sgn(ex.med180, 0)}% · ${ex.n}×`],
       ]
         .map(([a, b]) => `<div class="row" style="min-height:40px;border-top:1px solid var(--d)"><span>${esc(a)}</span><b>${esc(b)}</b></div>`)
-        .join('');
+        .join('') + fearTable(r.pts) + moodExtras(etf);
       new MultiChart(el.querySelector<HTMLElement>('[data-fg-ch]')!, [
         { name: 'F&G', color: '#a78bfa', pts: r.pts, axis: 'L', fmt: (v) => fx(v, 0) },
         ...(() => { const z = r.pts.filter((p) => p[1] <= 10); return z.length ? [{ name: 'F&G ≤ 10', color: '#22c55e', pts: z, axis: 'L' as const, fmt: (v: number) => fx(v, 0), colors: z.map(() => '#22c55e') }] : []; })(),
+        ...(etf.length ? [{ name: 'ETF 14 dni', color: '#38bdf8', pts: etf, axis: 'L' as const, dash: [4, 3], fmt: (v: number) => fx(v, 0) + '%' }] : []),
         { name: 'BTC', color: '#f59e0b', pts: getData().closes.filter((p) => p[0] >= r.pts[0][0]), axis: 'R', fmt: (v) => usd(v) },
       ], {
         height: 220,

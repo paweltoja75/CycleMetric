@@ -20,6 +20,33 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.40.15',
+    changes: ['new', 'fix'],
+    date: '22.12.2026',
+    title: 'Reżim ryzyka, strategia trendu i nowe sugestie z odcinków',
+    items: [
+      'Reżim ryzyka: przycisk na Wykresie ryzyka koloruje cenę na zielono, żółto i czerwono, a tabela mówi, jak często BTC rósł po każdym reżimie. Reżim widać też w Gdzie jesteśmy.',
+      'Strategia trendu w Koszcie nabycia holderów: BTC nad kosztem nowych kupujących, gotówka pod nim, porównane z kup i trzymaj (z prowizją i podatkiem). W DCA ważonym ryzykiem porównasz te same wpłaty w sześciu wariantach, także w S&P 500 i złoto.',
+      'On-chain i ETF: luka do ceny realizowanej w procentach, dni pod nią w każdej bessie, miesięczne przepływy ETF z rekordami i nastrój ETF z 14 dni.',
+      'Dno: okno 14–21 dni po wyrzucie wolumenu, obrót ze wszystkich giełd, S&P 500 przy 200-tygodniowej średniej i próg 50% zniesienia w Poziomach.',
+      'Makro: kontrakty SOFR kwartał po kwartale, mapa cieplna stresu, lepkość rynku pieniężnego, macierz reżimów, kapitał od szczytu złota, najlepsze i najgorsze dni oraz czas powrotu do szczytu.',
+      'Protokół Bitcoina i ryzyko kwantowe w Hash Ribbons: status soft forków prosto z oficjalnej listy i udział monet z ujawnionym kluczem. W Chart Lab nowy wskaźnik Podłoga ceny.',
+      'Kalendarz makro: przycisk Regulacje krypto odlicza dni do GENIUS Act, AMLR i terminów FCA. Najbliższy termin trafia do Memo dnia.',
+      'Bon USA czy stablecoin: porównanie stawek w Stopach i spreadach oraz kalkulator, który mówi, jakie ryzyko pokrywa premia.',
+      'Presja długu AI na rentowności 10Y z wydatkami Big Tech, a w Surowcach napięcie surowcowo-handlowe.',
+      'Naprawa: pobrane dane zajmowały całą pamięć aplikacji i nowe mogły się nie zapisywać. Teraz są zapisywane dużo zwięźlej.',
+    ],
+  },
+  {
+    version: '1.39.14',
+    changes: ['fix'],
+    date: '22.12.2026',
+    title: 'Chart Lab: formacja słupków nie przejmuje już przesuwania wykresu',
+    items: [
+      'Formację słupków (i ghost feed) łapiesz tylko dotykając samych słupków albo linii albo kółek na końcach. Dotknięcie pustego miejsca w jej obrębie przesuwa i powiększa wykres jak zwykle.',
+    ],
+  },
+  {
     version: '1.39.13',
     changes: ['new'],
     date: '21.12.2026',

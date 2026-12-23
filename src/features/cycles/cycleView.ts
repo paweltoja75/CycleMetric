@@ -261,10 +261,12 @@ export function mountCycles(el: HTMLElement): void {
           refresh();
         };
       });
-      chart.setOptions({ vlines: [{ x: y.today, label: 'dziś: ' + dayLabel(y.today), color: '#facc15' }], readoutAt: y.today, xLabel: dayLabel, fmtR: pctM });
+      // rok przedwyborczy: lokalny szczyt lata wypadał w czerwcu albo lipcu (2011, 2015, 2019, 2023) (sugestia #256.4)
+      const pre = sel.length > 0 && sel.filter((v) => presYear(v) === 3).length * 2 > sel.length;
+      chart.setOptions({ vlines: [...(pre ? [{ x: 152, label: '1 VI', color: 'rgba(56,189,248,.6)' }, { x: 213, label: '1 VIII', color: 'rgba(56,189,248,.6)' }] : []), { x: y.today, label: 'dziś: ' + dayLabel(y.today), color: '#facc15' }], readoutAt: y.today, xLabel: dayLabel, fmtR: pctM });
       chart.setSeries(y.lines, keep);
       if (!keep) chart.setView(0, 366);
-      tab.innerHTML = y.lines.length ? y.html : '<p class="sm">Wybierz lata powyżej.</p>';
+      tab.innerHTML = y.lines.length ? (pre ? '<p class="sm">Niebieskie linie: czerwiec i lipiec roku przedwyborczego. Najwyższe zamknięcie BTC między majem a wrześniem wypadało właśnie tu: 9 VI 2011, 12 VII 2015, 26 VI 2019 i 13 VII 2023. Cztery lata to jednak mała próba.</p>' : '') + y.html : '<p class="sm">Wybierz lata powyżej.</p>';
       return;
     }
     if (anchor === 'fed') {

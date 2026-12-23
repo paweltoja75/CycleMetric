@@ -1,6 +1,7 @@
 import { KIND_META, type EventKind } from '../../data/macroSchedule';
 import { getData } from '../../core/store';
 import { allEvents, forecasts, reading, FC_KEY, type MacroEvent } from './events';
+import { CRYPTO_REGS, regDays } from '../../data/cryptoRegs';
 import { countdown, dateStr, esc, live } from '../ui';
 
 const FILTERS: Array<[string, EventKind[] | null]> = [
@@ -10,6 +11,7 @@ const FILTERS: Array<[string, EventKind[] | null]> = [
   ['Praca', ['nfp', 'jolts']],
   ['PKB', ['gdp']],
 ];
+const REGS = FILTERS.length; // ostatnia pigułka: Harmonogram regulacji krypto (sugestie #263.2, #263.4)
 let filter = 0;
 let showPast = false;
 
@@ -25,25 +27,33 @@ function row(e: MacroEvent, now: number): string {
   ${r.extra ? `<div class="sm">${esc(r.extra)}</div>` : ''}</div>`;
 }
 
+function regsHtml(now: number): string {
+  const r = CRYPTO_REGS.map((x) => ({ x, d: regDays(x, now) })), next = r.find((e) => e.d >= 0);
+  return `<div class="card"><div class="row"><h2>Harmonogram regulacji krypto</h2><span class="chip">${next ? `za ${next.d} dni` : 'wszystkie w mocy'}</span></div>
+  ${r.map(({ x, d }) => `<div class="ev"><div class="row"><b>${esc(x.title)} <span class="sm">${esc(x.region)}</span></b><span class="chip ${d < 0 ? 'ok' : d <= 30 ? 'wa' : ''}" style="white-space:nowrap">${d < 0 ? 'obowiązuje' : d === 0 ? 'dziś' : `za ${d} dni`}</span></div>
+  <div class="sm">${dateStr(Date.parse(x.date + 'T12:00:00Z'))}</div><p class="sm">${esc(x.what)} <b>Dla Ciebie:</b> ${esc(x.you)}</p></div>`).join('')}
+  <p class="sm">Daty z ustaw i komunikatów urzędów (stan 22.12.2026), mogą zostać przesunięte. To opis, nie porada prawna. Termin bliższy niż 30 dni pojawia się też w Memo dnia.</p></div>`;
+}
+
 export function mountCalendar(el: HTMLElement): void {
   live(
     el,
     () => {
       if (el.contains(document.activeElement) && (document.activeElement as HTMLElement).dataset.fc) return; // nie przerywaj wpisywania
       const now = Date.now();
-      const kinds = FILTERS[filter][1];
+      const kinds = FILTERS[filter]?.[1] ?? null;
       const evs = allEvents().filter((e) => !kinds || kinds.includes(e.kind));
       const next = evs.filter((e) => e.t > now - 3600_000).slice(0, 8);
       const past = evs.filter((e) => e.t <= now).slice(-6).reverse();
       const m = getData().macro;
       const fresh = m && Object.values(m).some((s) => s.ok);
-      el.innerHTML = `<div class="pills">${FILTERS.map((f, i) => `<button data-calf="${i}" class="${i === filter ? 'on' : ''}">${f[0]}</button>`).join('')}</div>
-      <div class="card"><div class="row"><h2>Najbliższe publikacje</h2><span class="chip ${fresh ? 'ok' : 'wa'}">${fresh ? 'odczyty FRED' : 'odczyty z cache'}</span></div>
+      el.innerHTML = `<div class="pills">${[...FILTERS.map((f) => f[0]), 'Regulacje krypto'].map((f, i) => `<button data-calf="${i}" class="${i === filter ? 'on' : ''}">${f}</button>`).join('')}</div>
+      ${filter === REGS ? regsHtml(now) : `<div class="card"><div class="row"><h2>Najbliższe publikacje</h2><span class="chip ${fresh ? 'ok' : 'wa'}">${fresh ? 'odczyty FRED' : 'odczyty z cache'}</span></div>
       ${next.map((e) => row(e, now)).join('') || '<p class="sm">Brak zaplanowanych publikacji w harmonogramie. Dodaj klucz FRED w Centrum danych, żeby dociągnąć kolejne terminy.</p>'}
       <p class="sm">Godziny w Twojej strefie czasowej. Prognoza to Twoja notatka (brak darmowego źródła konsensusu), odczyt to dane z FRED. Terminy: Fed, BLS, BEA (stan 15.12.2026).</p></div>
       <div class="card"><button class="row" data-calp style="width:100%;background:none;border:0;color:inherit;padding:0;min-height:44px"><h2>Ostatnie odczyty</h2><span class="mut">${showPast ? '▴' : '▾'}</span></button>
       ${showPast ? past.map((e) => row(e, now)).join('') : ''}</div>
-      <div class="card"><h2>Co to znaczy dla BTC</h2>${Object.values(KIND_META).map((k) => `<details class="rw"><summary><span>${k.title}</span><span class="sm">${k.source}</span></summary><p class="sm">${k.why}</p></details>`).join('')}</div>`;
+      <div class="card"><h2>Co to znaczy dla BTC</h2>${Object.values(KIND_META).map((k) => `<details class="rw"><summary><span>${k.title}</span><span class="sm">${k.source}</span></summary><p class="sm">${k.why}</p></details>`).join('')}</div>`}`;
       el.querySelectorAll<HTMLElement>('[data-calf]').forEach((b) => (b.onclick = () => { filter = +b.dataset.calf!; el.dispatchEvent(new Event('cm-redraw')); }));
       const p = el.querySelector<HTMLElement>('[data-calp]');
       if (p) p.onclick = () => { showPast = !showPast; el.dispatchEvent(new Event('cm-redraw')); };

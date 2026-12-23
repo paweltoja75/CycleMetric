@@ -15,6 +15,7 @@ export const COMMODITIES: Commodity[] = [
   { id: 'PURANUSDM', name: 'Uran', group: 'energia', unit: 'USD/lb', note: 'energia jądrowa, długie kontrakty, cykle wieloletnie' },
   { id: 'PCOPPUSDM', name: 'Miedź', group: 'metale', unit: 'USD/t', note: '„dr Miedź”: barometr wzrostu i elektryfikacji' },
   { id: 'PNICKUSDM', name: 'Nikiel', group: 'metale', unit: 'USD/t', note: 'stal nierdzewna i baterie' },
+  { id: 'PTINUSDM', name: 'Cyna', group: 'metale', unit: 'USD/t', note: 'lut w elektronice i chipach, mała i skupiona podaż' },
   { id: 'PALUMUSDM', name: 'Aluminium', group: 'metale', unit: 'USD/t', note: 'energochłonny w produkcji' },
   { id: 'GOLD', name: 'Złoto (PAXG)', group: 'szlachetne', unit: 'USD/oz', note: 'rusza pierwsze: strach i tanie pieniądze' },
 ];

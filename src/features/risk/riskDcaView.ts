@@ -4,6 +4,10 @@ import { backtestRiskDca, DEFAULT_TIERS, riskMult, type DcaRun } from '../../mat
 import { fx, live, sgn, usd } from '../ui';
 import { cashflowBuffer } from '../../math/cycleMetrics';
 import { riskColor } from './riskChartView';
+import { cachedEquity, loadEquity } from '../../core/equityData';
+import { aboveHalf, dcaRule, type DcaAlt } from '../../math/signals2212';
+import { valueAt } from '../../math/stats';
+import { sma100, sthLevel } from './trendView';
 
 /**
  * Kalkulator „DCA ważone ryzykiem” (sugestia z odcinka Cowena, zgłoszenie #13):
@@ -14,7 +18,31 @@ const FROM: Array<[string, number]> = [['od 2015', Date.UTC(2015, 0, 1)], ['od 2
 /** Małe kwoty na start (sugestie #78, #109, #62: „Kawa DCA”, Gen Z, „Start Small”): [etykieta, USD na tydzień]. */
 const PRESETS: Array<[string, number]> = [['Kawa: 5 USD dziennie', 35], ['Student: 10 USD tygodniowo', 10], ['20 USD tygodniowo', 20]];
 
+let altOpen = false;
+let altTried = false;
+
+/** Te same wpłaty inaczej: filtr trendu, czekanie na wybicie, S&P 500 z dywidendami, złoto (#252.3, #253.1). */
+function altHtml(from: number, base: number): string {
+  const C = getData().closes, sma = sma100(), sth = sthLevel(), half = aboveHalf(C);
+  const over = (l: typeof sma) => (t: number, i: number): boolean => { const v = valueAt(l, t); return v != null && C[i][1] > v; };
+  const spx = cachedEquity('SPXTR').length ? cachedEquity('SPXTR') : cachedEquity('SPY'), gld = cachedEquity('GLD');
+  const covers = (p: typeof sma): boolean => p.length > 0 && p[0][0] <= from + 30 * 86_400_000;
+  const list = [
+    dcaRule('BTC: zwykłe DCA', C, from, base, () => true),
+    dcaRule('BTC: tylko nad SMA 100 dni', C, from, base, over(sma)),
+    covers(sth) ? dcaRule('BTC: tylko nad kosztem STH', C, from, base, over(sth)) : null,
+    dcaRule('BTC: czekaj na wybicie 50%', C, from, base, (_t, i) => half[i]),
+    covers(spx) ? dcaRule('S&P 500 z dywidendami', spx, from, base, () => true) : null,
+    covers(gld) ? dcaRule('Złoto (GLD)', gld, from, base, () => true) : null,
+  ].filter((x): x is DcaAlt => x != null);
+  return `<details data-rd-alt style="margin-top:6px;border-top:1px solid var(--d)"${altOpen ? ' open' : ''}><summary class="row" style="min-height:44px;cursor:pointer"><span>Te same wpłaty inaczej<br><span class="sm">filtr trendu, czekanie na wybicie, S&P 500, złoto</span></span><span class="chip">porównaj</span></summary>
+  <table style="width:100%;border-collapse:collapse;font-size:13px"><tr class="sm"><th style="text-align:left">Sposób</th><th style="text-align:right">wynik</th><th style="text-align:right">najgorzej</th></tr>
+  ${list.map((x) => `<tr style="border-top:1px solid var(--d)"><td style="padding:6px 0">${x.name.replace('&', '&amp;')}<br><span class="sm">${usd(x.value)} z ${usd(x.invested)}</span></td><td style="text-align:right" class="${x.roi >= 0 ? 'ok' : 'er'}">${sgn(x.roi, 0, '%')}</td><td style="text-align:right">${sgn(x.worst, 0, '%')}</td></tr>`).join('')}</table>
+  <p class="sm">Gdy warunek nie jest spełniony, wpłaty czekają w gotówce (bez odsetek) i wchodzą razem przy pierwszym dozwolonym zakupie. Nic nie sprzedajemy, więc filtr łagodzi spadki tylko częściowo. „Najgorzej” to najniższy wynik portfela względem wpłat. „Wybicie 50%” to cena nad połową drogi między szczytem a dołkiem po nim. ${covers(sth) ? '' : 'Koszt STH mam za darmo tylko z 4 lat, więc przy dłuższym okresie go nie pokazuję. '}${covers(gld) ? '' : 'Złoto (GLD) pokazuję, gdy dane obejmują cały okres.'}</p></details>`;
+}
+
 export function mountRiskDca(el: HTMLElement): void {
+  if (!altTried) { altTried = true; void Promise.all([loadEquity('SPXTR'), loadEquity('SPY'), loadEquity('GLD')]).then(() => el.dispatchEvent(new Event('cm-redraw'))); }
   let base = Number(localStorage.getItem('cm_base') ?? 100) || 100;
   let from = FROM[1][1];
   let stopAbove = 0.7;
@@ -52,7 +80,8 @@ export function mountRiskDca(el: HTMLElement): void {
     const better = b.weighted.btc > 0 && b.flat.btc > 0 ? (b.flat.avg / b.weighted.avg - 1) * 100 : null;
     out.innerHTML = `<div class="sm" style="margin:6px 0">Ryzyko teraz ${fx(ar.last, 2)}. Okres ${new Date(b.from).toLocaleDateString('pl-PL')} – ${new Date(b.to).toLocaleDateString('pl-PL')}.</div>
     <div style="display:flex;gap:6px">${runHtml('Zwykłe DCA', b.flat)}${runHtml('Ważone ryzykiem', b.weighted)}</div>
-    ${better == null ? '' : `<p class="sm" style="margin-top:6px">Średnia cena zakupu w wersji ważonej jest ${better >= 0 ? 'niższa' : 'wyższa'} o ${fx(Math.abs(better), 1)}%.</p>`}`;
+    ${better == null ? '' : `<p class="sm" style="margin-top:6px">Średnia cena zakupu w wersji ważonej jest ${better >= 0 ? 'niższa' : 'wyższa'} o ${fx(Math.abs(better), 1)}%.</p>`}${altHtml(from, base)}`;
+    out.querySelector('[data-rd-alt]')?.addEventListener('toggle', (e) => { altOpen = (e.currentTarget as HTMLDetailsElement).open; });
     el.querySelectorAll<HTMLButtonElement>('[data-rds]').forEach((x) => (x.onclick = () => { stopAbove = Number(x.dataset.rds); draw(); }));
     el.querySelectorAll<HTMLButtonElement>('[data-rdf]').forEach((x) => (x.onclick = () => { from = Number(x.dataset.rdf); draw(); }));
   };

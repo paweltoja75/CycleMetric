@@ -25,6 +25,7 @@ import { mountHashRibbons, mountStables } from './risk/chainExtraView';
 import { mountAlerts } from './start/alertsView';
 import { mountUpdateBanner } from './settings/updateView';
 import { mountRiskChart } from './risk/riskChartView';
+import { mountCycleLevels, mountSthRegime } from './risk/trendView';
 import { mountCostBasis } from './risk/costBasisView';
 import { mountChangelog, openHelp } from './settings/changelogView';
 import { mountStrategy } from './settings/strategyView';
@@ -142,6 +143,8 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   aggregate: mountAggregate,
   horizon: mountHorizon,
   metcalfe: mountMetcalfe,
+  sthregime: mountSthRegime,
+  cyclelevels: mountCycleLevels,
 };
 
 export function mountFeatures(root: ParentNode = document): void {

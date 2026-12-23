@@ -1,6 +1,16 @@
 import { BENNER, GROUPS, WAVES, average, convergences, countIn, inGroup, phase, waveValue, yearNow, type Group, type Wave } from '../../math/cycleWaves';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
-import { esc } from '../ui';
+import { clockTrail, PHASES } from '../../math/businessCycle';
+import { getData } from '../../core/store';
+import { esc, navAttr } from '../ui';
+
+/** Modele obok żywych danych: faza zegara koniunktury teraz (sugestia #258.1). */
+function regimeLink(): string {
+  const M = getData().macro ?? {};
+  const ur = M.UNRATE?.pts ?? [], cpi = M.CPIAUCSL?.pts ?? [];
+  const n = ur.length && cpi.length ? clockTrail(ur, M.ICSA?.pts ?? [], cpi, 1, Date.now(), M.INDPRO?.pts ?? []).at(-1) : null;
+  return n ? `<button ${navAttr({ page: 'analiza', feat: 'business' })} class="row" style="width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--d);color:inherit;min-height:48px;padding:0"><span>Reżim gospodarki teraz (dane, nie model)<br><span class="sm">${esc(PHASES[n.phase].text)}</span></span><b>${PHASES[n.phase].name} ›</b></button>` : '';
+}
 
 /**
  * Fale cykli pogrupowane wg rodzaju (Saz, 18.12.2026): każdą grupę oglądamy osobno, a średnia
@@ -82,7 +92,7 @@ export function mountWaves(el: HTMLElement): void {
       const nextA = BENNER.A.find((y) => y > now), nextB = BENNER.B.find((y) => y > now - 1), nextC = BENNER.C.find((y) => y > now);
       cv.innerHTML = `<div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:8px"><div><div class="eb" style="color:var(--er)">A panika</div><b>${nextA ?? '—'}</b></div><div><div class="eb" style="color:var(--ok)">B dobre czasy</div><b>${nextB ?? '—'}</b></div><div><div class="eb">C ciężkie czasy</div><b>${nextC ?? '—'}</b></div></div>`;
     } else cv.innerHTML = '';
-    el.querySelector<HTMLElement>('[data-wv-list]')!.innerHTML = inGroup(group).map((w) => cycleRow(w, now)).join('');
+    el.querySelector<HTMLElement>('[data-wv-list]')!.innerHTML = (group === 'koniunkturalne' ? regimeLink() : '') + inGroup(group).map((w) => cycleRow(w, now)).join('');
     el.querySelectorAll<HTMLElement>('[data-wvg]').forEach((b) => (b.onclick = () => { group = b.dataset.wvg as Group; localStorage.setItem(GROUP_KEY, group); draw(true); }));
     el.querySelectorAll<HTMLElement>('[data-wv]').forEach((b) => (b.onclick = (e) => {
       e.preventDefault();

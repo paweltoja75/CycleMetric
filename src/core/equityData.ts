@@ -6,30 +6,42 @@
  */
 import { fetchWithTimeout } from './dataClient';
 import type { Point } from '../math/stats';
+import { packPts, unpackPts } from './packPts';
 
 export const EQUITIES = {
   SOXX: 'Półprzewodniki (SOXX)', VNQ: 'Nieruchomości REIT (VNQ)',
   // sugestie 21.12.2026: indeks dolara DXY (#240, #241, #236), zmienność MSTR/SPY/GLD (#223)
   DXY: 'Indeks dolara (DXY)', MSTR: 'Strategy (MSTR)', SPY: 'S&P 500 (SPY)', GLD: 'Złoto (GLD)',
+  // sugestie 22.12.2026: S&P 500 z dywidendami (#253.4), wieloletnie historie spółek i powrót do szczytu (#251.6)
+  SPXTR: 'S&P 500 z dywidendami', AAPL: 'Apple', MSFT: 'Microsoft', IBM: 'IBM',
 } as const;
 export type EquityId = keyof typeof EQUITIES;
 
 /** Symbol w Yahoo i w Stooq oraz zakres historii (DXY od 1971 r. do cyklu prezydenckiego). */
-const SYM: Partial<Record<EquityId, { y: string; s: string; range: string }>> = {
+const SYM: Partial<Record<EquityId, { y: string; s: string; range: string; raw?: boolean }>> = {
   DXY: { y: 'DX-Y.NYB', s: 'dx.f', range: 'max' },
+  // bez zapasu w Stooq: gdy Yahoo milczy, karta bierze SPY (też z dywidendami)
+  SPXTR: { y: '^SP500TR', s: '', range: 'max' },
+  // raw = cena bez dywidend, bo liczymy powrót kursu do dawnego szczytu
+  AAPL: { y: 'AAPL', s: 'aapl.us', range: 'max', raw: true },
+  MSFT: { y: 'MSFT', s: 'msft.us', range: 'max', raw: true },
+  IBM: { y: 'IBM', s: 'ibm.us', range: 'max', raw: true },
 };
 const yahooSym = (id: EquityId): string => SYM[id]?.y ?? id;
 const stooqSym = (id: EquityId): string => SYM[id]?.s ?? id.toLowerCase() + '.us';
+
+/** Przy `range=max` Yahoo samo przechodzi na świece miesięczne, więc całą historię dzienną bierzemy przez daty. */
+export const yahooSpan = (id: EquityId, now = Date.now()): string => (SYM[id]?.range === 'max' ? `period1=0&period2=${Math.floor(now / 1000)}` : 'range=10y');
 
 const KEY = 'cm_eq_';
 const TTL = 12 * 3600_000;
 
 interface Cached { at: number; pts: Point[] }
 
-export function parseYahoo(j: unknown): Point[] {
+export function parseYahoo(j: unknown, raw = false): Point[] {
   const r = (j as { chart?: { result?: Array<{ timestamp?: number[]; indicators?: { quote?: Array<{ close?: Array<number | null> }>; adjclose?: Array<{ adjclose?: Array<number | null> }> } }> } })?.chart?.result?.[0];
   const ts = r?.timestamp ?? [];
-  const cl = r?.indicators?.adjclose?.[0]?.adjclose ?? r?.indicators?.quote?.[0]?.close ?? [];
+  const cl = (raw ? undefined : r?.indicators?.adjclose?.[0]?.adjclose) ?? r?.indicators?.quote?.[0]?.close ?? [];
   const out: Point[] = [];
   for (let i = 0; i < ts.length; i++) { const v = cl[i]; if (v != null && Number.isFinite(v)) out.push([ts[i] * 1000, v]); }
   return out;
@@ -52,28 +64,39 @@ export function thinOld(pts: Point[], keepMs = 3 * 365 * 86_400_000): Point[] {
   return pts.filter((p, i) => p[0] >= cut || i % 5 === 0);
 }
 
-export function cachedEquity(id: EquityId): Point[] {
-  try { return (JSON.parse(localStorage.getItem(KEY + id) || 'null') as Cached | null)?.pts ?? []; } catch { return []; }
+function readEq(id: EquityId): Cached | null {
+  try {
+    const c = JSON.parse(localStorage.getItem(KEY + id) || 'null') as Cached | null;
+    return c ? { at: c.at, pts: unpackPts(c.pts) } : null;
+  } catch { return null; }
 }
+
+export function cachedEquity(id: EquityId): Point[] {
+  return readEq(id)?.pts ?? mem.get(id) ?? [];
+}
+
+/** Ostatnio pobrane serie w pamięci: karta działa także wtedy, gdy w telefonie brakuje miejsca na zapis. */
+const mem = new Map<EquityId, Point[]>();
 
 const inflight = new Map<EquityId, Promise<Point[]>>();
 
 export function loadEquity(id: EquityId): Promise<Point[]> {
-  let c: Cached | null = null;
-  try { c = JSON.parse(localStorage.getItem(KEY + id) || 'null') as Cached | null; } catch { /* brak */ }
+  const c = readEq(id);
   if (c && Date.now() - c.at < TTL && c.pts.length) return Promise.resolve(c.pts);
   if (inflight.has(id)) return inflight.get(id)!;
   const p = (async () => {
     let pts: Point[] = [];
     try {
-      pts = parseYahoo(await (await fetchWithTimeout(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym(id))}?range=${SYM[id]?.range ?? '10y'}&interval=1d`, 12000)).json());
+      pts = parseYahoo(await (await fetchWithTimeout(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym(id))}?${yahooSpan(id)}&interval=1d`, 12000)).json(), SYM[id]?.raw);
     } catch { /* zapas niżej */ }
-    if (pts.length < 100) {
+    if (pts.length < 100 && stooqSym(id)) {
       try { pts = parseStooq(await (await fetchWithTimeout(`https://stooq.com/q/d/l/?s=${stooqSym(id)}&i=d`, 12000)).text()); } catch { /* oba źródła milczą */ }
     }
-    if (SYM[id]?.range === 'max') pts = thinOld(pts);
+    if (SYM[id]?.range === 'max') pts = thinOld(pts, SYM[id]?.raw ? 365 * 86_400_000 : undefined);
     if (pts.length >= 100) {
-      try { localStorage.setItem(KEY + id, JSON.stringify({ at: Date.now(), pts })); } catch { /* brak miejsca */ }
+      pts = pts.map(([t, v]) => [t, +v.toPrecision(6)] as Point);
+      mem.set(id, pts);
+      try { localStorage.setItem(KEY + id, JSON.stringify({ at: Date.now(), pts: packPts(pts) })); } catch { /* brak miejsca */ }
       return pts;
     }
     return c?.pts ?? [];

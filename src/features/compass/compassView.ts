@@ -1,5 +1,7 @@
 import { summaryNow } from '../risk/summaryNow';
-import { crowdInputs } from '../sentiment/crowdSignals';
+import { SPLIT, crowdInputs } from '../sentiment/crowdSignals';
+import { cachedOnchain } from '../../core/cvddData';
+import { dist200w, volumeFlush } from '../../math/signals2212';
 import { mriNow } from '../risk/mriNow';
 import { getData } from '../../core/store';
 import { DAY, detectCycles, lastCompletedStats } from '../../math/cycleStats';
@@ -81,6 +83,13 @@ function weeklyClosed(): number[] {
   return w.filter((k) => k[0] + 7 * DAY <= now).map((k) => k[4]);
 }
 
+/** Okno 14–21 dni po tygodniu z wolumenem ≥ 3× średniej (sugestia #256.2). */
+function flushText(): string | null {
+  const x = volumeFlush(getData().weekly, Date.now(), 3, 20, SPLIT);
+  if (!x || x.phase === 'po') return null;
+  return x.phase === 'okno' ? `trwa okno 14–21 dni po wyrzucie wolumenu (${x.days}. dzień)` : `okno 14–21 dni po wyrzucie wolumenu zacznie się za ${14 - x.days} dni`;
+}
+
 export function watchInput(): WatchInput {
   const D = getData();
   const now = Date.now();
@@ -111,6 +120,8 @@ export function watchInput(): WatchInput {
     tmm: lastV(chain('true-market-mean')),
     cross: crossInput(closes),
     prem200: prem200Now(),
+    spx200w: lastV(dist200w(D.macro?.SP500?.pts ?? [])),
+    flushTxt: flushText(),
     ...gaugesNow(),
   };
 }
@@ -143,12 +154,8 @@ function gaugesNow(): Pick<WatchInput, 'cvdd' | 'cvddApprox' | 'cbbi' | 'cbbiHot
   let cvddApprox = false;
   if (cvdd == null) {
     // zapas: przybliżenie z kodu AstralVision, realized cap / 22 mln (CoinMetrics, zapis z Chart Lab)
-    try {
-      const rc = (JSON.parse(localStorage.getItem('cm_rcap_v2') || 'null') as { rcap?: Array<{ t: number; v: number }> } | null)?.rcap?.at(-1);
-      if (rc && Date.now() - rc.t < 10 * DAY) { cvdd = rc.v / 22_000_000; cvddApprox = true; }
-    } catch {
-      /* brak zapisu */
-    }
+    const rc = cachedOnchain()?.rcap.at(-1);
+    if (rc && Date.now() - rc.t < 10 * DAY) { cvdd = rc.v / 22_000_000; cvddApprox = true; }
   }
   return { cvdd, cvddApprox, cbbi: fresh(cachedCbbi()?.pts), cbbiHot: hot.length ? hot.join(', ') : null };
 }

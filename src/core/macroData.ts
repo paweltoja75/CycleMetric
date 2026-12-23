@@ -6,6 +6,7 @@
  */
 import { fetchWithTimeout } from './dataClient';
 import type { Point } from '../math/stats';
+import { packPts, unpackPts } from './packPts';
 
 export interface SeriesMeta {
   id: string;
@@ -80,6 +81,7 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'DHHNGSP', name: 'Gaz ziemny Henry Hub', unit: 'USD/MMBtu', freq: 'D', since: '2005-01-01' },
   { id: 'PURANUSDM', name: 'Uran', unit: 'USD/lb', freq: 'M', since: '1990-01-01' },
   { id: 'PCOPPUSDM', name: 'Miedź', unit: 'USD/t', freq: 'M', since: '1990-01-01' },
+  { id: 'PTINUSDM', name: 'Cyna', unit: 'USD/t', freq: 'M', since: '1990-01-01' },
   { id: 'PNICKUSDM', name: 'Nikiel', unit: 'USD/t', freq: 'M', since: '1990-01-01' },
   { id: 'PALUMUSDM', name: 'Aluminium', unit: 'USD/t', freq: 'M', since: '1990-01-01' },
   { id: 'DHOILNYH', name: 'Olej opałowy / diesel (NY Harbor)', unit: 'USD/gal', freq: 'D', since: '2005-01-01' },
@@ -101,6 +103,13 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'IR3TIB01KRM156N', name: 'Stopa 3M Korea Płd.', unit: '%', freq: 'M', since: '2000-01-01' },
   // sugestie #227, #239, #240: inwestycje firm w sprzęt IT (serwery, centra danych AI), BEA przez FRED
   { id: 'Y033RC1Q027SBEA', name: 'Inwestycje w sprzęt IT (BEA)', unit: 'mld USD rocznie', freq: 'Q', since: '1990-01-01' },
+  // sugestie #262: nowe obligacje firm netto (stopa roczna, Fed Z.1), składnik indeksu presji długu AI
+  { id: 'NCBCBLQ027S', name: 'Nowe obligacje firm netto', unit: 'mln USD rocznie', freq: 'Q', since: '1980-01-01' },
+  // sugestie 22.12.2026 (#258): lepkość rynku pieniężnego (repo, stopa od rezerw, krótki dług banków)
+  { id: 'SOFR', name: 'SOFR (repo)', unit: '%', freq: 'D', since: '2023-07-01' },
+  { id: 'SOFR99', name: 'SOFR, 99. percentyl', unit: '%', freq: 'D', since: '2023-07-01' },
+  { id: 'IORB', name: 'Stopa od rezerw (IORB)', unit: '%', freq: 'D', since: '2023-07-01' },
+  { id: 'DCPF3M', name: 'Krótki dług banków 3M (AA)', unit: '%', freq: 'D', since: '2023-07-01' },
   { id: 'CSUSHPINSA', name: 'Ceny domów Case-Shiller', unit: 'indeks', freq: 'M', since: '1987-01-01' },
   { id: 'CPIAUCNS', name: 'CPI od 1913 (bez korekty sezonowej)', unit: 'indeks', freq: 'M', since: '1913-01-01' },
 ];
@@ -132,7 +141,9 @@ export function parseFredCsv(text: string): Point[] {
 function readCache(id: string): SeriesData | null {
   try {
     const raw = localStorage.getItem(CACHE_PREFIX + id);
-    return raw ? (JSON.parse(raw) as SeriesData) : null;
+    if (!raw) return null;
+    const d = JSON.parse(raw) as SeriesData;
+    return { ...d, pts: unpackPts(d.pts) };
   } catch {
     return null;
   }
@@ -140,7 +151,7 @@ function readCache(id: string): SeriesData | null {
 
 function writeCache(id: string, d: SeriesData): void {
   try {
-    localStorage.setItem(CACHE_PREFIX + id, JSON.stringify(d));
+    localStorage.setItem(CACHE_PREFIX + id, JSON.stringify({ ...d, pts: packPts(d.pts) }));
   } catch {
     /* brak miejsca */
   }

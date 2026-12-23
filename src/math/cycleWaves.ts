@@ -117,7 +117,7 @@ export const WAVES: Wave[] = [
   {
     id: 'kuznets', name: 'Nieruchomości (Kuznets)', period: 'ok. 18 lat', color: '#14b8a6', group: 'koniunkturalne', evidence: 2,
     turns: [[1958, -1], [1973.9, 1], [1975.5, -1], [1989.6, 1], [1992.5, -1], [2006.5, 1], [2011.8, -1], [2026, 1], [2030, -1], [2044, 1], [2048, -1]],
-    what: 'Cykl ziemi i budownictwa (Simon Kuznets, Fred Harrison): ok. 14 lat wzrostu cen ziemi i ok. 4 lata krachu. Szczyty w USA: 1973, 1989, 2006; dołki: 1975, 1992, 2011. Harrison przewidywał kolejny szczyt ok. 2026.',
+    what: 'Cykl ziemi i budownictwa (Simon Kuznets, Fred Harrison): ok. 14 lat wzrostu cen ziemi i ok. 4 lata krachu. Szczyty w USA: 1973, 1989, 2006; dołki: 1975, 1992, 2011. Harrison przewidywał kolejny szczyt ok. 2026, a recesję i dołek ok. 2029–2030.',
     use: 'Koniec cyklu nieruchomości zbiegał się z kryzysami bankowymi (1990, 2008). Siedem faz (Pizzino, ITC 2026): odbicie, ekspansja, spowolnienie w połowie cyklu, boom, klątwa zwycięzcy, krach, kac. Inwestor potrzebuje w nim tylko trzech decyzji: kupić na dnie, dokupić po panice w połowie cyklu, chronić kapitał w klątwie zwycięzcy. Faza na żywo i dane (budowy, ceny domów po inflacji): Makro → Kalendarz i koniunktura → Zegar koniunktury.',
   },
   {

@@ -377,8 +377,75 @@ def market_snapshot():
             snap["spolki_btc_razem"] = round(t["total_holdings"])
     except Exception as e:
         print("stan rynku, skarbce:", e, file=sys.stderr)
+    # sugestie 22.12.2026 (#249.3–#249.6): cena realizowana, zmienność, soft forki
+    snap.update(realized_snapshot(snap.get("btc_usd")))
+    try:
+        snap.update(vol_snapshot([c for _, c in _kraken_closes("XBTUSD", 1440)]))
+    except Exception as e:
+        print("stan rynku, zmienność:", e, file=sys.stderr)
+    try:
+        snap.update(bip_snapshot())
+    except Exception as e:
+        print("stan rynku, BIP:", e, file=sys.stderr)
     MARKET.write_text(json.dumps(snap, ensure_ascii=False, indent=1) + "\n")
     return snap
+
+
+def _bg_series(name):
+    """Seria BGeometrics jako lista (data, wartość)."""
+    raw = json.loads(http(f"https://bitcoin-data.com/v1/{name}", timeout=30))
+    rows = []
+    for r in raw if isinstance(raw, list) else [raw]:
+        k = next((x for x in r if x not in ("d", "unixTs") and r[x] is not None), None)
+        if k and r.get("d"):
+            rows.append((r["d"][:10], float(r[k])))
+    return sorted(rows)
+
+
+def realized_snapshot(px):
+    """Cena realizowana i koszt nowych kupujących (STH) oraz odległość ceny od nich (sugestie #249.3–#249.5)."""
+    out = {}
+    for name, key in (("realized-price", "cena_realizowana"), ("sth-realized-price", "koszt_sth")):
+        try:
+            v = _bg_series(name)[-1][1]
+            out[f"{key}_usd"] = round(v)
+            if px and v:
+                out[f"cena_do_{key}_proc"] = round((px / v - 1) * 100, 1)
+        except Exception as e:
+            print(f"stan rynku, {name}:", e, file=sys.stderr)
+    return out
+
+
+def vol_snapshot(closes):
+    """Zmienność roczna 30 i 90 dni oraz kompresja 30/90 z dziennych zamknięć (sugestia #249.4)."""
+    import math
+    r = [math.log(b / a) for a, b in zip(closes, closes[1:])]
+    if len(r) < 90:
+        return {}
+
+    def vol(n):
+        w = r[-n:]
+        m = sum(w) / n
+        return math.sqrt(sum((x - m) ** 2 for x in w) / (n - 1) * 365)
+
+    v30, v90 = vol(30), vol(90)
+    return {"zmiennosc_30d_proc": round(v30 * 100), "zmiennosc_90d_proc": round(v90 * 100), "kompresja_zmiennosci_30_90": round(v30 / v90, 2)}
+
+
+BIPS = {54: "naprawa konsensusu", 110: "limit danych", 119: "CTV", 347: "OP_CAT", 348: "CSFS", 360: "ochrona kwantowa", 361: "migracja kwantowa"}
+
+
+def bip_snapshot():
+    """Status soft forków z listy bitcoin/bips. Bez dat aktywacji, bo lista ich nie podaje (sugestia #249.6)."""
+    txt = http("https://raw.githubusercontent.com/bitcoin/bips/master/README.mediawiki", timeout=30)
+    txt = txt.decode("utf-8") if isinstance(txt, bytes) else txt
+    out = []
+    for row in txt.split("\n|-"):
+        m = re.search(r"\[\[bip-0*(\d+)\.", row)
+        if m and int(m.group(1)) in BIPS:
+            cells = [c.strip() for c in row.strip().split("\n|") if c.strip()]
+            out.append(f"BIP {m.group(1)} ({BIPS[int(m.group(1))]}): {cells[-1].lstrip('| ')}")
+    return {"soft_forki_status": "; ".join(out)} if out else {}
 
 
 def _kraken_closes(pair, interval):
