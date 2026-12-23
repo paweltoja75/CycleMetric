@@ -20,6 +20,19 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.41.16',
+    changes: ['new', 'fix'],
+    date: '23.12.2026',
+    title: 'Jastrząb czy gołąb: licznik polityki Fed',
+    items: [
+      'Nowa karta na Starcie, pod Agregatem rynku: tarcza 0–100 z jastrzębiem po lewej i gołębiem po prawej pokazuje, czy polityka Fed się zaostrza, czy luzuje.',
+      'Pod tarczą ostatnie dane (PKB, PCE, CPI, praca, decyzje Fed): było, prognoza, jest i jedno zdanie, co to znaczy dla stóp. Niżej następne terminy z odliczaniem.',
+      'Przyciski „Historia” (tydzień, miesiąc, kwartał, rok temu) i „Z czego liczony”. Karta zastąpiła „Najbliższe wydarzenie makro”, a jej skrót jest w Memo dnia.',
+      'Kalendarz makro i kółka na wykresach same pokazują prognozę, gdy jest dostępna. Własną nadal możesz wpisać.',
+      'Naprawa: po publikacji poprawionego PKB aplikacja przez chwilę pokazywała stary odczyt jako nowy. Nowe dane pobierają się też szybciej po publikacji.',
+    ],
+  },
+  {
     version: '1.40.15',
     changes: ['new', 'fix'],
     date: '22.12.2026',

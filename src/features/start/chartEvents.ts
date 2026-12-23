@@ -9,7 +9,7 @@ import type { ChartEngine, ChartEvent } from '../../ui/chart/chartEngine';
 import { cachedNews, loadNews, type NewsItem } from '../../core/newsData';
 import { getData, subscribe } from '../../core/store';
 import type { MacroBundle } from '../../core/macroData';
-import { allEvents, forecasts, reading, type MacroEvent } from '../macro/events';
+import { allEvents, fmtReading, forecastOf, forecasts, reading, type MacroEvent } from '../macro/events';
 import { esc, navAttr } from '../ui';
 
 const DAY = 86_400_000;
@@ -84,9 +84,10 @@ export function macroPopHtml(g: MacroGroup, m: MacroBundle | undefined, now = Da
   const rows = g.events
     .map((e) => {
       const r = reading(e, m, now);
+      const f = forecastOf(e, m);
       const cell = (label: string, v: string) => `<span><span class="sm">${label}</span><b>${esc(v)}</b></span>`;
       return `<div class="ce-row"><div class="sm">${evDate(e.t)}</div><b class="ce-tt">${FLAG} ${esc(e.title)}</b>
-<div class="ce-g">${cell('Rzeczywiste', r.actual ?? '–')}${cell('Prognoza', fc[e.id] || '–')}${cell('Poprzednio', r.prev)}</div>${r.extra ? `<div class="sm">${esc(r.extra)}</div>` : ''}</div>`;
+<div class="ce-g">${cell('Rzeczywiste', r.actual ?? '–')}${cell('Prognoza', fc[e.id] || (f ? fmtReading(e.kind, f.value) : '–'))}${cell('Poprzednio', r.prev)}</div>${r.extra ? `<div class="sm">${esc(r.extra)}</div>` : ''}</div>`;
     })
     .join('');
   return `<div class="ce-h">Wydarzenia ekonomiczne</div>${rows}<button class="ce-all" ${navAttr({ page: 'analiza', feat: 'calendar' })}>Zobacz wszystkie wydarzenia ekonomiczne</button>`;

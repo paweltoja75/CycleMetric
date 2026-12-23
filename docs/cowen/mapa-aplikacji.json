@@ -19,7 +19,7 @@
         {
           "id": "memo",
           "nazwa": "Memo dnia",
-          "co_pokazuje": "Krótkie podsumowanie dnia: cena, łódka, przypływ (z największą zmianą w 30 dni), cykl (z najtrafniejszym spełnionym sygnałem dna/szczytu), „przypomina” (najbliższy okres z historii), obligacje (reżim krzywej, recesja NY Fed, faza zegara koniunktury), nastroje, makro 7 dni."
+          "co_pokazuje": "Krótkie podsumowanie dnia: cena, łódka, przypływ (z największą zmianą w 30 dni), cykl (z najtrafniejszym spełnionym sygnałem dna/szczytu), „przypomina” (najbliższy okres z historii), obligacje (reżim krzywej, recesja NY Fed, faza zegara koniunktury), nastroje, polityka Fed (licznik jastrząb–gołąb), makro 7 dni."
         }
       ]
     },
@@ -271,7 +271,7 @@
         {
           "id": "calendar",
           "nazwa": "Kalendarz makro",
-          "co_pokazuje": "Najbliższe publikacje (CPI, FOMC, NFP…), ostatnie odczyty i znaczenie dla BTC. Te same terminy widać jako kółka z liczbą na wykresach Startu i Chart Lab. Przełącznik „Regulacje krypto”: odliczanie do GENIUS Act, AMLR i terminów FCA (w Memo dnia, gdy bliżej niż 30 dni)."
+          "co_pokazuje": "Najbliższe publikacje (CPI, FOMC, NFP…) z prognozą rynku, ostatnie odczyty z oceną jastrzębie/gołębie i znaczenie dla BTC. Skrót i licznik polityki Fed „Jastrząb czy gołąb” (0–100) są na Starcie (src/features/start/policyView.ts). Te same terminy widać jako kółka z liczbą na wykresach Startu i Chart Lab. Przełącznik „Regulacje krypto”: odliczanie do GENIUS Act, AMLR i terminów FCA (w Memo dnia, gdy bliżej niż 30 dni)."
         },
         {
           "id": "business",
@@ -489,6 +489,18 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.41.16",
+      "data": "23.12.2026",
+      "tytul": "Jastrząb czy gołąb: licznik polityki Fed",
+      "punkty": [
+        "Nowa karta na Starcie, pod Agregatem rynku: tarcza 0–100 z jastrzębiem po lewej i gołębiem po prawej pokazuje, czy polityka Fed się zaostrza, czy luzuje.",
+        "Pod tarczą ostatnie dane (PKB, PCE, CPI, praca, decyzje Fed): było, prognoza, jest i jedno zdanie, co to znaczy dla stóp. Niżej następne terminy z odliczaniem.",
+        "Przyciski „Historia” (tydzień, miesiąc, kwartał, rok temu) i „Z czego liczony”. Karta zastąpiła „Najbliższe wydarzenie makro”, a jej skrót jest w Memo dnia.",
+        "Kalendarz makro i kółka na wykresach same pokazują prognozę, gdy jest dostępna. Własną nadal możesz wpisać.",
+        "Naprawa: po publikacji poprawionego PKB aplikacja przez chwilę pokazywała stary odczyt jako nowy. Nowe dane pobierają się też szybciej po publikacji."
+      ]
+    },
+    {
       "wersja": "1.40.15",
       "data": "22.12.2026",
       "tytul": "Reżim ryzyka, strategia trendu i nowe sugestie z odcinków",
@@ -569,20 +581,6 @@
       "punkty": [
         "Wiadomości → Sugestie: przycisk „Akceptuj wszystkie” akceptuje naraz wszystkie sugestie czekające na decyzję.",
         "W trybie autora otwiera jedno zgłoszenie na GitHubie z całą listą: każda sugestia rozpisana osobno (sekcja, miejsce w aplikacji, forma, źródło), notatki źródeł raz na dole. Gdy wszystko się nie mieści, sugestie dzielą się na kilka pakietów."
-      ]
-    },
-    {
-      "wersja": "1.34.13",
-      "data": "19.12.2026",
-      "tytul": "Sugestie z odcinków 19.12: Fed, kredyt, późny cykl i horyzont",
-      "punkty": [
-        "Stopy i spready: szczyt rentowności 2Y a pierwsza obniżka Fed (historia 2000–2024, okno cięcia), seria „2Y − Fed” na wykresie i percentyl cyklu kredytowego HY i CCC.",
-        "Stres i recesja: kruchość późnego cyklu (inflacja, energia, zasiłki, bezrobocie; „pułapka Fed”) oraz dwa nowe wiersze: zasiłki ponad dołkiem roku i inflacja energii. Ten sam wynik w Gdzie jesteśmy.",
-        "Historia i średnie: premia do 200W SMA i jak rzadko było taniej (metryka Saylora), percentyl premii na wykresie.",
-        "Porównywarka cykli: tryb „Zwrot 4-letni” (BTC, Nasdaq, S&P 500, złoto, M2 na tle progu 2,4%). Płynność: M2 a BTC w tempie rocznym i dolar r/r.",
-        "Obserwacja dna: warunek krzyża śmierci SMA50/200 i tabela „Krzyż śmierci a dno”. Strach i chciwość: dni poniżej 10 w bessach 2018, 2022 i teraz.",
-        "On-chain: indeks kapitulacji, stabilizacja zamknięć względem ceny realizowanej i zmienność hashrate. Kolejność dołków: BTC w uncjach złota i półprzewodniki SOXX. Złoto: zwrot i Sharpe z REIT.",
-        "Kalkulatory: horyzont Saylora w Szybkim kalkulatorze, przepływ gotówki w DCA ważonym ryzykiem, trzy koszyki Yusko w Moich celach, pasmo Metcalfe’a w Poziomach. Nowe notatki ITC: Cardone, panel Karsan/Yusko/Cowen, Saylor."
       ]
     }
   ]

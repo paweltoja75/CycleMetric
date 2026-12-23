@@ -70,6 +70,9 @@ const [, , url = 'http://localhost:4173/', out = 'smoke-out'] = process.argv;
   const agg = await p.evaluate(() => (document.querySelector("[data-feat='aggregate']")?.innerText ?? '(brak)').replace(/\s+/g, ' ').slice(0, 1500));
   const pts = await p.evaluate(() => (document.querySelector('[data-ag-line]')?.getAttribute('points') ?? '').split(' ').filter(Boolean).length);
   report.push(`${/czekam|nie udało|NaN|undefined|Infinity|1970|\(brak\)/i.test(agg) || pts < 10 ? '⚠' : '✓'} aggregate (${pts} pkt linii): ${agg}`);
+  // Start → „Jastrząb czy gołąb”: licznik polityki Fed na prawdziwych danych
+  const pol = await p.evaluate(() => (document.querySelector("[data-feat='policy']")?.innerText ?? '(brak)').replace(/\s+/g, ' ').slice(0, 1500));
+  report.push(`${/czekam na dane fred|brak danych|NaN|undefined|Infinity|1970|\(brak\)/i.test(pol) ? '⚠' : '✓'} policy: ${pol}`);
   const all = [...report, '', 'START: ' + start, '', ...errs].join('\n');
   fs.writeFileSync(`${out}/raport.txt`, all);
   console.log(all);

@@ -36,7 +36,7 @@ export const SHELL_KEYS = [
 ];
 
 /** Moduły, które żyją poza tą mapą: karty Startu, arkusze i moduły zagnieżdżone w innych. */
-export const OUTSIDE = ['aggregate', 'update', 'alerts', 'morning', 'fng-gauge', 'quick', 'next-event', 'datacenter', 'backup', 'longcycles', 'capit', 'holdadd', 'snowchart', 'horizon', 'metcalfe', 'sthregime', 'cyclelevels'];
+export const OUTSIDE = ['aggregate', 'update', 'alerts', 'morning', 'fng-gauge', 'quick', 'policy', 'datacenter', 'backup', 'longcycles', 'capit', 'holdadd', 'snowchart', 'horizon', 'metcalfe', 'sthregime', 'cyclelevels'];
 
 export const LAYOUT: Tab[] = [
   { page: 'analiza', id: 'kompas', label: 'Kompas', subs: [
