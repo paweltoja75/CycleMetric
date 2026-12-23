@@ -13,6 +13,7 @@ Generowane automatycznie (automat artykułów, Groq).
 - Dodanie warstwy "Floor Support" z możliwością zaznaczenia poziomu 40 k i 42,5 k jako stałych linii na wykresie · gdzie: Analiza → Chart Lab → Opcje wykresu · łączy z: istniejąca karta "Chart Lab" (dodatek do istniejących linii trendu) · forma: nowa karta obok wskazanej ([2026-12-21 · Ecoinometrics](wpisy/2026-12-21_ecoinometrics_1f7353.md))
 
 ## Cykle
+- dodaj serię "Capitulation Week" z sygnałem wysokiego wolumenu i długim wickiem · gdzie: Analiza → Cykle → Gdzie jesteśmy → Szczegóły · łączy z: Gdzie jesteśmy · forma: rozbudowa istniejącej karty ([2026-12-23 · Benjamin Cowen: artykuły](wpisy/2026-12-23_benjamin-cowen-artyku-y_0b4989.md))
 - dodaj marker "Cryptographic Risk Phase" w zakładce "Gdzie jesteśmy" wskazujący na potrzebę aktualizacji protokołu · gdzie: Analiza → Cykle → Gdzie jesteśmy · łączy z: Zegar cyklu, Porównywarka cykli BTC · forma: przełącznik/opcja w karcie ([2026-12-18 · Checkonchain](wpisy/2026-12-18_checkonchain_07fc5f.md))
 - dodaj sekcję "Reżimy cyklu" prezentującą prawdopodobieństwo korzystnego reżimu na podstawie historycznych wskaźników (volatility, realized price) · gdzie: Analiza → Cykle → Gdzie jesteśmy · łączy z: Zegar cyklu, Porównywarka cykli BTC · forma: rozbudowa istniejącej karty ([2020-01-05 · Benjamin Cowen: raporty](wpisy/2020-01-05_benjamin-cowen-raporty_1eadb3.md))
 
@@ -24,6 +25,7 @@ Generowane automatycznie (automat artykułów, Groq).
 - Dodaj nową serię danych na istniejącym wykresie cyklu, pokazującą fazę cyklu ETH. · gdzie: Analiza → Cykle → Gdzie jesteśmy · łączy z: Zegar cyklu · forma: nowa seria na istniejącym wykresie ([2020-02-20 · Benjamin Cowen: raporty](wpisy/2020-02-20_benjamin-cowen-raporty_b1ed9b.md))
 
 ## Dane dla automatu
+- Podawaj automatowi: social interest history (po co: lepiej ocenić wpływ zainteresowania na zachowanie rynku po kapitulacji) · źródło: Into the Cryptoverse – Social Metrics Historical Risk chart ([2026-12-23 · Benjamin Cowen: artykuły](wpisy/2026-12-23_benjamin-cowen-artyku-y_0b4989.md))
 - Podawaj automatowi: realized price STH (koszt krótkoterminowych holderów) (po co: porównanie aktualnej ceny z kosztami nabycia, aby ocenić potencjalny zwrot) · źródło: brak (dane płatne w niektórych serwisach) ([2026-12-21 · Checkonchain](wpisy/2026-12-21_checkonchain_4c8f51.md))
 - Podawaj automatowi: szczegółowy harmonogram wdrożenia soft‑forków post‑kwantowych i post‑AI (po co: oszacowanie wpływu technicznych zmian na cenę i ryzyko on‑chain) · źródło: GitHub (bitcoin/bitcoin) – darmowe ([2026-12-21 · Checkonchain](wpisy/2026-12-21_checkonchain_4c8f51.md))
 - Podawaj automatowi: Dokładne kwoty netto napływów/odpływów do ETF‑ów Bitcoinowych w ostatnich tygodniach (po co: Ocena siły kapitałowej i potwierdzenie scenariuszy inflows/outflows) · źródło: CoinShares API lub CryptoQuant (darmowy tier) ([2026-12-16 · Ecoinometrics](wpisy/2026-12-16_ecoinometrics_4ac774.md))
@@ -65,6 +67,7 @@ Generowane automatycznie (automat artykułów, Groq).
 - Dodanie wykresu dziennych przepływów ETF (inflow/outflow) z możliwością filtrowania po funduszach · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Istniejący wskaźnik MVRV Z‑Score oraz przepływy ETF · forma: rozbudowa istniejącej karty | nowa seria na wykresie ([2026-12-21 · Przegląd newsów](wpisy/2026-12-21_przegl-d-news-w_news-2.md))
 
 ## Pomysły ogólne
+- [wysoki] Seria "Capitulation Week" z sygnałem wysokiego wolumenu i długim wickiem · dane: weekly volume spikes z danych giełdowych ([2026-12-23 · Benjamin Cowen: artykuły](wpisy/2026-12-23_benjamin-cowen-artyku-y_0b4989.md))
 - [wysoki] Dodaj serię stablecoin supply (USDT+USDC) do sekcji Makro → Płynność · dane: Glassnode API (free tier) ([2026-12-22 · Glassnode Research](wpisy/2026-12-22_glassnode-research_0281a4.md))
 - [wysoki] Dodaj serie Coin Days Destroyed i Realized Loss do Szczegóły on-chain · dane: Glassnode API (free tier) ([2026-12-22 · Glassnode Research](wpisy/2026-12-22_glassnode-research_0281a4.md))
 - [wysoki] zintegruj darmowe dane o statusie i harmonogramie soft‑forków z repozytorium Bitcoin Core na GitHubie · dane: GitHub (bitcoin/bitcoin) – pliki BIP i roadmapy ([2026-12-21 · Checkonchain](wpisy/2026-12-21_checkonchain_4c8f51.md))
