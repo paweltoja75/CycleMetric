@@ -1,0 +1,34 @@
+name: Prognozy danych makro (konsensus)
+
+# Zapisuje docs/makro/prognozy.json dla licznika „Jastrząb czy gołąb” i kalendarza makro.
+# Bez kluczy i bez modeli AI. Gdy źródło nie odpowiada, stary plik zostaje.
+
+on:
+  schedule:
+    - cron: "40 5,12 * * 1-5"   # rano i tuż przed publikacjami o 8:30 czasu Nowego Jorku
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/makro/**]
+
+permissions:
+  contents: write
+
+concurrency: macro-forecasts
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pobierz prognozy
+        run: python3 scripts/makro/prognozy.py
+      - name: Zapisz w repo
+        run: |
+          git config user.name "macro-forecasts"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/makro
+          git diff --cached --quiet && exit 0
+          git commit -m "Prognozy makro: aktualizacja [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

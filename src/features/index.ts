@@ -9,7 +9,7 @@ import { mountCorrelation } from './macro/correlationView';
 import { mountCycles } from './cycles/cycleView';
 import { mountWhere } from './cycles/whereView';
 import { mountWaves, phaseText } from './cycles/wavesView';
-import { mountNextEvent } from './start/todayView';
+import { mountPolicy } from './start/policyView';
 import { mountReplay } from './start/replayView';
 import { mountReplayGame } from './start/replayGame';
 import { mountBot } from './bot/botView';
@@ -77,7 +77,7 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   cycles: mountCycles,
   where: mountWhere,
   waves: mountWaves,
-  'next-event': mountNextEvent,
+  policy: mountPolicy,
   replay: mountReplay,
   replaygame: mountReplayGame,
   bot: mountBot,

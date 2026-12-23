@@ -7,6 +7,7 @@
 import { fetchWithTimeout } from './dataClient';
 import type { Point } from '../math/stats';
 import { packPts, unpackPts } from './packPts';
+import { nyToUtc, SCHEDULE, type EventKind } from '../data/macroSchedule';
 
 export interface SeriesMeta {
   id: string;
@@ -56,6 +57,7 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'PAYEMS', name: 'Zatrudnienie poza rolnictwem', unit: 'tys.', freq: 'M', since: '2018-01-01' },
   { id: 'JTSJOL', name: 'Wolne etaty (JOLTS)', unit: 'tys.', freq: 'M', since: '2018-01-01' },
   { id: 'A191RL1Q225SBEA', name: 'PKB USA (kw/kw, zannualizowany)', unit: '%', freq: 'Q', since: '2018-01-01' },
+  { id: 'GDPNOW', name: 'Prognoza PKB GDPNow (Atlanta Fed)', unit: '%', freq: 'Q', since: '2024-01-01' },
   { id: 'ICSA', name: 'Wnioski o zasiłek', unit: 'osób', freq: 'W', since: '2000-01-01' },
   { id: 'INDPRO', name: 'Produkcja przemysłowa', unit: 'indeks', freq: 'M', since: '2016-01-01' },
   // globalna płynność (metoda Michaela Howella): bilanse EBC i BoJ, kursy do dolara
@@ -194,6 +196,21 @@ export async function pool<T>(items: T[], limit: number, fn: (x: T) => Promise<v
   await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
 }
 
+const RELEASE_SERIES: Partial<Record<string, EventKind>> = {
+  CPIAUCSL: 'cpi', CPILFESL: 'cpi', PPIFIS: 'ppi', PCEPILFE: 'pce', UNRATE: 'nfp', PAYEMS: 'nfp', JTSJOL: 'jolts',
+  A191RL1Q225SBEA: 'gdp', DFEDTARU: 'fomc', DFEDTARL: 'fomc',
+};
+/**
+ * Czy zapisana seria pochodzi sprzed świeżej publikacji. FRED wgrywa dane do kilku godzin po publikacji
+ * (stopy Fed następnego dnia), więc w tym oknie nie czekamy pełnych 3 godzin.
+ */
+export function releasePending(id: string, fetchedAt: number, now = Date.now()): boolean {
+  const kind = RELEASE_SERIES[id];
+  if (!kind || now - fetchedAt < 10 * 60_000) return false;
+  const win = (kind === 'fomc' ? 30 : 3) * 3600_000;
+  return SCHEDULE.some((e) => { if (e.kind !== kind) return false; const t = nyToUtc(e.date, e.time); return now > t + 5 * 60_000 && fetchedAt < t + win; });
+}
+
 /** Pobiera serie starsze niż 3 godziny. Błąd jednej serii nie psuje reszty. */
 export async function loadMacro(key: string, force = false): Promise<MacroBundle> {
   const out: MacroBundle = {};
@@ -202,7 +219,7 @@ export async function loadMacro(key: string, force = false): Promise<MacroBundle
     6,
     async (m) => {
       const c = readCache(m.id);
-      if (c && !force && Date.now() - c.fetchedAt < MAX_AGE_MS) {
+      if (c && !force && Date.now() - c.fetchedAt < MAX_AGE_MS && !releasePending(m.id, c.fetchedAt)) {
         out[m.id] = { ...c, ok: true };
         return;
       }

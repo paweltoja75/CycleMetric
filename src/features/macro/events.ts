@@ -1,8 +1,10 @@
 /** Logika kalendarza makro: lista wydarzeń z odczytami z FRED. Bez DOM. */
 import { FRED_RELEASE_IDS, KIND_META, SCHEDULE, nyToUtc, type EventKind, type MacroEventDef } from '../../data/macroSchedule';
 import type { MacroBundle } from '../../core/macroData';
+import { typicalPub } from '../../math/policyStance';
 import { valueAt, yoy, type Point } from '../../math/stats';
 import { fetchWithTimeout } from '../../core/dataClient';
+import { feedForecast } from '../../core/macroForecast';
 
 export interface MacroEvent extends MacroEventDef {
   id: string;
@@ -84,59 +86,148 @@ export function upcoming(n: number, now = Date.now(), kinds?: EventKind[]): Macr
   return allEvents().filter((e) => e.t > now - 3600_000 && (!kinds || kinds.includes(e.kind))).slice(0, n);
 }
 
-export function reading(e: MacroEvent, m: MacroBundle | undefined, now = Date.now()): Reading {
+/** Liczby odczytu w naturalnej jednostce: % r/r (CPI, PPI, PCE bazowa), tys. miejsc (NFP), mln etatów (JOLTS), % (PKB, górna granica stóp). */
+export interface ReadingNum { prev: number | null; actual: number | null }
+
+const PREV_KEY = 'cm_gdp_prev_v1';
+const gdpPrev = (): Record<string, number> => {
+  try { return JSON.parse(localStorage.getItem(PREV_KEY) || '{}') as Record<string, number>; } catch { return {}; }
+};
+
+/**
+ * PKB za ten sam kwartał wychodzi trzy razy, a FRED trzyma tylko najnowszą wersję. Dlatego przed publikacją
+ * zapamiętujemy szacunek, który za chwilę zostanie zastąpiony („poprzednio” po publikacji).
+ */
+export function rememberGdp(m: MacroBundle | undefined, now = Date.now()): void {
+  const s = m?.A191RL1Q225SBEA;
+  const e = allEvents().find((x) => x.kind === 'gdp' && x.t > now);
+  const t = e && refStart(e.ref);
+  if (!s || !e || t == null || s.fetchedAt >= e.t) return;
+  const v = exact(s.pts, t) ?? exact(s.pts, prevRef(t, 'gdp'));
+  if (v == null || gdpPrev()[e.id] === v) return;
+  try { localStorage.setItem(PREV_KEY, JSON.stringify({ [e.id]: v, ...Object.fromEntries(Object.entries(gdpPrev()).filter(([k]) => k !== e.id).slice(0, 5)) })); } catch { /* brak miejsca */ }
+}
+
+/** Pierwszy (wstępny) odczyt PKB za kwartał; dwa kolejne, miesiąc i dwa później, to rewizje. */
+const firstGdp = (t: number, ref: number): boolean => t < typicalPub('gdp', ref) + 20 * 86_400_000;
+
+function gdpNum(e: MacroEvent, t: number, m: MacroBundle | undefined, now: number): ReadingNum {
+  const s = m?.A191RL1Q225SBEA;
+  const cur = exact(s?.pts, t);
+  const first = firstGdp(e.t, t);
+  const quarterAgo = exact(s?.pts, prevRef(t, 'gdp'));
+  if (e.t > now) return { prev: first ? quarterAgo : cur ?? quarterAgo, actual: null };
+  const old = gdpPrev()[e.id] ?? feedForecast(e.id)?.p ?? null;
+  const prev = old ?? (first ? quarterAgo : null);
+  // rewizja: póki FRED pokazuje starą liczbę, czekamy; bez zmian przez dobę = odczyt potwierdził szacunek
+  const age = (s?.fetchedAt ?? 0) - e.t;
+  const fresh = first || age > 86_400_000 || (age > 0 && old != null && cur !== old);
+  return { prev, actual: fresh ? cur : null };
+}
+
+export function readingNum(e: MacroEvent, m: MacroBundle | undefined, now = Date.now()): ReadingNum {
   const S = (id: string) => m?.[id]?.pts;
   const published = e.t <= now;
   if (e.kind === 'fomc') {
-    const lo = S('DFEDTARL'), hi = S('DFEDTARU');
-    const before = e.t - 86_400_000, after = e.t + 2 * 86_400_000;
-    const rng = (t: number) => {
-      const a = lo && valueAt(lo, t), b = hi && valueAt(hi, t);
-      return a != null && b != null ? `${pct(a, 2)}–${pct(b, 2)}` : '—';
-    };
+    const hi = S('DFEDTARU');
     const lastObs = hi?.length ? hi[hi.length - 1][0] : 0;
-    return { prev: rng(Math.min(before, lastObs || before)), actual: published && lastObs >= after - 86_400_000 ? rng(after) : null };
+    const after = e.t + 2 * 86_400_000;
+    return {
+      prev: hi ? valueAt(hi, Math.min(e.t - 86_400_000, lastObs || e.t)) : null,
+      actual: published && hi && lastObs >= after - 86_400_000 ? valueAt(hi, after) : null,
+    };
   }
   const t = refStart(e.ref);
-  if (t == null) return { prev: '—', actual: null };
+  if (t == null) return { prev: null, actual: null };
+  if (e.kind === 'gdp') return gdpNum(e, t, m, now);
   const p = prevRef(t, e.kind);
-  const yo = (id: string) => yoy(S(id) ?? []);
-  switch (e.kind) {
-    case 'cpi': {
-      const s = yo('CPIAUCSL'), c = yo('CPILFESL');
-      const a = exact(s, t);
-      return { prev: pct(exact(s, p)) + ' r/r', actual: published && a != null ? pct(a) + ' r/r' : null, extra: published && a != null ? `bazowa ${pct(exact(c, t))}` : `bazowa poprz. ${pct(exact(c, p))}` };
+  const val = (x: number): number | null => {
+    switch (e.kind) {
+      case 'cpi': return exact(yoy(S('CPIAUCSL') ?? []), x);
+      case 'ppi': return exact(yoy(S('PPIFIS') ?? []), x);
+      case 'pce': return exact(yoy(S('PCEPILFE') ?? []), x);
+      case 'nfp': { const a = exact(S('PAYEMS'), x), b = exact(S('PAYEMS'), prevRef(x, 'nfp')); return a != null && b != null ? Math.round(a - b) : null; }
+      default: { const v = exact(S('JTSJOL'), x); return v == null ? null : v / 1000; }
     }
-    case 'ppi': {
-      const s = yo('PPIFIS');
-      const a = exact(s, t);
-      return { prev: pct(exact(s, p)) + ' r/r', actual: published && a != null ? pct(a) + ' r/r' : null };
-    }
-    case 'pce': {
-      const s = yo('PCEPILFE');
-      const a = exact(s, t);
-      return { prev: pct(exact(s, p)) + ' r/r', actual: published && a != null ? pct(a) + ' r/r' : null, extra: 'PCE bazowa' };
-    }
-    case 'nfp': {
-      const s = S('PAYEMS') ?? [], u = S('UNRATE');
-      const ch = (x: number) => {
-        const a = exact(s, x), b = exact(s, prevRef(x, 'nfp'));
-        return a != null && b != null ? `${a - b >= 0 ? '+' : '−'}${Math.abs(Math.round(a - b))} tys.` : null;
-      };
-      const a = ch(t);
-      return { prev: ch(p) ?? '—', actual: published ? a : null, extra: `bezrobocie ${pct(exact(u, published && a ? t : p))}` };
-    }
-    case 'jolts': {
-      const s = S('JTSJOL');
-      const f = (x: number) => { const v = exact(s, x); return v == null ? null : (v / 1000).toFixed(2).replace('.', ',') + ' mln'; };
-      return { prev: f(p) ?? '—', actual: published ? f(t) : null };
-    }
-    case 'gdp': {
-      const s = S('A191RL1Q225SBEA');
-      const a = exact(s, t);
-      return { prev: pct(exact(s, p)), actual: published && a != null ? pct(a) : null, extra: e.ref.replace('-', ' ') };
+  };
+  // gdy brakuje bazy sprzed roku (CPI za październik 2025 nie wyszło przez zamknięcie rządu), bierzemy „poprzednio” z kalendarza
+  const fp = feedForecast(e.id);
+  return { prev: val(p) ?? (fp && fp.u !== 'mm' ? fp.p : null), actual: published ? val(t) : null };
+}
+
+/** Liczba w zapisie z ekranu, np. „2,9% r/r”, „+64 tys.”, „7,66 mln”. */
+export function fmtReading(kind: EventKind, v: number | null): string {
+  if (v == null) return '—';
+  switch (kind) {
+    case 'nfp': return `${v >= 0 ? '+' : '−'}${Math.abs(Math.round(v))} tys.`;
+    case 'jolts': return v.toFixed(2).replace('.', ',') + ' mln';
+    case 'gdp': return pct(v);
+    case 'fomc': return pct(v, 2);
+    default: return pct(v) + ' r/r';
+  }
+}
+
+export function reading(e: MacroEvent, m: MacroBundle | undefined, now = Date.now()): Reading {
+  const S = (id: string) => m?.[id]?.pts;
+  const n = readingNum(e, m, now);
+  const out: Reading = { prev: fmtReading(e.kind, n.prev), actual: n.actual == null ? null : fmtReading(e.kind, n.actual) };
+  if (e.kind === 'fomc') {
+    // przedział stóp: dolna granica jest zawsze 0,25 pp niżej
+    const rng = (v: number | null) => (v == null ? '—' : `${pct(v - 0.25, 2)}–${pct(v, 2)}`);
+    return { prev: rng(n.prev), actual: n.actual == null ? null : rng(n.actual) };
+  }
+  const t = refStart(e.ref);
+  if (t == null) return out;
+  const p = prevRef(t, e.kind);
+  if (e.kind === 'cpi') {
+    const c = yoy(S('CPILFESL') ?? []);
+    out.extra = n.actual != null ? `bazowa ${pct(exact(c, t))}` : `bazowa poprz. ${pct(exact(c, p))}`;
+  } else if (e.kind === 'pce') out.extra = 'PCE bazowa';
+  else if (e.kind === 'nfp') out.extra = `bezrobocie ${pct(exact(S('UNRATE'), n.actual != null ? t : p))}`;
+  else if (e.kind === 'gdp') out.extra = e.ref.replace('-', ' ');
+  return out;
+}
+
+export interface Forecast { value: number; src: 'Twoja' | 'rynek' | 'GDPNow' }
+
+/** Liczba wpisana ręcznie, np. „2,9%”, „+64 tys.”. */
+export function parseForecast(txt: string | undefined): number | null {
+  const x = txt?.replace(/−/g, '-').replace(',', '.').match(/-?\d+(\.\d+)?/);
+  return x ? Number(x[0]) : null;
+}
+
+/** Prognoza: Twoja notatka, potem konsensus rynku z kalendarza, a dla pierwszego odczytu PKB model GDPNow (Atlanta Fed). */
+export function forecastOf(e: MacroEvent, m: MacroBundle | undefined): Forecast | null {
+  const own = parseForecast(forecasts()[e.id]);
+  if (own != null) return { value: own, src: 'Twoja' };
+  const f = feedForecast(e.id);
+  const t = refStart(e.ref);
+  if (f?.f != null) {
+    if (f.u !== 'mm') return { value: f.f, src: 'rynek' };
+    // konsensus m/m przeliczamy na r/r z indeksu, bo aplikacja pokazuje r/r
+    const s = m?.[e.kind === 'pce' ? 'PCEPILFE' : 'PPIFIS']?.pts;
+    if (t != null && s) {
+      const d = new Date(t);
+      const a = exact(s, prevRef(t, e.kind)), y = exact(s, Date.UTC(d.getUTCFullYear() - 1, d.getUTCMonth(), 1));
+      if (a && y) return { value: ((a * (1 + f.f / 100)) / y - 1) * 100, src: 'rynek' };
     }
   }
+  if (e.kind === 'gdp' && t != null && firstGdp(e.t, t)) {
+    const v = exact(m?.GDPNOW?.pts, t);
+    if (v != null) return { value: v, src: 'GDPNow' };
+  }
+  return null;
+}
+
+/** Kiedy wyszły dane za dany okres (pierwsza publikacja z kalendarza). */
+export function pubDates(): (kind: EventKind, ref: number) => number | null {
+  const by = new Map<string, number>();
+  for (const e of allEvents()) {
+    const t = refStart(e.ref);
+    if (t == null || (e.kind === 'gdp' && !firstGdp(e.t, t))) continue;
+    if (!by.has(e.kind + t)) by.set(e.kind + t, e.t);
+  }
+  return (kind, ref) => by.get(kind + ref) ?? null;
 }
 
 export const FC_KEY = 'cm_forecasts_v1';

@@ -39,6 +39,7 @@ const startHTML=()=>`
  <div class="price" id="aprice">59 935,67</div><div class="up" id="achg">▲ +2,48% <span class="sm">(24h)</span></div>
  <div class="row sm" style="margin-top:8px"><b id="ard" style="color:var(--t);font-size:13px"></b></div><div id="as-root"></div></section>
 <section data-w="agg" class="card"><div data-feat="aggregate"></div></section>
+<section data-w="macro" class="card"><div data-feat="policy"></div></section>
 <section data-w="metrics" class="grid" style="grid-template-columns:1fr 1fr">
  <div class="m"><span class="l">Ryzyko <button class="i" data-info="risk" aria-label="Informacje: Ryzyko">ⓘ</button></span><b>${fr(LV.risk)}</b><span class="tag ${rcls(LV.risk)}">● ${rlab(LV.risk)}</span></div>
  <div class="m"><span class="l">Faza cyklu <button class="i" data-info="cycle" aria-label="Informacje: Faza cyklu">ⓘ</button></span><b>${LV.phase}%</b><span class="tag wa">Rok ${LV.year}/4</span></div></section>
@@ -55,7 +56,6 @@ const startHTML=()=>`
  <input type="range" id="sim" min="0" max="100" value="${R0()}" aria-label="Ryzyko w symulatorze">
  <div class="row"><span class="sm">To symulacja, nie zlecenie. Aplikacja nie wykonuje transakcji.</span><button class="chip" id="simreset" style="min-height:36px">Reset</button></div></section>
 <section data-w="avgs" data-lvl="s" class="card"><div class="row"><h2>Cykl i średnie</h2><span class="chip ${rcls(LV.risk)}">${LV.regime}</span></div>${[['20W SMA',LV.sma20],['21W EMA',LV.ema21],['200W SMA',LV.sma200]].map(r=>`<div class="row sm" style="margin-top:8px"><span>${r[0]}</span><span>${r[1]?f0(r[1])+' USD · cena '+sg((PX.BTC/r[1]-1)*100,0)+'%':'—'}</span></div>`).join('')}<div class="row sm" style="margin-top:8px"><span>Spadek od ATH</span><span>${sg(LV.ath,0)}%</span></div><button class="sbtn" data-avgmore style="margin-top:10px;background:transparent">Historia ryzyka i średnie ›</button></section>
-<button data-w="macro" class="card" data-macro="1" style="width:100%;text-align:left;display:block"><div data-feat="next-event"></div></button>
 <section data-w="snow" data-lvl="s" class="card"><div class="row"><div style="display:flex;gap:12px;align-items:center"><span style="color:var(--p)">${S('snow')}</span><div><h2>Kula Śnieżna</h2><span class="sm">Wartość portfela w USD</span></div></div><button class="ib" data-cfg="hold" aria-label="Ustawienia Kuli Śnieżnej"><svg class="gear" viewBox="0 0 24 24"><path d="M10.93 4.48 L10.80 1.87 L13.20 1.87 L13.07 4.48 L16.56 5.92 L18.31 3.99 L20.01 5.69 L18.08 7.44 L19.52 10.93 L22.13 10.80 L22.13 13.20 L19.52 13.07 L18.08 16.56 L20.01 18.31 L18.31 20.01 L16.56 18.08 L13.07 19.52 L13.20 22.13 L10.80 22.13 L10.93 19.52 L7.44 18.08 L5.69 20.01 L3.99 18.31 L5.92 16.56 L4.48 13.07 L1.87 13.20 L1.87 10.80 L4.48 10.93 L5.92 7.44 L3.99 5.69 L5.69 3.99 L7.44 5.92Z M15.3 12A3.3 3.3 0 1 0 8.7 12A3.3 3.3 0 1 0 15.3 12Z"/></svg></button></div>
 <div class="price" id="pv" style="font-size:28px">—</div><div id="pbar" style="display:flex;gap:3px;height:10px;margin:10px 0"></div><div id="prow"></div>
 <div class="sm" id="ptick0" style="margin-top:6px">${(()=>{const k=snowCalc();return (k.pct==null?"":(k.pnl>=0?"Zysk ":"Strata ")+sg(k.pct)+"% · ")+"cel "+Math.round(k.prog*100)+"% z "+f0(GOAL.target)+" USD"})()}</div>
@@ -137,9 +137,9 @@ function bindA(){
  if(window.__CM_CHART__&&$('cl-root'))window.__CM_CHART__.lab($('cl-root'));
 }
 let sn=0,ws=load('cm_ws',0);
-const WSP=[null,['morning','asset','agg','metrics','quick','avgs'],['morning','agg','metrics','riskscale','fng','quick','dca','avgs'],['morning','asset','agg','macro','quick','avgs','metrics'],null];
-const WSN=[['morning','Rano w 30 s'],['asset','Główne aktywo'],['agg','Agregat rynku'],['metrics','Metryki'],['riskscale','Skala ryzyka'],['fng','Strach i chciwość'],['quick','Szybki podgląd'],['dca','Dynamic DCA'],['avgs','Cykl i średnie'],['macro','Wydarzenie makro'],['snow','Kula Śnieżna']];
-let WSC=load('cm_ws_custom',WSN.map(x=>x[0]));if(!load('cm_ws_agg',0)){if(!WSC.includes('agg'))WSC.push('agg');save('cm_ws_custom',WSC);save('cm_ws_agg',1)}
+const WSP=[null,['morning','asset','agg','macro','metrics','quick','avgs'],['morning','agg','macro','metrics','riskscale','fng','quick','dca','avgs'],['morning','asset','agg','macro','quick','avgs','metrics'],null];
+const WSN=[['morning','Rano w 30 s'],['asset','Główne aktywo'],['agg','Agregat rynku'],['metrics','Metryki'],['riskscale','Skala ryzyka'],['fng','Strach i chciwość'],['quick','Szybki podgląd'],['dca','Dynamic DCA'],['avgs','Cykl i średnie'],['macro','Jastrząb czy gołąb (Fed)'],['snow','Kula Śnieżna']];
+let WSC=load('cm_ws_custom',WSN.map(x=>x[0]));if(!load('cm_ws_agg',0)){if(!WSC.includes('agg'))WSC.push('agg');save('cm_ws_custom',WSC);save('cm_ws_agg',1)}if(!load('cm_ws_pol',0)){if(!WSC.includes('macro'))WSC.push('macro');save('cm_ws_custom',WSC);save('cm_ws_pol',1)}
 function applyWs(){const allow=ws===4?WSC:WSP[ws];document.querySelectorAll('#view [data-w]').forEach(el=>el.style.display=!allow||allow.includes(el.dataset.w)?'':'none')}
 const NOTES=load('cm_notes',[]);window.__CM_NOTES__=NOTES;
 const PIN="<svg class='pin' viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3H7l3-3zM12 12v9'/></svg>";
