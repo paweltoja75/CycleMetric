@@ -126,7 +126,7 @@ export function mountOnchain(el: HTMLElement): void {
   };
   const chart = new MultiChart(el.querySelector<HTMLElement>('[data-oc-ch]')!, lines(), { height: 240, xMode: 'time', logR: true, fmtR: compactNum, hlinesL: [{ y: 0, color: 'rgba(34,197,94,.5)' }], readout: el.querySelector<HTMLElement>('[data-oc-ro]') });
   const tab = (): void => { el.querySelector<HTMLElement>('[data-oc-tab]')!.innerHTML = NEED[ocMode] ? extraNote() : ocMode === 'mvrv' ? '' : belowTable(); };
-  const pull = (): void => { void loadExtra(NEED[ocMode]).then((ok) => { if (ok && el.isConnected && NEED[ocMode]) { chart.setSeries(lines(), false); tab(); } }); };
+  const pull = (): void => { const ids = NEED[ocMode]; if (!ids) return; void loadExtra(ids).then(() => { if (el.isConnected) { chart.setSeries(lines(), false); tab(); } }); };
   el.querySelectorAll<HTMLElement>('[data-ocm]').forEach((b) => (b.onclick = () => {
     ocMode = b.dataset.ocm as OcMode;
     el.querySelectorAll('[data-ocm]').forEach((x) => x.classList.toggle('on', x === b));
