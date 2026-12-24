@@ -1,7 +1,85 @@
 {
-"updated": "2026-12-24T18:40:09Z",
+"updated": "2026-12-24T19:59:32Z",
 "kolejka": [],
 "episodes": [
+{
+"id": "d0b2sxvGz88",
+"title": "Getting Good At AI Is Disturbingly Easy In 2027",
+"date": "2026-12-24",
+"pub": "2026-12-24",
+"ch": "Sandeep Swadia",
+"chId": "",
+"url": "https://www.youtube.com/watch?v=d0b2sxvGz88",
+"dodano": "2026-12-24T19:41:50Z",
+"bezDaty": false,
+"thumb": "https://i.ytimg.com/vi/d0b2sxvGz88/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-24_d0b2sxvGz88.md",
+"teza": "Aby opanować AI w 2027 roku, nie próbuj nadążyć za wszystkim, lecz zastosuj ramy 4C Framework, aby rozwijać własne myślenie i unikać atrofii umiejętności.",
+"nastawienie": "mieszany",
+"horyzont": "lata 2026-2027",
+"streszczenie": "W tym materiale Sandeep Swadia omawia strategiczne podejście do sztucznej inteligencji w horyzoncie 2027 roku. Autor ostrzega przed bezmyślnym gonieniem za każdą nowinką technologiczną i proponuje uporządkowany schemat nazwany '4C Framework': Consultant, Colleague, Contractor oraz Coach. Wyjaśnia, jak zmienia się rola człowieka od użytkownika po lepszego pytacza i myśliciela. Podkreśla kluczowe znaczenie zachowania własnego kontekstu oraz unikania atrofii mózgu poprzez odpowiednie dawkowanie interakcji z AI. Całość opiera się na refleksji nad transformacją pracy, unikalnym doświadczeniu oraz budowaniu długoterminowej przewagi.",
+"punkty": [
+"Próba nadążenia za każdą nową funkcją AI prowadzi do porażki; należy skupić się na trwałym opanowaniu fundamentów.",
+"Model AIMS (Actor, Input, Mission, Shape) usprawnia proces formułowania precyzyjnych promptów dla systemów AI.",
+"Rola Consultant: AI jako doradca odpowiadający na pytania bez głębokiego kontekstu użytkownika.",
+"Rola Colleague: AI zasilone pełnym kontekstem (historia pracy, cele, biografia), działające jako zintegrowany partner.",
+"Rola Contractor: AI wykonujące całe zadania autonomicznie, wymagające jednak ścisłej weryfikacji rezultatów przez człowieka.",
+"Rola Coach: AI służące jako symulator i narzędzie treningowe do podnoszenia własnych umiejętności, a nie tylko do wyręczania w pracy.",
+"Zagrożenie atrofią mózgu (Cognitive Atrophy): bezmyślne korzystanie z AI osłabia własne zdolności analityczne i twórcze."
+],
+"wskazniki": [
+{
+"n": "4C Framework Index",
+"o": "Faza ewolucji od użytkownika do trenera",
+"i": "Określa stopień zaangażowania kontekstowego i autonomii agentów AI.",
+"nowy": true
+}
+],
+"scenariusze": [],
+"scen": [],
+"sekcje": [
+{
+"sekcja": "Akademia",
+"co_wyjasnia": "Wprowadzenie struktury 4C Framework jako metodyki opanowania AI i zarządzania technologią w horyzoncie 2027 roku.",
+"sugestia": "Dodać moduł '4C AI Framework for Investors' z materiałami szkoleniowymi i quizami dotyczącymi przechodzenia od poziomu konsultanta do trenera AI w procesie podejmowania decyzji inwestycyjnych.",
+"gdzie": "Analiza → Kompas → Akademia → Nauka",
+"laczy_z": "Akademią metody Cowena",
+"forma": "nowa karta obok wskazanej",
+"status": "nowe",
+"istnieje": ""
+},
+{
+"sekcja": "BRIEF",
+"co_wyjasnia": "Sposób budowania i aktualizacji kontekstu osobistego oraz zawodowego dla modeli AI (wzorzec AIMS oraz zarządzanie kontekstem).",
+"sugestia": "Wdrożyć szablon promptowania 'AIMS Framework' (Actor, Input, Mission, Shape) w zakładce notatek i analiz ekspertów.",
+"gdzie": "Raporty → Notatki → Notatki",
+"laczy_z": "BRIEF",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "BRIEF"
+}
+],
+"pomysly": [
+{
+"pomysl": "Moduł symulatora decyzji rynkowych (AI Coach) pozwalający użytkownikowi ćwiczyć scenariusze alokacji kapitału i zarządzania ryzykiem w trudnych warunkach bessy.",
+"dory_darmowe": "brak",
+"priorytet": "średni",
+"gdzie": "Raporty → Trening i bot → Trening i bot",
+"laczy_z": "Decyzja w ciemno",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Decyzja w ciemno"
+}
+],
+"dane": [
+{
+"dane": "Wskaźniki adopcji narzędzi AI i sentymentu detalu w relacji do cykli rynkowych krypto",
+"po_co": "Lepsze monitorowanie nastrojów spekulacyjnych i luki technologicznej w różnych grupach wiekowych",
+"zrodlo_darmowe": "Pew Research Center / GitHub / dane publiczne",
+"gdzie": "Analiza → Ryzyko → Sentyment → Nastroje"
+}
+]
+},
 {
 "id": "qOTzi3n0A30",
 "title": "Tego NA PEWNO Nie Zrobię z Bitcoinem w Święta",

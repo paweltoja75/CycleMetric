@@ -3,6 +3,7 @@
 Generowane automatycznie.
 
 ## Akademia
+- Dodać moduł '4C AI Framework for Investors' z materiałami szkoleniowymi i quizami dotyczącymi przechodzenia od poziomu konsultanta do trenera AI w procesie podejmowania decyzji inwestycyjnych. · gdzie: Analiza → Kompas → Akademia → Nauka · łączy z: Akademią metody Cowena · forma: nowa karta obok wskazanej ([2026-12-24](odcinki/2026-12-24_d0b2sxvGz88.md))
 - Dodać notatkę i zasady zarządzania płynnością 'Model Fortecy Saylora' do bazy wiedzy konferencyjnej. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-20](odcinki/2026-12-20_N9aNyK85_mA.md))
 - Dodanie modułu edukacyjnego na temat historii pieniądza, wskaźnika Stock-to-Flow oraz hierarchii ryzyka inwestycyjnego według Marka Yusko. · gdzie: Analiza → Kompas → Akademia → Nauka · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-18](odcinki/2026-12-18_zihquczEXAY.md))
 - Dodać notatkę i wnioski z tego wystąpienia do dedykowanej karty podsumowującej konferencję. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Wnioski z ITC 2026 · forma: rozbudowa istniejącej karty ([2026-12-18](odcinki/2026-12-18_z2m14KL9KEk.md))
@@ -13,6 +14,7 @@ Generowane automatycznie.
 - Dodanie podsumowania i kluczowych tez wystąpienia Granta Cardone do bazy wiedzy konferencyjnej ITC. · gdzie: Analiza → Kompas → Akademia → Nauka: Wnioski z ITC 2026 · łączy z: Notatki z wystąpień ITC 2026 (Check, Yusko, McGlone, Pizzino, Wolff, Turner, Hipper, Cowen) · forma: rozbudowa istniejącej karty ([2026-12-13](odcinki/2026-12-13_kv-m8EFYvi8.md))
 
 ## BRIEF
+- Wdrożyć szablon promptowania 'AIMS Framework' (Actor, Input, Mission, Shape) w zakładce notatek i analiz ekspertów. · gdzie: Raporty → Notatki → Notatki · łączy z: BRIEF · forma: rozbudowa istniejącej karty · rozszerza: BRIEF ([2026-12-24](odcinki/2026-12-24_d0b2sxvGz88.md))
 - Wprowadzić notatkę makro-technologiczną w BRIEF podsumowującą implikacje wzrostu agentów AI dla wyceny sieci L2, stablecoinów oraz infrastruktury płatniczej crypto rails. · gdzie: Raporty → Notatki → Notatki: BRIEF · łączy z: BRIEF · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md))
 
 ## Cykle
@@ -28,6 +30,7 @@ Generowane automatycznie.
 - Dodanie modelu 18-letniego cyklu nieruchomościowego (Harrison/Patel) z podziałem na 7 faz makro oraz oznaczeniem aktualnego etapu (Winner's Curse). · gdzie: Analiza → Cykle → Mapa cykli: Mapa cykli · łączy z: Mapa cykli (Katalog cykli z filtrami i zgodnością długich cykli) · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md))
 
 ## Dane do pozyskania
+- Wskaźniki adopcji narzędzi AI i sentymentu detalu w relacji do cykli rynkowych krypto · po co: Lepsze monitorowanie nastrojów spekulacyjnych i luki technologicznej w różnych grupach wiekowych · źródło: Pew Research Center / GitHub / dane publiczne ([2026-12-24](odcinki/2026-12-24_d0b2sxvGz88.md))
 - Rozkład strike'ów opcji BTC na Deribit (Open Interest per strike) · po co: Precyzyjna identyfikacja poziomów cenowych o największym natężeniu hedgingu animatorów rynku przed wygasaniem opcji · źródło: Deribit Public API ([2026-12-23](odcinki/2026-12-23_qOTzi3n0A30.md))
 - Formuła i dane składowe do wyliczania Terminal Price (Transferred Price / 21 oparte o Coin Days Destroyed) · po co: Do precyzyjnego określania, czy dany cykl Bitcoina osiągnął poziom euforycznej manii, czy zakończył się przedwcześnie w reżimie zacieśniania · źródło: Dune Analytics / Node publiczny Bitcoin ([2026-12-22](odcinki/2026-12-22_XxW1KzUENe4.md))
 - Tygodniowy zagregowany wolumen obrotu BTC ze wszystkich głównych giełd spot · po co: Precyzyjne identyfikowanie anomalii wolumenowych sygnalizujących kapitulację · źródło: CoinGecko API / CryptoCompare ([2026-12-21](odcinki/2026-12-21_2PoKzD_fWJQ.md))
@@ -81,6 +84,7 @@ Generowane automatycznie.
 - Wzbogacić analizę podaży stablecoinów o metrykę wolumenu transakcji mikropłatności M2M/AI na L2 (Base, Arbitrum, Solana) obok tradycyjnego wskaźnika SSR i podaży. · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Podaż stablecoinów · łączy z: Podaż stablecoinów · forma: nowa seria na istniejącym wykresie ([2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md))
 
 ## Pomysły ogólne
+- [średni] Moduł symulatora decyzji rynkowych (AI Coach) pozwalający użytkownikowi ćwiczyć scenariusze alokacji kapitału i zarządzania ryzykiem w trudnych warunkach bessy. · dane: ? ([2026-12-24](odcinki/2026-12-24_d0b2sxvGz88.md))
 - [sredni] Wskaźnik Asymetrii Spadek/Wzrost względem Nasdaq-100: wyliczenie współczynnika Downside Beta do Upside Beta Bitcoina w oknie kroczącym (np. 120 dni), sygnalizujący fazy, gdy rynek krypto wykazuje słabość relatywną. · dane: Yahoo Finance (dane dzienne BTC-USD i ^NDX) ([2026-12-23](odcinki/2026-12-23_qOTzi3n0A30.md))
 - [wysoki] Licznik statystyczny 'Zachowanie po kapitulacji' (Post-Crash Retest Tracker): monitorowanie każdego epizodu spadku o >25% w 3 dni pod kątem prawdopodobieństwa pogłębienia dołka w oknie 90 dni na wzór badania Glassnode. · dane: dane historyczne cenowe BTC z CoinGecko/Binance ([2026-12-23](odcinki/2026-12-23_qOTzi3n0A30.md))
 - [sredni] Wdrożenie serii Terminal Price na wykresie on-chain obok Realized Price i Balanced Price z sygnalizacją braku manii cyklu. · dane: Coin Days Destroyed i podaż BTC z darmowych źródeł on-chain (np. blockchain.info / Glassnode community / Dune) ([2026-12-22](odcinki/2026-12-22_XxW1KzUENe4.md))

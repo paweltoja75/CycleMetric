@@ -4,6 +4,9 @@ Lista kanałów: [kanaly.json](kanaly.json).
 
 Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odcinki/`, zbiór wskaźników w [WSKAZNIKI.md](WSKAZNIKI.md), surowe dane w `odcinki/*.json`.
 
+## 2026-12-24 · Sandeep Swadia · [Getting Good At AI Is Disturbingly Easy In 2027](odcinki/2026-12-24_d0b2sxvGz88.md)
+- mieszany: Aby opanować AI w 2027 roku, nie próbuj nadążyć za wszystkim, lecz zastosuj ramy 4C Framework, aby rozwijać własne myślenie i unikać atrofii umiejętności.
+
 ## 2026-12-23 · Świat Krypto · [Tego NA PEWNO Nie Zrobię z Bitcoinem w Święta](odcinki/2026-12-23_qOTzi3n0A30.md)
 - neutralny: Ostatni wystrzał Bitcoina to techniczny short squeeze napędzony uspokojeniem obaw o kryptografię BTC, który zderzył się z twardym oporem na poziomie 49 000 USD przy braku wsparcia ze strony napływów instytucjonalnych (ETF).
 - 💡 Licznik statystyczny 'Zachowanie po kapitulacji' (Post-Crash Retest Tracker): monitorowanie każdego epizodu spadku o >25% w 3 dni pod kątem prawdopodobieństwa pogłębienia dołka w oknie 90 dni na wzór badania Glassnode.
