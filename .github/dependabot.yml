@@ -1,0 +1,31 @@
+# Dependabot: raz w tygodniu GitHub sam szuka nowszych wersji bibliotek kodu i akcji GitHub Actions.
+# Wszystko trafia do JEDNEGO pull requesta (zasada Saz: jeden PR do scalenia naraz); nic nie scala się samo.
+# Nie dotyczy danych rynkowych: te aplikacja i automaty pobierają same, znacznie częściej.
+version: 2
+
+multi-ecosystem-groups:
+  biblioteki:
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: Europe/Warsaw
+    assignees: ["paweltoja75"]
+    commit-message:
+      prefix: "Biblioteki"
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: biblioteki
+    ignore:
+      # Duże skoki (np. Capacitor 6 → 7) wymagają zmian w kodzie i w projekcie Android,
+      # więc robimy je osobno i świadomie, nie z automatu.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    patterns: ["*"]
+    multi-ecosystem-group: biblioteki
