@@ -4,7 +4,7 @@
  */
 import { bulkIssues, cachedCowen, decide, decisions, issueUrl, loadCowen, markSeen, suggKey, suggestionsBySection, unseenCount, type Episode, type Sugg } from '../../core/cowenFeed';
 import { esc } from '../ui';
-import { AUTOMAT_URL, automatInfo, cachedStan, dostawcyText, loadStan } from '../../core/automatStan';
+import { AUTOMAT_URL, automatInfo, cachedStan, cachedWybor, dostawcyText, issueLink, loadStan, loadWybor } from '../../core/automatStan';
 import { COWEN_ID, MAX_CREATORS, MAX_PER_DAY, analyzingNow, isAnalyzing, onRunChange, onRunStatus, retryInfo, runStatus, learnedCap, phoneBudget, creatorMode, creators, geminiKey, unlockAuthor, resolveChannel, videoMeta, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
 import { analyzeNow, analyzePending, interruptedRun, relinkCached, retryOverloaded, AUTO_EDIT_URL, autoChannelIssue, isAuto } from '../../core/cowenFeed';
 import { addLinks, filmIssue, linkOf, parseVideoLinks, patchLink, removeLink, type LinkMeta } from '../../core/videoLinks';
@@ -165,7 +165,14 @@ function automatHtml(): string {
 <p class="sm">${i.text}</p>${dostawcyText(s).map(([n, t]) => `<div class="row sm" style="min-height:28px"><span>${n}</span><b>${t}</b></div>`).join('')}<div class="cw-act"><a class="cw-b" href="${AUTOMAT_URL}" target="_blank" rel="noopener">Przebiegi na GitHubie</a></div></details>`;
 }
 
+/** Sugestie przyjęte przez automat są u autora zaakceptowane, chyba że autor zdecydował inaczej. */
+function applyWybor(w: Record<string, number>): void {
+  const dec = decisions();
+  for (const k of Object.keys(w)) if (!dec[k]) decide(k, 'ok');
+}
+
 function suggestionsHtml(eps: Episode[]): string {
+  const auto = creatorMode() ? cachedWybor() : {};
   const g = suggestionsBySection(eps);
   if (!g.length) return '<p class="sm">Sugestie pojawią się po pierwszej analizie odcinka.</p>';
   const dec = decisions();
@@ -175,7 +182,9 @@ function suggestionsHtml(eps: Episode[]): string {
   const gh = creatorMode();
   const item = (sec: string, s: Sugg) => {
     const k = suggKey(s.ep.id, s.text), d = dec[k];
-    const btns = d === 'ok'
+    const btns = auto[k]   // cofnąć można tylko na GitHubie, więc przycisków decyzji tu nie ma
+      ? `<span class="chip ok">Wybrana przez automat</span> <a class="cw-b" href="${issueLink(auto[k])}" target="_blank" rel="noopener">Zgłoszenie na GitHubie</a>`
+      : d === 'ok'
       ? `<span class="chip ok">Zaakceptowana</span> ${gh ? `<a class="cw-b" href="${esc(issueUrl(sec, s.text, s.ep, s.place))}" target="_blank" rel="noopener">Zgłoszenie na GitHubie</a> ` : ''}<button class="cw-b" data-dec="" data-k="${esc(k)}">Cofnij</button>`
       : d === 'no'
         ? `<button class="cw-b" data-dec="" data-k="${esc(k)}">Przywróć</button>`
@@ -203,7 +212,7 @@ function suggestionsHtml(eps: Episode[]): string {
   }
   const rej = sgF === 'ok' ? [] : g.flatMap(([k, v]) => v.filter((s) => dec[suggKey(s.ep.id, s.text)] === 'no').map((s) => item(k, s)));
   const none = !open && !rej.length ? `<p class="sm">${sgF === 'ok' ? 'Nie ma jeszcze zaakceptowanych sugestii.' : 'Wszystkie sugestie są zaakceptowane.'}</p>` : '';
-  return row + (gh ? automatHtml() : '') + `<p class="sm">${gh ? 'Akceptuj otwiera gotowe zgłoszenie na GitHubie (kliknij tam „Create”). Resztę robi automat: darmowe AI pisze kod, testy go sprawdzają i powstaje nowa wersja aplikacji.' : 'Akceptuj zapisuje sugestię na Twojej liście. Nic nie zmienia się w aplikacji samo.'}</p>` + bulk + open + none +
+  return row + (gh ? automatHtml() : '') + `<p class="sm">${gh ? 'Akceptuj otwiera gotowe zgłoszenie na GitHubie (kliknij tam „Create”). Resztę robi automat: darmowe AI pisze kod, testy go sprawdzają i powstaje nowa wersja aplikacji. Najlepsze nowe sugestie automat wybiera sam, do 3 na dobę. Gdy którejś nie chcesz, zamknij jej zgłoszenie.' : 'Akceptuj zapisuje sugestię na Twojej liście. Nic nie zmienia się w aplikacji samo.'}</p>` + bulk + open + none +
     (rej.length ? `<details><summary>Odrzucone <span class="sm">(${rej.length})</span></summary><ul class="cw-ul">${rej.join('')}</ul></details>` : '');
 }
 
@@ -449,7 +458,7 @@ export function mountCowenButton(): void {
   b.onclick = open;
   const badge = (eps: Episode[]) => setBadge(unseenCount(eps) + unseenCount(arts));
   const tick = () => loadArticles().then((a) => { arts = a.items; }).catch(() => { /* offline */ })
-    .then(() => { if (creatorMode()) loadStan().catch(() => { /* offline */ }); return loadCowen(); })
+    .then(() => { if (creatorMode()) { loadStan().catch(() => { /* offline */ }); loadWybor().then(applyWybor).catch(() => { /* offline */ }); } return loadCowen(); })
     .then((x) => { badge(x.episodes); return analyzePending(); })
     .then((done) => { const n = done ? cachedCowen() : null; if (n) badge(n.episodes); })
     .catch(() => { /* offline */ });

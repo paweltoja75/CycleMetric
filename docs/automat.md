@@ -42,12 +42,20 @@ a automat przy każdym przebiegu pyta, czy darmowy limit wrócił.
 Pomoc i aktualizacje: autor widzi notkę tylko wtedy, gdy jest kłopot (brak darmowego dostępu, zły klucz, długie przeciążenie, zmniejszony
 limit przez tydzień, co najmniej połowa nieudanych prób). Zmniejszenie wykrywamy z liczby, którą dostawca podaje przy odmowie.
 
+## Automat sam wybiera najlepsze sugestie
+
+Co 4 godziny `automat-wybor.yml` (`scripts/automat/wybor.py`) ocenia nowe sugestie z filmów i artykułów. Dwa różne modele oceniają niezależnie.
+Przechodzi tylko sugestia z oceną co najmniej 8/10 od obu, która działa w każdym cyklu, używa danych już obecnych w aplikacji i niczego nie usuwa.
+Do 3 na dobę i tylko, gdy w kolejce czeka mniej niż 10, żeby nie wypierać sugestii Saz. Sugestie sprzed 24.12.2026 zostają do jego decyzji.
+Reszta czeka w aplikacji jak dotąd. Wybrane trafiają do zgłoszenia „[Sugestia wybrana]”; zamknięcie zgłoszenia je odrzuca.
+
 ## Sterowanie
 
 | Co | Jak |
 |---|---|
 | Cofnąć zmianę | w scalonym PR przycisk **Revert**, potem scalić to, co powstanie |
 | Wyłączyć automat | Actions → „Automat wdraża sugestie” → „…” → Disable workflow |
+| Wyłączyć samo akceptowanie | Actions → „Automat wybiera sugestie” → „…” → Disable workflow |
 | Uruchomić teraz | Actions → „Automat wdraża sugestie” → Run workflow (można podać numer zgłoszenia) |
 | Pozwolić na nowe źródło danych | etykieta `nowe-zrodlo` na zgłoszeniu |
 | Ponowić punkt | nowe zgłoszenie z tą sugestią |
@@ -58,7 +66,7 @@ Jednorazowo potrzebne: Settings → Actions → General → **Allow GitHub Actio
 ## Zabezpieczenia
 
 Repo jest publiczne, a treść sugestii pochodzi z cudzych filmów, więc:
-- liczą się tylko zgłoszenia i etykiety właściciela, komentarze są ignorowane,
+- liczą się tylko zgłoszenia i etykiety właściciela oraz wybór z `automat-wybor.yml`, komentarze są ignorowane,
 - kod od modelu uruchamia się w kontenerze bez internetu i sekretów, a zadanie z prawem zapisu nigdy go nie uruchamia,
 - automat zmienia tylko `src/` i dodaje nowe testy (`scripts/automat/zasady.py`): nie rusza automatów, bibliotek, istniejących testów, aktualizacji aplikacji, kluczy ani kopii zapasowej,
 - automat używa tylko darmowych modeli i nigdy nie przechodzi na płatne (Saz, 24.12.2026: „Tylko darmowe ma zezwolenie na działanie samemu, a płatne nie”). Klucze zakładaj na kontach bez podpiętej karty, wtedy nie ma jak nic naliczyć,

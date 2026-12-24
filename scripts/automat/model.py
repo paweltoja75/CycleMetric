@@ -89,7 +89,7 @@ class Zespol:
     def __init__(self, deadline, klucze=None, http=analyze.http, sleep=time.sleep, clock=time.time):
         self.k = os.environ if klucze is None else klucze
         self.deadline, self.http, self.sleep, self.clock = deadline, http, sleep, clock
-        self.used, self.autor = [], None
+        self.used, self.autor, self.recenzent = [], None, None
         self.limity = {}  # dostawca -> {model: dzienny limit podany w odmowie}
         self.wyniki = {}  # dostawca -> powody kolejnych odpowiedzi („ok”, „limit”, …): dla obserwatora limitów
         self.modele = []  # (dostawca, model, limit znaków), w kolejności pisania
@@ -210,12 +210,13 @@ class Zespol:
             r, why = self._call(d, m, prompt)
             if r is not None and isinstance(r.get("ok"), bool):
                 self._uzyty(d, m)
+                self.recenzent = m
                 print(f"  recenzja ({m}):", r)
                 return r
             if why != "chwilowo":
                 self._usun(d, m)
         r = self.ask(prompt)
-        self.autor = autor
+        self.recenzent, self.autor = self.autor, autor
         return r
 
     def sprawdz_dostep(self, dostawcy):

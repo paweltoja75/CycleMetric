@@ -1303,7 +1303,8 @@ Przywróć|Restore
 Zaakceptowana|Accepted
 Zgłoszenie na GitHubie|GitHub issue
 Odrzucone|Rejected
-Akceptuj otwiera gotowe zgłoszenie na GitHubie (kliknij tam „Create”). Resztę robi automat: darmowe AI pisze kod, testy go sprawdzają i powstaje nowa wersja aplikacji.|Accept opens a ready GitHub issue (tap "Create" there). The automation does the rest: free AI writes the code, tests check it and a new app version is built.
+Akceptuj otwiera gotowe zgłoszenie na GitHubie (kliknij tam „Create”). Resztę robi automat: darmowe AI pisze kod, testy go sprawdzają i powstaje nowa wersja aplikacji. Najlepsze nowe sugestie automat wybiera sam, do 3 na dobę. Gdy którejś nie chcesz, zamknij jej zgłoszenie.|Accept opens a ready GitHub issue (tap "Create" there). The automation does the rest: free AI writes the code, tests check it and a new app version is built. The automation picks the best new suggestions itself, up to 3 a day. If you don't want one, close its issue.
+Wybrana przez automat|Picked by the automation
 Wiadomości · twórcy|Messages · creators
 Obserwowani|Following
 Dodaj|Add

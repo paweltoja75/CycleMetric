@@ -1,9 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { automatInfo, automatProblemy, dostawcyText, parseStan, type AutomatStan, type Petla } from '../src/core/automatStan';
+import { suggKey } from '../src/core/cowenFeed';
+import { automatInfo, automatProblemy, dostawcyText, parseStan, parseWybor, type AutomatStan, type Petla } from '../src/core/automatStan';
 
 const now = Date.UTC(2026, 11, 24, 12);
 const iso = (h: number): string => new Date(now - h * 3600_000).toISOString();
 const st = (petla: Petla, odH: number, atH = 1): AutomatStan => ({ at: iso(atH), petla, od: iso(odH), kolejka: 3, dostawcy: { gemini: { stan: 'platne' }, groq: { stan: 'ok' }, obcy: { stan: 'ok' } } });
+
+describe('sugestie wybrane przez automat', () => {
+  it('klucz jest taki sam jak w scripts/automat/wybor.py', () => {
+    expect([suggKey('a1', 'Dodać linię MVRV'), suggKey('a1', 'ż📍 x')]).toEqual(['a1:1e4ly49', 'a1:ta1asl']);
+  });
+  it('bierze tylko przyjęte, z numerem zgłoszenia', () => {
+    expect(parseWybor({ a: { kiedy: 'x', nr: 5 }, b: { kiedy: 'x' }, c: null, d: { nr: '7' } })).toEqual({ a: 5 });
+    expect(parseWybor(null)).toEqual({});
+  });
+});
 
 describe('stan automatu sugestii', () => {
   it('odrzuca uszkodzony plik', () => {
