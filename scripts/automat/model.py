@@ -92,6 +92,7 @@ class Zespol:
         self.used, self.autor, self.recenzent = [], None, None
         self.limity = {}  # dostawca -> {model: dzienny limit podany w odmowie}
         self.wyniki = {}  # dostawca -> powody kolejnych odpowiedzi („ok”, „limit”, …): dla obserwatora limitów
+        self.zle = {}     # model -> ile razy oddał zepsutą odpowiedź
         self.modele = []  # (dostawca, model, limit znaków), w kolejności pisania
         lite = []
         if self.k.get("GEMINI_API_KEY"):
@@ -163,7 +164,8 @@ class Zespol:
                 return None, powod
             except (KeyError, IndexError, TypeError, ValueError) as e:
                 print(f"  {d}:{m}: zła odpowiedź {e!r}", file=sys.stderr)
-                return None, "chwilowo"
+                self.zle[m] = self.zle.get(m, 0) + 1   # po trzeciej szkoda czasu przebiegu na ten model
+                return None, "nie_ma" if self.zle[m] >= 3 and len(self.modele) > 1 else "chwilowo"
             except OSError as e:
                 print(f"  {d}:{m}: brak odpowiedzi {e}", file=sys.stderr)
                 return None, "chwilowo"
@@ -201,10 +203,11 @@ class Zespol:
             wait = min(wait * 2, 600)
         raise BrakModelu("darmowe modele są przeciążone")
 
-    def ocen(self, prompt):
-        """Recenzja: Groq, a gdy zmiana się w nim nie mieści albo ma limit, inny model niż autor, na końcu autor."""
+    def ocen(self, prompt, bez=None):
+        """Recenzja: Groq, a gdy zmiana się w nim nie mieści albo ma limit, inny model niż autor, na końcu autor.
+        `bez`: drugi sędzia, czyli najmocniejsze modele od pisania, bez autora i bez pierwszego recenzenta."""
         autor = self.autor
-        for d, m, znaki in self.recenzenci + [x for x in self.modele if x[1] != autor]:
+        for d, m, znaki in ([] if bez else self.recenzenci) + [x for x in self.modele if x[1] not in (autor, bez)]:
             if len(prompt) > znaki or self.clock() > self.deadline:
                 continue
             r, why = self._call(d, m, prompt)
@@ -215,6 +218,8 @@ class Zespol:
                 return r
             if why != "chwilowo":
                 self._usun(d, m)
+        if bez:
+            raise BrakModelu("nie ma wolnego drugiego sędziego")
         r = self.ask(prompt)
         self.recenzent, self.autor = self.autor, autor
         return r

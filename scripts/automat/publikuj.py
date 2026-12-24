@@ -66,7 +66,7 @@ def komentarz(wyniki, pr):
             znak[w["punkt"]] = {"w": "pr", "pr": pr}
         else:
             linie.append(f"- punkt {w['punkt']}: {NAZWY[w['w']]}. {czysty(w.get('powod'))}")
-            znak[w["punkt"]] = {"w": w["w"]}
+            znak[w["punkt"]] = {"w": w["w"], **({"v": zgloszenia.SILNIK} if w["w"] == "nieudany" else {})}
     return "\n".join(linie) + f"\n\n<!-- automat:{json.dumps(znak)} -->"
 
 

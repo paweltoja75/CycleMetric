@@ -12,12 +12,15 @@ Rusza od razu po zaakceptowaniu sugestii, po każdej wydanej wersji, dopóki co�
 Zużywa cały darmowy limit, czeka na odnowienie i rusza dalej.
 
 1. Bierze zgłoszenia właściciela `[Sugestia …]`, od najstarszego. Pakiet dzieli na punkty, do 3 na jedną wersję.
-2. Model dostaje mapę aplikacji i zasady z `CLAUDE.md`, wybiera pliki i pisze zmianę z testem. Gdy aplikacja już to ma albo nie ma darmowych danych, pomija punkt i pisze dlaczego.
-3. Typy, wszystkie testy i budowanie. Po błędzie model poprawia kod, najwyżej 3 razy. Potem inny model ocenia zmianę jak recenzent.
+2. Model dostaje mapę aplikacji i zasady z `CLAUDE.md`, wybiera pliki i pisze zmianę z testem. Widzi też 40 ostatnich nowości, żeby nie robić drugi raz tego samego z innego filmu. Gdy aplikacja już to ma albo nie ma darmowych danych, pomija punkt i pisze dlaczego.
+3. Typy, wszystkie testy i budowanie. Po błędzie model poprawia kod, najwyżej 3 razy. Potem inny model ocenia zmianę jak recenzent, a odrzucenie musi potwierdzić drugi, mocniejszy model.
+   Formalne pomyłki (dopisek do słownika nie tam, gdzie trzeba, zajęta nazwa testu, inne wcięcia we fragmencie) naprawia skrypt, bez zużywania próby.
+   Na koniec gotowe punkty przechodzą na aktualny main i jeszcze raz przez testy, żeby PR nie wpadł w konflikt.
 4. Powstaje PR. Wszystkie karty otwierają się na prawdziwych danych przed zmianą i po niej. Nowy błąd = PR się zamyka.
 5. PR scala się sam, buduje się APK, a aplikacja pokazuje aktualizację.
 
 W zgłoszeniu zostaje komentarz, co się stało z każdym punktem. Po dwóch nieudanych próbach punkt czeka na programistę.
+Gdy automat dostaje usprawnienie, które usuwa przyczynę porażek, podnieś `SILNIK` w `zgloszenia.py`: nieudane punkty dostaną nowe próby.
 
 ## Przegląd tygodnia (`automat-przeglad.yml`)
 
