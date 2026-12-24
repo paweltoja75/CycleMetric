@@ -1,0 +1,29 @@
+{
+ "at": "2026-12-24T12:28:06Z",
+ "petla": "dziala",
+ "od": "2026-12-24T12:28:06Z",
+ "kolejka": 7,
+ "dostawcy": {
+  "gemini": {
+   "stan": "ok",
+   "od": "2026-12-24T12:28:06Z",
+   "sprawdzono": "2026-12-24T12:28:06Z",
+   "ostatnio_ok": "2026-12-24T12:28:06Z"
+  },
+  "openrouter": {
+   "stan": "przeciazony",
+   "od": "2026-12-24T12:28:06Z",
+   "sprawdzono": "2026-12-24T12:28:06Z"
+  },
+  "nvidia": {
+   "stan": "brak",
+   "od": "2026-12-24T12:28:06Z"
+  },
+  "groq": {
+   "stan": "ok",
+   "od": "2026-12-24T12:28:06Z",
+   "sprawdzono": "2026-12-24T12:28:06Z",
+   "ostatnio_ok": "2026-12-24T12:28:06Z"
+  }
+ }
+}
