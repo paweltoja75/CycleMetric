@@ -74,7 +74,7 @@ function extraNote(): string {
     const tp = extraSeries('terminal-price'), t = last(tp), b = last(balancedPrice(S('realized-price'), tp)), p = getData().price;
     if (!t) return WAIT;
     const d = (x: number): string => (p ? `cena BTC ${sgn((p / x - 1) * 100, 0, '%')} względem tego poziomu` : '');
-    return row('Terminal Price', `górna granica: w poprzednich cyklach szczyty wypadały w jej okolicy<br>${d(t[1])}`, usd(t[1])) + (b ? row('Balanced Price', `dolna granica: cena realizowana minus średnia cena wydanych monet; głębokie dna bywały blisko niej<br>${d(b[1])}`, usd(b[1])) : '');
+    return row('Terminal Price', `górna granica oparta o Transferred Price / 21 (skumulowane CDD): w poprzednich cyklach szczyty wypadały w jej okolicy<br>${d(t[1])}`, usd(t[1])) + (b ? row('Balanced Price', `dolna granica: cena realizowana minus średnia cena wydanych monet; głębokie dna bywały blisko niej<br>${d(b[1])}`, usd(b[1])) : '');
   }
   if (ocMode === 'cdd') {
     const c = cdd30(), l = loss30(), lc = last(c), ll = last(l), pct = (s: Point[]): string => { const r = rankLast(s); return r == null ? '' : `wyżej niż w ${Math.round(r * 100)}% ostatnich lat`; };

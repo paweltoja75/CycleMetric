@@ -489,6 +489,14 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.49.17",
+      "data": "24.12.2026",
+      "tytul": "Dodanie formuły i składowych Terminal Price opartego o CDD",
+      "punkty": [
+        "Dodano obliczenia i testy dla Terminal Price (Transferred Price / 21 z uwzględnieniem Coin Days Destroyed) oraz rozszerzono opis w module on-chain."
+      ]
+    },
+    {
       "wersja": "1.48.17",
       "data": "24.12.2026",
       "tytul": "Asymetria Down/Up Beta BTC vs Nasdaq w Korelacjach; Dodanie licznika Zachowanie po kapitulacji do karty Dziś przypomina; Wdrożenie serii Ter",
@@ -563,18 +571,6 @@
         "Licznik polityki Fed liczy się teraz z 15 składników. Doszły: bezrobocie, płace, bazowa CPI, sprzedaż detaliczna, koszty pracy ECI, cotygodniowe wnioski o zasiłek oraz to, czego spodziewa się rynek obligacji.",
         "Ostatnie dane: najnowszy odczyt każdego rodzaju z oceną jastrzębie/gołębie. Widać cztery najświeższe, resztę rozwija przycisk „Pokaż wszystkie”.",
         "Następne dane: publikacje z tej samej godziny są w jednym wierszu. Te same dane trafiły do Kalendarza makro."
-      ]
-    },
-    {
-      "wersja": "1.41.16",
-      "data": "23.12.2026",
-      "tytul": "Jastrząb czy gołąb: licznik polityki Fed",
-      "punkty": [
-        "Nowa karta na Starcie, pod Agregatem rynku: tarcza 0–100 z jastrzębiem po lewej i gołębiem po prawej pokazuje, czy polityka Fed się zaostrza, czy luzuje.",
-        "Pod tarczą ostatnie dane (PKB, PCE, CPI, praca, decyzje Fed): było, prognoza, jest i jedno zdanie, co to znaczy dla stóp. Niżej następne terminy z odliczaniem.",
-        "Przyciski „Historia” (tydzień, miesiąc, kwartał, rok temu) i „Z czego liczony”. Karta zastąpiła „Najbliższe wydarzenie makro”, a jej skrót jest w Memo dnia.",
-        "Kalendarz makro i kółka na wykresach same pokazują prognozę, gdy jest dostępna. Własną nadal możesz wpisać.",
-        "Naprawa: po publikacji poprawionego PKB aplikacja przez chwilę pokazywała stary odczyt jako nowy. Nowe dane pobierają się też szybciej po publikacji."
       ]
     }
   ]

@@ -2806,3 +2806,4 @@ Asymetria NDX (Down/Up 120s)|Nasdaq asymmetry (Down/Up 120s)
 Zachowanie po kapitulacji (>25% w 3 dni)|Post-crash retest behavior (>25% drop in 3 days)
 Terminal Price|Terminal Price
 Balanced Price|Balanced Price
+górna granica oparta o Transferred Price / 21 (skumulowane CDD): w poprzednich cyklach szczyty wypadały w jej okolicy|upper bound based on Transferred Price / 21 (cumulative CDD): in previous cycles peaks occurred around it
