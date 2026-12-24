@@ -27,23 +27,21 @@
   "a-0b498998ce88"
  ],
  "bledy": {
-  "a-6082e8caab7b": "2026-12-23: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n",
-  "a-91c7bc21fe9b": "2026-12-23: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens reached before generating a valid docum"
+  "a-6082e8caab7b": "2026-12-24: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n",
+  "a-91c7bc21fe9b": "2026-12-24: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n"
  },
  "dzis": [
-  1797989375.9650745,
-  1797989434.293034,
   1798053100.3500726
  ],
  "proby": {
   "a-994927734899": 1797644799.9623845,
   "a-fabba1bb0ea7": 1797744294.254361,
-  "a-6082e8caab7b": 1798053057.7569132,
-  "a-91c7bc21fe9b": 1798053158.9393973
+  "a-6082e8caab7b": 1798076199.1306086,
+  "a-91c7bc21fe9b": 1798076257.4533076
  },
  "rss_bledy": {
-  "Ecoinometrics": "2026-12-23: HTTP Error 403: Forbidden",
-  "CoinDesk": "2026-12-23: HTTP Error 429: Too Many Requests"
+  "Ecoinometrics": "2026-12-24: HTTP Error 403: Forbidden",
+  "CoinDesk": "2026-12-24: HTTP Error 429: Too Many Requests"
  },
  "przeglad_at": 1797989375.9650729,
  "pauza_do": 1797971406.951439
