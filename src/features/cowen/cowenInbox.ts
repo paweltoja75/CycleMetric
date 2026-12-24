@@ -79,7 +79,7 @@ export function linkInfo(e: Episode): string {
 
 export function episodeCard(e: Episode): string {
   const thumb = `<a class="cw-th" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Obejrzyj na YouTube: ${esc(e.title)}"><img src="${esc(e.thumb)}" alt="" loading="lazy"><span class="cw-play">▶</span></a>`;
-  const head = `<div class="cw-h"><b>${esc(e.title)}</b><span class="sm">${e.ch && e.ch !== 'Benjamin Cowen' ? esc(e.ch) + ' · ' : ''}${e.bezDaty ? '' : esc(e.date)}${e.dodano ? `${e.bezDaty ? '' : ' · '}🔗 z linku` : ''}${e.nastawienie ? ' · ' + esc(MOOD[e.nastawienie] ?? e.nastawienie) : ''}</span></div>`;
+  const head = `<div class="cw-h"><b>${esc(e.title)}</b><span class="sm">${e.ch && e.ch !== 'Benjamin Cowen' ? esc(e.ch) + ' · ' : ''}${e.bezDaty ? '' : esc(e.date)}${e.dodano ? `${e.bezDaty ? '' : ' · '}<span>🔗 z linku</span>` : ''}${e.nastawienie ? ' · ' + esc(MOOD[e.nastawienie] ?? e.nastawienie) : ''}</span></div>`;
   if (e.pending) {
     const auto = !e.ch || e.ch === 'Benjamin Cowen' || isAuto(creators().find((c) => c.name === e.ch)?.id ?? '');
     const run = busyIds.has(e.id) || isAnalyzing(e.id);
