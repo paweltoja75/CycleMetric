@@ -366,3 +366,39 @@ export function cashflowBuffer(cushion: number, monthlyCost: number, passive: nu
 export function threeBuckets(total: number, liq = 0.125, get = 0.125): { liquidity: number; stayRich: number; getRich: number } {
   return { liquidity: total * liq, getRich: total * get, stayRich: total * (1 - liq - get) };
 }
+
+export interface DecemberRow {
+  year: number;
+  avg: number;
+  r1: number | null;
+  r2: number | null;
+  r3: number | null;
+  r4: number | null;
+}
+
+/** Macierz stóp zwrotu zakupu w grudniu w horyzontach 1, 2, 3 i 4 lat. */
+export function decemberReturns(closes: Point[]): DecemberRow[] {
+  const byYear = new Map<number, number[]>();
+  for (const [t, p] of closes) {
+    const d = new Date(t);
+    if (d.getUTCMonth() === 11) {
+      const y = d.getUTCFullYear();
+      if (!byYear.has(y)) byYear.set(y, []);
+      byYear.get(y)!.push(p);
+    }
+  }
+  const years = Array.from(byYear.keys()).sort((a, b) => a - b);
+  const decAvgs = new Map<number, number>();
+  for (const y of years) {
+    const arr = byYear.get(y)!;
+    decAvgs.set(y, arr.reduce((s, v) => s + v, 0) / arr.length);
+  }
+  return years.map((y) => {
+    const avg = decAvgs.get(y)!;
+    const r1 = decAvgs.get(y + 1) != null ? (decAvgs.get(y + 1)! / avg - 1) * 100 : null;
+    const r2 = decAvgs.get(y + 2) != null ? (decAvgs.get(y + 2)! / avg - 1) * 100 : null;
+    const r3 = decAvgs.get(y + 3) != null ? (decAvgs.get(y + 3)! / avg - 1) * 100 : null;
+    const r4 = decAvgs.get(y + 4) != null ? (decAvgs.get(y + 4)! / avg - 1) * 100 : null;
+    return { year: y, avg, r1, r2, r3, r4 };
+  });
+}

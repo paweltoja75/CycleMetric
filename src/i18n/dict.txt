@@ -2811,3 +2811,7 @@ Kluczowe strike:|Key strikes:
 Reżim płynności|Liquidity Regime
 Luźna (Excess Liquidity)|Loose (Excess Liquidity)
 Ciasna (Tight Liquidity)|Tight (Tight Liquidity)
+Aktywność on-chain|On-chain activity
+5 sesji|5 sessions
+Net flow 5 sesji|5-session net flow
+Aktywne adresy w sieci|Active addresses in network
