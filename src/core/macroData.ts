@@ -57,6 +57,10 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'PAYEMS', name: 'Zatrudnienie poza rolnictwem', unit: 'tys.', freq: 'M', since: '2018-01-01' },
   { id: 'JTSJOL', name: 'Wolne etaty (JOLTS)', unit: 'tys.', freq: 'M', since: '2018-01-01' },
   { id: 'A191RL1Q225SBEA', name: 'PKB USA (kw/kw, zannualizowany)', unit: '%', freq: 'Q', since: '2018-01-01' },
+  // licznik jastrząb–gołąb (Saz, 23.12.2026: wszystkie dane ważne dla Fed)
+  { id: 'RSAFS', name: 'Sprzedaż detaliczna', unit: 'mln USD', freq: 'M', since: '2018-01-01' },
+  { id: 'CES0500000003', name: 'Płace godzinowe', unit: 'USD', freq: 'M', since: '2018-01-01' },
+  { id: 'ECIALLCIV', name: 'Koszty pracy (ECI)', unit: 'indeks', freq: 'Q', since: '2018-01-01' },
   { id: 'GDPNOW', name: 'Prognoza PKB GDPNow (Atlanta Fed)', unit: '%', freq: 'Q', since: '2024-01-01' },
   { id: 'ICSA', name: 'Wnioski o zasiłek', unit: 'osób', freq: 'W', since: '2000-01-01' },
   { id: 'INDPRO', name: 'Produkcja przemysłowa', unit: 'indeks', freq: 'M', since: '2016-01-01' },
@@ -198,6 +202,7 @@ export async function pool<T>(items: T[], limit: number, fn: (x: T) => Promise<v
 
 const RELEASE_SERIES: Partial<Record<string, EventKind>> = {
   CPIAUCSL: 'cpi', CPILFESL: 'cpi', PPIFIS: 'ppi', PCEPILFE: 'pce', UNRATE: 'nfp', PAYEMS: 'nfp', JTSJOL: 'jolts',
+  RSAFS: 'retail', CES0500000003: 'nfp', ECIALLCIV: 'eci', ICSA: 'claims',
   A191RL1Q225SBEA: 'gdp', DFEDTARU: 'fomc', DFEDTARL: 'fomc',
 };
 /**
@@ -207,7 +212,7 @@ const RELEASE_SERIES: Partial<Record<string, EventKind>> = {
 export function releasePending(id: string, fetchedAt: number, now = Date.now()): boolean {
   const kind = RELEASE_SERIES[id];
   if (!kind || now - fetchedAt < 10 * 60_000) return false;
-  const win = (kind === 'fomc' ? 30 : 3) * 3600_000;
+  const win = (kind === 'fomc' ? 30 : 6) * 3600_000;
   return SCHEDULE.some((e) => { if (e.kind !== kind) return false; const t = nyToUtc(e.date, e.time); return now > t + 5 * 60_000 && fetchedAt < t + win; });
 }
 

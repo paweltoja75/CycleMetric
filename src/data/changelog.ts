@@ -20,6 +20,17 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.42.16',
+    changes: ['new'],
+    date: '23.12.2026',
+    title: 'Jastrząb czy gołąb: wszystkie dane ważne dla Fed',
+    items: [
+      'Licznik polityki Fed liczy się teraz z 15 składników. Doszły: bezrobocie, płace, bazowa CPI, sprzedaż detaliczna, koszty pracy ECI, cotygodniowe wnioski o zasiłek oraz to, czego spodziewa się rynek obligacji.',
+      'Ostatnie dane: najnowszy odczyt każdego rodzaju z oceną jastrzębie/gołębie. Widać cztery najświeższe, resztę rozwija przycisk „Pokaż wszystkie”.',
+      'Następne dane: publikacje z tej samej godziny są w jednym wierszu. Te same dane trafiły do Kalendarza makro.',
+    ],
+  },
+  {
     version: '1.41.16',
     changes: ['new', 'fix'],
     date: '23.12.2026',

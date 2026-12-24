@@ -174,7 +174,7 @@ export function attachChartEvents(engine: ChartEngine, wrap: HTMLElement): { ref
   const refresh = (): void => {
     if (!alive) return;
     const now = Date.now();
-    groups = macroGroups(allEvents(), now);
+    groups = macroGroups(allEvents().filter((e) => e.kind !== 'claims'), now);
     engine.setEvents(buildChartEvents(news, groups, now));
     paint();
   };

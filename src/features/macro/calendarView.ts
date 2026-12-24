@@ -8,9 +8,9 @@ import { countdown, dateStr, esc, live } from '../ui';
 const FILTERS: Array<[string, EventKind[] | null]> = [
   ['Wszystkie', null],
   ['Fed', ['fomc']],
-  ['Inflacja', ['cpi', 'ppi', 'pce']],
-  ['Praca', ['nfp', 'jolts']],
-  ['PKB', ['gdp']],
+  ['Inflacja', ['cpi', 'ccpi', 'ppi', 'pce']],
+  ['Praca', ['nfp', 'unrate', 'wages', 'jolts', 'claims', 'eci']],
+  ['Gospodarka', ['gdp', 'retail']],
 ];
 const REGS = FILTERS.length; // ostatnia pigułka: Harmonogram regulacji krypto (sugestie #263.2, #263.4)
 let filter = 0;
@@ -25,7 +25,7 @@ function row(e: MacroEvent, now: number): string {
   const lab = push == null ? null : pushLabel(push);
   const past = e.t <= now;
   const status = past ? (r.actual ? '<span class="chip ok">Opublikowany</span>' : '<span class="chip wa">Czeka na dane</span>') : '<span class="chip">Oczekiwany</span>';
-  const refTxt = e.ref ? ` · za ${e.ref.replace('-Q', ' Q').replace(/^(\d{4})-(\d{2})$/, '$2.$1')}` : '';
+  const refTxt = e.ref ? ` · za ${e.ref.replace('-Q', ' Q').replace(/^(\d{4})-(\d{2})-(\d{2})$/, 'tydzień do $3.$2').replace(/^(\d{4})-(\d{2})$/, '$2.$1')}` : '';
   return `<div class="ev" data-ev="${e.id}"><div class="row"><b>${esc(e.title)} <span class="sm">USA</span></b>${status}</div>
   <div class="sm">${dateStr(e.t, true)} (Twój czas)${refTxt} · <b>${countdown(e.t, now)}</b></div>
   <div class="evg"><span>Poprzedni<b>${esc(r.prev)}</b></span><span>Prognoza<input class="fc" data-fc="${e.id}" value="${esc(fc)}" placeholder="${auto ? esc(fmtReading(e.kind, auto.value)) : 'wpisz'}" aria-label="Twoja prognoza" style="width:100%;background:transparent;border:0;border-bottom:1px dashed var(--t3);color:var(--t2);font-style:italic;font:inherit;font-weight:600;padding:2px 0"></span><span>Odczyt<b>${r.actual ?? '—'}</b></span></div>
@@ -48,14 +48,14 @@ export function mountCalendar(el: HTMLElement): void {
       const now = Date.now();
       const kinds = FILTERS[filter]?.[1] ?? null;
       const evs = allEvents().filter((e) => !kinds || kinds.includes(e.kind));
-      const next = evs.filter((e) => e.t > now - 3600_000).slice(0, 8);
-      const past = evs.filter((e) => e.t <= now).slice(-6).reverse();
+      const next = evs.filter((e) => e.t > now - 3600_000 && (e.kind !== 'claims' || e.t < now + 8.5 * 86_400_000)).slice(0, 12);
+      const past = evs.filter((e) => e.t <= now && (e.kind !== 'claims' || e.t > now - 8.5 * 86_400_000)).slice(-12).reverse();
       const m = getData().macro;
       const fresh = m && Object.values(m).some((s) => s.ok);
       el.innerHTML = `<div class="pills">${[...FILTERS.map((f) => f[0]), 'Regulacje krypto'].map((f, i) => `<button data-calf="${i}" class="${i === filter ? 'on' : ''}">${f}</button>`).join('')}</div>
       ${filter === REGS ? regsHtml(now) : `<div class="card"><div class="row"><h2>Najbliższe publikacje</h2><span class="chip ${fresh ? 'ok' : 'wa'}">${fresh ? 'odczyty FRED' : 'odczyty z cache'}</span></div>
       ${next.map((e) => row(e, now)).join('') || '<p class="sm">Brak zaplanowanych publikacji w harmonogramie. Dodaj klucz FRED w Centrum danych, żeby dociągnąć kolejne terminy.</p>'}
-      <p class="sm">Godziny w Twojej strefie czasowej. Prognoza to konsensus rynku (dla pierwszego odczytu PKB model GDPNow), możesz wpisać własną. Odczyt to dane z FRED. Terminy: Fed, BLS, BEA (stan 15.12.2026).</p></div>
+      <p class="sm">Godziny w Twojej strefie czasowej. Prognoza to konsensus rynku (dla pierwszego odczytu PKB model GDPNow), możesz wpisać własną. Odczyt to dane z FRED. Terminy: Fed, BLS, BEA, Census (stan 23.12.2026).</p></div>
       <div class="card"><button class="row" data-calp style="width:100%;background:none;border:0;color:inherit;padding:0;min-height:44px"><h2>Ostatnie odczyty</h2><span class="mut">${showPast ? '▴' : '▾'}</span></button>
       ${showPast ? past.map((e) => row(e, now)).join('') : ''}</div>
       <div class="card"><h2>Co to znaczy dla BTC</h2>${Object.values(KIND_META).map((k) => `<details class="rw"><summary><span>${k.title}</span><span class="sm">${k.source}</span></summary><p class="sm">${k.why}</p></details>`).join('')}</div>`}`;

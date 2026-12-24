@@ -5,7 +5,10 @@
  * Gdy użytkownik poda klucz FRED, aplikacja dociąga kolejne terminy z API (release/dates).
  */
 
-export type EventKind = 'fomc' | 'cpi' | 'ppi' | 'nfp' | 'jolts' | 'pce' | 'gdp';
+export type EventKind = 'fomc' | 'pce' | 'cpi' | 'ccpi' | 'nfp' | 'unrate' | 'wages' | 'gdp' | 'retail' | 'ppi' | 'jolts' | 'eci' | 'claims';
+
+/** Dane z tej samej publikacji co główny odczyt albo cotygodniowe: są w liczniku i kalendarzu, ale nie dublują skrótów, powiadomień i kółek na wykresie. */
+export const MINOR_KINDS: EventKind[] = ['ccpi', 'unrate', 'wages', 'claims'];
 
 export interface MacroEventDef {
   kind: EventKind;
@@ -19,7 +22,13 @@ export const KIND_META: Record<EventKind, { title: string; short: string; source
   fomc: { title: 'Decyzja Fed (FOMC)', short: 'FOMC', source: 'federalreserve.gov', why: 'Stopy procentowe i komunikat Fed. Zmienność rośnie przed i po decyzji.' },
   cpi: { title: 'Inflacja CPI', short: 'CPI', source: 'BLS', why: 'Główny odczyt inflacji. Wyżej od oczekiwań zwykle znaczy jastrzębi Fed i silniejszy dolar.' },
   ppi: { title: 'Inflacja producencka PPI', short: 'PPI', source: 'BLS', why: 'Ceny producentów, często wyprzedzają CPI.' },
-  nfp: { title: 'Rynek pracy (NFP, bezrobocie)', short: 'NFP', source: 'BLS', why: 'Zatrudnienie i bezrobocie. Słabszy rynek pracy zwiększa szanse na obniżki stóp.' },
+  nfp: { title: 'Zatrudnienie NFP', short: 'NFP', source: 'BLS', why: 'Ile miejsc pracy przybyło w miesiącu. Słabszy rynek pracy zwiększa szanse na obniżki stóp.' },
+  ccpi: { title: 'Inflacja CPI bazowa', short: 'CPI bazowa', source: 'BLS', why: 'Inflacja bez żywności i energii. Lepiej pokazuje trend, więc Fed patrzy na nią uważniej.' },
+  unrate: { title: 'Stopa bezrobocia', short: 'Bezrobocie', source: 'BLS', why: 'Rosnące bezrobocie skłania Fed do obniżek, spadające pozwala trzymać stopy wysoko.' },
+  wages: { title: 'Płace godzinowe', short: 'Płace', source: 'BLS', why: 'Szybko rosnące płace podtrzymują inflację usług.' },
+  retail: { title: 'Sprzedaż detaliczna', short: 'Sprzedaż', source: 'Census', why: 'Ile wydają konsumenci, czyli około dwie trzecie gospodarki USA. Mocne wydatki to mniej powodów do obniżek.' },
+  eci: { title: 'Koszty pracy ECI', short: 'ECI', source: 'BLS', why: 'Kwartalny koszt płac i świadczeń, ulubiona miara presji płacowej w Fed.' },
+  claims: { title: 'Wnioski o zasiłek', short: 'Zasiłki', source: 'Departament Pracy', why: 'Cotygodniowy, najszybszy sygnał z rynku pracy. Wzrost oznacza więcej zwolnień.' },
   jolts: { title: 'Wolne etaty JOLTS', short: 'JOLTS', source: 'BLS', why: 'Popyt na pracę. Spadek wolnych etatów to schładzanie gospodarki.' },
   pce: { title: 'Inflacja PCE (preferowana przez Fed)', short: 'PCE', source: 'BEA', why: 'Miara inflacji, na którą patrzy Fed.' },
   gdp: { title: 'PKB USA', short: 'PKB', source: 'BEA', why: 'Tempo wzrostu gospodarki.' },
@@ -27,6 +36,50 @@ export const KIND_META: Record<EventKind, { title: string; short: string; source
 
 const R = (kind: EventKind, time: string, rows: Array<[string, string]>, note?: string): MacroEventDef[] =>
   rows.map(([date, ref]) => ({ kind, date, time, ref, note }));
+
+const CPI_DATES: Array<[string, string]> = [
+  ['2026-11-10', '2026-10'],
+  ['2026-12-10', '2026-11'],
+  ['2027-01-13', '2026-12'],
+  ['2027-02-11', '2027-01'],
+  ['2027-03-10', '2027-02'],
+  ['2027-04-13', '2027-03'],
+  ['2027-05-12', '2027-04'],
+  ['2027-06-10', '2027-05'],
+  ['2027-07-14', '2027-06'],
+  ['2027-08-11', '2027-07'],
+  ['2027-09-14', '2027-08'],
+  ['2027-10-14', '2027-09'],
+  ['2027-11-10', '2027-10'],
+  ['2027-12-10', '2027-11'],
+];
+const NFP_DATES: Array<[string, string]> = [
+  ['2026-11-06', '2026-10'],
+  ['2026-12-04', '2026-11'],
+  ['2027-01-08', '2026-12'],
+  ['2027-02-05', '2027-01'],
+  ['2027-03-05', '2027-02'],
+  ['2027-04-02', '2027-03'],
+  ['2027-05-07', '2027-04'],
+  ['2027-06-04', '2027-05'],
+  ['2027-07-02', '2027-06'],
+  ['2027-08-06', '2027-07'],
+  ['2027-09-03', '2027-08'],
+  ['2027-10-08', '2027-09'],
+  ['2027-11-05', '2027-10'],
+  ['2027-12-03', '2027-11'],
+];
+
+/** Wnioski o zasiłek: co czwartek, a gdy czwartek jest świętem albo wigilią, w środę. Dotyczą tygodnia do poprzedniej soboty. */
+const CLAIMS_EARLY = ['2026-11-26', '2026-12-24', '2027-11-11', '2027-11-25'];
+function claimsDates(): Array<[string, string]> {
+  const out: Array<[string, string]> = [];
+  const iso = (t: number): string => new Date(t).toISOString().slice(0, 10);
+  for (let t = Date.UTC(2026, 10, 5); t <= Date.UTC(2027, 11, 30); t += 7 * 86_400_000) {
+    out.push([iso(CLAIMS_EARLY.includes(iso(t)) ? t - 86_400_000 : t), iso(t - 5 * 86_400_000)]);
+  }
+  return out;
+}
 
 export const SCHEDULE: MacroEventDef[] = [
   // FOMC: dzień decyzji (drugi dzień posiedzenia), komunikat 14:00 czasu NY. * = projekcje SEP.
@@ -42,38 +95,36 @@ export const SCHEDULE: MacroEventDef[] = [
     ['2027-10-27', '2027-10'],
     ['2027-11-17', '2027-11'],
   ]),
-  ...R('cpi', '08:30', [
-    ['2026-11-10', '2026-10'],
-    ['2026-12-10', '2026-11'],
-    ['2027-01-13', '2026-12'],
-    ['2027-02-11', '2027-01'],
-    ['2027-03-10', '2027-02'],
-    ['2027-04-13', '2027-03'],
-    ['2027-05-12', '2027-04'],
-    ['2027-06-10', '2027-05'],
-    ['2027-07-14', '2027-06'],
-    ['2027-08-11', '2027-07'],
-    ['2027-09-14', '2027-08'],
-    ['2027-10-14', '2027-09'],
-    ['2027-11-10', '2027-10'],
-    ['2027-12-10', '2027-11'],
+  ...R('cpi', '08:30', CPI_DATES),
+  ...R('ccpi', '08:30', CPI_DATES),
+  ...R('nfp', '08:30', NFP_DATES),
+  ...R('unrate', '08:30', NFP_DATES),
+  ...R('wages', '08:30', NFP_DATES),
+  // sprzedaż detaliczna: census.gov (kalendarz 2027), koszty pracy ECI: bls.gov
+  ...R('retail', '08:30', [
+    ['2026-11-17', '2026-10'],
+    ['2026-12-16', '2026-11'],
+    ['2027-01-15', '2026-12'],
+    ['2027-02-17', '2027-01'],
+    ['2027-03-16', '2027-02'],
+    ['2027-04-16', '2027-03'],
+    ['2027-05-14', '2027-04'],
+    ['2027-06-16', '2027-05'],
+    ['2027-07-16', '2027-06'],
+    ['2027-08-16', '2027-07'],
+    ['2027-09-16', '2027-08'],
+    ['2027-10-15', '2027-09'],
+    ['2027-11-16', '2027-10'],
+    ['2027-12-15', '2027-11'],
   ]),
-  ...R('nfp', '08:30', [
-    ['2026-11-06', '2026-10'],
-    ['2026-12-04', '2026-11'],
-    ['2027-01-08', '2026-12'],
-    ['2027-02-05', '2027-01'],
-    ['2027-03-05', '2027-02'],
-    ['2027-04-02', '2027-03'],
-    ['2027-05-07', '2027-04'],
-    ['2027-06-04', '2027-05'],
-    ['2027-07-02', '2027-06'],
-    ['2027-08-06', '2027-07'],
-    ['2027-09-03', '2027-08'],
-    ['2027-10-08', '2027-09'],
-    ['2027-11-05', '2027-10'],
-    ['2027-12-03', '2027-11'],
+  ...R('eci', '08:30', [
+    ['2026-10-30', '2026-Q3'],
+    ['2027-01-29', '2026-Q4'],
+    ['2027-04-30', '2027-Q1'],
+    ['2027-07-30', '2027-Q2'],
+    ['2027-10-29', '2027-Q3'],
   ]),
+  ...R('claims', '08:30', claimsDates()),
   ...R('ppi', '08:30', [
     ['2026-11-13', '2026-10'],
     ['2026-12-15', '2026-11'],
@@ -142,7 +193,7 @@ export const SCHEDULE: MacroEventDef[] = [
 ];
 
 /** Identyfikatory publikacji w FRED (do dociągania kolejnych terminów z kluczem). */
-export const FRED_RELEASE_IDS: Partial<Record<EventKind, number>> = { cpi: 10, ppi: 46, nfp: 50, gdp: 53, pce: 54, jolts: 192 };
+export const FRED_RELEASE_IDS: Partial<Record<EventKind, number>> = { cpi: 10, ccpi: 10, ppi: 46, nfp: 50, unrate: 50, wages: 50, gdp: 53, pce: 54, jolts: 192, retail: 9, eci: 11 };
 
 /** Czy w danym momencie (UTC) w Nowym Jorku obowiązuje czas letni (2. niedziela marca – 1. niedziela listopada). */
 export function isUsDst(y: number, m: number, d: number): boolean {

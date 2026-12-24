@@ -1,5 +1,5 @@
 /** Logika kalendarza makro: lista wydarzeń z odczytami z FRED. Bez DOM. */
-import { FRED_RELEASE_IDS, KIND_META, SCHEDULE, nyToUtc, type EventKind, type MacroEventDef } from '../../data/macroSchedule';
+import { FRED_RELEASE_IDS, KIND_META, MINOR_KINDS, SCHEDULE, nyToUtc, type EventKind, type MacroEventDef } from '../../data/macroSchedule';
 import type { MacroBundle } from '../../core/macroData';
 import { typicalPub } from '../../math/policyStance';
 import { valueAt, yoy, type Point } from '../../math/stats';
@@ -25,13 +25,15 @@ function refStart(ref: string): number | null {
   if (!ref) return null;
   const q = ref.match(/^(\d{4})-Q(\d)$/);
   if (q) return Date.UTC(+q[1], (+q[2] - 1) * 3, 1);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(ref)) return Date.parse(ref + 'T00:00:00Z');
   const m = ref.match(/^(\d{4})-(\d{2})$/);
   return m ? Date.UTC(+m[1], +m[2] - 1, 1) : null;
 }
 
 function prevRef(t: number, kind: EventKind): number {
+  if (kind === 'claims') return t - 7 * 86_400_000;
   const d = new Date(t);
-  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - (kind === 'gdp' ? 3 : 1), 1);
+  return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - (kind === 'gdp' || kind === 'eci' ? 3 : 1), 1);
 }
 
 const exact = (s: Point[] | undefined, t: number): number | null => {
@@ -40,7 +42,7 @@ const exact = (s: Point[] | undefined, t: number): number | null => {
   return p ? p[1] : null;
 };
 
-const pct = (v: number | null, d = 1) => (v == null ? '—' : v.toFixed(d).replace('.', ',') + '%');
+const pct = (v: number | null, d = 1) => (v == null ? '—' : v.toFixed(d).replace(/^-(0[.,]?0*)$/, '$1').replace('.', ',').replace('-', '−') + '%');
 
 export function extraDates(): MacroEventDef[] {
   try {
@@ -83,10 +85,10 @@ export function allEvents(): MacroEvent[] {
 }
 
 export function upcoming(n: number, now = Date.now(), kinds?: EventKind[]): MacroEvent[] {
-  return allEvents().filter((e) => e.t > now - 3600_000 && (!kinds || kinds.includes(e.kind))).slice(0, n);
+  return allEvents().filter((e) => e.t > now - 3600_000 && (kinds ? kinds.includes(e.kind) : !MINOR_KINDS.includes(e.kind))).slice(0, n);
 }
 
-/** Liczby odczytu w naturalnej jednostce: % r/r (CPI, PPI, PCE bazowa), tys. miejsc (NFP), mln etatów (JOLTS), % (PKB, górna granica stóp). */
+/** Liczby odczytu w naturalnej jednostce: % r/r (CPI, PPI, PCE bazowa), % m/m (sprzedaż), % kw/kw (ECI), tys. (NFP, zasiłki), mln etatów (JOLTS), % (PKB, górna granica stóp). */
 export interface ReadingNum { prev: number | null; actual: number | null }
 
 const PREV_KEY = 'cm_gdp_prev_v1';
@@ -119,9 +121,9 @@ function gdpNum(e: MacroEvent, t: number, m: MacroBundle | undefined, now: numbe
   if (e.t > now) return { prev: first ? quarterAgo : cur ?? quarterAgo, actual: null };
   const old = gdpPrev()[e.id] ?? feedForecast(e.id)?.p ?? null;
   const prev = old ?? (first ? quarterAgo : null);
-  // rewizja: póki FRED pokazuje starą liczbę, czekamy; bez zmian przez dobę = odczyt potwierdził szacunek
+  // rewizja: póki FRED pokazuje starą liczbę, czekamy; bez zmian po 6 godzinach = odczyt potwierdził szacunek
   const age = (s?.fetchedAt ?? 0) - e.t;
-  const fresh = first || age > 86_400_000 || (age > 0 && old != null && cur !== old);
+  const fresh = first || age > 6 * 3600_000 || (age > 0 && old != null && cur !== old);
   return { prev, actual: fresh ? cur : null };
 }
 
@@ -141,8 +143,16 @@ export function readingNum(e: MacroEvent, m: MacroBundle | undefined, now = Date
   if (t == null) return { prev: null, actual: null };
   if (e.kind === 'gdp') return gdpNum(e, t, m, now);
   const p = prevRef(t, e.kind);
+  /** Zmiana w % względem poprzedniego okresu. */
+  const step = (id: string, x: number): number | null => { const a = exact(S(id), x), b = exact(S(id), prevRef(x, e.kind)); return a != null && b ? (a / b - 1) * 100 : null; };
   const val = (x: number): number | null => {
     switch (e.kind) {
+      case 'ccpi': return exact(yoy(S('CPILFESL') ?? []), x);
+      case 'unrate': return exact(S('UNRATE'), x);
+      case 'wages': return exact(yoy(S('CES0500000003') ?? []), x);
+      case 'retail': return step('RSAFS', x);
+      case 'eci': return step('ECIALLCIV', x);
+      case 'claims': { const v = exact(S('ICSA'), x); return v == null ? null : v / 1000; }
       case 'cpi': return exact(yoy(S('CPIAUCSL') ?? []), x);
       case 'ppi': return exact(yoy(S('PPIFIS') ?? []), x);
       case 'pce': return exact(yoy(S('PCEPILFE') ?? []), x);
@@ -150,9 +160,12 @@ export function readingNum(e: MacroEvent, m: MacroBundle | undefined, now = Date
       default: { const v = exact(S('JTSJOL'), x); return v == null ? null : v / 1000; }
     }
   };
+  // termin dalej niż jeden okres naprzód: „poprzednio” to ostatni znany odczyt
+  let last = val(p);
+  for (let x = p, i = 0; last == null && !published && i < 4; i++) last = val((x = prevRef(x, e.kind)));
   // gdy brakuje bazy sprzed roku (CPI za październik 2025 nie wyszło przez zamknięcie rządu), bierzemy „poprzednio” z kalendarza
   const fp = feedForecast(e.id);
-  return { prev: val(p) ?? (fp && fp.u !== 'mm' ? fp.p : null), actual: published ? val(t) : null };
+  return { prev: last ?? (fp && fp.u !== 'mm' ? fp.p : null), actual: published ? val(t) : null };
 }
 
 /** Liczba w zapisie z ekranu, np. „2,9% r/r”, „+64 tys.”, „7,66 mln”. */
@@ -161,14 +174,16 @@ export function fmtReading(kind: EventKind, v: number | null): string {
   switch (kind) {
     case 'nfp': return `${v >= 0 ? '+' : '−'}${Math.abs(Math.round(v))} tys.`;
     case 'jolts': return v.toFixed(2).replace('.', ',') + ' mln';
-    case 'gdp': return pct(v);
+    case 'claims': return `${Math.round(v)} tys.`;
+    case 'retail': return pct(v) + ' m/m';
+    case 'eci': return pct(v) + ' kw/kw';
+    case 'gdp': case 'unrate': return pct(v);
     case 'fomc': return pct(v, 2);
     default: return pct(v) + ' r/r';
   }
 }
 
 export function reading(e: MacroEvent, m: MacroBundle | undefined, now = Date.now()): Reading {
-  const S = (id: string) => m?.[id]?.pts;
   const n = readingNum(e, m, now);
   const out: Reading = { prev: fmtReading(e.kind, n.prev), actual: n.actual == null ? null : fmtReading(e.kind, n.actual) };
   if (e.kind === 'fomc') {
@@ -178,12 +193,7 @@ export function reading(e: MacroEvent, m: MacroBundle | undefined, now = Date.no
   }
   const t = refStart(e.ref);
   if (t == null) return out;
-  const p = prevRef(t, e.kind);
-  if (e.kind === 'cpi') {
-    const c = yoy(S('CPILFESL') ?? []);
-    out.extra = n.actual != null ? `bazowa ${pct(exact(c, t))}` : `bazowa poprz. ${pct(exact(c, p))}`;
-  } else if (e.kind === 'pce') out.extra = 'PCE bazowa';
-  else if (e.kind === 'nfp') out.extra = `bezrobocie ${pct(exact(S('UNRATE'), n.actual != null ? t : p))}`;
+  if (e.kind === 'pce') out.extra = 'PCE bazowa';
   else if (e.kind === 'gdp') out.extra = e.ref.replace('-', ' ');
   return out;
 }
@@ -196,6 +206,9 @@ export function parseForecast(txt: string | undefined): number | null {
   return x ? Number(x[0]) : null;
 }
 
+/** Dane, dla których konsensus jest m/m, a aplikacja pokazuje r/r: indeks do przeliczenia. */
+const MM_INDEX: Partial<Record<EventKind, string>> = { pce: 'PCEPILFE', ppi: 'PPIFIS', ccpi: 'CPILFESL', wages: 'CES0500000003' };
+
 /** Prognoza: Twoja notatka, potem konsensus rynku z kalendarza, a dla pierwszego odczytu PKB model GDPNow (Atlanta Fed). */
 export function forecastOf(e: MacroEvent, m: MacroBundle | undefined): Forecast | null {
   const own = parseForecast(forecasts()[e.id]);
@@ -205,7 +218,7 @@ export function forecastOf(e: MacroEvent, m: MacroBundle | undefined): Forecast 
   if (f?.f != null) {
     if (f.u !== 'mm') return { value: f.f, src: 'rynek' };
     // konsensus m/m przeliczamy na r/r z indeksu, bo aplikacja pokazuje r/r
-    const s = m?.[e.kind === 'pce' ? 'PCEPILFE' : 'PPIFIS']?.pts;
+    const s = m?.[MM_INDEX[e.kind] ?? '']?.pts;
     if (t != null && s) {
       const d = new Date(t);
       const a = exact(s, prevRef(t, e.kind)), y = exact(s, Date.UTC(d.getUTCFullYear() - 1, d.getUTCMonth(), 1));
