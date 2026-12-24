@@ -20,6 +20,15 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.53.19',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Globalna płynność netto (Top 5) z poziomami 25 i 30 bln USD',
+    items: [
+      'W karcie Płynność netto Fed dodano przełącznik Global Net Liquidity (Top 5) z czytelnymi poziomami referencyjnymi na 25 i 30 bilionów USD.',
+    ],
+  },
+  {
     version: '1.52.19',
     changes: ['fix'],
     date: '24.12.2026',

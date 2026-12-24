@@ -12,7 +12,7 @@ import { bnUsd, dateUtc, esc, fredWait, freshChip, fx, sgn, spark } from '../ui'
 const DAY = 86_400_000;
 const OVERLAYS: Array<[string, string]> = [
   ['net', 'Płynność netto'],
-  ['global', 'Świat (Fed+EBC+BoJ)'],
+  ['global', 'Global Net Liquidity'],
   ['risk', 'Ryzyko 0–1'],
   ['stab', 'Stablecoiny'],
   ['m2', 'M2 r/r'],
@@ -61,7 +61,7 @@ function overlaySeries(): LineSeries | null {
   const net = netLiquidity(pts('WALCL'), pts('WTREGEN'), pts('RRPONTSYD'));
   switch (overlay) {
     case 'net': return net.length ? { name: 'Płynność netto', color: '#38bdf8', axis: 'L', pts: net, fmt: (v) => fx(v / 1000, 2) + ' bln' } : null;
-    case 'global': { const g = globalLiquidity(net, pts('ECBASSETSW'), pts('DEXUSEU'), pts('JPNASSETS'), pts('DEXJPUS')); return g.length ? { name: 'Płynność globalna', color: '#22c55e', axis: 'L', pts: g, fmt: (v) => fx(v / 1000, 2) + ' bln' } : null; }
+    case 'global': { const g = globalLiquidity(net, pts('ECBASSETSW'), pts('DEXUSEU'), pts('JPNASSETS'), pts('DEXJPUS')); return g.length ? { name: 'Global Net Liquidity', color: '#22c55e', axis: 'L', pts: g, fmt: (v) => fx(v / 1000, 2) + ' bln' } : null; }
     case 'risk': { const r = liqRiskHistory(); return r.length ? { name: 'Ryzyko płynności', color: '#f87171', axis: 'L', width: 1.8, pts: r, fmt: (v) => fx(v, 2) } : null; }
     case 'stab': { const s = cachedStables()?.pts ?? []; return s.length ? { name: 'Stablecoiny', color: '#22c55e', axis: 'L', width: 1.8, pts: s, fmt: (v) => fx(v, 0) + ' mld' } : null; }
     case 'm2': { const s = yoy(pts('M2SL')); return s.length ? { name: 'M2 r/r', color: '#38bdf8', axis: 'L', pts: s, fmt: (v) => sgn(v, 1, '%') } : null; }
@@ -125,11 +125,34 @@ function qtHtml(): string {
   return `${rows}<p class="sm">Ciągłe linie: BTC jako mnożnik ceny od startu QT (prawa oś, log). Przerywane: zmiana płynności netto (bilans Fed − TGA − RRP) od startu (lewa oś). Pionowe kreski to koniec QT. Po końcu QT w 2019 r. BTC przez kilka miesięcy „trawił” poprzedni cykl, zanim płynność wróciła. Dwa przypadki to mało: to analogia, nie reguła.</p>`;
 }
 
+function refLine(pts: Point[], val: number, name: string, color: string): LineSeries | null {
+  if (!pts.length) return null;
+  const start = pts[0][0];
+  const end = pts[pts.length - 1][0];
+  return {
+    name,
+    color,
+    axis: 'L',
+    width: 1,
+    dash: [4, 4],
+    pts: [[start, val], [end, val]],
+    fmt: (v) => fx(v / 1000, 1) + ' bln'
+  };
+}
+
 function series(): LineSeries[] {
   if (overlay === 'qt') return qtSeries();
   const out: LineSeries[] = [];
+  const net = netLiquidity(pts('WALCL'), pts('WTREGEN'), pts('RRPONTSYD'));
   const o = overlaySeries();
   if (o) out.push(o);
+  if (overlay === 'global') {
+    const g = globalLiquidity(net, pts('ECBASSETSW'), pts('DEXUSEU'), pts('JPNASSETS'), pts('DEXJPUS'));
+    const r25 = refLine(g, 25000, 'Poziom 25 bln USD', '#94a3b8');
+    const r30 = refLine(g, 30000, 'Poziom 30 bln USD', '#64748b');
+    if (r25) out.push(r25);
+    if (r30) out.push(r30);
+  }
   const btc = getData().closes.filter(([t]) => t >= Date.UTC(2015, 0, 1));
   if (btc.length) out.push({ name: 'BTC', color: '#f59e0b', axis: 'R', pts: btc, fmt: (v) => Math.round(v).toLocaleString('pl-PL') + ' USD' });
   return out;
