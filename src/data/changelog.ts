@@ -20,6 +20,18 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.51.17',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Dodanie trendu aktywności on-chain i 5-sesyjnego net flow ETF; Dodanie wskaźnika zmienności i zakresu 30-dniowego do obserwacji dna; Macierz',
+    items: [
+      'W karcie Szczegóły on-chain dodano przełącznik i wykres trendu aktywności on-chain (aktywne adresy).',
+      'W przepływach ETF dodano przełącznik 5-sesyjnego net flow ułatwiający ocenę krótkoterminowej presji funduszy.',
+      'Dodano sekcję z zakresem cenowym i zmiennością 30-dniową w karcie Obserwacja dna (Analiza → Kompas).',
+      'Dodano macierz stóp zwrotu z zakupów w grudniu w horyzontach 1, 2, 3 i 4 lat w module cykli (rozbudowa karty zakupów pod koniec roku).',
+    ],
+  },
+  {
     version: '1.50.17',
     changes: ['new'],
     date: '24.12.2026',

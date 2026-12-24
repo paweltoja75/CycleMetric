@@ -18,13 +18,13 @@ import { CBBI_PARTS, cachedCbbi, cachedCbbiParts, cachedWooCvdd, loadCycleGauges
 import { SUM_WEIGHTS, summaryHistory } from '../../math/riskTools';
 import { crossState, deathCrosses, premium200w } from '../../math/cycleMetrics';
 import { valueAt } from '../../math/stats';
-import { DXY_RESIST, dxyState } from '../../math/signals2112';
+import { DXY_RESIST, dxyState, vol30 } from '../../math/signals2112';
 import { cachedEquity, loadEquity } from '../../core/equityData';
 import { loadFng } from '../sentiment/fngView';
 // jedna skala kolorów ryzyka w całej aplikacji (ta sama co na wykresach ryzyka, w stresie i surowcach)
 import { riskColor } from '../risk/riskChartView';
 import { socialSeries } from '../sentiment/crowdSignals';
-import { dateUtc, esc, fx, live, navAttr, sgn } from '../ui';
+import { dateUtc, esc, fx, live, navAttr, sgn, usd } from '../ui';
 import { academyHtml, bindAcademy } from './academy';
 import { annotate, rankHtml, setFngHistory } from './signalRank';
 
@@ -325,10 +325,25 @@ function rankNow(): string {
   return rankHtml([...b.items, b.confirm, ...t.items, t.confirm]).replace('<details data-rank-d>', `<details data-rank-d${rankOpen ? ' open' : ''}>`);
 }
 
+function range30ToggleHtml(): string {
+  const D = getData();
+  const closes = D.closes;
+  if (closes.length < 30) return '';
+  const last30 = closes.slice(-30);
+  const px = D.price ?? last30[last30.length - 1][1];
+  const min30 = Math.min(...last30.map((p) => p[1]));
+  const max30 = Math.max(...last30.map((p) => p[1]));
+  const rangePct = ((max30 - min30) / px) * 100;
+  const v30 = vol30(closes);
+  return `<details style="border-top:1px solid var(--d);margin-top:8px;padding-top:6px"><summary class="sm" style="cursor:pointer"><b>Zmienność i zakres 30-dniowy</b></summary>
+    <div class="row sm" style="margin-top:4px"><span>Zakres 30d: <b>${usd(min30)} – ${usd(max30)}</b> (${fx(rangePct, 1)}%)</span><span>Zmienność 30d: <b>${v30 == null ? '—' : fx(v30, 1) + '%'}</b></span></div>
+    <p class="sm" style="margin-top:4px">Dynamiczny zakres cenowy i zmienność liczone na bieżących danych rynkowych (Ecoinometrics / Cowen).</p></details>`;
+}
+
 function watchCards(): [string, string] {
   const i = watchInput();
   const ann = (w: ReturnType<typeof bottomWatch>) => ({ ...w, items: annotate(w.items), confirm: annotate([w.confirm])[0] });
-  return [watchCard('Obserwacja dna', ann(bottomWatch(i)), 'Warunki z procedury, którą Cowen opisał w memo z 2026 r. Im więcej spełnionych, tym bliżej strefy akumulacji. Potwierdzenie przychodzi po fakcie: samo odzyskanie 200W SMA w 2022 r. było fałszywym sygnałem.'),
+  return [watchCard('Obserwacja dna', ann(bottomWatch(i)), 'Warunki z procedury, którą Cowen opisał w memo z 2026 r. Im więcej spełnionych, tym bliżej strefy akumulacji. Potwierdzenie przychodzi po fakcie: samo odzyskanie 200W SMA w 2022 r. było fałszywym sygnałem.') + range30ToggleHtml(),
     watchCard('Obserwacja szczytu', ann(topWatch(i)), 'Szczyty kolejnych cykli były niższe w MVRV Z i ryzyku (malejące zwroty), więc nie czekaj, aż wszystko zaświeci się na czerwono. Sprzedawaj w krokach.')];
 }
 
