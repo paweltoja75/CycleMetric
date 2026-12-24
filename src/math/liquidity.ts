@@ -10,6 +10,11 @@ import { valueAt, type Point } from './stats';
  */
 export const tgaBn = (v: number): number => (v > 20_000 ? v / 1000 : v);
 
+export function ticTrend(pts: Point[]): number | null {
+  if (pts.length < 3) return null;
+  return pts.slice(-3).reduce((acc, [, v]) => acc + v, 0);
+}
+
 export function netLiquidity(walcl: Point[], tga: Point[], rrp: Point[]): Point[] {
   const out: Point[] = [];
   for (const [t, w] of walcl) {

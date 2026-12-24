@@ -6,6 +6,7 @@ import { cachedDvol, cachedOptions, loadDvol, loadOptions, type Expiry } from '.
 import { getData } from '../../core/store';
 import { percentileNow, realizedVol, dvolWord } from '../../math/vol';
 import { valueAt, type Point } from '../../math/stats';
+import { strikesAroundPrice } from '../../math/optionsMath';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { DAY, countdown, dateStr, fx, live, sgn } from '../ui';
 
@@ -62,6 +63,28 @@ const row = (e: Expiry, price: number | null): string => {
   ${topStrikes.length ? `<div class="row sm" style="margin-top:2px"><span class="l">Kluczowe strike:</span><span style="text-align:right">${strikesStr}</span></div>` : ''}</div>`;
 };
 
+const nearestExpiryHtml = (e: Expiry, price: number | null): string => {
+  const relevantStrikes = strikesAroundPrice(e.strikes, price, 11);
+  return `<div style="border-top:1px solid var(--d);padding:10px 0">
+  <div class="row"><b>Najbliższe wygaśnięcie: ${new Date(e.exp).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short', year: 'numeric' })}${e.quarterly ? ' <span class="chip wa">kwartalne</span>' : ''}</b><span class="sm">${countdown(e.exp)}</span></div>
+  <div class="row sm" style="margin:4px 0"><span>Suma OI: ${fx(e.callOi + e.putOi, 0)} BTC · Put/Call: ${e.pcr == null ? '—' : fx(e.pcr, 2)}</span><span>Max pain: <b>${e.maxPain ? Math.round(e.maxPain).toLocaleString('pl-PL') + ' USD' : '—'}</b></span></div>
+  <div style="margin-top:8px">
+    <div class="sm" style="margin-bottom:4px">Rozkład OI (Calls / Puts) na strike'ach:</div>
+    ${relevantStrikes.map(s => {
+      const total = s.callOi + s.putOi;
+      const callPct = total > 0 ? Math.round((s.callOi / total) * 100) : 50;
+      return `<div style="display:flex;align-items:center;font-size:11px;margin:2px 0;gap:6px">
+        <span style="width:55px;text-align:right;font-weight:600">${s.strike.toLocaleString('pl-PL')}</span>
+        <div style="flex:1;background:var(--d);height:10px;border-radius:2px;overflow:hidden;display:flex">
+          <div style="width:${callPct}%;background:#34d399" title="Calls: ${fx(s.callOi, 1)}"></div>
+          <div style="width:${100 - callPct}%;background:#f87171" title="Puts: ${fx(s.putOi, 1)}"></div>
+        </div>
+        <span style="width:55px;color:var(--mu);text-align:left">${fx(total, 0)}</span>
+      </div>`;
+    }).join('')}
+  </div></div>`;
+};
+
 export function mountExpiries(el: HTMLElement): void {
   let data = cachedOptions();
   let failed = false;
@@ -75,11 +98,14 @@ export function mountExpiries(el: HTMLElement): void {
     const ex = data.expiries.filter((e) => e.exp > Date.now());
     const total = ex.reduce((s, e) => s + e.notional, 0);
     const big = [...ex].sort((a, b) => b.notional - a.notional)[0];
-    const list = all ? ex : ex.slice(0, 5);
+    const nearest = ex[0];
+    const restEx = ex.slice(1);
+    const list = all ? restEx : restEx.slice(0, 4);
     el.innerHTML = `<div class="card"><div class="row"><h2>Wygasania opcji</h2><span class="chip">Deribit · ${new Date(data.at).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}</span></div>
     <div class="grid"><div class="m"><span class="l">Otwarte łącznie</span><b>${bigUsd(total)}</b></div><div class="m"><span class="l">Największe</span><b>${big ? new Date(big.exp).toLocaleDateString('pl-PL', { day: 'numeric', month: 'short' }) : '—'}</b></div><div class="m"><span class="l">Dat wygaśnięcia</span><b>${ex.length}</b></div></div>
+    ${nearest ? nearestExpiryHtml(nearest, price ?? null) : ''}
     ${list.map((e) => row(e, price ?? null)).join('')}
-    ${ex.length > 5 ? `<button class="chip" data-ex-all style="min-height:38px;margin-top:6px">${all ? 'Pokaż mniej' : `Pokaż wszystkie (${ex.length})`}</button>` : ''}
+    ${restEx.length > 4 ? `<button class="chip" data-ex-all style="min-height:38px;margin-top:6px">${all ? 'Pokaż mniej' : `Pokaż wszystkie (${restEx.length})`}</button>` : ''}
     <details><summary class="sm">Jak czytać</summary><p class="sm">Opcje na Deribit wygasają o 8:00 UTC (9:00 w Polsce zimą). Największe wygasania są kwartalne (ostatni piątek marca, czerwca, września i grudnia). Max pain to cena, przy której wygasające opcje są warte najmniej dla kupujących; przed dużym wygaśnięciem cena bywa „przyciągana” w jego stronę, po nim rynek często rusza swobodniej. Put/call powyżej 1 oznacza więcej zabezpieczeń przed spadkiem niż zakładów na wzrost. Dotyczy tylko Deribit (większość rynku opcji BTC na giełdach krypto), bez opcji na ETF. Kontekst, nie sygnał.</p></details></div>`;
     const b = el.querySelector<HTMLElement>('[data-ex-all]');
     if (b) b.onclick = () => { all = !all; draw(); };

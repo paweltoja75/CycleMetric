@@ -489,6 +489,16 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.52.17",
+      "data": "24.12.2026",
+      "tytul": "Rozkład otwartych pozycji (Open Interest) na strike'ach opcji; Tabela zyskowności prezentu bożonarodzeniowego z BTC (1-4 lata); Monitorowani",
+      "punkty": [
+        "Analiza -> Ryzyko -> Sentyment -> Wygasania opcji: dodano wizualny rozkład otwartych pozycji (Call/Put) na poszczególnych strike'ach dla najbliższego wygaśnięcia.",
+        "Dodano rozwijaną sekcję z tabelą zyskowności zakupu Bitcoina 25 grudnia od 2011 roku w horyzoncie 1 do 4 lat.",
+        "Dodano serię danych US Treasury TIC z FRED do modułu Płynności oraz wykres i podsumowanie zagranicznych zakupów papierów USA."
+      ]
+    },
+    {
       "wersja": "1.51.17",
       "data": "24.12.2026",
       "tytul": "Dodanie trendu aktywności on-chain i 5-sesyjnego net flow ETF; Dodanie wskaźnika zmienności i zakresu 30-dniowego do obserwacji dna; Macierz",
@@ -559,17 +569,6 @@
         "Nowe sugestie z filmów i artykułów oceniają dwa różne darmowe AI. Gdy oba uznają którąś za bardzo przydatną, automat sam ją wdraża, do 3 na dobę.",
         "Wiadomości → Sugestie: takie sugestie mają znaczek „Wybrana przez automat” i link do zgłoszenia. Żeby którejś nie wdrażać, zamknij zgłoszenie.",
         "Pozostałe sugestie czekają na Twoją decyzję jak dotąd."
-      ]
-    },
-    {
-      "wersja": "1.44.17",
-      "data": "24.12.2026",
-      "tytul": "Automat sugestii: od „Akceptuj” do nowej wersji aplikacji",
-      "punkty": [
-        "Zaakceptowane sugestie wdraża teraz automat na GitHubie: darmowe AI pisze kod, testy go sprawdzają i powstaje nowa wersja aplikacji.",
-        "Wiadomości → Sugestie: pasek „Automat sugestii” pokazuje, ile sugestii czeka i czy darmowe AI mają jeszcze limit.",
-        "Pomoc i aktualizacje: notka, gdy darmowe AI mają kłopot, np. zmniejszony limit albo nieudane próby. Bez kłopotów notki nie ma.",
-        "Gdy darmowy dostęp do AI zniknie, na Starcie pojawi się alert. Automat sam nic nie kupi i ruszy, gdy darmowy limit wróci."
       ]
     }
   ]
