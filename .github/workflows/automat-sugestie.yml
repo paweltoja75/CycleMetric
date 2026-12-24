@@ -128,7 +128,7 @@ jobs:
           for k in przed po; do
             (cd $k && npx vite build --logLevel error && npx vite preview --port $port &)
             sleep 25
-            (cd przed && node scripts/smoke/realData.cjs http://localhost:$port/ ../raport-$k) || echo "Przegląd przerwany: $k"
+            (cd przed && timeout 900 node scripts/smoke/realData.cjs http://localhost:$port/ ../raport-$k) || echo "Przegląd przerwany: $k"
             port=$((port + 1))
           done
           python3 przed/scripts/automat/porownaj.py raport-przed/raport.txt raport-po/raport.txt "$KARTY"

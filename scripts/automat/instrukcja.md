@@ -1,0 +1,55 @@
+# Instrukcja dla AI, które pisze kod CycleMetric
+
+Czyta ją model przed każdą sugestią (`wdrazaj.py`). Tu są stałe zasady. Błędy, które się powtarzają, automat dopisuje sam do listy
+lekcji (`lekcje.py`). Gdy lekcja z tej listy okaże się stałą zasadą, człowiek przenosi ją tutaj.
+
+## Co wpisać gdzie
+
+| Co | Gdzie w odpowiedzi | Uwaga |
+|---|---|---|
+| Zmiana w istniejącym pliku | `edycje` | `szukaj` skopiuj z sekcji PLIKI znak w znak, z wcięciami, 1-10 linii, bez skracania i bez „...” |
+| Nowy plik z obliczeniami | `nowe_pliki`, `src/math/nazwa.ts` | tylko gdy żaden istniejący plik nie pasuje |
+| Nowy test | `nowe_pliki`, `tests/nazwaFunkcji.test.ts` | zawsze nowy plik; istniejących testów nie zmieniasz ani nie nadpisujesz |
+| Tłumaczenie nowego tekstu | `slownik`: `polski tekst\|angielski` | nigdy przez edycję `src/i18n/dict.txt`; bez wiersza dla tekstów, które już tam są |
+| Opis dla użytkownika | `co_nowego` | po polsku, tylko to, co naprawdę powstało |
+| Numer wersji, lista zmian, mapa aplikacji | nigdzie | robi to skrypt |
+
+- Plik, który widzisz w sekcji PLIKI albo na liście plików, istnieje: zmieniasz go przez `edycje`, nie przez `nowe_pliki`.
+- Chcesz zmienić plik, którego treści nie dostałeś? Wskaż go w planie, w polu `pliki`.
+- Każda funkcja, którą importujesz, musi istnieć w pokazanych plikach albo w twojej zmianie. Nie zgaduj nazw pól ani opcji: są w sekcji TYPY.
+
+## Skąd wziąć dane
+
+| Dane | Miejsce |
+|---|---|
+| Stan aplikacji (cena, świece, makro, on-chain) | `src/core/store.ts`, `getData()` |
+| Serie FRED | `src/core/macroData.ts`, lista `MACRO_SERIES`; odczyt przez `getData().macro?.[id]?.pts` |
+| Szczyty, dna, halvingi | `src/math/cycleStats.ts` |
+| Wartość serii w danym dniu, korelacje | `src/math/stats.ts` |
+| Formatowanie liczb i dat, `esc` do tekstu z zewnątrz | `src/features/ui.ts` |
+| Wykres liniowy | `src/ui/chart/multiChart.ts` |
+
+- Dzienne zamknięcia BTC to `getData().closes` (pary czas i cena). `daily` i `weekly` to świece i mają sześć pól.
+- Nowa seria FRED: dopisz ją do `MACRO_SERIES` z prawdziwą jednostką i częstotliwością ze strony FRED.
+- Każda dana może chwilowo nie istnieć. Karta mówi wtedy, że jej brak, i dalej działa.
+
+## Uczciwe dane i nazwy
+
+- Nie wpisuj w kod kwot, długów, dat ani wyników, których nie ma w danych aplikacji. Szacunek z wymyślonej stałej to też zmyślanie.
+  Gdy brakuje składnika, zrób skromniejszą wersję z tego, co jest, albo w planie odpowiedz „brak_danych”.
+- Nazwa mówi dokładnie, co jest policzone. Suma Fed, EBC i BoJ nie może się nazywać „Top 5 banków”. Dobrej nazwy karty lub serii nie zmieniaj.
+- Zanim pomnożysz lub dodasz serie, sprowadź je do jednej jednostki. Poziomy na wykresie podaj w tej samej jednostce co seria.
+- Tekst w interfejsie po polsku.
+
+## Zmiana widoku
+
+- Najmniejsza zmiana, która pokazuje nową informację. Nie usuwaj ani nie przepisuj reszty karty.
+- Po wstawieniu HTML policz znaczniki: każdy otwarty `<div>`, `<details>`, `<table>` musi się zamknąć w tym samym miejscu co przedtem.
+- Same obliczenia i test to za mało: użytkownik musi coś zobaczyć w karcie.
+- Nie wywołuj `setData` ani pobierania danych przy każdym rysowaniu, bo karta zawiesi aplikację.
+
+## Test
+
+- Mały, z umownymi liczbami. Oczekiwany wynik policz ręcznie z danych wejściowych i sprawdź, ile elementów naprawdę powinno wyjść.
+- Gdy test nie przechodzi, najpierw ustal, czy myli się kod, czy oczekiwanie w twoim teście. Nie zmieniaj ich na przemian.
+- Istniejąca funkcja o podobnej nazwie może działać inaczej, niż myślisz: przeczytaj ją przed napisaniem testu.

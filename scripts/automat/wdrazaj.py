@@ -13,7 +13,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).parent))
-import stan_ai, zasady, zdrowie, zgloszenia  # noqa: E402
+import lekcje, stan_ai, zasady, zdrowie, zgloszenia  # noqa: E402
 from model import BrakModelu, ROOT, Zespol, analyze  # noqa: E402
 
 MAPA = "docs/cowen/mapa-aplikacji.json"
@@ -40,6 +40,14 @@ Dodatkowe zasady tego automatu:
 - Nie usuwaj wskaźników, kart ani danych, chyba że sugestia ma formę „usunięcie”. Przestarzałe naprawiaj.
 - Pamięć telefonu jest mała: nowe cache trzymaj małe (packPts), a błąd localStorage nie może zepsuć karty.
 - Obliczenia idą do src/math z testem w tests/, widok do istniejącej karty. Styl jak w sąsiednim kodzie.
+
+{instrukcja}
+
+TYPY (prawdziwe nazwy pól, innych nie ma):
+{typy}
+
+LEKCJE Z TWOICH WCZEŚNIEJSZYCH NIEUDANYCH PRÓB. Sprawdź każdą, zanim odpowiesz:
+{lekcje}
 """
 
 PLAN = """{wstep}
@@ -110,6 +118,7 @@ DIFF:
 
 To NIE są powody odrzucenia: polskie teksty wpisane w kod (tłumaczenia dopisuje dict.txt), małe umowne liczby w testach,
 skromniejszy zakres niż w sugestii, jeśli to, co widać, jest prawdziwe i uczciwie nazwane, styl kodu.
+{uczciwosc}
 {wczesniej}Odrzuć tylko z poważnego powodu: zmyślone lub przykładowe dane udające prawdziwe, błąd w obliczeniach lub jednostkach,
 stała cena BTC albo data, przez którą funkcja będzie bezużyteczna w następnym cyklu, zepsuta istniejąca
 funkcja, nic widocznego dla użytkownika, wysyłanie danych użytkownika na zewnątrz, zmiana niezwiązana z sugestią.
@@ -124,7 +133,10 @@ Bywa, że się myli. Sprawdź każdy zarzut w diffie. "ok": false tylko wtedy, g
 
 
 class Odrzucone(Exception):
-    """Model nie dał rady z tą sugestią."""
+    """Model nie dał rady z tą sugestią. `co`: na czym padła ostatnia próba."""
+    def __init__(self, powod, co=""):
+        super().__init__(powod)
+        self.co = co
 
 
 def git(*a):
@@ -142,6 +154,35 @@ def drzewo():
         eks = re.findall(r"^export (?:async )?(?:function|const|class) (\w+)", t, re.M)
         out.append(f"{rel} ({len(t)}) {(opis.group(1)[:140] if opis else '')} [{', '.join(eks)[:220]}]")
     return "\n".join(out)
+
+
+INSTRUKCJA = "scripts/automat/instrukcja.md"
+TYPY = [("src/core/store.ts", "AppData"), ("src/core/dataClient.ts", "Kline"), ("src/core/dataClient.ts", "ExtraData"), ("src/core/macroData.ts", "SeriesMeta"),
+        ("src/core/onchainData.ts", "OnchainBundle"), ("src/math/stats.ts", "Point"), ("src/ui/chart/multiChart.ts", "LineSeries"), ("src/ui/chart/multiChart.ts", "MultiChartOptions")]
+
+
+def instrukcja():
+    return (ROOT / INSTRUKCJA).read_text()
+
+
+def uczciwosc():
+    """Część instrukcji, którą dostaje też recenzent."""
+    return re.search(r"## Uczciwe dane i nazwy\n.*?(?=\n## )", instrukcja(), re.S)[0]
+
+
+def typy():
+    """Wyjęte wprost z kodu, więc zawsze aktualne."""
+    out = []
+    for p, n in TYPY:
+        m = re.search(rf"^export (?:interface {n} \{{.*?^\}}|type {n} = .*?$)", (ROOT / p).read_text(), re.M | re.S)
+        if m:
+            out.append(f"// {p}\n{m[0]}")
+    return "\n".join(out)
+
+
+def z_bledu(problem):
+    """Pliki, o których mówi komunikat: model musi je zobaczyć, żeby poprawić."""
+    return list(dict.fromkeys(re.findall(r"\b(?:src|tests)/[\w./-]+?\.(?:ts|js|css|json)\b", problem)))[:6]
 
 
 def tresc(paths, limit=LIMIT_PLIKOW):
@@ -278,11 +319,11 @@ def sprawdz(box):
     return None if r.returncode == 0 else re.sub(r"\x1b\[[0-9;]*m", "", r.stdout + r.stderr)[-9000:]
 
 
-def wdroz(ai, sugestia, zrobione, box, zgoda, znane):
+def wdroz(ai, sugestia, zrobione, box, zgoda, znane, nauka=None, bledy=None):
     """Jedna sugestia od planu do sprawdzonego kodu. Zwraca opis zmiany albo {"w": powód pominięcia}."""
     if re.search(POZA, sugestia):
         return {"w": "czlowiek", "powod": "Dotyczy samych automatów, a ich kodu automat nie zmienia ze względów bezpieczeństwa."}
-    wstep = WSTEP.format(claude=(ROOT / "CLAUDE.md").read_text(), zakazane=", ".join(sorted(zasady.ZAKAZANE)),
+    wstep = WSTEP.format(instrukcja=instrukcja(), typy=typy(), lekcje=lekcje.tekst(nauka), claude=(ROOT / "CLAUDE.md").read_text(), zakazane=", ".join(sorted(zasady.ZAKAZANE)),
                          zrodla=("Nowe źródło tylko darmowe, bez klucza, z adresem, którego jesteś pewien." if zgoda else
                                  "Wolno łączyć się tylko z adresami: " + ", ".join(sorted(znane)) + "."))
     p = ai.ask(PLAN.format(wstep=wstep, mapa=analyze.app_map_text(30000), drzewo=drzewo(), ostatnie=ostatnie(), zrobione="; ".join(zrobione) or "nic", sugestia=sugestia))
@@ -318,22 +359,25 @@ def wdroz(ai, sugestia, zrobione, box, zgoda, znane):
                 recenzja += 1
                 problem = "Recenzent odrzucił zmianę: " + "; ".join(map(str, r.get("powody") or ["bez podania powodu"]))
         print(f"  próba {proba + 1}:", problem[-1500:])
+        if bledy is not None:
+            bledy.append(lekcje.skrot(problem))
         if proba == POPRAWKI or recenzja == 2:
             break
         zmienione = diff("--name-only").splitlines()
         d = ai.ask(POPRAW.format(wstep=wstep, sugestia=sugestia, diff=zmiana[:120_000], problem=problem[-9000:],
-                                 pliki=tresc([x for x in zmienione if x != "src/i18n/dict.txt"] + pliki)))
-    raise Odrzucone("Recenzja odrzuciła zmianę." if recenzja else "Kod nie przeszedł testów mimo poprawek.")
+                                 pliki=tresc([x for x in zmienione if x != DICT] + z_bledu(problem) + pliki)))
+    raise Odrzucone("Recenzja odrzuciła zmianę." if recenzja else "Kod nie przeszedł testów mimo poprawek.", lekcje.skrot(problem, 400))
 
 
 def recenzja_kodu(ai, sugestia, zmiana):
     """Odrzucenie musi potwierdzić drugi model: mały recenzent często odrzucał dobry kod z wymyślonych powodów."""
-    r = ai.ocen(OCEN.format(sugestia=sugestia, diff=zmiana, wczesniej=""))
-    if r.get("ok") is True:
+    r = ai.ocen(OCEN.format(sugestia=sugestia, diff=zmiana, uczciwosc=uczciwosc(), wczesniej=""))
+    if r.get("ok") is True and not r.get("powody"):
         return r
+    r["ok"] = False   # „ok” z listą poważnych zarzutów to nie zgoda: tak 24.12.2026 przeszły zmyślone długi spółek
     zarzuty = "\n".join(f"- {str(x)[:700]}" for x in (r.get("powody") if isinstance(r.get("powody"), list) else [])[:6]) or "- bez podania powodu"
     try:
-        r2 = ai.ocen(OCEN.format(sugestia=sugestia, diff=zmiana, wczesniej=ARBITER.format(zarzuty=zarzuty)), bez=ai.recenzent)
+        r2 = ai.ocen(OCEN.format(sugestia=sugestia, diff=zmiana, uczciwosc=uczciwosc(), wczesniej=ARBITER.format(zarzuty=zarzuty)), bez=ai.recenzent)
     except BrakModelu:
         return r
     print("  drugi sędzia:", "zarzuty nieprawdziwe" if r2.get("ok") is True else "zarzuty potwierdzone")
@@ -431,21 +475,24 @@ def main():
     repo = os.environ["GITHUB_REPOSITORY"]
     baza = git("rev-parse", "HEAD").strip()
     meta = {"baza": baza, "wyniki": [], "zamknij_pr": None, "zamknij_issue": [], "wersja": None, "kolejka": 0}
+    nauka, bledy = stan_ai.pobierz(repo, lekcje.PLIK), []
     ai = Zespol(time.time() + a.minut * 60)
     try:
         if ai.modele:
-            pracuj(a, repo, baza, out, ai, meta)
+            pracuj(a, repo, baza, out, ai, meta, nauka, bledy)
         else:
             print("Brak klucza do żadnego modelu (np. sekret GEMINI_API_KEY).")
     finally:  # stan limitów zapisujemy zawsze, także po błędzie
         stary = stan_ai.pobierz(repo)
+        if ai.modele:
+            meta["lekcje"] = lekcje.ucz(ai, nauka, bledy, datetime.now(ZoneInfo("Europe/Warsaw")).strftime("%Y-%m-%d"))
         ai.sprawdz_dostep(stan_ai.do_sprawdzenia(stary, ai, time.time()))
         meta["ai"] = stan_ai.nowy(stary, ai, meta["kolejka"], time.time(), [w["w"] for w in meta["wyniki"]])
         meta["modele"] = ai.used
         (out / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))
 
 
-def pracuj(a, repo, baza, out, ai, meta):
+def pracuj(a, repo, baza, out, ai, meta, nauka, bledy):
 
     pr = zgloszenia.otwarty_pr(repo)
     kolejka = zgloszenia.kolejka(repo, a.issue)
@@ -476,10 +523,12 @@ def pracuj(a, repo, baza, out, ai, meta):
                     raise StopIteration
                 prob += 1
                 print(f"#{z['nr']} punkt {n}: {sugestia[:160]!r}")
+                padla = (st.get(n) or {}).get("co")
+                pelna = sugestia + (f"\n\nPOPRZEDNIA PRÓBA TEJ SUGESTII PADŁA, nie powtórz tego: {padla}" if padla else "")
                 try:
-                    r = wdroz(ai, sugestia, [f"{o['tytul']}: {o.get('co_nowego')}" for o in opisy], box, z["zgoda"], znane)
+                    r = wdroz(ai, pelna, [f"{o['tytul']}: {o.get('co_nowego')}" for o in opisy], box, z["zgoda"], znane, nauka, bledy)
                 except Odrzucone as e:
-                    r = {"w": "nieudany", "powod": str(e)}
+                    r = {"w": "nieudany", "powod": str(e), "co": e.co}
                 if r["w"] == "pr":
                     r["nr_opisu"] = len(meta["wyniki"])
                     opisy.append(r)

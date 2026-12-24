@@ -9,7 +9,7 @@ import json, os, re, subprocess, sys, urllib.error
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import stan_ai, zasady, zgloszenia  # noqa: E402
+import lekcje, stan_ai, zasady, zgloszenia  # noqa: E402
 from zgloszenia import GALAZ, gh  # noqa: E402
 
 BAZA = os.environ.get("AUTOMAT_BAZA") or "main"
@@ -66,7 +66,7 @@ def komentarz(wyniki, pr):
             znak[w["punkt"]] = {"w": "pr", "pr": pr}
         else:
             linie.append(f"- punkt {w['punkt']}: {NAZWY[w['w']]}. {czysty(w.get('powod'))}")
-            znak[w["punkt"]] = {"w": w["w"], **({"v": zgloszenia.SILNIK} if w["w"] == "nieudany" else {})}
+            znak[w["punkt"]] = {"w": w["w"], **({"v": zgloszenia.SILNIK, "co": re.sub(r"[{}]|--", " ", czysty(w.get("co")))} if w["w"] == "nieudany" else {})}
     return "\n".join(linie) + f"\n\n<!-- automat:{json.dumps(znak)} -->"
 
 
@@ -85,6 +85,8 @@ def main():
     owner, los = repo.split("/")[0], zgloszenia.los_pr(repo)
     if meta.get("ai"):
         stan_ai.zapisz(repo, meta["ai"])
+    if meta.get("lekcje"):
+        stan_ai.zapisz(repo, lekcje.poprawne(meta["lekcje"]), lekcje.PLIK, "Lekcje automatu")
     if meta["zamknij_pr"]:
         zamknij_pr(repo, meta["zamknij_pr"])
     pr = None

@@ -3,7 +3,7 @@ import datetime as dt, io, json, re, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import cykle, wybor, publikuj, stan_ai, wdrazaj, zasady, zdrowie, zgloszenia  # noqa: E402
+import cykle, lekcje, wybor, publikuj, stan_ai, wdrazaj, zasady, zdrowie, zgloszenia  # noqa: E402
 from model import BrakModelu, ROOT, Zespol, limit_dnia, powod_bledu, rank_gemini, rank_inni, wytnij_json  # noqa: E402
 
 BOT = {"login": zgloszenia.BOT}
@@ -174,6 +174,50 @@ class Kod(unittest.TestCase):
         self.assertEqual(sorted((r / wdrazaj.DICT).read_text().split()), ["A|A", "B|B", "C|C"])
         self.assertEqual(g(r, "status", "--porcelain"), "")
 
+    def test_instrukcja(self):
+        """Instrukcja dla AI nie może wskazywać plików, których już nie ma, a typy muszą się dać wyjąć z kodu."""
+        t = wdrazaj.instrukcja()
+        for p in re.findall(r"`(src/[\w./-]+\.\w+)`", t):
+            self.assertTrue((ROOT / p).exists() or p == "src/math/nazwa.ts", p)
+        self.assertEqual(wdrazaj.typy().count("export "), len(wdrazaj.TYPY))
+        self.assertIn("hlinesL", wdrazaj.typy())
+        w = wdrazaj.WSTEP.format(claude="", zakazane="", zrodla="", instrukcja=t, typy=wdrazaj.typy(), lekcje=lekcje.tekst({}))
+        self.assertIn("Co wpisać gdzie", w)
+        self.assertIn("Top 5", wdrazaj.uczciwosc())
+        self.assertNotIn("## Zmiana widoku", wdrazaj.uczciwosc())
+        self.assertEqual(wdrazaj.z_bledu("src/a/b.ts(3,1): error TS1 | tests/x.test.ts: zły"), ["src/a/b.ts", "tests/x.test.ts"])
+
+    def test_lekcje(self):
+        class Ai:
+            deadline, clock = 9999, staticmethod(lambda: 0)
+
+            def __init__(self, r): self.r = r
+
+            def ask(self, p):
+                self.p = p
+                if self.r is None:
+                    raise BrakModelu("x")
+                return self.r
+        self.assertEqual(lekcje.skrot("dużo tekstu\n ✓ ok\n FAIL  tests/a.test.ts\n AssertionError: expected 5 to be 1\n"), "FAIL  tests/a.test.ts | AssertionError: expected 5 to be 1")
+        s = lekcje.ucz(Ai({"lekcje": [{"nr": 0, "tekst": "Policz <b>elementy</b> https://x.pl przed testem"}, "śmieć", {"nr": 7}]}), {}, ["a", "a"], "2026-12-24")
+        self.assertEqual(s["lekcje"], [{"tekst": "Policz belementy/b przed testem", "ile": 1, "ostatnio": "2026-12-24"}])
+        s = lekcje.ucz(Ai(None), s, ["b"], "2026-12-25")                      # brak modelu: błąd czeka
+        self.assertEqual(s["czeka"], ["b"])
+        ai = Ai({"lekcje": [{"nr": 1}, {"nr": 0, "tekst": "Nowa"}]})
+        s = lekcje.ucz(ai, s, [], "2026-12-26")
+        self.assertEqual(([(x["tekst"], x["ile"]) for x in s["lekcje"]], s["czeka"]), ([("Policz belementy/b przed testem", 2), ("Nowa", 1)], []))
+        self.assertIn("1. b", ai.p)
+        self.assertEqual(ai.deadline, 9999)
+        self.assertIn("zdarzyło się 2 razy", lekcje.tekst(s))
+        self.assertEqual(lekcje.poprawne("zły"), {"lekcje": [], "czeka": []})
+        self.assertEqual(len(lekcje.poprawne({"lekcje": [{"tekst": f"l{i}"} for i in range(99)]})["lekcje"]), lekcje.ILE)
+
+    def test_przyczyna_wraca_do_nastepnej_proby(self):
+        k = publikuj.komentarz([{"punkt": "1", "w": "nieudany", "powod": "x", "co": "error TS1 {a} --> <b>"}], None)
+        s = zgloszenia.stan([{"user": BOT, "body": k}], {}.get)["1"]
+        self.assertEqual((s["w"], s["prob"]), ("nieudany", 1))
+        self.assertIn("error TS1", s["co"])
+
     def test_drugi_sedzia(self):
         class Ai:
             recenzent = "maly"
@@ -185,8 +229,9 @@ class Kod(unittest.TestCase):
                 x = self.o.pop(0)
                 if x is None:
                     raise BrakModelu("x")
-                return {"ok": x, "powody": ["zmyślone"]}
-        for odp, ok, ile in (((True,), True, 1), ((False, True), True, 2), ((False, False), False, 2), ((False, None), False, 2)):
+                return {"ok": bool(x), "powody": [] if x is True else ["zmyślone"]}
+        for odp, ok, ile in (((True,), True, 1), ((False, True), True, 2), ((False, False), False, 2), ((False, None), False, 2),
+                             (("ok z zarzutami", False), False, 2), (("ok z zarzutami", None), False, 2)):
             ai = Ai(*odp)
             self.assertEqual((wdrazaj.recenzja_kodu(ai, "s", "d")["ok"], len(ai.bez)), (ok, ile))
         self.assertEqual(ai.bez, [None, "maly"])

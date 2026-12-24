@@ -15,7 +15,7 @@ ZNACZNIK = re.compile(r"<!-- automat:(\{.*?\}) -->", re.S)
 GALAZ = "automat/sugestie"
 MAX_PROB = 2
 # Podnieś, gdy automat zaczyna radzić sobie z czymś, na czym wcześniej padał: nieudane punkty dostają wtedy nowe próby.
-SILNIK = 2
+SILNIK = 3
 
 
 def gh(method, path, data=None):
