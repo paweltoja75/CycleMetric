@@ -4,8 +4,9 @@
  */
 import { bulkIssues, cachedCowen, decide, decisions, issueUrl, loadCowen, markSeen, suggKey, suggestionsBySection, unseenCount, type Episode, type Sugg } from '../../core/cowenFeed';
 import { esc } from '../ui';
-import { COWEN_ID, MAX_CREATORS, MAX_PER_DAY, analyzingNow, isAnalyzing, onRunChange, onRunStatus, retryInfo, runStatus, learnedCap, phoneBudget, creatorMode, creators, geminiKey, unlockAuthor, resolveChannel, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
-import { analyzeNow, analyzePending, interruptedRun, retryOverloaded, AUTO_EDIT_URL, autoChannelIssue, isAuto } from '../../core/cowenFeed';
+import { COWEN_ID, MAX_CREATORS, MAX_PER_DAY, analyzingNow, isAnalyzing, onRunChange, onRunStatus, retryInfo, runStatus, learnedCap, phoneBudget, creatorMode, creators, geminiKey, unlockAuthor, resolveChannel, videoMeta, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
+import { analyzeNow, analyzePending, interruptedRun, relinkCached, retryOverloaded, AUTO_EDIT_URL, autoChannelIssue, isAuto } from '../../core/cowenFeed';
+import { addLinks, filmIssue, linkOf, parseVideoLinks, patchLink, removeLink, type LinkMeta } from '../../core/videoLinks';
 import { cachedArticles, cachedSources, loadArticles, loadSources, sourceIssue, SRC_EDIT_URL } from '../../core/articleFeed';
 
 const ICON = '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
@@ -60,18 +61,34 @@ function articlesHtml(arts: Episode[]): string {
   return bar + intro + sourcesHtml() + (arts.length ? arts.map(articleCard).join('') : '<p class="sm">Pierwsze notatki pojawią się po najbliższym przebiegu automatu.</p>');
 }
 
+const at = (t: number) => new Date(t).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+
+/** Opis filmu z linku, który czeka na analizę. */
+export function linkInfo(e: Episode): string {
+  const k = e.kolejka, l = linkOf(e.id);
+  if (k?.odrzucony) return 'Automat próbował przez 14 dni, ale Google nie udostępnia tego filmu (np. prywatny albo „Members first”).';
+  if (k) {
+    if (!k.proby) return 'W kolejce automatu. Obejrzy go też przy zamkniętej aplikacji.';
+    const why = k.powod === 'limit' ? 'dzienny limit Gemini był wyczerpany' : k.powod === 'przeciazenie' ? 'serwery Google były przeciążone' : 'Google nie udostępnił filmu';
+    return `W kolejce automatu, ponawia aż do skutku. Próby: ${k.proby}. Ostatnio ${why}.`;
+  }
+  if (e.auto) return 'Wysłane do automatu. Jeśli na GitHubie nie było kliknięcia „Create”, wyślij jeszcze raz.';
+  if (!geminiKey()) return 'Czeka w kolejce. Do analizy potrzebny jest darmowy klucz Gemini.';
+  return l?.next && l.next > Date.now() ? `Czeka w kolejce. Następna próba ok. ${at(l.next)}, gdy aplikacja będzie otwarta.` : 'Czeka w kolejce. Telefon analizuje filmy po kolei, gdy aplikacja jest otwarta.';
+}
+
 export function episodeCard(e: Episode): string {
   const thumb = `<a class="cw-th" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Obejrzyj na YouTube: ${esc(e.title)}"><img src="${esc(e.thumb)}" alt="" loading="lazy"><span class="cw-play">▶</span></a>`;
-  const head = `<div class="cw-h"><b>${esc(e.title)}</b><span class="sm">${e.ch && e.ch !== 'Benjamin Cowen' ? esc(e.ch) + ' · ' : ''}${esc(e.date)}${e.nastawienie ? ' · ' + esc(MOOD[e.nastawienie] ?? e.nastawienie) : ''}</span></div>`;
+  const head = `<div class="cw-h"><b>${esc(e.title)}</b><span class="sm">${e.ch && e.ch !== 'Benjamin Cowen' ? esc(e.ch) + ' · ' : ''}${e.bezDaty ? '' : esc(e.date)}${e.dodano ? `${e.bezDaty ? '' : ' · '}<span>🔗 z linku</span>` : ''}${e.nastawienie ? ' · ' + esc(MOOD[e.nastawienie] ?? e.nastawienie) : ''}</span></div>`;
   if (e.pending) {
     const auto = !e.ch || e.ch === 'Benjamin Cowen' || isAuto(creators().find((c) => c.name === e.ch)?.id ?? '');
     const run = busyIds.has(e.id) || isAnalyzing(e.id);
     const rt = retryInfo(e.id);
     const info = run && runStatus(e.id) ? runStatus(e.id) : run ? 'Analizuję cały film (obraz i dźwięk), to trwa do 5 minut. Możesz zamknąć to okno, ale nie zamykaj aplikacji i nie przełączaj się na inną.'
-      : errs.get(e.id) ?? (rt ? `Serwery Google były przeciążone. Spróbuję sam ponownie ok. ${new Date(rt).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}, gdy aplikacja będzie otwarta. Możesz też kliknąć teraz.` : null) ?? (interruptedRun(e.id) ? 'Poprzednia analiza została przerwana, bo aplikacja była zamknięta albo w tle. Kliknij, aby spróbować jeszcze raz.' : null) ?? (auto ? 'Nowy odcinek. Automat sprawdza co godzinę; możesz też przeanalizować go od razu na telefonie.' : geminiKey() ? 'Nowy odcinek, jeszcze bez analizy.' : 'Nowy odcinek. Do analizy potrzebny jest darmowy klucz Gemini.');
+      : errs.get(e.id) ?? (e.dodano ? linkInfo(e) : null) ?? (rt ? `Serwery Google były przeciążone. Spróbuję sam ponownie ok. ${new Date(rt).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}, gdy aplikacja będzie otwarta. Możesz też kliknąć teraz.` : null) ?? (interruptedRun(e.id) ? 'Poprzednia analiza została przerwana, bo aplikacja była zamknięta albo w tle. Kliknij, aby spróbować jeszcze raz.' : null) ?? (auto ? 'Nowy odcinek. Automat sprawdza co godzinę; możesz też przeanalizować go od razu na telefonie.' : geminiKey() ? 'Nowy odcinek, jeszcze bez analizy.' : 'Nowy odcinek. Do analizy potrzebny jest darmowy klucz Gemini.');
     const btn = run ? '<button class="cw-b" disabled>⏳ Analizuję…</button>'
       : busyIds.size || analyzingNow() ? '<button class="cw-b" disabled title="Analizujemy jeden odcinek naraz">⏸ Czeka na poprzedni</button>' : `<button class="cw-b ok" data-an="${esc(e.id)}" aria-label="Analizuj ten odcinek teraz">⬇ Analizuj teraz</button>`;
-    return `<article class="card cw">${thumb}${head}<p class="sm" data-st="${esc(e.id)}">${esc(info)}</p><div class="cw-act">${btn}</div></article>`;
+    return `<article class="card cw">${thumb}${head}<p class="sm" data-st="${esc(e.id)}">${esc(info)}</p><div class="cw-act">${btn}${run || !e.dodano || e.kolejka || !linkOf(e.id) ? '' : `${e.auto ? `<a class="cw-b" href="${esc(filmIssue([e.id], { [e.id]: linkOf(e.id) as LinkMeta }))}" target="_blank" rel="noopener">Wyślij jeszcze raz</a>` : ''}<button class="cw-b" data-unlink="${esc(e.id)}">Usuń</button>`}</div></article>`;
   }
   if (e.skrot) return `<article class="card cw">${thumb}${head}${e.teza ? `<p><b>Teza:</b> ${esc(e.teza)}</p>` : ''}<p class="sm">✓ Przeanalizowane i wprowadzone. Szczegóły usunięte, żeby zrobić miejsce na nowe analizy.</p></article>`;
   const ind = (e.wskazniki ?? []).map((w) => `<li><b>${esc(w.n)}</b>${w.nowy ? ' 🆕' : ''}${w.o ? ` · teraz: ${esc(w.o)}` : ''}${w.i ? `<br><span class="sm">${esc(w.i)}</span>` : ''}</li>`).join('');
@@ -113,6 +130,21 @@ function filterRow(attr: string, cur: string, opts: Array<[string, string, numbe
 export function filterEpisodes(eps: Episode[], f: EpF): Episode[] {
   return f === 'all' ? eps : eps.filter((e) => (f === 'todo' ? !!e.pending : !e.pending));
 }
+
+/** Wklejony tekst i dane filmów z linku; zostają przy przerysowaniu listy. */
+let linkDraft = '';
+let linkMsg = '';
+const linkMeta: Record<string, LinkMeta | undefined> = {};
+
+/** Okienko na link do filmu: u autora trafia do automatu (zgłoszenie na GitHubie), u innych do kolejki telefonu. */
+function linkBox(): string {
+  const gh = creatorMode(), ids = parseVideoLinks(linkDraft);
+  const btn = gh ? `<a class="cw-b ok" id="lnkGo" href="${ids.length ? esc(filmIssue(ids, linkMeta)) : '#'}" target="_blank" rel="noopener">Do kolejki</a>` : '<button class="cw-b ok" id="lnkGo">Do kolejki</button>';
+  return `<div class="cw-act"><input class="fld" id="lnkUrl" value="${esc(linkDraft)}" placeholder="Wklej link do filmu z YouTube" autocomplete="off" style="flex:1;min-height:44px" aria-label="Link do filmu z YouTube">${btn}</div>
+<p class="sm" id="lnkMsg" aria-live="polite">${esc(linkMsg || linkHint())}</p>`;
+}
+const linkHint = () => (creatorMode() ? 'Otworzy się GitHub: kliknij tam „Create”. Automat ponawia, aż film zostanie przeanalizowany. Możesz wkleić kilka linków naraz.'
+  : 'Film trafi do kolejki i telefon będzie ponawiał, aż go przeanalizuje. Możesz wkleić kilka linków naraz.');
 
 function episodesHtml(eps: Episode[]): string {
   if (!eps.length) return '<p class="sm">Brak odcinków. Sprawdź połączenie z internetem.</p>';
@@ -197,7 +229,7 @@ function render(eps: Episode[], tab: Tab): string {
   const seg = `<div class="seg" id="cwSeg" style="grid-template-columns:repeat(4,1fr)"><button data-cw="odc" class="${tab === 'odc' ? 'on' : ''}">Odcinki</button><button data-cw="art" class="${tab === 'art' ? 'on' : ''}">Artykuły</button><button data-cw="sug" class="${tab === 'sug' ? 'on' : ''}">Sugestie${nSug ? ` (${nSug})` : ''}</button><button data-cw="tw" class="${tab === 'tw' ? 'on' : ''}">Obserwowani</button></div>`;
   const body = tab === 'tw' ? creatorsHtml() : tab === 'art' ? articlesHtml(arts) : tab === 'odc'
     ? `<div class="row" style="margin-bottom:8px"><span class="sm" id="cwUpd">${lastRefresh ? `Sprawdzone ${new Date(lastRefresh).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}` : ''}</span><button class="cw-b" id="cwRefresh" aria-label="Sprawdź nowe odcinki">⟳ Odśwież</button></div>` +
-      episodesHtml(eps)
+      linkBox() + episodesHtml(eps)
     : suggestionsHtml(all);
   const foot = tab === 'art' ? 'Notatki robi darmowe AI (Groq) z tekstu artykułu. Liczby warto sprawdzić w oryginale.' : tab === 'sug' ? 'Sugestie robi AI z filmów i artykułów. Liczby warto sprawdzić w źródle.' : 'Notatki robi AI, które ogląda cały film (obraz i dźwięk). Liczby z wykresów warto sprawdzić w odcinku.';
   return seg + `<div id="cwBody" style="margin-top:10px">${body}</div><p class="sm" style="margin-top:10px">${foot}</p>`;
@@ -304,6 +336,39 @@ function open(): void {
       if (!geminiKey()) keyPopup(ep?.ch || 'Benjamin Cowen', () => { if (geminiKey()) go(); else open(); });
       else go();
     }));
+    const lnk = $('lnkUrl') as HTMLInputElement | null, lnkGo = $('lnkGo');
+    if (lnk && lnkGo) {
+      const say = (t: string) => { linkMsg = t; const m = $('lnkMsg'); if (m) m.textContent = t || linkHint(); };
+      const href = () => { const a = $('lnkGo'), ids = parseVideoLinks(linkDraft); if (a instanceof HTMLAnchorElement) a.href = ids.length ? filmIssue(ids, linkMeta) : '#'; };
+      lnk.oninput = () => {
+        linkDraft = lnk.value; say(''); href();
+        for (const id of parseVideoLinks(linkDraft)) {
+          if (id in linkMeta) continue;
+          linkMeta[id] = undefined;
+          videoMeta(id).then((m) => {
+            if (m) linkMeta[id] = m; else delete linkMeta[id];
+            if (m && linkOf(id)) { patchLink(id, m); if (live() && curTab === 'odc' && !busyIds.size) show(relinkCached().episodes, 'odc'); }
+            if (!parseVideoLinks(linkDraft).includes(id)) return;
+            href(); if (m) say(parseVideoLinks(linkDraft).map((x) => linkMeta[x]?.title).filter(Boolean).join(' · '));
+          }).catch((e: Error) => { delete linkMeta[id]; if (parseVideoLinks(linkDraft).includes(id)) say(e.message); });
+        }
+      };
+      lnkGo.onclick = (ev) => {
+        const gh = creatorMode(), all = parseVideoLinks(linkDraft);
+        const ids = all.filter((id) => !eps.some((e) => e.id === id && !e.pending));
+        if (!ids.length) { ev.preventDefault(); window.__CM_TOAST__?.(all.length ? 'Ten film jest już przeanalizowany' : 'Wklej link do filmu z YouTube'); return; }
+        if (gh) (lnkGo as HTMLAnchorElement).href = filmIssue(ids, linkMeta);
+        addLinks(ids, linkMeta, gh);
+        linkDraft = ''; linkMsg = '';
+        // odsłaniamy dodane filmy, gdy filtr by je ukrył; link zdąży otworzyć GitHuba
+        if (epF === 'done') { epF = 'all'; saveF(EPF, epF); }
+        const next = relinkCached().episodes;
+        const go = () => { show(next, 'odc'); if (!gh && geminiKey()) analyzePending().then((ok) => { if (ok && live() && curTab === 'odc') show(cachedCowen()?.episodes ?? next, 'odc'); }); };
+        if (!gh && !geminiKey()) keyPopup(linkMeta[ids[0]]?.ch ?? 'YouTube', () => { open(); if (geminiKey()) go(); });
+        else setTimeout(go, 50);
+      };
+    }
+    document.querySelectorAll<HTMLElement>('#cwBody [data-unlink]').forEach((b) => (b.onclick = () => { removeLink(b.dataset.unlink!); errs.delete(b.dataset.unlink!); show(relinkCached().episodes, 'odc'); }));
     const reload = () => loadCowen(true).then((x) => show(x.episodes, 'tw')).catch(() => show(eps, 'tw'));
     document.querySelectorAll<HTMLElement>('#cwBody [data-rm]').forEach((b) => (b.onclick = () => { setCreators(creators().filter((c) => c.id !== b.dataset.rm)); reload(); }));
     const add = $('cwAddB');

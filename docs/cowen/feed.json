@@ -1,6 +1,143 @@
 {
-"updated": "2026-12-22T11:25:34Z",
+"updated": "2026-12-24T11:41:57Z",
+"kolejka": [],
 "episodes": [
+{
+"id": "XxW1KzUENe4",
+"title": "Bitcoin: An Expression of Excess Liquidity",
+"date": "2026-12-22",
+"pub": "2026-12-22T21:42:22+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=XxW1KzUENe4",
+"thumb": "https://i.ytimg.com/vi/XxW1KzUENe4/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-22_XxW1KzUENe4.md",
+"teza": "Bitcoin jest wyrazem nadmiarowej płynności, dlatego w reżimie ciasnej płynności (trwającym od 2022 roku) underperformuje złoto oraz akcje i nie jest w stanie wejść w fazę euforycznej hossy.",
+"nastawienie": "mieszany",
+"horyzont": "cykl / wieloletni (2025-2026 i dalej)",
+"streszczenie": "Benjamin Cowen stawia tezę, że Bitcoin w swej fundamentalnej naturze rynkowej jest przede wszystkim wyrazem nadmiarowej płynności (an expression of excess liquidity). Od końca 2021 roku BTC strukturalnie underperformuje tradycyjne aktywa: wyceniany w uncjach złota cofnął się do poziomów z 2017 roku, a w relacji do S&P 500 do poziomów z 2018 roku. Wynika to z faktu, że od 2009 r. do 2022 r. Bitcoin funkcjonował wyłącznie w reżimie luźnej płynności (wskaźnik Liquidity Risk Score poniżej 0,75), podczas gdy od 2022 r. warunki płynnościowe są wyjątkowo ciasne (score powyżej 0,75-0,80), a globalna płynność netto głównych banków centralnych skurczyła się z 30 bln USD do poniżej 25 bln USD. Choć w warunkach ciasnej płynności możliwe są rynki byka (jak odbicie 2023–2025), to ich charakter jest inny: przypominają rajd z 2019 roku, w którym cena nie osiąga wskaźnika Terminal Price, nie dochodzi do euforii ani sezonu na altcoiny, a dominacja BTC rośnie. Trwałe wyprzedzanie innych klas aktywów powróci dopiero wtedy, gdy wskaźnik ryzyka płynności zjedzie w okolice zera, co historycznie wymagało kryzysu na giełdzie i zdecydowanej odpowiedzi banków centralnych.",
+"punkty": [
+"Bitcoin jest w swej istocie rynkowej bezpośrednim odzwierciedleniem nadmiarowej płynności w systemie finansowym.",
+"Od 2022 r. warunki płynnościowe są skrajnie ciasne (Liquidity Risk > 0,75), podczas gdy w latach 2009–2021 BTC rozwijał się wyłącznie w środowisku luźnej płynności.",
+"Wycena BTC względem złota cofnęła się do poziomów z 2017 r., a względem S&P 500 do poziomów z 2018 r., co oznacza wieloletni trend boczny.",
+"Brak luźnej płynności nie uniemożliwia wzrostów ceny, ale radykalnie zmienia ich strukturę: brak euforii, brak wybicia Terminal Price i brak sezonu na altcoiny.",
+"Struktura cyklu 2023–2025 to wierne, powiększone odwzorowanie mini-cyklu z 2019 r. (3 obniżki stóp, szczyt 2 miesiące przed końcem QT).",
+"Globalna płynność netto banków centralnych skurczyła się z 30 bln USD do poniżej 25 bln USD i wciąż konsoliduje.",
+"Trwałe wyprzedzanie aktywów tradycyjnych przez BTC wymaga powrotu Liquidity Risk Score w okolice zera, co zazwyczaj wiąże się z wcześniejszą kapitulacją na giełdach."
+],
+"wskazniki": [
+{
+"n": "Liquidity Risk Score",
+"o": "~0,78–0,80 (strefa Very Tight)",
+"i": "Skrajnie ciasne warunki płynnościowe blokują trwałą hossę Bitcoina i uniemożliwiają wyprzedzanie złota i akcji.",
+"nowy": false
+},
+{
+"n": "Terminal Price",
+"o": "Powyżej ceny rynkowej (nie został przetestowany w cyklu 2025)",
+"i": "Brak dotknięcia Terminal Price w 2025 r. potwierdza analogię do cyklu 2019 r. i brak fazy manii.",
+"nowy": true
+},
+{
+"n": "Global Net Liquidity",
+"o": "24,8 bln USD (spadek z 30 bln USD w 2021 r.)",
+"i": "Drenaż płynności trwa znacznie dłużej niż w latach 2018–2019, tworząc barierę dla wycen krypto.",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli Wskaźnik Liquidity Risk Score spadnie w pobliże 0 (np. wskutek kryzysu giełdowego i interwencji banków centralnych) → Bitcoin wejdzie w wieloletni reżim trwałego wyprzedzania innych klas aktywów (durable outperformance)",
+"Jeśli Warunki płynnościowe pozostaną ciasne (Liquidity Risk Score > 0.75, brak wzrostu Global Net Liquidity) → Bitcoin pozostanie w reżimie straconej dekady względem złota i S&P 500, a rajdy będą miały ograniczony zasięg bez sezonu na altcoiny"
+],
+"scen": [
+{
+"jesli": "Wskaźnik Liquidity Risk Score spadnie w pobliże 0 (np. wskutek kryzysu giełdowego i interwencji banków centralnych)",
+"to": "Bitcoin wejdzie w wieloletni reżim trwałego wyprzedzania innych klas aktywów (durable outperformance)",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "plynnosc_ryzyko",
+"op": "<",
+"prog": 0.2
+}
+]
+},
+{
+"jesli": "Warunki płynnościowe pozostaną ciasne (Liquidity Risk Score > 0.75, brak wzrostu Global Net Liquidity)",
+"to": "Bitcoin pozostanie w reżimie straconej dekady względem złota i S&P 500, a rajdy będą miały ograniczony zasięg bez sezonu na altcoiny",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "plynnosc_ryzyko",
+"op": ">",
+"prog": 0.75
+}
+]
+}
+],
+"sekcje": [
+{
+"sekcja": "Makro",
+"co_wyjasnia": "Wideo Cowena definiuje zachowanie BTC poprzez Liquidity Risk Score oraz zagregowaną płynność netto banków centralnych (Fed, EBC, BoJ, PBoC, BoE).",
+"sugestia": "W karcie 'Płynność netto Fed' dodać przełącznik na zagregowaną serię 'Global Net Liquidity (Top 5 Central Banks w USD)' z poziomem referencyjnym 25 i 30 bln USD.",
+"gdzie": "Analiza → Makro → Płynność: Płynność netto Fed",
+"laczy_z": "Płynność netto Fed",
+"forma": "przełącznik/opcja w karcie",
+"status": "rozszerza",
+"istnieje": "Płynność netto Fed"
+},
+{
+"sekcja": "On-chain",
+"co_wyjasnia": "Cowen wskazuje, że nieosiągnięcie wskaźnika Terminal Price w 2025 r. odróżnia ten cykl od manii 2017 i 2021 r., a upodabnia go do 2019 r.",
+"sugestia": "Dodać linię 'Terminal Price' (Transferred Price / 21) do wykresu MVRV Z-Score i cena jako górną granicę euforyczną cyklu.",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: MVRV Z-Score i cena",
+"laczy_z": "MVRV Z-Score i cena",
+"forma": "nowa seria na istniejącym wykresie",
+"status": "nowe",
+"istnieje": ""
+},
+{
+"sekcja": "Kompas",
+"co_wyjasnia": "Cowen podkreśla, że reżim ciasnej płynności (Liquidity Risk > 0,75) uniemożliwia trwałe wyprzedzanie innych aktywów przez Bitcoina.",
+"sugestia": "W karcie 'Przypływ i łódka' dodać wskaźnik reżimu 'Excess Liquidity Regime' (Luźna vs Ciasna płynność) z warunkiem trwałego outperformance.",
+"gdzie": "Analiza → Kompas → Teraz: Przypływ i łódka",
+"laczy_z": "Przypływ i łódka",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Przypływ i łódka"
+}
+],
+"pomysly": [
+{
+"pomysl": "Wdrożenie serii Terminal Price na wykresie on-chain obok Realized Price i Balanced Price z sygnalizacją braku manii cyklu.",
+"dane_darmowe": "Coin Days Destroyed i podaż BTC z darmowych źródeł on-chain (np. blockchain.info / Glassnode community / Dune)",
+"priorytet": "sredni",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: MVRV Z-Score i cena",
+"laczy_z": "MVRV Z-Score i cena",
+"forma": "nowa seria na istniejącym wykresie",
+"status": "nowe",
+"istnieje": ""
+},
+{
+"pomysl": "Wprowadzenie wskaźnika analogii '2019 vs 2025 Regime': automatyczne zestawienie liczby cięć stóp Fed, relacji szczytu do daty końca QT oraz zachowania dominacji BTC.",
+"dane_darmowe": "FRED (stopy procentowe, bilans Fed), rynkowe dane BTC.D",
+"priorytet": "sredni",
+"gdzie": "Analiza → Cykle → Gdzie jesteśmy: Dziś przypomina…",
+"laczy_z": "Dziś przypomina…",
+"forma": "przełącznik/opcja w karcie",
+"status": "rozszerza",
+"istnieje": "Dziś przypomina…"
+}
+],
+"dane": [
+{
+"dane": "Formuła i dane składowe do wyliczania Terminal Price (Transferred Price / 21 oparte o Coin Days Destroyed)",
+"po_co": "Do precyzyjnego określania, czy dany cykl Bitcoina osiągnął poziom euforycznej manii, czy zakończył się przedwcześnie w reżimie zacieśniania",
+"zrodlo_darmowe": "Dune Analytics / Node publiczny Bitcoin",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: MVRV Z-Score i cena"
+}
+]
+},
 {
 "id": "2PoKzD_fWJQ",
 "title": "Bitcoin: The Capitulation Process",

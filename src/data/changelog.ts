@@ -20,6 +20,18 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.43.17',
+    changes: ['new', 'fix'],
+    date: '24.12.2026',
+    title: 'Wrzuć film do analizy: link z YouTube i kolejka',
+    items: [
+      'Wiadomości → Odcinki: okienko na link do filmu z YouTube. Wklej jeden albo kilka linków, a filmy trafią do kolejki i zostaną przeanalizowane tak jak odcinki obserwowanych kanałów, razem z sugestiami.',
+      'Film z linku zostaje w kolejce, aż analiza się uda. Przeciążenie Google albo wyczerpany limit tylko przesuwa następną próbę, a karta pokazuje, na czym stoi.',
+      'Bardzo długie filmy, które nie mieściły się w limicie Gemini, są oglądane w mniejszej rozdzielczości.',
+      'Poprawka: automat YouTube nie robił nowych notatek od 22.12. Znów działa i nadrobi odcinki z ostatnich 7 dni.',
+    ],
+  },
+  {
     version: '1.42.16',
     changes: ['new'],
     date: '23.12.2026',

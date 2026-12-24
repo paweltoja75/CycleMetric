@@ -2603,3 +2603,32 @@ Jastrząb czy gołąb: wszystkie dane ważne dla Fed|Hawk or dove: all the data 
 Licznik polityki Fed liczy się teraz z 15 składników. Doszły: bezrobocie, płace, bazowa CPI, sprzedaż detaliczna, koszty pracy ECI, cotygodniowe wnioski o zasiłek oraz to, czego spodziewa się rynek obligacji.|The Fed policy gauge now uses 15 components. New: unemployment, wages, core CPI, retail sales, the ECI labor cost index, weekly jobless claims and what the bond market expects.
 Ostatnie dane: najnowszy odczyt każdego rodzaju z oceną jastrzębie/gołębie. Widać cztery najświeższe, resztę rozwija przycisk „Pokaż wszystkie”.|Latest data: the newest reading of each kind, rated hawkish or dovish. The four most recent are visible, the “Show all” button opens the rest.
 Następne dane: publikacje z tej samej godziny są w jednym wierszu. Te same dane trafiły do Kalendarza makro.|Next data: releases at the same hour share one row. The same data is now in the Macro calendar.
+Wrzuć film do analizy: link z YouTube i kolejka|Send a video for analysis: YouTube link and queue
+Wiadomości → Odcinki: okienko na link do filmu z YouTube. Wklej jeden albo kilka linków, a filmy trafią do kolejki i zostaną przeanalizowane tak jak odcinki obserwowanych kanałów, razem z sugestiami.|Messages → Episodes: a box for a YouTube video link. Paste one or several links and the videos join the queue and get analysed like episodes from followed channels, suggestions included.
+Film z linku zostaje w kolejce, aż analiza się uda. Przeciążenie Google albo wyczerpany limit tylko przesuwa następną próbę, a karta pokazuje, na czym stoi.|A linked video stays in the queue until its analysis succeeds. Google overload or a used-up limit only postpones the next attempt, and the card shows where it stands.
+Bardzo długie filmy, które nie mieściły się w limicie Gemini, są oglądane w mniejszej rozdzielczości.|Very long videos that did not fit in the Gemini limit are now watched at a lower resolution.
+Poprawka: automat YouTube nie robił nowych notatek od 22.12. Znów działa i nadrobi odcinki z ostatnich 7 dni.|Fix: the YouTube bot had made no new notes since 22.12. It works again and will catch up on episodes from the last 7 days.
+Wklej link do filmu z YouTube|Paste a YouTube video link
+Link do filmu z YouTube|YouTube video link
+🔗 z linku|🔗 from link
+Film z YouTube|YouTube video
+Wyślij jeszcze raz|Send again
+Ten film jest już przeanalizowany|This video is already analysed
+YouTube nie zna takiego filmu. Sprawdź link.|YouTube does not know this video. Check the link.
+Otworzy się GitHub: kliknij tam „Create”. Automat ponawia, aż film zostanie przeanalizowany. Możesz wkleić kilka linków naraz.|GitHub will open: tap “Create” there. The bot retries until the video is analysed. You can paste several links at once.
+Film trafi do kolejki i telefon będzie ponawiał, aż go przeanalizuje. Możesz wkleić kilka linków naraz.|The video joins the queue and the phone retries until it is analysed. You can paste several links at once.
+Automat próbował przez 14 dni, ale Google nie udostępnia tego filmu (np. prywatny albo „Members first”).|The bot tried for 14 days, but Google does not provide this video (e.g. private or “Members first”).
+W kolejce automatu. Obejrzy go też przy zamkniętej aplikacji.|In the bot's queue. It will watch it even with the app closed.
+W kolejce automatu, ponawia aż do skutku. Próby: #Ostatnio dzienny limit Gemini był wyczerpany.|In the bot's queue, retrying until it succeeds. Attempts: #Last time the daily Gemini limit was used up.
+W kolejce automatu, ponawia aż do skutku. Próby: #Ostatnio serwery Google były przeciążone.|In the bot's queue, retrying until it succeeds. Attempts: #Last time Google's servers were overloaded.
+W kolejce automatu, ponawia aż do skutku. Próby: #Ostatnio Google nie udostępnił filmu.|In the bot's queue, retrying until it succeeds. Attempts: #Last time Google did not provide the video.
+Wysłane do automatu. Jeśli na GitHubie nie było kliknięcia „Create”, wyślij jeszcze raz.|Sent to the bot. If “Create” was not tapped on GitHub, send it again.
+Czeka w kolejce. Do analizy potrzebny jest darmowy klucz Gemini.|Waiting in the queue. The analysis needs a free Gemini key.
+Czeka w kolejce. Następna próba ok. #gdy aplikacja będzie otwarta.|Waiting in the queue. Next attempt at about #while the app is open.
+Czeka w kolejce. Telefon analizuje filmy po kolei, gdy aplikacja jest otwarta.|Waiting in the queue. The phone analyses videos one by one while the app is open.
+Dzienny limit Gemini jest wyczerpany. Film zostaje w kolejce. Następna próba ok. #gdy aplikacja będzie otwarta.|The daily Gemini limit is used up. The video stays in the queue. Next attempt at about #while the app is open.
+Google ogranicza liczbę analiz na minutę. Film zostaje w kolejce. Następna próba ok. #gdy aplikacja będzie otwarta.|Google limits the number of analyses per minute. The video stays in the queue. Next attempt at about #while the app is open.
+Serwery Google są przeciążone. Film zostaje w kolejce. Następna próba ok. #gdy aplikacja będzie otwarta.|Google's servers are overloaded. The video stays in the queue. Next attempt at about #while the app is open.
+Google nie przyjął klucza albo tego filmu (np. prywatny, „Members first” lub transmisja na żywo). Film zostaje w kolejce. Następna próba ok. #gdy aplikacja będzie otwarta.|Google did not accept the key or this video (e.g. private, “Members first” or a live stream). The video stays in the queue. Next attempt at about #while the app is open.
+Analiza się nie udała. Film zostaje w kolejce. Następna próba ok. #gdy aplikacja będzie otwarta.|The analysis failed. The video stays in the queue. Next attempt at about #while the app is open.
+Do kolejki|Add to queue

@@ -1,26 +1,52 @@
-# TYLKO na gałęzi badawczej (nie scalać): jednorazowe obejrzenie filmów Krafera, wynik w logu.
 name: Cowen Watcher (notatki z odcinków YouTube)
+
+# Nowe odcinki kanałów z docs/cowen/kanaly.json oraz pojedyncze filmy wrzucone linkiem z aplikacji.
+# Kolejką filmów są otwarte zgłoszenia „[film+] ID …” właściciela repo (scripts/cowen/filmy.py).
 on:
+  schedule:
+    - cron: "7 * * * *"   # co godzinę; Gemini startuje tylko gdy jest co analizować
+  issues:
+    types: [opened, reopened]
   workflow_dispatch:
     inputs:
       video:
-        description: "ID filmów rozdzielone spacją"
+        description: "Opcjonalnie: ID jednego filmu (np. oGzMA9J2Qr0)"
         required: false
+
 permissions:
-  contents: read
-concurrency: krafer-badanie
+  contents: write
+  issues: write
+
 jobs:
   watch:
+    if: github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, '[film+]'))
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
+    # Na poziomie zadania, żeby pominięte przebiegi (inne zgłoszenia) nie wypychały czekającego.
+    concurrency: cowen-watcher
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      GITHUB_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}   # przebieg czekający w kolejce bierze najnowszy stan, nie ten z chwili zgłoszenia
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Obejrzyj filmy
+      - name: Obejrzyj nowe odcinki i filmy z kolejki
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          FILMY: ${{ github.event.inputs.video }}
-        run: python research/krafer/ogladaj.py
+          VIDEO: ${{ github.event.inputs.video }}
+        run: |
+          if [ -n "$VIDEO" ]; then
+            python scripts/cowen/analyze.py --video "$VIDEO"
+          else
+            python scripts/cowen/analyze.py
+          fi
+      - name: Zapisz notatki w repo
+        run: scripts/cowen/zapisz.sh
+      - name: Ponawiaj filmy z kolejki, gdy Google jest przeciążony
+        run: python scripts/cowen/analyze.py --ponawiaj 45
+      - name: Zapisz notatki w repo
+        run: scripts/cowen/zapisz.sh
