@@ -20,6 +20,17 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.48.18',
+    changes: ['new', 'fix'],
+    date: '24.12.2026',
+    title: 'Podobne sugestie w jednym wdrożeniu',
+    items: [
+      'Automat sprawdza nowe sugestie co godzinę i zaraz po analizie filmu, a nie co 4 godziny. Dalej przyjmuje najwyżej 3 dziennie.',
+      'Kilka sugestii o tym samym automat łączy w jedno wdrożenie.',
+      'Poprawka: licznik „w kolejce” odświeża się co godzinę i nie pokazuje już zrobionych sugestii.',
+    ],
+  },
+  {
     version: '1.47.17',
     changes: ['new'],
     date: '24.12.2026',

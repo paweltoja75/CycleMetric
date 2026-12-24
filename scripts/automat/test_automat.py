@@ -157,6 +157,22 @@ class Wybor(unittest.TestCase):
         self.assertEqual({s["klucz"] for s in w if s["ok"]}, {"1"})          # 2: za niska, 3: flaga, 5: brak flag to nie zgoda
         self.assertNotIn("4", {s["klucz"] for s in w})                        # brak drugiej oceny: wróci następnym razem
 
+    def test_tekst_jak_w_aplikacji(self):
+        e = {"id": "a", "dane": [{"dane": "Cena BTC", "po_co": "tabela", "zrodlo_darmowe": "FRED"}], "pomysly": [{"pomysl": "Macierz", "priorytet": "sredni", "dane_darmowe": "BTC"}]}
+        self.assertEqual([s["tekst"] for s in wybor.sugestie([e])], ["Cena BTC · po co: tabela · źródło: FRED", "[sredni] Macierz · dane: BTC"])
+
+    def test_powtorki_razem(self):
+        l = [{"klucz": str(i), "tekst": f"t{i}", "sekcja": "Cykle", "gdzie": "", "laczy_z": "", "forma": "", "zrodlo": "", "url": "", "data": ""} for i in range(1, 5)]
+        o = lambda nr, x, r=0: {"nr": nr, "ocena": x, "razem": r, "powod": "", **dict.fromkeys(wybor.FLAGI, False)}
+        a = {"oceny": [o(1, 8), o(2, 8, 1), o(3, 9, 2), o(4, 8, 1)]}
+        b = {"oceny": [o(1, 8), o(2, 8, 1), o(3, 9, 1), o(4, 8, 4)]}          # 4 łączy tylko jeden model; „razem” z samą sobą nic nie znaczy
+        w = [s for s in wybor.werdykt(l, a, b) if s["ok"]]
+        self.assertEqual([(s["klucz"], sorted(r["klucz"] for r in s["razem"])) for s in w], [("3", ["1", "2"]), ("4", [])])
+        p = zgloszenia.punkty("[Sugestia wybrana] x", wybor.tresc({"modele": ["a", "b"], "przyjete": w}))
+        self.assertEqual(list(p), ["1", "2"])
+        self.assertIn("t1", p["1"])
+        self.assertEqual(wybor.dzis_przyjete({"a": {"nr": 5, "kiedy": "d"}, "b": {"nr": 5, "kiedy": "d", "razem": True}, "c": {"kiedy": "d"}}, "d"), 1)
+
     def test_nowe(self):
         t = dt.datetime(2026, 12, 30, tzinfo=dt.timezone.utc).timestamp()
         s = lambda k, d, tx: {"klucz": k, "data": d, "tekst": tx}

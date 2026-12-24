@@ -322,7 +322,7 @@ def pracuj(a, repo, baza, out, ai, meta):
 
     pr = zgloszenia.otwarty_pr(repo)
     kolejka = zgloszenia.kolejka(repo, a.issue)
-    meta["kolejka"] = sum(not zgloszenia.zalatwiony(z["stan"].get(n), z["zgoda"]) for z in kolejka for n in z["punkty"])
+    meta["kolejka"] = zgloszenia.ile_czeka(kolejka)
     los = None
     if pr:  # przebiegi idą po kolei, więc otwarty PR to resztka po przerwanym: robimy go od nowa
         meta["zamknij_pr"] = pr["number"]
