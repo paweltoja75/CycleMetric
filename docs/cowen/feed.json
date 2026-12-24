@@ -1,7 +1,164 @@
 {
-"updated": "2026-12-24T11:41:57Z",
+"updated": "2026-12-24T13:33:47Z",
 "kolejka": [],
 "episodes": [
+{
+"id": "qOTzi3n0A30",
+"title": "Tego NA PEWNO Nie Zrobię z Bitcoinem w Święta",
+"date": "2026-12-23",
+"pub": "2026-12-23",
+"ch": "Świat Krypto",
+"chId": "",
+"url": "https://www.youtube.com/watch?v=qOTzi3n0A30",
+"dodano": "2026-12-24T13:05:21Z",
+"bezDaty": false,
+"thumb": "https://i.ytimg.com/vi/qOTzi3n0A30/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-23_qOTzi3n0A30.md",
+"teza": "Ostatni wystrzał Bitcoina to techniczny short squeeze napędzony uspokojeniem obaw o kryptografię BTC, który zderzył się z twardym oporem na poziomie 49 000 USD przy braku wsparcia ze strony napływów instytucjonalnych (ETF).",
+"nastawienie": "neutralny",
+"horyzont": "tygodnie",
+"streszczenie": "W najnowszym materiale Grimkrit analizuje gwałtowne odbicie Bitcoina o 4000 USD we wtorek 22 grudnia, wskazując, że był to przede wszystkim agresywny short squeeze, a nie trwały napływ świeżego kapitału. Autor wyjaśnia tło fundamentalne – wyciek notatek Claude'a/Anthropic dotyczących testów nowych zabezpieczeń kryptograficznych Bitcoina przed zagrożeniami AI i komputerów kwantowych uspokoił rynek po wcześniejszych spadkach wywołanych ostrzeżeniem NSA. Kluczowym technicznym oporem pozostaje poziom 49 000 USD, który działa jak potężny 'sufit' i strefa podażowa, gdzie uwięzieni inwestorzy chcą wyjść na zero. Równocześnie odpływy z amerykańskich funduszy ETF spot (blisko 1,2 mld USD w grudniu) oraz wygasanie opcji o wartości 9 mld USD w wigilijny piątek przy niskiej płynności świątecznej zwiększają ryzyko gwałtownych fałszywych wybić (SFP). Autor zaleca ostrożność, zmniejszenie pozycji i czekanie na dzienne zamknięcie świecy powyżej 49 000 USD lub obronę wsparcia na 45 000 USD, nie wykluczając testu niższych dołków w rejonie 43 000 - 41 000 USD, a nawet 38 500 USD.",
+"punkty": [
+"Wtorkowy wystrzał Bitcoina o 4000 USD był wywołany likwidacją pozycji krótkich (short squeeze o wartości ~163 mln USD), a nie napływem świeżego kapitału.",
+"Fundamentalnym zapalnikiem było uspokojenie obaw technologicznych po publikacji notatek firmy Anthropic (Claude) potwierdzających wykonalność aktualizacji kryptograficznej Bitcoina.",
+"Poziom 49 000 USD pozostaje kluczowym oporem (sufitem), gdzie zgromadzona jest podaż inwestorów chcących wyjść na zero.",
+"Fundusze ETF spot nie wspierają rajdu – od połowy grudnia odnotowano z nich odpływ blisko 1,2 mld USD.",
+"Otoczenie makroekonomiczne pozostaje trudne: inflacja PCE (3,8% r/r) i silny wzrost PKB skłaniają rynki do wyceny dalszych podwyżek stóp przez Fed (ponad 80% szans w styczniu).",
+"W piątek 25 grudnia o 9:00 rano wygasają opcje o wartości 9 mld USD, z koncentracją na poziomach 50 000, 45 000 i 44 000 USD, co w połączeniu z niską płynnością grozi gwałtownymi manipulacjami.",
+"Statystyka historyczna po krachach (Glassnode) pokazuje, że w 6 na 7 przypadków rynek w ciągu 3 miesięcy pogłębiał pierwszy dołek.",
+"Wybicie i dzienne zamknięcie nad 49 000 USD da sygnał do wzrostów w kierunku 51 000–59 000 USD; spadek poniżej 45 000 USD otwiera drogę do 41 000 USD i 38 500 USD."
+],
+"wskazniki": [
+{
+"n": "SFP (Swing Failure Pattern)",
+"o": "Wystąpiło na poziomie ok. 48 800 USD oraz 47 533 USD",
+"i": "Sygnał wyczerpania kupujących/sprzedających i impuls do otwarcia pozycji przeciwnej.",
+"nowy": false
+},
+{
+"n": "Open Interest (Otwarte pozycje na kontraktach)",
+"o": "115,4 tys. BTC (po wtorkowym szczycie)",
+"i": "Wzrost OI przy wzroście ceny połączony z agresywnym short squeezem wskazuje na nagromadzenie nowych lewarowanych pozycji podatnych na kolejny squeeze w drugą stronę.",
+"nowy": false
+},
+{
+"n": "naked Daily POC (nPOC)",
+"o": "48 745 USD oraz 45 483 USD",
+"i": "Działa jak silny magnes cenowy i poziom wsparcia/oporu przy pierwszym teście.",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli Bitcoin zamknie świecę dzienną powyżej 49 000 USD i utrzyma ten poziom podczas retestu → Kupujący przejmują kontrolę, kolejnymi celami stają się 51 000 USD, a następnie strefa 55 000 - 59 000 USD",
+"Jeśli Cena zamknie świecę dzienną poniżej 45 000 USD → Wtorkowy ruch w górę zostaje potwierdzony jako pułapka na byki (fakeout), nastąpi spadek do strefy 43 000 - 41 000 USD, a przy jej utracie do 38 500 USD",
+"Jeśli Cena utrzyma się pomiędzy 45 000 a 49 000 USD bez zamknięć dziennych poza tym zakresem → Rynek pozostaje w konsolidacji świątecznej, optymalną strategią jest granie krótkoterminowych skalpów na SFP i nPOC"
+],
+"scen": [
+{
+"jesli": "Bitcoin zamknie świecę dzienną powyżej 49 000 USD i utrzyma ten poziom podczas retestu",
+"to": "Kupujący przejmują kontrolę, kolejnymi celami stają się 51 000 USD, a następnie strefa 55 000 - 59 000 USD",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": ">",
+"prog": 49000.0
+}
+]
+},
+{
+"jesli": "Cena zamknie świecę dzienną poniżej 45 000 USD",
+"to": "Wtorkowy ruch w górę zostaje potwierdzony jako pułapka na byki (fakeout), nastąpi spadek do strefy 43 000 - 41 000 USD, a przy jej utracie do 38 500 USD",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 45000.0
+}
+]
+},
+{
+"jesli": "Cena utrzyma się pomiędzy 45 000 a 49 000 USD bez zamknięć dziennych poza tym zakresem",
+"to": "Rynek pozostaje w konsolidacji świątecznej, optymalną strategią jest granie krótkoterminowych skalpów na SFP i nPOC",
+"kierunek": "neutralny",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": ">",
+"prog": 45000.0
+},
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 49000.0
+}
+]
+}
+],
+"sekcje": [
+{
+"sekcja": "Makro",
+"co_wyjasnia": "Wyjaśnia asymetrię reakcji Bitcoina na ruchy indeksu Nasdaq-100 na próbie 120 sesji (100% udziału w spadkach, tylko 60% we wzrostach).",
+"sugestia": "Dodać wskaźnik 'Asymetria Beta BTC vs Nasdaq' pokazujący stosunek udziału BTC w sesjach spadkowych do wzrostowych Nasdaq w kroczącym oknie 120 sesji.",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Korelacje",
+"laczy_z": "Korelacje",
+"forma": "przełącznik/opcja w karcie",
+"status": "nowe",
+"istnieje": ""
+},
+{
+"sekcja": "Ryzyko",
+"co_wyjasnia": "Autor zwraca uwagę na kumulację wygasania opcji (9 mld USD) i koncentrację wolumenu na kluczowych strike'ach (50k, 45k, 44k USD) na giełdzie Deribit.",
+"sugestia": "Dodać rozkład otwartych pozycji (Open Interest) na poszczególnych strike'ach dla najbliższego kwartalnego/miesięcznego terminu wygasania.",
+"gdzie": "Analiza → Ryzyko → Sentyment → Dźwignia i opcje: Wygasania opcji",
+"laczy_z": "Wygasania opcji",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Wygasania opcji"
+},
+{
+"sekcja": "Kompas",
+"co_wyjasnia": "Autor analizuje 7 największych krachów od 2018 r. i wykazuje, że w 85% przypadków cena w ciągu 90 dni zamyka się poniżej pierwszego dołka.",
+"sugestia": "Dodać do kryteriów obserwacji dna statystykę 'Test dołka po krachu': licznik dni od świecy krachu (z odniesieniem do okna 90 dni) i flagę określającą, czy nastąpiło niższe dzienne zamknięcie.",
+"gdzie": "Analiza → Kompas → Dno i szczyt: Obserwacja dna i szczytu",
+"laczy_z": "Obserwacja dna i szczytu",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Obserwacja dna i szczytu"
+}
+],
+"pomysly": [
+{
+"pomysl": "Wskaźnik Asymetrii Spadek/Wzrost względem Nasdaq-100: wyliczenie współczynnika Downside Beta do Upside Beta Bitcoina w oknie kroczącym (np. 120 dni), sygnalizujący fazy, gdy rynek krypto wykazuje słabość relatywną.",
+"dane_darmowe": "Yahoo Finance (dane dzienne BTC-USD i ^NDX)",
+"priorytet": "sredni",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Korelacje",
+"laczy_z": "Korelacje",
+"forma": "nowa seria na istniejącym wykresie",
+"status": "nowe",
+"istnieje": ""
+},
+{
+"pomysl": "Licznik statystyczny 'Zachowanie po kapitulacji' (Post-Crash Retest Tracker): monitorowanie każdego epizodu spadku o >25% w 3 dni pod kątem prawdopodobieństwa pogłębienia dołka w oknie 90 dni na wzór badania Glassnode.",
+"dane_darmowe": "dane historyczne cenowe BTC z CoinGecko/Binance",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Cykle → Gdzie jesteśmy: Dziś przypomina…",
+"laczy_z": "Dziś przypomina…",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Dziś przypomina…"
+}
+],
+"dane": [
+{
+"dane": "Rozkład strike'ów opcji BTC na Deribit (Open Interest per strike)",
+"po_co": "Precyzyjna identyfikacja poziomów cenowych o największym natężeniu hedgingu animatorów rynku przed wygasaniem opcji",
+"zrodlo_darmowe": "Deribit Public API",
+"gdzie": "Analiza → Ryzyko → Sentyment → Dźwignia i opcje: Wygasania opcji"
+}
+]
+},
 {
 "id": "XxW1KzUENe4",
 "title": "Bitcoin: An Expression of Excess Liquidity",

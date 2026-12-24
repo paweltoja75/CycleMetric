@@ -6,6 +6,9 @@ Generowane automatycznie z odcinków.
 |---|---|---|---|---|---|
 | Realized Price | 2 | 2026-12-21 | Powyżej ceny rynkowej (BTC spadł poniżej Realized Price) | Średnia cena zakupu wszystkich monet w sieci w oparciu o ostatni ruch UTXO | [2026-12-21](odcinki/2026-12-21_2PoKzD_fWJQ.md), [2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md) |
 | 200-Week Simple Moving Average (200W SMA) | 2 | 2026-12-20 | Kotwica fundamentalna | Średnia arytmetyczna cen zamknięcia Bitcoina z ostatnich 200 tygodni, traktowana jako długoterminowa linia bazowa i fundamentalne wsparcie sieci. | [2026-12-20](odcinki/2026-12-20_N9aNyK85_mA.md), [2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md) |
+| SFP (Swing Failure Pattern) | 1 | 2026-12-23 | Wystąpiło na poziomie ok. 48 800 USD oraz 47 533 USD | Fałszywe wybicie lokalnego szczytu lub dołka, zebranie płynności (stop lossów) i natychmiastowe zamknięcie świecy (np. 12m lub 1H) z powrotem wewnątrz poprzedniego zakresu. | [2026-12-23](odcinki/2026-12-23_qOTzi3n0A30.md) |
+| Open Interest (Otwarte pozycje na kontraktach) | 1 | 2026-12-23 | 115,4 tys. BTC (po wtorkowym szczycie) | Łączna liczba lub wartość niezamkniętych kontraktów terminowych futures na danej giełdzie. | [2026-12-23](odcinki/2026-12-23_qOTzi3n0A30.md) |
+| naked Daily POC (nPOC) | 1 | 2026-12-23 | 48 745 USD oraz 45 483 USD | Poziom Point of Control (największego wolumenu obrotu) z poprzednich dni sesyjnych, który nie został jeszcze ponownie przetestowany przez cenę. | [2026-12-23](odcinki/2026-12-23_qOTzi3n0A30.md) |
 | Liquidity Risk Score | 1 | 2026-12-22 | ~0,78–0,80 (strefa Very Tight) | Zagregowany model 0–1 oparty na stopach procentowych, sile dolara (DXY), płynności banków centralnych, rentownościach obligacji i spreadach stresu finansowego. | [2026-12-22](odcinki/2026-12-22_XxW1KzUENe4.md) |
 | Terminal Price | 1 | 2026-12-22 | Powyżej ceny rynkowej (nie został przetestowany w cyklu 2025) | Wskaźnik on-chain: Transferred Price podzielony przez 21, bazujący na Coin Days Destroyed i podaży; historyczny sufit manii cyklu. | [2026-12-22](odcinki/2026-12-22_XxW1KzUENe4.md) |
 | Global Net Liquidity | 1 | 2026-12-22 | 24,8 bln USD (spadek z 30 bln USD w 2021 r.) | Globalna płynność netto w USD: zagregowane bilanse głównych banków centralnych (Fed po odliczeniu TGA i RRP, EBC, BoJ, PBoC, BoE). | [2026-12-22](odcinki/2026-12-22_XxW1KzUENe4.md) |
@@ -67,6 +70,13 @@ Generowane automatycznie z odcinków.
 ## Wykresy
 - Bitcoin Realized Price (2×)
 - CME FedWatch Tool (2×)
+- BTC/USDT świece dzienne i wolumen obrotu (1×)
+- Cena vs Otwarte pozycje (Open Interest) (1×)
+- Porównanie reakcji Zcash i Bitcoin po notatkach Claude'a (1×)
+- Dzienne przepływy ETF na Bitcoina (1×)
+- Asymetria stóp zwrotu BTC vs Nasdaq-100 (1×)
+- Wykres Bybit BTCUSD.P z profilami wolumenu (1×)
+- Indeks Dolara DXY w strefie oporu (1×)
 - Liquidity Risk Score vs S&P 500 (1×)
 - Bitcoin vs Gold (BTC/GOLD) i BTC vs S&P 500 (BTC/SPX) (1×)
 - Terminal Price & Realized Price On-Chain (1×)

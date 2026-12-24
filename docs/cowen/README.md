@@ -4,6 +4,10 @@ Lista kanałów: [kanaly.json](kanaly.json).
 
 Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odcinki/`, zbiór wskaźników w [WSKAZNIKI.md](WSKAZNIKI.md), surowe dane w `odcinki/*.json`.
 
+## 2026-12-23 · Świat Krypto · [Tego NA PEWNO Nie Zrobię z Bitcoinem w Święta](odcinki/2026-12-23_qOTzi3n0A30.md)
+- neutralny: Ostatni wystrzał Bitcoina to techniczny short squeeze napędzony uspokojeniem obaw o kryptografię BTC, który zderzył się z twardym oporem na poziomie 49 000 USD przy braku wsparcia ze strony napływów instytucjonalnych (ETF).
+- 💡 Licznik statystyczny 'Zachowanie po kapitulacji' (Post-Crash Retest Tracker): monitorowanie każdego epizodu spadku o >25% w 3 dni pod kątem prawdopodobieństwa pogłębienia dołka w oknie 90 dni na wzór badania Glassnode.
+
 ## 2026-12-22 · Benjamin Cowen · [Bitcoin: An Expression of Excess Liquidity](odcinki/2026-12-22_XxW1KzUENe4.md)
 - mieszany: Bitcoin jest wyrazem nadmiarowej płynności, dlatego w reżimie ciasnej płynności (trwającym od 2022 roku) underperformuje złoto oraz akcje i nie jest w stanie wejść w fazę euforycznej hossy.
 
