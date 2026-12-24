@@ -119,7 +119,7 @@ export interface ChartOptions {
   indicators?: ActiveIndicator[];
   /**
    * Panele wskaźników nie zabierają miejsca wykresowi: płótno rośnie w dół, a `host` się przewija
-   * (pełny ekran Chart Lab). Bez tego panele mieszczą się w wysokości `host`.
+   * (Chart Lab). Bez tego panele mieszczą się w wysokości `host`.
    */
   scrollPanes?: boolean;
   /** zmiana przewinięcia albo liczby paneli (tylko przy `scrollPanes`) */

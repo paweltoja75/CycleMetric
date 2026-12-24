@@ -20,6 +20,15 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.52.19',
+    changes: ['fix'],
+    date: '24.12.2026',
+    title: 'Chart Lab: stała wielkość wykresu także bez pełnego ekranu',
+    items: [
+      'W zwykłym widoku Chart Lab wskaźniki też nie zwężają już wykresu. Są pod nim: przewiń palcem po wykresie albo dotknij „↓ Wskaźniki”.',
+    ],
+  },
+  {
     version: '1.52.18',
     changes: ['fix'],
     date: '24.12.2026',
