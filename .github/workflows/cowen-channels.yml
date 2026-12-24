@@ -21,7 +21,7 @@ jobs:
     if: github.event.issue.user.login == github.repository_owner && (contains(github.event.issue.labels.*.name, 'kanal-automatu') || startsWith(github.event.issue.title, '[kanał+]') || startsWith(github.event.issue.title, '[kanał-]'))
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Zmień listę kanałów
         env:
           TITLE: ${{ github.event.issue.title }}

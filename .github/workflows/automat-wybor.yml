@@ -18,7 +18,7 @@ jobs:
       contents: read
       issues: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Oceń nowe sugestie
@@ -33,7 +33,7 @@ jobs:
           mkdir -p wybor
           python3 scripts/automat/wybor.py ocen wybor/wybor.json
           touch wybor/gotowe
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: wybor
           path: wybor
@@ -47,10 +47,10 @@ jobs:
       issues: write
       actions: write    # od razu uruchamia wdrażanie
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: wybor
           path: ${{ runner.temp }}/wybor
