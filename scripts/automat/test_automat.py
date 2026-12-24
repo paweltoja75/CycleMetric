@@ -172,19 +172,24 @@ class Zdrowie(unittest.TestCase):
 
 class Cykle(unittest.TestCase):
     def test_kiedy(self):
-        self.assertEqual([cykle.przeglad_rok(dt.date(*d)) for d in ((2026, 4, 1), (2026, 12, 24), (2028, 6, 1), (2030, 3, 1), (2030, 5, 1), (2034, 5, 1))],
-                         [2022, 2026, 2026, 2026, 2030, 2034])
+        self.assertEqual([cykle.przeglad_rok(dt.date(*d)) for d in ((2026, 12, 24), (2027, 4, 1), (2027, 5, 1), (2031, 3, 1), (2031, 5, 1), (2035, 5, 1))],
+                         [2023, 2023, 2027, 2027, 2031, 2035])
+        self.assertEqual(cykle.ktory(dt.date(2026, 12, 25), [], 2026), 2026)
+        h = [{"rok": 2026}]
+        self.assertIsNone(cykle.ktory(dt.date(2027, 3, 1), h, 2026))
+        self.assertEqual(cykle.ktory(dt.date(2027, 5, 1), h, 2026), 2027)
+        self.assertIsNone(cykle.ktory(dt.date(2028, 5, 1), h + [{"rok": 2027}], 2026))
 
     def test_usuwanie_dopiero_po_8_latach(self):
         rz = [{"id": "a", "gdzie": "x --> <!-- y", "co": "45-50k"}, {"id": "b", "gdzie": "y", "co": "z"}]
         zle = {"oceny": [{"id": "a", "sprawdza_sie": False, "przerobka": "p"}, {"id": "b", "sprawdza_sie": False}]}
         hist = []
-        for rok, odp in ((2026, zle), (2030, {"oceny": [zle["oceny"][0], {"id": "b", "sprawdza_sie": True}]}), (2034, zle)):
+        for rok, odp in ((2026, zle), (2027, zle), (2031, {"oceny": [zle["oceny"][0], {"id": "b", "sprawdza_sie": True}]}), (2035, zle)):
             w = cykle.ocen_liste(rok, rz, hist, odp)
             hist.append(json.loads(cykle.ZNACZNIK.findall(cykle.tresc(w))[0]))
-            self.assertEqual([x["id"] for x in w["usunac"]], ["a"] if rok == 2034 else [])
-        self.assertEqual([x["id"] for x in w["przerobic"]], ["b"])  # sprawdziło się w 2030, więc liczy od nowa
-        self.assertEqual(cykle.ocen_liste(2034, rz, hist, {})["usunac"], [])  # brak oceny niczego nie usuwa
+            self.assertEqual([x["id"] for x in w["usunac"]], ["a"] if rok == 2035 else [])
+        self.assertEqual([x["id"] for x in w["przerobic"]], ["b"])  # sprawdziło się w 2031, więc liczy od nowa
+        self.assertEqual(cykle.ocen_liste(2035, rz, hist, {})["usunac"], [])  # brak oceny niczego nie usuwa
 
     def test_zgloszenie_trafia_do_automatu(self):
         rz = json.loads(cykle.LISTA.read_text())["rzeczy"]

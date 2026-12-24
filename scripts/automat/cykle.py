@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Przegląd cykli: co 4 lata, w połowie między halvingami, ocenia rzeczy przywiązane do jednego cyklu (docs/przeglad-cykli.md).
+"""Przegląd cykli: co 4 lata, rok przed halvingiem (szczyt i dno cyklu zwykle są już znane), ocenia rzeczy przywiązane do jednego cyklu (docs/przeglad-cykli.md).
 
 Użycie:  python scripts/automat/cykle.py ocen RAPORT.txt WYNIK.json   # potrzebuje klucza do modelu i GITHUB_TOKEN (odczyt)
          python scripts/automat/cykle.py zglos WYNIK.json             # GITHUB_TOKEN z prawem do issues
@@ -37,12 +37,20 @@ Odpowiedz WYŁĄCZNIE JSON-em: {{"oceny":[{{"id":"z listy","sprawdza_sie":true,"
 
 
 def przeglad_rok(dzis):
-    """Rok ostatniej połowy między halvingami (2024-04 + 2 lata = 2026, potem 2030, 2034…)."""
+    """Rok ostatniego przeglądu: 3 lata po halvingu (2027, 2031, 2035…)."""
     h = HALVINGI[-1]
     while h + CYKL <= dzis:
         h += CYKL
-    srodek = h + CYKL / 2
-    return (srodek if srodek <= dzis else srodek - CYKL).year
+    termin = h + CYKL * 3 / 4
+    return (termin if termin <= dzis else termin - CYKL).year
+
+
+def ktory(dzis, historia, start):
+    """Rok przeglądu do zrobienia teraz albo None. Bez historii: lista startowa."""
+    if not historia:
+        return start
+    rok = przeglad_rok(dzis)
+    return rok if rok > max(h["rok"] for h in historia) else None
 
 
 def ocen_liste(rok, rzeczy, historia, odp):
@@ -97,13 +105,13 @@ def przeszle(repo):
 
 
 def ocen(raport, wynik):
-    repo, rok = os.environ["GITHUB_REPOSITORY"], przeglad_rok(dt.date.today())
-    historia = przeszle(repo)
-    if any(h["rok"] == rok for h in historia):
-        print(f"Przegląd {rok} już był. Następny ok. {rok + 4}.")
-        return
+    repo, historia = os.environ["GITHUB_REPOSITORY"], przeszle(os.environ["GITHUB_REPOSITORY"])
     rzeczy = json.loads(LISTA.read_text())["rzeczy"]
-    if rok == min(r["od"] for r in rzeczy):  # pierwszy przegląd zrobiony ręcznie: lista startowa w całości do przeróbki
+    rok = ktory(dt.date.today(), historia, min(r["od"] for r in rzeczy))
+    if not rok:
+        print("Do następnego przeglądu cyklu jeszcze daleko.")
+        return
+    if not historia:  # lista startowa zrobiona ręcznie: w całości do przeróbki
         odp = {"oceny": [{"id": r["id"], "sprawdza_sie": False} for r in rzeczy]}
     else:
         from model import Zespol
