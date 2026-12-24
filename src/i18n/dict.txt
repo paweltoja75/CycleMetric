@@ -1303,7 +1303,7 @@ Przywróć|Restore
 Zaakceptowana|Accepted
 Zgłoszenie na GitHubie|GitHub issue
 Odrzucone|Rejected
-Akceptuj otwiera gotowe zgłoszenie na GitHubie (kliknij tam „Create”). Nic nie zmienia się w aplikacji samo.|Accept opens a ready GitHub issue (tap "Create" there). Nothing in the app changes by itself.
+Akceptuj otwiera gotowe zgłoszenie na GitHubie (kliknij tam „Create”). Resztę robi automat: darmowe AI pisze kod, testy go sprawdzają i powstaje nowa wersja aplikacji.|Accept opens a ready GitHub issue (tap "Create" there). The automation does the rest: free AI writes the code, tests check it and a new app version is built.
 Wiadomości · twórcy|Messages · creators
 Obserwowani|Following
 Dodaj|Add
@@ -2632,3 +2632,44 @@ Serwery Google są przeciążone. Film zostaje w kolejce. Następna próba ok. #
 Google nie przyjął klucza albo tego filmu (np. prywatny, „Members first” lub transmisja na żywo). Film zostaje w kolejce. Następna próba ok. #gdy aplikacja będzie otwarta.|Google did not accept the key or this video (e.g. private, “Members first” or a live stream). The video stays in the queue. Next attempt at about #while the app is open.
 Analiza się nie udała. Film zostaje w kolejce. Następna próba ok. #gdy aplikacja będzie otwarta.|The analysis failed. The video stays in the queue. Next attempt at about #while the app is open.
 Do kolejki|Add to queue
+Automat sugestii|Suggestion automation
+w kolejce: #|in queue: #
+Przebiegi na GitHubie|Runs on GitHub
+cisza|silent
+tylko płatne|paid only
+zły klucz|bad key
+czeka na limit|waiting for quota
+działa|working
+limit na dziś zużyty|today's quota used up
+przeciążony|overloaded
+tylko płatny|paid only
+klucz nie działa|key not working
+bez klucza|no key
+Automat nie odezwał się od ponad 3 dni. Sprawdź na GitHubie, czy jest włączony.|The automation has been silent for over 3 days. Check on GitHub whether it is enabled.
+Automat sugestii milczy od ponad 3 dni|Suggestion automation silent for over 3 days
+Darmowy dostęp do AI został wyłączony. Żeby pętla dalej działała, potrzebna jest płatna wersja albo klucz do innego darmowego modelu. Automat sam nic nie kupi: decyzja należy do Ciebie. Co godzinę sprawdza, czy darmowy limit wrócił, i wtedy rusza.|Free AI access has been switched off. To keep the loop running you need a paid plan or a key for another free model. The automation never buys anything: the decision is yours. It checks every hour whether the free quota is back and then resumes.
+Automat sugestii stoi: darmowe AI wyłączone, potrzebna płatna wersja|Suggestion automation stopped: free AI switched off, a paid plan is needed
+Klucz do AI przestał działać. Załóż nowy i podmień go w sekretach repozytorium.|The AI key stopped working. Create a new one and replace it in the repository secrets.
+Automat sugestii stoi: klucz do AI nie działa|Suggestion automation stopped: the AI key is not working
+Darmowy limit jest zużyty albo modele są przeciążone. Automat sam ruszy, gdy limit się odnowi.|The free quota is used up or the models are overloaded. The automation resumes by itself when the quota renews.
+Automat sugestii od 3 dni czeka na darmowy limit AI|Suggestion automation has been waiting 3 days for free AI quota
+Automat wdraża zaakceptowane sugestie. Każda paczka to nowa wersja aplikacji.|The automation is implementing accepted suggestions. Each batch becomes a new app version.
+Wszystko wdrożone. Automat ruszy, gdy zaakceptujesz następną sugestię.|Everything is implemented. The automation starts when you accept the next suggestion.
+Automat sugestii: kłopot z AI|Suggestion automation: AI trouble
+Gemini: darmowy dostęp wyłączony, pracują pozostałe AI.|Gemini: free access switched off, the other AIs keep working.
+Gemini: klucz nie działa, pracują pozostałe AI.|Gemini: the key is not working, the other AIs keep working.
+Gemini: przeciążony od ponad #godzin.|Gemini: overloaded for over #hours.
+Gemini: zmniejszony dzienny limit, z #na #|Gemini: daily limit reduced from #to #
+OpenRouter: darmowy dostęp wyłączony, pracują pozostałe AI.|OpenRouter: free access switched off, the other AIs keep working.
+OpenRouter: klucz nie działa, pracują pozostałe AI.|OpenRouter: the key is not working, the other AIs keep working.
+OpenRouter: przeciążony od ponad #godzin.|OpenRouter: overloaded for over #hours.
+OpenRouter: zmniejszony dzienny limit, z #na #|OpenRouter: daily limit reduced from #to #
+NVIDIA: darmowy dostęp wyłączony, pracują pozostałe AI.|NVIDIA: free access switched off, the other AIs keep working.
+NVIDIA: klucz nie działa, pracują pozostałe AI.|NVIDIA: the key is not working, the other AIs keep working.
+NVIDIA: przeciążony od ponad #godzin.|NVIDIA: overloaded for over #hours.
+NVIDIA: zmniejszony dzienny limit, z #na #|NVIDIA: daily limit reduced from #to #
+Groq: darmowy dostęp wyłączony, pracują pozostałe AI.|Groq: free access switched off, the other AIs keep working.
+Groq: klucz nie działa, pracują pozostałe AI.|Groq: the key is not working, the other AIs keep working.
+Groq: przeciążony od ponad #godzin.|Groq: overloaded for over #hours.
+Groq: zmniejszony dzienny limit, z #na #|Groq: daily limit reduced from #to #
+AI nie radzi sobie z kodem: nieudane próby #z ostatnich #|The AI struggles with the code: #failed attempts out of the last #

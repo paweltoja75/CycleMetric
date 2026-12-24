@@ -1,5 +1,7 @@
 import { CHANGELOG, changesLabel } from '../../data/changelog';
 import { versionLabel } from '../../core/updateCheck';
+import { automatProblemy, cachedStan } from '../../core/automatStan';
+import { creatorMode } from '../../core/creators';
 import { esc } from '../ui';
 import { bindUpdateRow, updateRowHTML } from './updateView';
 
@@ -57,9 +59,15 @@ const FAQ: Array<[string, string]> = [
   ['Co znaczy ryzyko 0–1?', 'Gdzie jest cena w cyklu BTC: 0 to okolice den, 1 okolice szczytów. Poniżej 0,45 plan DCA kupuje więcej, powyżej 0,55 stopniowo sprzedaje. To model z historii, nie prognoza.'],
 ];
 
+/** Notka autora o kłopotach darmowych AI, które wdrażają sugestie. Bez kłopotów jej nie ma. */
+function automatNote(): string {
+  const s = creatorMode() ? cachedStan() : null, p = s ? automatProblemy(s) : [];
+  return p.length ? `<div class="card" style="border-color:var(--wa);margin:10px 0"><b>Automat sugestii: kłopot z AI</b>${p.map((x) => `<p class="sm">${esc(x)}</p>`).join('')}</div>` : '';
+}
+
 /** Treść okienka „Pomoc”: wersja, pełna historia zmian i najczęstsze pytania. */
 export function helpHTML(): string {
-  return `<div class="row"><span class="sm">Wersja aplikacji</span><b>${esc(APP_LABEL)}</b></div>${updateRowHTML()}
+  return `<div class="row"><span class="sm">Wersja aplikacji</span><b>${esc(APP_LABEL)}</b></div>${updateRowHTML()}${automatNote()}
   <h3 style="margin:14px 0 4px">Co nowego</h3>
   <p class="sm">Każda aktualizacja: co dodaliśmy i co poprawiliśmy. Najnowsze na górze.</p>
   ${list()}

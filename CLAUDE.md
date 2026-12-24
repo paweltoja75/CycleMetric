@@ -48,3 +48,8 @@ To świadomie nie jest czysty SemVer (tam ostatnia liczba się zeruje); Saz chce
 Zaktualizuj też `version` w `package.json` (i `package-lock.json`). Test `tests/changelog.test.ts` pilnuje numerów.
 Numer buildu z CI (`run_number`) to osobno versionCode Androida i dopisek „(build N)”; nie wpisujemy go ręcznie.
 Gdy dwa PR-y idą równolegle, przy scalaniu main przenumeruj swój wpis na kolejny wolny numer.
+
+## Automat sugestii (Saz, 24.12.2026)
+
+Zaakceptowane sugestie wdraża sam GitHub Actions z darmowym Gemini, razem ze scaleniem i nową wersją: `docs/automat.md`.
+Zanim zaczniesz wdrażać issue, sprawdź w jego komentarzach, które punkty automat już zrobił.

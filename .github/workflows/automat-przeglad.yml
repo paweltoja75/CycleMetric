@@ -1,0 +1,68 @@
+name: Przegląd tygodnia (aplikacja sama szuka usprawnień)
+
+# Otwiera wszystkie karty na prawdziwych danych, szuka zepsutych źródeł i proponuje do 5 usprawnień w jednym issue.
+# Wdroży je automat-sugestie.yml, ale dopiero gdy właściciel doda etykietę „wdrazaj”. Opis: docs/automat.md
+on:
+  schedule:
+    - cron: "41 4 * * 5"   # piątek, dzień przed wdrażaniem
+  workflow_dispatch:
+
+concurrency: automat-przeglad
+permissions: {}
+
+jobs:
+  sprawdz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx vite build
+      - run: npm i --no-save playwright && npx playwright install --with-deps chromium
+      - name: Otwórz wszystkie karty na prawdziwych danych
+        run: |
+          npx vite preview --port 4173 &
+          sleep 4
+          node scripts/smoke/realData.cjs http://localhost:4173/ smoke-out
+      - name: Poszukaj usprawnień
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_MODEL_KOD: ${{ vars.GEMINI_MODEL_KOD }}
+        run: python scripts/automat/przeglad.py pomysly smoke-out/raport.txt pomysly.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: przeglad-tygodnia
+          path: |
+            pomysly.json
+            smoke-out/raport.txt
+
+  zglos:
+    needs: sprawdz
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: przeglad-tygodnia
+          path: ${{ runner.temp }}/przeglad
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/automat/przeglad.py zglos "$RUNNER_TEMP/przeglad/pomysly.json"

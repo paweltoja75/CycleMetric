@@ -1,0 +1,259 @@
+"""Testy automatu wdrażającego: python3 scripts/automat/test_automat.py"""
+import io, json, shutil, sys, tempfile, unittest, urllib.error
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent))
+import publikuj, stan_ai, wdrazaj, zasady, zgloszenia  # noqa: E402
+from model import BrakModelu, ROOT, Zespol, limit_dnia, powod_bledu, rank_gemini, rank_inni, wytnij_json  # noqa: E402
+
+BOT = {"login": zgloszenia.BOT}
+PAKIET = """Zgłoszenie zbiorcze: 2 sugestii.
+
+### 1. Makro
+**Sugestia:** Rezerwy % PKB
+**Źródło:** [2] Film B
+
+### 2. Cykle
+**Sugestia:** Seria
+**Źródło:** [1] Film A
+
+## Źródła
+**[1] Odcinek:** Film A
+Teza: a
+
+**[2] Odcinek:** Film B
+Teza: b
+
+_Zaakceptowane_"""
+
+
+def issue(login, title, labels=()):
+    return {"user": {"login": login}, "title": title, "labels": [{"name": l} for l in labels]}
+
+
+class Zgloszenia(unittest.TestCase):
+    def test_tylko_wlasciciel(self):
+        p = zgloszenia.przyjete
+        self.assertTrue(p(issue("Saz", "[Sugestia Cowen] x"), "saz"))
+        self.assertFalse(p(issue("saz", "[film+] x"), "saz"))
+        self.assertFalse(p(issue("obcy", "[Sugestia Cowen] x", ["wdrazaj"]), "saz"))
+        self.assertFalse(p(issue(zgloszenia.BOT, "[Sugestia automat] x"), "saz"))
+        self.assertTrue(p(issue(zgloszenia.BOT, "[Sugestia automat] x", ["wdrazaj"]), "saz"))
+        self.assertFalse(p({**issue("saz", "[Sugestia] x"), "pull_request": {}}, "saz"))
+
+    def test_punkty(self):
+        r = zgloszenia.punkty("[Sugestia Cowen] Pakiet", PAKIET)
+        self.assertEqual(list(r), ["1", "2"])
+        self.assertIn("Rezerwy", r["1"])
+        self.assertIn("Teza: b", r["1"])
+        self.assertNotIn("Teza: a", r["1"])
+        self.assertEqual(list(zgloszenia.punkty("[Sugestia Cowen] jedna", "treść")), ["1"])
+
+    def test_stan(self):
+        def k(d, user=BOT):
+            return {"user": user, "body": f"x\n<!-- automat:{json.dumps(d)} -->"}
+        losy = {1: "scalony", 2: "odrzucony", 3: "ponow"}
+        s = zgloszenia.stan([k({"1": {"w": "pr", "pr": 1}, "2": {"w": "pr", "pr": 2}, "3": {"w": "pr", "pr": 3}, "4": {"w": "nieudany"}}),
+                             k({"5": {"w": "juz_jest"}}, {"login": "obcy"})], losy.get)
+        self.assertEqual({n: zgloszenia.zalatwiony(s.get(n)) for n in "12345"}, {"1": True, "2": True, "3": False, "4": False, "5": False})
+        s = zgloszenia.stan([k({"4": {"w": "nieudany"}}), k({"4": {"w": "nieudany"}})], losy.get)
+        self.assertTrue(zgloszenia.zalatwiony(s["4"]))
+        # wdrożony, ale dwa razy odrzucony przez próbę w przeglądarce: koniec prób
+        s = zgloszenia.stan([k({"4": x}) for x in ({"w": "pr", "pr": 1}, {"w": "nieudany"}, {"w": "pr", "pr": 1}, {"w": "nieudany"})], losy.get)
+        self.assertTrue(zgloszenia.zalatwiony(s["4"]))
+        self.assertTrue(zgloszenia.zalatwiony({"w": "zgoda"}))
+        self.assertFalse(zgloszenia.zalatwiony({"w": "zgoda"}, True))
+
+
+class Zasady(unittest.TestCase):
+    def test_pliki(self):
+        for p, jest, ok in [("src/math/a.ts", True, True), ("tests/nowy.test.ts", False, True), ("tests/math.test.ts", True, False),
+                            ("src/features/layout.test.ts", True, False), (".github/workflows/x.yml", False, False), ("package.json", True, False),
+                            ("scripts/cowen/analyze.py", True, False), ("src/../scripts/x.ts", False, False), ("src/core/updateCheck.ts", True, False)]:
+            self.assertEqual(zasady.wolno(p, jest) is None, ok, p)
+
+    def test_grozne(self):
+        self.assertEqual(zasady.grozne("+const a = 1;\n-eval(x)"), [])
+        self.assertEqual(zasady.grozne("+eval(x)"), ["eval"])
+        self.assertTrue(zasady.grozne("+  it.skip('x')"))
+        self.assertEqual(zasady.grozne("+const re = /a/.exec(x); // retrieval (x)"), [])
+
+    def test_grozne_dostep(self):
+        for zle in ("import x from 'axios'", "const e = process.env.X", "fetch('https:' + h)", "fetch(`https://${h}/x`)", "fetch('//zly.pl')", "atob(x)", "import 'node:fs'"):
+            self.assertTrue(zasady.grozne("+" + zle), zle)
+        for ok in ("import { a } from '../math/a';", "import { it } from 'vitest';", "const u = 'https://api.binance.com/x'; // opis", "https://mempool.space/api"):
+            self.assertEqual(zasady.grozne("+" + ok), [], ok)
+
+    def test_hosty(self):
+        g = "abc:src/a.ts:const u = 'https://api.binance.com/x'\nabc:src/a.test.ts:'https://x.pl'"
+        self.assertEqual(zasady.znane_hosty(g), {"api.binance.com"})
+        self.assertEqual(zasady.hosty("+'https://api.binance.com@zly.pl/x'"), {"api.binance.com@zly.pl"})
+
+    def test_latka(self):
+        f = zasady.sprawdz_latke
+        self.assertEqual(f("1\t0\tsrc/a.ts\n2\t2\tpackage.json", " create mode 100644 tests/a.test.ts", lambda p: True), [])
+        self.assertTrue(f("1\t0\t.github/workflows/a.yml", "", lambda p: True))
+        self.assertTrue(f("1\t0\tsrc/a.ts", " create mode 120000 src/a.ts", lambda p: False))
+        self.assertTrue(f("0\t9\ttests/a.test.ts", " delete mode 100644 tests/a.test.ts", lambda p: True))
+
+
+class Kod(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory(); self.addCleanup(t.cleanup)
+        self.r = Path(t.name)
+        for p in ("src/data/changelog.ts", "src/i18n/dict.txt", "package.json", "package-lock.json"):
+            (self.r / p).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(ROOT / p, self.r / p)
+        (self.r / "src/a.ts").write_text("a\nb\nb\n")
+
+    def test_naloz(self):
+        bl = wdrazaj.naloz({"edycje": [{"plik": "src/a.ts", "szukaj": "a", "zamien": "c"}, {"plik": "src/a.ts", "szukaj": "b", "zamien": "x"},
+                                       {"plik": "package.json", "szukaj": "vite", "zamien": "x"}],
+                            "nowe_pliki": [{"plik": "tests/n.test.ts", "tresc": "x"}, {"plik": "src/a.ts", "tresc": "x"}],
+                            "slownik": ["Zupełnie nowy tekst|Brand new text", "zły wiersz", "Linia|Line"]}, self.r)
+        self.assertEqual(len(bl), 3, bl)
+        self.assertEqual((self.r / "src/a.ts").read_text(), "c\nb\nb\n")
+        self.assertTrue((self.r / "src/i18n/dict.txt").read_text().endswith("\nZupełnie nowy tekst|Brand new text\n"))
+
+    def test_wydanie(self):
+        lock = (self.r / "package-lock.json").read_text()
+        stara = json.loads((self.r / "package.json").read_text())["version"]
+        M, n, p = map(int, stara.split("."))
+        v = wdrazaj.wydanie([{"tytul": "It's", "zmiany": "new", "co_nowego": ["a\nb"]}, {"tytul": "B", "zmiany": "fix", "co_nowego": "zły typ"}], self.r, "26.12.2026")
+        self.assertEqual(v, f"{M}.{n + 1}.{p + 1}")
+        t = (self.r / "src/data/changelog.ts").read_text()
+        self.assertIn(f"version: '{v}',\n    changes: ['new', 'fix'],", t)
+        self.assertIn("title: 'It\\'s; B'", t)
+        self.assertEqual((self.r / "package-lock.json").read_text(), lock.replace(f'"version": "{stara}"', f'"version": "{v}"', 2))
+
+
+class Publikacja(unittest.TestCase):
+    def test_pr_i_komentarz(self):
+        w = [{"issue": 5, "punkt": "1", "razem": 3, "w": "pr", "tytul": "T @ktos closes #1", "co_nowego": ["<b>x"]},
+             {"issue": 5, "punkt": "2", "razem": 3, "w": "brak_danych", "powod": "nie ma --> <!-- automat:{} -->"}]
+        meta = {"wyniki": w, "wersja": "1.2.3", "modele": ["m"], "nowe_zrodla": ["x.pl"]}
+        self.assertNotIn("Closes #5", publikuj.tresc_pr(meta, {}, "u"))
+        body = publikuj.tresc_pr(meta, {5: {"3": {"w": "pr"}}}, "u")
+        self.assertIn("Closes #5", body)
+        self.assertNotIn("closes #1", body)
+        self.assertNotIn("@ktos", body)
+        self.assertNotIn("Closes #5", publikuj.tresc_pr(meta, {5: {"3": {"w": "czlowiek"}}}, "u"))
+        k = publikuj.komentarz(w, 9)
+        self.assertEqual(json.loads(zgloszenia.ZNACZNIK.findall(k)[0]), {"1": {"w": "pr", "pr": 9}, "2": {"w": "brak_danych"}})
+        self.assertEqual(len(zgloszenia.ZNACZNIK.findall(k)), 1)
+
+
+class Przegladarka(unittest.TestCase):
+    def test_porownaj(self):
+        from porownaj import bledy
+        a = "\n".join(f"✓ karta{i}: ok 1{i}" for i in range(40)) + "\n⚠ aggregate (3 pkt linii): x\n⚠ zla: NaN\n\nSTART: x\n\nJS: stary"
+        self.assertEqual(bledy(a, a.replace("ok 11", "ok 12").replace("(3 pkt", "(9 pkt")), [])
+        self.assertEqual(bledy(a, a.replace("ok 11\n", "NaN\n") + "\nJS: nowy"), ["JS: nowy", "karta karta1: zepsute dane"])
+        self.assertIn("aplikacja się nie otworzyła", bledy(a, ""))
+
+
+GEM = ("gemini-3.1-pro-preview", "gemini-3.5-flash-lite", "gemini-3.7-flash", "gemini-3.8-flash")
+OR = [{"id": "x/kimi-k3:free", "context_length": 200_000, "created": 1}, {"id": "x/kimi-k4", "context_length": 900_000, "created": 9},
+      {"id": "x/glm-5:free", "context_length": 30_000, "created": 1}]
+
+
+class Model(unittest.TestCase):
+    def ai(self, odp, deadline=9999, klucze=("GEMINI",)):
+        self.t, self.calls = 0, []
+
+        def http(url, data=None, headers=None, timeout=0):
+            if data is None:
+                return json.dumps({"models": [{"name": f"models/{m}", "supportedGenerationMethods": ["generateContent"]} for m in GEM],
+                                   "data": OR if "openrouter" in url else [{"id": "openai/gpt-oss-120b"}]})
+            m = url.split("/")[-1].split(":")[0] if "google" in url else json.loads(data)["model"]
+            self.calls.append(m)
+            r = odp(m, len(self.calls))
+            if isinstance(r, tuple):
+                raise urllib.error.HTTPError(url, r[0], "", {}, io.BytesIO(r[1].encode()))
+            if "google" in url:
+                return json.dumps({"candidates": [{"content": {"parts": [{"text": "mysli", "thought": True}, {"text": json.dumps(r)}]}}]})
+            return json.dumps({"choices": [{"message": {"content": "Oto:\n```json\n" + json.dumps(r) + "\n```"}}]})
+
+        def sleep(s):
+            self.t += s
+        return Zespol(deadline, {k + "_API_KEY": "k" for k in klucze}, http, sleep, lambda: self.t)
+
+    def test_kolejnosc_i_limit(self):
+        ai = self.ai(lambda m, n: (429, "GenerateRequestsPerDayPerProject") if m == "gemini-3.7-flash" else {"a": 1})
+        self.assertEqual([m for _, m, _ in ai.modele], ["gemini-3.7-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite"])
+        self.assertEqual(rank_gemini(GEM, 5)[0], "gemini-3.8-flash")
+        self.assertEqual(ai.ask("x"), {"a": 1})
+        ai.ask("x")
+        self.assertEqual(self.calls, ["gemini-3.7-flash", "gemini-3.8-flash", "gemini-3.8-flash"])
+
+    def test_przeciazenie(self):
+        ai = self.ai(lambda m, n: (503, "") if n < 5 else {"a": n})
+        self.assertEqual(ai.ask("x"), {"a": 5})
+        self.assertEqual(self.t, 60)
+        with self.assertRaises(BrakModelu):
+            self.ai(lambda m, n: (503, ""), deadline=500).ask("x")
+        with self.assertRaises(BrakModelu):
+            self.ai(lambda m, n: (429, "PerDay")).ask("x")
+
+    def test_podzial_pracy(self):
+        self.assertEqual(rank_inni("openrouter", OR, 3), [("x/kimi-k3:free", 540_000), ("x/glm-5:free", 30_000)])
+        wszyscy = ("GEMINI", "OPENROUTER", "GROQ")
+        ai = self.ai(lambda m, n: (429, "PerDay") if "gemini" in m else {"ok": True}, klucze=wszyscy)
+        self.assertEqual(ai.ask("x" * 50_000), {"ok": True})        # Gemini ma limit: pisze OpenRouter
+        self.assertEqual(ai.autor, "x/kimi-k3:free")
+        ai.ocen("x")                                                # mała zmiana: recenzuje Groq
+        self.assertEqual(self.calls[-1], "openai/gpt-oss-120b")
+        ai = self.ai(lambda m, n: {"ok": True}, klucze=wszyscy)
+        ai.ask("x")
+        ai.ocen("x" * 20_000)                                       # za duża dla Groq: inny model niż autor
+        self.assertEqual(self.calls, ["gemini-3.7-flash", "gemini-3.8-flash"])
+
+    def test_powod_bledu(self):
+        for kod, t, w in [(429, "You exceeded your current quota, please check your plan and billing details. GenerateRequestsPerDay", "limit"),
+                          (429, "Quota exceeded ... GenerateRequestsPerMinutePerProject", "chwilowo"), (429, "limit: 0, model: x", "platne"),
+                          (429, "free-models-per-day", "limit"), (402, "Insufficient credits", "platne"), (403, "billing required", "platne"),
+                          (401, "no auth", "klucz"), (400, "API key not valid", "klucz"), (404, "model retired", "nie_ma"), (503, "", "chwilowo")]:
+            self.assertEqual(powod_bledu(kod, t), w, t)
+
+    def test_obserwator(self):
+        platne = self.ai(lambda m, n: (402, "pay"))
+        platne.sprawdz_dostep(["gemini", "groq"])
+        s1 = stan_ai.nowy({}, platne, 7, 1000)
+        self.assertEqual((s1["petla"], s1["od"], s1["dostawcy"]["gemini"]["stan"], s1["dostawcy"]["groq"]["stan"]), ("platne", stan_ai.iso(1000), "platne", "brak"))
+        # nadal płatne: data początku zostaje, a obserwator pyta przy każdym przebiegu
+        znow = self.ai(lambda m, n: (402, "pay"))
+        self.assertEqual(stan_ai.do_sprawdzenia(s1, znow, 1100), ["gemini"])
+        znow.sprawdz_dostep(["gemini"])
+        s2 = stan_ai.nowy(s1, znow, 7, 9000)
+        self.assertEqual(s2["od"], stan_ai.iso(1000))
+        # darmowy dostęp wrócił: pętla rusza
+        wrocil = self.ai(lambda m, n: {"ok": True})
+        wrocil.sprawdz_dostep(["gemini"])
+        s3 = stan_ai.nowy(s2, wrocil, 7, 20000)
+        self.assertEqual((s3["petla"], s3["od"]), ("dziala", stan_ai.iso(20000)))
+        self.assertEqual(stan_ai.do_sprawdzenia(s3, wrocil, 20100), [])
+        self.assertEqual(stan_ai.do_sprawdzenia(s3, wrocil, 20000 + 21 * 3600), ["gemini"])
+        # koniec dziennego limitu to czekanie, nie brak darmowego dostępu
+        limit = self.ai(lambda m, n: {"ok": True} if n == 1 else (429, "PerDay"))
+        limit.ask("x")
+        with self.assertRaises(BrakModelu):
+            limit.ask("x")
+        self.assertEqual(stan_ai.nowy(s3, limit, 7, 30000)["petla"], "czeka")
+
+    def test_raport(self):
+        self.assertEqual([limit_dnia(t) for t in ("PerDay, limit: 20, model: x", '"X-RateLimit-Limit":"50"', "(TPD): Limit 200,000, Used 1", "za dużo")], [20, 50, 200000, None])
+        s, t = {}, 1000
+        for n in (20, 20, 10):
+            ai = self.ai(lambda m, _: (429, f"PerDay limit: {n}, model"))
+            ai.sprawdz_dostep(["gemini"])
+            s, t = stan_ai.nowy(s, ai, 1, t, ["pr", "nieudany", "juz_jest"]), t + 9
+        z = s["dostawcy"]["gemini"]["zmniejszono"]
+        self.assertEqual((z["z"], z["na"]), (20, 10))
+        self.assertEqual(s["proby"], [True, False] * 3)
+
+    def test_json(self):
+        self.assertEqual(wytnij_json('<think>{"b"}</think> Jasne: {"a": 1} ok'), {"a": 1})
+
+
+if __name__ == "__main__":
+    unittest.main()
