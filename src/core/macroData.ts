@@ -74,6 +74,7 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'A091RC1Q027SBEA', name: 'Odsetki od długu federalnego', unit: 'mld USD rocznie', freq: 'Q', since: '1970-01-01' },
   { id: 'W006RC1Q027SBEA', name: 'Wpływy podatkowe rządu federalnego', unit: 'mld USD rocznie', freq: 'Q', since: '1970-01-01' },
   { id: 'GFDEBTN', name: 'Dług federalny USA', unit: 'mln USD', freq: 'Q', since: '1970-01-01' },
+  { id: 'TOTRESNS', name: 'Rezerwy bankowe USA', unit: 'mld USD', freq: 'M', since: '1970-01-01' },
   { id: 'STLFSI4', name: 'Stres finansowy St. Louis Fed', unit: 'pkt', freq: 'W', since: '1994-01-01' },
   { id: 'SAHMREALTIME', name: 'Reguła Sahm', unit: 'pp', freq: 'M', since: '1970-01-01' },
   { id: 'T10Y3M', name: 'Krzywa 10Y–3M', unit: 'pp', freq: 'D', since: '2000-01-01' },

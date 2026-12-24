@@ -489,6 +489,15 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.45.17",
+      "data": "24.12.2026",
+      "tytul": "Monitor rezerw bankowych USA (% PKB) w panelu stresu",
+      "punkty": [
+        "Dodano monitor rezerw bankowych USA w relacji do PKB (z serii FRED TOTRESNS i GDP) na karcie Stres finansowy i recesja.",
+        "Wskaźnik ostrzega przed spadkiem płynności sektora bankowego (<10% PKB), sygnalizując wymuszone luzowanie ilościowe i pivot Fed."
+      ]
+    },
+    {
       "wersja": "1.44.17",
       "data": "24.12.2026",
       "tytul": "Automat sugestii: od „Akceptuj” do nowej wersji aplikacji",
@@ -565,21 +574,6 @@
         "Formacja słupków działa jak w TradingView. Przeciągasz linię od początku do końca zakresu, a po puszczeniu na świecach pojawia się ich dokładna kopia w jednym kolorze. Kopię przeciągasz w dowolne miejsce, a kółka na końcach rozciągają ją w prawo i w lewo, w górę i w dół. Koniec poniżej początku odwraca ruch.",
         "Ustawienia formacji: kolor, tryb (słupki HL, słupki OC albo linia z otwarcia, maksimum, minimum lub zamknięcia), lustrzane odbicie i odwrócenie.",
         "Każdy rysunek ma pasek jak w TradingView: Kolor (paleta), Ustawienia, Zablokuj, Usuń i ⋯. W menu ⋯ jest kolejność wyświetlania (na pierwszy plan, wstecz, poziom wyżej i niżej), widoczność w interwałach, Klonuj i Ukryj. Ukryte rysunki wracają przez Oko ▾ → Pokaż ukryte rysunki."
-      ]
-    },
-    {
-      "wersja": "1.38.13",
-      "data": "21.12.2026",
-      "tytul": "Chart Lab: lewy pasek narzędzi jak w TradingView",
-      "punkty": [
-        "Pasek narzędzi w kolejności TradingView: Kursor, Linie, Fib, Formacje, Prognozy, Kształty, Tekst, Emotki, Zakres AI, Linijka, Powiększ, Magnes, Kontynuuj rysowanie, Blokada, Oko i Usuń. Każda grupa ma te same pozycje co w TradingView.",
-        "Kursor ▾: krzyżyk, kursor poziomy i pionowy, kropka, strzałka, demonstracyjny (ślad, który znika), magia, gumka (dotknij rysunek, żeby go usunąć) i dymek z wartościami świecy po dłuższym naciśnięciu.",
-        "Nowe narzędzia: płaski szczyt/dołek, kanał rozłączny, widły Schiffa, zmodyfikowane i inside; wachlarz i łuki oporu prędkości, czas fib oparty na trendzie, spirala, klin i wachlarz Fibonacciego, stały kwadrat i kwadrat Ganna; formacja Cypher; znacznik strzałki, obrócony prostokąt, ścieżka i polilinia z dowolną liczbą punktów, łuk, krzywa, podwójna krzywa; tabela, komentarz, obraz z telefonu, post z X i pomysł.",
-        "Prognozy: prognoza pozycji („Sukces” albo „Porażka”), formacja słupków, ghost feed, sektor i zakotwiczony profil wolumenu (z POC i obszarem wartości). Narzędzia pomiarowe są w tym samym panelu.",
-        "Emotki: emotikony w kategoriach, naklejki rynkowe (HODL, KUP, ATH…) i ikony. A+ i A− zmieniają wielkość.",
-        "Zakres AI: zaznacz zakres dat i zapytaj AI o ruch, wydarzenia albo technikę (Gemini na Twoim darmowym kluczu). Powiększ: zaznacz obszar, „Oddal” wraca. Magnes ▾: słaby, silny i dopasowanie do wskaźników.",
-        "Blokada ▾ (rysunki, wskaźniki, wszystko), Oko ▾ (także pozycje), Usuń ▾ (rysunki, wskaźniki albo oba, opcja usuwania zablokowanych).",
-        "Markery na wykresie pod Chart Lab są domyślnie zwinięte: widać tylko nagłówek i ile markerów jest włączonych. Dotknij, żeby rozwinąć."
       ]
     }
   ]

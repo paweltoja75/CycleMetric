@@ -26,6 +26,7 @@ export const STRESS: StressDef[] = [
   { id: 'CLAIMS_RISE', name: 'Wnioski o zasiłek ponad dołkiem roku', badHigh: true, note: 'średnia 4 tyg. względem najniższej z 52 tyg.; +20–30% wyprzedzało recesje (memo Cowena, maj 2026)', unit: '%', dec: 1 },
   { id: 'ENERGY_YOY', name: 'Inflacja energii r/r (CPI energia)', badHigh: true, note: 'BLS przez FRED, darmowy odpowiednik danych EIA; drożejąca energia wiąże Fedowi ręce', unit: '%', dec: 1 },
   { id: 'EPUTRADE', name: 'Niepewność handlowa (cła, wojny handlowe)', badHigh: true, note: 'indeks z artykułów o cłach i polityce handlowej; skoki zbiegały się z ucieczką od ryzyka (2018, 2025)', unit: 'pkt', dec: 0 },
+  { id: 'RESERVES_GDP', name: 'Rezerwy bankowe USA / PKB', badHigh: false, note: 'niski poziom (<10% PKB) wymusza koniec QT i pivot Fed', unit: '%', dec: 1 },
 ];
 
 /** Percentyl ostatniej wartości w całej historii serii (0–1). */
@@ -44,6 +45,7 @@ export function derived(id: string, get: (id: string) => Point[] | undefined): P
   if (id === 'INT_TAX') {
     return quarterRatio(get('A091RC1Q027SBEA'), get('W006RC1Q027SBEA'), 100);
   }
+  if (id === 'RESERVES_GDP') return reservesToGdp(get('TOTRESNS'), get('GDP'));
   if (id === 'INT_DEF') return quarterRatio(get('A091RC1Q027SBEA'), get('FDEFX'), 100);
   if (id === 'BUFFETT') return quarterRatio(get('NCBEILQ027S'), get('GDP'), 0.1); // mln USD / (mld USD × 1000) × 100
   if (id === 'FED_NEUTRAL') return fedVsNeutral(get('DFEDTARU') ?? [], get('FEDTARMDLR') ?? []);
@@ -79,6 +81,16 @@ export function fedVsNeutral(upper: Point[], neutral: Point[]): Point[] {
     if (n != null) out.push([t, v - 0.125 - n]);
   }
   return out.reverse();
+}
+
+export function reservesToGdp(reserves: Point[] | undefined, gdp: Point[] | undefined): Point[] {
+  if (!reserves?.length || !gdp?.length) return [];
+  const out: Point[] = [];
+  for (const [t, v] of reserves) {
+    const g = valueAt(gdp, t);
+    if (g && g > 0) out.push([t, (v / g) * 100]);
+  }
+  return out;
 }
 
 export function stressRows(get: (id: string) => Point[] | undefined): { rows: StressRow[]; total: number | null } {

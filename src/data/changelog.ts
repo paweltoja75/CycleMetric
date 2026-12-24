@@ -20,6 +20,16 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.45.17',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Monitor rezerw bankowych USA (% PKB) w panelu stresu',
+    items: [
+      'Dodano monitor rezerw bankowych USA w relacji do PKB (z serii FRED TOTRESNS i GDP) na karcie Stres finansowy i recesja.',
+      'Wskaźnik ostrzega przed spadkiem płynności sektora bankowego (<10% PKB), sygnalizując wymuszone luzowanie ilościowe i pivot Fed.',
+    ],
+  },
+  {
     version: '1.44.17',
     changes: ['new'],
     date: '24.12.2026',
