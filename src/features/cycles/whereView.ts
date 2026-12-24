@@ -9,6 +9,7 @@ import { upcoming } from '../macro/events';
 import { REGIME_COLORS } from '../../math/signals2212';
 import { ensureRealized } from '../../core/realized';
 import { regimeNow } from '../risk/regimeNow';
+import { cachedProtocol, loadProtocol } from '../../core/protocolData';
 import { bar, countdown, dateStr, dateUtc, esc, fx, live, navAttr, sgn } from '../ui';
 
 const MONTHS = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
@@ -73,11 +74,22 @@ export function clocks(now = Date.now()): Clock[] {
     const o = rg.odds.find((x) => x.level === rg.level)!;
     out.push({ title: 'Reżim cyklu', tag: 'obliczone', value: `${rg.level} · ${fx(rg.now, 2)}`, frac: rg.now, color: REGIME_COLORS[rg.level], sub: `Z ryzyka ceny, luki do ceny realizowanej i kompresji zmienności. ${o.up365 == null ? 'Za mało historii na statystykę.' : `Po takim reżimie BTC był wyżej po roku w ${fx(o.up365, 0)}% tygodni, po 90 dniach w ${fx(o.up90, 0)}%.`}`, nav: { page: 'analiza', feat: 'riskchart' } });
   }
+  const proto = cachedProtocol();
+  const deployedBips = proto?.bips.filter((b) => ['Final', 'Active', 'Deployed', 'Complete'].includes(b.status)).length ?? 0;
+  out.push({
+    title: 'Faza ryzyka kryptograficznego',
+    tag: proto?.core ? proto.core.tag : 'protokół',
+    value: `${deployedBips}/7 BIP-ów`,
+    frac: deployedBips / 7,
+    sub: `Ochrona kwantowa (BIP 360/361) i soft forki. Core: ${proto?.core?.tag ?? 'pobieranie...'}. Aktualizacja protokołu kluczowa dla bezpieczeństwa.`,
+    nav: { page: 'analiza', feat: 'hashribbons' },
+  });
   return out;
 }
 
 export function mountWhere(el: HTMLElement): void {
   ensureRealized(el);
+  loadProtocol().then(() => {});
   live(
     el,
     () => {
