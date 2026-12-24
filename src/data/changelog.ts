@@ -20,6 +20,15 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.49.17',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Dodanie formuły i składowych Terminal Price opartego o CDD',
+    items: [
+      'Dodano obliczenia i testy dla Terminal Price (Transferred Price / 21 z uwzględnieniem Coin Days Destroyed) oraz rozszerzono opis w module on-chain.',
+    ],
+  },
+  {
     version: '1.48.17',
     changes: ['new'],
     date: '24.12.2026',
