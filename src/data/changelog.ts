@@ -20,6 +20,16 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.52.18',
+    changes: ['fix'],
+    date: '24.12.2026',
+    title: 'Chart Lab: stała wielkość wykresu na pełnym ekranie',
+    items: [
+      'Na pełnym ekranie dodanie wskaźników (Mayer, Ryzyko 0–1 itd.) nie zwęża już wykresu. Panele są pod nim: przewiń palcem w dół albo dotknij „↓ Wskaźniki”.',
+      'Po ręcznym ustawieniu skali ceny pionowy ruch palca nadal przesuwa cenę; do wskaźników przewiniesz wtedy przyciskiem albo ruchem po osi czasu.',
+    ],
+  },
+  {
     version: '1.52.17',
     changes: ['new'],
     date: '24.12.2026',

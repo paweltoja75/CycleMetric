@@ -117,6 +117,13 @@ export interface ChartOptions {
   onText?: (d: Drawing) => void;
   onRange?: (fromT: number, toT: number) => void;
   indicators?: ActiveIndicator[];
+  /**
+   * Panele wskaźników nie zabierają miejsca wykresowi: płótno rośnie w dół, a `host` się przewija
+   * (pełny ekran Chart Lab). Bez tego panele mieszczą się w wysokości `host`.
+   */
+  scrollPanes?: boolean;
+  /** zmiana przewinięcia albo liczby paneli (tylko przy `scrollPanes`) */
+  onPaneScroll?: (top: number, max: number, panes: number) => void;
 }
 
 const STORE_KEY = 'cm_drawings_v1';
@@ -137,11 +144,12 @@ type Drag =
   | { kind: 'pan'; x0: number; from0: number; to0: number; y0: number; min0: number; max0: number; moved: boolean }
   | { kind: 'pinch'; d0: number; from0: number; to0: number; mid: number }
   | { kind: 'price'; y0: number; min0: number; max0: number }
-  | { kind: 'time'; x0: number; from0: number; to0: number }
+  | { kind: 'time'; x0: number; from0: number; to0: number; moved: boolean }
   | { kind: 'draw'; id: string }
   | { kind: 'move'; id: string; start: Anchor; orig: Anchor[] }
   | { kind: 'handle'; id: string; idx: number }
   | { kind: 'cross' }
+  | { kind: 'scroll'; y0: number; top0: number; lastY: number; lastT: number; v: number }
   | { kind: 'sel' }
   | { kind: 'trail' };
 
@@ -228,12 +236,21 @@ export class ChartEngine {
   private W = 300;
   private H = 300;
   private raf = 0;
+  /** wysokość widocznego okna (bez paneli poniżej, gdy `scrollPanes`) */
+  private viewH = 300;
+  private glide = 0;
   private indOut: Array<{ a: ActiveIndicator; out: IndOut; kind: string; name: string }> = [];
 
   constructor(private host: HTMLElement, private opts: ChartOptions) {
     this.canvas = document.createElement('canvas');
     this.canvas.style.cssText = 'display:block;width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none';
     host.appendChild(this.canvas);
+    if (opts.scrollPanes) {
+      host.style.overflowY = 'auto';
+      host.style.overscrollBehavior = 'contain';
+      host.style.scrollbarWidth = 'none';
+      host.addEventListener('scroll', this.emitScroll);
+    }
     this.ctx = this.canvas.getContext('2d') as CanvasRenderingContext2D;
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(host);
@@ -345,13 +362,13 @@ export class ChartEngine {
     const ctx = this.indCtx();
     const grp = visGroup(this.opts.timeframe);
     this.indOut = [];
-    if (this.indHidden) return;
-    for (const a of this.opts.indicators ?? []) {
+    for (const a of this.indHidden ? [] : (this.opts.indicators ?? [])) {
       if (a.hidden || a.hideOn?.includes(grp)) continue;
       const def = indicatorDef(a.id);
       const out = def ? runIndicator(a, this.bars, ctx) : null;
       if (def && out) this.indOut.push({ a, out, kind: def.kind, name: def.name });
     }
+    if (this.opts.scrollPanes) this.fitCanvas();
   }
 
   private get panes(): Array<{ a: ActiveIndicator; out: IndOut; kind: string; name: string }> {
@@ -361,6 +378,7 @@ export class ChartEngine {
   private get paneTotal(): number {
     const n = this.panes.length;
     if (!n) return 0;
+    if (this.opts.scrollPanes) return n * PANE_H;
     const ph = Math.min(PANE_H, Math.max(56, (this.H - AXIS_H) * 0.22));
     return Math.min(n * ph, (this.H - AXIS_H) * 0.55);
   }
@@ -661,6 +679,8 @@ export class ChartEngine {
   destroy(): void {
     this.ro.disconnect();
     cancelAnimationFrame(this.raf);
+    cancelAnimationFrame(this.glide);
+    this.host.removeEventListener('scroll', this.emitScroll);
     if (this.longPress) clearTimeout(this.longPress);
     this.canvas.remove();
   }
@@ -669,13 +689,55 @@ export class ChartEngine {
 
   private resize(): void {
     const r = this.host.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
     this.W = Math.max(100, r.width);
-    this.H = Math.max(100, r.height);
-    this.canvas.width = Math.round(this.W * dpr);
-    this.canvas.height = Math.round(this.H * dpr);
-    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    this.viewH = Math.max(100, r.height);
+    this.fitCanvas();
     this.draw();
+  }
+
+  /** Dopasowuje płótno do okna; przy `scrollPanes` dokłada pod wykresem miejsce na panele wskaźników. */
+  private fitCanvas(): void {
+    const dpr = window.devicePixelRatio || 1;
+    const scroll = !!this.opts.scrollPanes;
+    this.H = this.viewH + (scroll ? this.paneTotal : 0);
+    const w = Math.round(this.W * dpr);
+    const h = Math.round(this.H * dpr);
+    if (this.canvas.width !== w || this.canvas.height !== h) {
+      this.canvas.width = w;
+      this.canvas.height = h;
+      if (scroll) this.canvas.style.height = `${this.H}px`;
+    }
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (scroll) this.emitScroll();
+  }
+
+  /** O ile można przewinąć wykres w dół do paneli wskaźników. */
+  private get scrollMax(): number {
+    return this.opts.scrollPanes ? Math.max(0, this.H - this.viewH) : 0;
+  }
+
+  private emitScroll = (): void => {
+    this.opts.onPaneScroll?.(this.host.scrollTop, this.scrollMax, this.panes.length);
+  };
+
+  /** Przewija do paneli wskaźników (true) albo z powrotem na sam wykres (false). */
+  scrollToPanes(down: boolean): void {
+    cancelAnimationFrame(this.glide);
+    this.host.scrollTo({ top: down ? this.scrollMax : 0, behavior: 'smooth' });
+  }
+
+  /** Rozpęd po puszczeniu palca; v w px/ms. */
+  private startGlide(v: number): void {
+    let last = performance.now();
+    const step = (now: number): void => {
+      const dt = Math.min(40, now - last);
+      last = now;
+      const before = this.host.scrollTop;
+      this.host.scrollTop = before + v * dt;
+      v *= Math.exp(-dt / 325);
+      if (Math.abs(v) > 0.03 && (v > 0 ? before < this.scrollMax - 1 : before > 0)) this.glide = requestAnimationFrame(step);
+    };
+    this.glide = requestAnimationFrame(step);
   }
 
   private get plotW(): number {
@@ -914,6 +976,7 @@ export class ChartEngine {
   }
 
   private onDown(e: PointerEvent): void {
+    cancelAnimationFrame(this.glide);
     try {
       this.canvas.setPointerCapture(e.pointerId);
     } catch {
@@ -946,7 +1009,7 @@ export class ChartEngine {
       return;
     }
     if (reg === 'time') {
-      this.drag = { kind: 'time', x0: x, from0: this.from, to0: this.to };
+      this.drag = { kind: 'time', x0: x, from0: this.from, to0: this.to, moved: false };
       return;
     }
     if (reg === 'pane') {
@@ -1103,6 +1166,16 @@ export class ChartEngine {
     if (this.drag && (this.drag.kind === 'move' || this.drag.kind === 'handle')) saveDrawings(this.all);
   }
 
+  /**
+   * Pionowy ruch palca przewija do paneli wskaźników. Na samym wykresie tylko przy automatycznej skali:
+   * po ręcznym ustawieniu skali pionowy ruch przesuwa cenę (przewija wtedy oś czasu i panele).
+   */
+  private wantsScroll(g: Drag, x: number, y: number): boolean {
+    if (!this.scrollMax || !((g.kind === 'pan' || g.kind === 'time') && !g.moved)) return false;
+    if (Math.abs(y - this.downAt.y) <= Math.abs(x - this.downAt.x) * 1.2) return false;
+    return this.auto || this.region(this.downAt.x, this.downAt.y) !== 'plot';
+  }
+
   private onMove(e: PointerEvent): void {
     const { x, y } = this.local(e);
     if (!this.pointers.has(e.pointerId)) {
@@ -1125,8 +1198,24 @@ export class ChartEngine {
       clearTimeout(this.longPress);
       this.longPress = null;
     }
+    if (moved && this.wantsScroll(g, x, y)) {
+      this.opts.onEvent?.(null, x, y);
+      this.cross = null;
+      this.drag = { kind: 'scroll', y0: e.clientY, top0: this.host.scrollTop, lastY: e.clientY, lastT: e.timeStamp, v: 0 };
+      return;
+    }
 
     switch (g.kind) {
+      case 'scroll': {
+        this.host.scrollTop = g.top0 + g.y0 - e.clientY;
+        const dt = e.timeStamp - g.lastT;
+        if (dt > 0) {
+          g.v = 0.6 * ((g.lastY - e.clientY) / dt) + 0.4 * g.v;
+          g.lastY = e.clientY;
+          g.lastT = e.timeStamp;
+        }
+        return;
+      }
       case 'pinch': {
         if (this.pointers.size < 2) return;
         const [p, q] = [...this.pointers.values()];
@@ -1171,6 +1260,8 @@ export class ChartEngine {
         break;
       }
       case 'time': {
+        if (!moved && !g.moved) return;
+        g.moved = true;
         const k = Math.exp(-(x - g.x0) * 0.006);
         const span = (g.to0 - g.from0) * k;
         this.to = g.to0;
@@ -1244,6 +1335,11 @@ export class ChartEngine {
     if (this.pointers.size) return;
     this.drag = null;
 
+    if (g?.kind === 'scroll') {
+      if (e.type === 'pointerup' && e.timeStamp - g.lastT < 80 && Math.abs(g.v) > 0.1) this.startGlide(g.v);
+      this.draw();
+      return;
+    }
     if (g?.kind === 'sel') {
       this.finishSel();
       return;
@@ -1329,6 +1425,10 @@ export class ChartEngine {
   private onWheel(e: WheelEvent): void {
     e.preventDefault();
     const { x, y } = this.local(e);
+    if (this.scrollMax && this.region(x, y) === 'pane') {
+      this.host.scrollTop += e.deltaY;
+      return;
+    }
     const k = e.deltaY > 0 ? 1.12 : 1 / 1.12;
     if (this.region(x, y) === 'price') {
       const a = this.tr(this.yMin);
