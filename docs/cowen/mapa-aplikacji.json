@@ -489,6 +489,14 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.52.19",
+      "data": "24.12.2026",
+      "tytul": "Chart Lab: stała wielkość wykresu także bez pełnego ekranu",
+      "punkty": [
+        "W zwykłym widoku Chart Lab wskaźniki też nie zwężają już wykresu. Są pod nim: przewiń palcem po wykresie albo dotknij „↓ Wskaźniki”."
+      ]
+    },
+    {
       "wersja": "1.52.18",
       "data": "24.12.2026",
       "tytul": "Chart Lab: stała wielkość wykresu na pełnym ekranie",
@@ -560,14 +568,6 @@
         "Surowce: cena złota na tle modelu z dolara i realnych stóp.",
         "ETF: ile BTC mają rządy.",
         "Obserwacja dna i Gdzie jesteśmy: tydzień kapitulacji z dużym wolumenem i długim dolnym knotem."
-      ]
-    },
-    {
-      "wersja": "1.46.17",
-      "data": "24.12.2026",
-      "tytul": "Cykle: dodaj marker Faza ryzyka kryptograficznego w Gdzie jesteśmy",
-      "punkty": [
-        "Dodano marker 'Faza ryzyka kryptograficznego' w zakładce Analiza → Cykle → Gdzie jesteśmy, wskazujący postęp aktualizacji protokołu i ochrony kwantowej."
       ]
     }
   ]
