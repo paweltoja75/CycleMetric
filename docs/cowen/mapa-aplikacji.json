@@ -489,6 +489,14 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.53.19",
+      "data": "24.12.2026",
+      "tytul": "Globalna płynność netto (Top 5) z poziomami 25 i 30 bln USD",
+      "punkty": [
+        "W karcie Płynność netto Fed dodano przełącznik Global Net Liquidity (Top 5) z czytelnymi poziomami referencyjnymi na 25 i 30 bilionów USD."
+      ]
+    },
+    {
       "wersja": "1.52.19",
       "data": "24.12.2026",
       "tytul": "Chart Lab: stała wielkość wykresu także bez pełnego ekranu",
@@ -553,21 +561,6 @@
         "Dodano licznik statystyczny 'Zachowanie po kapitulacji' monitorujący epizody spadków o >25% w 3 dni w karcie Dziś przypomina.",
         "Wprowadzono obliczenia historycznych retestów i pogłębień dołka w oknie 90 dni na wzór badania Glassnode.",
         "Dodano serię Terminal Price i Balanced Price w sekcji Analiza → Ryzyko → On-chain wraz z sygnalizacją braku manii cyklu."
-      ]
-    },
-    {
-      "wersja": "1.47.17",
-      "data": "24.12.2026",
-      "tytul": "Komplet zaakceptowanych sugestii",
-      "punkty": [
-        "Stres: rezerwy banków USA do PKB z progami 10% i 8% oraz presja refinansowania długu firm.",
-        "On-chain: nowe tryby „Terminal i Balanced”, „Stare monety i straty” i „Duże portfele”. Dane dociągają się po kilka dziennie, bo darmowe źródło ma limit.",
-        "Hash Ribbons: próg opłacalności koparek w J/TH przy cenie prądu w USA, indeks ryzyka kwantowego i monety nieruszane ponad 10 lat.",
-        "Płynność: ryzyko płynności 0–1 i stablecoiny na wykresie obok BTC, rezerwy walutowe Chin.",
-        "Krzywa rentowności: sygnał, gdy krzywa się spłaszcza, a złoto i BTC spadają naraz.",
-        "Surowce: cena złota na tle modelu z dolara i realnych stóp.",
-        "ETF: ile BTC mają rządy.",
-        "Obserwacja dna i Gdzie jesteśmy: tydzień kapitulacji z dużym wolumenem i długim dolnym knotem."
       ]
     }
   ]

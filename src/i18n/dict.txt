@@ -2829,3 +2829,7 @@ Zagraniczne zakupy papierów USA (TIC)|Foreign TIC Purchases of US Securities
 Zagraniczne TIC|Foreign TIC
 ↓ Wskaźniki: #|↓ Indicators: #
 ↑ Wykres|↑ Chart
+Global Net Liquidity (Top 5)|Global Net Liquidity (Top 5)
+Poziom 25 bln USD|25 Trillion USD Level
+Poziom 30 bln USD|30 Trillion USD Level
+Global Net Liquidity|Global Net Liquidity
