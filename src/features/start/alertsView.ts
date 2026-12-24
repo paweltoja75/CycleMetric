@@ -7,6 +7,8 @@ import { hashRibbons } from '../../math/hashRibbons';
 import { inversionClock, recessionProbNow } from '../../math/yieldCurve';
 import { diff } from '../macro/curveView';
 import { crowdInputs } from '../sentiment/crowdSignals';
+import { automatInfo, cachedStan } from '../../core/automatStan';
+import { creatorMode } from '../../core/creators';
 import { esc, fx, live, navAttr } from '../ui';
 
 /**
@@ -15,7 +17,7 @@ import { esc, fx, live, navAttr } from '../ui';
  */
 export interface Alert { text: string; cls: 'ok' | 'wa' | 'er'; nav: Record<string, unknown> }
 
-export interface AlertInput { risk?: number | null; fng?: number | null; levHot?: boolean; hashCap?: boolean; sahm?: number | null; sthRatio?: number | null; social?: number | null; capitAgo?: number | null; uninvDays?: number | null; recProb?: number | null; mri?: { last: number; q10: number; q90: number } | null; tmmGap?: number | null; stableOff?: boolean; mid?: { now: number; days: number } | null }
+export interface AlertInput { risk?: number | null; fng?: number | null; levHot?: boolean; hashCap?: boolean; sahm?: number | null; sthRatio?: number | null; social?: number | null; capitAgo?: number | null; uninvDays?: number | null; recProb?: number | null; mri?: { last: number; q10: number; q90: number } | null; tmmGap?: number | null; stableOff?: boolean; mid?: { now: number; days: number } | null; automat?: string | null }
 
 export function buildAlerts(i: AlertInput): Alert[] {
   const a: Alert[] = [];
@@ -42,6 +44,7 @@ export function buildAlerts(i: AlertInput): Alert[] {
   if (i.stableOff) a.push({ text: 'Dominacja stablecoinów ponad maksimum 90 dni: ucieczka od ryzyka', cls: 'wa', nav: { page: 'analiza', feat: 'stables' } });
   if (i.sthRatio != null && i.sthRatio < 1) a.push({ text: `Cena pod kosztem nowych kupujących (STH ${fx(i.sthRatio, 2)}×): struktura bessy`, cls: i.sthRatio < 0.85 ? 'ok' : 'wa', nav: { page: 'analiza', an: 'risk', rk: 2, find: 'Koszt nabycia' } });
   if (i.sthRatio != null && i.sthRatio > 1.3) a.push({ text: `Cena ${fx((i.sthRatio - 1) * 100, 0)}% nad kosztem STH: przegrzanie`, cls: 'er', nav: { page: 'analiza', an: 'risk', rk: 2, find: 'Koszt nabycia' } });
+  if (i.automat) a.push({ text: i.automat, cls: 'er', nav: { inbox: 'sug' } });
   return a;
 }
 
@@ -54,6 +57,7 @@ export function mountAlerts(el: HTMLElement): void {
     const list = buildAlerts({
       risk: D.risk ?? null,
       fng: D.ext?.fng?.value ?? null,
+      automat: (() => { const s = creatorMode() ? cachedStan() : null; return s ? automatInfo(s).alert : null; })(),
       levHot: localStorage.getItem('cm_ntf_lev') === '1',
       hashCap: h?.length ? hashRibbons(h)?.state === 'capitulation' : false,
       sahm,

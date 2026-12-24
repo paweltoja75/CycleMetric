@@ -20,6 +20,8 @@ jobs:
     steps:
       - name: Pobierz kod repozytorium
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # testy i budowanie nie potrzebują prawa zapisu do repo
 
       - name: Skonfiguruj Node.js
         uses: actions/setup-node@v4

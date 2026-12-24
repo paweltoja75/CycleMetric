@@ -24,6 +24,12 @@ STATUS_RULE = """Zanim zaproponujesz cokolwiek, sprawdź MAPĘ APLIKACJI, JUŻ W
 - "status":"nowe" tylko dla rzeczy, których w aplikacji naprawdę nie ma.
 Lepiej zero sugestii niż powtórka."""
 
+# Zasady Saz (24.12.2026), pełny opis: docs/przeglad-cykli.md. Czytają je wszystkie automaty, które coś sugerują.
+CYCLE_RULE = """Każda sugestia ma działać w każdym cyklu Bitcoina, przy 50 tys. i przy 250 tys. USD.
+- Nie proponuj stałych kwot ani zakresów (np. strefa 45–50 tys. USD). Podaj miarę względną: odległość od szczytu cyklu, wielokrotność
+  ceny realizowanej lub średniej 200-tygodniowej, percentyl, ryzyko 0–1. Gdy się nie da, nie rób z tego sugestii.
+- Nie proponuj usuwania wskaźników ani danych, nawet gdy teraz słabo trafiają: mogą się przydać w następnym cyklu. Proponuj naprawę lub przeróbkę."""
+
 
 def norm(t):
     """Tekst do porównań: małe litery, bez znaków i liczb w nawiasach, pierwsze 80 znaków."""
@@ -72,7 +78,7 @@ def asked_text(n=45, limit=5000):
 
 def known_text(short=False):
     """Blok do promptu: zasada statusu + co już jest + co już zgłoszono (short: mniejszy, dla modeli z małym limitem tokenów)."""
-    parts = (STATUS_RULE, built_text(1800 if short else 3500), asked_text(25 if short else 45, 2500 if short else 5000))
+    parts = (STATUS_RULE, CYCLE_RULE, built_text(1800 if short else 3500), asked_text(25 if short else 45, 2500 if short else 5000))
     return "\n".join(x for x in parts if x)
 
 

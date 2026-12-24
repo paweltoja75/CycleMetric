@@ -4,6 +4,7 @@
  */
 import { bulkIssues, cachedCowen, decide, decisions, issueUrl, loadCowen, markSeen, suggKey, suggestionsBySection, unseenCount, type Episode, type Sugg } from '../../core/cowenFeed';
 import { esc } from '../ui';
+import { AUTOMAT_URL, automatInfo, cachedStan, dostawcyText, loadStan } from '../../core/automatStan';
 import { COWEN_ID, MAX_CREATORS, MAX_PER_DAY, analyzingNow, isAnalyzing, onRunChange, onRunStatus, retryInfo, runStatus, learnedCap, phoneBudget, creatorMode, creators, geminiKey, unlockAuthor, resolveChannel, videoMeta, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
 import { analyzeNow, analyzePending, interruptedRun, relinkCached, retryOverloaded, AUTO_EDIT_URL, autoChannelIssue, isAuto } from '../../core/cowenFeed';
 import { addLinks, filmIssue, linkOf, parseVideoLinks, patchLink, removeLink, type LinkMeta } from '../../core/videoLinks';
@@ -155,6 +156,15 @@ function episodesHtml(eps: Episode[]): string {
   return row + (shown.length ? shown.map(episodeCard).join('') : `<p class="sm">${empty}</p>`);
 }
 
+/** Pasek automatu nad sugestiami (tylko autor): czy ma darmowy limit i ile sugestii czeka. */
+function automatHtml(): string {
+  const s = cachedStan();
+  if (!s) return '';
+  const i = automatInfo(s);
+  return `<details class="card" style="padding:0 12px;margin:8px 0"><summary class="row" style="min-height:44px;cursor:pointer"><span>Automat sugestii${s.kolejka ? ` <span class="sm">w kolejce: ${s.kolejka}</span>` : ''}</span><span class="chip ${i.cls}">${i.label}</span></summary>
+<p class="sm">${i.text}</p>${dostawcyText(s).map(([n, t]) => `<div class="row sm" style="min-height:28px"><span>${n}</span><b>${t}</b></div>`).join('')}<div class="cw-act"><a class="cw-b" href="${AUTOMAT_URL}" target="_blank" rel="noopener">Przebiegi na GitHubie</a></div></details>`;
+}
+
 function suggestionsHtml(eps: Episode[]): string {
   const g = suggestionsBySection(eps);
   if (!g.length) return '<p class="sm">Sugestie pojawią się po pierwszej analizie odcinka.</p>';
@@ -193,7 +203,7 @@ function suggestionsHtml(eps: Episode[]): string {
   }
   const rej = sgF === 'ok' ? [] : g.flatMap(([k, v]) => v.filter((s) => dec[suggKey(s.ep.id, s.text)] === 'no').map((s) => item(k, s)));
   const none = !open && !rej.length ? `<p class="sm">${sgF === 'ok' ? 'Nie ma jeszcze zaakceptowanych sugestii.' : 'Wszystkie sugestie są zaakceptowane.'}</p>` : '';
-  return row + `<p class="sm">${gh ? 'Akceptuj otwiera gotowe zgłoszenie na GitHubie (kliknij tam „Create”). Nic nie zmienia się w aplikacji samo.' : 'Akceptuj zapisuje sugestię na Twojej liście. Nic nie zmienia się w aplikacji samo.'}</p>` + bulk + open + none +
+  return row + (gh ? automatHtml() : '') + `<p class="sm">${gh ? 'Akceptuj otwiera gotowe zgłoszenie na GitHubie (kliknij tam „Create”). Resztę robi automat: darmowe AI pisze kod, testy go sprawdzają i powstaje nowa wersja aplikacji.' : 'Akceptuj zapisuje sugestię na Twojej liście. Nic nie zmienia się w aplikacji samo.'}</p>` + bulk + open + none +
     (rej.length ? `<details><summary>Odrzucone <span class="sm">(${rej.length})</span></summary><ul class="cw-ul">${rej.join('')}</ul></details>` : '');
 }
 
@@ -268,6 +278,9 @@ const live = (): boolean => !!document.getElementById('cwSeg') && !!document.get
 let stopRun: (() => void) | null = null;
 const RUN_TXT = 'Analizuję cały film (obraz i dźwięk), to trwa do 5 minut. Możesz zamknąć to okno, ale nie zamykaj aplikacji i nie przełączaj się na inną.';
 onRunStatus((id, t) => { const el = document.querySelector<HTMLElement>(`[data-st="${CSS.escape(id)}"]`); if (el) el.textContent = t || RUN_TXT; });
+/** Otwiera Wiadomości na wybranej zakładce (np. z alertu na Starcie). */
+export function openInbox(tab: Tab): void { curTab = tab; open(); }
+
 function open(): void {
   let shown: Episode[] = [];
   const show = (eps: Episode[], tab: Tab = curTab) => {
@@ -436,7 +449,7 @@ export function mountCowenButton(): void {
   b.onclick = open;
   const badge = (eps: Episode[]) => setBadge(unseenCount(eps) + unseenCount(arts));
   const tick = () => loadArticles().then((a) => { arts = a.items; }).catch(() => { /* offline */ })
-    .then(() => loadCowen())
+    .then(() => { if (creatorMode()) loadStan().catch(() => { /* offline */ }); return loadCowen(); })
     .then((x) => { badge(x.episodes); return analyzePending(); })
     .then((done) => { const n = done ? cachedCowen() : null; if (n) badge(n.episodes); })
     .catch(() => { /* offline */ });

@@ -489,6 +489,17 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.44.17",
+      "data": "24.12.2026",
+      "tytul": "Automat sugestii: od „Akceptuj” do nowej wersji aplikacji",
+      "punkty": [
+        "Zaakceptowane sugestie wdraża teraz automat na GitHubie: darmowe AI pisze kod, testy go sprawdzają i powstaje nowa wersja aplikacji.",
+        "Wiadomości → Sugestie: pasek „Automat sugestii” pokazuje, ile sugestii czeka i czy darmowe AI mają jeszcze limit.",
+        "Pomoc i aktualizacje: notka, gdy darmowe AI mają kłopot, np. zmniejszony limit albo nieudane próby. Bez kłopotów notki nie ma.",
+        "Gdy darmowy dostęp do AI zniknie, na Starcie pojawi się alert. Automat sam nic nie kupi i ruszy, gdy darmowy limit wróci."
+      ]
+    },
+    {
       "wersja": "1.43.17",
       "data": "24.12.2026",
       "tytul": "Wrzuć film do analizy: link z YouTube i kolejka",
@@ -569,17 +580,6 @@
         "Zakres AI: zaznacz zakres dat i zapytaj AI o ruch, wydarzenia albo technikę (Gemini na Twoim darmowym kluczu). Powiększ: zaznacz obszar, „Oddal” wraca. Magnes ▾: słaby, silny i dopasowanie do wskaźników.",
         "Blokada ▾ (rysunki, wskaźniki, wszystko), Oko ▾ (także pozycje), Usuń ▾ (rysunki, wskaźniki albo oba, opcja usuwania zablokowanych).",
         "Markery na wykresie pod Chart Lab są domyślnie zwinięte: widać tylko nagłówek i ile markerów jest włączonych. Dotknij, żeby rozwinąć."
-      ]
-    },
-    {
-      "wersja": "1.37.13",
-      "data": "21.12.2026",
-      "tytul": "Trafność sygnałów, „Dziś przypomina…” i sugestie bez powtórek",
-      "punkty": [
-        "Dno i szczyt: przy każdym warunku widać, jak często trafiał w historii („w historii 6 z 7, po roku mediana +120%”). Pod listami zwinięty „Ranking trafności sygnałów”: trafność od 2012 r., co BTC zrobił po 90 dniach i po roku, i czy warunek jest spełniony teraz.",
-        "Cykle → Gdzie jesteśmy: nowa karta „Dziś przypomina…”. Ostatnie pół roku BTC nałożone na trzy najbardziej podobne okresy z historii. Przesuwasz palcem i widzisz dzień dziś i ten sam dzień wtedy, z datami i cenami, a za linią „dziś” to, co działo się dalej.",
-        "Memo dnia: najtrafniejszy spełniony sygnał i jedno zdanie „przypomina…” z linkiem do wykresu.",
-        "Automaty YouTube i artykułów (i analiza w telefonie) dostają listę tego, co już jest w aplikacji, i sugestii już zgłoszonych. Powtórki i rzeczy, które już mamy, nie trafiają do Sugestii ani do „Akceptuj wszystkie”; rozbudowa istniejącej karty ma znacznik „rozszerza”."
       ]
     }
   ]

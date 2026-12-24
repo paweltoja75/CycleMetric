@@ -1,0 +1,26 @@
+{
+ "opis": "Rzeczy w aplikacji przywiązane do jednego cyklu BTC (stałe ceny i daty). Zasady: docs/przeglad-cykli.md. Wyniki kolejnych przeglądów zapisuje automat w zgłoszeniach „Przegląd cyklu”.",
+ "rzeczy": [
+  {
+   "id": "poziomy-z-raportow",
+   "od": 2026,
+   "gdzie": "Analiza → Kompas → Teraz → Szczegóły → Poziomy, karta „Poziomy do obserwacji” (src/ui/shell.js, funkcja lvl)",
+   "co": "Ceny wpisane na stałe z raportów jesieni 2026: balanced price 38 000, percentyle kwantylowe 72 100 i 127 100, złoty kieszonek 47–67 tys. USD.",
+   "przerobka": "Policz poziomy na żywo z danych, które aplikacja już ma: cena realizowana z on-chain, percentyle z siatki kwantylowej (src/math/quantileFan.ts), złoty kieszonek jako zniesienie 61,8–65% ruchu od dna poprzedniego cyklu do ostatniego szczytu cyklu (detectCycles w src/math/cycleStats.ts). Pokaż też odległość ceny w procentach. Poziomu, którego nie da się policzyć, nie pokazuj. Nic nie może być wpisaną kwotą."
+  },
+  {
+   "id": "podloga-ceny",
+   "od": 2026,
+   "gdzie": "Analiza → Chart Lab → wskaźnik „Podłoga ceny (Floor Support)” (src/math/indicators.ts, id floor)",
+   "co": "Domyślna strefa 40 000–42 500 USD z jednego odcinka.",
+   "przerobka": "Domyślna strefa jako wielokrotność średniej 200-tygodniowej liczonej z wykresu, z parametrami dół i góra w procentach tej średniej, żeby działała przy każdej cenie. Zostaw możliwość wpisania własnych kwot. Zapisane ustawienia użytkownika nie mogą się zepsuć."
+  },
+  {
+   "id": "zegary-stale-daty",
+   "od": 2026,
+   "gdzie": "Analiza → Cykle → Mapa cykli, wiersze „Halving BTC” i „Zegar BTC od szczytu” (src/ui/shell.js, tablica CYX)",
+   "co": "Data halvingu 20.04.2024 i szczytu 06.10.2025 wpisane na stałe: po następnym szczycie zegar będzie liczył od złej daty.",
+   "przerobka": "Bierz ostatni halving z HALVINGS, a ostatni szczyt z detectCycles (src/math/cycleStats.ts), żeby zegary same przeskakiwały na nowy cykl. Gdy brak danych o cenie, pokaż kreskę."
+  }
+ ]
+}
