@@ -39,6 +39,15 @@ export function sahmSeries(unrate: Point[]): Point[] {
 export interface ClaimsSignal { avg4: number; low52: number; vsLow: number; trend: 'up' | 'down' | 'flat' }
 
 /** Wnioski o zasiłek: średnia 4-tyg. względem minimum z roku i kierunek względem średniej 26-tyg. */
+export function newHomeSalesSignal(hsn: Point[]): { now: number; yoy: number; fromPeak: number; peakYear: number } | null {
+  if (hsn.length < 80) return null;
+  const last = hsn[hsn.length - 1];
+  const prev = hsn[hsn.length - 13];
+  const win = hsn.filter(([t]) => t >= last[0] - 6 * 365 * 86_400_000);
+  const peak = win.reduce((m, p) => (p[1] > m[1] ? p : m), win[0]);
+  return { now: last[1], yoy: (last[1] / prev[1] - 1) * 100, fromPeak: (last[1] / peak[1] - 1) * 100, peakYear: new Date(peak[0]).getUTCFullYear() };
+}
+
 export function claimsSignal(icsa: Point[]): ClaimsSignal | null {
   if (icsa.length < 52) return null;
   const n = icsa.length - 1;

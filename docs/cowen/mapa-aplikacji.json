@@ -489,6 +489,16 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.54.19",
+      "data": "24.12.2026",
+      "tytul": "Dodanie wskaźnika sprzedaży domów jednorodzinnych (HSN1F) z FRED; Dodanie miesięcznych danych sprzedaży domów w USA (Existing Home Sales",
+      "punkty": [
+        "W zakładce Analiza → Makro → Zegar koniunktury USA dodano nowy wskaźnik sprzedaży domów jednorodzinnych (HSN1F) na tle historycznych cykli.",
+        "Dodano nową serię FRED (Existing Home Sales, EXHOSLUS) śledzącą sprzedaż domów na wtórnym rynku.",
+        "Uwzględniono odczyty i wskaźnik dynamiki sprzedaży domów wtórnych w module Zegara koniunktury USA (Analiza → Makro)."
+      ]
+    },
+    {
       "wersja": "1.53.19",
       "data": "24.12.2026",
       "tytul": "Globalna płynność netto (Top 5) z poziomami 25 i 30 bln USD",
@@ -549,18 +559,6 @@
       "tytul": "Dodanie formuły i składowych Terminal Price opartego o CDD",
       "punkty": [
         "Dodano obliczenia i testy dla Terminal Price (Transferred Price / 21 z uwzględnieniem Coin Days Destroyed) oraz rozszerzono opis w module on-chain."
-      ]
-    },
-    {
-      "wersja": "1.48.17",
-      "data": "24.12.2026",
-      "tytul": "Asymetria Down/Up Beta BTC vs Nasdaq w Korelacjach; Dodanie licznika Zachowanie po kapitulacji do karty Dziś przypomina; Wdrożenie serii Ter",
-      "punkty": [
-        "W karcie Korelacje dodano wskaźnik asymetrii reakcji BTC na spadki i wzrosty Nasdaq-100 (Downside Beta / Upside Beta w oknie 120 sesji) sygnalizujący fazy słabości relatywnej.",
-        "Na wykresie korelacji dodano serię asymetrii NDX z możliwością włączania i wyłączania przełącznikiem.",
-        "Dodano licznik statystyczny 'Zachowanie po kapitulacji' monitorujący epizody spadków o >25% w 3 dni w karcie Dziś przypomina.",
-        "Wprowadzono obliczenia historycznych retestów i pogłębień dołka w oknie 90 dni na wzór badania Glassnode.",
-        "Dodano serię Terminal Price i Balanced Price w sekcji Analiza → Ryzyko → On-chain wraz z sygnalizacją braku manii cyklu."
       ]
     }
   ]
