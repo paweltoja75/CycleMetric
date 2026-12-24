@@ -489,6 +489,16 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.53.18",
+      "data": "24.12.2026",
+      "tytul": "Dodanie miesięcznej sprzedaży domów na wtórnym rynku (Existing Home Sa; Dodanie wskaźnika Corporate Treasury Leverage & Runway w stresie mak",
+      "punkty": [
+        "Dodano serię FRED Existing Home Sales w sekcji makro i koniunktury.",
+        "Lepsze śledzenie nastrojów konsumenckich i kondycji rynku nieruchomości.",
+        "Dodano wskaźnik Dźwignia i bufor skarbców (Treasury Leverage & Runway) w zakładce Analiza -> Makro -> Stres finansowy i recesja."
+      ]
+    },
+    {
       "wersja": "1.52.18",
       "data": "24.12.2026",
       "tytul": "Chart Lab: stała wielkość wykresu na pełnym ekranie",
@@ -560,14 +570,6 @@
         "Surowce: cena złota na tle modelu z dolara i realnych stóp.",
         "ETF: ile BTC mają rządy.",
         "Obserwacja dna i Gdzie jesteśmy: tydzień kapitulacji z dużym wolumenem i długim dolnym knotem."
-      ]
-    },
-    {
-      "wersja": "1.46.17",
-      "data": "24.12.2026",
-      "tytul": "Cykle: dodaj marker Faza ryzyka kryptograficznego w Gdzie jesteśmy",
-      "punkty": [
-        "Dodano marker 'Faza ryzyka kryptograficznego' w zakładce Analiza → Cykle → Gdzie jesteśmy, wskazujący postęp aktualizacji protokołu i ochrony kwantowej."
       ]
     }
   ]

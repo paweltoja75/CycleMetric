@@ -2829,3 +2829,11 @@ Zagraniczne zakupy papierów USA (TIC)|Foreign TIC Purchases of US Securities
 Zagraniczne TIC|Foreign TIC
 ↓ Wskaźniki: #|↓ Indicators: #
 ↑ Wykres|↑ Chart
+Sprzedaż domów na rynku wtórnym (Existing Home Sales)|Existing Home Sales
+Wskaźnik kondycji konsumenta i rynku nieruchomości w USA.|Indicator of consumer health and US real estate market.
+Dźwignia i bufor skarbców (Treasury Leverage & Runway)|Corporate Treasury Leverage & Runway
+Suma w rezerwach spółek publicznych|Total holdings in public company treasuries
+Zmiana rezerw Strategy (ok. 30 dni)|Strategy reserves change (approx. 30 days)
+Szacowany roczny koszt obsługi długu/zobowiązań|Estimated annual debt/obligations service cost
+Szacowany bufor płynności i runway|Estimated liquidity buffer & runway
+Model skarbców oparty na emisji akcji i długu konwertowalnego (MSTR itp.): koszt obsługi zobowiązań, dywidend i bufor gotówkowy względem wartości rezerw BTC. Gdy premia wyparowuje, tempo zakupów spada lub rośnie presja refinansowania. Dane: CoinGecko (darmowe).|Corporate treasury model based on equity and convertible debt (MSTR etc.): debt/dividend service cost and cash buffer relative to BTC reserve value. When premium evaporates, accumulation slows or refinancing pressure rises. Data: CoinGecko (free).

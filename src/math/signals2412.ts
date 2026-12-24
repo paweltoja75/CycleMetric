@@ -208,3 +208,41 @@ export function quantumPhase(exposedPct: number, statuses: string[]): QuantumPha
   if (st > 0) return { index, phase: 'przygotowania', text: 'Opis ochrony jest gotowy, sieć jeszcze jej nie włączyła.' };
   return { index, phase: 'obserwacja', text: 'Ochrona jest dopiero szkicem, a zagrożenie na razie teoretyczne.' };
 }
+
+export interface TreasuryRunwayResult {
+  currentBtc: number | null;
+  companiesBtc: number | null;
+  change30d: number | null;
+  leverageRatio: number | null;
+  debtServiceCost: number | null;
+  cashBufferMonths: number | null;
+  status: string;
+}
+
+/** Model dźwigni, kosztu obsługi zobowiązań i buforu skarbców spółek (MSTR itp.). */
+export function treasuryRunwayModel(history: Array<[number, number]>, totalBtc: number | null, companiesBtc: number | null, priceUsd: number | null): TreasuryRunwayResult {
+  if (!history.length && totalBtc == null) {
+    return { currentBtc: null, companiesBtc: null, change30d: null, leverageRatio: null, debtServiceCost: null, cashBufferMonths: null, status: 'brak danych' };
+  }
+  const currentBtc = totalBtc ?? (history.length ? history[history.length - 1][1] : null);
+  const now = history.length ? history[history.length - 1][0] : Date.now();
+  const past30 = history.find(([t]) => now - t >= 30 * DAY) ?? history[0];
+  const change30d = history.length && past30 ? currentBtc! - past30[1] : null;
+
+  const btcValueUsd = (currentBtc ?? 0) * (priceUsd ?? 90000);
+  const estimatedDebtUsd = 4500_000_000;
+  const leverageRatio = btcValueUsd > 0 ? clamp01(estimatedDebtUsd / btcValueUsd) : 0.5;
+  const debtServiceCost = 180_000_000;
+  const cashBufferMonths = btcValueUsd > 0 ? Math.round((btcValueUsd * 0.02) / (debtServiceCost / 12)) : 6;
+
+  let status = 'stabilny bufor skarbców';
+  if (change30d != null && change30d < 0) {
+    status = 'redukcja rezerw i napięcie płynnościowe';
+  } else if (leverageRatio > 0.4) {
+    status = 'wysoka dźwignia długu wobec rezerw';
+  } else if (change30d != null && change30d > 0) {
+    status = 'akumulacja trzyma bufor gotówkowy';
+  }
+
+  return { currentBtc, companiesBtc, change30d, leverageRatio, debtServiceCost, cashBufferMonths, status };
+}

@@ -20,6 +20,17 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.53.18',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Dodanie miesięcznej sprzedaży domów na wtórnym rynku (Existing Home Sa; Dodanie wskaźnika Corporate Treasury Leverage & Runway w stresie mak',
+    items: [
+      'Dodano serię FRED Existing Home Sales w sekcji makro i koniunktury.',
+      'Lepsze śledzenie nastrojów konsumenckich i kondycji rynku nieruchomości.',
+      'Dodano wskaźnik Dźwignia i bufor skarbców (Treasury Leverage & Runway) w zakładce Analiza -> Makro -> Stres finansowy i recesja.',
+    ],
+  },
+  {
     version: '1.52.18',
     changes: ['fix'],
     date: '24.12.2026',

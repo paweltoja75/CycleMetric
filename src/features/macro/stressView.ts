@@ -1,7 +1,8 @@
 import { getData } from '../../core/store';
 import { lateCycle, stressRows } from '../../math/macroStress';
 import { stressHeat, viscosity } from '../../math/signals2212';
-import { refiPressure, reservesGdp, reservesZone } from '../../math/signals2412';
+import { refiPressure, reservesGdp, reservesZone, treasuryRunwayModel } from '../../math/signals2412';
+import { cachedTreasury, loadTreasury, treasuryHistory } from '../../core/treasuryData';
 import type { Point } from '../../math/stats';
 import { dateStr, dateUtc, esc, fredWait, fx, live, sgn, spark } from '../ui';
 import { riskColor } from '../risk/riskChartView';
@@ -10,6 +11,7 @@ let lateOpen = false;
 let heatOpen = false;
 let viscOpen = false;
 let refiOpen = false;
+let treasOpen = false;
 
 /** Mapa cieplna: te same oceny na koniec każdego z 12 miesięcy (sugestia #258.2). */
 function heatHtml(get: (id: string) => Point[] | undefined): string {
@@ -48,6 +50,22 @@ function refiHtml(get: (id: string) => Point[] | undefined): string {
     <p class="sm">Ocena 0–1 na tle danych od 1990 r. Pokrycie odsetek pokazuje, ile razy zysk firm USA przewyższa odsetki; dla pojedynczej firmy „zombie” byłoby poniżej 1. Dane o długu prywatnym (KBRA, Moody’s) i osobno o spółkach technologicznych są płatne, więc to średnia z całej gospodarki USA (Fed i BEA przez FRED, raz na kwartał).</p></details>`;
 }
 
+/** Dźwignia i bufor skarbców spółek (Corporate Treasury Leverage & Runway). */
+function treasuryHtml(get: (id: string) => Point[] | undefined): string {
+  const btcPts = get('price') ?? get('BTC') ?? [];
+  const currentPrice = btcPts.length ? btcPts[btcPts.length - 1][1] : 90000;
+  const cached = cachedTreasury();
+  const hist = treasuryHistory();
+  const res = treasuryRunwayModel(hist, cached?.strategy ?? null, cached?.companies ?? null, currentPrice);
+  const topNames = cached?.top ? cached.top.slice(0, 3).map(x => `${x.name} (${fx(x.btc, 0)} BTC)`).join(', ') : '';
+  return `<details data-st-tr style="border-top:1px solid var(--d);padding:6px 0"${treasOpen ? ' open' : ''}><summary class="row" style="min-height:44px;cursor:pointer"><span>Corporate Treasury Leverage & Runway<br><span class="sm">${esc(res.status)}${topNames ? ' · ' + esc(topNames) : ''}</span></span><b style="color:${res.leverageRatio != null ? riskColor(res.leverageRatio) : 'var(--t)'}">${res.currentBtc != null ? fx(res.currentBtc, 0) + ' BTC' : '—'}</b></summary>
+    ${res.companiesBtc != null ? `<div class="row sm" style="min-height:34px"><span>Total holdings in public company treasuries</span><span><b>${fx(res.companiesBtc, 0)} BTC</b></span></div>` : ''}
+    ${res.change30d != null ? `<div class="row sm" style="min-height:34px"><span>Strategy reserves change (approx. 30 days)</span><span><b>${res.change30d >= 0 ? '+' : ''}${fx(res.change30d, 0)} BTC</b></span></div>` : ''}
+    ${res.debtServiceCost != null ? `<div class="row sm" style="min-height:34px"><span>Estimated annual debt/obligations service cost</span><span><b>${fx(res.debtServiceCost / 1e6, 1)} mln USD</b></span></div>` : ''}
+    ${res.cashBufferMonths != null ? `<div class="row sm" style="min-height:34px"><span>Estimated liquidity buffer & runway</span><span><b>${res.cashBufferMonths} mos.</b></span></div>` : ''}
+    <p class="sm">Corporate treasury model based on equity and convertible debt (MSTR etc.): debt/dividend service cost and cash buffer relative to BTC reserve value. When premium evaporates, accumulation slows or refinancing pressure rises. Data: CoinGecko (free).</p></details>`;
+}
+
 /** Panel stresu finansowego i ryzyka recesji: 10 serii FRED, każda z oceną 0–1 względem własnej historii. */
 export function mountStress(el: HTMLElement): void {
   el.innerHTML = `<div class="card"><div class="row"><h2>Stres finansowy i recesja</h2><span class="chip" data-st-v>…</span></div>
@@ -68,11 +86,13 @@ export function mountStress(el: HTMLElement): void {
       <p class="sm">Memo Cowena (maj 2026): gospodarka jest odporna, ale gdy inflacja znów przyspiesza, a praca słabnie, Fed musi wybrać między cenami a zatrudnieniem. Obie grupy naraz powyżej 0,5 to „pułapka Fed”. Inflacja energii pochodzi z CPI (BLS przez FRED), bo dane EIA wymagają klucza. Ten sam wynik widać w Cykle → Gdzie jesteśmy.</p></details>`;
     el.querySelector('[data-st-ld]')?.addEventListener('toggle', (e) => { lateOpen = (e.currentTarget as HTMLDetailsElement).open; });
     const get = (id: string): Point[] | undefined => D.macro?.[id]?.pts;
+    loadTreasury().then(() => { if (el.isConnected) draw(); });
     const x = el.querySelector<HTMLElement>('[data-st-x]')!;
-    x.innerHTML = reservesHtml(get) + refiHtml(get) + viscHtml(get) + heatHtml(get);
+    x.innerHTML = reservesHtml(get) + refiHtml(get) + viscHtml(get) + heatHtml(get) + treasuryHtml(get);
     x.querySelector('[data-st-re]')?.addEventListener('toggle', (e) => { refiOpen = (e.currentTarget as HTMLDetailsElement).open; });
     x.querySelector('[data-st-h]')?.addEventListener('toggle', (e) => { heatOpen = (e.currentTarget as HTMLDetailsElement).open; });
     x.querySelector('[data-st-vi]')?.addEventListener('toggle', (e) => { viscOpen = (e.currentTarget as HTMLDetailsElement).open; });
+    x.querySelector('[data-st-tr]')?.addEventListener('toggle', (e) => { treasOpen = (e.currentTarget as HTMLDetailsElement).open; });
     el.querySelector<HTMLElement>('[data-st-list]')!.innerHTML = rows.every((r) => r.value == null) ? fredWait('stres, spready, recesja') : rows.map((r) => `<div style="padding:6px 0;border-top:1px solid var(--d)"><div class="row"><span>${esc(r.d.name)}</span><span><b>${r.value == null ? '—' : fx(r.value, r.d.dec) + (r.d.unit ? ' ' + r.d.unit : '')}</b></span></div>
       <div style="height:6px;background:var(--d);border-radius:3px;margin:4px 0"><div style="height:6px;width:${(r.score ?? 0) * 100}%;background:${riskColor(r.score ?? 0)};border-radius:3px"></div></div>
       <div class="sm">${esc(r.d.note)}${r.at ? ' · ' + dateStr(r.at) : ''}${r.score == null ? ' · brak danych' : ' · ocena ' + fx(r.score, 2)}</div></div>`).join('');
