@@ -35,6 +35,7 @@ Dodatkowe zasady tego automatu:
 - Nic nie może działać tylko w tym cyklu BTC. Zamiast stałej ceny (np. 45–50 tys. USD) użyj miary, która działa przy każdej cenie:
   odległość od szczytu cyklu, wielokrotność ceny realizowanej lub średniej 200-tygodniowej, percentyl, ryzyko 0–1. Daty szczytów, den
   i halvingów bierz z src/math/cycleStats.ts. Gdy sugestia podaje kwotę, przelicz jej sens na taką miarę.
+- Nie usuwaj wskaźników, kart ani danych, chyba że sugestia ma formę „usunięcie”. Przestarzałe naprawiaj.
 - Pamięć telefonu jest mała: nowe cache trzymaj małe (packPts), a błąd localStorage nie może zepsuć karty.
 - Obliczenia idą do src/math z testem w tests/, widok do istniejącej karty. Styl jak w sąsiednim kodzie.
 """

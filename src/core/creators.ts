@@ -290,6 +290,7 @@ const PHONE_PROMPT = (ch: string, mapa = '', odczyty = '', znane = '') => `Obejr
 Opisuj tylko to, co naprawdę słychać i widać.
 Porównaj liczby z filmu z AKTUALNYMI ODCZYTAMI CYCLEMETRIC (jeśli są poniżej). Gdy twórca używa danych, których aplikacja nie ma, wpisz je do "potrzebne_dane".
 Każdą sugestię przypisz do miejsca z MAPY. Najpierw szukaj istniejącej karty i proponuj rozbudowę, przełącznik albo scalenie obok podobnych danych; nową kartę tylko, gdy nic nie pasuje.
+Sugestia ma działać w każdym cyklu BTC: zamiast stałej kwoty (np. 45–50 tys. USD) podaj miarę względną (od szczytu cyklu, wielokrotność ceny realizowanej, percentyl). Nie proponuj usuwania wskaźników ani danych.
 Jeśli film NIE dotyczy rynków, inwestowania, ekonomii ani krypto (np. gry, rozrywka), zwróć puste listy "sekcje_aplikacji" i "pomysly_dla_cyclemetric", a resztę wypełnij normalnie (wtedy też puste "porownanie_z_aplikacja" i "potrzebne_dane").
 ${mapa}
 ${znane}
