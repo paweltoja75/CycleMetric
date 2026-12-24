@@ -29,10 +29,10 @@ jobs:
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
       GITHUB_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}   # przebieg czekający w kolejce bierze najnowszy stan, nie ten z chwili zgłoszenia
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Obejrzyj nowe odcinki i filmy z kolejki

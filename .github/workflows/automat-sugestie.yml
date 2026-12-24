@@ -34,14 +34,14 @@ jobs:
       issues: read
       pull-requests: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}   # przebieg czekający w kolejce bierze najnowszy stan
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
           cache: npm
@@ -58,7 +58,7 @@ jobs:
           ISSUE: ${{ inputs.issue }}
           ILE: ${{ inputs.ile || '3' }}
         run: python scripts/automat/wdrazaj.py wynik-automatu ${ISSUE:+--issue "$ISSUE"} --ile "$ILE"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: wynik-automatu
@@ -82,10 +82,10 @@ jobs:
       dalej: ${{ steps.pr.outputs.dalej }}
       karty: ${{ steps.pr.outputs.karty }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         continue-on-error: true   # brak wyniku = nie było nic do zrobienia
         with:
           name: wynik-automatu
@@ -105,17 +105,17 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.publikuj.outputs.baza }}
           path: przed
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ needs.publikuj.outputs.sha }}
           path: po
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
       - run: npm ci --prefix przed && npm ci --prefix po
@@ -132,7 +132,7 @@ jobs:
             port=$((port + 1))
           done
           python3 przed/scripts/automat/porownaj.py raport-przed/raport.txt raport-po/raport.txt "$KARTY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: przegladarka
@@ -150,7 +150,7 @@ jobs:
       pull-requests: write
       actions: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - env:

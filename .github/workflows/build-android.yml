@@ -19,18 +19,18 @@ jobs:
       VITE_APP_BUILD: ${{ github.run_number }}
     steps:
       - name: Pobierz kod repozytorium
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false   # testy i budowanie nie potrzebują prawa zapisu do repo
 
       - name: Skonfiguruj Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "20"
           cache: npm
 
       - name: Skonfiguruj Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: "temurin"
           java-version: "17"
@@ -62,7 +62,7 @@ jobs:
       # 2) Gdy sekretu brak: klucz trzymany w pamięci podręcznej Actions (stały klucz cache).
       - name: Przywróć klucz podpisu z pamięci podręcznej
         if: ${{ env.HAS_KS != 'true' }}
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.android/debug.keystore
           key: cm-debug-keystore-v1
@@ -99,7 +99,7 @@ jobs:
           if [ "$WANT" != "$GOT" ]; then echo "::error::APK podpisany innym kluczem niż stały klucz aplikacji"; exit 1; fi
 
       - name: Udostępnij APK jako artefakt
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: CycleMetric-by-SAZ-debug-apk
           path: CycleMetric-by-SAZ-debug.apk
