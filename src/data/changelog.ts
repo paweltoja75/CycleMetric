@@ -20,6 +20,17 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.45.17',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Najlepsze sugestie akceptują się same',
+    items: [
+      'Nowe sugestie z filmów i artykułów oceniają dwa różne darmowe AI. Gdy oba uznają którąś za bardzo przydatną, automat sam ją wdraża, do 3 na dobę.',
+      'Wiadomości → Sugestie: takie sugestie mają znaczek „Wybrana przez automat” i link do zgłoszenia. Żeby którejś nie wdrażać, zamknij zgłoszenie.',
+      'Pozostałe sugestie czekają na Twoją decyzję jak dotąd.',
+    ],
+  },
+  {
     version: '1.44.17',
     changes: ['new'],
     date: '24.12.2026',

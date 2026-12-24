@@ -1,0 +1,59 @@
+name: Automat wybiera sugestie
+
+# Najlepsze nowe sugestie z filmów i artykułów same trafiają do wdrożenia, gdy dobrze ocenią je dwa różne darmowe modele.
+# Do 3 na dobę. Wyłącznik: „…” → Disable workflow. Opis: docs/automat.md
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+
+concurrency: automat-wybor
+permissions: {}
+
+jobs:
+  ocen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Oceń nowe sugestie
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_MODEL_KOD: ${{ vars.GEMINI_MODEL_KOD }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p wybor
+          python3 scripts/automat/wybor.py ocen wybor/wybor.json
+          touch wybor/gotowe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wybor
+          path: wybor
+
+  zglos:
+    needs: ocen
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write   # tylko gałąź automat-stan
+      issues: write
+      actions: write    # od razu uruchamia wdrażanie
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: wybor
+          path: ${{ runner.temp }}/wybor
+      - env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/automat/wybor.py zglos "$RUNNER_TEMP/wybor/wybor.json"

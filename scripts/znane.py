@@ -31,10 +31,15 @@ CYCLE_RULE = """Każda sugestia ma działać w każdym cyklu Bitcoina, przy 50 t
 - Nie proponuj usuwania wskaźników ani danych, nawet gdy teraz słabo trafiają: mogą się przydać w następnym cyklu. Proponuj naprawę lub przeróbkę."""
 
 
-def norm(t):
-    """Tekst do porównań: małe litery, bez znaków i liczb w nawiasach, pierwsze 80 znaków."""
+def norm_calosc(t):
+    """Tekst do porównań: małe litery, bez znaków i liczb w nawiasach."""
     t = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", (t or "").lower())
-    return re.sub(r"[^a-ząćęłńóśźż0-9]+", " ", t).strip()[:80]
+    return re.sub(r"[^a-ząćęłńóśźż0-9]+", " ", t).strip()
+
+
+def norm(t):
+    """Jak wyżej, pierwsze 80 znaków."""
+    return norm_calosc(t)[:80]
 
 
 def built_text(limit=3500):

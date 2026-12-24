@@ -66,3 +66,27 @@ export async function loadStan(): Promise<AutomatStan | null> {
   if (s) try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), s })); } catch { /* pełna pamięć */ }
   return s;
 }
+
+/* ---------- Sugestie, które automat przyjął sam (scripts/automat/wybor.py) ---------- */
+const URL_WYBOR = 'https://raw.githubusercontent.com/paweltoja75/CycleMetric/automat-stan/wybor.json';
+const KEY_WYBOR = 'cm_automat_wybor_v1';
+export const issueLink = (nr: number): string => `https://github.com/paweltoja75/CycleMetric/issues/${nr}`;
+
+/** Klucz sugestii (suggKey) → numer zgłoszenia. Ocenione i nieprzyjęte pomijamy: o nich decyduje autor. */
+export function parseWybor(j: unknown): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (j && typeof j === 'object') for (const [k, v] of Object.entries(j as Record<string, { nr?: unknown } | null>)) if (Number.isInteger(v?.nr)) out[k] = v!.nr as number;
+  return out;
+}
+export function cachedWybor(): Record<string, number> {
+  try { return (JSON.parse(localStorage.getItem(KEY_WYBOR) || '{}') as { w?: Record<string, number> }).w ?? {}; } catch { return {}; }
+}
+export async function loadWybor(): Promise<Record<string, number>> {
+  try {
+    const c = JSON.parse(localStorage.getItem(KEY_WYBOR) || 'null') as { at: number; w: Record<string, number> } | null;
+    if (c && Date.now() - c.at < TTL) return c.w;
+  } catch { /* uszkodzona pamięć: pobieramy od nowa */ }
+  const w = parseWybor(await fetchWithTimeout(`${URL_WYBOR}?t=${Math.floor(Date.now() / TTL)}`, 10000).then((r) => r.json()));
+  try { localStorage.setItem(KEY_WYBOR, JSON.stringify({ at: Date.now(), w })); } catch { /* pełna pamięć */ }
+  return w;
+}

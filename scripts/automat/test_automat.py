@@ -3,7 +3,7 @@ import datetime as dt, io, json, re, shutil, sys, tempfile, unittest, urllib.err
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import cykle, publikuj, stan_ai, wdrazaj, zasady, zdrowie, zgloszenia  # noqa: E402
+import cykle, wybor, publikuj, stan_ai, wdrazaj, zasady, zdrowie, zgloszenia  # noqa: E402
 from model import BrakModelu, ROOT, Zespol, limit_dnia, powod_bledu, rank_gemini, rank_inni, wytnij_json  # noqa: E402
 
 BOT = {"login": zgloszenia.BOT}
@@ -141,6 +141,35 @@ class Publikacja(unittest.TestCase):
         k = publikuj.komentarz(w, 9)
         self.assertEqual(json.loads(zgloszenia.ZNACZNIK.findall(k)[0]), {"1": {"w": "pr", "pr": 9}, "2": {"w": "brak_danych"}})
         self.assertEqual(len(zgloszenia.ZNACZNIK.findall(k)), 1)
+
+
+class Wybor(unittest.TestCase):
+    def test_klucz_jak_w_aplikacji(self):   # te same wartości sprawdza tests/automatStan.test.ts
+        self.assertEqual([wybor.klucz("a1", t) for t in ("Dodać linię MVRV", "ż📍 x")], ["a1:1e4ly49", "a1:ta1asl"])
+
+    def test_dwie_zgodne_oceny(self):
+        l = [{"klucz": str(i), "tekst": f"t{i}", "sekcja": "Makro"} for i in range(1, 6)]
+        czyste = dict.fromkeys(wybor.FLAGI, False)
+        o = lambda nr, x, **k: {"nr": nr, "ocena": x, **czyste, **k}
+        a = {"oceny": [o(1, 9), o(2, 9), o(3, 10), o(4, 9), o(5, 10)]}
+        b = {"oceny": [o(1, 8), o(2, 7), o(3, 10, jeden_cykl=True), {"nr": 5, "ocena": 9}]}
+        w = wybor.werdykt(l, a, b)
+        self.assertEqual({s["klucz"] for s in w if s["ok"]}, {"1"})          # 2: za niska, 3: flaga, 5: brak flag to nie zgoda
+        self.assertNotIn("4", {s["klucz"] for s in w})                        # brak drugiej oceny: wróci następnym razem
+
+    def test_nowe(self):
+        t = dt.datetime(2026, 12, 30, tzinfo=dt.timezone.utc).timestamp()
+        s = lambda k, d, tx: {"klucz": k, "data": d, "tekst": tx}
+        dlugi = "Dodać do karty Stopy procentowe linię średniej z 12 miesięcy"
+        r = wybor.nowe([s("a", "2026-12-20", "stara"), s("b", "2026-12-28", "oceniona"), s("c", "2026-12-28", dlugi), s("d", "2026-12-28", "nowa rzecz"), s("e", "2026-12-27", "Nowa rzecz!")],
+                       {"b": {}}, ["**Sugestia:** " + dlugi + "."], t)
+        self.assertEqual([x["klucz"] for x in r], ["d"])
+
+    def test_zgloszenie_trafia_do_kolejki(self):
+        x = {"sekcja": "Makro", "tekst": "Dodaj @x <b>linię", "gdzie": "Analiza → Makro", "laczy_z": "", "forma": "nowa seria", "oceny": [9.0, 8.0], "powod": "ok", "zrodlo": "T", "url": "https://x", "data": "2026-12-24"}
+        p = zgloszenia.punkty("[Sugestia wybrana] x", wybor.tresc({"modele": ["a", "b"], "przyjete": [x, x]}))
+        self.assertEqual(list(p), ["1", "2"])
+        self.assertIsNone(re.search(wdrazaj.POZA, p["1"]))
 
 
 class Zdrowie(unittest.TestCase):
