@@ -17,7 +17,7 @@ def wycofaj(repo, pr):
     tresc = gh("GET", f"/repos/{repo}/pulls/{pr}")["body"] or ""
     punkty = {}
     for nr, n in re.findall(r"\(#(\d+), punkt (\d+)\)", tresc):
-        punkty.setdefault(int(nr), {})[n] = {"w": "nieudany", "v": zgloszenia.SILNIK}
+        punkty.setdefault(int(nr), {})[n] = {"w": "nieudany", "v": zgloszenia.SILNIK, "co": "Testy przeszły, ale po tej zmianie aplikacja w przeglądarce pokazała błąd, zepsutą kartę albo się zawiesiła."}
     for nr, p in punkty.items():
         gh("POST", f"/repos/{repo}/issues/{nr}/comments", {"body": f"Automat sugestii: próba w przeglądarce wykryła błąd, więc #{pr} nie wszedł do aplikacji (punkty: {', '.join(p)}).\n\n<!-- automat:{json.dumps(p)} -->"})
     gh("PATCH", f"/repos/{repo}/pulls/{pr}", {"state": "closed"})
