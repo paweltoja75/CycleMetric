@@ -20,6 +20,19 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.48.17',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Asymetria Down/Up Beta BTC vs Nasdaq w Korelacjach; Dodanie licznika Zachowanie po kapitulacji do karty Dziś przypomina; Wdrożenie serii Ter',
+    items: [
+      'W karcie Korelacje dodano wskaźnik asymetrii reakcji BTC na spadki i wzrosty Nasdaq-100 (Downside Beta / Upside Beta w oknie 120 sesji) sygnalizujący fazy słabości relatywnej.',
+      'Na wykresie korelacji dodano serię asymetrii NDX z możliwością włączania i wyłączania przełącznikiem.',
+      'Dodano licznik statystyczny \'Zachowanie po kapitulacji\' monitorujący epizody spadków o >25% w 3 dni w karcie Dziś przypomina.',
+      'Wprowadzono obliczenia historycznych retestów i pogłębień dołka w oknie 90 dni na wzór badania Glassnode.',
+      'Dodano serię Terminal Price i Balanced Price w sekcji Analiza → Ryzyko → On-chain wraz z sygnalizacją braku manii cyklu.',
+    ],
+  },
+  {
     version: '1.47.17',
     changes: ['new'],
     date: '24.12.2026',

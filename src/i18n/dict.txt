@@ -2790,3 +2790,19 @@ Surowce: cena złota na tle modelu z dolara i realnych stóp.|Commodities: gold 
 ETF: ile BTC mają rządy.|ETF: how much BTC governments hold.
 Obserwacja dna i Gdzie jesteśmy: tydzień kapitulacji z dużym wolumenem i długim dolnym knotem.|Bottom watch and Where are we: a capitulation week with high volume and a long lower wick.
 Faza ryzyka kryptograficznego|Cryptographic Risk Phase
+Asymetria NDX (120s)|Nasdaq asymmetry (120s)
+Asymetria Spadek/Wzrost względem Nasdaq (120s)|Downside/Upside Asymmetry vs Nasdaq (120s)
+Słabość relatywna|Relative weakness
+Siła relatywna|Relative strength
+Ekspozycja symetryczna|Symmetric exposure
+Downside Beta:|Downside Beta:
+Upside Beta:|Upside Beta:
+Współczynnik (Down/Up):|Ratio (Down/Up):
+BTC reaguje na spadki Nasdaq silniej niż na jego odbicia (asymetryczne ryzyko w dół).|BTC reacts more strongly to Nasdaq drops than rallies (asymmetric downside risk).
+BTC mocniej korzysta ze wzrostów Nasdaq niż traci przy jego spadkach.|BTC benefits more from Nasdaq rallies than it loses on drops.
+Reakcja BTC na spadki i wzrosty Nasdaq jest zbliżona.|BTC reaction to Nasdaq drops and rallies is similar.
+Oś prawa: korelacja (−1 do +1). Oś lewa: asymetria Down/Up Beta vs Nasdaq (> 1 = słabość relatywna krypto).|Right axis: correlation (−1 to +1). Left axis: Down/Up Beta asymmetry vs Nasdaq (> 1 = crypto relative weakness).
+Asymetria NDX (Down/Up 120s)|Nasdaq asymmetry (Down/Up 120s)
+Zachowanie po kapitulacji (>25% w 3 dni)|Post-crash retest behavior (>25% drop in 3 days)
+Terminal Price|Terminal Price
+Balanced Price|Balanced Price

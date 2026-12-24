@@ -58,6 +58,78 @@ export function rollingCorrelation(x: Point[], y: Point[], win: number, mode: 'l
   return out;
 }
 
+/**
+ * Nachylenie beta w regresji liniowej y względem x: beta = Cov(y, x) / Var(x).
+ * assetReturns = zwroty aktywa (np. BTC), benchReturns = zwroty benchmarku (np. Nasdaq).
+ */
+export function betaSlope(assetReturns: number[], benchReturns: number[]): number | null {
+  const n = Math.min(assetReturns.length, benchReturns.length);
+  if (n < 3) return null;
+  let sa = 0, sb = 0;
+  for (let i = 0; i < n; i++) { sa += assetReturns[i]; sb += benchReturns[i]; }
+  const ma = sa / n, mb = sb / n;
+  let cov = 0, vb = 0;
+  for (let i = 0; i < n; i++) {
+    const da = assetReturns[i] - ma, db = benchReturns[i] - mb;
+    cov += da * db;
+    vb += db * db;
+  }
+  if (vb === 0) return null;
+  return cov / vb;
+}
+
+export interface BetaAsymmetryResult {
+  downBeta: number;
+  upBeta: number;
+  ratio: number;
+}
+
+/**
+ * Wylicza Downside Beta (dni spadków bench < 0), Upside Beta (dni wzrostów bench > 0)
+ * oraz współczynnik asymetrii (Downside Beta / Upside Beta).
+ */
+export function calcBetaAsymmetry(assetReturns: number[], benchReturns: number[], minPoints = 3): BetaAsymmetryResult | null {
+  const n = Math.min(assetReturns.length, benchReturns.length);
+  const aDown: number[] = [], bDown: number[] = [];
+  const aUp: number[] = [], bUp: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const bv = benchReturns[i];
+    if (bv < 0) {
+      aDown.push(assetReturns[i]);
+      bDown.push(bv);
+    } else if (bv > 0) {
+      aUp.push(assetReturns[i]);
+      bUp.push(bv);
+    }
+  }
+  if (bDown.length < minPoints || bUp.length < minPoints) return null;
+  const downBeta = betaSlope(aDown, bDown);
+  const upBeta = betaSlope(aUp, bUp);
+  if (downBeta == null || upBeta == null || upBeta <= 0) return null;
+  const ratio = downBeta / upBeta;
+  return { downBeta, upBeta, ratio };
+}
+
+/** Kroczący wskaźnik asymetrii Downside / Upside Beta z oknem `win` obserwacji. */
+export function rollingBetaAsymmetry(asset: Point[], benchmark: Point[], win = 120, mode: 'log' | 'diff' = 'log'): Point[] {
+  const { t, a, b } = alignedChanges(asset, benchmark, mode);
+  const out: Point[] = [];
+  for (let i = win; i <= a.length; i++) {
+    const res = calcBetaAsymmetry(a.slice(i - win, i), b.slice(i - win, i));
+    if (res != null && Number.isFinite(res.ratio)) {
+      out.push([t[i - 1], Math.round(res.ratio * 1000) / 1000]);
+    }
+  }
+  return out;
+}
+
+/** Ostatnia wartość wskaźnika asymetrii w oknie `win` obserwacji. */
+export function latestBetaAsymmetry(asset: Point[], benchmark: Point[], win = 120, mode: 'log' | 'diff' = 'log'): BetaAsymmetryResult | null {
+  const { a, b } = alignedChanges(asset, benchmark, mode);
+  if (a.length < win) return null;
+  return calcBetaAsymmetry(a.slice(a.length - win), b.slice(b.length - win));
+}
+
 /** Ostatnia wartość serii nie późniejsza niż t (seria posortowana rosnąco). */
 export function valueAt(series: Point[], t: number): number | null {
   let lo = 0, hi = series.length - 1, ans = -1;

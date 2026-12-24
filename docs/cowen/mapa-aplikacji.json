@@ -489,6 +489,18 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.48.17",
+      "data": "24.12.2026",
+      "tytul": "Asymetria Down/Up Beta BTC vs Nasdaq w Korelacjach; Dodanie licznika Zachowanie po kapitulacji do karty Dziś przypomina; Wdrożenie serii Ter",
+      "punkty": [
+        "W karcie Korelacje dodano wskaźnik asymetrii reakcji BTC na spadki i wzrosty Nasdaq-100 (Downside Beta / Upside Beta w oknie 120 sesji) sygnalizujący fazy słabości relatywnej.",
+        "Na wykresie korelacji dodano serię asymetrii NDX z możliwością włączania i wyłączania przełącznikiem.",
+        "Dodano licznik statystyczny 'Zachowanie po kapitulacji' monitorujący epizody spadków o >25% w 3 dni w karcie Dziś przypomina.",
+        "Wprowadzono obliczenia historycznych retestów i pogłębień dołka w oknie 90 dni na wzór badania Glassnode.",
+        "Dodano serię Terminal Price i Balanced Price w sekcji Analiza → Ryzyko → On-chain wraz z sygnalizacją braku manii cyklu."
+      ]
+    },
+    {
       "wersja": "1.47.17",
       "data": "24.12.2026",
       "tytul": "Komplet zaakceptowanych sugestii",
@@ -563,23 +575,6 @@
         "Przyciski „Historia” (tydzień, miesiąc, kwartał, rok temu) i „Z czego liczony”. Karta zastąpiła „Najbliższe wydarzenie makro”, a jej skrót jest w Memo dnia.",
         "Kalendarz makro i kółka na wykresach same pokazują prognozę, gdy jest dostępna. Własną nadal możesz wpisać.",
         "Naprawa: po publikacji poprawionego PKB aplikacja przez chwilę pokazywała stary odczyt jako nowy. Nowe dane pobierają się też szybciej po publikacji."
-      ]
-    },
-    {
-      "wersja": "1.40.15",
-      "data": "22.12.2026",
-      "tytul": "Reżim ryzyka, strategia trendu i nowe sugestie z odcinków",
-      "punkty": [
-        "Reżim ryzyka: przycisk na Wykresie ryzyka koloruje cenę na zielono, żółto i czerwono, a tabela mówi, jak często BTC rósł po każdym reżimie. Reżim widać też w Gdzie jesteśmy.",
-        "Strategia trendu w Koszcie nabycia holderów: BTC nad kosztem nowych kupujących, gotówka pod nim, porównane z kup i trzymaj (z prowizją i podatkiem). W DCA ważonym ryzykiem porównasz te same wpłaty w sześciu wariantach, także w S&P 500 i złoto.",
-        "On-chain i ETF: luka do ceny realizowanej w procentach, dni pod nią w każdej bessie, miesięczne przepływy ETF z rekordami i nastrój ETF z 14 dni.",
-        "Dno: okno 14–21 dni po wyrzucie wolumenu, obrót ze wszystkich giełd, S&P 500 przy 200-tygodniowej średniej i próg 50% zniesienia w Poziomach.",
-        "Makro: kontrakty SOFR kwartał po kwartale, mapa cieplna stresu, lepkość rynku pieniężnego, macierz reżimów, kapitał od szczytu złota, najlepsze i najgorsze dni oraz czas powrotu do szczytu.",
-        "Protokół Bitcoina i ryzyko kwantowe w Hash Ribbons: status soft forków prosto z oficjalnej listy i udział monet z ujawnionym kluczem. W Chart Lab nowy wskaźnik Podłoga ceny.",
-        "Kalendarz makro: przycisk Regulacje krypto odlicza dni do GENIUS Act, AMLR i terminów FCA. Najbliższy termin trafia do Memo dnia.",
-        "Bon USA czy stablecoin: porównanie stawek w Stopach i spreadach oraz kalkulator, który mówi, jakie ryzyko pokrywa premia.",
-        "Presja długu AI na rentowności 10Y z wydatkami Big Tech, a w Surowcach napięcie surowcowo-handlowe.",
-        "Naprawa: pobrane dane zajmowały całą pamięć aplikacji i nowe mogły się nie zapisywać. Teraz są zapisywane dużo zwięźlej."
       ]
     }
   ]
