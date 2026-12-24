@@ -48,6 +48,7 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'NASDAQ100', name: 'Nasdaq-100', unit: 'pkt', freq: 'D', since: '2015-01-01' },
   { id: 'CPIAUCSL', name: 'CPI', unit: 'indeks', freq: 'M', since: '1985-01-01' },
   { id: 'HOUST', name: 'Rozpoczęte budowy domów', unit: 'tys. rocznie', freq: 'M', since: '1990-01-01' },
+  { id: 'EXHOSUSM', name: 'Sprzedaż istniejących domów', unit: 'mln rocznie', freq: 'M', since: '1990-01-01' },
   { id: 'CPILFESL', name: 'CPI bazowa', unit: 'indeks', freq: 'M', since: '2018-01-01' },
   // sugestie 19.12.2026 (#187, #198): inflacja energii z BLS przez FRED (EIA wymaga klucza)
   { id: 'CPIENGSL', name: 'CPI energia', unit: 'indeks', freq: 'M', since: '2000-01-01' },

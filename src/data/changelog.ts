@@ -20,6 +20,18 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.53.17',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Tabela zwrotów ze świątecznego prezentu BTC (25 XII); Dodanie danych sprzedaży domów (Existing Home Sales) z FRED',
+    items: [
+      'W karcie cykli midterm dodano widok \'Prezent BTC (25 XII)\' analizujący stopy zwrotu z bożonarodzeniowego zakupu Bitcoina.',
+      'Tabela pokazuje wyniki po 1, 2, 3 i 4 latach oraz do dziś, ilustrując tezę Cowena o potrzebie 3–4 lat cierpliwości.',
+      'Dodano miesięczną serię danych o sprzedaży istniejących domów w USA (Existing Home Sales) z FRED.',
+      'Zintegrowano wskaźnik w sekcji Analiza -> Makro -> Kalendarz i koniunktura obok rozpoczętych budów domów.',
+    ],
+  },
+  {
     version: '1.52.17',
     changes: ['new'],
     date: '24.12.2026',

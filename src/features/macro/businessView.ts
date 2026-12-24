@@ -77,9 +77,11 @@ export function ppiPressure(ppi: Point[], pce: Point[]): { ppi: number; pce: num
 
 function housingRows(M: Record<string, { pts: Point[] } | undefined>): string {
   const h = housingSignal(M.HOUST?.pts ?? []);
+  const eh = housingSignal(M.EXHOSUSM?.pts ?? []);
   const rh = realHomePrices(M.CSUSHPINSA?.pts ?? [], M.CPIAUCSL?.pts ?? []);
   const ph = realEstatePhase(yearNow());
   let out = h ? row('Rozpoczęte budowy (cykl nieruchomości)', `${Math.round(h.now)} tys.`, `r/r ${sgn(h.yoy, 0, '%')}, ${sgn(h.fromPeak, 0, '%')} od szczytu z ${h.peakYear}. Spadek o ponad 20% od szczytu poprzedzał recesje 2001, 2008 i 2020. ${h.fromPeak <= -20 ? '<b>Teraz ponad 20% pod szczytem.</b>' : ''}`, { page: 'analiza', feat: 'waves' }) : '';
+  if (eh) out += row('Sprzedaż istniejących domów', `${fx(eh.now, 2)} mln`, `r/r ${sgn(eh.yoy, 0, '%')}, ${sgn(eh.fromPeak, 0, '%')} od szczytu z ${eh.peakYear}. Nastroje konsumenckie i mobilność na rynku nieruchomości.`);
   if (rh) out += row('Ceny domów po inflacji (Case-Shiller)', sgn(rh.fromPeak, 0, '%'), `od realnego szczytu z ${rh.peakYear}; nominalnie ${sgn(rh.nominalFromPeak, 0, '%')} od szczytu. Gdy ceny rosną tylko nominalnie, a realnie spadają, rynek jest słabszy, niż wygląda (Pizzino: realny szczyt w 2022).`);
   out += row('Cykl 18-letni: faza ' + ph.n + ' z 7', esc(ph.name), `${esc(ph.text)} Rok ${fx(ph.year, 1)} cyklu od dołka 2011. Następna faza: ${esc(ph.nextName)} za ok. ${fx(Math.max(0, ph.nextIn), 1)} roku. Model Harrisona i Pizzino, przybliżenie, nie data.`, { page: 'analiza', feat: 'waves' });
   return out;

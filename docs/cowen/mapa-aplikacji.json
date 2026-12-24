@@ -489,6 +489,17 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.53.17",
+      "data": "24.12.2026",
+      "tytul": "Tabela zwrotów ze świątecznego prezentu BTC (25 XII); Dodanie danych sprzedaży domów (Existing Home Sales) z FRED",
+      "punkty": [
+        "W karcie cykli midterm dodano widok 'Prezent BTC (25 XII)' analizujący stopy zwrotu z bożonarodzeniowego zakupu Bitcoina.",
+        "Tabela pokazuje wyniki po 1, 2, 3 i 4 latach oraz do dziś, ilustrując tezę Cowena o potrzebie 3–4 lat cierpliwości.",
+        "Dodano miesięczną serię danych o sprzedaży istniejących domów w USA (Existing Home Sales) z FRED.",
+        "Zintegrowano wskaźnik w sekcji Analiza -> Makro -> Kalendarz i koniunktura obok rozpoczętych budów domów."
+      ]
+    },
+    {
       "wersja": "1.52.17",
       "data": "24.12.2026",
       "tytul": "Rozkład otwartych pozycji (Open Interest) na strike'ach opcji; Tabela zyskowności prezentu bożonarodzeniowego z BTC (1-4 lata); Monitorowani",
@@ -559,16 +570,6 @@
       "tytul": "Cykle: dodaj marker Faza ryzyka kryptograficznego w Gdzie jesteśmy",
       "punkty": [
         "Dodano marker 'Faza ryzyka kryptograficznego' w zakładce Analiza → Cykle → Gdzie jesteśmy, wskazujący postęp aktualizacji protokołu i ochrony kwantowej."
-      ]
-    },
-    {
-      "wersja": "1.45.17",
-      "data": "24.12.2026",
-      "tytul": "Najlepsze sugestie akceptują się same",
-      "punkty": [
-        "Nowe sugestie z filmów i artykułów oceniają dwa różne darmowe AI. Gdy oba uznają którąś za bardzo przydatną, automat sam ją wdraża, do 3 na dobę.",
-        "Wiadomości → Sugestie: takie sugestie mają znaczek „Wybrana przez automat” i link do zgłoszenia. Żeby którejś nie wdrażać, zamknij zgłoszenie.",
-        "Pozostałe sugestie czekają na Twoją decyzję jak dotąd."
       ]
     }
   ]
