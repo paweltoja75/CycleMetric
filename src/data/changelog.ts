@@ -20,6 +20,17 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.52.17',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Rozkład otwartych pozycji (Open Interest) na strike\'ach opcji; Tabela zyskowności prezentu bożonarodzeniowego z BTC (1-4 lata); Monitorowani',
+    items: [
+      'Analiza -> Ryzyko -> Sentyment -> Wygasania opcji: dodano wizualny rozkład otwartych pozycji (Call/Put) na poszczególnych strike\'ach dla najbliższego wygaśnięcia.',
+      'Dodano rozwijaną sekcję z tabelą zyskowności zakupu Bitcoina 25 grudnia od 2011 roku w horyzoncie 1 do 4 lat.',
+      'Dodano serię danych US Treasury TIC z FRED do modułu Płynności oraz wykres i podsumowanie zagranicznych zakupów papierów USA.',
+    ],
+  },
+  {
     version: '1.51.17',
     changes: ['new'],
     date: '24.12.2026',

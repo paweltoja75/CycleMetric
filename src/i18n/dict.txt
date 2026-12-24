@@ -2815,3 +2815,15 @@ Aktywność on-chain|On-chain activity
 5 sesji|5 sessions
 Net flow 5 sesji|5-session net flow
 Aktywne adresy w sieci|Active addresses in network
+Najbliższe wygaśnięcie|Nearest expiry
+Rozkład OI (Calls / Puts) na strike'ach:|OI distribution (Calls / Puts) by strike:
+Zysk z prezentu bożonarodzeniowego (1–4 lata)|Christmas Gift Profitability (1-4 years)
+Rok zakupu|Purchase Year
+Cena 25 XII|Dec 25 Price
++1 rok|+1 year
++2 lata|+2 years
++3 lata|+3 years
++4 lata|+4 years
+Zwrot z kupna Bitcoina w Boże Narodzenie (25 grudnia) w horyzoncie 1 do 4 lat. Historia pokazuje, że pełny potencjał zysku najczęściej uwalnia się po 3–4 latach trzymania.|Return from buying Bitcoin on Christmas (Dec 25) over a 1 to 4 year horizon. History shows full profit potential typically unfolds after 3-4 years of holding.
+Zagraniczne zakupy papierów USA (TIC)|Foreign TIC Purchases of US Securities
+Zagraniczne TIC|Foreign TIC

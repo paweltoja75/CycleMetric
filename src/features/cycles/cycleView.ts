@@ -9,6 +9,7 @@ import { arrSummary, rollingCagr } from '../../math/cycleMetrics';
 import { loadPair } from '../../core/pairData';
 import { cycleRoi, pathBand } from '../../math/signals2112';
 import { cachedEquity, loadEquity } from '../../core/equityData';
+import { christmasReturns } from '../../math/christmasCompare';
 
 type Mode = Anchor | 'year' | 'fed' | 'arr';
 let fedKind: FedKind = 'cut';
@@ -139,6 +140,17 @@ function build(): { cycles: Cycle[]; lines: LineSeries[]; today: number | null }
   return { cycles, lines, today };
 }
 
+function christmasHtml(): string {
+  const closes = getData().closes;
+  const rows = christmasReturns(closes);
+  if (!rows.length) return '';
+  const m = (v: number | null) => (v == null ? '—' : sgn(v, 0, '%'));
+  return `<details class="rw" style="margin-top:6px"><summary><span>Zysk z prezentu bożonarodzeniowego (1–4 lata)</span><b>${m(rows[rows.length - 1]?.ret1)}</b></summary>
+  <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px" class="ctab"><thead><tr class="sm"><th align="left">Rok zakupu</th><th align="left">Cena 25 XII</th><th align="left">+1 rok</th><th align="left">+2 lata</th><th align="left">+3 lata</th><th align="left">+4 lata</th></tr></thead><tbody>
+  ${rows.map((x) => `<tr><td>${x.year}</td><td>$${Math.round(x.price).toLocaleString('us')}</td><td>${m(x.ret1)}</td><td>${m(x.ret2)}</td><td>${m(x.ret3)}</td><td>${m(x.ret4)}</td></tr>`).join('')}</tbody></table>
+  <p class="sm">Zwrot z kupna Bitcoina w Boże Narodzenie (25 grudnia) w horyzoncie 1 do 4 lat. Historia pokazuje, że pełny potencjał zysku najczęściej uwalnia się po 3–4 latach trzymania.</p></details>`;
+}
+
 function tableHtml(cycles: Cycle[], today: number | null): string {
   const closes = getData().closes;
   const st = lastCompletedStats(cycles);
@@ -157,7 +169,7 @@ function tableHtml(cycles: Cycle[], today: number | null): string {
     })
     .join('');
   return `<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:8px" class="ctab"><thead><tr class="sm"><th align="left">Cykl</th><th align="left">Szczyt</th><th align="left">Szczyt → dno</th><th align="left">Dziś*</th></tr></thead><tbody>${rows}</tbody></table>
-  <p class="sm">* mnożnik ceny względem punktu startu w tym samym dniu cyklu (${today ?? '—'}). Średnio w zamkniętych cyklach: halving → szczyt ${Math.round(avg(st.halvingToTop)) || '—'} dni, szczyt → dno ${Math.round(avg(st.topToBottom)) || '—'} dni, spadek ${Number.isFinite(avg(st.drawdown)) ? sgn(avg(st.drawdown), 0, '%') : '—'}.</p>${roiHtml(cycles)}`;
+  <p class="sm">* mnożnik ceny względem punktu startu w tym samym dniu cyklu (${today ?? '—'}). Średnio w zamkniętych cyklach: halving → szczyt ${Math.round(avg(st.halvingToTop)) || '—'} dni, szczyt → dno ${Math.round(avg(st.topToBottom)) || '—'} dni, spadek ${Number.isFinite(avg(st.drawdown)) ? sgn(avg(st.drawdown), 0, '%') : '—'}.</p>${roiHtml(cycles)}${christmasHtml()}`;
 }
 
 /** Szczyt → szczyt i dno → dno (sugestia #219): malejące zwroty liczone wprost, średnia z 3 ostatnich par. */
