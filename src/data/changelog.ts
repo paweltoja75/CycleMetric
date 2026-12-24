@@ -20,6 +20,18 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.44.17',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Automat sugestii: od „Akceptuj” do nowej wersji aplikacji',
+    items: [
+      'Zaakceptowane sugestie wdraża teraz automat na GitHubie: darmowe AI pisze kod, testy go sprawdzają i powstaje nowa wersja aplikacji.',
+      'Wiadomości → Sugestie: pasek „Automat sugestii” pokazuje, ile sugestii czeka i czy darmowe AI mają jeszcze limit.',
+      'Pomoc i aktualizacje: notka, gdy darmowe AI mają kłopot, np. zmniejszony limit albo nieudane próby. Bez kłopotów notki nie ma.',
+      'Gdy darmowy dostęp do AI zniknie, na Starcie pojawi się alert. Automat sam nic nie kupi i ruszy, gdy darmowy limit wróci.',
+    ],
+  },
+  {
     version: '1.43.17',
     changes: ['new', 'fix'],
     date: '24.12.2026',

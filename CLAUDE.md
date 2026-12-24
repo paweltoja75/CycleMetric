@@ -48,3 +48,15 @@ To świadomie nie jest czysty SemVer (tam ostatnia liczba się zeruje); Saz chce
 Zaktualizuj też `version` w `package.json` (i `package-lock.json`). Test `tests/changelog.test.ts` pilnuje numerów.
 Numer buildu z CI (`run_number`) to osobno versionCode Androida i dopisek „(build N)”; nie wpisujemy go ręcznie.
 Gdy dwa PR-y idą równolegle, przy scalaniu main przenumeruj swój wpis na kolejny wolny numer.
+
+## Aplikacja na każdy cykl (Saz, 24.12.2026)
+
+Nic nie może działać tylko przy dzisiejszej cenie BTC: zamiast stałych kwot i dat używaj miar względnych (od szczytu cyklu,
+× cena realizowana, percentyl, ryzyko 0–1). Co 4 lata jest przegląd rzeczy jednorazowych; najpierw przeróbka, usunięcie najwcześniej
+po 8 latach i za zgodą Saz. Wskaźniki i dane zostają. Zasady: `docs/przeglad-cykli.md`.
+Przestarzałe dane (martwe źródło): najpierw nowe darmowe źródło, a gdy go nie ma, rzecz wypada z kodu.
+
+## Automat sugestii (Saz, 24.12.2026)
+
+Zaakceptowane sugestie wdraża sam GitHub Actions z darmowym Gemini, razem ze scaleniem i nową wersją: `docs/automat.md`.
+Zanim zaczniesz wdrażać issue, sprawdź w jego komentarzach, które punkty automat już zrobił.

@@ -60,7 +60,7 @@ import { mountSummaryHist } from './risk/summaryHistView';
 import { mountRiskDca } from './risk/riskDcaView';
 import { mountMidterm } from './cycles/midtermView';
 import { mountHorizon, mountMetcalfe } from './compass/planTools';
-import { mountCowenButton } from './cowen/cowenInbox';
+import { mountCowenButton, openInbox } from './cowen/cowenInbox';
 import { mountKnow } from './compass/itcNotes';
 import { mountCapitulation } from './sentiment/capitView';
 import { initMorningOpen, mountMorning } from './start/morningView';
@@ -175,7 +175,9 @@ export function initFeatures(): void {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-nav]');
     if (!b) return;
     try {
-      window.__CM_NAV__?.(JSON.parse(b.dataset.nav!) as NavTarget);
+      const t = JSON.parse(b.dataset.nav!) as NavTarget & { inbox?: 'sug' };
+      if (t.inbox) openInbox(t.inbox);
+      else window.__CM_NAV__?.(t);
     } catch {
       /* zły adres */
     }
