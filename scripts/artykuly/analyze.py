@@ -319,6 +319,21 @@ MARKET = OUT / "stan-rynku.json"
 RYNEK = "STAN RYNKU: brak danych."
 
 
+def interest_snapshot():
+    """Zainteresowanie Bitcoinem na tle ostatnich 3 lat (sugestia #269.1). Wskaźnik społeczny ITC jest płatny,
+    więc bierzemy odsłony artykułu „Bitcoin” w angielskiej Wikipedii, tak jak aplikacja."""
+    day = lambda t: time.strftime("%Y%m%d", time.gmtime(t))
+    end = time.time() - 86400
+    r = json.loads(http("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia.org/all-access/user/"
+                        f"Bitcoin/daily/{day(end - 3 * 365 * 86400)}/{day(end)}", timeout=30))
+    v = [float(x["views"]) for x in r.get("items", [])]
+    if len(v) < 400:
+        return {}
+    avg = [sum(v[i - 6:i + 1]) / 7 for i in range(6, len(v))]
+    return {"zainteresowanie_percentyl_3_lata": round(_pct_rank(avg, avg[-1]) * 100),
+            "zainteresowanie_do_sredniej_roku": round(avg[-1] / (sum(avg[-365:]) / 365), 2)}
+
+
 def market_snapshot():
     """Bieżący stan rynku z tych samych darmowych źródeł co aplikacja. Groq porównuje z nim tezy artykułu.
     Każdy element osobno: gdy jedno źródło nie działa, reszta zostaje."""
@@ -358,6 +373,10 @@ def market_snapshot():
         snap.update(eth_snapshot())
     except Exception as e:
         print("stan rynku, ETH:", e, file=sys.stderr)
+    try:
+        snap.update(interest_snapshot())
+    except Exception as e:
+        print("stan rynku, zainteresowanie:", e, file=sys.stderr)
     try:
         snap.update(etf_snapshot())
     except Exception as e:
@@ -548,7 +567,8 @@ def market_text(snap):
              "eth_od_szczytu_proc": "ETH od szczytu (%)", "eth_btc": "ETH/BTC", "eth_btc_zmiana_90d_proc": "ETH/BTC zmiana 90 dni (%)",
              "etf_przeplyw_5_sesji_btc": "ETF BTC: przepływ 5 sesji (BTC)", "etf_przeplyw_20_sesji_btc": "ETF BTC: przepływ 20 sesji (BTC)",
              "etf_tygodnie_btc": "ETF BTC: ostatnie tygodnie (BTC)", "ryzyko_plynnosci_0_1": "ryzyko płynności 0–1 (Liquidity Risk Score, Kompas)",
-             "strategy_btc": "BTC w skarbcu Strategy", "spolki_btc_razem": "BTC wszystkich spółek giełdowych"}
+             "strategy_btc": "BTC w skarbcu Strategy", "zainteresowanie_percentyl_3_lata": "zainteresowanie BTC (Wikipedia), percentyl z 3 lat",
+             "zainteresowanie_do_sredniej_roku": "zainteresowanie BTC do średniej z roku (×)", "spolki_btc_razem": "BTC wszystkich spółek giełdowych"}
     rows = [f"- {names.get(k, k)}: {v}" for k, v in snap.items() if k != "czas"]
     return ("STAN RYNKU WG CYCLEMETRIC (" + snap.get("czas", "") + "):\n" + "\n".join(rows)) if rows else "STAN RYNKU: brak danych."
 

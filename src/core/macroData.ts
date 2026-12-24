@@ -116,6 +116,14 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'SOFR99', name: 'SOFR, 99. percentyl', unit: '%', freq: 'D', since: '2023-07-01' },
   { id: 'IORB', name: 'Stopa od rezerw (IORB)', unit: '%', freq: 'D', since: '2023-07-01' },
   { id: 'DCPF3M', name: 'Krótki dług banków 3M (AA)', unit: '%', freq: 'D', since: '2023-07-01' },
+  // sugestie 19–23.12.2026 (#160, #164, #217, #228, #268): rezerwy banków, presja refinansowania firm, cena prądu
+  { id: 'TOTRESNS', name: 'Rezerwy banków USA', unit: 'mld USD', freq: 'M', since: '2008-01-01' },
+  { id: 'BOGZ1FL104140006Q', name: 'Dług krótkoterminowy firm', unit: '% długu', freq: 'Q', since: '1990-01-01' },
+  { id: 'A464RC1Q027SBEA', name: 'Zysk brutto firm', unit: 'mld USD rocznie', freq: 'Q', since: '1990-01-01' },
+  { id: 'B471RC1Q027SBEA', name: 'Odsetki płacone przez firmy', unit: 'mld USD rocznie', freq: 'Q', since: '1990-01-01' },
+  { id: 'DRBLACBS', name: 'Kredyty firm po terminie', unit: '%', freq: 'Q', since: '1990-01-01' },
+  { id: 'APU000072610', name: 'Cena prądu w USA', unit: 'USD/kWh', freq: 'M', since: '2015-01-01' },
+  { id: 'TRESEGCNM052N', name: 'Rezerwy walutowe Chin', unit: 'mln USD', freq: 'M', since: '2015-01-01' },
   { id: 'CSUSHPINSA', name: 'Ceny domów Case-Shiller', unit: 'indeks', freq: 'M', since: '1987-01-01' },
   { id: 'CPIAUCNS', name: 'CPI od 1913 (bez korekty sezonowej)', unit: 'indeks', freq: 'M', since: '1913-01-01' },
 ];

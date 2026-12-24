@@ -1,3 +1,4 @@
+import { reservesGdp, reservesStress } from './signals2412';
 import { valueAt, type Point } from './stats';
 
 /**
@@ -5,7 +6,8 @@ import { valueAt, type Point } from './stats';
  * i memo Cowena). Każdy wskaźnik dostaje ocenę 0–1: miejsce bieżącej wartości w historii (percentyl),
  * odwrócone tam, gdzie niska wartość oznacza kłopot. Wynik łączny to średnia.
  */
-export interface StressDef { id: string; name: string; badHigh: boolean; note: string; unit: string; dec: number }
+export interface StressDef { id: string; name: string; badHigh: boolean; note: string; unit: string; dec: number;
+  /** ocena 0–1 z progów zamiast z percentyla, gdy historia nie jest porównywalna */ score?: (v: number) => number }
 
 export const STRESS: StressDef[] = [
   { id: 'NFCI', name: 'Warunki finansowe (NFCI, Chicago Fed)', badHigh: true, note: 'powyżej 0 = ciaśniej niż średnio', unit: '', dec: 2 },
@@ -25,6 +27,7 @@ export const STRESS: StressDef[] = [
   { id: 'FED_NEUTRAL', name: 'Stopa Fed ponad neutralną (FOMC)', badHigh: true, note: 'stopa Fed minus stopa „długookresowa” z projekcji FOMC; dodatnia = polityka hamuje gospodarkę', unit: 'pp', dec: 2 },
   { id: 'CLAIMS_RISE', name: 'Wnioski o zasiłek ponad dołkiem roku', badHigh: true, note: 'średnia 4 tyg. względem najniższej z 52 tyg.; +20–30% wyprzedzało recesje (memo Cowena, maj 2026)', unit: '%', dec: 1 },
   { id: 'ENERGY_YOY', name: 'Inflacja energii r/r (CPI energia)', badHigh: true, note: 'BLS przez FRED, darmowy odpowiednik danych EIA; drożejąca energia wiąże Fedowi ręce', unit: '%', dec: 1 },
+  { id: 'RES_GDP', name: 'Rezerwy banków USA do PKB', badHigh: false, note: 'poniżej 10% ostrzeżenie, poniżej 8% strefa zagrożenia: we wrześniu 2019 zabrakło gotówki w repo i Fed wrócił do dodruku', unit: '%', dec: 1, score: reservesStress },
   { id: 'EPUTRADE', name: 'Niepewność handlowa (cła, wojny handlowe)', badHigh: true, note: 'indeks z artykułów o cłach i polityce handlowej; skoki zbiegały się z ucieczką od ryzyka (2018, 2025)', unit: 'pkt', dec: 0 },
 ];
 
@@ -35,6 +38,13 @@ export function percentileLast(pts: Point[]): number | null {
   let below = 0;
   for (const [, x] of pts) if (x < v) below++;
   return below / (pts.length - 1);
+}
+
+/** Ocena 0–1 ostatniej wartości: z progów wskaźnika albo z percentyla w historii. */
+export function stressScore(d: StressDef, pts: Point[]): number | null {
+  if (d.score) return pts.length ? d.score(pts[pts.length - 1][1]) : null;
+  const p = percentileLast(pts);
+  return p == null ? null : d.badHigh ? p : 1 - p;
 }
 
 export interface StressRow { d: StressDef; value: number | null; at: number | null; score: number | null }
@@ -49,6 +59,7 @@ export function derived(id: string, get: (id: string) => Point[] | undefined): P
   if (id === 'FED_NEUTRAL') return fedVsNeutral(get('DFEDTARU') ?? [], get('FEDTARMDLR') ?? []);
   if (id === 'CLAIMS_RISE') return claimsRise(get('ICSA') ?? []);
   if (id === 'ENERGY_YOY') return yoySeries(get('CPIENGSL') ?? []);
+  if (id === 'RES_GDP') return reservesGdp(get('TOTRESNS') ?? [], get('GDP') ?? []);
   if (id === 'DEBT_YOY') {
     const d = get('GFDEBTN') ?? [];
     return d.slice(4).map(([t, v], i) => [t, (v / d[i][1] - 1) * 100] as Point);
@@ -85,8 +96,7 @@ export function stressRows(get: (id: string) => Point[] | undefined): { rows: St
   const rows = STRESS.map((d) => {
     const pts = derived(d.id, get) ?? [];
     const last = pts[pts.length - 1];
-    const p = percentileLast(pts);
-    return { d, value: last ? last[1] : null, at: last ? last[0] : null, score: p == null ? null : d.badHigh ? p : 1 - p };
+    return { d, value: last ? last[1] : null, at: last ? last[0] : null, score: stressScore(d, pts) };
   });
   const s = rows.filter((r) => r.score != null);
   return { rows, total: s.length ? s.reduce((a, r) => a + r.score!, 0) / s.length : null };

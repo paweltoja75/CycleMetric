@@ -1,4 +1,4 @@
-import { STRESS, derived, percentileLast } from './macroStress';
+import { STRESS, derived, percentileLast, stressScore } from './macroStress';
 import { valueAt, type Point } from './stats';
 
 /**
@@ -409,7 +409,7 @@ export function stressHeat(get: Get, months = 12, now = Date.now()): { ends: num
   const ends = Array.from({ length: months }, (_, i) => (i === months - 1 ? now : Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - (months - 2 - i), 1) - 1));
   const rows = STRESS.map((s) => {
     const pts = derived(s.id, get) ?? [];
-    return { id: s.id, name: s.name, cells: ends.map((e) => { const p = percentileLast(pts.filter(([t]) => t <= e)); return p == null ? null : s.badHigh ? p : 1 - p; }) };
+    return { id: s.id, name: s.name, cells: ends.map((e) => stressScore(s, pts.filter(([t]) => t <= e))) };
   }).filter((r) => r.cells.some((c) => c != null));
   return { ends, rows };
 }

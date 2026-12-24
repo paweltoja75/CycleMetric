@@ -7,7 +7,9 @@ import { weeklySums } from '../../math/signals2112';
 import { belowByBear, etfSentiment, flowsUsd, monthlyDaysBelow, monthlySums } from '../../math/signals2212';
 import { detectCycles } from '../../math/cycleStats';
 import { ensureRealized, realizedHistory } from '../../core/realized';
-import { cachedTreasury, loadTreasury, treasuryHistory } from '../../core/treasuryData';
+import { extraSeries, loadExtra, type ExtraId } from '../../core/onchainExtra';
+import { balancedPrice, rankLast, smooth } from '../../math/signals2412';
+import { cachedGovernments, cachedTreasury, loadGovernments, loadTreasury, treasuryHistory } from '../../core/treasuryData';
 
 const DAY = 86_400_000;
 const S = (id: string): Point[] => getData().onchain?.series[id] ?? [];
@@ -35,9 +37,57 @@ function rpExtra(rp: number, price: number): string {
   return `<br>Indeks kapitulacji <b class="${cls}">${fx(ci.v, 2)}</b> (${ci.zone})${st ? ` · zamknięcia: ${Math.abs(st.streak)} dni z rzędu ${st.streak > 0 ? 'nad' : 'pod'} ceną realizowaną, ${st.aboveOfN}/${st.n} ostatnich nad nią` : ''}`;
 }
 
-type OcMode = 'mvrv' | 'gap' | 'below';
+type OcMode = 'mvrv' | 'gap' | 'below' | 'term' | 'cdd' | 'whale';
 let ocMode: OcMode = 'mvrv';
-const OC_MODES: Array<[OcMode, string]> = [['mvrv', 'MVRV Z'], ['gap', 'Luka do realizowanej'], ['below', 'Dni pod realizowaną']];
+const OC_MODES: Array<[OcMode, string]> = [['mvrv', 'MVRV Z'], ['gap', 'Luka do realizowanej'], ['below', 'Dni pod realizowaną'], ['term', 'Terminal i Balanced'], ['cdd', 'Stare monety i straty'], ['whale', 'Duże portfele']];
+/** Serie z osobnej, oszczędnej kolejki (limit darmowego API). */
+const NEED: Partial<Record<OcMode, ExtraId[]>> = { term: ['terminal-price'], cdd: ['cdd', 'realized-loss'], whale: ['coins-addr-10K-BTC', 'coins-addr-10K-1K-BTC', 'coins-addr-1K-100-BTC'] };
+const WAIT = '<p class="sm">Ta seria dociąga się powoli, po kilka dziennie, bo darmowe źródło ma limit 15 zapytań na dobę. Zajrzyj później.</p>';
+const pln = (v: number): string => Math.round(v).toLocaleString('pl-PL');
+
+const loss30 = (): Point[] => smooth(extraSeries('realized-loss').map(([t, v]) => [t, Math.abs(v) / 1e6] as Point), 30);
+const cdd30 = (): Point[] => smooth(extraSeries('cdd').map(([t, v]) => [t, v / 1e6] as Point), 30);
+const btcCut = (from: number): LineSeries => ({ name: 'BTC', color: '#f59e0b', axis: 'R', pts: getData().closes.filter(([t]) => t >= from), fmt: pln });
+const WHALES: Array<[ExtraId, string, string]> = [['coins-addr-10K-BTC', 'ponad 10 tys. BTC', '#a78bfa'], ['coins-addr-10K-1K-BTC', '1–10 tys. BTC', '#38bdf8'], ['coins-addr-1K-100-BTC', '100–1000 BTC', '#22c55e']];
+
+/** Tryby z dodatkowych serii: Terminal/Balanced (#264.2, .6, .8), CDD i straty (#264.4, .9), duże portfele (#161, #168). */
+function extraLines(): LineSeries[] {
+  if (ocMode === 'term') {
+    const tp = extraSeries('terminal-price'), rp = S('realized-price');
+    if (!tp.length) return [];
+    return [{ name: 'Terminal Price', color: '#f87171', axis: 'R', pts: tp, fmt: pln }, { name: 'Cena realizowana', color: '#a78bfa', axis: 'R', pts: rp, fmt: pln },
+      { name: 'Balanced Price', color: '#22c55e', axis: 'R', pts: balancedPrice(rp, tp), fmt: pln }, btcCut(tp[0][0])];
+  }
+  if (ocMode === 'cdd') {
+    const c = cdd30(), l = loss30();
+    if (!c.length && !l.length) return [];
+    return [...(l.length ? [{ name: 'Realizowana strata, śr. 30 dni', color: '#f87171', axis: 'L', pts: l, fmt: (v: number) => fx(v, 0) + ' mln USD' } as LineSeries] : [{ name: 'Coin Days Destroyed, śr. 30 dni', color: '#38bdf8', axis: 'L', pts: c, fmt: (v: number) => fx(v, 1) + ' mln' } as LineSeries]), btcCut((l[0] ?? c[0])[0])];
+  }
+  const w = WHALES.flatMap(([id, name, color]) => { const p = extraSeries(id); return p.length ? [{ name, color, axis: 'L', pts: p, fmt: (v: number) => pln(v) + ' BTC' } as LineSeries] : []; });
+  return w.length ? [...w, btcCut(w[0].pts[0][0])] : [];
+}
+
+/** Opis trybu z dodatkowych serii. */
+function extraNote(): string {
+  const row = (l: string, sub: string, v: string): string => `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>${l}<br><span class="sm">${sub}</span></span><b style="text-align:right">${v}</b></div>`;
+  if (ocMode === 'term') {
+    const tp = extraSeries('terminal-price'), t = last(tp), b = last(balancedPrice(S('realized-price'), tp)), p = getData().price;
+    if (!t) return WAIT;
+    const d = (x: number): string => (p ? `cena BTC ${sgn((p / x - 1) * 100, 0, '%')} względem tego poziomu` : '');
+    return row('Terminal Price', `górna granica: w poprzednich cyklach szczyty wypadały w jej okolicy<br>${d(t[1])}`, usd(t[1])) + (b ? row('Balanced Price', `dolna granica: cena realizowana minus średnia cena wydanych monet; głębokie dna bywały blisko niej<br>${d(b[1])}`, usd(b[1])) : '');
+  }
+  if (ocMode === 'cdd') {
+    const c = cdd30(), l = loss30(), lc = last(c), ll = last(l), pct = (s: Point[]): string => { const r = rankLast(s); return r == null ? '' : `wyżej niż w ${Math.round(r * 100)}% ostatnich lat`; };
+    if (!lc && !ll) return WAIT;
+    return (ll ? row('Realizowana strata (średnia 30 dni)', `ile sprzedający tracą dziennie; wysokie słupki to kapitulacja, często blisko dna<br>${pct(l)}`, `${fx(ll[1], 0)} mln USD`) : '') +
+      (lc ? row('Coin Days Destroyed (średnia 30 dni)', `BTC × dni bezruchu; skok znaczy, że ruszyły stare monety<br>${pct(c)}`, `${fx(lc[1], 1)} mln`) : '');
+  }
+  if (ocMode === 'whale') {
+    const r = WHALES.flatMap(([id, name]) => { const p = extraSeries(id), l = last(p), c = changeOver(p, 90); return l ? [row(`Portfele ${name}`, `90 dni ${c == null ? '—' : sgn(c, 0, ' BTC')} · ${dateUtc(l[0])}`, `${fx(l[1] / 1e6, 2)} mln BTC`)] : []; });
+    return r.length ? r.join('') + '<p class="sm">Gdy przybywa BTC w jednej grupie, a ubywa w sąsiedniej, duzi gracze przenoszą monety. Największe portfele to też giełdy i fundusze ETF, więc spadek nie musi oznaczać sprzedaży.</p>' : WAIT;
+  }
+  return '';
+}
 
 /** Luka cena / cena realizowana w %, z całej historii (sugestia #248.5). */
 function gapSeries(): Point[] {
@@ -59,6 +109,7 @@ export function mountOnchain(el: HTMLElement): void {
   const cards = el.querySelector<HTMLElement>('[data-oc-cards]')!;
   const lines = (): LineSeries[] => {
     const out: LineSeries[] = [];
+    if (NEED[ocMode]) return extraLines();
     if (ocMode !== 'mvrv') {
       const g = ocMode === 'gap' ? gapSeries() : monthlyDaysBelow(getData().closes, realizedHistory());
       if (g.length) out.push(ocMode === 'gap'
@@ -74,16 +125,19 @@ export function mountOnchain(el: HTMLElement): void {
     return out;
   };
   const chart = new MultiChart(el.querySelector<HTMLElement>('[data-oc-ch]')!, lines(), { height: 240, xMode: 'time', logR: true, fmtR: compactNum, hlinesL: [{ y: 0, color: 'rgba(34,197,94,.5)' }], readout: el.querySelector<HTMLElement>('[data-oc-ro]') });
-  const tab = (): void => { el.querySelector<HTMLElement>('[data-oc-tab]')!.innerHTML = ocMode === 'mvrv' ? '' : belowTable(); };
+  const tab = (): void => { el.querySelector<HTMLElement>('[data-oc-tab]')!.innerHTML = NEED[ocMode] ? extraNote() : ocMode === 'mvrv' ? '' : belowTable(); };
+  const pull = (): void => { void loadExtra(NEED[ocMode]).then((ok) => { if (ok && el.isConnected && NEED[ocMode]) { chart.setSeries(lines(), false); tab(); } }); };
   el.querySelectorAll<HTMLElement>('[data-ocm]').forEach((b) => (b.onclick = () => {
     ocMode = b.dataset.ocm as OcMode;
     el.querySelectorAll('[data-ocm]').forEach((x) => x.classList.toggle('on', x === b));
     chart.setSeries(lines(), false);
     tab();
+    if (NEED[ocMode]) pull();
   }));
   el.addEventListener('cm-redraw', () => { chart.setSeries(lines()); tab(); });
   ensureRealized(el);
   tab();
+  pull();
   const draw = () => {
     const oc = getData().onchain;
     const chip = freshChip(oc?.fetchedAt, oc?.ok, last(S('nupl'))?.[0], 4);
@@ -120,6 +174,14 @@ function treasuryHtml(etfTotal: number | null, price: number): string {
   return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Skarbiec Strategy (MSTR)<br><span class="sm">${Math.round(t.strategy).toLocaleString('pl-PL')} BTC${price ? ` (ok. ${fx((t.strategy * price) / 1e9, 1)} mld USD)` : ''}${share}${pace}. Wszystkie spółki giełdowe: ${t.companies == null ? '—' : Math.round(t.companies).toLocaleString('pl-PL') + ' BTC'}. Firmy i ETF razem wchłaniają podaż z wydobycia; gdy kupują mniej, rynek traci największego kupca. Źródło: CoinGecko, ${dateUtc(t.at)}.</span></span><b>${fx((t.strategy / 21e6) * 100, 1)}%<br><span class="sm">podaży</span></b></div>`;
 }
 
+/** BTC w rękach rządów: skonfiskowane i kupione (sugestia #224.1). */
+function govHtml(price: number): string {
+  const g = cachedGovernments();
+  if (!g) return '';
+  const ch = g.prev && Math.abs(g.total - g.prev.total) >= 1 ? ` Od ${dateUtc(g.prev.at)}: ${sgn(g.total - g.prev.total, 0, ' BTC')}.` : '';
+  return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>BTC w rękach rządów<br><span class="sm">${g.list.slice(0, 3).map((x) => `${esc(x.name)} ${pln(x.btc)}`).join(' · ')}<br>W USA to głównie monety zajęte przez Departament Sprawiedliwości: sprzedaż dokłada podaży, zamrożenie ją zdejmuje.${ch ? '<br>' + ch.trim() : ''}</span></span><b style="text-align:right">${pln(g.total)} BTC${price ? `<br><span class="sm">${fx((g.total * price) / 1e9, 1)} mld USD</span>` : ''}</b></div>`;
+}
+
 type EtfMode = 'd' | 'w' | 'm';
 let etfMode: EtfMode = 'd';
 
@@ -144,6 +206,7 @@ export function mountEtf(el: HTMLElement): void {
   const c = el.querySelector<HTMLElement>('[data-etf-c]')!;
   const cum = (): Point[] => { let s = 0; return S('etf-flow-btc').map(([t, v]) => [t, (s += v)] as Point); };
   void loadTreasury().then((t) => { if (t) draw(); });
+  void loadGovernments().then((g) => { if (g) draw(); });
   const lines = (): LineSeries[] => {
     const out: LineSeries[] = [];
     // tygodniowe sumy (sugestie #225, #242.1): mniej szumu, widać, czy fundusze kupują czy oddają w trendzie
@@ -179,7 +242,7 @@ export function mountEtf(el: HTMLElement): void {
     ${f.length >= 5 ? (sum(5) >= 0
       ? `<p class="sm">5 sesji ETF = <b>${fx((sum(5) / issuance5) * 100, 0)}%</b> nowej podaży z wydobycia w tym czasie (ok. 450 BTC dziennie). Powyżej 100% fundusze wchłaniają więcej, niż kopacze wydobywają.</p>`
       : `<p class="sm">5 sesji: fundusze <b>oddały na rynek ${fx(-sum(5) / issuance5, 1)}×</b> tyle BTC, ile w tym czasie wydobyto (ok. 450 BTC dziennie). Do podaży z kopalni dochodzi więc podaż z ETF.</p>`) : ''}
-    ${weeksHtml(f)}${monthsHtml(f)}${treasuryHtml(tot ? tot[1] : null, price)}
+    ${weeksHtml(f)}${monthsHtml(f)}${treasuryHtml(tot ? tot[1] : null, price)}${govHtml(price)}
     <p class="sm">Źródło: BGeometrics (bitcoin-data.com). Dane z dnia poprzedniego, sesje giełdowe USA.</p></div>`;
   }
   draw();

@@ -20,6 +20,22 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.46.17',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Komplet zaakceptowanych sugestii',
+    items: [
+      'Stres: rezerwy banków USA do PKB z progami 10% i 8% oraz presja refinansowania długu firm.',
+      'On-chain: nowe tryby „Terminal i Balanced”, „Stare monety i straty” i „Duże portfele”. Dane dociągają się po kilka dziennie, bo darmowe źródło ma limit.',
+      'Hash Ribbons: próg opłacalności koparek w J/TH przy cenie prądu w USA, indeks ryzyka kwantowego i monety nieruszane ponad 10 lat.',
+      'Płynność: ryzyko płynności 0–1 i stablecoiny na wykresie obok BTC, rezerwy walutowe Chin.',
+      'Krzywa rentowności: sygnał, gdy krzywa się spłaszcza, a złoto i BTC spadają naraz.',
+      'Surowce: cena złota na tle modelu z dolara i realnych stóp.',
+      'ETF: ile BTC mają rządy.',
+      'Obserwacja dna i Gdzie jesteśmy: tydzień kapitulacji z dużym wolumenem i długim dolnym knotem.',
+    ],
+  },
+  {
     version: '1.45.17',
     changes: ['new'],
     date: '24.12.2026',

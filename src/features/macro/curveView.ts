@@ -2,6 +2,8 @@ import { getData } from '../../core/store';
 import type { Point } from '../../math/stats';
 import { curveAt, curveRegime, inversionClock, recessionProbNow, recessionProbSeries, TENORS } from '../../math/yieldCurve';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
+import { squeezeSignal } from '../../math/signals2412';
+import { loadPair } from '../../core/pairData';
 import { DAY, dateUtc, esc, fx, live, sgn, spark } from '../ui';
 import { riskColor } from '../risk/riskChartView';
 
@@ -64,6 +66,17 @@ export function diff(a: Point[], b: Point[]): Point[] {
   return a.filter(([t]) => m.has(t)).map(([t, v]) => [t, v - m.get(t)!] as Point);
 }
 
+let gold: Point[] = [];
+let goldAsked = false;
+
+/** Bear flattening i jednoczesna wyprzedaż złota i BTC (sugestia #268.2). */
+function squeezeRow(): string {
+  const s = squeezeSignal(get('DGS2') ?? [], get('DGS10') ?? [], gold, getData().closes);
+  if (!s) return '';
+  const done = s.past.filter((x) => x.r180 != null).length;
+  return row('Spłaszczenie krzywej + wyprzedaż złota i BTC', s.on ? 'sygnał' : 'brak', `${s.flat ? 'Krzywa spłaszcza się przez wzrost 2Y' : 'Krzywa bez takiego spłaszczenia'}<br>3 mies.: złoto ${s.gold == null ? '—' : sgn(s.gold, 0, '%')} · BTC ${s.btc == null ? '—' : sgn(s.btc, 0, '%')}<br>Gdy wszystko naraz, rynek sprzedaje to, co płynne. Bywa to blisko dna płynności.<br>${s.past.length ? `Początki takich okresów od ${new Date(gold[0][0]).getUTCFullYear()} r.:<br>${s.past.map((x) => dateUtc(x.t)).join(', ')}${done ? `<br>Mediana BTC po 180 dniach: ${sgn(s.med180, 0, '%')} (${done}). Mała próba.` : ''}` : 'W dostępnych danych jeszcze się nie zdarzyło.'}`);
+}
+
 let pickDays = 0; // 0 = brak wybranej daty z suwaka
 
 export function mountCurve(el: HTMLElement): void {
@@ -122,9 +135,11 @@ export function mountCurve(el: HTMLElement): void {
         const invNow = w.filter((x) => x.now! < 0).length + (inv?.inverted ? 1 : 0);
         return row('Krzywe na świecie: 10Y minus 3M', `${invNow}/${w.length + 1} odwr.`, w.map((x) => `${esc(x.name)} ${fp(x.now!)} (odwrócona ${x.invMonths} z 24 mies., ${dateUtc(x.at!)})`).join(' · ') + '. ' + (invNow >= 2 ? 'Kilka gospodarek naraz z odwróconą krzywą: sygnał globalnego spowolnienia.' : 'Odwrócenie nie jest zsynchronizowane między krajami.'));
       })() +
+      squeezeRow() +
       `<div style="border-top:1px solid var(--d);padding:8px 0"><div class="row"><span>Recesja w ciągu 12 mies. (model NY Fed)</span><b>${p == null ? '—' : Math.round(p * 100) + '%'}</b></div>
       <div style="height:6px;background:var(--d);border-radius:3px;margin:6px 0"><div style="height:6px;width:${(p ?? 0) * 100}%;background:${riskColor(Math.min(1, (p ?? 0) / 0.6))};border-radius:3px"></div></div>
       <div class="sm">Powyżej ok. 30% model w przeszłości wyprzedzał każdą recesję od lat 60., ale w 2022–24 dał fałszywy alarm (rekordowe odwrócenie bez recesji).</div></div>`;
+    if (!goldAsked) { goldAsked = true; loadPair('XAU/USD', '1w').then((r) => { gold = r.rows.map((x) => [x[0], x[4]] as Point); el.dispatchEvent(new Event('cm-redraw')); }).catch(() => undefined); }
     const k = `${s3.length}|${s2.length}|${s25.length}`;
     if (k !== key && (s3.length || s2.length)) {
       key = k;

@@ -39,7 +39,7 @@ const [, , url = 'http://localhost:4173/', out = 'smoke-out'] = process.argv;
     await p.screenshot({ path: `${out}/${k}.png` });
   }
   // Widoki ukryte za przełącznikami i rozwijane (sugestie 22.12.2026): kliknij, rozwiń i odczytaj
-  const extra = [['riskchart', '[data-rct=r]'], ['costbasis', '[data-cbm=trend]'], ['onchain', '[data-ocm=below]'], ['etf', '[data-etfw=m]'], ['correlation', '[data-com=days]'], ['correlation', '[data-com=ath]'], ['riskdca'], ['hashribbons'], ['fng'], ['watch'], ['rates', '[data-rx=ai]'], ['stress'], ['calendar', '[data-calf="5"]'], ['horizon'], ['commodities'], ['gold'], ['business'], ['bottomorder']];
+  const extra = [['riskchart', '[data-rct=r]'], ['costbasis', '[data-cbm=trend]'], ['onchain', '[data-ocm=below]'], ['etf', '[data-etfw=m]'], ['correlation', '[data-com=days]'], ['correlation', '[data-com=ath]'], ['riskdca'], ['hashribbons'], ['fng'], ['watch'], ['rates', '[data-rx=ai]'], ['stress'], ['calendar', '[data-calf="5"]'], ['horizon'], ['commodities'], ['gold'], ['business'], ['bottomorder'], ['onchain', '[data-ocm=term]'], ['curve'], ['liquidity'], ['where'], ['etf']];
   for (const [k, sel] of extra) {
     const known = await p.evaluate((k) => { window.__CM_NAV__({ page: 'analiza', feat: k === 'horizon' ? 'kalkulator' : k }); return true; }, k);
     await p.waitForTimeout(1500);

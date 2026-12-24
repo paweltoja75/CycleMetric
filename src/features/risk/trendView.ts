@@ -1,4 +1,6 @@
 import { getData } from '../../core/store';
+import { quantumPhase, type QuantumPhase } from '../../math/signals2412';
+import { extraSeries } from '../../core/onchainExtra';
 import { cachedProtocol, EXPOSED, EXPOSED_BTC, EXPOSED_P2PK, loadProtocol, statusPl, TRACKED_BIPS } from '../../core/protocolData';
 import { drawdownByRegime, halfRetrace, smaSeries, trendFilter, type TrendCompare, type TrendRun } from '../../math/signals2212';
 import type { Point } from '../../math/stats';
@@ -72,6 +74,22 @@ function exposedHtml(): string {
     <p class="sm">Z tego ok. ${fx(EXPOSED_P2PK / 1e6, 2)} mln BTC leży na najstarszych adresach i nie da się ich zabezpieczyć bez ruchu właściciela. Większość reszty to adresy użyte ponownie, które wystarczy zmienić na nowe. <b>Dla Ciebie:</b> nie używaj drugi raz adresu, z którego szła już wypłata. Pomiary Glassnode, wpisane na stałe, bo darmowego API nie ma.</p>`;
 }
 
+/** Indeks i faza ryzyka kwantowego ze statusu BIP 360 i 361 (sugestie #165, #167, #265.1, #265.2). */
+export function quantumNow(): QuantumPhase | null {
+  const b = (cachedProtocol()?.bips ?? []).filter((x) => TRACKED_BIPS.some((y) => y.n === x.n && y.quantum));
+  return b.length ? quantumPhase(EXPOSED[EXPOSED.length - 1].pct, b.map((x) => statusPl(x.status))) : null;
+}
+
+/** Monety nieruszane ponad 10 lat (#265.3): wśród nich są najstarsze adresy z widocznym kluczem. */
+function oldCoinsHtml(): string {
+  const s = extraSeries('hodl-waves-supply'), l = s[s.length - 1];
+  return l ? `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>Monety nieruszane ponad 10 lat<br><span class="sm">część z nich to najstarsze adresy z widocznym kluczem. Nagły spadek znaczyłby, że stare monety ruszyły · ${dateUtc(l[0])}</span></span><b>${fx(l[1], 1)}%</b></div>` : '';
+}
+function quantumHtml(): string {
+  const q = quantumNow();
+  return q ? `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Indeks ryzyka kwantowego<br><span class="sm">faza: ${q.phase}<br>${q.text}<br>Odsetek monet z widocznym kluczem, zmniejszany z postępem ochrony (BIP 360 i 361).</span></span><b>${fx(q.index, 0)}/100</b></div>` : '';
+}
+
 export function protocolHtml(open: boolean): string {
   const p = cachedProtocol() ?? { bips: [], core: null };
   const row = (b: (typeof TRACKED_BIPS)[number]): string => {
@@ -80,7 +98,7 @@ export function protocolHtml(open: boolean): string {
   };
   const q = p.bips.find((x) => x.n === 360);
   return `<details data-hr-p style="border-top:1px solid var(--d);margin-top:6px"${open ? ' open' : ''}><summary class="row" style="min-height:48px;cursor:pointer"><span>Protokół i ryzyko kwantowe<br><span class="sm">${q ? `ujawnione klucze ${fx(EXPOSED[EXPOSED.length - 1].pct, 1)}% podaży · ochrona (BIP 360): ${esc(statusPl(q.status))}` : `ujawnione klucze ${fx(EXPOSED[EXPOSED.length - 1].pct, 1)}% podaży`}</span></span><span class="chip">GitHub</span></summary>
-    ${exposedHtml()}${TRACKED_BIPS.map(row).join('')}
+    ${quantumHtml()}${exposedHtml()}${oldCoinsHtml()}${TRACKED_BIPS.map(row).join('')}
     ${p.core ? `<div class="row sm" style="min-height:36px;border-top:1px solid var(--d)"><span>Ostatnie wydanie Bitcoin Core</span><b>${esc(p.core.tag)} · ${dateUtc(p.core.t)}</b></div>` : ''}
     <p class="sm">Status czytam z oficjalnej listy bitcoin/bips. „Gotowa propozycja” znaczy tylko, że autorzy skończyli opis. Aktywacja wymaga jeszcze zgody górników i użytkowników, dlatego nie pokazuję dat: lista ich nie podaje. Komputer kwantowy, który złamałby podpisy Bitcoina, dziś nie istnieje; ryzyko rośnie, jeśli ochrona zostanie szkicem przez lata. To temat na dekadę, nie sygnał do kupna ani sprzedaży.</p></details>`;
 }
