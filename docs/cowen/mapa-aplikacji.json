@@ -489,6 +489,14 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.46.17",
+      "data": "24.12.2026",
+      "tytul": "Cykle: dodaj marker Faza ryzyka kryptograficznego w Gdzie jesteśmy",
+      "punkty": [
+        "Dodano marker 'Faza ryzyka kryptograficznego' w zakładce Analiza → Cykle → Gdzie jesteśmy, wskazujący postęp aktualizacji protokołu i ochrony kwantowej."
+      ]
+    },
+    {
       "wersja": "1.45.17",
       "data": "24.12.2026",
       "tytul": "Najlepsze sugestie akceptują się same",
@@ -565,16 +573,6 @@
       "tytul": "Chart Lab: formacja słupków nie przejmuje już przesuwania wykresu",
       "punkty": [
         "Formację słupków (i ghost feed) łapiesz tylko dotykając samych słupków albo linii albo kółek na końcach. Dotknięcie pustego miejsca w jej obrębie przesuwa i powiększa wykres jak zwykle."
-      ]
-    },
-    {
-      "wersja": "1.39.13",
-      "data": "21.12.2026",
-      "tytul": "Chart Lab: Formacja słupków jak w TradingView i menu rysunku",
-      "punkty": [
-        "Formacja słupków działa jak w TradingView. Przeciągasz linię od początku do końca zakresu, a po puszczeniu na świecach pojawia się ich dokładna kopia w jednym kolorze. Kopię przeciągasz w dowolne miejsce, a kółka na końcach rozciągają ją w prawo i w lewo, w górę i w dół. Koniec poniżej początku odwraca ruch.",
-        "Ustawienia formacji: kolor, tryb (słupki HL, słupki OC albo linia z otwarcia, maksimum, minimum lub zamknięcia), lustrzane odbicie i odwrócenie.",
-        "Każdy rysunek ma pasek jak w TradingView: Kolor (paleta), Ustawienia, Zablokuj, Usuń i ⋯. W menu ⋯ jest kolejność wyświetlania (na pierwszy plan, wstecz, poziom wyżej i niżej), widoczność w interwałach, Klonuj i Ukryj. Ukryte rysunki wracają przez Oko ▾ → Pokaż ukryte rysunki."
       ]
     }
   ]

@@ -2674,3 +2674,5 @@ Groq: klucz nie działa, pracują pozostałe AI.|Groq: the key is not working, t
 Groq: przeciążony od ponad #godzin.|Groq: overloaded for over #hours.
 Groq: zmniejszony dzienny limit, z #na #|Groq: daily limit reduced from #to #
 AI nie radzi sobie z kodem: nieudane próby #z ostatnich #|The AI struggles with the code: #failed attempts out of the last #
+Faza ryzyka kryptograficznego|Cryptographic Risk Phase
+Ochrona kwantowa (BIP 360/361) i soft forki.|Quantum protection (BIP 360/361) and soft forks.

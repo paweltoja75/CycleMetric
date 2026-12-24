@@ -20,6 +20,15 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.46.17',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Cykle: dodaj marker Faza ryzyka kryptograficznego w Gdzie jesteśmy',
+    items: [
+      'Dodano marker \'Faza ryzyka kryptograficznego\' w zakładce Analiza → Cykle → Gdzie jesteśmy, wskazujący postęp aktualizacji protokołu i ochrony kwantowej.',
+    ],
+  },
+  {
     version: '1.45.17',
     changes: ['new'],
     date: '24.12.2026',
