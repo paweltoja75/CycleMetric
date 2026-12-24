@@ -4,6 +4,9 @@ Lista kanałów: [kanaly.json](kanaly.json).
 
 Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odcinki/`, zbiór wskaźników w [WSKAZNIKI.md](WSKAZNIKI.md), surowe dane w `odcinki/*.json`.
 
+## 2026-12-22 · Benjamin Cowen · [Bitcoin: An Expression of Excess Liquidity](odcinki/2026-12-22_XxW1KzUENe4.md)
+- mieszany: Bitcoin jest wyrazem nadmiarowej płynności, dlatego w reżimie ciasnej płynności (trwającym od 2022 roku) underperformuje złoto oraz akcje i nie jest w stanie wejść w fazę euforycznej hossy.
+
 ## 2026-12-21 · Benjamin Cowen · [Bitcoin: The Capitulation Process](odcinki/2026-12-21_2PoKzD_fWJQ.md)
 - neutralny: Bitcoin wszedł w fazę kapitulacji po wybiciu wolumenowym i spadku poniżej ceny realizowanej, a ewentualne pogłębienie dołka w rejon 30k–40k USD zależy od powtórzenia przez S&P 500 testu 200-tygodniowej średniej kroczącej z 2018 roku.
 - 💡 Dodanie dedykowanego wskaźnika 'Dystans S&P 500 do 200W SMA' z progami kapitulacji rynkowej, który bezpośrednio ostrzega przed ryzykiem zjazdu BTC do dolnego przedziału bessy.

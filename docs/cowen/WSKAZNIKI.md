@@ -6,6 +6,9 @@ Generowane automatycznie z odcinków.
 |---|---|---|---|---|---|
 | Realized Price | 2 | 2026-12-21 | Powyżej ceny rynkowej (BTC spadł poniżej Realized Price) | Średnia cena zakupu wszystkich monet w sieci w oparciu o ostatni ruch UTXO | [2026-12-21](odcinki/2026-12-21_2PoKzD_fWJQ.md), [2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md) |
 | 200-Week Simple Moving Average (200W SMA) | 2 | 2026-12-20 | Kotwica fundamentalna | Średnia arytmetyczna cen zamknięcia Bitcoina z ostatnich 200 tygodni, traktowana jako długoterminowa linia bazowa i fundamentalne wsparcie sieci. | [2026-12-20](odcinki/2026-12-20_N9aNyK85_mA.md), [2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md) |
+| Liquidity Risk Score | 1 | 2026-12-22 | ~0,78–0,80 (strefa Very Tight) | Zagregowany model 0–1 oparty na stopach procentowych, sile dolara (DXY), płynności banków centralnych, rentownościach obligacji i spreadach stresu finansowego. | [2026-12-22](odcinki/2026-12-22_XxW1KzUENe4.md) |
+| Terminal Price | 1 | 2026-12-22 | Powyżej ceny rynkowej (nie został przetestowany w cyklu 2025) | Wskaźnik on-chain: Transferred Price podzielony przez 21, bazujący na Coin Days Destroyed i podaży; historyczny sufit manii cyklu. | [2026-12-22](odcinki/2026-12-22_XxW1KzUENe4.md) |
+| Global Net Liquidity | 1 | 2026-12-22 | 24,8 bln USD (spadek z 30 bln USD w 2021 r.) | Globalna płynność netto w USD: zagregowane bilanse głównych banków centralnych (Fed po odliczeniu TGA i RRP, EBC, BoJ, PBoC, BoE). | [2026-12-22](odcinki/2026-12-22_XxW1KzUENe4.md) |
 | On-Chain Risk Metric | 1 | 2026-12-21 | 0,085 | Zagregowany wskaźnik ryzyka on-chain platformy ITC znormalizowany w skali od 0 do 1 | [2026-12-21](odcinki/2026-12-21_2PoKzD_fWJQ.md) |
 | 200W SMA na S&P 500 | 1 | 2026-12-21 | Poniżej obecnego kursu SPX | 200-tygodniowa prosta średnia krocząca dla indeksu S&P 500 | [2026-12-21](odcinki/2026-12-21_2PoKzD_fWJQ.md) |
 | DXY 106-107 Resistance Band | 1 | 2026-12-21 | 106.45 | Poziom oporu wynikający z przecięcia linii trendu bessy 2022-2023 oraz analogii znormalizowanego cyklu prezydenckiego 2018. | [2026-12-21](odcinki/2026-12-21_M8SuPxnk5Cw.md) |
@@ -64,6 +67,10 @@ Generowane automatycznie z odcinków.
 ## Wykresy
 - Bitcoin Realized Price (2×)
 - CME FedWatch Tool (2×)
+- Liquidity Risk Score vs S&P 500 (1×)
+- Bitcoin vs Gold (BTC/GOLD) i BTC vs S&P 500 (BTC/SPX) (1×)
+- Terminal Price & Realized Price On-Chain (1×)
+- Global Net Liquidity (USD) (1×)
 - BTCUSD Weekly Capitulation and Volume (1×)
 - Cyclic Peak ROI (1×)
 - Historical On-Chain Metrics Risk (1×)

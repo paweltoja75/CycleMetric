@@ -1,0 +1,292 @@
+{
+ "streszczenie": "Benjamin Cowen stawia tezę, że Bitcoin w swej fundamentalnej naturze rynkowej jest przede wszystkim wyrazem nadmiarowej płynności (an expression of excess liquidity). Od końca 2021 roku BTC strukturalnie underperformuje tradycyjne aktywa: wyceniany w uncjach złota cofnął się do poziomów z 2017 roku, a w relacji do S&P 500 do poziomów z 2018 roku. Wynika to z faktu, że od 2009 r. do 2022 r. Bitcoin funkcjonował wyłącznie w reżimie luźnej płynności (wskaźnik Liquidity Risk Score poniżej 0,75), podczas gdy od 2022 r. warunki płynnościowe są wyjątkowo ciasne (score powyżej 0,75-0,80), a globalna płynność netto głównych banków centralnych skurczyła się z 30 bln USD do poniżej 25 bln USD. Choć w warunkach ciasnej płynności możliwe są rynki byka (jak odbicie 2023–2025), to ich charakter jest inny: przypominają rajd z 2019 roku, w którym cena nie osiąga wskaźnika Terminal Price, nie dochodzi do euforii ani sezonu na altcoiny, a dominacja BTC rośnie. Trwałe wyprzedzanie innych klas aktywów powróci dopiero wtedy, gdy wskaźnik ryzyka płynności zjedzie w okolice zera, co historycznie wymagało kryzysu na giełdzie i zdecydowanej odpowiedzi banków centralnych.",
+ "teza_glowna": "Bitcoin jest wyrazem nadmiarowej płynności, dlatego w reżimie ciasnej płynności (trwającym od 2022 roku) underperformuje złoto oraz akcje i nie jest w stanie wejść w fazę euforycznej hossy.",
+ "nastawienie": "mieszany",
+ "horyzont": "cykl / wieloletni (2025-2026 i dalej)",
+ "os_czasu": [
+  {
+   "czas": "00:00",
+   "co_mowi": "Powitanie widzów, wprowadzenie do tematu: Bitcoin jako wyraz nadmiarowej płynności oraz informacja o świątecznej promocji na Into The Cryptoverse.",
+   "co_widac": "Platforma IntoTheCryptoverse (ITC), wykres 'Liquidity Risk' na tle indeksu S&P 500 (1998–2026), po lewej menu boczne z kategoriami metryk, w lewym górnym rogu kamerka Cowena.",
+   "wniosek": "Płynność makroekonomiczna to kluczowy czynnik determinujący wieloletnie zachowanie Bitcoina."
+  },
+  {
+   "czas": "01:25",
+   "co_mowi": "Wyjaśnienie, dlaczego BTC underperformuje od dłuższego czasu: w relacji do dolara krąży wokół poziomów sprzed 6 lat, w relacji do złota jest na poziomach z 2017 roku, a w relacji do S&P 500 na poziomach z 2018 roku.",
+   "co_widac": "Przełączenie na TradingView: wykres BTCUSD (tygodniowy, skala logarytmiczna) z białą linią 200W SMA, następnie wyszukiwanie par BTC/GOLD (PAXG/GLD) oraz BTC/SPX.",
+   "wniosek": "Bitcoin od kilku lat znajduje się w reżimie 'straconej dekady' względem aktywów bazowych, poruszając się w szerokim trendzie bocznym."
+  },
+  {
+   "czas": "02:45",
+   "co_mowi": "Powód słabości BTC: skrajnie ciasne warunki płynnościowe trwające od 2022 roku.",
+   "co_widac": "Wykres BTC/SPX na TradingView z zaznaczonymi żółtymi kanałami i białą 200W SMA, ukazujący szczyty z 2017, 2021 i obecny poziom zbliżony do 2018 roku.",
+   "wniosek": "Brak wybicia nowych szczytów na parach BTC/złoto i BTC/SPX odzwierciedla brak dopływu świeżej płynności."
+  },
+  {
+   "czas": "03:05",
+   "co_mowi": "Prezentacja wskaźnika Liquidity Risk Score. Wartości bliskie 0 oznaczają luźną płynność, a powyżej 0,75–0,80 skrajnie ciasną. BTC od narodzin w 2009 aż do 2022 roku żył wyłącznie w reżimie poniżej 0,75.",
+   "co_widac": "Wykres ITC: niebieska linia (S&P 500), pomarańczowa linia (Liquidity Risk). Odczyty ryzyka płynności z lat 2000, 2008, 2020 i plateau powyżej 0,80 w latach 2022–2025.",
+   "wniosek": "Cała dotychczasowa potęga wzrostowa Bitcoina wynikała z faktu, że rynki funkcjonowały w reżimie nadmiarowej płynności monetarnej."
+  },
+  {
+   "czas": "04:37",
+   "co_mowi": "Ciasna płynność nie wyklucza hossy, ale zmienia jej naturę: hossa 2023–2025 była nienasycona, nie doszło do euforii na altcoinach.",
+   "co_widac": "Wykres BTCUSD na TradingView z zaznaczonymi falami wzrostowymi 2017, 2021 i 2023–2025.",
+   "wniosek": "Cykl bez luźnej płynności generuje wzrosty selektywne i pozbawione końcowej manii."
+  },
+  {
+   "czas": "05:15",
+   "co_mowi": "Omówienie wskaźnika on-chain Terminal Price. W 2017 i 2021 BTC przebił Terminal Price, wywołując rotację w altcoiny. W 2025 Terminal Price nie został osiągnięty, dokładnie tak jak w 2019 roku.",
+   "co_widac": "Wykres on-chain na platformie ITC: cena BTC, Realized Price, Balanced Price oraz czerwona linia Terminal Price.",
+   "wniosek": "Rok 2025 strukturalnie przypominał 2019 rok: 3 obniżki stóp, szczyt 2 miesiące przed końcem QT, brak dotknięcia Terminal Price i brak altseasonu."
+  },
+  {
+   "czas": "07:10",
+   "co_mowi": "Analiza Global Net Liquidity. W 2021/2022 płynność netto wynosiła 30 bln USD, obecnie spadła do 24,8 bln USD. Konsolidacja 2022–2025 to powiększona wersja drenażu płynności z lat 2018–2020.",
+   "co_widac": "Wykres ITC 'Global Net Liquidity, USD Weekly': suma bilansów Fed (-TGA, -RRP), BoJ, PBOC, BoE, EBC w bilionach USD od 2008 do 2026 r.",
+   "wniosek": "Dopóki globalna płynność netto banków centralnych realnie nie wzrośnie, hossa Bitcoina ma ograniczony sufit."
+  },
+  {
+   "czas": "09:25",
+   "co_mowi": "Dlaczego warunki płynnościowe są ciasne: uporczywa inflacja, wydatki kapitałowe (CapEx) na AI, które w fazie budowy działają proinflacyjnie, oraz obawy o rynek pracy.",
+   "co_widac": "Wykres tygodniowy BTCUSD z 200W SMA i zaznaczonymi poziomami wsparcia.",
+   "wniosek": "Boom inwestycyjny w sztuczną inteligencję pochłania kapitał i podbija inflację, wydłużając restrykcyjny cykl gospodarczy."
+  },
+  {
+   "czas": "10:25",
+   "co_mowi": "Dylemat inwestora: aby Liquidity Risk Score spadł do 0 i rozpoczął trwałą wieloletnią hossę BTC, potrzebny jest kryzys na akcjach i reakcja banków centralnych, ale podczas kryzysu BTC najpierw mocno spadnie.",
+   "co_widac": "Wykres ITC 'Liquidity Risk' i powrót do wykresu BTCUSD na TradingView.",
+   "wniosek": "Trwałe wyprzedzanie rynku przez Bitcoina (durable outperformance) rozpocznie się dopiero po pełnym resecie płynności do poziomu zero."
+  }
+ ],
+ "wykresy": [
+  {
+   "nazwa": "Liquidity Risk Score vs S&P 500",
+   "zrodlo": "ITC app",
+   "symbol": "S&P 500 / Liquidity Risk",
+   "interwal": "Miesięczny",
+   "wskazniki": [
+    "Liquidity Risk Score (0-1)",
+    "S&P 500 Index"
+   ],
+   "co_pokazuje": "Korelację reżimów zacieśniania i luzowania płynności makro w USA (stopy, bilans, dolar, spready) z wyceną akcji i krypto od 1998 roku.",
+   "czas": "00:00"
+  },
+  {
+   "nazwa": "Bitcoin vs Gold (BTC/GOLD) i BTC vs S&P 500 (BTC/SPX)",
+   "zrodlo": "TradingView",
+   "symbol": "BTCUSD / XAUUSD, BTCUSD / SPX",
+   "interwal": "Tygodniowy",
+   "wskazniki": [
+    "200W SMA"
+   ],
+   "co_pokazuje": "Wycenę relatywną Bitcoina: powrót pary BTC/Złoto do poziomów z 2017 r. oraz BTC/SPX do poziomów z 2018 r.",
+   "czas": "01:35"
+  },
+  {
+   "nazwa": "Terminal Price & Realized Price On-Chain",
+   "zrodlo": "ITC app",
+   "symbol": "BTCUSD",
+   "interwal": "Dzienny",
+   "wskazniki": [
+    "Terminal Price",
+    "Realized Price",
+    "Balanced Price",
+    "Cena rynkowa BTC"
+   ],
+   "co_pokazuje": "Brak osiągnięcia Terminal Price w szczycie 2025 r. analogicznie do szczytu z 2019 r., co zablokowało manię rynkową.",
+   "czas": "05:15"
+  },
+  {
+   "nazwa": "Global Net Liquidity (USD)",
+   "zrodlo": "ITC app",
+   "symbol": "Global Net Liquidity",
+   "interwal": "Tygodniowy",
+   "wskazniki": [
+    "Suma bilansów Fed (-TGA, -RRP) + BoJ + PBOC + EBC + BoE"
+   ],
+   "co_pokazuje": "Spadek globalnej płynności z 30 bln USD (2021 r.) do 24,8 bln USD (obecnie) i długotrwałą konsolidację.",
+   "czas": "07:15"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "Liquidity Risk Score",
+   "definicja": "Zagregowany model 0–1 oparty na stopach procentowych, sile dolara (DXY), płynności banków centralnych, rentownościach obligacji i spreadach stresu finansowego.",
+   "odczyt_teraz": "~0,78–0,80 (strefa Very Tight)",
+   "interpretacja": "Skrajnie ciasne warunki płynnościowe blokują trwałą hossę Bitcoina i uniemożliwiają wyprzedzanie złota i akcji.",
+   "nowy": false
+  },
+  {
+   "nazwa": "Terminal Price",
+   "definicja": "Wskaźnik on-chain: Transferred Price podzielony przez 21, bazujący na Coin Days Destroyed i podaży; historyczny sufit manii cyklu.",
+   "odczyt_teraz": "Powyżej ceny rynkowej (nie został przetestowany w cyklu 2025)",
+   "interpretacja": "Brak dotknięcia Terminal Price w 2025 r. potwierdza analogię do cyklu 2019 r. i brak fazy manii.",
+   "nowy": true
+  },
+  {
+   "nazwa": "Global Net Liquidity",
+   "definicja": "Globalna płynność netto w USD: zagregowane bilanse głównych banków centralnych (Fed po odliczeniu TGA i RRP, EBC, BoJ, PBoC, BoE).",
+   "odczyt_teraz": "24,8 bln USD (spadek z 30 bln USD w 2021 r.)",
+   "interpretacja": "Drenaż płynności trwa znacznie dłużej niż w latach 2018–2019, tworząc barierę dla wycen krypto.",
+   "nowy": false
+  }
+ ],
+ "poziomy_cenowe": [
+  {
+   "aktywo": "BTC",
+   "poziom": "45000-46000",
+   "rola": "rejon wieloletniej konsolidacji i obecnego notowania względem poziomów z przeszłości"
+  }
+ ],
+ "daty_i_analogie": [
+  "2009: narodziny Bitcoina przy Liquidity Risk Score bliskim 0",
+  "2017: wycena BTC/Złoto na tym samym poziomie co obecnie (~9 lat boczniaka)",
+  "2018: wycena BTC/SPX na tym samym poziomie co obecnie",
+  "2019 vs 2025: 3 obniżki stóp, szczyt 2 miesiące przed końcem QT, brak dotknięcia Terminal Price, wzrost dominacji BTC, brak rotacji w altcoiny",
+  "Lata 70. i 2000.: analogia 'straconej dekady' (Lost Decade) na S&P 500 z dynamicznymi hossami i bessami wewnątrz trendu bocznego"
+ ],
+ "makro": [
+  "Globalna płynność netto banków centralnych spadła z 30 bln USD do 24,8 bln USD",
+  "Zacieśnianie ilościowe (QT) zakończone 2 miesiące po lokalnym szczycie Bitcoina (zarówno w 2019, jak i w 2025 roku)",
+  "Trzy obniżki stóp procentowych przez Fed w trakcie trwania cyklu zacieśniania (zarówno w 2019, jak i 2025 r.)",
+  "Wydatki kapitałowe (CapEx) na budowę infrastruktury AI działają krótkoterminowo proinflacyjnie, opóźniając luzowanie monetarne",
+  "Uporczywa inflacja uniemożliwia Fedowi szybki powrót do zerowych stóp procentowych bez wystąpienia kryzysu"
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "Wskaźnik Liquidity Risk Score spadnie w pobliże 0 (np. wskutek kryzysu giełdowego i interwencji banków centralnych)",
+   "to": "Bitcoin wejdzie w wieloletni reżim trwałego wyprzedzania innych klas aktywów (durable outperformance)",
+   "prawdopodobienstwo": "wysokie w horyzoncie kilku lat",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "plynnosc_ryzyko",
+     "op": "<",
+     "prog": 0.2
+    }
+   ]
+  },
+  {
+   "jesli": "Warunki płynnościowe pozostaną ciasne (Liquidity Risk Score > 0.75, brak wzrostu Global Net Liquidity)",
+   "to": "Bitcoin pozostanie w reżimie straconej dekady względem złota i S&P 500, a rajdy będą miały ograniczony zasięg bez sezonu na altcoiny",
+   "prawdopodobienstwo": "wysokie w perspektywie kolejnych kwartałów",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "plynnosc_ryzyko",
+     "op": ">",
+     "prog": 0.75
+    }
+   ]
+  }
+ ],
+ "cytaty": [
+  {
+   "czas": "01:00",
+   "tekst": "What I think that Bitcoin has been for a long time, and continues to be, is an expression of excess liquidity."
+  },
+  {
+   "czas": "04:37",
+   "tekst": "Bitcoin is an expression of excess liquidity. When liquidity conditions are tight like they have been, that doesn't mean you can't have bull markets... but what it means is the nature of the bull market is different."
+  },
+  {
+   "czas": "05:39",
+   "tekst": "In 2025 Bitcoin did not go above the Terminal Price. There was no rotation. Liquidity conditions were much tighter."
+  },
+  {
+   "czas": "11:23",
+   "tekst": "My guess is the durable outperformance by Bitcoin that happens over the course of 5 to 10 years won't start until the Liquidity Risk metric goes back to zero."
+  }
+ ],
+ "co_nowego": [
+  "Szczegółowa definicja zachowania Bitcoina w cyklu 2025 przez pryzmat wskaźnika on-chain Terminal Price",
+  "Bezpośrednie zestawienie cyklu 2025 z cyklem 2019 w oparciu o dokładną liczbę 3 cięć stóp i moment zakończenia QT (2 miesiące po szczycie)",
+  "Argumentacja, że wydatki CapEx na AI opóźniają powrót luźnej polityki monetarnej ze względu na proinflacyjny impuls budowlany"
+ ],
+ "kluczowe_punkty": [
+  "Bitcoin jest w swej istocie rynkowej bezpośrednim odzwierciedleniem nadmiarowej płynności w systemie finansowym.",
+  "Od 2022 r. warunki płynnościowe są skrajnie ciasne (Liquidity Risk > 0,75), podczas gdy w latach 2009–2021 BTC rozwijał się wyłącznie w środowisku luźnej płynności.",
+  "Wycena BTC względem złota cofnęła się do poziomów z 2017 r., a względem S&P 500 do poziomów z 2018 r., co oznacza wieloletni trend boczny.",
+  "Brak luźnej płynności nie uniemożliwia wzrostów ceny, ale radykalnie zmienia ich strukturę: brak euforii, brak wybicia Terminal Price i brak sezonu na altcoiny.",
+  "Struktura cyklu 2023–2025 to wierne, powiększone odwzorowanie mini-cyklu z 2019 r. (3 obniżki stóp, szczyt 2 miesiące przed końcem QT).",
+  "Globalna płynność netto banków centralnych skurczyła się z 30 bln USD do poniżej 25 bln USD i wciąż konsoliduje.",
+  "Trwałe wyprzedzanie aktywów tradycyjnych przez BTC wymaga powrotu Liquidity Risk Score w okolice zera, co zazwyczaj wiąże się z wcześniejszą kapitulacją na giełdach."
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Makro",
+   "co_wyjasnia": "Wideo Cowena definiuje zachowanie BTC poprzez Liquidity Risk Score oraz zagregowaną płynność netto banków centralnych (Fed, EBC, BoJ, PBoC, BoE).",
+   "sugestia": "W karcie 'Płynność netto Fed' dodać przełącznik na zagregowaną serię 'Global Net Liquidity (Top 5 Central Banks w USD)' z poziomem referencyjnym 25 i 30 bln USD.",
+   "gdzie": "Analiza → Makro → Płynność: Płynność netto Fed",
+   "laczy_z": "Płynność netto Fed",
+   "forma": "przełącznik/opcja w karcie",
+   "status": "rozszerza",
+   "istnieje": "Płynność netto Fed"
+  },
+  {
+   "sekcja": "On-chain",
+   "co_wyjasnia": "Cowen wskazuje, że nieosiągnięcie wskaźnika Terminal Price w 2025 r. odróżnia ten cykl od manii 2017 i 2021 r., a upodabnia go do 2019 r.",
+   "sugestia": "Dodać linię 'Terminal Price' (Transferred Price / 21) do wykresu MVRV Z-Score i cena jako górną granicę euforyczną cyklu.",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: MVRV Z-Score i cena",
+   "laczy_z": "MVRV Z-Score i cena",
+   "forma": "nowa seria na istniejącym wykresie",
+   "status": "nowe",
+   "istnieje": ""
+  },
+  {
+   "sekcja": "Kompas",
+   "co_wyjasnia": "Cowen podkreśla, że reżim ciasnej płynności (Liquidity Risk > 0,75) uniemożliwia trwałe wyprzedzanie innych aktywów przez Bitcoina.",
+   "sugestia": "W karcie 'Przypływ i łódka' dodać wskaźnik reżimu 'Excess Liquidity Regime' (Luźna vs Ciasna płynność) z warunkiem trwałego outperformance.",
+   "gdzie": "Analiza → Kompas → Teraz: Przypływ i łódka",
+   "laczy_z": "Przypływ i łódka",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Przypływ i łódka"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Wdrożenie serii Terminal Price na wykresie on-chain obok Realized Price i Balanced Price z sygnalizacją braku manii cyklu.",
+   "dane_darmowe": "Coin Days Destroyed i podaż BTC z darmowych źródeł on-chain (np. blockchain.info / Glassnode community / Dune)",
+   "priorytet": "sredni",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: MVRV Z-Score i cena",
+   "laczy_z": "MVRV Z-Score i cena",
+   "forma": "nowa seria na istniejącym wykresie",
+   "status": "nowe",
+   "istnieje": ""
+  },
+  {
+   "pomysl": "Wprowadzenie wskaźnika analogii '2019 vs 2025 Regime': automatyczne zestawienie liczby cięć stóp Fed, relacji szczytu do daty końca QT oraz zachowania dominacji BTC.",
+   "dane_darmowe": "FRED (stopy procentowe, bilans Fed), rynkowe dane BTC.D",
+   "priorytet": "sredni",
+   "gdzie": "Analiza → Cykle → Gdzie jesteśmy: Dziś przypomina…",
+   "laczy_z": "Dziś przypomina…",
+   "forma": "przełącznik/opcja w karcie",
+   "status": "rozszerza",
+   "istnieje": "Dziś przypomina…"
+  }
+ ],
+ "potrzebne_dane": [
+  {
+   "dane": "Formuła i dane składowe do wyliczania Terminal Price (Transferred Price / 21 oparte o Coin Days Destroyed)",
+   "po_co": "Do precyzyjnego określania, czy dany cykl Bitcoina osiągnął poziom euforycznej manii, czy zakończył się przedwcześnie w reżimie zacieśniania",
+   "zrodlo_darmowe": "Dune Analytics / Node publiczny Bitcoin",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: MVRV Z-Score i cena"
+  }
+ ],
+ "transkrypcja": "[00:00] Hey everyone, and thanks for jumping back into the Cryptoverse. Today we're going to talk about Bitcoin, an expression of excess liquidity. If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and also check out the holiday sale on IntoTheCryptoverse Premium at intothecryptoverse.com, link is in the description below. You can use the coupon code HOLIDAY at checkout to get a discount on your ITC subscription, uh 40% off for the yearly subscription, and then it's less for shorter periods of time. Check that out, links in the description below.\n\n[00:35] Bitcoin has been many things to a lot of different people. Some people say it's a peer-to-peer currency, some people say it's a store of value. There's a lot of different things that you could say that it is, and just because people say certain things doesn't make it true. And just because of what I say, what I think, doesn't make it true either. But what I think that Bitcoin has been for a long time and continues to be is an expression of excess liquidity.\n\n[01:06] Now, in the future, we will have periods of excess liquidity, and I think during those periods Bitcoin will outperform other things. But when you think about why has Bitcoin underperformed for so long now, and I mean yes, it's underperformed against the dollar, Bitcoin's trading at where it was almost 6 years ago,\n\n[01:34] but look at Bitcoin against gold. I mean, Bitcoin's trading at the same valuation it was trading at against gold in 2017. You know, I mean this is almost this is like 9 years ago. Against the S&P, it's where it was in 2018. Right? I mean it's it's literally trading at the same price almost a decade ago.\n\n[02:00] So why is that, right? Why did Bitcoin do so well for so long and outperform these other asset classes, but then now it's been underperforming? Well, I think it's because Bitcoin is an expression of excess liquidity. And we already talked about, you know, the idea of a lost decade, right? And then again, lost decades have bull markets, right? They have both bull markets and bear markets.\n\n[02:27] Just look at the S&P 500 in the 1970s and also the 2000s. All right, look at the 1970s for the S&P, it was a lost decade. Guess what? We had new all-time highs during the lost decade multiple times. It still didn't stop the market from literally going nowhere for 10 or 15 years. So, the reason why Bitcoin has underperformed is because liquidity conditions have been very, very tight for a really long period of time.\n\n[02:59] Now, there's several different things that go into the liquidity risk metric, okay? So we have a liquidity risk score, and the blue line is the stock market, and the orange line is is the liquidity risk. So when it's at zero, that means liquidity financial liquidity conditions are loose, and when it's way up here above say 0.8, 0.75, liquidity conditions are tight. Really tight.\n\n[03:25] Now, since 2022, liquidity risk has been really high. Now think about it. Bitcoin has underperformed a lot of things since the end of 2021. I mean, yes, it had a bull market where it outperformed for a while, but now you look back and you're like, well, maybe it outperformed, but the bear market just brought it right back down. And so we're not really making a lot of progress, especially compared to other assets. The reason why is because of liquidity risk.\n\n[03:56] Liquidity is not as loose as it historically has been. Bitcoin was born out of the financial crisis. So, Bitcoin was born in 2009 when the liquidity risk score was near zero. And think about it, the liquidity risk score was below 0.75 for Bitcoin's entire existence until 2022. And it's been over the last several years, that's where the underperformance of Bitcoin has become quite clear.\n\n[04:36] So Bitcoin is an expression of excess liquidity. When liquidity conditions are tight, like they have been, that doesn't mean you can't have bull markets. We had a bull market. But what it means is the nature of the bull market is different. Just like the nature of the 2023-2025 bull market was different than the 2021 bull market and the 2017 bull market, because in those cases you had euphoric rallies.\n\n[05:09] Now, there is a an on-chain metric, we talk about the realized price a lot, but there's something called the terminal price. The terminal price is an on-chain metric that did not get triggered at the peak. Look in 2017, Bitcoin went above the terminal price. 2021, Bitcoin went above the terminal price. When Bitcoin goes above the terminal price, Bitcoin tops.\n\n[05:35] And then there's a rotation into altcoins. In 2025, Bitcoin did not go above the terminal price. There was no rotation. Liquidity conditions were much tighter and it did not allow for a more euphoric Bitcoin. We've seen that once before. Not at a 4-year cycle top, but at the 2019 top. We had a bull market. We did not hit the terminal price. We still went below the realized price, and we actually also went below the balanced price when you include the intraday wick.\n\n[06:03] So, why is 2019 like 2025? Three rate cuts in 2019, three rate cuts in 2025. Bitcoin topped in 2019 2 months before quantitative tightening ended. Bitcoin topped in 2025 2 months before quantitative tightening ended. No rotation into altcoins, and during the bull market, Bitcoin dominance almost exclusively went up. So, the 2019 top and the 2025 top are similar\n\n[06:30] because they both topped during tighter liquidity conditions. Now liquidity conditions in 2018 and 2019 were not as tight as they were as they have been today, but that's why that's why this bull market here from 2023 to 2025 is a larger version of the 2019 one. And what's interesting, one of the things that the liquidity risk score takes into account, one of the many different things it takes into account, policy rates, yields, dollar strength, central bank liquidity, and funding stress proxies.\n\n[07:07] Central bank liquidity. We have an indicator called Net Liquidity. Global Net Liquidity. And when you look at that, you can see that the global net liquidity in 2022 2021 was 30 trillion. Today it's 25 trillion. It's actually less than 25 trillion now, it's 24.8 trillion. People keep looking at M2, they need to be looking at this.\n\n[07:37] Global net liquidity shows you that this here, this drop and consolidation is a larger version of the 2018 to 2020 drop and consolidation. You see that? It's a larger version of it. That's why this whole process is dragging out way longer than it did back then, because in order for it to end back then, it required a policy response. And then Bitcoin durably outperformed.\n\n[08:06] That doesn't mean you have to have a policy response for Bitcoin to start outperforming again. Bitcoin started outperforming in 2023 for a while, but the point is is it didn't durably outperform. When you look back in a few years, you know, from 2023 you realize, okay, we're still trading at valuations we were trading at in 2020 and 2021. So that's the point, is that Bitcoin is a lot of things to a lot of people,\n\n[08:31] but what it is trading most closely to and what I think Bitcoin has become is an expression of excess liquidity. So when liquidity conditions are loose, when they're loose, Bitcoin does exceptionally well. Like in 2020, and in, you know, uh throughout this basically throughout Bitcoin's entire existence: 2009, 2010, 11, 12, 13, 14, 15, 16, 17, 18, on so on and so forth. We still had bear markets,\n\n[09:05] but the bear markets were always They were always leading to much higher levels than where, you know, than where the last than where the prior bull market topped. You see that? But now it's changed, right? For the last several years it's different. We're going below these levels, and I think the reason is because liquidity conditions are no longer as loose as they once were. And the reason they're not as loose as they once were, a number of things:\n\n[09:32] inflation is running rampant. It's not as bad as it was in 2022, but it is not contained, and there's still worries about the labor market, which, you know, though those have been somewhat overblown for a while, but there are still concerns there, and there's no guarantee that we won't see uh some negative effects in the labor market eventually. And when you have this macro uncertainty, it can affect assets like Bitcoin. But when you have the build-out from AI, which is inflationary because of the cap capital expenditure, the CapEx, that's inflationary,\n\n[10:05] it'll eventually be deflationary or disinflationary, but during the build-out of AI is inflationary, it causes the business cycle to go on. It causes the business cycle to go on, and that is why Bitcoin has underperformed for so long. In order to see Bitcoin durably outperform, you need liquidity risk to come back down to the lows. In order for that to happen, you need a crisis in the stock market. The caveat is that if you have a crisis in the stock market, Bitcoin is also likely going to go down. So what you're stuck with is a difficult decision.\n\n[10:35] You know, do you buy Bitcoin and just hope for another bull market that underperforms like 2023-2024? Do you not buy Bitcoin and wait for this thing to come crashing down and then buy because it'll durably outperform? In 2023, if you were didn't buy Bitcoin because liquidity risk was high, you missed out on an 8x move. Did you have the patience to wait to say, you know what, it's actually now trading at the same price it was trading at in 2021? A lot of people wouldn't have had that patience.\n\n[11:03] So, we have to think about, when we talk about outperformance, we got to think about multi-year outperformance. There's a good chance Bitcoin could outperform the stock market one of these years in the future, in the short term. That doesn't mean that when you look back in, you know, many more years, it will have continued to outperform. My guess is the durable outperformance by Bitcoin that happens over the course of 5 to 10 years won't start until the liquidity risk metric goes back to zero.\n\n[11:34] You can have bull markets, but I would not expect it to durably outperform other asset classes when you combine both the bull and the bear phase. So, in my opinion, Bitcoin is a lot of things to a lot of people. But to me, Bitcoin is an expression of excess liquidity. If you guys like the content, make sure you subscribe, give the video a thumbs up, and again check out the holiday sale on ITC Premium.\n\n[12:04] You can get access to this chart as well as many others. ITC Premium, so intothecryptoverse.com. Use the coupon code HOLIDAY at checkout and you'll get a nice discount on your subscription. And the longer the subscription, the greater the discount. Thank you guys for being here, subscribe, and I will see you next time. Bye.",
+ "_model": "gemini-3.7-flash",
+ "_model_transkrypcji": "gemini-3.8-flash",
+ "_video": {
+  "id": "XxW1KzUENe4",
+  "title": "Bitcoin: An Expression of Excess Liquidity",
+  "published": "2026-12-22",
+  "published_at": "2026-12-22T21:42:22+00:00",
+  "url": "https://www.youtube.com/watch?v=XxW1KzUENe4",
+  "short": false,
+  "ch": "Benjamin Cowen",
+  "chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+  "file": "odcinki/2026-12-22_XxW1KzUENe4.md"
+ }
+}
