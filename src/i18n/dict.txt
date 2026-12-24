@@ -2674,5 +2674,119 @@ Groq: klucz nie działa, pracują pozostałe AI.|Groq: the key is not working, t
 Groq: przeciążony od ponad #godzin.|Groq: overloaded for over #hours.
 Groq: zmniejszony dzienny limit, z #na #|Groq: daily limit reduced from #to #
 AI nie radzi sobie z kodem: nieudane próby #z ostatnich #|The AI struggles with the code: #failed attempts out of the last #
+Rezerwy banków do PKB|Bank reserves to GDP
+Presja refinansowania długu firm|Corporate debt refinancing pressure
+firmy mają zapas|companies have a cushion
+umiarkowana|moderate
+dużo długu do odnowienia przy małym zapasie zysków|a lot of debt to roll over with a thin profit cushion
+Rezerwy banków USA do PKB|US bank reserves to GDP
+Chiny: rezerwy walutowe|China: FX reserves
+Stablecoiny (USDT, USDC i inne)|Stablecoins (USDT, USDC and others)
+Ryzyko płynności|Liquidity risk
+Ryzyko płynności:|Liquidity risk:
+Spłaszczenie krzywej + wyprzedaż złota i BTC|Curve flattening + gold and BTC sell-off
+sygnał|signal
+Złoto: cena a model|Gold: price vs model
+Wartość z modelu:|Model value:
+Terminal i Balanced|Terminal and Balanced
+Stare monety i straty|Old coins and losses
+Duże portfele|Large wallets
+Gdy przybywa BTC w jednej grupie, a ubywa w sąsiedniej, duzi gracze przenoszą monety. Największe portfele to też giełdy i fundusze ETF, więc spadek nie musi oznaczać sprzedaży.|When one group gains BTC and the next one loses it, large players are moving coins. The biggest wallets are also exchanges and ETFs, so a drop need not mean selling.
+Próg opłacalności koparek (prąd)|Miner break-even (power)
+Indeks ryzyka kwantowego|Quantum risk index
+Monety nieruszane ponad #lat|Coins unmoved for over #years
+BTC w rękach rządów|BTC held by governments
+Pobieram status ochrony.|Loading protection status.
+Tydzień kapitulacji|Capitulation week
+Tydzień kapitulacji: wolumen i knot|Capitulation week: volume and wick
+dane sieci|network data
+Ta seria dociąga się powoli, po kilka dziennie, bo darmowe źródło ma limit 15 zapytań na dobę. Zajrzyj później.|These series load slowly, a few a day, because the free source allows 15 requests a day. Check back later.
+strefa zagrożenia (poniżej #%) · #|danger zone (below #) · #
+strefa ostrzegawcza (#–#%) · #|warning zone (#–#) · #
+rezerwy wystarczające (powyżej #%) · #|ample reserves (above #) · #
+Im bliżej #%, tym bliżej końca zacieśniania i powrotu Fed do dodruku.|The closer to #%, the closer the end of tightening and the Fed’s return to printing.
+Dług firm do spłaty w ciągu roku · #|Corporate debt due within a year · #
+Pokrycie odsetek zyskiem firm · #|Interest coverage by corporate profits · #
+Kredyty firm po terminie · #|Business loans past due · #
+Ocena #–#na tle danych od #r. Pokrycie odsetek pokazuje, ile razy zysk firm USA przewyższa odsetki; dla pojedynczej firmy „zombie” byłoby poniżej #Dane o długu prywatnym (KBRA, Moody’s) i osobno o spółkach technologicznych są płatne, więc to średnia z całej gospodarki USA (Fed i BEA przez FRED, raz na kwartał).|Score #–# against data since #. Interest coverage shows how many times US corporate profits exceed interest; a single “zombie” company would be below #Private credit data (KBRA, Moody’s) and data on tech companies alone are paid, so this is an average of the whole US economy (Fed and BEA via FRED, quarterly).
+poniżej #% ostrzeżenie, poniżej #% strefa zagrożenia: we wrześniu #zabrakło gotówki w repo i Fed wrócił do dodruku · #· ocena #|below #% a warning, below #% the danger zone: in September #repo ran short of cash and the Fed went back to printing · #· score #
+r/r +#% · #|y/y +#% · #
+Zastępczo za bilans banku centralnego Chin, którego nie ma za darmo; nie wchodzą do płynności globalnej.|A stand-in for the Chinese central bank’s balance sheet, which is not available for free; not included in global liquidity.
+dolary już wpuszczone do krypto · #tyg. +#%|dollars already let into crypto · #wks +#%
+Gdy rosną razem z płynnością Fed, to podwójne wsparcie dla BTC. Źródło: DefiLlama|When they grow together with Fed liquidity, BTC gets double support. Source: DefiLlama
+model liczy, ile złoto powinno się zmienić w #miesięcy przy danej zmianie dolara i realnej rentowności #Y (TIPS).|the model estimates how much gold should move in #months given the change in the dollar and the real #Y yield (TIPS).
+Złoto jest +#% nad modelem.|Gold is +#% above the model.
+Złoto jest −#% pod modelem.|Gold is −#% below the model.
+Strefa okazji zaczyna się −#% (najtańsze #% historii).|The opportunity zone starts at −#% (cheapest #% of history).
+To najtańsze #% historii: strefa okazji, często wymuszona wyprzedaż.|This is the cheapest #% of history: an opportunity zone, often forced selling.
+Dopasowanie R² #czyli słabe: dolar i stopy tłumaczą dziś małą część ruchów złota, traktuj to jako ciekawostkę.|Fit R² #which is weak: the dollar and rates explain only a small part of gold’s moves today, so treat it as a curiosity.
+Dopasowanie R² #|Fit R² #
+Złoto z tokenu PAXG od #r.|Gold from the PAXG token since #
+Krzywa spłaszcza się przez wzrost #Y|The curve is flattening because the #Y is rising
+Krzywa bez takiego spłaszczenia|No such flattening of the curve
+#mies.: złoto +#% · BTC −#%|#mo: gold +#% · BTC −#%
+#mies.: złoto −#% · BTC −#%|#mo: gold −#% · BTC −#%
+#mies.: złoto +#% · BTC +#%|#mo: gold +#% · BTC +#%
+#mies.: złoto −#% · BTC +#%|#mo: gold −#% · BTC +#%
+Gdy wszystko naraz, rynek sprzedaje to, co płynne. Bywa to blisko dna płynności.|When it all happens at once, the market sells whatever is liquid. That is often close to the bottom in liquidity.
+Początki takich okresów od #r.:|Starts of such periods since #
+W dostępnych danych jeszcze się nie zdarzyło.|It has not happened yet in the available data.
+Mediana BTC po #dniach: +#% (#). Mała próba.|Median BTC after #days: +#% (#). Small sample.
+Mediana BTC po #dniach: −#% (#). Mała próba.|Median BTC after #days: −#% (#). Small sample.
+górna granica: w poprzednich cyklach szczyty wypadały w jej okolicy|upper bound: tops of past cycles came near it
+dolna granica: cena realizowana minus średnia cena wydanych monet; głębokie dna bywały blisko niej|lower bound: realized price minus the average price of spent coins; deep bottoms came near it
+cena BTC −#% względem tego poziomu|BTC price −#% versus this level
+cena BTC +#% względem tego poziomu|BTC price +#% versus this level
+Realizowana strata, śr. #dni:|Realized loss, #-day avg:
+Realizowana strata (średnia #dni)|Realized loss (#-day average)
+ile sprzedający tracą dziennie; wysokie słupki to kapitulacja, często blisko dna|how much sellers lose a day; high readings mean capitulation, often close to a bottom
+Coin Days Destroyed (średnia #dni)|Coin Days Destroyed (#-day average)
+Coin Days Destroyed, śr. #dni:|Coin Days Destroyed, #-day avg:
+BTC × dni bezruchu; skok znaczy, że ruszyły stare monety|BTC × days unmoved; a spike means old coins have moved
+wyżej niż w #% ostatnich lat|higher than #% of recent years
+Portfele ponad #tys. BTC|Wallets over #k BTC
+Portfele #–#tys. BTC|Wallets #–#k BTC
+Portfele #–#BTC|Wallets #–#BTC
+ponad #tys. BTC:|over #k BTC:
+#–#tys. BTC:|#–#k BTC:
+#dni −#BTC · #|#days −#BTC · #
+#dni +#BTC · #|#days +#BTC · #
+Przy domowej cenie prądu w USA (#USD/kWh) nagroda #BTC pokrywa rachunek koparce, która zużywa najwyżej #J/TH.|At the US household power price (#USD/kWh) the #BTC reward covers the bill of a miner using at most #J/TH.
+Rok do roku: prąd +#%, próg −#%.|Year on year: power +#%, break-even −#%.
+Rok do roku: prąd +#%, próg +#%.|Year on year: power +#%, break-even +#%.
+Rok do roku: prąd −#%, próg +#%.|Year on year: power −#%, break-even +#%.
+Rok do roku: prąd −#%, próg −#%.|Year on year: power −#%, break-even −#%.
+Im niżej, tym więcej maszyn traci. Przy prądzie dwa razy tańszym próg jest dwa razy wyższy. Teksas (ERCOT) nie ma darmowych danych, stąd średnia USA.|The lower it is, the more machines lose money. With power at half the price the break-even is twice as high. Texas (ERCOT) has no free data, hence the US average.
+faza: obserwacja|phase: watching
+faza: przygotowania|phase: preparing
+faza: ochrona wdrożona|phase: protection live
+Ochrona jest dopiero szkicem, a zagrożenie na razie teoretyczne.|Protection is only a draft and the threat is still theoretical.
+Opis ochrony jest gotowy, sieć jeszcze jej nie włączyła.|The protection text is complete, but the network has not enabled it yet.
+Pora przenieść monety na nowe adresy.|Time to move coins to new addresses.
+Odsetek monet z widocznym kluczem, zmniejszany z postępem ochrony (BIP #i #).|Share of coins with a visible key, reduced as protection progresses (BIP #and #).
+Ile monet ma widoczny klucz i jak daleko jest ochrona.|How many coins have a visible key and how far protection has come.
+obserwacja · #/#|watching · #/#
+przygotowania · #/#|preparing · #/#
+część z nich to najstarsze adresy z widocznym kluczem. Nagły spadek znaczyłby, że stare monety ruszyły · #|some of them sit on the oldest addresses with a visible key. A sudden drop would mean old coins have moved · #
+W USA to głównie monety zajęte przez Departament Sprawiedliwości: sprzedaż dokłada podaży, zamrożenie ją zdejmuje.|In the US these are mostly coins seized by the Department of Justice: selling adds supply, freezing removes it.
+Od #+#BTC.|Since #+#BTC.
+Od #−#BTC.|Since #−#BTC.
+Tydzień od #wolumen #× średniej i długi dolny knot|Week of #volume #× the average and a long lower wick
+Mediana BTC po #tygodniach: +#% (#)|Median BTC after #weeks: +#% (#)
+Mediana BTC po #tygodniach: −#% (#)|Median BTC after #weeks: −#% (#)
+ostatni od #wolumen #× średniej, dolny knot #% świecy|latest from #volume #× the average, lower wick #% of the candle
+Mediana BTC po takim tygodniu (w nawiasie liczba przypadków):|Median BTC after such a week (number of cases in brackets):
+#tyg. +#% (#) · #tyg. +#% (#) · rok +#% (#)|#wks +#% (#) · #wks +#% (#) · year +#% (#)
+#tyg. −#% (#) · #tyg. −#% (#) · rok +#% (#)|#wks −#% (#) · #wks −#% (#) · year +#% (#)
+#tyg. −#% (#) · #tyg. +#% (#) · rok +#% (#)|#wks −#% (#) · #wks +#% (#) · year +#% (#)
+#tyg. +#% (#) · #tyg. −#% (#) · rok +#% (#)|#wks +#% (#) · #wks −#% (#) · year +#% (#)
+Komplet zaakceptowanych sugestii|All accepted suggestions in one go
+Stres: rezerwy banków USA do PKB z progami #% i #% oraz presja refinansowania długu firm.|Stress: US bank reserves to GDP with #% and #% thresholds, plus corporate debt refinancing pressure.
+On-chain: nowe tryby „Terminal i Balanced”, „Stare monety i straty” i „Duże portfele”. Dane dociągają się po kilka dziennie, bo darmowe źródło ma limit.|On-chain: new modes “Terminal and Balanced”, “Old coins and losses” and “Large wallets”. The data loads a few series a day because the free source is limited.
+Hash Ribbons: próg opłacalności koparek w J/TH przy cenie prądu w USA, indeks ryzyka kwantowego i monety nieruszane ponad #lat.|Hash Ribbons: miner break-even in J/TH at the US power price, a quantum risk index and coins unmoved for over #years.
+Płynność: ryzyko płynności #–#i stablecoiny na wykresie obok BTC, rezerwy walutowe Chin.|Liquidity: liquidity risk #–#and stablecoins on the chart next to BTC, plus China’s FX reserves.
+Krzywa rentowności: sygnał, gdy krzywa się spłaszcza, a złoto i BTC spadają naraz.|Yield curve: a signal when the curve flattens while gold and BTC fall together.
+Surowce: cena złota na tle modelu z dolara i realnych stóp.|Commodities: gold price against a model based on the dollar and real yields.
+ETF: ile BTC mają rządy.|ETF: how much BTC governments hold.
+Obserwacja dna i Gdzie jesteśmy: tydzień kapitulacji z dużym wolumenem i długim dolnym knotem.|Bottom watch and Where are we: a capitulation week with high volume and a long lower wick.
 Faza ryzyka kryptograficznego|Cryptographic Risk Phase
-Ochrona kwantowa (BIP 360/361) i soft forki.|Quantum protection (BIP 360/361) and soft forks.

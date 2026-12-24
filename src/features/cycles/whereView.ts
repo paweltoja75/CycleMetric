@@ -9,7 +9,10 @@ import { upcoming } from '../macro/events';
 import { REGIME_COLORS } from '../../math/signals2212';
 import { ensureRealized } from '../../core/realized';
 import { regimeNow } from '../risk/regimeNow';
-import { cachedProtocol, loadProtocol } from '../../core/protocolData';
+import { quantumNow } from '../risk/trendView';
+import { loadProtocol } from '../../core/protocolData';
+import { capMedian, capWeeks } from '../../math/signals2412';
+import { SPLIT } from '../sentiment/crowdSignals';
 import { bar, countdown, dateStr, dateUtc, esc, fx, live, navAttr, sgn } from '../ui';
 
 const MONTHS = ['styczeń', 'luty', 'marzec', 'kwiecień', 'maj', 'czerwiec', 'lipiec', 'sierpień', 'wrzesień', 'październik', 'listopad', 'grudzień'];
@@ -74,22 +77,20 @@ export function clocks(now = Date.now()): Clock[] {
     const o = rg.odds.find((x) => x.level === rg.level)!;
     out.push({ title: 'Reżim cyklu', tag: 'obliczone', value: `${rg.level} · ${fx(rg.now, 2)}`, frac: rg.now, color: REGIME_COLORS[rg.level], sub: `Z ryzyka ceny, luki do ceny realizowanej i kompresji zmienności. ${o.up365 == null ? 'Za mało historii na statystykę.' : `Po takim reżimie BTC był wyżej po roku w ${fx(o.up365, 0)}% tygodni, po 90 dniach w ${fx(o.up90, 0)}%.`}`, nav: { page: 'analiza', feat: 'riskchart' } });
   }
-  const proto = cachedProtocol();
-  const deployedBips = proto?.bips.filter((b) => ['Final', 'Active', 'Deployed', 'Complete'].includes(b.status)).length ?? 0;
-  out.push({
-    title: 'Faza ryzyka kryptograficznego',
-    tag: proto?.core ? proto.core.tag : 'protokół',
-    value: `${deployedBips}/7 BIP-ów`,
-    frac: deployedBips / 7,
-    sub: `Ochrona kwantowa (BIP 360/361) i soft forki. Core: ${proto?.core?.tag ?? 'pobieranie...'}. Aktualizacja protokołu kluczowa dla bezpieczeństwa.`,
-    nav: { page: 'analiza', feat: 'hashribbons' },
-  });
+  // sugestie #268.3, #268.6: tydzień z dużym wolumenem i długim dolnym knotem; pokazujemy go tylko świeżo po fakcie
+  const cw = capWeeks(D.weekly, now, SPLIT), lw = cw[cw.length - 1];
+  if (lw && now - lw.t < 91 * DAY) {
+    const r = capMedian(cw, 'r12');
+    out.push({ title: 'Tydzień kapitulacji', tag: 'dane BTC', value: countdown(lw.t + 7 * DAY, now), sub: `Tydzień od ${dateUtc(lw.t)}: wolumen ${fx(lw.ratio, 1)}× średniej i długi dolny knot${r.med == null ? '' : `<br>Mediana BTC po 12 tygodniach: ${sgn(r.med, 0, '%')} (${r.n})`}`, nav: { page: 'analiza', feat: 'watch', find: 'Kapitulacje i dryf' } });
+  }
+  const q = quantumNow();
+  out.push({ title: 'Faza ryzyka kryptograficznego', tag: 'dane sieci', value: q ? `${q.phase} · ${fx(q.index, 0)}/100` : '—', sub: `${q ? q.text : 'Pobieram status ochrony.'}<br>Ile monet ma widoczny klucz i jak daleko jest ochrona.`, nav: { page: 'analiza', feat: 'hashribbons' } });
   return out;
 }
 
 export function mountWhere(el: HTMLElement): void {
   ensureRealized(el);
-  loadProtocol().then(() => {});
+  void loadProtocol().then(() => el.dispatchEvent(new Event('cm-redraw')));
   live(
     el,
     () => {

@@ -3,6 +3,7 @@ import { loadPair } from '../../core/pairData';
 import { assetRisk, COMMODITIES, demandDestruction, dominoChain, fairYieldFromRatio, momentum, monthly, ratioMonthly } from '../../math/commodities';
 import type { Point } from '../../math/stats';
 import { MultiChart } from '../../ui/chart/multiChart';
+import { goldFair } from '../../math/signals2412';
 import { mineralTension } from '../../math/signals2212';
 import { dateUtc, esc, fx, live, navAttr, sgn } from '../ui';
 import { riskColor } from '../risk/riskChartView';
@@ -30,6 +31,7 @@ export function mountCommodities(el: HTMLElement): void {
   const RATIOS: Array<[string, string, string, string]> = [
     ['cu-au', 'Miedź / złoto', 'PCOPPUSDM', 'rośnie = rynek wierzy we wzrost gospodarczy; spada = strach. Często idzie razem z rentownością 10Y.'],
     ['oil-au', 'Ropa / złoto', 'DCOILWTICO', 'wysoko = presja inflacyjna z energii; skoki poprzedzały recesje.'],
+    ['au-fair', 'Złoto: cena a model', 'GOLD', 'model liczy, ile złoto powinno się zmienić w 6 miesięcy przy danej zmianie dolara i realnej rentowności 10Y (TIPS).'],
     ['btc-au', 'BTC / złoto', 'BTC', 'ile uncji kosztuje 1 BTC: BTC kontra „stary” bezpieczny pieniądz.'],
   ];
   let ratio = 'cu-au';
@@ -69,6 +71,21 @@ export function mountCommodities(el: HTMLElement): void {
     el.querySelector<HTMLElement>('[data-cm-rp]')!.innerHTML = RATIOS.map(([id, l]) => `<button data-cmr="${id}" class="${ratio === id ? 'on' : ''}">${l}</button>`).join('');
     el.querySelectorAll<HTMLElement>('[data-cmr]').forEach((b) => (b.onclick = () => { ratio = b.dataset.cmr!; key = ''; draw(); }));
     const def = RATIOS.find((r) => r[0] === ratio)!;
+    if (ratio === 'au-fair') {
+      const gm = monthly(gold), f = goldFair(gm, monthly(M.DTWEXBGS?.pts ?? []), monthly(M.DFII10?.pts ?? []));
+      const g = f?.gap.at(-1)?.[1] ?? null, k = `au-fair|${gm.length}|${f?.fair.length}`;
+      el.querySelector<HTMLElement>('[data-cm-rn]')!.innerHTML = esc(def[3]) + (!f || g == null ? '<br>Czekam na dane o złocie, dolarze i TIPS.' :
+        `<br><b>Złoto jest ${sgn(g, 0, '%')} ${g >= 0 ? 'nad' : 'pod'} modelem.</b> ${g <= f.cheap ? 'To najtańsze 10% historii: strefa okazji, często wymuszona wyprzedaż.' : `Strefa okazji zaczyna się ${sgn(f.cheap, 0, '%')} (najtańsze 10% historii).`}<br>Dopasowanie R² ${fx(f.r2, 2)}${f.r2 < 0.2 ? ', czyli słabe: dolar i stopy tłumaczą dziś małą część ruchów złota, traktuj to jako ciekawostkę' : ''}.<br>Złoto z tokenu PAXG od 2019 r.`);
+      if (f && k !== key) {
+        key = k;
+        chart.setSeries([
+          { name: 'Złoto', color: '#f59e0b', pts: gm.filter(([t]) => t >= f.fair[0][0]), axis: 'R', width: 2, fmt: (v) => fx(v, 0) },
+          { name: 'Wartość z modelu', color: '#38bdf8', pts: f.fair, axis: 'R', dash: [4, 3], fmt: (v) => fx(v, 0) },
+        ]);
+        chart.setView(f.fair[0][0], f.fair[f.fair.length - 1][0] + 40 * 86_400_000);
+      }
+      return;
+    }
     const num = def[2] === 'BTC' ? monthly(getData().closes) : seriesOf(def[2]);
     const pts = ratioMonthly(num, monthly(gold));
     // pomysł 18.12.2026 (Jeffrey Gundlach): miedź/złoto jako „uczciwa” rentowność 10Y, na wspólnym wykresie

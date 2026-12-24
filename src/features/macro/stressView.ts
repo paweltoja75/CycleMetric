@@ -1,13 +1,15 @@
 import { getData } from '../../core/store';
 import { lateCycle, stressRows } from '../../math/macroStress';
 import { stressHeat, viscosity } from '../../math/signals2212';
+import { refiPressure, reservesGdp, reservesZone } from '../../math/signals2412';
 import type { Point } from '../../math/stats';
-import { dateStr, esc, fredWait, fx, live, sgn } from '../ui';
+import { dateStr, dateUtc, esc, fredWait, fx, live, sgn, spark } from '../ui';
 import { riskColor } from '../risk/riskChartView';
 
 let lateOpen = false;
 let heatOpen = false;
 let viscOpen = false;
+let refiOpen = false;
 
 /** Mapa cieplna: te same oceny na koniec każdego z 12 miesięcy (sugestia #258.2). */
 function heatHtml(get: (id: string) => Point[] | undefined): string {
@@ -27,6 +29,23 @@ function viscHtml(get: (id: string) => Point[] | undefined): string {
   return `<details data-st-vi style="border-top:1px solid var(--d);padding:6px 0"${viscOpen ? ' open' : ''}><summary class="row" style="min-height:44px;cursor:pointer"><span>Lepkość rynku pieniężnego<br><span class="sm">${txt}</span></span><b style="color:${riskColor(v.score)}">${fx(v.score, 2)}</b></summary>
     ${v.parts.map((p) => `<div class="row sm" style="min-height:34px"><span>${esc(p.name)}</span><span>${sgn(p.value, 0, ' pb')} · <b style="color:${riskColor(p.score)}">${fx(p.score, 2)}</b></span></div>`).join('')}
     <p class="sm">Własny, jawny odpowiednik indeksu „viscosity” z Eurodollar University (ich wzór nie jest publiczny). Każdy składnik to średnia z 5 sesji na tle ostatnich 3 lat, 1 = najciaśniej. Skoki na koniec miesiąca i kwartału są normalne. pb = setna część punktu procentowego.</p></details>`;
+}
+
+/** Rezerwy banków do PKB z progami 10% i 8% (sugestie #268.1, #268.4, #268.7). */
+function reservesHtml(get: (id: string) => Point[] | undefined): string {
+  const s = reservesGdp(get('TOTRESNS') ?? [], get('GDP') ?? []), l = s[s.length - 1];
+  if (!l) return '';
+  return `<div class="row" style="min-height:52px;gap:8px;border-top:1px solid var(--d)"><span style="flex:1">Rezerwy banków do PKB<br><span class="sm">${reservesZone(l[1])} · ${dateUtc(l[0])}<br>Im bliżej 8%, tym bliżej końca zacieśniania i powrotu Fed do dodruku.</span></span><span style="text-align:right;white-space:nowrap">${spark(s)}<b>${fx(l[1], 1)}%</b></span></div>`;
+}
+
+/** Presja refinansowania długu firm (sugestie #164, #217, #228). */
+function refiHtml(get: (id: string) => Point[] | undefined): string {
+  const r = refiPressure(get);
+  if (!r) return '';
+  const txt = r.score > 0.66 ? 'dużo długu do odnowienia przy małym zapasie zysków' : r.score > 0.4 ? 'umiarkowana' : 'firmy mają zapas';
+  return `<details data-st-re style="border-top:1px solid var(--d);padding:6px 0"${refiOpen ? ' open' : ''}><summary class="row" style="min-height:44px;cursor:pointer"><span>Presja refinansowania długu firm<br><span class="sm">${txt}</span></span><b style="color:${riskColor(r.score)}">${fx(r.score, 2)}</b></summary>
+    ${r.parts.map((p) => `<div class="row sm" style="min-height:34px"><span>${esc(p.name)} · ${dateUtc(p.at)}</span><span>${fx(p.value, p.unit === '×' ? 1 : 2)}${p.unit} · <b style="color:${riskColor(p.score)}">${fx(p.score, 2)}</b></span></div>`).join('')}
+    <p class="sm">Ocena 0–1 na tle danych od 1990 r. Pokrycie odsetek pokazuje, ile razy zysk firm USA przewyższa odsetki; dla pojedynczej firmy „zombie” byłoby poniżej 1. Dane o długu prywatnym (KBRA, Moody’s) i osobno o spółkach technologicznych są płatne, więc to średnia z całej gospodarki USA (Fed i BEA przez FRED, raz na kwartał).</p></details>`;
 }
 
 /** Panel stresu finansowego i ryzyka recesji: 10 serii FRED, każda z oceną 0–1 względem własnej historii. */
@@ -50,7 +69,8 @@ export function mountStress(el: HTMLElement): void {
     el.querySelector('[data-st-ld]')?.addEventListener('toggle', (e) => { lateOpen = (e.currentTarget as HTMLDetailsElement).open; });
     const get = (id: string): Point[] | undefined => D.macro?.[id]?.pts;
     const x = el.querySelector<HTMLElement>('[data-st-x]')!;
-    x.innerHTML = viscHtml(get) + heatHtml(get);
+    x.innerHTML = reservesHtml(get) + refiHtml(get) + viscHtml(get) + heatHtml(get);
+    x.querySelector('[data-st-re]')?.addEventListener('toggle', (e) => { refiOpen = (e.currentTarget as HTMLDetailsElement).open; });
     x.querySelector('[data-st-h]')?.addEventListener('toggle', (e) => { heatOpen = (e.currentTarget as HTMLDetailsElement).open; });
     x.querySelector('[data-st-vi]')?.addEventListener('toggle', (e) => { viscOpen = (e.currentTarget as HTMLDetailsElement).open; });
     el.querySelector<HTMLElement>('[data-st-list]')!.innerHTML = rows.every((r) => r.value == null) ? fredWait('stres, spready, recesja') : rows.map((r) => `<div style="padding:6px 0;border-top:1px solid var(--d)"><div class="row"><span>${esc(r.d.name)}</span><span><b>${r.value == null ? '—' : fx(r.value, r.d.dec) + (r.d.unit ? ' ' + r.d.unit : '')}</b></span></div>

@@ -4,12 +4,17 @@ import { changeOver, pctOver, valueAt, yoy, type Point } from '../../math/stats'
 import { cagr } from '../../math/cycleMetrics';
 import { QT_PERIODS, pathFrom, qtCompare } from '../../math/signals2112';
 import { MultiChart, compactNum, type LineSeries } from '../../ui/chart/multiChart';
+import { cachedStables, loadStables } from '../../core/chainExtra';
+import { liquidityRisk } from '../../math/compass';
+import { liqInput } from '../compass/compassView';
 import { bnUsd, dateUtc, esc, fredWait, freshChip, fx, sgn, spark } from '../ui';
 
 const DAY = 86_400_000;
 const OVERLAYS: Array<[string, string]> = [
   ['net', 'Płynność netto'],
   ['global', 'Świat (Fed+EBC+BoJ)'],
+  ['risk', 'Ryzyko 0–1'],
+  ['stab', 'Stablecoiny'],
   ['m2', 'M2 r/r'],
   ['dxy', 'Dolar'],
   ['dxyy', 'Dolar r/r'],
@@ -27,12 +32,37 @@ function last(p: Point[]): Point | null {
   return p.length ? p[p.length - 1] : null;
 }
 
+let riskMemo: { key: string; pts: Point[] } | null = null;
+/** Ryzyko płynności makro z Kompasu (0–1) miesiąc po miesiącu, liczone z danych znanych w danym dniu (#264.1, #264.5). */
+function liqRiskHistory(): Point[] {
+  const key = `${getData().macro?.WALCL?.fetchedAt}|${pts('WALCL').length}`;
+  if (riskMemo?.key === key) return riskMemo.pts;
+  const out: Point[] = [], d = new Date();
+  for (let m = 84; m >= 0; m--) {
+    const t = m ? Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - m + 1, 1) - 1 : Date.now();
+    const r = liquidityRisk(liqInput(t), t).total;
+    if (r != null) out.push([t, r]);
+  }
+  riskMemo = { key, pts: out };
+  return out;
+}
+
+/** Podaż stablecoinów obok płynności banków centralnych (#264.3, #264.10). */
+function stableRow(): string {
+  const s = cachedStables()?.pts ?? [], l = last(s);
+  if (!l) return '';
+  const c = pctOver(s, 91);
+  return rowHtml('Stablecoiny (USDT, USDC i inne)', bnUsd(l[1]), `dolary już wpuszczone do krypto · 13 tyg. ${c == null ? '—' : sgn(c, 1, '%')}<br>Gdy rosną razem z płynnością Fed, to podwójne wsparcie dla BTC. Źródło: DefiLlama`, s);
+}
+
 function overlaySeries(): LineSeries | null {
   const D = getData();
   const net = netLiquidity(pts('WALCL'), pts('WTREGEN'), pts('RRPONTSYD'));
   switch (overlay) {
     case 'net': return net.length ? { name: 'Płynność netto', color: '#38bdf8', axis: 'L', pts: net, fmt: (v) => fx(v / 1000, 2) + ' bln' } : null;
     case 'global': { const g = globalLiquidity(net, pts('ECBASSETSW'), pts('DEXUSEU'), pts('JPNASSETS'), pts('DEXJPUS')); return g.length ? { name: 'Płynność globalna', color: '#22c55e', axis: 'L', pts: g, fmt: (v) => fx(v / 1000, 2) + ' bln' } : null; }
+    case 'risk': { const r = liqRiskHistory(); return r.length ? { name: 'Ryzyko płynności', color: '#f87171', axis: 'L', width: 1.8, pts: r, fmt: (v) => fx(v, 2) } : null; }
+    case 'stab': { const s = cachedStables()?.pts ?? []; return s.length ? { name: 'Stablecoiny', color: '#22c55e', axis: 'L', width: 1.8, pts: s, fmt: (v) => fx(v, 0) + ' mld' } : null; }
     case 'm2': { const s = yoy(pts('M2SL')); return s.length ? { name: 'M2 r/r', color: '#38bdf8', axis: 'L', pts: s, fmt: (v) => sgn(v, 1, '%') } : null; }
     case 'dxy': return pts('DTWEXBGS').length ? { name: 'Dolar', color: '#38bdf8', axis: 'L', pts: pts('DTWEXBGS') } : null;
     case 'dxyy': { const s = yoyDaily(pts('DTWEXBGS')); return s.length ? { name: 'Dolar r/r', color: '#f87171', axis: 'L', pts: s, fmt: (v) => sgn(v, 1, '%') } : null; }
@@ -115,6 +145,14 @@ function globalRow(net: Point[]): string {
   return rowHtml('Płynność globalna (Fed + EBC + BoJ)', bnUsd(g[g.length - 1][1]), `Fed netto ${bnUsd(p.fed)} · EBC ${bnUsd(p.ecb)} · BoJ ${bnUsd(p.boj)} · 13 tyg. ${ch == null ? '—' : sgn(ch, 0, ' mld')}. Metoda Michaela Howella: ok. 5–6-letni cykl płynności świata, który dobrze tłumaczył hossy BTC. Ten składnik liczy ryzyko płynności w Kompasie.`, g);
 }
 
+/** Chiny (#264.7): bilans PBoC nie ma darmowego, bieżącego źródła, więc pokazujemy rezerwy walutowe i nie dodajemy ich do sumy. */
+function chinaRow(): string {
+  const s = pts('TRESEGCNM052N'), l = last(s);
+  if (!l) return '';
+  const c = pctOver(s, 365);
+  return rowHtml('Chiny: rezerwy walutowe', bnUsd(l[1] / 1000), `r/r ${c == null ? '—' : sgn(c, 1, '%')} · ${dateUtc(l[0])}<br>Zastępczo za bilans banku centralnego Chin, którego nie ma za darmo; nie wchodzą do płynności globalnej.`, s);
+}
+
 /** Sugestia #143: udział obligacji w portfelu Fed (SOMA) w całym długu USA, czyli skala „monetyzacji” długu. */
 export function somaShare(treast: Point[], debt: Point[]): Point[] {
   const out: Point[] = [];
@@ -164,6 +202,8 @@ function summaryHtml(): string {
   ${rowHtml('− Konto Skarbu (TGA)', g ? bnUsd(tgaBn(g[1])) : '—', 'gotówka rządu w Fed, wzrost zabiera płynność · ' + d(g))}
   ${rowHtml('− Reverse repo (ON RRP)', r ? bnUsd(r[1]) : '—', 'nadwyżka gotówki parkowana w Fed · ' + d(r))}
   ${globalRow(net)}
+  ${chinaRow()}
+  ${stableRow()}
   ${somaRow()}
   <p class="sm">Płynność netto = bilans Fed − TGA − reverse repo. To przybliżenie płynności w systemie USA. Związek z BTC jest luźny i z opóźnieniem, nie działa liniowo.</p></div>
   <div class="card"><div class="row"><h2>Składowe makro</h2><span class="chip">FRED</span></div>
@@ -186,6 +226,7 @@ export function mountLiquidity(el: HTMLElement): void {
   const sum = el.querySelector<HTMLElement>('[data-liq-sum]')!;
   const host = el.querySelector<HTMLElement>('[data-liq-ch]')!;
   const chart = new MultiChart(host, series(), { height: 260, xMode: 'time', logR: true, readout: el.querySelector<HTMLElement>('[data-liq-ro]'), fmtR: compactNum, view: [Date.now() - 4 * 365 * DAY, Date.now() + 30 * DAY] });
+  void loadStables().then((s) => { if (s && el.isConnected) { sum.innerHTML = summaryHtml(); if (overlay === 'stab') chart.setSeries(series()); } });
   const qtBox = el.querySelector<HTMLElement>('[data-liq-qt]')!;
   const mode = (reset: boolean) => {
     if (overlay === 'qt') chart.setOptions({ xMode: 'number', logR: true, xLabel: (x) => `dz. ${Math.round(x)}`, vlines: QT_PERIODS.map((q) => ({ x: Math.round((q.end - q.start) / DAY), label: 'koniec ' + q.label, color: q.color })) });

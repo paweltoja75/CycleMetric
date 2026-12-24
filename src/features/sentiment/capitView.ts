@@ -5,6 +5,7 @@ import type { Point } from '../../math/stats';
 import { cachedAggVolume, loadAggVolume } from '../../core/aggVolume';
 import { FLUSH_WINDOW, volumeFlush, weekVolumeRatio } from '../../math/signals2212';
 import { SPLIT, dailyCapitulations } from './crowdSignals';
+import { capMedian, capWeeks } from '../../math/signals2412';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { dateUtc, esc, fx, live, sgn, usd } from '../ui';
 
@@ -40,6 +41,14 @@ function flushHtml(weekly: Kline[]): string {
   const st = f && { przed: `okno otworzy się za ${FLUSH_WINDOW[0] - f.days} dni`, okno: `okno trwa, zamknie się za ${FLUSH_WINDOW[1] - f.days} dni`, po: 'okno minęło' }[f.phase];
   return `<div class="row" style="min-height:52px;border-top:1px solid var(--d)"><span>Okno dna 14–21 dni po wyrzucie wolumenu<br><span class="sm">${f ? `tydzień od ${dateUtc(f.t)}: wolumen ${fx(f.ratio, 1)}× średniej z 20 tygodni, ${f.days} dni od zamknięcia` : 'brak spadkowego tygodnia z wolumenem 3× średniej na Binance (od 2017)'}</span></span><b class="${f?.phase === 'okno' ? 'ok' : ''}" style="text-align:right">${st ?? '—'}</b></div>
   ${all ? `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Obrót na wszystkich giełdach<br><span class="sm">ostatnie 7 dni do średniej z 20 tygodni (CoinMarketCap); potwierdza, czy skok nie jest tylko na Binance</span></span><b class="${all.ratio >= 2 ? 'ok' : ''}">${fx(all.ratio, 2)}×</b></div>` : ''}`;
+}
+
+/** Tygodnie z dużym wolumenem i długim dolnym knotem (sugestie #268.3, #268.6). */
+function wickHtml(weekly: Kline[]): string {
+  const w = capWeeks(weekly, Date.now(), SPLIT), l = w[w.length - 1];
+  if (!l) return '';
+  const m = (k: 'r4' | 'r12' | 'r52', n: string): string => { const x = capMedian(w, k); return x.med == null ? '' : `${n} ${sgn(x.med, 0, '%')} (${x.n})`; };
+  return `<div class="row" style="min-height:52px;border-top:1px solid var(--d)"><span>Tydzień kapitulacji: wolumen i knot<br><span class="sm">ostatni od ${dateUtc(l.t)}: wolumen ${fx(l.ratio, 1)}× średniej, dolny knot ${fx(l.wick * 100, 0)}% świecy<br>Mediana BTC po takim tygodniu (w nawiasie liczba przypadków):<br>${[m('r4', '4 tyg.'), m('r12', '12 tyg.'), m('r52', 'rok')].filter(Boolean).join(' · ')}</span></span><b>${w.length}×</b></div>`;
 }
 
 export function mountCapitulation(el: HTMLElement): void {
@@ -80,7 +89,7 @@ export function mountCapitulation(el: HTMLElement): void {
       now = `<div class="row" style="min-height:52px"><span>Ostatnia kapitulacja<br><span class="sm">${dateUtc(lastEv.t)} · ${ago} ${unit} temu · wolumen ${fx(lastEv.z, 1)}σ</span></span><span style="text-align:right"><b>${sgn(drift, 1, '%')}</b><br><span class="sm">od zamknięcia ${usd(lastEv.close)}</span></span></div>
       <p class="sm" style="margin:4px 0">${active ? `Trwa okno dryfu (${o.depthWin} ${unit}). Historycznie mediana dołka po kapitulacji to ${st.medDepth == null ? '—' : sgn(st.medDepth, 1, '%')} po ok. ${st.medBarsToLow == null ? '—' : fx(st.medBarsToLow, 0)} ${unit}.` : 'Okno dryfu po ostatniej kapitulacji już minęło.'}</p>`;
     }
-    el.querySelector<HTMLElement>('[data-cp-now]')!.innerHTML = (now || '<p class="sm">Brak kapitulacji w historii przy tym progu.</p>') + flushHtml(D.weekly);
+    el.querySelector<HTMLElement>('[data-cp-now]')!.innerHTML = (now || '<p class="sm">Brak kapitulacji w historii przy tym progu.</p>') + flushHtml(D.weekly) + wickHtml(D.weekly);
     const hl = o.horizons.map((h) => `${h} ${unit}`);
     el.querySelector<HTMLElement>('[data-cp-stats]')!.innerHTML = `<div class="sm" style="margin-top:6px">Na ${st.n} zakończonych kapitulacjach:</div>
       ${hl.map((h, i) => `<div class="row" style="min-height:40px;border-top:1px solid var(--d)"><span>Po ${esc(h)}</span><span style="text-align:right"><b>${st.medFwd[i] == null ? '—' : sgn(st.medFwd[i]!, 1, '%')}</b> <span class="sm">mediana · niżej w ${st.lowerPct[i] == null ? '—' : fx(st.lowerPct[i]!, 0)}%</span></span></div>`).join('')}

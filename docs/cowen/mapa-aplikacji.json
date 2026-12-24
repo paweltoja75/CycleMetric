@@ -195,7 +195,7 @@
         {
           "id": "onchain",
           "nazwa": "MVRV Z-Score i cena",
-          "co_pokazuje": "MVRV Z, NUPL, cena realizowana, Puell na tle ceny; indeks kapitulacji (realizowana/cena) i stabilizacja zamknięć względem ceny realizowanej. Przełącznik: luka do ceny realizowanej w % i dni pod nią w miesiącu, tabela bess od 2011."
+          "co_pokazuje": "MVRV Z, NUPL, cena realizowana, Puell na tle ceny; indeks kapitulacji (realizowana/cena) i stabilizacja zamknięć względem ceny realizowanej. Przełącznik: luka do ceny realizowanej w % i dni pod nią w miesiącu, tabela bess od 2011. Tryby „Terminal i Balanced” (górna i dolna granica cyklu), „Stare monety i straty” (Coin Days Destroyed, realizowana strata) i „Duże portfele” (BTC w portfelach 100–1000, 1–10 tys. i ponad 10 tys. BTC)."
         },
         {
           "id": "costbasis",
@@ -205,7 +205,7 @@
         {
           "id": "hashribbons",
           "nazwa": "Hash Ribbons",
-          "co_pokazuje": "Kapitulacja i odbicie górników z hashrate; zmienność hashrate 30 dni i jej percentyl. Protokół i ryzyko kwantowe: status soft forków (BIP 54, 110, 119, 347, 348, 360, 361) i ostatnie wydanie Bitcoin Core. Udział podaży BTC z ujawnionym kluczem publicznym (Glassnode)."
+          "co_pokazuje": "Kapitulacja i odbicie górników z hashrate; zmienność hashrate 30 dni i jej percentyl. Protokół i ryzyko kwantowe: status soft forków (BIP 54, 110, 119, 347, 348, 360, 361) i ostatnie wydanie Bitcoin Core. Udział podaży BTC z ujawnionym kluczem publicznym (Glassnode). Próg opłacalności koparek w J/TH przy cenie prądu w USA. Indeks i faza ryzyka kwantowego, monety nieruszane ponad 10 lat."
         },
         {
           "id": "stables",
@@ -215,7 +215,7 @@
         {
           "id": "etf",
           "nazwa": "Przepływy ETF",
-          "co_pokazuje": "Dzienne i skumulowane przepływy ETF spot BTC; przełącznik dziennie/tygodniowo, ostatnie 4 tygodnie, skarbiec Strategy i wszystkich spółek (CoinGecko) na tle ETF. Tryb miesięczny, rekordowy odpływ i napływ miesiąca w USD, nastrój ETF 14 dni."
+          "co_pokazuje": "Dzienne i skumulowane przepływy ETF spot BTC; przełącznik dziennie/tygodniowo, ostatnie 4 tygodnie, skarbiec Strategy i wszystkich spółek (CoinGecko) na tle ETF. Tryb miesięczny, rekordowy odpływ i napływ miesiąca w USD, nastrój ETF 14 dni. BTC w rękach rządów (CoinGecko)."
         }
       ]
     },
@@ -240,7 +240,7 @@
         {
           "id": "liquidity",
           "nazwa": "Płynność netto Fed",
-          "co_pokazuje": "Bilans Fed − TGA − RRP, płynność globalna (Fed + EBC + BoJ, metoda Howella), udział Fed w długu USA (SOMA), składowe (M2, juan i jen, DXY, rentowności) i płynność a cena BTC; M2 a BTC w tempie rocznym (4 i 10 lat), dolar r/r na wykresie i w składowych; przełącznik „Analogia QT”: BTC i płynność netto od startu QT 2017–2019 i 2022–2025."
+          "co_pokazuje": "Bilans Fed − TGA − RRP, płynność globalna (Fed + EBC + BoJ, metoda Howella), udział Fed w długu USA (SOMA), składowe (M2, juan i jen, DXY, rentowności) i płynność a cena BTC; M2 a BTC w tempie rocznym (4 i 10 lat), dolar r/r na wykresie i w składowych; przełącznik „Analogia QT”: BTC i płynność netto od startu QT 2017–2019 i 2022–2025. Nakładki: ryzyko płynności 0–1 miesiąc po miesiącu i stablecoiny; rezerwy walutowe Chin jako wiersz."
         }
       ]
     },
@@ -256,12 +256,12 @@
         {
           "id": "curve",
           "nazwa": "Krzywa rentowności USA",
-          "co_pokazuje": "Cała krzywa 1M–30Y dziś na tle roku i 3 lat temu (suwak czasu), reżim krzywej (bull/bear steepener/flattener), licznik odwrócenia 10Y–3M, krzywe Niemiec i Wielkiej Brytanii, prawdopodobieństwo recesji z modelu NY Fed; krzywa Korei Płd., spread 5Y–2Y (2s5s) w wierszu i na wykresie."
+          "co_pokazuje": "Cała krzywa 1M–30Y dziś na tle roku i 3 lat temu (suwak czasu), reżim krzywej (bull/bear steepener/flattener), licznik odwrócenia 10Y–3M, krzywe Niemiec i Wielkiej Brytanii, prawdopodobieństwo recesji z modelu NY Fed; krzywa Korei Płd., spread 5Y–2Y (2s5s) w wierszu i na wykresie. Sygnał: spłaszczenie krzywej przez wzrost 2Y + jednoczesna wyprzedaż złota i BTC."
         },
         {
           "id": "stress",
           "nazwa": "Stres finansowy i recesja",
-          "co_pokazuje": "Indeksy stresu, spready, Sahm, krzywa, kredyt, nastroje, odsetki od długu USA / podatki i / wydatki obronne, wzrost długu, wskaźnik Buffetta, Fed ponad neutralną, niepewność handlowa (cła); kruchość późnego cyklu (CPI, bazowa, energia, zasiłki, bezrobocie; „pułapka Fed”), zasiłki ponad dołkiem roku, inflacja energii. Mapa cieplna 12 miesięcy i lepkość rynku pieniężnego (SOFR, IORB, repo, krótki dług banków)."
+          "co_pokazuje": "Indeksy stresu, spready, Sahm, krzywa, kredyt, nastroje, odsetki od długu USA / podatki i / wydatki obronne, wzrost długu, wskaźnik Buffetta, Fed ponad neutralną, niepewność handlowa (cła); kruchość późnego cyklu (CPI, bazowa, energia, zasiłki, bezrobocie; „pułapka Fed”), zasiłki ponad dołkiem roku, inflacja energii. Mapa cieplna 12 miesięcy i lepkość rynku pieniężnego (SOFR, IORB, repo, krótki dług banków). Rezerwy banków USA do PKB (progi 10% i 8%) i presja refinansowania długu firm (dług krótkoterminowy, pokrycie odsetek, kredyty po terminie)."
         }
       ]
     },
@@ -297,7 +297,7 @@
         {
           "id": "commodities",
           "nazwa": "Surowce i energia",
-          "co_pokazuje": "Ropa, diesel, gaz, metale i złoto z ryzykiem 0–1; destrukcja popytu (miedź + ropa vs inflacja oczekiwana), kaskada BTC → miedź → ropa → akcje; proporcje cyklu; miedź/złoto jako „uczciwa” rentowność 10Y (Gundlach). Napięcie surowcowo-handlowe 0–100 (metale + niepewność handlowa)."
+          "co_pokazuje": "Ropa, diesel, gaz, metale i złoto z ryzykiem 0–1; destrukcja popytu (miedź + ropa vs inflacja oczekiwana), kaskada BTC → miedź → ropa → akcje; proporcje cyklu; miedź/złoto jako „uczciwa” rentowność 10Y (Gundlach). Napięcie surowcowo-handlowe 0–100 (metale + niepewność handlowa). Złoto: cena a model z dolara i realnych stóp."
         },
         {
           "id": "bottomorder",
@@ -312,7 +312,7 @@
         {
           "id": "where",
           "nazwa": "Gdzie jesteśmy",
-          "co_pokazuje": "Zegary cykli na żywych danych: halving, szczyt, okno dna, Fed, sezonowość, kruchość późnego cyklu. Reżim cyklu z prawdopodobieństwem wzrostu po 90 dniach i roku."
+          "co_pokazuje": "Zegary cykli na żywych danych: halving, szczyt, okno dna, Fed, sezonowość, kruchość późnego cyklu. Reżim cyklu z prawdopodobieństwem wzrostu po 90 dniach i roku. Świeży tydzień kapitulacji i faza ryzyka kwantowego."
         },
         {
           "id": "analog",
@@ -489,6 +489,21 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.47.17",
+      "data": "24.12.2026",
+      "tytul": "Komplet zaakceptowanych sugestii",
+      "punkty": [
+        "Stres: rezerwy banków USA do PKB z progami 10% i 8% oraz presja refinansowania długu firm.",
+        "On-chain: nowe tryby „Terminal i Balanced”, „Stare monety i straty” i „Duże portfele”. Dane dociągają się po kilka dziennie, bo darmowe źródło ma limit.",
+        "Hash Ribbons: próg opłacalności koparek w J/TH przy cenie prądu w USA, indeks ryzyka kwantowego i monety nieruszane ponad 10 lat.",
+        "Płynność: ryzyko płynności 0–1 i stablecoiny na wykresie obok BTC, rezerwy walutowe Chin.",
+        "Krzywa rentowności: sygnał, gdy krzywa się spłaszcza, a złoto i BTC spadają naraz.",
+        "Surowce: cena złota na tle modelu z dolara i realnych stóp.",
+        "ETF: ile BTC mają rządy.",
+        "Obserwacja dna i Gdzie jesteśmy: tydzień kapitulacji z dużym wolumenem i długim dolnym knotem."
+      ]
+    },
+    {
       "wersja": "1.46.17",
       "data": "24.12.2026",
       "tytul": "Cykle: dodaj marker Faza ryzyka kryptograficznego w Gdzie jesteśmy",
@@ -565,14 +580,6 @@
         "Bon USA czy stablecoin: porównanie stawek w Stopach i spreadach oraz kalkulator, który mówi, jakie ryzyko pokrywa premia.",
         "Presja długu AI na rentowności 10Y z wydatkami Big Tech, a w Surowcach napięcie surowcowo-handlowe.",
         "Naprawa: pobrane dane zajmowały całą pamięć aplikacji i nowe mogły się nie zapisywać. Teraz są zapisywane dużo zwięźlej."
-      ]
-    },
-    {
-      "wersja": "1.39.14",
-      "data": "22.12.2026",
-      "tytul": "Chart Lab: formacja słupków nie przejmuje już przesuwania wykresu",
-      "punkty": [
-        "Formację słupków (i ghost feed) łapiesz tylko dotykając samych słupków albo linii albo kółek na końcach. Dotknięcie pustego miejsca w jej obrębie przesuwa i powiększa wykres jak zwykle."
       ]
     }
   ]

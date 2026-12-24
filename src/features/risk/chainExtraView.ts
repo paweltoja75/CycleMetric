@@ -8,6 +8,8 @@ import { MultiChart } from '../../ui/chart/multiChart';
 import { DAY, dateUtc, fx, live, sgn, usd } from '../ui';
 import { loadProtocol } from '../../core/protocolData';
 import { protocolHtml } from './trendView';
+import { blockSubsidy, breakEvenSeries } from '../../math/signals2412';
+import { HALVINGS } from '../../math/cycleStats';
 
 let protoOpen = false;
 
@@ -19,6 +21,15 @@ function volRow(pts: Point[]): string {
   const now = v[v.length - 1][1];
   const pct = v.filter((p) => p[1] < now).length / v.length;
   return `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>Zmienność hashrate (30 dni)<br><span class="sm">wyżej niż w ${Math.round(pct * 100)}% historii · ${pct >= 0.8 ? 'górnicy pod presją albo zmiana trudności: dokłada się do ryzyka kapitulacji' : 'spokojna sieć'} · darmowy zamiennik wskaźnika CryptoQuant</span></span><b>${fx(now, 1)}%</b></div>`;
+}
+
+/** Próg opłacalności kopania na samym prądzie (sugestie #160, #169): darmowy odpowiednik „Miner Cost Impact”. */
+function powerRow(pts: Point[]): string {
+  const kwh = getData().macro?.APU000072610?.pts ?? [], H = HALVINGS.map((h) => h.t);
+  const s = breakEvenSeries(getData().closes, pts, kwh, H), l = s[s.length - 1], e = kwh[kwh.length - 1];
+  if (!l || !e) return '';
+  const yr = pctOver(kwh, 365), be = pctOver(s, 365);
+  return `<div class="row" style="min-height:52px;border-top:1px solid var(--d)"><span>Próg opłacalności koparek (prąd)<br><span class="sm">Przy domowej cenie prądu w USA (${fx(e[1], 3)} USD/kWh) nagroda ${fx(blockSubsidy(H, Date.now()), 3)} BTC pokrywa rachunek koparce, która zużywa najwyżej ${fx(l[1], 1)} J/TH.${yr == null || be == null ? '' : `<br>Rok do roku: prąd ${sgn(yr, 0, '%')}, próg ${sgn(be, 0, '%')}.`}<br>Im niżej, tym więcej maszyn traci. Przy prądzie dwa razy tańszym próg jest dwa razy wyższy. Teksas (ERCOT) nie ma darmowych danych, stąd średnia USA.</span></span><b style="white-space:nowrap">${fx(l[1], 1)} J/TH</b></div>`;
 }
 
 export function mountHashRibbons(el: HTMLElement): void {
@@ -42,7 +53,7 @@ export function mountHashRibbons(el: HTMLElement): void {
     const f = r.fast[r.fast.length - 1][1], s = r.slow[r.slow.length - 1][1];
     const lab = r.state === 'capitulation' ? ['Kapitulacja górników', 'wa'] : r.state === 'recovery' ? ['Odbicie po kapitulacji', 'ok'] : ['Normalnie', ''];
     t.innerHTML = `<div class="row" style="min-height:44px"><span>Stan<br><span class="sm">30D ${fx(f, 0)} / 60D ${fx(s, 0)} EH/s</span></span><span class="chip ${lab[1]}">${lab[0]}</span></div>
-    <div class="sm">${r.since ? `Ostatnia zmiana: ${dateUtc(r.since)}.` : ''}${r.lastBuy ? ` Ostatnie odbicie 30D nad 60D: ${dateUtc(r.lastBuy)}.` : ''}</div>${volRow(pts)}`;
+    <div class="sm">${r.since ? `Ostatnia zmiana: ${dateUtc(r.since)}.` : ''}${r.lastBuy ? ` Ostatnie odbicie 30D nad 60D: ${dateUtc(r.lastBuy)}.` : ''}</div>${volRow(pts)}${powerRow(pts)}`;
     chart.setSeries([
       { name: '30D', color: '#38bdf8', pts: r.fast, axis: 'L', width: 2, fmt: (v) => fx(v, 0) + ' EH/s' },
       { name: '60D', color: '#f59e0b', pts: r.slow, axis: 'L', fmt: (v) => fx(v, 0) + ' EH/s' },
