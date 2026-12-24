@@ -1,14 +1,14 @@
 {
- "at": "2026-12-24T15:42:34Z",
+ "at": "2026-12-24T17:59:17Z",
  "petla": "dziala",
  "od": "2026-12-24T12:28:06Z",
- "kolejka": 11,
+ "kolejka": 10,
  "dostawcy": {
   "gemini": {
    "stan": "ok",
    "od": "2026-12-24T12:28:06Z",
-   "sprawdzono": "2026-12-24T15:42:34Z",
-   "ostatnio_ok": "2026-12-24T15:42:34Z",
+   "sprawdzono": "2026-12-24T17:59:17Z",
+   "ostatnio_ok": "2026-12-24T17:59:17Z",
    "limity": {
     "gemini-3.7-flash": 20,
     "gemini-3.8-flash": 20,
@@ -17,10 +17,10 @@
    }
   },
   "openrouter": {
-   "stan": "ok",
-   "od": "2026-12-24T13:26:46Z",
-   "sprawdzono": "2026-12-24T15:42:34Z",
-   "ostatnio_ok": "2026-12-24T15:42:34Z"
+   "stan": "przeciazony",
+   "od": "2026-12-24T17:59:17Z",
+   "sprawdzono": "2026-12-24T17:59:17Z",
+   "ostatnio_ok": "2026-12-24T17:59:17Z"
   },
   "nvidia": {
    "stan": "brak",
@@ -29,16 +29,20 @@
   "groq": {
    "stan": "ok",
    "od": "2026-12-24T12:28:06Z",
-   "sprawdzono": "2026-12-24T15:42:34Z",
-   "ostatnio_ok": "2026-12-24T15:42:34Z"
+   "sprawdzono": "2026-12-24T17:59:17Z",
+   "ostatnio_ok": "2026-12-24T17:59:17Z"
   }
  },
  "proby": [
   true,
-  true,
   false,
   true,
   true,
+  true,
+  false,
+  false,
+  false,
+  false,
   true
  ]
 }
