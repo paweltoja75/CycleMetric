@@ -1,0 +1,25 @@
+{
+ "lekcje": [
+  {
+   "tekst": "Pilnuj poprawności składniowej kodu TypeScript i konstrukcji JSX, unikając błędów zagnieżdżania.",
+   "ile": 1,
+   "ostatnio": "2026-12-24"
+  },
+  {
+   "tekst": "Zapewniaj zgodność typów danych przy przekazywaniu tablic do funkcji, stosując odpowiednie mapowanie.",
+   "ile": 1,
+   "ostatnio": "2026-12-24"
+  },
+  {
+   "tekst": "Sprawdzaj poprawność algorytmów obliczeniowych, aby wyniki odpowiadały założeniom testów.",
+   "ile": 1,
+   "ostatnio": "2026-12-24"
+  },
+  {
+   "tekst": "Weryfikuj warunki logiczne i flagi boolowskie w implementacji, aby spełniały oczekiwania testów.",
+   "ile": 1,
+   "ostatnio": "2026-12-24"
+  }
+ ],
+ "czeka": []
+}
