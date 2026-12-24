@@ -22,7 +22,7 @@ jednego cyklu. **Wskaźniki, ich składniki i dane zawsze zostają**, także te 
 
 Rzecz dopisana później ma własne 8 lat od pierwszego przeglądu, na którym się nie sprawdziła.
 
-Przestarzałe dane to co innego: gdy źródło umarło i nie ma następcy, rzecz wypada od razu (`docs/automat.md`, przegląd tygodnia).
+Przestarzałe dane automat co kwartał próbuje naprawić (`docs/automat.md`). Też nie znikają wcześniej niż po 8 latach bez danych i bez zgody Saz.
 
 ## Jak to działa
 

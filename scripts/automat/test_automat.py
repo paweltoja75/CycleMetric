@@ -144,24 +144,28 @@ class Publikacja(unittest.TestCase):
 
 
 class Zdrowie(unittest.TestCase):
-    def test_naprawa_potem_usuniecie(self):
+    def test_tylko_naprawia(self):
         rap = "\n".join(f"✓ karta{i}: ok" for i in range(40)) + "\n⚠ street: Ulica. Ton brak danych\n⚠ leverage: niedostępne\n⚠ ledger: brak danych\n\nSTART: x"
         zle = zdrowie.zepsute(rap, [{"karta": "karta5", "co": "dane z 2025"}, {"karta": "zmyślona"}])
         self.assertEqual(set(zle), {"street", "karta5"})
         self.assertIsNone(zdrowie.zepsute(rap.replace("ok", "brak danych")))   # awaria sieci nie liczy się kartom
         stan, hist = {}, []
-        for tydz in range(1, 10):
+        for tydz in range(1, 31):
             stan, ak = zdrowie.krok(stan, {"street": "brak danych"})
-            hist += [(tydz, a[0]) for a in ak]
-        self.assertEqual(hist, [(3, "naprawa"), (7, "usunięcie")])
+            hist += [tydz] * len(ak)
+        self.assertEqual(hist, [3, 16, 29])   # tylko naprawy, nigdy usunięcie
+        self.assertEqual(zdrowie.martwe(stan), [])
+        self.assertEqual(zdrowie.martwe({"street": {"tyg": 416}}), ["street"])
         self.assertEqual(zdrowie.krok(stan, {}), ({}, []))
 
     def test_zgloszenie_i_przegladarka(self):
         from porownaj import bledy
-        for rodzaj in ("naprawa", "usunięcie"):
-            z = zdrowie.zgloszenie(rodzaj, "street", "brak danych", "Analiza → Ryzyko → Ulica")
-            self.assertTrue(zgloszenia.przyjete(issue(zgloszenia.BOT, z["title"], z["labels"]), "saz"))
-            self.assertEqual(zdrowie.karta(zgloszenia.punkty(z["title"], z["body"])["1"]), (rodzaj, "street"))
+        z = zdrowie.zgloszenie("street", "brak danych", "Analiza → Ryzyko → Ulica")
+        self.assertTrue(zgloszenia.przyjete(issue(zgloszenia.BOT, z["title"], z["labels"]), "saz"))
+        self.assertEqual(zdrowie.karta(zgloszenia.punkty(z["title"], z["body"])["1"]), ("naprawa", "street"))
+        u = cykle.tresc({"usunac": [{"id": "street", "karta": "street", "gdzie": "Ulica", "co": "x"}], "stan": {}}, True)
+        self.assertEqual(zdrowie.karta(zgloszenia.punkty(cykle.tytul(2035, True), u)["1"]), ("usunięcie", "street"))
+        self.assertFalse(zgloszenia.przyjete(issue(zgloszenia.BOT, cykle.tytul(2035, True), []), "saz"))   # czeka na zgodę
         a = "\n".join(f"✓ karta{i}: ok" for i in range(40)) + "\n⚠ street: brak danych"
         bez = a.replace("\n⚠ street: brak danych", "")
         self.assertEqual(bledy(a, bez, "usunięcie:street"), [])

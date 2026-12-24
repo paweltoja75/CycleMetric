@@ -8,7 +8,7 @@ import datetime as dt, json, os, re, subprocess, sys, time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import zgloszenia  # noqa: E402
+import stan_ai, zdrowie, zgloszenia  # noqa: E402
 from publikuj import czysty  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -92,7 +92,8 @@ def tresc(w, usuwanie=False):
     for i, x in enumerate(w["usunac" if usuwanie else "przerobic"], 1):
         zad = "Usuń z aplikacji, bez ruszania wskaźników i danych, z których korzysta coś innego." if usuwanie else x["przerobka"]
         out += [f"### {i}. {czysty(x['gdzie'], 200)}", f"**Sugestia:** {czysty(zad, 900)}", f"**Co jest dziś:** {czysty(x['co'], 500)}",
-                f"**Gdzie w aplikacji:** {czysty(x['gdzie'], 200)}", "**Forma:** " + ("usunięcie" if usuwanie else "przeróbka istniejącej karty"), ""]
+                f"**Gdzie w aplikacji:** {czysty(x['gdzie'], 200)}", "**Forma:** " + ("usunięcie" if usuwanie else "przeróbka istniejącej karty"),
+                *([f"**Karta:** `{x['karta']}`"] if x.get("karta") else []), ""]
     # czysty() podmienia „>”, więc tekst z modelu nie zamknie znacznika
     stan = {czysty(k, 60): {"gdzie": czysty(s["gdzie"], 200), "co": czysty(s["co"], 300), "ok": s["ok"]} for k, s in w["stan"].items()}
     return "\n".join(out) + ("" if usuwanie else f"\n<!-- cykl:{json.dumps({'rok': w['rok'], 'stan': stan}, ensure_ascii=False)} -->")
@@ -125,7 +126,11 @@ def ocen(raport, wynik):
                              cwd=ROOT, capture_output=True, text=True).stdout
         odp = Zespol(time.time() + 40 * 60).ask(PROMPT.format(zasady=(ROOT / "docs/przeglad-cykli.md").read_text(), rok=rok, lista=json.dumps(rzeczy, ensure_ascii=False),
                                                               kod="\n".join(l[:400] for l in kod.splitlines())[:120_000], raport=Path(raport).read_text()[:150_000]))
-    Path(wynik).write_text(json.dumps(ocen_liste(rok, rzeczy, historia, odp), ensure_ascii=False, indent=1))
+    w = ocen_liste(rok, rzeczy, historia, odp)
+    gdzie = zdrowie.nazwy()
+    w["usunac"] += [{"id": k, "karta": k, "gdzie": gdzie.get(k, k), "co": "Od 8 lat bez danych, mimo prób naprawy co kwartał."}
+                    for k in zdrowie.martwe(stan_ai.pobierz(repo, zdrowie.PLIK))]
+    Path(wynik).write_text(json.dumps(w, ensure_ascii=False, indent=1))
     print(Path(wynik).read_text())
 
 

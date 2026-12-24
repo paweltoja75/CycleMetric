@@ -25,8 +25,10 @@ W piątki aplikacja otwiera wszystkie swoje karty, szuka zepsutych lub starych d
 Etykieta `wdrazaj` na zgłoszeniu = zgoda, automat je wdroży.
 
 Przestarzałe rzeczy (Saz, 24.12.2026): karta bez aktualnych danych przez 3 tygodnie z rzędu dostaje zgłoszenie „naprawa”, automat szuka
-nowego darmowego źródła i wdraża je, jeśli odpowiada i karta naprawdę pokazuje dane. Po kolejnych 4 tygodniach bez danych powstaje zgłoszenie
-„usunięcie” i rzecz wypada z kodu. Karty z giełd blokujących serwery w USA i karty z danymi użytkownika są wyłączone (`scripts/automat/zdrowie.py`).
+nowego darmowego źródła i wdraża je, jeśli odpowiada i karta naprawdę pokazuje dane. Gdy się nie uda, próbuje znowu co kwartał.
+**Sam niczego nie usuwa**, bo rzecz nieprzydatna dziś może się przydać w następnym cyklu. Dopiero karta bez danych nieprzerwanie przez 8 lat trafia na
+listę do usunięcia w przeglądzie cyklu i czeka na zgodę Saz. Karty z giełd blokujących serwery w USA i karty z danymi użytkownika są wyłączone
+(`scripts/automat/zdrowie.py`).
 Biblioteki kodu aktualizuje Dependabot.
 
 Raz na 4 lata ten sam przebieg robi przegląd cyklu: `docs/przeglad-cykli.md`.

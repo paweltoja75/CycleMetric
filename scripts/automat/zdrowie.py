@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Przestarzałe rzeczy: karta bez danych albo ze starymi danymi. Najpierw nowe źródło, a gdy go nie ma, usunięcie (Saz, 24.12.2026).
+"""Przestarzałe rzeczy: karta bez danych albo ze starymi danymi. Automat tylko naprawia, niczego sam nie usuwa (Saz, 24.12.2026).
 
-3 kolejne tygodnie zepsuta → zgłoszenie „naprawa” (automat szuka darmowego źródła i wdraża). Kolejne 4 tygodnie nadal zepsuta →
-zgłoszenie „usunięcie”. Działa znowu → licznik znika. Stan: zdrowie.json na gałęzi automat-stan.
+3 kolejne tygodnie zepsuta → zgłoszenie „naprawa” (automat szuka darmowego źródła i wdraża), a potem kolejna próba co kwartał, bo dane i źródła
+wracają. Zepsuta bez przerwy przez 8 lat → propozycja usunięcia w przeglądzie cyklu (cykle.py), za zgodą Saz. Działa znowu → licznik znika. Stan: zdrowie.json na gałęzi automat-stan.
 
 Użycie:  python scripts/automat/zdrowie.py krok RAPORT.txt POMYSLY.json   # GITHUB_TOKEN z prawem do issues i zapisu
 """
@@ -15,7 +15,8 @@ from porownaj import czytaj  # noqa: E402
 from publikuj import czysty  # noqa: E402
 
 PLIK = "zdrowie.json"
-NAPRAWA, USUNIECIE = 3, 4   # tygodnie do naprawy, a potem do usunięcia
+NAPRAWA, PONOWNIE = 3, 13   # po ilu tygodniach pierwsza próba naprawy i co ile następna
+MARTWE = 8 * 52             # tyle tygodni bez przerwy bez danych = bezużyteczne
 AWARIA = re.compile(r"(?i)[^.:·]{0,80}(nie udało się|niedostępn\w+|brak danych|nie odpowiada)[^.·]{0,80}")
 # Giełdy odmawiają serwerom GitHuba w USA, a w telefonie w Polsce działają. Tych kart automat sam nie ocenia.
 BLOKADA_REGIONU = {"leverage", "options", "altseason", "altrisk", "dvol"}
@@ -43,35 +44,39 @@ def zepsute(raport, stare=()):
 
 
 def krok(stan, zle):
-    """Nowy stan i zgłoszenia do założenia: [(rodzaj, klucz, co widać)]."""
+    """Nowy stan i karty do naprawy: [(klucz, co widać)]."""
     nowy, akcje = {}, []
     for k, co in zle.items():
         s = dict(stan.get(k) or {"tyg": 0})
         s["tyg"] += 1
         s["co"] = co
-        if not s.get("naprawa") and s["tyg"] >= NAPRAWA:
-            s["naprawa"] = s["tyg"]
-            akcje.append(("naprawa", k, co))
-        elif s.get("naprawa") and not s.get("usuniecie") and s["tyg"] - s["naprawa"] >= USUNIECIE:
-            s["usuniecie"] = s["tyg"]
-            akcje.append(("usunięcie", k, co))
+        if s["tyg"] >= NAPRAWA and (s["tyg"] - NAPRAWA) % PONOWNIE == 0:
+            akcje.append((k, co))
         nowy[k] = s
     return nowy, akcje
 
 
-def zgloszenie(rodzaj, klucz, co, gdzie):
+def martwe(stan):
+    """Karty bez danych nieprzerwanie od 8 lat."""
+    return [k for k, s in stan.items() if s["tyg"] >= MARTWE]
+
+
+def nazwy():
+    mapa = json.loads((Path(__file__).resolve().parents[2] / "docs/cowen/mapa-aplikacji.json").read_text())
+    return {k.get("id"): f"{s.get('sciezka', '')} → {k.get('nazwa', '')}" for s in mapa.get("sekcje", []) for k in s.get("karty") or []}
+
+
+def zgloszenie(klucz, co, gdzie):
     zad = ("Napraw te dane. Najpierw sprawdź, czy obecne źródło zmieniło adres lub format. Jeśli nie da się go uratować, podłącz inne darmowe źródło "
-           "tych samych danych, bez klucza. Jeśli takiego nie ma, a podobne dane są już w aplikacji, użyj ich." if rodzaj == "naprawa" else
-           "Tych danych nie da się już zdobyć za darmo. Usuń z aplikacji to, co nie działa. Gdy nie działa cała karta, usuń kartę z układu, rejestru modułów, "
-           "opisu i wyszukiwarki. Gdy nie działa jeden wiersz lub seria, usuń tylko to. Nie ruszaj danych, z których korzysta coś innego.")
+           "tych samych danych, bez klucza. Jeśli takiego nie ma, a podobne dane są już w aplikacji, użyj ich. Niczego nie usuwaj: ani karty, ani wskaźnika, "
+           "ani zapisanej historii danych. Gdy naprawić się nie da, pomiń ten punkt.")
     body = (f"**Sugestia:** {zad}\n**Co widać na karcie:** {czysty(co, 400)}\n**Gdzie w aplikacji:** {czysty(gdzie, 200)}\n"
-            f"**Forma:** {rodzaj}\n**Karta:** `{klucz}`\n\n_Założone przez przegląd tygodnia: karta nie ma aktualnych danych od kilku tygodni._")
-    etykiety = [zgloszenia.ETYKIETA] + ([zgloszenia.ZGODA] if rodzaj == "naprawa" else [])
-    return {"title": f"[Sugestia {rodzaj}] {czysty(gdzie, 100)}", "body": body, "labels": etykiety}
+            f"**Forma:** naprawa\n**Karta:** `{klucz}`\n\n_Założone przez przegląd tygodnia: karta nie ma aktualnych danych od kilku tygodni._")
+    return {"title": f"[Sugestia naprawa] {czysty(gdzie, 100)}", "body": body, "labels": [zgloszenia.ETYKIETA, zgloszenia.ZGODA]}
 
 
 def karta(tekst):
-    """(rodzaj, klucz) ze zgłoszenia założonego przez ten skrypt albo None."""
+    """(rodzaj, klucz) ze zgłoszenia naprawy lub usunięcia karty albo None."""
     m = re.search(r"\*\*Forma:\*\* (naprawa|usunięcie)\n\*\*Karta:\*\* `([\w-]+)`", tekst)
     return m.groups() if m else None
 
@@ -86,14 +91,13 @@ def main(raport, pomysly):
         return
     stan, akcje = krok(stan_ai.pobierz(repo, PLIK), zle)
     print("Bez aktualnych danych:", {k: s["tyg"] for k, s in stan.items()})
-    mapa = json.loads((Path(__file__).resolve().parents[2] / "docs/cowen/mapa-aplikacji.json").read_text())
-    nazwy = {k.get("id"): f"{s.get('sciezka', '')} → {k.get('nazwa', '')}" for s in mapa.get("sekcje", []) for k in s.get("karty") or []}
     if akcje:
         zgloszenia.etykieta(repo, zgloszenia.ETYKIETA, "Automat może to wdrożyć")
         zgloszenia.etykieta(repo, zgloszenia.ZGODA, "Automat może połączyć aplikację z nowym źródłem danych")
-    for rodzaj, k, co in akcje:
-        r = zgloszenia.gh("POST", f"/repos/{repo}/issues", {**zgloszenie(rodzaj, k, co, nazwy.get(k, k)), "assignees": [repo.split("/")[0]]})
-        print("Zgłoszenie", r["number"], rodzaj, k)
+    gdzie = nazwy()
+    for k, co in akcje:
+        r = zgloszenia.gh("POST", f"/repos/{repo}/issues", {**zgloszenie(k, co, gdzie.get(k, k)), "assignees": [repo.split("/")[0]]})
+        print("Zgłoszenie", r["number"], k)
     stan_ai.zapisz(repo, stan, PLIK, "Zdrowie kart")
 
 

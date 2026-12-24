@@ -54,7 +54,7 @@ Gdy dwa PR-y idą równolegle, przy scalaniu main przenumeruj swój wpis na kole
 Nic nie może działać tylko przy dzisiejszej cenie BTC: zamiast stałych kwot i dat używaj miar względnych (od szczytu cyklu,
 × cena realizowana, percentyl, ryzyko 0–1). Co 4 lata jest przegląd rzeczy jednorazowych; najpierw przeróbka, usunięcie najwcześniej
 po 8 latach i za zgodą Saz. Wskaźniki i dane zostają. Zasady: `docs/przeglad-cykli.md`.
-Przestarzałe dane (martwe źródło): najpierw nowe darmowe źródło, a gdy go nie ma, rzecz wypada z kodu.
+Przestarzałe dane (martwe źródło): szukaj nowego darmowego źródła, ale niczego nie usuwaj. Co nie przydaje się dziś, może się przydać w następnym cyklu.
 
 ## Automat sugestii (Saz, 24.12.2026)
 
