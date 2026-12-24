@@ -20,7 +20,7 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
-    version: '1.48.18',
+    version: '1.49.18',
     changes: ['new', 'fix'],
     date: '24.12.2026',
     title: 'Podobne sugestie w jednym wdrożeniu',
@@ -28,6 +28,19 @@ export const CHANGELOG: Release[] = [
       'Automat sprawdza nowe sugestie co godzinę i zaraz po analizie filmu, a nie co 4 godziny. Dalej przyjmuje najwyżej 3 dziennie.',
       'Kilka sugestii o tym samym automat łączy w jedno wdrożenie.',
       'Poprawka: licznik „w kolejce” odświeża się co godzinę i nie pokazuje już zrobionych sugestii.',
+    ],
+  },
+  {
+    version: '1.48.17',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Asymetria Down/Up Beta BTC vs Nasdaq w Korelacjach; Dodanie licznika Zachowanie po kapitulacji do karty Dziś przypomina; Wdrożenie serii Ter',
+    items: [
+      'W karcie Korelacje dodano wskaźnik asymetrii reakcji BTC na spadki i wzrosty Nasdaq-100 (Downside Beta / Upside Beta w oknie 120 sesji) sygnalizujący fazy słabości relatywnej.',
+      'Na wykresie korelacji dodano serię asymetrii NDX z możliwością włączania i wyłączania przełącznikiem.',
+      'Dodano licznik statystyczny \'Zachowanie po kapitulacji\' monitorujący epizody spadków o >25% w 3 dni w karcie Dziś przypomina.',
+      'Wprowadzono obliczenia historycznych retestów i pogłębień dołka w oknie 90 dni na wzór badania Glassnode.',
+      'Dodano serię Terminal Price i Balanced Price w sekcji Analiza → Ryzyko → On-chain wraz z sygnalizacją braku manii cyklu.',
     ],
   },
   {

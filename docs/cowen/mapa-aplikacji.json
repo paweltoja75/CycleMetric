@@ -489,13 +489,25 @@
   ],
   "ostatnio_dodane": [
     {
-      "wersja": "1.48.18",
+      "wersja": "1.49.18",
       "data": "24.12.2026",
       "tytul": "Podobne sugestie w jednym wdrożeniu",
       "punkty": [
         "Automat sprawdza nowe sugestie co godzinę i zaraz po analizie filmu, a nie co 4 godziny. Dalej przyjmuje najwyżej 3 dziennie.",
         "Kilka sugestii o tym samym automat łączy w jedno wdrożenie.",
         "Poprawka: licznik „w kolejce” odświeża się co godzinę i nie pokazuje już zrobionych sugestii."
+      ]
+    },
+    {
+      "wersja": "1.48.17",
+      "data": "24.12.2026",
+      "tytul": "Asymetria Down/Up Beta BTC vs Nasdaq w Korelacjach; Dodanie licznika Zachowanie po kapitulacji do karty Dziś przypomina; Wdrożenie serii Ter",
+      "punkty": [
+        "W karcie Korelacje dodano wskaźnik asymetrii reakcji BTC na spadki i wzrosty Nasdaq-100 (Downside Beta / Upside Beta w oknie 120 sesji) sygnalizujący fazy słabości relatywnej.",
+        "Na wykresie korelacji dodano serię asymetrii NDX z możliwością włączania i wyłączania przełącznikiem.",
+        "Dodano licznik statystyczny 'Zachowanie po kapitulacji' monitorujący epizody spadków o >25% w 3 dni w karcie Dziś przypomina.",
+        "Wprowadzono obliczenia historycznych retestów i pogłębień dołka w oknie 90 dni na wzór badania Glassnode.",
+        "Dodano serię Terminal Price i Balanced Price w sekcji Analiza → Ryzyko → On-chain wraz z sygnalizacją braku manii cyklu."
       ]
     },
     {
@@ -561,18 +573,6 @@
         "Licznik polityki Fed liczy się teraz z 15 składników. Doszły: bezrobocie, płace, bazowa CPI, sprzedaż detaliczna, koszty pracy ECI, cotygodniowe wnioski o zasiłek oraz to, czego spodziewa się rynek obligacji.",
         "Ostatnie dane: najnowszy odczyt każdego rodzaju z oceną jastrzębie/gołębie. Widać cztery najświeższe, resztę rozwija przycisk „Pokaż wszystkie”.",
         "Następne dane: publikacje z tej samej godziny są w jednym wierszu. Te same dane trafiły do Kalendarza makro."
-      ]
-    },
-    {
-      "wersja": "1.41.16",
-      "data": "23.12.2026",
-      "tytul": "Jastrząb czy gołąb: licznik polityki Fed",
-      "punkty": [
-        "Nowa karta na Starcie, pod Agregatem rynku: tarcza 0–100 z jastrzębiem po lewej i gołębiem po prawej pokazuje, czy polityka Fed się zaostrza, czy luzuje.",
-        "Pod tarczą ostatnie dane (PKB, PCE, CPI, praca, decyzje Fed): było, prognoza, jest i jedno zdanie, co to znaczy dla stóp. Niżej następne terminy z odliczaniem.",
-        "Przyciski „Historia” (tydzień, miesiąc, kwartał, rok temu) i „Z czego liczony”. Karta zastąpiła „Najbliższe wydarzenie makro”, a jej skrót jest w Memo dnia.",
-        "Kalendarz makro i kółka na wykresach same pokazują prognozę, gdy jest dostępna. Własną nadal możesz wpisać.",
-        "Naprawa: po publikacji poprawionego PKB aplikacja przez chwilę pokazywała stary odczyt jako nowy. Nowe dane pobierają się też szybciej po publikacji."
       ]
     }
   ]

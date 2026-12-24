@@ -4,6 +4,7 @@ import { findAnalogs, type AnalogResult } from '../../math/analog';
 import { valueAt } from '../../math/stats';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { DAY, dateStr, esc, fx, live, sgn, usd } from '../ui';
+import { calcPostCrashRetest } from '../../math/postCrashRetest';
 
 /**
  * „Dziś przypomina…” (Cykle → Gdzie jesteśmy). Ostatnie pół roku BTC nałożone na najbliższe okresy
@@ -93,6 +94,10 @@ export function mountAnalog(el: HTMLElement): void {
       ${row('Dni od halvingu', r.halvNow == null ? '—' : String(r.halvNow), a.halvThen == null ? '—' : String(a.halvThen))}
       ${row('Zgodność kształtu ceny', '', `${fx(a.corr * 100, 0)}%`)}</table>
       <p class="sm" style="margin:8px 0">Wszystkie ${r.list.length} analogie: po 90 dniach BTC wyżej w ${ups} z ${known}. ${r.list.map((x) => `${esc(monthYear(x.t))}: rok później ${x.after.d365 == null ? '—' : sgn(x.after.d365, 0, '%')}`).join(' · ')}.</p>
+      ${(() => {
+        const pc = calcPostCrashRetest(D.closes);
+        return pc.total > 0 ? `<p class="sm" style="margin:6px 0"><b>Zachowanie po kapitulacji (>25% w 3 dni):</b> w historii ${pc.total} zakończonych epizodów, pogłębienie dołka w 90 dni wystąpiło w ${pc.pct}% przypadków.</p>` : '';
+      })()}
       <details><summary class="sm">Jak to liczymy</summary><p class="sm">Porównujemy kształt ceny z ostatnich ${r.win} dni (skala logarytmiczna, 40% wagi), skalę ruchu, obsunięcie od szczytu, ryzyko ceny i dni od halvingu (po 15%). Każda data z historii jest oceniana tylko danymi do tego dnia. Ostatni rok jest pominięty, a analogie dzieli co najmniej 8 miesięcy, żeby nie pokazać trzy razy tego samego okresu. Linia „wtedy” za dniem 0 to jedna z dróg, którą rynek już kiedyś poszedł, nie prognoza. Trzy analogie to mało dowodu.</p></details>`;
   };
   live(el, draw);

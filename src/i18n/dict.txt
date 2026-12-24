@@ -2794,3 +2794,19 @@ Podobne sugestie w jednym wdrożeniu|Similar suggestions in one change
 Automat sprawdza nowe sugestie co godzinę i zaraz po analizie filmu, a nie co #godziny. Dalej przyjmuje najwyżej #dziennie.|The automation checks new suggestions hourly and right after a video is analysed, not every #hours. It still accepts at most #a day.
 Kilka sugestii o tym samym automat łączy w jedno wdrożenie.|Several suggestions about the same thing are merged into one change.
 Poprawka: licznik „w kolejce” odświeża się co godzinę i nie pokazuje już zrobionych sugestii.|Fix: the “in queue” counter refreshes hourly and no longer shows finished suggestions.
+Asymetria NDX (120s)|Nasdaq asymmetry (120s)
+Asymetria Spadek/Wzrost względem Nasdaq (120s)|Downside/Upside Asymmetry vs Nasdaq (120s)
+Słabość relatywna|Relative weakness
+Siła relatywna|Relative strength
+Ekspozycja symetryczna|Symmetric exposure
+Downside Beta:|Downside Beta:
+Upside Beta:|Upside Beta:
+Współczynnik (Down/Up):|Ratio (Down/Up):
+BTC reaguje na spadki Nasdaq silniej niż na jego odbicia (asymetryczne ryzyko w dół).|BTC reacts more strongly to Nasdaq drops than rallies (asymmetric downside risk).
+BTC mocniej korzysta ze wzrostów Nasdaq niż traci przy jego spadkach.|BTC benefits more from Nasdaq rallies than it loses on drops.
+Reakcja BTC na spadki i wzrosty Nasdaq jest zbliżona.|BTC reaction to Nasdaq drops and rallies is similar.
+Oś prawa: korelacja (−1 do +1). Oś lewa: asymetria Down/Up Beta vs Nasdaq (> 1 = słabość relatywna krypto).|Right axis: correlation (−1 to +1). Left axis: Down/Up Beta asymmetry vs Nasdaq (> 1 = crypto relative weakness).
+Asymetria NDX (Down/Up 120s)|Nasdaq asymmetry (Down/Up 120s)
+Zachowanie po kapitulacji (>25% w 3 dni)|Post-crash retest behavior (>25% drop in 3 days)
+Terminal Price|Terminal Price
+Balanced Price|Balanced Price
