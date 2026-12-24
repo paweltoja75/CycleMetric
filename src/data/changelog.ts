@@ -20,14 +20,45 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
-    version: '1.49.18',
-    changes: ['new', 'fix'],
+    version: '1.52.17',
+    changes: ['new'],
     date: '24.12.2026',
-    title: 'Podobne sugestie w jednym wdrożeniu',
+    title: 'Rozkład otwartych pozycji (Open Interest) na strike\'ach opcji; Tabela zyskowności prezentu bożonarodzeniowego z BTC (1-4 lata); Monitorowani',
     items: [
-      'Automat sprawdza nowe sugestie co godzinę i zaraz po analizie filmu, a nie co 4 godziny. Dalej przyjmuje najwyżej 3 dziennie.',
-      'Kilka sugestii o tym samym automat łączy w jedno wdrożenie.',
-      'Poprawka: licznik „w kolejce” odświeża się co godzinę i nie pokazuje już zrobionych sugestii.',
+      'Analiza -> Ryzyko -> Sentyment -> Wygasania opcji: dodano wizualny rozkład otwartych pozycji (Call/Put) na poszczególnych strike\'ach dla najbliższego wygaśnięcia.',
+      'Dodano rozwijaną sekcję z tabelą zyskowności zakupu Bitcoina 25 grudnia od 2011 roku w horyzoncie 1 do 4 lat.',
+      'Dodano serię danych US Treasury TIC z FRED do modułu Płynności oraz wykres i podsumowanie zagranicznych zakupów papierów USA.',
+    ],
+  },
+  {
+    version: '1.51.17',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Dodanie trendu aktywności on-chain i 5-sesyjnego net flow ETF; Dodanie wskaźnika zmienności i zakresu 30-dniowego do obserwacji dna; Macierz',
+    items: [
+      'W karcie Szczegóły on-chain dodano przełącznik i wykres trendu aktywności on-chain (aktywne adresy).',
+      'W przepływach ETF dodano przełącznik 5-sesyjnego net flow ułatwiający ocenę krótkoterminowej presji funduszy.',
+      'Dodano sekcję z zakresem cenowym i zmiennością 30-dniową w karcie Obserwacja dna (Analiza → Kompas).',
+      'Dodano macierz stóp zwrotu z zakupów w grudniu w horyzontach 1, 2, 3 i 4 lat w module cykli (rozbudowa karty zakupów pod koniec roku).',
+    ],
+  },
+  {
+    version: '1.50.17',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Rozszerzenie danych Deribit o Open Interest per strike w opcjach; Dodanie wskaźnika reżimu płynności (Excess Liquidity Regime) do karty',
+    items: [
+      'Dodano podgląd kluczowych poziomów strike z największym otwartym pozycjonowaniem (OI) w karcie Wygasania opcji.',
+      'W karcie \'Przypływ i łódka\' w Kompasie dodano wskaźnik reżimu płynności (Luźna vs Ciasna płynność) bazujący na rocznej zmianie płynności netto/globalnej.',
+    ],
+  },
+  {
+    version: '1.49.17',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Dodanie formuły i składowych Terminal Price opartego o CDD',
+    items: [
+      'Dodano obliczenia i testy dla Terminal Price (Transferred Price / 21 z uwzględnieniem Coin Days Destroyed) oraz rozszerzono opis w module on-chain.',
     ],
   },
   {

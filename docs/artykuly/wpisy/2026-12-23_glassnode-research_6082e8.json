@@ -1,0 +1,97 @@
+{
+ "streszczenie": "W 2026 r. fundusze i ETF-y odnotowały rekordowe wypływy, a Bitcoin oraz Ether doświadczyły jednoczesnych spadków aktywów. 30‑dniowy net flow Bitcoina spadł do -$22,1 B w listopadzie, a do -$69 B w grudniu, co jest największym od momentu startu ETF‑ów.  W tym samym okresie spadła pula stablecoinów o $12,4 B, a ETF‑y spot BTC oraz ETH odnotowały największe w historii wypływy.  Wzrost wartości CME Basis Yield do $243 M w listopadzie wskazuje na rosnące napięcia w rynku, choć ostatecznie spadł do $171 M.  DeFi TVL na Ethereum spadł o 17 % do $36,3 B, a Ether utracił 26 % wartości, co potwierdza słabą kondycję ekosystemu.",
+ "teza_glowna": "Rekordowe wypływy z funduszy i ETF‑ów oraz wzrost CME Basis Yield w 2026 r. wskazują na rosnące napięcia i potencjalny spadek cen Bitcoina.",
+ "nastawienie": "niedzwiedzi",
+ "horyzont": "tygodnie",
+ "kluczowe_punkty": [
+  "1. Bitcoin 30‑dniowy net flow spadł do -$22,1 B w listopadzie i -$69 B w grudniu, co jest największym od momentu startu ETF‑ów.",
+  "2. Spot ETF‑y BTC i ETH odnotowały rekordowe wypływy: 99,2 K BTC i 807 K ETH w listopadzie.",
+  "3. Pula stablecoinów USDT+USDC spadła o $12,4 B w listopadzie, a później o $9,1 B.",
+  "4. CME Basis Yield Bitcoina osiągnął $243 M w listopadzie, najwyższy od października 2025, a następnie spadł do $171 M.",
+  "5. DeFi TVL na Ethereum spadł o 17 % do $36,3 B, a Ether utracił 26 % wartości."
+ ],
+ "liczby": [
+  {
+   "co": "Bitcoin 30‑dniowy net flow (listopad 2026)",
+   "wartosc": "-22,1 B USD (13.11.2026)"
+  },
+  {
+   "co": "Bitcoin 30‑dniowy net flow (grudzień 2026)",
+   "wartosc": "-69 B USD (21.12.2026)"
+  },
+  {
+   "co": "Ether 30‑dniowy net flow (listopad 2026)",
+   "wartosc": "-6 B USD (13.11.2026)"
+  },
+  {
+   "co": "Stablecoinów USDT+USDC 30‑dniowy spadek (listopad 2026)",
+   "wartosc": "-12,4 B USD (13.11.2026)"
+  },
+  {
+   "co": "Spot ETF BTC net flow (listopad 2026)",
+   "wartosc": "-99,2 K BTC (30 dni)"
+  },
+  {
+   "co": "Spot ETF ETH net flow (listopad 2026)",
+   "wartosc": "-807 K ETH (30 dni)"
+  },
+  {
+   "co": "Bitcoin treasury net sales (listopad 2026)",
+   "wartosc": "-29,1 K BTC (30 dni)"
+  },
+  {
+   "co": "DeFi TVL na Ethereum (listopad 2026)",
+   "wartosc": "36,3 B USD (30 dni)"
+  },
+  {
+   "co": "CME Basis Yield Bitcoin (listopad 2026)",
+   "wartosc": "243 M USD (13.11.2026)"
+  },
+  {
+   "co": "CME Basis Yield Bitcoin (grudzień 2026)",
+   "wartosc": "171 M USD (30 dni)"
+  },
+  {
+   "co": "CME Basis Yield Ether (listopad 2026)",
+   "wartosc": "23 M USD (27.11.2026)"
+  },
+  {
+   "co": "CME Basis Yield Ether (grudzień 2026)",
+   "wartosc": "40 M USD (30 dni)"
+  }
+ ],
+ "wskazniki": [],
+ "warunki_scenariusze": [],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "co_wyjasnia": "Wskaźnik CME Basis Yield oraz 30‑dniowy net flow Bitcoina i Ether",
+   "sugestia": "dodaj serię CME Basis Yield oraz Bitcoin 30‑dniowy net flow i Ether 30‑dniowy net flow",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "Przepływy ETF",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Przepływy ETF"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [],
+ "zgodnosc_z_aplikacja": "Tezy z artykułu są zgodne z niskim nastrojem rynku (Fear & Greed 13) i wysokim ryzykiem płynności (0,78), ale nie odzwierciedlają pełnego spadku cen BTC, który wciąż utrzymuje się na poziomie 48 643 USD.",
+ "potrzebne_dane": [
+  {
+   "dane": "Bitcoin 30‑dniowy net flow",
+   "po_co": "lepiej ocenić siłę wypływów i ich wpływ na cenę",
+   "zrodlo_darmowe": "Glassnode – on‑chain flow data"
+  }
+ ],
+ "_model": "openai/gpt-oss-20b",
+ "_wpis": {
+  "id": "a-6082e8caab7b",
+  "kind": "art",
+  "title": "Strategy Watch #11",
+  "ch": "Glassnode Research",
+  "date": "2026-12-23",
+  "pub": "2026-12-23T13:56:06Z",
+  "url": "https://research.glassnode.com/strategy-watch-11-2026/",
+  "file": "wpisy/2026-12-23_glassnode-research_6082e8.md"
+ }
+}

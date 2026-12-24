@@ -10,6 +10,7 @@ import { ensureRealized, realizedHistory } from '../../core/realized';
 import { extraSeries, loadExtra, type ExtraId } from '../../core/onchainExtra';
 import { balancedPrice, rankLast, smooth } from '../../math/signals2412';
 import { cachedGovernments, cachedTreasury, loadGovernments, loadTreasury, treasuryHistory } from '../../core/treasuryData';
+import { cachedMetcalfe, loadMetcalfe } from '../../core/metcalfeData';
 
 const DAY = 86_400_000;
 const S = (id: string): Point[] => getData().onchain?.series[id] ?? [];
@@ -37,9 +38,9 @@ function rpExtra(rp: number, price: number): string {
   return `<br>Indeks kapitulacji <b class="${cls}">${fx(ci.v, 2)}</b> (${ci.zone})${st ? ` · zamknięcia: ${Math.abs(st.streak)} dni z rzędu ${st.streak > 0 ? 'nad' : 'pod'} ceną realizowaną, ${st.aboveOfN}/${st.n} ostatnich nad nią` : ''}`;
 }
 
-type OcMode = 'mvrv' | 'gap' | 'below' | 'term' | 'cdd' | 'whale';
+type OcMode = 'mvrv' | 'activity' | 'gap' | 'below' | 'term' | 'cdd' | 'whale';
 let ocMode: OcMode = 'mvrv';
-const OC_MODES: Array<[OcMode, string]> = [['mvrv', 'MVRV Z'], ['gap', 'Luka do realizowanej'], ['below', 'Dni pod realizowaną'], ['term', 'Terminal i Balanced'], ['cdd', 'Stare monety i straty'], ['whale', 'Duże portfele']];
+const OC_MODES: Array<[OcMode, string]> = [['mvrv', 'MVRV Z'], ['activity', 'Aktywność on-chain'], ['gap', 'Luka do realizowanej'], ['below', 'Dni pod realizowaną'], ['term', 'Terminal i Balanced'], ['cdd', 'Stare monety i straty'], ['whale', 'Duże portfele']];
 /** Serie z osobnej, oszczędnej kolejki (limit darmowego API). */
 const NEED: Partial<Record<OcMode, ExtraId[]>> = { term: ['terminal-price'], cdd: ['cdd', 'realized-loss'], whale: ['coins-addr-10K-BTC', 'coins-addr-10K-1K-BTC', 'coins-addr-1K-100-BTC'] };
 const WAIT = '<p class="sm">Ta seria dociąga się powoli, po kilka dziennie, bo darmowe źródło ma limit 15 zapytań na dobę. Zajrzyj później.</p>';
@@ -51,7 +52,23 @@ const btcCut = (from: number): LineSeries => ({ name: 'BTC', color: '#f59e0b', a
 const WHALES: Array<[ExtraId, string, string]> = [['coins-addr-10K-BTC', 'ponad 10 tys. BTC', '#a78bfa'], ['coins-addr-10K-1K-BTC', '1–10 tys. BTC', '#38bdf8'], ['coins-addr-1K-100-BTC', '100–1000 BTC', '#22c55e']];
 
 /** Tryby z dodatkowych serii: Terminal/Balanced (#264.2, .6, .8), CDD i straty (#264.4, .9), duże portfele (#161, #168). */
+function rolling5(pts: Point[]): Point[] {
+  const out: Point[] = [];
+  for (let i = 4; i < pts.length; i++) {
+    let sum = 0;
+    for (let j = i - 4; j <= i; j++) sum += pts[j][1];
+    out.push([pts[i][0], sum]);
+  }
+  return out;
+}
+
 function extraLines(): LineSeries[] {
+  if (ocMode === 'activity') {
+    const rows = cachedMetcalfe();
+    const pts = smooth(rows.map((r) => [r.t, r.aa] as Point), 30);
+    if (!pts.length) return [];
+    return [{ name: 'Aktywne adresy, śr. 30 dni', color: '#38bdf8', axis: 'L', pts, fmt: (v) => Math.round(v).toLocaleString('pl-PL') }, btcCut(pts[0][0])];
+  }
   if (ocMode === 'term') {
     const tp = extraSeries('terminal-price'), rp = S('realized-price');
     if (!tp.length) return [];
@@ -70,11 +87,17 @@ function extraLines(): LineSeries[] {
 /** Opis trybu z dodatkowych serii. */
 function extraNote(): string {
   const row = (l: string, sub: string, v: string): string => `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>${l}<br><span class="sm">${sub}</span></span><b style="text-align:right">${v}</b></div>`;
+  if (ocMode === 'activity') {
+    const rows = cachedMetcalfe();
+    const lastRow = rows.length ? rows[rows.length - 1] : null;
+    if (!lastRow) return WAIT;
+    return row('Aktywne adresy w sieci', 'liczba adresów uczestniczących w transakcjach dziennie (CoinMetrics), wygładzenie 30-dniowe', Math.round(lastRow.aa).toLocaleString('pl-PL')) + '<p class="sm">Trend aktywności on-chain pokazuje realne zaangażowanie użytkowników w transakcje niezależnie od samej ceny.</p>';
+  }
   if (ocMode === 'term') {
     const tp = extraSeries('terminal-price'), t = last(tp), b = last(balancedPrice(S('realized-price'), tp)), p = getData().price;
     if (!t) return WAIT;
     const d = (x: number): string => (p ? `cena BTC ${sgn((p / x - 1) * 100, 0, '%')} względem tego poziomu` : '');
-    return row('Terminal Price', `górna granica: w poprzednich cyklach szczyty wypadały w jej okolicy<br>${d(t[1])}`, usd(t[1])) + (b ? row('Balanced Price', `dolna granica: cena realizowana minus średnia cena wydanych monet; głębokie dna bywały blisko niej<br>${d(b[1])}`, usd(b[1])) : '');
+    return row('Terminal Price', `górna granica oparta o Transferred Price / 21 (skumulowane CDD): w poprzednich cyklach szczyty wypadały w jej okolicy<br>${d(t[1])}`, usd(t[1])) + (b ? row('Balanced Price', `dolna granica: cena realizowana minus średnia cena wydanych monet; głębokie dna bywały blisko niej<br>${d(b[1])}`, usd(b[1])) : '');
   }
   if (ocMode === 'cdd') {
     const c = cdd30(), l = loss30(), lc = last(c), ll = last(l), pct = (s: Point[]): string => { const r = rankLast(s); return r == null ? '' : `wyżej niż w ${Math.round(r * 100)}% ostatnich lat`; };
@@ -136,6 +159,7 @@ export function mountOnchain(el: HTMLElement): void {
   }));
   el.addEventListener('cm-redraw', () => { chart.setSeries(lines()); tab(); });
   ensureRealized(el);
+  void loadMetcalfe().then(() => { if (el.isConnected) { chart.setSeries(lines(), false); tab(); } });
   tab();
   pull();
   const draw = () => {
@@ -182,7 +206,7 @@ function govHtml(price: number): string {
   return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>BTC w rękach rządów<br><span class="sm">${g.list.slice(0, 3).map((x) => `${esc(x.name)} ${pln(x.btc)}`).join(' · ')}<br>W USA to głównie monety zajęte przez Departament Sprawiedliwości: sprzedaż dokłada podaży, zamrożenie ją zdejmuje.${ch ? '<br>' + ch.trim() : ''}</span></span><b style="text-align:right">${pln(g.total)} BTC${price ? `<br><span class="sm">${fx((g.total * price) / 1e9, 1)} mld USD</span>` : ''}</b></div>`;
 }
 
-type EtfMode = 'd' | 'w' | 'm';
+type EtfMode = 'd' | 'w' | 'm' | '5';
 let etfMode: EtfMode = 'd';
 
 /** Miesięczne przepływy: bieżący, rekordowy odpływ i napływ, udział napływów z 14 dni (#250.2, #256.8, #257.1). */
@@ -201,7 +225,7 @@ function monthsHtml(f: Point[]): string {
 
 export function mountEtf(el: HTMLElement): void {
   el.innerHTML = `<div data-etf-c></div><div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Przepływy ETF w czasie</h2><span class="chip">pinch-zoom</span></div>
-  <div class="pills" style="padding:0 12px">${([['d', 'Dziennie'], ['w', 'Tygodniowo'], ['m', 'Miesięcznie']] as const).map(([k, l]) => `<button data-etfw="${k}" class="${k === etfMode ? 'on' : ''}">${l}</button>`).join('')}</div>
+  <div class="pills" style="padding:0 12px">${([['d', 'Dziennie'], ['w', 'Tygodniowo'], ['m', 'Miesięcznie'], ['5', '5 sesji']] as const).map(([k, l]) => `<button data-etfw="${k}" class="${k === etfMode ? 'on' : ''}">${l}</button>`).join('')}</div>
   <div data-etf-ch style="padding:0 4px"></div><div class="sm" data-etf-ro style="padding:4px 12px"></div></div>`;
   const c = el.querySelector<HTMLElement>('[data-etf-c]')!;
   const cum = (): Point[] => { let s = 0; return S('etf-flow-btc').map(([t, v]) => [t, (s += v)] as Point); };
@@ -213,6 +237,7 @@ export function mountEtf(el: HTMLElement): void {
     if (S('etf-flow-btc').length) out.push(etfMode === 'm'
       ? { name: 'Przepływ miesięczny', color: '#38bdf8', axis: 'L', pts: monthlySums(S('etf-flow-btc')), width: 1.8, fmt: (v) => sgn(v, 0, ' BTC') }
       : etfMode === 'w' ? { name: 'Przepływ tygodniowy', color: '#38bdf8', axis: 'L', pts: weeklySums(S('etf-flow-btc')), width: 1.6, fmt: (v) => sgn(v, 0, ' BTC') }
+      : etfMode === '5' ? { name: 'Net flow 5 sesji', color: '#38bdf8', axis: 'L', pts: rolling5(S('etf-flow-btc')), width: 1.6, fmt: (v) => sgn(v, 0, ' BTC') }
       : { name: 'Przepływ dzienny', color: '#38bdf8', axis: 'L', pts: S('etf-flow-btc'), width: 1, fmt: (v) => sgn(v, 0, ' BTC') });
     if (S('etf-btc-total').length) out.push({ name: 'BTC w ETF', color: '#f59e0b', axis: 'R', pts: S('etf-btc-total'), fmt: (v) => Math.round(v).toLocaleString('pl-PL') + ' BTC' });
     else if (S('etf-flow-btc').length) out.push({ name: 'Suma przepływów', color: '#f59e0b', axis: 'R', pts: cum(), fmt: (v) => Math.round(v).toLocaleString('pl-PL') + ' BTC' });

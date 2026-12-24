@@ -9,7 +9,7 @@ import {
   belowRealized, bottomWatch, drawdownPath, liquidityRisk, midtermMonths, tideBoat, topWatch, weeklyStreak,
   type CheckItem, type LiquidityInput, type RiskPart, type WatchInput,
 } from '../../math/compass';
-import { globalLiquidity, netLiquidity } from '../../math/liquidity';
+import { globalLiquidity, netLiquidity, excessLiquidityRegime } from '../../math/liquidity';
 import type { Point } from '../../math/stats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { activeRisk } from '../../core/riskSelect';
@@ -18,13 +18,13 @@ import { CBBI_PARTS, cachedCbbi, cachedCbbiParts, cachedWooCvdd, loadCycleGauges
 import { SUM_WEIGHTS, summaryHistory } from '../../math/riskTools';
 import { crossState, deathCrosses, premium200w } from '../../math/cycleMetrics';
 import { valueAt } from '../../math/stats';
-import { DXY_RESIST, dxyState } from '../../math/signals2112';
+import { DXY_RESIST, dxyState, vol30 } from '../../math/signals2112';
 import { cachedEquity, loadEquity } from '../../core/equityData';
 import { loadFng } from '../sentiment/fngView';
 // jedna skala kolorów ryzyka w całej aplikacji (ta sama co na wykresach ryzyka, w stresie i surowcach)
 import { riskColor } from '../risk/riskChartView';
 import { socialSeries } from '../sentiment/crowdSignals';
-import { dateUtc, esc, fx, live, navAttr, sgn } from '../ui';
+import { dateUtc, esc, fx, live, navAttr, sgn, usd } from '../ui';
 import { academyHtml, bindAcademy } from './academy';
 import { annotate, rankHtml, setFngHistory } from './signalRank';
 
@@ -265,9 +265,12 @@ function compassHtml(): string {
   const sum = summaryNow();
   const liq = liquidityRisk(liqInput());
   const tb = tideBoat(liq.total, sum.total);
+  const exLiq = excessLiquidityRegime(liqInput().global?.length && liqInput().global!.length > 50 ? liqInput().global! : liqInput().net);
+  const exLiqHtml = exLiq ? `<div class="row sm" style="margin-top:4px"><span>Reżim płynności: <b>${exLiq.loose ? 'Luźna (Excess Liquidity)' : 'Ciasna (Tight Liquidity)'}</b> (r/r: ${exLiq.yoy >= 0 ? '+' : ''}${fx(exLiq.yoy, 0)} mld)</span></div>` : '';
   const verdict = tb
     ? `<div class="card"><div class="row"><h2>Przypływ i łódka</h2><span class="chip ${tb.cls}">teraz</span></div><div class="big ${tb.cls}" style="margin-top:6px;font-size:20px">${esc(tb.title)}</div><p class="sm">${esc(tb.text)}</p>
       <div class="row sm" style="margin-top:6px"><span>Przypływ (płynność): <b>${fx(liq.total, 2)}</b></span><span>Łódka (ryzyko łączne): <b>${fx(sum.total, 2)}</b></span></div>
+      ${exLiqHtml}
       ${dxyFlag()}
       <details class="rw" data-cp-trail-d ${trailOpen ? 'open' : ''}><summary><span class="sm">Ślad w czasie: skąd przyszliśmy i dokąd idziemy</span></summary><div data-cp-trail>${trailHtml()}</div></details>
       <p class="sm">„Czytaj przypływ, nie łódkę”: ten sam wykres BTC znaczy co innego przy luźnych i przy ciasnych warunkach. To kompas, nie prognoza ceny.</p></div>`
@@ -322,10 +325,25 @@ function rankNow(): string {
   return rankHtml([...b.items, b.confirm, ...t.items, t.confirm]).replace('<details data-rank-d>', `<details data-rank-d${rankOpen ? ' open' : ''}>`);
 }
 
+function range30ToggleHtml(): string {
+  const D = getData();
+  const closes = D.closes;
+  if (closes.length < 30) return '';
+  const last30 = closes.slice(-30);
+  const px = D.price ?? last30[last30.length - 1][1];
+  const min30 = Math.min(...last30.map((p) => p[1]));
+  const max30 = Math.max(...last30.map((p) => p[1]));
+  const rangePct = ((max30 - min30) / px) * 100;
+  const v30 = vol30(closes);
+  return `<details style="border-top:1px solid var(--d);margin-top:8px;padding-top:6px"><summary class="sm" style="cursor:pointer"><b>Zmienność i zakres 30-dniowy</b></summary>
+    <div class="row sm" style="margin-top:4px"><span>Zakres 30d: <b>${usd(min30)} – ${usd(max30)}</b> (${fx(rangePct, 1)}%)</span><span>Zmienność 30d: <b>${v30 == null ? '—' : fx(v30, 1) + '%'}</b></span></div>
+    <p class="sm" style="margin-top:4px">Dynamiczny zakres cenowy i zmienność liczone na bieżących danych rynkowych (Ecoinometrics / Cowen).</p></details>`;
+}
+
 function watchCards(): [string, string] {
   const i = watchInput();
   const ann = (w: ReturnType<typeof bottomWatch>) => ({ ...w, items: annotate(w.items), confirm: annotate([w.confirm])[0] });
-  return [watchCard('Obserwacja dna', ann(bottomWatch(i)), 'Warunki z procedury, którą Cowen opisał w memo z 2026 r. Im więcej spełnionych, tym bliżej strefy akumulacji. Potwierdzenie przychodzi po fakcie: samo odzyskanie 200W SMA w 2022 r. było fałszywym sygnałem.'),
+  return [watchCard('Obserwacja dna', ann(bottomWatch(i)), 'Warunki z procedury, którą Cowen opisał w memo z 2026 r. Im więcej spełnionych, tym bliżej strefy akumulacji. Potwierdzenie przychodzi po fakcie: samo odzyskanie 200W SMA w 2022 r. było fałszywym sygnałem.') + range30ToggleHtml(),
     watchCard('Obserwacja szczytu', ann(topWatch(i)), 'Szczyty kolejnych cykli były niższe w MVRV Z i ryzyku (malejące zwroty), więc nie czekaj, aż wszystko zaświeci się na czerwono. Sprzedawaj w krokach.')];
 }
 

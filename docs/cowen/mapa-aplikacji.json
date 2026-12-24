@@ -489,13 +489,41 @@
   ],
   "ostatnio_dodane": [
     {
-      "wersja": "1.49.18",
+      "wersja": "1.52.17",
       "data": "24.12.2026",
-      "tytul": "Podobne sugestie w jednym wdrożeniu",
+      "tytul": "Rozkład otwartych pozycji (Open Interest) na strike'ach opcji; Tabela zyskowności prezentu bożonarodzeniowego z BTC (1-4 lata); Monitorowani",
       "punkty": [
-        "Automat sprawdza nowe sugestie co godzinę i zaraz po analizie filmu, a nie co 4 godziny. Dalej przyjmuje najwyżej 3 dziennie.",
-        "Kilka sugestii o tym samym automat łączy w jedno wdrożenie.",
-        "Poprawka: licznik „w kolejce” odświeża się co godzinę i nie pokazuje już zrobionych sugestii."
+        "Analiza -> Ryzyko -> Sentyment -> Wygasania opcji: dodano wizualny rozkład otwartych pozycji (Call/Put) na poszczególnych strike'ach dla najbliższego wygaśnięcia.",
+        "Dodano rozwijaną sekcję z tabelą zyskowności zakupu Bitcoina 25 grudnia od 2011 roku w horyzoncie 1 do 4 lat.",
+        "Dodano serię danych US Treasury TIC z FRED do modułu Płynności oraz wykres i podsumowanie zagranicznych zakupów papierów USA."
+      ]
+    },
+    {
+      "wersja": "1.51.17",
+      "data": "24.12.2026",
+      "tytul": "Dodanie trendu aktywności on-chain i 5-sesyjnego net flow ETF; Dodanie wskaźnika zmienności i zakresu 30-dniowego do obserwacji dna; Macierz",
+      "punkty": [
+        "W karcie Szczegóły on-chain dodano przełącznik i wykres trendu aktywności on-chain (aktywne adresy).",
+        "W przepływach ETF dodano przełącznik 5-sesyjnego net flow ułatwiający ocenę krótkoterminowej presji funduszy.",
+        "Dodano sekcję z zakresem cenowym i zmiennością 30-dniową w karcie Obserwacja dna (Analiza → Kompas).",
+        "Dodano macierz stóp zwrotu z zakupów w grudniu w horyzontach 1, 2, 3 i 4 lat w module cykli (rozbudowa karty zakupów pod koniec roku)."
+      ]
+    },
+    {
+      "wersja": "1.50.17",
+      "data": "24.12.2026",
+      "tytul": "Rozszerzenie danych Deribit o Open Interest per strike w opcjach; Dodanie wskaźnika reżimu płynności (Excess Liquidity Regime) do karty",
+      "punkty": [
+        "Dodano podgląd kluczowych poziomów strike z największym otwartym pozycjonowaniem (OI) w karcie Wygasania opcji.",
+        "W karcie 'Przypływ i łódka' w Kompasie dodano wskaźnik reżimu płynności (Luźna vs Ciasna płynność) bazujący na rocznej zmianie płynności netto/globalnej."
+      ]
+    },
+    {
+      "wersja": "1.49.17",
+      "data": "24.12.2026",
+      "tytul": "Dodanie formuły i składowych Terminal Price opartego o CDD",
+      "punkty": [
+        "Dodano obliczenia i testy dla Terminal Price (Transferred Price / 21 z uwzględnieniem Coin Days Destroyed) oraz rozszerzono opis w module on-chain."
       ]
     },
     {
@@ -541,38 +569,6 @@
         "Nowe sugestie z filmów i artykułów oceniają dwa różne darmowe AI. Gdy oba uznają którąś za bardzo przydatną, automat sam ją wdraża, do 3 na dobę.",
         "Wiadomości → Sugestie: takie sugestie mają znaczek „Wybrana przez automat” i link do zgłoszenia. Żeby którejś nie wdrażać, zamknij zgłoszenie.",
         "Pozostałe sugestie czekają na Twoją decyzję jak dotąd."
-      ]
-    },
-    {
-      "wersja": "1.44.17",
-      "data": "24.12.2026",
-      "tytul": "Automat sugestii: od „Akceptuj” do nowej wersji aplikacji",
-      "punkty": [
-        "Zaakceptowane sugestie wdraża teraz automat na GitHubie: darmowe AI pisze kod, testy go sprawdzają i powstaje nowa wersja aplikacji.",
-        "Wiadomości → Sugestie: pasek „Automat sugestii” pokazuje, ile sugestii czeka i czy darmowe AI mają jeszcze limit.",
-        "Pomoc i aktualizacje: notka, gdy darmowe AI mają kłopot, np. zmniejszony limit albo nieudane próby. Bez kłopotów notki nie ma.",
-        "Gdy darmowy dostęp do AI zniknie, na Starcie pojawi się alert. Automat sam nic nie kupi i ruszy, gdy darmowy limit wróci."
-      ]
-    },
-    {
-      "wersja": "1.43.17",
-      "data": "24.12.2026",
-      "tytul": "Wrzuć film do analizy: link z YouTube i kolejka",
-      "punkty": [
-        "Wiadomości → Odcinki: okienko na link do filmu z YouTube. Wklej jeden albo kilka linków, a filmy trafią do kolejki i zostaną przeanalizowane tak jak odcinki obserwowanych kanałów, razem z sugestiami.",
-        "Film z linku zostaje w kolejce, aż analiza się uda. Przeciążenie Google albo wyczerpany limit tylko przesuwa następną próbę, a karta pokazuje, na czym stoi.",
-        "Bardzo długie filmy, które nie mieściły się w limicie Gemini, są oglądane w mniejszej rozdzielczości.",
-        "Poprawka: automat YouTube nie robił nowych notatek od 22.12. Znów działa i nadrobi odcinki z ostatnich 7 dni."
-      ]
-    },
-    {
-      "wersja": "1.42.16",
-      "data": "23.12.2026",
-      "tytul": "Jastrząb czy gołąb: wszystkie dane ważne dla Fed",
-      "punkty": [
-        "Licznik polityki Fed liczy się teraz z 15 składników. Doszły: bezrobocie, płace, bazowa CPI, sprzedaż detaliczna, koszty pracy ECI, cotygodniowe wnioski o zasiłek oraz to, czego spodziewa się rynek obligacji.",
-        "Ostatnie dane: najnowszy odczyt każdego rodzaju z oceną jastrzębie/gołębie. Widać cztery najświeższe, resztę rozwija przycisk „Pokaż wszystkie”.",
-        "Następne dane: publikacje z tej samej godziny są w jednym wierszu. Te same dane trafiły do Kalendarza makro."
       ]
     }
   ]

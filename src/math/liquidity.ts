@@ -10,6 +10,11 @@ import { valueAt, type Point } from './stats';
  */
 export const tgaBn = (v: number): number => (v > 20_000 ? v / 1000 : v);
 
+export function ticTrend(pts: Point[]): number | null {
+  if (pts.length < 3) return null;
+  return pts.slice(-3).reduce((acc, [, v]) => acc + v, 0);
+}
+
 export function netLiquidity(walcl: Point[], tga: Point[], rrp: Point[]): Point[] {
   const out: Point[] = [];
   for (const [t, w] of walcl) {
@@ -42,6 +47,15 @@ export function globalLiquidity(net: Point[], ecb: Point[], eurusd: Point[], boj
 }
 
 /** Składniki płynności globalnej w ostatnim punkcie (mld USD). */
+export function excessLiquidityRegime(net: Point[]): { loose: boolean; yoy: number } | null {
+  if (net.length < 2) return null;
+  const last = net[net.length - 1];
+  const prev = net.filter(([t]) => t <= last[0] - 365 * 86400000).at(-1);
+  if (!prev) return null;
+  const yoy = last[1] - prev[1];
+  return { loose: yoy >= 0, yoy };
+}
+
 export function globalParts(net: Point[], ecb: Point[], eurusd: Point[], boj: Point[], usdjpy: Point[]): { fed: number; ecb: number; boj: number } | null {
   const n = net.at(-1);
   if (!n) return null;

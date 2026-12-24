@@ -2790,10 +2790,6 @@ Surowce: cena złota na tle modelu z dolara i realnych stóp.|Commodities: gold 
 ETF: ile BTC mają rządy.|ETF: how much BTC governments hold.
 Obserwacja dna i Gdzie jesteśmy: tydzień kapitulacji z dużym wolumenem i długim dolnym knotem.|Bottom watch and Where are we: a capitulation week with high volume and a long lower wick.
 Faza ryzyka kryptograficznego|Cryptographic Risk Phase
-Podobne sugestie w jednym wdrożeniu|Similar suggestions in one change
-Automat sprawdza nowe sugestie co godzinę i zaraz po analizie filmu, a nie co #godziny. Dalej przyjmuje najwyżej #dziennie.|The automation checks new suggestions hourly and right after a video is analysed, not every #hours. It still accepts at most #a day.
-Kilka sugestii o tym samym automat łączy w jedno wdrożenie.|Several suggestions about the same thing are merged into one change.
-Poprawka: licznik „w kolejce” odświeża się co godzinę i nie pokazuje już zrobionych sugestii.|Fix: the “in queue” counter refreshes hourly and no longer shows finished suggestions.
 Asymetria NDX (120s)|Nasdaq asymmetry (120s)
 Asymetria Spadek/Wzrost względem Nasdaq (120s)|Downside/Upside Asymmetry vs Nasdaq (120s)
 Słabość relatywna|Relative weakness
@@ -2810,3 +2806,24 @@ Asymetria NDX (Down/Up 120s)|Nasdaq asymmetry (Down/Up 120s)
 Zachowanie po kapitulacji (>25% w 3 dni)|Post-crash retest behavior (>25% drop in 3 days)
 Terminal Price|Terminal Price
 Balanced Price|Balanced Price
+górna granica oparta o Transferred Price / 21 (skumulowane CDD): w poprzednich cyklach szczyty wypadały w jej okolicy|upper bound based on Transferred Price / 21 (cumulative CDD): in previous cycles peaks occurred around it
+Kluczowe strike:|Key strikes:
+Reżim płynności|Liquidity Regime
+Luźna (Excess Liquidity)|Loose (Excess Liquidity)
+Ciasna (Tight Liquidity)|Tight (Tight Liquidity)
+Aktywność on-chain|On-chain activity
+5 sesji|5 sessions
+Net flow 5 sesji|5-session net flow
+Aktywne adresy w sieci|Active addresses in network
+Najbliższe wygaśnięcie|Nearest expiry
+Rozkład OI (Calls / Puts) na strike'ach:|OI distribution (Calls / Puts) by strike:
+Zysk z prezentu bożonarodzeniowego (1–4 lata)|Christmas Gift Profitability (1-4 years)
+Rok zakupu|Purchase Year
+Cena 25 XII|Dec 25 Price
++1 rok|+1 year
++2 lata|+2 years
++3 lata|+3 years
++4 lata|+4 years
+Zwrot z kupna Bitcoina w Boże Narodzenie (25 grudnia) w horyzoncie 1 do 4 lat. Historia pokazuje, że pełny potencjał zysku najczęściej uwalnia się po 3–4 latach trzymania.|Return from buying Bitcoin on Christmas (Dec 25) over a 1 to 4 year horizon. History shows full profit potential typically unfolds after 3-4 years of holding.
+Zagraniczne zakupy papierów USA (TIC)|Foreign TIC Purchases of US Securities
+Zagraniczne TIC|Foreign TIC

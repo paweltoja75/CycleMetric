@@ -1,5 +1,5 @@
 import { getData, subscribe } from '../../core/store';
-import { globalLiquidity, globalParts, netLiquidity, tgaBn } from '../../math/liquidity';
+import { globalLiquidity, globalParts, netLiquidity, tgaBn, ticTrend } from '../../math/liquidity';
 import { changeOver, pctOver, valueAt, yoy, type Point } from '../../math/stats';
 import { cagr } from '../../math/cycleMetrics';
 import { QT_PERIODS, pathFrom, qtCompare } from '../../math/signals2112';
@@ -20,6 +20,7 @@ const OVERLAYS: Array<[string, string]> = [
   ['dxyy', 'Dolar r/r'],
   ['y10', 'Rentowność 10Y'],
   ['hy', 'Spread HY'],
+  ['tic', 'Zagraniczne TIC'],
   ['qt', 'Analogia QT'],
 ];
 let overlay = 'net';
@@ -68,6 +69,7 @@ function overlaySeries(): LineSeries | null {
     case 'dxyy': { const s = yoyDaily(pts('DTWEXBGS')); return s.length ? { name: 'Dolar r/r', color: '#f87171', axis: 'L', pts: s, fmt: (v) => sgn(v, 1, '%') } : null; }
     case 'y10': return pts('DGS10').length ? { name: '10Y', color: '#38bdf8', axis: 'L', pts: pts('DGS10'), fmt: (v) => fx(v, 2) + '%' } : null;
     case 'hy': return pts('BAMLH0A0HYM2').length ? { name: 'Spread HY', color: '#38bdf8', axis: 'L', pts: pts('BAMLH0A0HYM2'), fmt: (v) => fx(v, 2) + ' pp' } : null;
+    case 'tic': return pts('TINTM01USM189NN').length ? { name: 'Zagraniczne TIC', color: '#38bdf8', axis: 'L', pts: pts('TINTM01USM189NN'), fmt: (v) => fx(v / 1000, 1) + ' mld' } : null;
   }
   void D;
   return null;
@@ -153,6 +155,13 @@ function chinaRow(): string {
   return rowHtml('Chiny: rezerwy walutowe', bnUsd(l[1] / 1000), `r/r ${c == null ? '—' : sgn(c, 1, '%')} · ${dateUtc(l[0])}<br>Zastępczo za bilans banku centralnego Chin, którego nie ma za darmo; nie wchodzą do płynności globalnej.`, s);
 }
 
+function ticRow(): string {
+  const s = pts('TINTM01USM189NN'), l = last(s);
+  if (!l) return '';
+  const sum = ticTrend(s);
+  return rowHtml('Zagraniczne zakupy papierów USA (TIC)', bnUsd(l[1] / 1000), `ostatni miesiąc · 3 mies. suma ${sum == null ? '—' : sgn(sum / 1000, 1, ' mld')}<br>Dane US Treasury TIC: zagraniczny kapitał kupujący amerykańskie papiery. Źródło: FRED`, s);
+}
+
 /** Sugestia #143: udział obligacji w portfelu Fed (SOMA) w całym długu USA, czyli skala „monetyzacji” długu. */
 export function somaShare(treast: Point[], debt: Point[]): Point[] {
   const out: Point[] = [];
@@ -203,6 +212,7 @@ function summaryHtml(): string {
   ${rowHtml('− Reverse repo (ON RRP)', r ? bnUsd(r[1]) : '—', 'nadwyżka gotówki parkowana w Fed · ' + d(r))}
   ${globalRow(net)}
   ${chinaRow()}
+  ${ticRow()}
   ${stableRow()}
   ${somaRow()}
   <p class="sm">Płynność netto = bilans Fed − TGA − reverse repo. To przybliżenie płynności w systemie USA. Związek z BTC jest luźny i z opóźnieniem, nie działa liniowo.</p></div>

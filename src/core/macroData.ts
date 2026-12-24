@@ -126,6 +126,7 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'TRESEGCNM052N', name: 'Rezerwy walutowe Chin', unit: 'mln USD', freq: 'M', since: '2015-01-01' },
   { id: 'CSUSHPINSA', name: 'Ceny domów Case-Shiller', unit: 'indeks', freq: 'M', since: '1987-01-01' },
   { id: 'CPIAUCNS', name: 'CPI od 1913 (bez korekty sezonowej)', unit: 'indeks', freq: 'M', since: '1913-01-01' },
+  { id: 'TINTM01USM189NN', name: 'Zagraniczne zakupy papierów USA (TIC)', unit: 'mln USD', freq: 'M', since: '2015-01-01' },
 ];
 
 export interface SeriesData {

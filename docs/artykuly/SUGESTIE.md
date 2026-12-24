@@ -29,6 +29,7 @@ Generowane automatycznie (automat artykułów, Groq).
 - Dodaj nową serię danych na istniejącym wykresie cyklu, pokazującą fazę cyklu ETH. · gdzie: Analiza → Cykle → Gdzie jesteśmy · łączy z: Zegar cyklu · forma: nowa seria na istniejącym wykresie ([2020-02-20 · Benjamin Cowen: raporty](wpisy/2020-02-20_benjamin-cowen-raporty_b1ed9b.md))
 
 ## Dane dla automatu
+- Podawaj automatowi: Bitcoin 30‑dniowy net flow (po co: lepiej ocenić siłę wypływów i ich wpływ na cenę) · źródło: Glassnode – on‑chain flow data ([2026-12-23 · Glassnode Research](wpisy/2026-12-23_glassnode-research_6082e8.md))
 - Podawaj automatowi: social interest history (po co: lepiej ocenić wpływ zainteresowania na zachowanie rynku po kapitulacji) · źródło: Into the Cryptoverse – Social Metrics Historical Risk chart ([2026-12-23 · Benjamin Cowen: artykuły](wpisy/2026-12-23_benjamin-cowen-artyku-y_0b4989.md))
 - Podawaj automatowi: realized price STH (koszt krótkoterminowych holderów) (po co: porównanie aktualnej ceny z kosztami nabycia, aby ocenić potencjalny zwrot) · źródło: brak (dane płatne w niektórych serwisach) ([2026-12-21 · Checkonchain](wpisy/2026-12-21_checkonchain_4c8f51.md))
 - Podawaj automatowi: szczegółowy harmonogram wdrożenia soft‑forków post‑kwantowych i post‑AI (po co: oszacowanie wpływu technicznych zmian na cenę i ryzyko on‑chain) · źródło: GitHub (bitcoin/bitcoin) – darmowe ([2026-12-21 · Checkonchain](wpisy/2026-12-21_checkonchain_4c8f51.md))
@@ -99,6 +100,7 @@ Generowane automatycznie (automat artykułów, Groq).
 - dodaj przełącznik "Reżim ryzyka" z opcjami: wysoki, średni, niski, oparty na połączeniu realized price, volatility compression i risk metric · gdzie: Analiza → Ryzyko → Ryzyko → Ryzyko w czasie · łączy z: Wskaźnik ryzyka, DCA ważone ryzykiem · forma: przełącznik w istniejącej karcie ([2020-01-05 · Benjamin Cowen: raporty](wpisy/2020-01-05_benjamin-cowen-raporty_1eadb3.md))
 
 ## Ryzyko → On-chain i ETF → Szczegóły on-chain
+- dodaj serię CME Basis Yield oraz Bitcoin 30‑dniowy net flow i Ether 30‑dniowy net flow · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Przepływy ETF · forma: rozbudowa istniejącej karty ([2026-12-23 · Glassnode Research](wpisy/2026-12-23_glassnode-research_6082e8.md))
 - dodaj serie Coin Days Destroyed oraz Realized Loss · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · forma: rozbudowa istniejącej karty ([2026-12-22 · Glassnode Research](wpisy/2026-12-22_glassnode-research_0281a4.md))
 - Dodanie podkarty "Regulacje i ryzyka prawne" z wykresem zamrożonych aktywów oraz wskaźnikiem liczby spraw DOJ · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z-Score i Przepływy ETF (już istniejące) · forma: rozbudowa istniejącej karty ([2026-12-20 · Przegląd newsów](wpisy/2026-12-20_przegl-d-news-w_news-2.md))
 - Wprowadź wykres netto napływów do ETF‑ów BTC z możliwością filtrowania tygodniowego · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Przepływy ETF · forma: nowa seria na istniejącym wykresie ([2026-12-16 · Ecoinometrics](wpisy/2026-12-16_ecoinometrics_4ac774.md))
