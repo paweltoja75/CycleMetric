@@ -477,7 +477,7 @@ export function mountLab(root: HTMLElement | null, fullscreen = false, onClose?:
 </div>
 <div class="sm cl-note" style="padding:4px ${fullscreen ? '8px' : '12px'} 0"></div>
 <div class="cl-rep" style="display:none;padding:6px ${fullscreen ? '8px' : '12px'} 0"></div>
-<div style="position:relative;${fullscreen ? 'flex:1;min-height:0;display:flex;flex-direction:column' : ''}"><div class="cl-host" style="${fullscreen ? 'flex:1;min-height:0' : 'height:460px'};margin-top:6px"></div><button class="cl-markeye" aria-label="Pokaż lub ukryj znaczniki" title="Znaczniki: szczyty, dna, halvingi" style="position:absolute;top:30px;right:68px;width:36px;height:36px;border-radius:18px;border:1px solid var(--b);background:rgba(17,27,43,.85);color:var(--t);display:flex;align-items:center;justify-content:center;padding:0;z-index:2"></button><button class="cl-zoomout chip" style="display:none;position:absolute;top:30px;left:10px;min-height:34px;z-index:2;background:rgba(17,27,43,.9)">－ Oddal</button></div>
+<div style="position:relative;${fullscreen ? 'flex:1;min-height:0;display:flex;flex-direction:column' : ''}"><div class="cl-host" style="${fullscreen ? 'flex:1;min-height:0' : 'height:460px'};margin-top:6px"></div><button class="cl-markeye" aria-label="Pokaż lub ukryj znaczniki" title="Znaczniki: szczyty, dna, halvingi" style="position:absolute;top:30px;right:68px;width:36px;height:36px;border-radius:18px;border:1px solid var(--b);background:rgba(17,27,43,.85);color:var(--t);display:flex;align-items:center;justify-content:center;padding:0;z-index:2"></button><button class="cl-zoomout chip" style="display:none;position:absolute;top:30px;left:10px;min-height:34px;z-index:2;background:rgba(17,27,43,.9)">－ Oddal</button>${fullscreen ? '<button class="cl-panes chip" style="display:none;position:absolute;left:calc((100% - 62px)/2);transform:translateX(-50%);bottom:58px;min-height:34px;z-index:2;white-space:nowrap;background:rgba(17,27,43,.9)"></button>' : ''}</div>
 <div class="cl-sel" style="display:none;gap:6px;padding:8px;flex-wrap:wrap;justify-content:center"></div>
 <div class="cl-panel" style="display:none;padding:8px 12px;max-height:${fullscreen ? '45vh' : 'none'};overflow:auto"></div>
 <div class="tb8 cl-tools" style="grid-template-columns:repeat(7,1fr)">${btn('data-act="cursor"', 'cursor', 'Kursor ▾')}${GROUPS.map((g) => btn(`data-grp="${g.id}"`, g.id, `${GROUP_LABEL[g.id]} ▾`)).join('')}${btn('data-tool="airange"', 'ai', 'Zakres AI')}${btn('data-tool="measure"', 'ruler', 'Linijka')}${btn('data-tool="zoom"', 'zoom', 'Powiększ')}${btn('data-act="mag"', 'magnet', 'Magnes ▾')}${btn('data-act="keep"', 'keep', 'Kontynuuj')}${btn('data-act="lock"', 'lock', 'Blokada ▾')}${btn('data-act="eye"', 'eye', 'Oko ▾')}${btn('data-act="trash"', 'trash', 'Usuń ▾')}${btn('data-act="ind"', 'ind', 'Wskaźniki')}${btn('data-act="layers"', 'layers', 'Warstwy')}${btn('data-act="marks"', 'marks', 'Znaczniki')}${btn('data-act="undo"', 'undo', 'Cofnij')}</div>
@@ -667,10 +667,30 @@ ${bp ? `<label class="sm" style="display:flex;align-items:center;justify-content
     });
   };
 
+  // Pełny ekran: wykres ma stałą wielkość, a panele wskaźników są pod nim po przewinięciu (Saz, 24.12.2026)
+  const panesBtn = root.querySelector<HTMLButtonElement>('.cl-panes');
+  let atPanes = false;
+  const onPaneScroll = (top: number, max: number, n: number): void => {
+    if (!panesBtn) return;
+    atPanes = max > 0 && top > Math.min(40, max / 2);
+    panesBtn.style.display = n ? '' : 'none';
+    panesBtn.style.top = atPanes ? '10px' : '';
+    panesBtn.style.bottom = atPanes ? 'auto' : '58px';
+    const text = atPanes ? '↑ Wykres' : `↓ Wskaźniki: ${n}`;
+    if (panesBtn.textContent !== text) panesBtn.textContent = text;
+    // przyciski wykresu przewijają się razem z nim
+    root.querySelectorAll<HTMLElement>('.cl-markeye,.cl-zoomout').forEach((b) => {
+      b.style.transform = `translateY(${-top}px)`;
+      b.style.visibility = top > 30 ? 'hidden' : '';
+    });
+  };
+
   const e = mount(slot, () =>
     new ChartEngine(host, {
       mode: 'candles',
       tools: true,
+      scrollPanes: fullscreen,
+      onPaneScroll,
       timeframe: tf,
       pair,
       magnet: load<boolean>(MAGNET_KEY, true),
@@ -1236,6 +1256,7 @@ ${key ? '' : `<div class="sm" style="margin:6px 0">Odpowiada Gemini na Twoim dar
   e.setValueTip(load<boolean>(VALTIP_KEY, true));
   if (load<boolean>(HIDEPOS_KEY, false)) e.setHiddenTypes(POS_TYPES);
 
+  if (panesBtn) panesBtn.onclick = () => e.scrollToPanes(!atPanes);
   (root.querySelector('.cl-markeye') as HTMLButtonElement).onclick = () => (root.querySelector('[data-act=marks]') as HTMLButtonElement).click();
   (root.querySelector('[data-act=marks]') as HTMLButtonElement).onclick = () => {
     const on = !load<boolean>(MARKS_KEY, true);

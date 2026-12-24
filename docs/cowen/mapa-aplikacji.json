@@ -489,6 +489,15 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.52.18",
+      "data": "24.12.2026",
+      "tytul": "Chart Lab: stała wielkość wykresu na pełnym ekranie",
+      "punkty": [
+        "Na pełnym ekranie dodanie wskaźników (Mayer, Ryzyko 0–1 itd.) nie zwęża już wykresu. Panele są pod nim: przewiń palcem w dół albo dotknij „↓ Wskaźniki”.",
+        "Po ręcznym ustawieniu skali ceny pionowy ruch palca nadal przesuwa cenę; do wskaźników przewiniesz wtedy przyciskiem albo ruchem po osi czasu."
+      ]
+    },
+    {
       "wersja": "1.52.17",
       "data": "24.12.2026",
       "tytul": "Rozkład otwartych pozycji (Open Interest) na strike'ach opcji; Tabela zyskowności prezentu bożonarodzeniowego z BTC (1-4 lata); Monitorowani",
@@ -559,16 +568,6 @@
       "tytul": "Cykle: dodaj marker Faza ryzyka kryptograficznego w Gdzie jesteśmy",
       "punkty": [
         "Dodano marker 'Faza ryzyka kryptograficznego' w zakładce Analiza → Cykle → Gdzie jesteśmy, wskazujący postęp aktualizacji protokołu i ochrony kwantowej."
-      ]
-    },
-    {
-      "wersja": "1.45.17",
-      "data": "24.12.2026",
-      "tytul": "Najlepsze sugestie akceptują się same",
-      "punkty": [
-        "Nowe sugestie z filmów i artykułów oceniają dwa różne darmowe AI. Gdy oba uznają którąś za bardzo przydatną, automat sam ją wdraża, do 3 na dobę.",
-        "Wiadomości → Sugestie: takie sugestie mają znaczek „Wybrana przez automat” i link do zgłoszenia. Żeby którejś nie wdrażać, zamknij zgłoszenie.",
-        "Pozostałe sugestie czekają na Twoją decyzję jak dotąd."
       ]
     }
   ]
