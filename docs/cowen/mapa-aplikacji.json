@@ -489,6 +489,16 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.54.20",
+      "data": "24.12.2026",
+      "tytul": "Poprawki po automacie: płynność i rynek domów",
+      "punkty": [
+        "Płynność: wróciła nazwa „Świat (Fed+EBC+BoJ)”. Poziomy 25 i 30 bln USD zniknęły, bo dotyczyły sumy pięciu banków, a wykres liczy trzy.",
+        "Płynność: zamiast pustych danych TIC są obligacje USA, które zagraniczne banki centralne trzymają w depozycie Fed.",
+        "Zegar koniunktury: działa sprzedaż domów na wtórnym rynku. Wcześniej wiersz się nie pokazywał."
+      ]
+    },
+    {
       "wersja": "1.54.19",
       "data": "24.12.2026",
       "tytul": "Dodanie wskaźnika sprzedaży domów jednorodzinnych (HSN1F) z FRED; Dodanie miesięcznych danych sprzedaży domów w USA (Existing Home Sales",
@@ -501,9 +511,9 @@
     {
       "wersja": "1.53.19",
       "data": "24.12.2026",
-      "tytul": "Globalna płynność netto (Top 5) z poziomami 25 i 30 bln USD",
+      "tytul": "Globalna płynność netto z poziomami 25 i 30 bln USD",
       "punkty": [
-        "W karcie Płynność netto Fed dodano przełącznik Global Net Liquidity (Top 5) z czytelnymi poziomami referencyjnymi na 25 i 30 bilionów USD."
+        "W karcie Płynność netto Fed dodano przełącznik Global Net Liquidity z czytelnymi poziomami referencyjnymi na 25 i 30 bilionów USD."
       ]
     },
     {
@@ -551,14 +561,6 @@
       "punkty": [
         "Dodano podgląd kluczowych poziomów strike z największym otwartym pozycjonowaniem (OI) w karcie Wygasania opcji.",
         "W karcie 'Przypływ i łódka' w Kompasie dodano wskaźnik reżimu płynności (Luźna vs Ciasna płynność) bazujący na rocznej zmianie płynności netto/globalnej."
-      ]
-    },
-    {
-      "wersja": "1.49.17",
-      "data": "24.12.2026",
-      "tytul": "Dodanie formuły i składowych Terminal Price opartego o CDD",
-      "punkty": [
-        "Dodano obliczenia i testy dla Terminal Price (Transferred Price / 21 z uwzględnieniem Coin Days Destroyed) oraz rozszerzono opis w module on-chain."
       ]
     }
   ]

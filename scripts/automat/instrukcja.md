@@ -31,6 +31,7 @@ lekcji (`lekcje.py`). Gdy lekcja z tej listy okaże się stałą zasadą, człow
 
 - Dzienne zamknięcia BTC to `getData().closes` (pary czas i cena). `daily` i `weekly` to świece i mają sześć pól.
 - Nowa seria FRED: dopisz ją do `MACRO_SERIES` z prawdziwą jednostką i częstotliwością ze strony FRED.
+  Skrypt sprawdza, czy taka seria istnieje. Nie zgaduj symbolu.
 - Każda dana może chwilowo nie istnieć. Karta mówi wtedy, że jej brak, i dalej działa.
 
 ## Uczciwe dane i nazwy

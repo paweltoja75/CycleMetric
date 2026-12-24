@@ -187,6 +187,22 @@ class Kod(unittest.TestCase):
         self.assertNotIn("## Zmiana widoku", wdrazaj.uczciwosc())
         self.assertEqual(wdrazaj.z_bledu("src/a/b.ts(3,1): error TS1 | tests/x.test.ts: zły"), ["src/a/b.ts", "tests/x.test.ts"])
 
+    def test_seria_fred(self):
+        def http(u, headers=None, timeout=0):
+            s = re.search(r"id=(\w+)", u)[1]
+            if s == "ZMYSLONA":
+                raise urllib.error.HTTPError(u, 404, "", {}, None)
+            if s == "AWARIA":
+                raise OSError("timeout")
+            return ("observation_date,X\n" + "2026-01-01,5\n" * (13 if s == "KROTKA" else 100)).encode()
+        z = lambda s: f"+  {{ id: '{s}', name: 'x', unit: 'mln', freq: 'M', since: '2015-01-01' }},"
+        with unittest.mock.patch.object(wdrazaj.analyze, "http", http):
+            zn = {}
+            self.assertIn("Nie ma serii FRED ZMYSLONA", wdrazaj.fred(z("ZMYSLONA"), zn))
+            self.assertIn("Nie ma serii FRED ZMYSLONA", wdrazaj.fred(z("ZMYSLONA"), zn))
+            self.assertIn("tylko 13 odczytów", wdrazaj.fred(z("KROTKA"), zn))
+            self.assertEqual([wdrazaj.fred(z(s), zn) for s in ("KROTKA", "DOBRA", "AWARIA")], ["", "", ""])
+
     def test_lekcje(self):
         class Ai:
             deadline, clock = 9999, staticmethod(lambda: 0)
