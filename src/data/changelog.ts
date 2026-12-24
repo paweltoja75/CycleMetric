@@ -20,6 +20,16 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.50.17',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Rozszerzenie danych Deribit o Open Interest per strike w opcjach; Dodanie wskaźnika reżimu płynności (Excess Liquidity Regime) do karty',
+    items: [
+      'Dodano podgląd kluczowych poziomów strike z największym otwartym pozycjonowaniem (OI) w karcie Wygasania opcji.',
+      'W karcie \'Przypływ i łódka\' w Kompasie dodano wskaźnik reżimu płynności (Luźna vs Ciasna płynność) bazujący na rocznej zmianie płynności netto/globalnej.',
+    ],
+  },
+  {
     version: '1.49.17',
     changes: ['new'],
     date: '24.12.2026',

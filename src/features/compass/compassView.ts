@@ -9,7 +9,7 @@ import {
   belowRealized, bottomWatch, drawdownPath, liquidityRisk, midtermMonths, tideBoat, topWatch, weeklyStreak,
   type CheckItem, type LiquidityInput, type RiskPart, type WatchInput,
 } from '../../math/compass';
-import { globalLiquidity, netLiquidity } from '../../math/liquidity';
+import { globalLiquidity, netLiquidity, excessLiquidityRegime } from '../../math/liquidity';
 import type { Point } from '../../math/stats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { activeRisk } from '../../core/riskSelect';
@@ -265,9 +265,12 @@ function compassHtml(): string {
   const sum = summaryNow();
   const liq = liquidityRisk(liqInput());
   const tb = tideBoat(liq.total, sum.total);
+  const exLiq = excessLiquidityRegime(liqInput().global?.length && liqInput().global!.length > 50 ? liqInput().global! : liqInput().net);
+  const exLiqHtml = exLiq ? `<div class="row sm" style="margin-top:4px"><span>Reżim płynności: <b>${exLiq.loose ? 'Luźna (Excess Liquidity)' : 'Ciasna (Tight Liquidity)'}</b> (r/r: ${exLiq.yoy >= 0 ? '+' : ''}${fx(exLiq.yoy, 0)} mld)</span></div>` : '';
   const verdict = tb
     ? `<div class="card"><div class="row"><h2>Przypływ i łódka</h2><span class="chip ${tb.cls}">teraz</span></div><div class="big ${tb.cls}" style="margin-top:6px;font-size:20px">${esc(tb.title)}</div><p class="sm">${esc(tb.text)}</p>
       <div class="row sm" style="margin-top:6px"><span>Przypływ (płynność): <b>${fx(liq.total, 2)}</b></span><span>Łódka (ryzyko łączne): <b>${fx(sum.total, 2)}</b></span></div>
+      ${exLiqHtml}
       ${dxyFlag()}
       <details class="rw" data-cp-trail-d ${trailOpen ? 'open' : ''}><summary><span class="sm">Ślad w czasie: skąd przyszliśmy i dokąd idziemy</span></summary><div data-cp-trail>${trailHtml()}</div></details>
       <p class="sm">„Czytaj przypływ, nie łódkę”: ten sam wykres BTC znaczy co innego przy luźnych i przy ciasnych warunkach. To kompas, nie prognoza ceny.</p></div>`

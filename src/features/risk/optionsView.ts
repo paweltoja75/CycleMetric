@@ -53,10 +53,13 @@ export function mountDvol(el: HTMLElement): void {
 
 const row = (e: Expiry, price: number | null): string => {
   const mpDist = e.maxPain && price ? (e.maxPain / price - 1) * 100 : null;
+  const topStrikes = [...(e.strikes ?? [])].sort((a, b) => (b.callOi + b.putOi) - (a.callOi + a.putOi)).slice(0, 3);
+  const strikesStr = topStrikes.map(s => `${s.strike.toLocaleString('pl-PL')} (${fx(s.callOi + s.putOi, 0)} BTC)`).join(', ');
   return `<div style="border-top:1px solid var(--d);padding:8px 0">
   <div class="row"><b>${new Date(e.exp).toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric', month: 'short', year: e.exp - Date.now() > 300 * DAY ? 'numeric' : undefined })}${e.quarterly ? ' <span class="chip wa">kwartalne</span>' : ''}</b><span class="sm">${countdown(e.exp)}</span></div>
   <div class="row sm"><span>Otwarte: ${fx(e.callOi + e.putOi, 0)} BTC · ${bigUsd(e.notional)}</span><span>put/call ${e.pcr == null ? '—' : fx(e.pcr, 2)}</span></div>
-  <div class="row sm"><span>Max pain: <b style="color:var(--t)">${e.maxPain ? Math.round(e.maxPain).toLocaleString('pl-PL') + ' USD' : '—'}</b></span><span>${mpDist == null ? '' : `${sgn(mpDist, 1, '%')} od ceny`}</span></div></div>`;
+  <div class="row sm"><span>Max pain: <b style="color:var(--t)">${e.maxPain ? Math.round(e.maxPain).toLocaleString('pl-PL') + ' USD' : '—'}</b></span><span>${mpDist == null ? '' : `${sgn(mpDist, 1, '%')} od ceny`}</span></div>
+  ${topStrikes.length ? `<div class="row sm" style="margin-top:2px"><span class="l">Kluczowe strike:</span><span style="text-align:right">${strikesStr}</span></div>` : ''}</div>`;
 };
 
 export function mountExpiries(el: HTMLElement): void {

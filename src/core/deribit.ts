@@ -91,6 +91,12 @@ export function parseInstrument(name: string): { exp: number; strike: number; ty
   return { exp: Date.UTC(2000 + +m[3], MON[m[2]], +m[1], 8), strike: Number(m[4].replace('d', '.')), type: m[5] as 'C' | 'P' };
 }
 
+export interface StrikeOi {
+  strike: number;
+  callOi: number;
+  putOi: number;
+}
+
 export interface Expiry {
   exp: number;
   /** Otwarte pozycje w BTC (1 kontrakt = 1 BTC). */
@@ -102,6 +108,7 @@ export interface Expiry {
   maxPain: number | null;
   /** Kwartalne (ostatni piątek marca, czerwca, września, grudnia) są zwykle największe. */
   quarterly: boolean;
+  strikes: StrikeOi[];
 }
 
 export interface OptionsCache { at: number; index: number | null; expiries: Expiry[] }
@@ -147,7 +154,15 @@ export function aggregateOptions(j: unknown, now = Date.now()): { index: number 
       const callOi = l.filter((x) => x.type === 'C').reduce((s, x) => s + x.oi, 0);
       const putOi = l.filter((x) => x.type === 'P').reduce((s, x) => s + x.oi, 0);
       const px = l.find((x) => x.px > 0)?.px ?? index ?? 0;
-      return { exp, callOi, putOi, notional: (callOi + putOi) * px, pcr: callOi > 0 ? putOi / callOi : null, maxPain: maxPain(l), quarterly: isQuarterly(exp) };
+      const strikeMap = new Map<number, { callOi: number; putOi: number }>();
+      for (const x of l) {
+        let sm = strikeMap.get(x.strike);
+        if (!sm) { sm = { callOi: 0, putOi: 0 }; strikeMap.set(x.strike, sm); }
+        if (x.type === 'C') sm.callOi += x.oi;
+        else sm.putOi += x.oi;
+      }
+      const strikes = [...strikeMap.entries()].map(([strike, v]) => ({ strike, ...v })).sort((a, b) => a.strike - b.strike);
+      return { exp, callOi, putOi, notional: (callOi + putOi) * px, pcr: callOi > 0 ? putOi / callOi : null, maxPain: maxPain(l), quarterly: isQuarterly(exp), strikes };
     })
     .filter((e) => e.callOi + e.putOi > 0);
   return { index, expiries };
