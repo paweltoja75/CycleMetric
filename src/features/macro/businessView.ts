@@ -1,6 +1,6 @@
 import { getData } from '../../core/store';
 import { loadPair } from '../../core/pairData';
-import { assetTurn, claimsSignal, clockTrail, curveState, PHASES, sahmSeries, type ClockPoint, type Phase } from '../../math/businessCycle';
+import { assetTurn, claimsSignal, clockTrail, curveState, PHASES, sahmSeries, newHomeSalesSignal, type ClockPoint, type Phase } from '../../math/businessCycle';
 import { ratioSeries, valueAt, yoy, type Point } from '../../math/stats';
 import { leaderState } from '../../math/cycleMetrics';
 import { dist200w } from '../../math/signals2212';
@@ -55,6 +55,19 @@ export function housingSignal(h: Point[]): { now: number; yoy: number; fromPeak:
   return { now: last[1], yoy: (last[1] / prev[1] - 1) * 100, fromPeak: (last[1] / peak[1] - 1) * 100, peakYear: new Date(peak[0]).getUTCFullYear() };
 }
 
+/** Sprzedaż domów na wtórnym rynku (EXHOSLUS, tys. rocznie): teraz, zmiana r/r i odległość od szczytu. */
+export function existingHomeSalesSignal(h: Point[]): { now: number; yoy: number; fromPeak: number; peakYear: number } | null {
+  if (h.length < 80) return null;
+  const last = h[h.length - 1];
+  const prev = h[h.length - 13];
+  if (!last || !prev) return null;
+  const win = h.filter(([t]) => t >= last[0] - 8 * 365 * 86_400_000);
+  if (!win.length) return null;
+  const peak = win.reduce((m, p) => (p[1] > m[1] ? p : m), win[0]);
+  if (!peak) return null;
+  return { now: last[1], yoy: (last[1] / prev[1] - 1) * 100, fromPeak: (last[1] / peak[1] - 1) * 100, peakYear: new Date(peak[0]).getUTCFullYear() };
+}
+
 /** Ceny domów Case-Shiller po inflacji (CPI) i odległość od szczytu realnego (sugestia #83, Pizzino: realny szczyt 2022). */
 export function realHomePrices(cs: Point[], cpi: Point[]): { series: Point[]; fromPeak: number; peakYear: number; nominalFromPeak: number } | null {
   if (cs.length < 24 || !cpi.length) return null;
@@ -77,9 +90,13 @@ export function ppiPressure(ppi: Point[], pce: Point[]): { ppi: number; pce: num
 
 function housingRows(M: Record<string, { pts: Point[] } | undefined>): string {
   const h = housingSignal(M.HOUST?.pts ?? []);
+  const hsn = newHomeSalesSignal(M.HSN1F?.pts ?? []);
+  const ehs = existingHomeSalesSignal(M.EXHOSLUS?.pts ?? []);
   const rh = realHomePrices(M.CSUSHPINSA?.pts ?? [], M.CPIAUCSL?.pts ?? []);
   const ph = realEstatePhase(yearNow());
   let out = h ? row('Rozpoczęte budowy (cykl nieruchomości)', `${Math.round(h.now)} tys.`, `r/r ${sgn(h.yoy, 0, '%')}, ${sgn(h.fromPeak, 0, '%')} od szczytu z ${h.peakYear}. Spadek o ponad 20% od szczytu poprzedzał recesje 2001, 2008 i 2020. ${h.fromPeak <= -20 ? '<b>Teraz ponad 20% pod szczytem.</b>' : ''}`, { page: 'analiza', feat: 'waves' }) : '';
+  if (hsn) out += row('Sprzedaż domów jednorodzinnych (HSN1F)', `${Math.round(hsn.now)} tys.`, `r/r ${sgn(hsn.yoy, 0, '%')}, ${sgn(hsn.fromPeak, 0, '%')} od szczytu z ${hsn.peakYear}. Ostra słabnięcie sprzedaży domów jednorodzinnych historycznie wyprzedzało recesje i załamanie akcji kredytowej.`);
+  if (ehs) out += row('Sprzedaż domów na wtórnym rynku', `${Math.round(ehs.now)} tys.`, `r/r ${sgn(ehs.yoy, 0, '%')}, ${sgn(ehs.fromPeak, 0, '%')} od szczytu z ${ehs.peakYear}. Kluczowy wskaźnik kondycji rynku nieruchomości i nastrojów konsumenckich.`);
   if (rh) out += row('Ceny domów po inflacji (Case-Shiller)', sgn(rh.fromPeak, 0, '%'), `od realnego szczytu z ${rh.peakYear}; nominalnie ${sgn(rh.nominalFromPeak, 0, '%')} od szczytu. Gdy ceny rosną tylko nominalnie, a realnie spadają, rynek jest słabszy, niż wygląda (Pizzino: realny szczyt w 2022).`);
   out += row('Cykl 18-letni: faza ' + ph.n + ' z 7', esc(ph.name), `${esc(ph.text)} Rok ${fx(ph.year, 1)} cyklu od dołka 2011. Następna faza: ${esc(ph.nextName)} za ok. ${fx(Math.max(0, ph.nextIn), 1)} roku. Model Harrisona i Pizzino, przybliżenie, nie data.`, { page: 'analiza', feat: 'waves' });
   return out;

@@ -2833,3 +2833,6 @@ Global Net Liquidity (Top 5)|Global Net Liquidity (Top 5)
 Poziom 25 bln USD|25 Trillion USD Level
 Poziom 30 bln USD|30 Trillion USD Level
 Global Net Liquidity|Global Net Liquidity
+Sprzedaż domów jednorodzinnych (HSN1F)|Single-Family Home Sales (HSN1F)
+Ostra słabnięcie sprzedaży domów jednorodzinnych historycznie wyprzedzało recesje i załamanie akcji kredytowej.|Sharp weakening of single-family home sales historically preceded recessions and credit crunch.
+Sprzedaż domów na wtórnym rynku|Existing Home Sales

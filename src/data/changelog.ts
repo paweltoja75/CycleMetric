@@ -20,6 +20,17 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.54.19',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Dodanie wskaźnika sprzedaży domów jednorodzinnych (HSN1F) z FRED; Dodanie miesięcznych danych sprzedaży domów w USA (Existing Home Sales',
+    items: [
+      'W zakładce Analiza → Makro → Zegar koniunktury USA dodano nowy wskaźnik sprzedaży domów jednorodzinnych (HSN1F) na tle historycznych cykli.',
+      'Dodano nową serię FRED (Existing Home Sales, EXHOSLUS) śledzącą sprzedaż domów na wtórnym rynku.',
+      'Uwzględniono odczyty i wskaźnik dynamiki sprzedaży domów wtórnych w module Zegara koniunktury USA (Analiza → Makro).',
+    ],
+  },
+  {
     version: '1.53.19',
     changes: ['new'],
     date: '24.12.2026',
