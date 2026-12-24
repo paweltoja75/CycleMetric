@@ -25,25 +25,26 @@
   "a-1f735320d201",
   "a-0281a4d75edd",
   "a-0b498998ce88",
-  "a-849498f3ce09"
+  "a-849498f3ce09",
+  "a-6082e8caab7b"
  ],
  "bledy": {
-  "a-6082e8caab7b": "2026-12-24: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n",
-  "a-91c7bc21fe9b": "2026-12-24: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n"
+  "a-91c7bc21fe9b": "2026-12-24: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens reached before generating a valid docum"
  },
  "dzis": [
   1798053100.3500726,
   1798109026.5350602,
-  1798109124.3118415
+  1798109124.3118415,
+  1798138771.4513657
  ],
  "proby": {
   "a-994927734899": 1797644799.9623845,
   "a-fabba1bb0ea7": 1797744294.254361,
   "a-6082e8caab7b": 1798109084.7435627,
-  "a-91c7bc21fe9b": 1798109182.7674422
+  "a-91c7bc21fe9b": 1798138831.2415702
  },
  "rss_bledy": {
-  "Lyn Alden": "2026-12-24: not well-formed (invalid token): line 1, column 119",
+  "Ecoinometrics": "2026-12-24: HTTP Error 403: Forbidden",
   "CoinDesk": "2026-12-24: HTTP Error 429: Too Many Requests"
  },
  "przeglad_at": 1798109026.535059,
