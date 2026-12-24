@@ -489,7 +489,7 @@
   ],
   "ostatnio_dodane": [
     {
-      "wersja": "1.46.17",
+      "wersja": "1.47.17",
       "data": "24.12.2026",
       "tytul": "Komplet zaakceptowanych sugestii",
       "punkty": [
@@ -501,6 +501,14 @@
         "Surowce: cena złota na tle modelu z dolara i realnych stóp.",
         "ETF: ile BTC mają rządy.",
         "Obserwacja dna i Gdzie jesteśmy: tydzień kapitulacji z dużym wolumenem i długim dolnym knotem."
+      ]
+    },
+    {
+      "wersja": "1.46.17",
+      "data": "24.12.2026",
+      "tytul": "Cykle: dodaj marker Faza ryzyka kryptograficznego w Gdzie jesteśmy",
+      "punkty": [
+        "Dodano marker 'Faza ryzyka kryptograficznego' w zakładce Analiza → Cykle → Gdzie jesteśmy, wskazujący postęp aktualizacji protokołu i ochrony kwantowej."
       ]
     },
     {
@@ -572,14 +580,6 @@
         "Bon USA czy stablecoin: porównanie stawek w Stopach i spreadach oraz kalkulator, który mówi, jakie ryzyko pokrywa premia.",
         "Presja długu AI na rentowności 10Y z wydatkami Big Tech, a w Surowcach napięcie surowcowo-handlowe.",
         "Naprawa: pobrane dane zajmowały całą pamięć aplikacji i nowe mogły się nie zapisywać. Teraz są zapisywane dużo zwięźlej."
-      ]
-    },
-    {
-      "wersja": "1.39.14",
-      "data": "22.12.2026",
-      "tytul": "Chart Lab: formacja słupków nie przejmuje już przesuwania wykresu",
-      "punkty": [
-        "Formację słupków (i ghost feed) łapiesz tylko dotykając samych słupków albo linii albo kółek na końcach. Dotknięcie pustego miejsca w jej obrębie przesuwa i powiększa wykres jak zwykle."
       ]
     }
   ]

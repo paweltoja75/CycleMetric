@@ -84,7 +84,7 @@ export function clocks(now = Date.now()): Clock[] {
     out.push({ title: 'Tydzień kapitulacji', tag: 'dane BTC', value: countdown(lw.t + 7 * DAY, now), sub: `Tydzień od ${dateUtc(lw.t)}: wolumen ${fx(lw.ratio, 1)}× średniej i długi dolny knot${r.med == null ? '' : `<br>Mediana BTC po 12 tygodniach: ${sgn(r.med, 0, '%')} (${r.n})`}`, nav: { page: 'analiza', feat: 'watch', find: 'Kapitulacje i dryf' } });
   }
   const q = quantumNow();
-  if (q) out.push({ title: 'Ryzyko kwantowe', tag: 'dane sieci', value: `${q.phase} · ${fx(q.index, 0)}/100`, sub: `${q.text}<br>Ile monet ma widoczny klucz i jak daleko jest ochrona.`, nav: { page: 'analiza', feat: 'hashribbons', find: 'Protokół i ryzyko kwantowe' } });
+  out.push({ title: 'Faza ryzyka kryptograficznego', tag: 'dane sieci', value: q ? `${q.phase} · ${fx(q.index, 0)}/100` : '—', sub: `${q ? q.text : 'Pobieram status ochrony.'}<br>Ile monet ma widoczny klucz i jak daleko jest ochrona.`, nav: { page: 'analiza', feat: 'hashribbons' } });
   return out;
 }
 

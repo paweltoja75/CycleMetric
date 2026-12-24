@@ -20,7 +20,7 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
-    version: '1.46.17',
+    version: '1.47.17',
     changes: ['new'],
     date: '24.12.2026',
     title: 'Komplet zaakceptowanych sugestii',
@@ -33,6 +33,15 @@ export const CHANGELOG: Release[] = [
       'Surowce: cena złota na tle modelu z dolara i realnych stóp.',
       'ETF: ile BTC mają rządy.',
       'Obserwacja dna i Gdzie jesteśmy: tydzień kapitulacji z dużym wolumenem i długim dolnym knotem.',
+    ],
+  },
+  {
+    version: '1.46.17',
+    changes: ['new'],
+    date: '24.12.2026',
+    title: 'Cykle: dodaj marker Faza ryzyka kryptograficznego w Gdzie jesteśmy',
+    items: [
+      'Dodano marker \'Faza ryzyka kryptograficznego\' w zakładce Analiza → Cykle → Gdzie jesteśmy, wskazujący postęp aktualizacji protokołu i ochrony kwantowej.',
     ],
   },
   {

@@ -2696,7 +2696,7 @@ Próg opłacalności koparek (prąd)|Miner break-even (power)
 Indeks ryzyka kwantowego|Quantum risk index
 Monety nieruszane ponad #lat|Coins unmoved for over #years
 BTC w rękach rządów|BTC held by governments
-Ryzyko kwantowe|Quantum risk
+Pobieram status ochrony.|Loading protection status.
 Tydzień kapitulacji|Capitulation week
 Tydzień kapitulacji: wolumen i knot|Capitulation week: volume and wick
 dane sieci|network data
@@ -2789,3 +2789,4 @@ Krzywa rentowności: sygnał, gdy krzywa się spłaszcza, a złoto i BTC spadaj�
 Surowce: cena złota na tle modelu z dolara i realnych stóp.|Commodities: gold price against a model based on the dollar and real yields.
 ETF: ile BTC mają rządy.|ETF: how much BTC governments hold.
 Obserwacja dna i Gdzie jesteśmy: tydzień kapitulacji z dużym wolumenem i długim dolnym knotem.|Bottom watch and Where are we: a capitulation week with high volume and a long lower wick.
+Faza ryzyka kryptograficznego|Cryptographic Risk Phase
