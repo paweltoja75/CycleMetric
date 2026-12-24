@@ -2,10 +2,14 @@
 
 Generowane automatycznie (automat artykułów, Groq).
 
+## Analiza → Kompas → Teraz → Szczegóły
+- dodaj sekcję "Zakres cenowy 45‑50 k" z wskaźnikiem zmienności 30‑dniowej · gdzie: Analiza → Kompas → Teraz → Szczegóły · łączy z: Poziomy do obserwacji · forma: przełącznik/opcja w karcie ([2026-12-23 · Ecoinometrics](wpisy/2026-12-23_ecoinometrics_849498.md))
+
 ## Analiza → Makro → Płynność
 - dodanie wskaźnika "Miner Cost Impact" uwzględniającego opłaty ERCOT · gdzie: Analiza → Makro → Płynność · łączy z: Płynność netto Fed · forma: rozbudowa istniejącej karty ([2026-12-19 · Przegląd newsów](wpisy/2026-12-19_przegl-d-news-w_news-2.md))
 
 ## Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain
+- dodaj przełącznik "ETF 5‑sesyjny net flow" oraz wykres "On-chain activity trend" w tej karcie · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Przepływy ETF, MVRV Z‑Score · forma: rozbudowa istniejącej karty ([2026-12-23 · Ecoinometrics](wpisy/2026-12-23_ecoinometrics_849498.md))
 - dodanie serii "Quantum Risk Indicator" prezentującej stopień zagrożenia kwantowego · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z-Score i Hash Ribbons · forma: nowa seria na istniejącym wykresie ([2026-12-19 · Przegląd newsów](wpisy/2026-12-19_przegl-d-news-w_news-2.md))
 - dodanie wykresu "Whale Address Migration Tracker" pokazującego przepływy między typami adresów · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Przepływy ETF i Podaż stablecoinów · forma: nowa seria na istniejącym wykresie ([2026-12-19 · Przegląd newsów](wpisy/2026-12-19_przegl-d-news-w_news-2.md))
 

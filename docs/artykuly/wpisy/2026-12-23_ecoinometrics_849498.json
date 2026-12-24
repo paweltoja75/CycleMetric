@@ -1,0 +1,112 @@
+{
+ "streszczenie": "Artykuł opisuje krótkoterminowy skok Bitcoina z ok. 45 000 USD do granicy 50 000 USD, po czym nastąpił powrót do poziomu 45 000 USD i stabilizacja. Autor podkreśla, że odbicie może wynikać zarówno z aktywności kupujących, jak i z wycofywania się sprzedających. Zwraca uwagę na poprawiający się momentum przepływów ETF oraz odbudowę aktywności on‑chain. Wskazuje, że przy obecnej stabilności warto rozróżnić, czy wsparcie jest trwałe, czy chwilowe. Konkluzja: odbicie wygląda silniej niż jest w rzeczywistości i wymaga potwierdzenia dalszymi danymi.",
+ "teza_glowna": "Obecne odbicie Bitcoina do 50 000 USD jest bardziej powierzchowne niż sugeruje pierwsze wrażenie.",
+ "nastawienie": "mieszany",
+ "horyzont": "tygodnie",
+ "kluczowe_punkty": [
+  "Bitcoin przeskoczył z ok. 45 k do prawie 50 k w ciągu kilku godzin, ale wrócił do poziomu 45 k.",
+  "W ciągu kilku dni cena spadła z 60 k do 41 k, po czym nastąpił okres bocznego handlu wokół 45 k.",
+  "Autor podkreśla niejasny podział między wsparciem ze strony kupujących a brakiem presji ze strony sprzedających.",
+  "Wzmacnia się momentum przepływów ETF oraz odbudowa aktywności on‑chain, co może sugerować dalszy wzrost, ale wymaga weryfikacji.",
+  "Autor zachęca do ostrożnego podejścia przy ewentualnym akumulowaniu przy poziomach 45‑50 k."
+ ],
+ "liczby": [
+  {
+   "co": "cena BTC (USD) – szczyt krótkoterminowy",
+   "wartosc": "~50 000 USD (2026‑12‑23)"
+  },
+  {
+   "co": "cena BTC (USD) – poziom wsparcia po spadku",
+   "wartosc": "~45 000 USD (2026‑12‑23)"
+  },
+  {
+   "co": "cena BTC (USD) – maksymalny spadek w ostatnich dniach",
+   "wartosc": "60 000 USD → 41 000 USD (kilka dni przed 2026‑12‑23)"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "ETF momentum",
+   "definicja": "Różnica netto przepływów ETF w ostatnich sesjach (np. 5 sesji)",
+   "odczyt_teraz": "poprawiające się (trend dodatni)",
+   "interpretacja": "Może wskazywać rosnące zainteresowanie instytucjonalne i wsparcie ceny",
+   "nowy": false
+  },
+  {
+   "nazwa": "On-chain activity",
+   "definicja": "Poziom aktywności on‑chain mierzony m.in. MVRV Z‑Score i Hash Ribbons",
+   "odczyt_teraz": "odradzająca (wzrost)",
+   "interpretacja": "Wzrost aktywności on‑chain sugeruje większe zainteresowanie kupujących",
+   "nowy": false
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "ETF net flow 5 sesji > 0 i on-chain activity > poprzedni tydzień",
+   "to": "kontynuacja wzrostu ceny",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "etf_flow_5",
+     "op": ">",
+     "prog": 0
+    },
+    {
+     "m": "btc_ryzyko",
+     "op": "<",
+     "prog": 0.4
+    }
+   ]
+  },
+  {
+   "jesli": "ETF net flow 5 sesji < 0 i on-chain activity spada",
+   "to": "spadek ceny poniżej 45 k",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "etf_flow_5",
+     "op": "<",
+     "prog": 0
+    },
+    {
+     "m": "btc_cena",
+     "op": "<",
+     "prog": 45000
+    }
+   ]
+  }
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "co_wyjasnia": "Artykuł podkreśla poprawiające się momentum ETF i odbudowę on‑chain, co wymaga szybkiego podglądu krótkoterminowych przepływów",
+   "sugestia": "dodaj przełącznik \"ETF 5‑sesyjny net flow\" oraz wykres \"On-chain activity trend\" w tej karcie",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "Przepływy ETF, MVRV Z‑Score",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Szczegóły on-chain"
+  },
+  {
+   "sekcja": "Analiza → Kompas → Teraz → Szczegóły",
+   "co_wyjasnia": "Potrzeba szybkiego podsumowania aktualnego zakresu cenowego (45‑50 k) i stabilności",
+   "sugestia": "dodaj sekcję \"Zakres cenowy 45‑50 k\" z wskaźnikiem zmienności 30‑dniowej",
+   "gdzie": "Analiza → Kompas → Teraz → Szczegóły",
+   "laczy_z": "Poziomy do obserwacji",
+   "forma": "przełącznik/opcja w karcie",
+   "status": "rozszerza",
+   "istnieje": "Poziomy do obserwacji"
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-849498f3ce09",
+  "kind": "art",
+  "title": "Bitcoin’s Recovery Looks Stronger Than It Is",
+  "ch": "Ecoinometrics",
+  "date": "2026-12-23",
+  "pub": "2026-12-23T13:31:18Z",
+  "url": "https://ecoinometrics.substack.com/p/bitcoins-recovery-looks-stronger",
+  "file": "wpisy/2026-12-23_ecoinometrics_849498.md"
+ }
+}

@@ -1,6 +1,191 @@
 {
-"updated": "2026-12-24T01:38:12Z",
+"updated": "2026-12-24T10:46:57Z",
 "articles": [
+{
+"id": "a-news-2026-12-24",
+"kind": "digest",
+"title": "Przegląd newsów o Bitcoinie, 2026-12-24",
+"date": "2026-12-24",
+"pub": "2026-12-24T10:43:46Z",
+"ch": "Przegląd newsów",
+"url": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-24_przegl-d-news-w_news-2.md",
+"teza": "Wzrost ryzyka makro (inflacja, możliwa podwyżka Fed) i negatywne przepływy ETF przy jednoczesnym ograniczeniu podaży przez Chiny oraz niepewność kwantową tworzą krótkoterminowy presję na spadek BTC.",
+"nastawienie": "niedzwiedzi",
+"horyzont": "tygodnie / miesiące",
+"streszczenie": "W ostatniej dobie Bitcoin został wystawiony na szereg czynników makro‑i on‑chain: przedłużenie rozejmu handlowego USA‑Chiny łagodzi napięcia geopolityczne, ale rosnąca inflacja w USA podnosi prawdopodobieństwo podwyżki stóp Fed (85 % w styczniu) i wywołuje presję na cenę, która utrzymuje się w okolicach 47‑48 tys. USD. Jednocześnie odnotowano silne odpływy z amerykańskich spot ETF – 2 mld USD w grudniu – co wskazuje na wycofywanie kapitału. Chiny planują rozszerzyć zakaz wydobycia na producentów sprzętu i serwis, co może ograniczyć podaż i wpłynąć na płynność. Dodatkowo rosną obawy o bezpieczeństwo kwantowe i brak przygotowania rynku na tę technologię. Połączenie tych elementów sugeruje krótkoterminowy trend spadkowy przy umiarkowanym ryzyku technicznym.",
+"punkty": [
+"Przedłużenie rozejmu handlowego USA‑Chiny zmniejsza ryzyko geopolityczne, ale nie kompensuje presji inflacyjnej w USA.",
+"85 % szans na podwyżkę stóp Fed w styczniu podnosi koszt kapitału i może osłabić BTC.",
+"ETF spot odnotowały odpływ 2 mld USD w grudniu, co wskazuje na wycofywanie się inwestorów instytucjonalnych.",
+"Chiński rząd planuje rozszerzyć zakaz wydobycia na sprzęt i serwisy, co może ograniczyć podaż i zwiększyć ryzyko płynności.",
+"Obawy o zagrożenia kwantowe i brak przygotowania rynku podkreślają dodatkowy czynnik ryzyka technologicznego."
+],
+"liczby": [
+"btc_cena: ~47 000 USD (Cointelegraph)",
+"btc_cena: ~48 000 USD (Bitcoin Magazine)",
+"prawdopodobienstwo_hike_Fed: 85 % (Cointelegraph)",
+"ETF_outflow_Dec2026: 2 mld USD (Cointelegraph)",
+"china_mining_ban_expansion: brak liczbowego podania (Bitcoin.com)",
+"quantum_risk_discussion: brak liczbowego podania (Bitcoin Magazine)"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "ETF net outflow (Dec 2026)",
+"o": "-2 mld USD",
+"i": "Silny odpływ sugeruje wycofywanie kapitału i presję na spadek ceny",
+"nowy": false
+},
+{
+"n": "Prawdopodobieństwo podwyżki Fed w styczniu",
+"o": "85 %",
+"i": "Wysokie prawdopodobieństwo podwyżki zwiększa koszt kapitału i może osłabić BTC",
+"nowy": false
+},
+{
+"n": "Cena BTC",
+"o": "~47‑48 k USD",
+"i": "Cena znajduje się poniżej średniej 200‑tygodniowej, co wskazuje na dalszy spadek w krótkim terminie",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli ETF_outflow_Dec2026 > 1 mld USD → Dalszy spadek ceny BTC przy rosnącym ryzyku płynności",
+"Jeśli prawdopodobienstwo_hike_Fed > 80 → Wzrost presji sprzedażowej i dalsze osłabienie BTC",
+"Jeśli china_mining_ban_expansion == true → Ograniczenie podaży może w dłuższym terminie wspierać cenę, ale krótkoterminowo zwiększa niepewność"
+],
+"scen": [
+{
+"jesli": "ETF_outflow_Dec2026 > 1 mld USD",
+"to": "Dalszy spadek ceny BTC przy rosnącym ryzyku płynności",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "btc_ryzyko",
+"op": ">",
+"prog": 0.6
+}
+]
+},
+{
+"jesli": "prawdopodobienstwo_hike_Fed > 80",
+"to": "Wzrost presji sprzedażowej i dalsze osłabienie BTC",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "stopa_fed",
+"op": ">",
+"prog": 5.0
+}
+]
+},
+{
+"jesli": "china_mining_ban_expansion == true",
+"to": "Ograniczenie podaży może w dłuższym terminie wspierać cenę, ale krótkoterminowo zwiększa niepewność",
+"kierunek": "mieszany",
+"mierniki": []
+}
+],
+"zgodnosc": "",
+"sekcje": [],
+"pomysly": []
+},
+{
+"id": "a-849498f3ce09",
+"kind": "art",
+"title": "Bitcoin’s Recovery Looks Stronger Than It Is",
+"date": "2026-12-23",
+"pub": "2026-12-23T13:31:18Z",
+"ch": "Ecoinometrics",
+"url": "https://ecoinometrics.substack.com/p/bitcoins-recovery-looks-stronger",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-23_ecoinometrics_849498.md",
+"teza": "Obecne odbicie Bitcoina do 50 000 USD jest bardziej powierzchowne niż sugeruje pierwsze wrażenie.",
+"nastawienie": "mieszany",
+"horyzont": "tygodnie",
+"streszczenie": "Artykuł opisuje krótkoterminowy skok Bitcoina z ok. 45 000 USD do granicy 50 000 USD, po czym nastąpił powrót do poziomu 45 000 USD i stabilizacja. Autor podkreśla, że odbicie może wynikać zarówno z aktywności kupujących, jak i z wycofywania się sprzedających. Zwraca uwagę na poprawiający się momentum przepływów ETF oraz odbudowę aktywności on‑chain. Wskazuje, że przy obecnej stabilności warto rozróżnić, czy wsparcie jest trwałe, czy chwilowe. Konkluzja: odbicie wygląda silniej niż jest w rzeczywistości i wymaga potwierdzenia dalszymi danymi.",
+"punkty": [
+"Bitcoin przeskoczył z ok. 45 k do prawie 50 k w ciągu kilku godzin, ale wrócił do poziomu 45 k.",
+"W ciągu kilku dni cena spadła z 60 k do 41 k, po czym nastąpił okres bocznego handlu wokół 45 k.",
+"Autor podkreśla niejasny podział między wsparciem ze strony kupujących a brakiem presji ze strony sprzedających.",
+"Wzmacnia się momentum przepływów ETF oraz odbudowa aktywności on‑chain, co może sugerować dalszy wzrost, ale wymaga weryfikacji.",
+"Autor zachęca do ostrożnego podejścia przy ewentualnym akumulowaniu przy poziomach 45‑50 k."
+],
+"liczby": [
+"cena BTC (USD) – szczyt krótkoterminowy: ~50 000 USD (2026‑12‑23)",
+"cena BTC (USD) – poziom wsparcia po spadku: ~45 000 USD (2026‑12‑23)",
+"cena BTC (USD) – maksymalny spadek w ostatnich dniach: 60 000 USD → 41 000 USD (kilka dni przed 2026‑12‑23)"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "ETF momentum",
+"o": "poprawiające się (trend dodatni)",
+"i": "Może wskazywać rosnące zainteresowanie instytucjonalne i wsparcie ceny",
+"nowy": false
+},
+{
+"n": "On-chain activity",
+"o": "odradzająca (wzrost)",
+"i": "Wzrost aktywności on‑chain sugeruje większe zainteresowanie kupujących",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli ETF net flow 5 sesji > 0 i on-chain activity > poprzedni tydzień → kontynuacja wzrostu ceny",
+"Jeśli ETF net flow 5 sesji < 0 i on-chain activity spada → spadek ceny poniżej 45 k"
+],
+"scen": [
+{
+"jesli": "ETF net flow 5 sesji > 0 i on-chain activity > poprzedni tydzień",
+"to": "kontynuacja wzrostu ceny",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "btc_ryzyko",
+"op": "<",
+"prog": 0.4
+}
+]
+},
+{
+"jesli": "ETF net flow 5 sesji < 0 i on-chain activity spada",
+"to": "spadek ceny poniżej 45 k",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 45000.0
+}
+]
+}
+],
+"zgodnosc": "",
+"sekcje": [
+{
+"sekcja": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"co_wyjasnia": "Artykuł podkreśla poprawiające się momentum ETF i odbudowę on‑chain, co wymaga szybkiego podglądu krótkoterminowych przepływów",
+"sugestia": "dodaj przełącznik \"ETF 5‑sesyjny net flow\" oraz wykres \"On-chain activity trend\" w tej karcie",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "Przepływy ETF, MVRV Z‑Score",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Szczegóły on-chain"
+},
+{
+"sekcja": "Analiza → Kompas → Teraz → Szczegóły",
+"co_wyjasnia": "Potrzeba szybkiego podsumowania aktualnego zakresu cenowego (45‑50 k) i stabilności",
+"sugestia": "dodaj sekcję \"Zakres cenowy 45‑50 k\" z wskaźnikiem zmienności 30‑dniowej",
+"gdzie": "Analiza → Kompas → Teraz → Szczegóły",
+"laczy_z": "Poziomy do obserwacji",
+"forma": "przełącznik/opcja w karcie",
+"status": "rozszerza",
+"istnieje": "Poziomy do obserwacji"
+}
+],
+"pomysly": []
+},
 {
 "id": "a-news-2026-12-23",
 "kind": "digest",
