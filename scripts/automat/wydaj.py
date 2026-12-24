@@ -39,7 +39,10 @@ def main():
     # Scalenie zrobione przez automat nie uruchamia budowania samo z siebie (zasada GitHuba), więc robimy to wprost.
     gh("POST", f"/repos/{repo}/actions/workflows/build-android.yml/dispatches", {"ref": "main"})
     if sys.argv[4:5] == ["tak"]:  # od razu następne sugestie, póki starcza darmowego limitu
-        gh("POST", f"/repos/{repo}/actions/workflows/automat-sugestie.yml/dispatches", {"ref": "main"})
+        try:
+            gh("POST", f"/repos/{repo}/actions/workflows/automat-sugestie.yml/dispatches", {"ref": "main"})
+        except urllib.error.HTTPError as e:  # wyłączony workflow (422): wersja jest już wydana, więc to nie błąd
+            print(f"Następny przebieg nie ruszył (HTTP {e.code}).")
     print("Scalone, nowa wersja aplikacji się buduje.")
 
 
