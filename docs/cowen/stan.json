@@ -23,12 +23,15 @@
   "qOTzi3n0A30",
   "d0b2sxvGz88"
  ],
- "bledy": {},
+ "bledy": {
+  "nV7tjtX9bRE": "2026-12-24: gemini-3.5-flash-lite: zła odpowiedź Expecting ',' delimiter: line 178 column 13359 (char 20771)"
+ },
  "proby": {
   "oGzMA9J2Qr0": 1797504059.4322722,
   "kPUa6jnTyts": 1797558335.973075,
   "kv-m8EFYvi8": 1797638090.185123,
-  "aILbj3WupEo": 1797696437.3898017
+  "aILbj3WupEo": 1797696437.3898017,
+  "nV7tjtX9bRE": 1798156115.8707826
  },
  "dzis": [
   1798112514.416016,
