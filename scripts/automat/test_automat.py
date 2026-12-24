@@ -1,5 +1,5 @@
 """Testy automatu wdrażającego: python3 scripts/automat/test_automat.py"""
-import datetime as dt, io, json, re, shutil, sys, tempfile, unittest, urllib.error
+import datetime as dt, io, json, re, shutil, subprocess, sys, tempfile, unittest, unittest.mock, urllib.error
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -56,10 +56,12 @@ class Zgloszenia(unittest.TestCase):
         s = zgloszenia.stan([k({"1": {"w": "pr", "pr": 1}, "2": {"w": "pr", "pr": 2}, "3": {"w": "pr", "pr": 3}, "4": {"w": "nieudany"}}),
                              k({"5": {"w": "juz_jest"}}, {"login": "obcy"})], losy.get)
         self.assertEqual({n: zgloszenia.zalatwiony(s.get(n)) for n in "12345"}, {"1": True, "2": True, "3": False, "4": False, "5": False})
-        s = zgloszenia.stan([k({"4": {"w": "nieudany"}}), k({"4": {"w": "nieudany"}})], losy.get)
-        self.assertTrue(zgloszenia.zalatwiony(s["4"]))
+        zle = {"w": "nieudany", "v": zgloszenia.SILNIK}
+        self.assertTrue(zgloszenia.zalatwiony(zgloszenia.stan([k({"4": zle})] * 2, losy.get)["4"]))
+        # porażki starszej wersji automatu się nie liczą: punkt dostaje nowe próby
+        self.assertFalse(zgloszenia.zalatwiony(zgloszenia.stan([k({"4": {"w": "nieudany"}})] * 2 + [k({"4": zle})], losy.get)["4"]))
         # wdrożony, ale dwa razy odrzucony przez próbę w przeglądarce: koniec prób
-        s = zgloszenia.stan([k({"4": x}) for x in ({"w": "pr", "pr": 1}, {"w": "nieudany"}, {"w": "pr", "pr": 1}, {"w": "nieudany"})], losy.get)
+        s = zgloszenia.stan([k({"4": x}) for x in ({"w": "pr", "pr": 1}, zle, {"w": "pr", "pr": 1}, zle)], losy.get)
         self.assertTrue(zgloszenia.zalatwiony(s["4"]))
         self.assertTrue(zgloszenia.zalatwiony({"w": "zgoda"}))
         self.assertFalse(zgloszenia.zalatwiony({"w": "zgoda"}, True))
@@ -114,6 +116,85 @@ class Kod(unittest.TestCase):
         self.assertEqual(len(bl), 3, bl)
         self.assertEqual((self.r / "src/a.ts").read_text(), "c\nb\nb\n")
         self.assertTrue((self.r / "src/i18n/dict.txt").read_text().endswith("\nZupełnie nowy tekst|Brand new text\n"))
+
+    def test_formalne_pomylki(self):
+        """Prawdziwe pomyłki modeli z 24.12.2026, na których padały próby, choć kod był dobry."""
+        (self.r / "tests").mkdir()
+        (self.r / "tests/a.test.ts").write_text("stary")
+        (self.r / "src/b.ts").write_text("export const a = 1;\nexport function f() {\n    return a;\n}\n")
+        d = {"edycje": [{"plik": "src/i18n/dict.txt", "szukaj": "Linia|Line", "zamien": "Linia|Line\nTekst z edycji|Edited text"},
+                        {"plik": "tests/a.test.ts", "szukaj": "stary", "zamien": "x"},
+                        {"plik": "src/b.ts", "szukaj": "export function f() {\n  return a;\n}", "zamien": "export function f() {\n  return a + 1;\n}"}],
+             "nowe_pliki": [{"plik": "tests/a.test.ts", "tresc": "nowy"}]}
+        self.assertEqual(wdrazaj.naloz(d, self.r), [])
+        self.assertEqual((self.r / "tests/a.test.ts").read_text(), "stary")
+        self.assertEqual((self.r / "tests/a-2.test.ts").read_text(), "nowy\n")
+        self.assertIn("return a + 1;", (self.r / "src/b.ts").read_text())
+        self.assertIn("\nTekst z edycji|Edited text\n", (self.r / "src/i18n/dict.txt").read_text())
+        # poprawka trafia do tego samego nowego testu, a edycja, która już weszła, nie jest błędem
+        d["nowe_pliki"][0]["tresc"], d["_nowe"] = "poprawiony", {"tests/a-2.test.ts"}
+        self.assertEqual(wdrazaj.naloz(d, self.r), [])
+        self.assertEqual((self.r / "tests/a-2.test.ts").read_text(), "poprawiony\n")
+        # pełna nowa wersja pliku wchodzi, skrót gubiący eksporty nie
+        pelny = "export const a = 2;\nexport function f() {\n    return a + 10;\n}\n"
+        self.assertEqual(wdrazaj.naloz({"nowe_pliki": [{"plik": "src/b.ts", "tresc": pelny}]}, self.r), [])
+        self.assertTrue(wdrazaj.naloz({"nowe_pliki": [{"plik": "src/b.ts", "tresc": "export const a = 2;"}]}, self.r))
+        self.assertEqual((self.r / "src/b.ts").read_text(), pelny)
+        self.assertIn("return a + 10;", wdrazaj.naloz({"edycje": [{"plik": "src/b.ts", "szukaj": "return a + 99; // x", "zamien": "y"}]}, self.r)[0])
+        self.assertEqual(wdrazaj.znajdz("const wynik = foo(1);\n", "  wynik = foo(1);  "), "wynik = foo(1);")
+
+    def test_na_swiezy_main(self):
+        zdalne, r = self.r / "zdalne", self.r / "kopia"
+        g = lambda k, *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=k, check=True, capture_output=True, text=True).stdout.strip()
+
+        def zapis(k, **p):
+            for n, t in p.items():
+                f = k / {"dic": wdrazaj.DICT, "mapa": wdrazaj.MAPA}.get(n, f"src/{n}.ts")
+                f.parent.mkdir(parents=True, exist_ok=True)
+                f.write_text(t)
+            g(k, "add", "-A"); g(k, "commit", "-qm", "x")
+        zdalne.mkdir(); g(zdalne, "init", "-qb", "main")
+        zapis(zdalne, a="1\n", dic="A|A\n", mapa="{}\n")
+        g(self.r, "clone", "-q", "--depth=1", f"file://{zdalne}", "kopia")
+        baza = g(r, "rev-parse", "HEAD")
+        zapis(r, b="punkt 1\n", dic="A|A\nB|B\n", mapa="{1}\n")
+        zapis(r, a="punkt 2\n")
+        zapis(zdalne, a="ktoś inny\n", dic="A|A\nC|C\n", mapa="{2}\n")
+        opisy = [{"tytul": "1", "nr_opisu": 0}, {"tytul": "2", "nr_opisu": 2}]
+        wyniki = [{"nr_opisu": 0}, {"w": "juz_jest"}, {"nr_opisu": 2}]
+        stary, wdrazaj.ROOT = wdrazaj.ROOT, r
+        try:
+            with unittest.mock.patch.dict("os.environ", {"GITHUB_REF_NAME": "main"}):
+                nowa = wdrazaj.na_swiezy_main(opisy, wyniki, baza)
+        finally:
+            wdrazaj.ROOT = stary
+        self.assertEqual(nowa, g(zdalne, "rev-parse", "HEAD"))
+        self.assertEqual(([o["tytul"] for o in opisy], len(wyniki)), (["1"], 2))     # punkt 2 koliduje: wraca do kolejki
+        self.assertEqual(((r / "src/a.ts").read_text(), (r / "src/b.ts").read_text()), ("ktoś inny\n", "punkt 1\n"))
+        self.assertEqual(sorted((r / wdrazaj.DICT).read_text().split()), ["A|A", "B|B", "C|C"])
+        self.assertEqual(g(r, "status", "--porcelain"), "")
+
+    def test_drugi_sedzia(self):
+        class Ai:
+            recenzent = "maly"
+
+            def __init__(self, *o): self.o, self.bez = list(o), []
+
+            def ocen(self, p, bez=None):
+                self.bez.append(bez)
+                x = self.o.pop(0)
+                if x is None:
+                    raise BrakModelu("x")
+                return {"ok": x, "powody": ["zmyślone"]}
+        for odp, ok, ile in (((True,), True, 1), ((False, True), True, 2), ((False, False), False, 2), ((False, None), False, 2)):
+            ai = Ai(*odp)
+            self.assertEqual((wdrazaj.recenzja_kodu(ai, "s", "d")["ok"], len(ai.bez)), (ok, ile))
+        self.assertEqual(ai.bez, [None, "maly"])
+
+    def test_prosby_do_modelu(self):
+        self.assertGreater(len(wdrazaj.ostatnie().splitlines()), 10)
+        p = wdrazaj.PLAN.format(wstep="", mapa="", drzewo="", ostatnie="- X", zrobione="", sugestia="")
+        self.assertIn("- X", p)
 
     def test_wydanie(self):
         lock = (self.r / "package-lock.json").read_text()
@@ -314,6 +395,17 @@ class Model(unittest.TestCase):
         ai.ask("x")
         ai.ocen("x" * 20_000)                                       # za duża dla Groq: inny model niż autor
         self.assertEqual(self.calls, ["gemini-3.7-flash", "gemini-3.8-flash"])
+
+    def test_drugi_sedzia_i_zepsute_odpowiedzi(self):
+        ai = self.ai(lambda m, n: {"ok": m != "openai/gpt-oss-120b"}, klucze=("GEMINI", "GROQ"))
+        ai.ask("x")
+        self.assertFalse(ai.ocen("x")["ok"])
+        self.assertTrue(ai.ocen("x", bez=ai.recenzent)["ok"])
+        self.assertEqual(self.calls, ["gemini-3.7-flash", "openai/gpt-oss-120b", "gemini-3.8-flash"])
+        ai = self.ai(lambda m, n: ["lista"] if m == "gemini-3.7-flash" else {"a": 1})
+        for _ in range(5):
+            ai.ask("x")
+        self.assertEqual(self.calls.count("gemini-3.7-flash"), 3)
 
     def test_powod_bledu(self):
         for kod, t, w in [(429, "You exceeded your current quota, please check your plan and billing details. GenerateRequestsPerDay", "limit"),

@@ -7,7 +7,7 @@ w repo. Wynik (łatka + opis) odbiera zadanie 2: publikuj.py.
 Użycie:  python scripts/automat/wdrazaj.py KATALOG_WYNIKU [--issue NR] [--ile 3]
 Zmienne: GITHUB_TOKEN (odczyt), GITHUB_REPOSITORY, GEMINI_API_KEY; opcjonalnie OPENROUTER_API_KEY, NVIDIA_API_KEY, GROQ_API_KEY, GEMINI_MODEL_KOD
 """
-import argparse, json, os, re, subprocess, sys, tempfile, time
+import argparse, difflib, json, os, re, subprocess, sys, tempfile, time
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -17,6 +17,7 @@ import stan_ai, zasady, zdrowie, zgloszenia  # noqa: E402
 from model import BrakModelu, ROOT, Zespol, analyze  # noqa: E402
 
 MAPA = "docs/cowen/mapa-aplikacji.json"
+DICT = "src/i18n/dict.txt"
 POZA = r"Gdzie w aplikacji:\*\*\s*\S*(scripts/|\.github/)"  # sugestie dotyczące samych automatów
 LIMIT_PLIKOW = 420_000   # znaków w jednym zapytaniu: darmowy limit to 250 tys. tokenów na minutę
 POPRAWKI = 3
@@ -31,6 +32,7 @@ Dodatkowe zasady tego automatu:
   automatów (.github, scripts), bibliotek ani plików: {zakazane}. Changelog, wersję i mapę aplikacji uzupełnia skrypt.
 - Nigdy nie zmyślaj danych. Żadnych przykładowych liczb udających prawdziwe. Gdy danych nie ma, karta mówi wprost, że ich brak.
 - Używaj danych, które aplikacja już pobiera. {zrodla}
+- Pliku src/i18n/dict.txt nie edytujesz: tłumaczenia podajesz w "slownik", a skrypt je dopisze. Nowy test zawsze w NOWYM pliku.
 - W kodzie wolno importować tylko pliki aplikacji i (w testach) vitest. Adresy pisz w całości, jako https://host/...
 - Nic nie może działać tylko w tym cyklu BTC. Zamiast stałej ceny (np. 45–50 tys. USD) użyj miary, która działa przy każdej cenie:
   odległość od szczytu cyklu, wielokrotność ceny realizowanej lub średniej 200-tygodniowej, percentyl, ryzyko 0–1. Daty szczytów, den
@@ -47,6 +49,8 @@ MAPA APLIKACJI:
 PLIKI (rozmiar w znakach, opis, eksporty):
 {drzewo}
 
+OSTATNIO DODANE W APLIKACJI (także przez ciebie):
+{ostatnie}
 WDROŻONE W TYM PRZEBIEGU: {zrobione}
 
 SUGESTIA:
@@ -57,7 +61,7 @@ SUGESTIA:
 Zdecyduj, czy da się ją wdrożyć małą, bezpieczną zmianą. Odpowiedz WYŁĄCZNIE JSON-em:
 {{"decyzja":"wdrazaj|juz_jest|brak_danych|zgoda|czlowiek","powod":"1-2 proste zdania po polsku dla właściciela, który nie jest programistą",
  "plan":"konkretnie: gdzie, jakie dane, co zobaczy użytkownik","pliki":["istniejące pliki, które trzeba przeczytać albo zmienić, najwyżej 12, najważniejsze pierwsze"]}}
-juz_jest: aplikacja już to ma. brak_danych: nie ma darmowych danych. zgoda: potrzebny jest nowy adres spoza listy (podaj go w "powod"). czlowiek: wymaga zmiany bibliotek, automatów, układu zakładek albo dużej przebudowy.
+juz_jest: aplikacja już pokazuje tę informację, także pod inną nazwą albo w innej karcie. Sprawdź „ostatnio dodane”: kilka filmów często podsuwa to samo, a drugiej takiej samej tabeli, linii ani licznika nie robimy. brak_danych: nie ma darmowych danych. zgoda: potrzebny jest nowy adres spoza listy (podaj go w "powod"). czlowiek: wymaga zmiany bibliotek, automatów, układu zakładek albo dużej przebudowy.
 """
 
 FORMAT = """Odpowiedz WYŁĄCZNIE JSON-em:
@@ -104,10 +108,18 @@ SUGESTIA:
 DIFF:
 {diff}
 
-Odrzuć tylko z poważnego powodu: zmyślone lub przykładowe dane udające prawdziwe, błąd w obliczeniach lub jednostkach,
+To NIE są powody odrzucenia: polskie teksty wpisane w kod (tłumaczenia dopisuje dict.txt), małe umowne liczby w testach,
+skromniejszy zakres niż w sugestii, jeśli to, co widać, jest prawdziwe i uczciwie nazwane, styl kodu.
+{wczesniej}Odrzuć tylko z poważnego powodu: zmyślone lub przykładowe dane udające prawdziwe, błąd w obliczeniach lub jednostkach,
 stała cena BTC albo data, przez którą funkcja będzie bezużyteczna w następnym cyklu, zepsuta istniejąca
 funkcja, nic widocznego dla użytkownika, wysyłanie danych użytkownika na zewnątrz, zmiana niezwiązana z sugestią.
 Odpowiedz WYŁĄCZNIE JSON-em: {{"ok":true,"powody":["poważne problemy, puste gdy ok"]}}
+"""
+
+
+ARBITER = """Inny recenzent odrzucił tę zmianę i podał zarzuty:
+{zarzuty}
+Bywa, że się myli. Sprawdź każdy zarzut w diffie. "ok": false tylko wtedy, gdy choć jeden poważny zarzut jest prawdziwy albo sam widzisz inny poważny błąd.
 """
 
 
@@ -147,12 +159,65 @@ def tresc(paths, limit=LIMIT_PLIKOW):
     return "\n".join(out)
 
 
+def slownik_z_edycji(e):
+    """Model często dopisuje tłumaczenia wprost do dict.txt. Bierzemy z tego nowe wiersze, bo i tak wpisuje je skrypt."""
+    stare = set(str(e.get("szukaj") or "").splitlines())
+    return [l for l in str(e.get("zamien") or e.get("tresc") or "").splitlines() if "|" in l and l not in stare]
+
+
+def wolna_nazwa(p, nowe, root):
+    """Test o zajętej nazwie dostaje następną wolną (x.test.ts → x-2.test.ts). Po poprawce wraca do tego samego pliku."""
+    i, q = 1, p
+    while q not in nowe and (root / q).exists():
+        i += 1
+        q = re.sub(r"\.test\.ts$", f"-{i}.test.ts", p)
+    return q
+
+
+def pelna_wersja(stary, nowy):
+    """Czy „nowy plik” to kompletna nowa wersja istniejącego: ma wszystkie eksporty i nie jest skrótem."""
+    eks = lambda t: set(re.findall(r"^export (?:async )?(?:function|const|let|class|interface|type) (\w+)", t, re.M))
+    return bool(eks(stary)) and eks(stary) <= eks(nowy) and len(nowy) >= 0.9 * len(stary)
+
+
+def znajdz(t, a):
+    """Dokładny fragment pliku odpowiadający „szukaj”. Wybacza tylko podwójne ukośniki i inne wcięcia lub odstępy na końcach linii."""
+    for x in (a, a.replace("\\n", "\n").replace('\\"', '"')):
+        if t.count(x) == 1:
+            return x
+        linie = [l.strip() for l in x.strip().splitlines()]
+        if t.count(x) == 0 and len("".join(linie)) >= 12:
+            r = re.findall(r"(?m)(?:^[ \t]+)?" + r"[ \t]*\n[ \t]*".join(map(re.escape, linie)), t)
+            if len(r) == 1:
+                return r[0]
+    return None
+
+
+def podpowiedz(t, a):
+    """Miejsce w pliku najbardziej podobne do „szukaj”, żeby następna próba skopiowała prawdziwy tekst."""
+    linie, klucz = t.splitlines(), max((l.strip() for l in a.splitlines()), key=len, default="")
+    blisko = difflib.get_close_matches(klucz[:300], [l.strip()[:300] for l in linie], 1, 0.5) if klucz else []
+    if not blisko:
+        return ""
+    i = next(k for k, l in enumerate(linie) if l.strip()[:300] == blisko[0])
+    return "\n  W pliku jest naprawdę:\n" + "\n".join(linie[max(0, i - 2):i + 4])[:1500]
+
+
 def naloz(d, root=ROOT):
-    """Nakłada edycje modelu. Zwraca listę błędów do poprawy (dobre edycje zostają)."""
-    bledy = []
+    """Nakłada edycje modelu. Zwraca listę błędów do poprawy (dobre edycje zostają). Formalne pomyłki naprawia sam:
+    24.12.2026 to one, a nie zły kod, zjadały większość prób."""
+    bledy, slownik, nowe = [], [x for x in d.get("slownik") or [] if isinstance(x, str)], set(d.get("_nowe", ()))
     for n in d.get("nowe_pliki") or []:
         p, t = str(n.get("plik", "")), n.get("tresc")
+        if p == DICT:
+            slownik += slownik_z_edycji(n)
+            continue
+        if zasady.NOWY_TEST.match(p) and ".." not in p:
+            p = wolna_nazwa(p, nowe, root)
         f = root / p
+        if isinstance(t, str) and p not in nowe and f.is_file() and zasady.wolno(p, True) is None and pelna_wersja(f.read_text(), t):
+            f.write_text(t.rstrip("\n") + "\n")
+            continue
         why = zasady.wolno(p, False if p in d.get("_nowe", ()) else f.exists())
         if why or not isinstance(t, str):
             bledy.append(f"{p}: {why or 'brak treści'}")
@@ -163,19 +228,29 @@ def naloz(d, root=ROOT):
             f.write_text(t.rstrip("\n") + "\n")
     for e in d.get("edycje") or []:
         p, a, b = str(e.get("plik", "")), e.get("szukaj"), e.get("zamien")
+        if p == DICT:
+            slownik += slownik_z_edycji(e)
+            continue
         f = root / p
+        if zasady.NOWY_TEST.match(p) and f.is_file() and p not in nowe:
+            continue  # istniejący test zostaje bez zmian; jeśli zmiana go psuje, pokaże to uruchomienie testów
         why = zasady.wolno(p, f.exists() and p not in d.get("_nowe", ()))
         if why or not f.is_file() or not isinstance(a, str) or not a or not isinstance(b, str):
-            bledy.append(f"{p}: {why or 'nie ma takiego pliku albo pusta edycja'}")
+            bledy.append(f"{p}: {why or ('nie ma takiego pliku' if not f.is_file() else 'w edycji brakuje pola „szukaj” albo „zamien”')}")
             continue
         t = f.read_text()
-        if t.count(a) != 1:
-            bledy.append(f"{p}: fragment „szukaj” występuje {t.count(a)} razy, a musi dokładnie raz: {a[:200]!r}")
+        x = znajdz(t, a)
+        if x is None:
+            if not t.count(a) and len(b.strip()) >= 12 and b in t:
+                continue  # ta edycja weszła już w poprzedniej próbie
+            bledy.append(f"{p}: fragment „szukaj” występuje {t.count(a)} razy, a musi dokładnie raz: {a[:200]!r}" + ("" if t.count(a) else podpowiedz(t, a)))
             continue
-        f.write_text(t.replace(a, b))
+        if x != a and "\\n" in a:
+            b = b.replace("\\n", "\n").replace('\\"', '"')
+        f.write_text(t.replace(x, b))
     dic = root / "src/i18n/dict.txt"
     known = {l.split("|")[0] for l in dic.read_text().splitlines()}
-    rows = [r for r in d.get("slownik") or [] if isinstance(r, str) and "\n" not in r and r.count("|") in (1, 6)
+    rows = [r for r in slownik if "\n" not in r and r.count("|") in (1, 6)
             and all(c.strip() for c in r.split("|")) and r.split("|")[0] not in known]
     if rows:
         dic.write_text(dic.read_text().rstrip("\n") + "\n" + "\n".join(dict.fromkeys(rows)) + "\n")
@@ -210,7 +285,7 @@ def wdroz(ai, sugestia, zrobione, box, zgoda, znane):
     wstep = WSTEP.format(claude=(ROOT / "CLAUDE.md").read_text(), zakazane=", ".join(sorted(zasady.ZAKAZANE)),
                          zrodla=("Nowe źródło tylko darmowe, bez klucza, z adresem, którego jesteś pewien." if zgoda else
                                  "Wolno łączyć się tylko z adresami: " + ", ".join(sorted(znane)) + "."))
-    p = ai.ask(PLAN.format(wstep=wstep, mapa=analyze.app_map_text(30000), drzewo=drzewo(), zrobione="; ".join(zrobione) or "nic", sugestia=sugestia))
+    p = ai.ask(PLAN.format(wstep=wstep, mapa=analyze.app_map_text(30000), drzewo=drzewo(), ostatnie=ostatnie(), zrobione="; ".join(zrobione) or "nic", sugestia=sugestia))
     print("  plan:", p.get("decyzja"), "|", str(p.get("powod"))[:300], "|", p.get("pliki"))
     if p.get("decyzja") in ("juz_jest", "brak_danych", "czlowiek") or (p.get("decyzja") == "zgoda" and not zgoda):
         return {"w": p["decyzja"], "powod": str(p.get("powod", ""))}
@@ -237,7 +312,7 @@ def wdroz(ai, sugestia, zrobione, box, zgoda, znane):
         if not problem.strip():
             problem = sprawdz(box) or ""
             if not problem:
-                r = ai.ocen(OCEN.format(sugestia=sugestia, diff=zmiana[:200_000]))
+                r = recenzja_kodu(ai, sugestia, zmiana[:200_000])
                 if r.get("ok") is True:
                     return {"w": "pr", **opis}
                 recenzja += 1
@@ -249,6 +324,58 @@ def wdroz(ai, sugestia, zrobione, box, zgoda, znane):
         d = ai.ask(POPRAW.format(wstep=wstep, sugestia=sugestia, diff=zmiana[:120_000], problem=problem[-9000:],
                                  pliki=tresc([x for x in zmienione if x != "src/i18n/dict.txt"] + pliki)))
     raise Odrzucone("Recenzja odrzuciła zmianę." if recenzja else "Kod nie przeszedł testów mimo poprawek.")
+
+
+def recenzja_kodu(ai, sugestia, zmiana):
+    """Odrzucenie musi potwierdzić drugi model: mały recenzent często odrzucał dobry kod z wymyślonych powodów."""
+    r = ai.ocen(OCEN.format(sugestia=sugestia, diff=zmiana, wczesniej=""))
+    if r.get("ok") is True:
+        return r
+    zarzuty = "\n".join(f"- {str(x)[:700]}" for x in (r.get("powody") if isinstance(r.get("powody"), list) else [])[:6]) or "- bez podania powodu"
+    try:
+        r2 = ai.ocen(OCEN.format(sugestia=sugestia, diff=zmiana, wczesniej=ARBITER.format(zarzuty=zarzuty)), bez=ai.recenzent)
+    except BrakModelu:
+        return r
+    print("  drugi sędzia:", "zarzuty nieprawdziwe" if r2.get("ok") is True else "zarzuty potwierdzone")
+    return r2
+
+
+def ostatnie(root=ROOT, ile=40):
+    """Co doszło w ostatnich wersjach, żeby model nie robił drugi raz tego samego z innego filmu."""
+    t = (root / "src/data/changelog.ts").read_text()
+    t = t[t.index("export const CHANGELOG"):]
+    return "\n".join("- " + x.replace("\\'", "'")[:260] for x in re.findall(r"^      '(.*)',$", t, re.M)[:ile])
+
+
+def na_swiezy_main(opisy, wyniki, baza):
+    """Pisanie trwa do 2 godzin, a main w tym czasie idzie dalej. Przenosi gotowe punkty na aktualny main, żeby PR nie przepadł
+    przez konflikt (24.12.2026 przepadł tak #291). Punkt, który już nie pasuje, wraca do kolejki. Zwraca nową bazę."""
+    try:
+        git("fetch", "-q", "--depth=1", "origin", os.environ.get("GITHUB_REF_NAME") or "main")
+        nowa = git("rev-parse", "FETCH_HEAD").strip()
+    except subprocess.CalledProcessError as e:
+        print("Zostaję przy starym main:", (e.stderr or "")[-300:])
+        return baza
+    git("checkout", "-q", "--", ".")
+    if nowa == baza:
+        return baza
+    punkty = git("rev-list", "--reverse", f"{baza}..HEAD").split()
+    # Dopiski do słownika z obu stron zostają, a mapę i tak generuje od nowa końcowe sprawdzenie.
+    attr = ROOT / git("rev-parse", "--git-path", "info/attributes").strip()
+    attr.parent.mkdir(parents=True, exist_ok=True)
+    attr.write_text(f"{DICT} merge=union\n{MAPA} merge=ours\n")
+    git("checkout", "-q", "--detach", nowa)
+    for o, c in zip(list(opisy), punkty):
+        try:
+            git("-c", "merge.ours.driver=true", "-c", "user.name=automat", "-c", "user.email=actions@users.noreply.github.com",
+                "cherry-pick", "--allow-empty", "--keep-redundant-commits", c)
+        except subprocess.CalledProcessError:
+            git("cherry-pick", "--abort")
+            print("  main zmienił to samo miejsce, punkt wraca do kolejki:", o.get("tytul"))
+            opisy.remove(o)
+            wyniki[:] = [w for w in wyniki if w.get("nr_opisu") != o["nr_opisu"]]
+    print("Przeniesione na aktualny main:", nowa[:7])
+    return nowa
 
 
 def martwe(zmiana, nowe):
@@ -350,10 +477,11 @@ def pracuj(a, repo, baza, out, ai, meta):
                 prob += 1
                 print(f"#{z['nr']} punkt {n}: {sugestia[:160]!r}")
                 try:
-                    r = wdroz(ai, sugestia, [str(o["tytul"]) for o in opisy], box, z["zgoda"], znane)
+                    r = wdroz(ai, sugestia, [f"{o['tytul']}: {o.get('co_nowego')}" for o in opisy], box, z["zgoda"], znane)
                 except Odrzucone as e:
                     r = {"w": "nieudany", "powod": str(e)}
                 if r["w"] == "pr":
+                    r["nr_opisu"] = len(meta["wyniki"])
                     opisy.append(r)
                     git("add", "-A", "src", "tests", MAPA)
                     git("-c", "user.name=automat", "-c", "user.email=actions@users.noreply.github.com", "commit", "-q", "-m", "punkt")
@@ -369,6 +497,10 @@ def pracuj(a, repo, baza, out, ai, meta):
         print("Przerywam:", e)
         git("reset", "-q", "--hard")
         git("clean", "-fdq", "src", "tests")
+    if opisy:
+        ile = len(opisy)
+        baza = meta["baza"] = na_swiezy_main(opisy, meta["wyniki"], baza)
+        meta["kolejka"] += ile - len(opisy)
     if opisy:
         wersja = wydanie(opisy)
         if (err := sprawdz(box)):

@@ -17,10 +17,17 @@ def wycofaj(repo, pr):
     tresc = gh("GET", f"/repos/{repo}/pulls/{pr}")["body"] or ""
     punkty = {}
     for nr, n in re.findall(r"\(#(\d+), punkt (\d+)\)", tresc):
-        punkty.setdefault(int(nr), {})[n] = {"w": "nieudany"}
+        punkty.setdefault(int(nr), {})[n] = {"w": "nieudany", "v": zgloszenia.SILNIK}
     for nr, p in punkty.items():
         gh("POST", f"/repos/{repo}/issues/{nr}/comments", {"body": f"Automat sugestii: próba w przeglądarce wykryła błąd, więc #{pr} nie wszedł do aplikacji (punkty: {', '.join(p)}).\n\n<!-- automat:{json.dumps(p)} -->"})
     gh("PATCH", f"/repos/{repo}/pulls/{pr}", {"state": "closed"})
+
+
+def nastepny(repo):
+    try:
+        gh("POST", f"/repos/{repo}/actions/workflows/automat-sugestie.yml/dispatches", {"ref": "main"})
+    except urllib.error.HTTPError as e:  # wyłączony workflow (422) to nie błąd
+        print(f"Następny przebieg nie ruszył (HTTP {e.code}).")
 
 
 def main():
@@ -35,14 +42,13 @@ def main():
     except urllib.error.HTTPError as e:
         # Najczęściej konflikt, bo main poszedł do przodu. Następny przebieg zrobi te punkty od nowa.
         gh("PATCH", f"/repos/{repo}/pulls/{pr}", {"state": "closed"})
-        sys.exit(f"Nie dało się scalić (HTTP {e.code}: {e.read().decode()[:300]}). Automat zrobi to od nowa.")
+        if e.code in (405, 409):
+            nastepny(repo)
+        sys.exit(f"Nie dało się scalić (HTTP {e.code}: {e.read().decode()[:300]}). Automat robi to od nowa.")
     # Scalenie zrobione przez automat nie uruchamia budowania samo z siebie (zasada GitHuba), więc robimy to wprost.
     gh("POST", f"/repos/{repo}/actions/workflows/build-android.yml/dispatches", {"ref": "main"})
     if sys.argv[4:5] == ["tak"]:  # od razu następne sugestie, póki starcza darmowego limitu
-        try:
-            gh("POST", f"/repos/{repo}/actions/workflows/automat-sugestie.yml/dispatches", {"ref": "main"})
-        except urllib.error.HTTPError as e:  # wyłączony workflow (422): wersja jest już wydana, więc to nie błąd
-            print(f"Następny przebieg nie ruszył (HTTP {e.code}).")
+        nastepny(repo)
     print("Scalone, nowa wersja aplikacji się buduje.")
 
 

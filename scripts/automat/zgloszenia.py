@@ -14,6 +14,8 @@ ZGODA = "nowe-zrodlo"   # właściciel zgadza się, żeby sugestie z tego zgłos
 ZNACZNIK = re.compile(r"<!-- automat:(\{.*?\}) -->", re.S)
 GALAZ = "automat/sugestie"
 MAX_PROB = 2
+# Podnieś, gdy automat zaczyna radzić sobie z czymś, na czym wcześniej padał: nieudane punkty dostają wtedy nowe próby.
+SILNIK = 2
 
 
 def gh(method, path, data=None):
@@ -64,7 +66,7 @@ def stan(comments, los_pr):
             continue
         for raw in ZNACZNIK.findall(c["body"] or ""):
             for n, s in json.loads(raw).items():
-                s["prob"] = out.get(n, {}).get("prob", 0) + (s["w"] == "nieudany")
+                s["prob"] = out.get(n, {}).get("prob", 0) + (s["w"] == "nieudany" and s.get("v", 1) == SILNIK)
                 out[n] = s
     for n, s in list(out.items()):
         if s["w"] == "pr":
