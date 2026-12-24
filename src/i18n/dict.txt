@@ -2825,14 +2825,11 @@ Cena 25 XII|Dec 25 Price
 +3 lata|+3 years
 +4 lata|+4 years
 Zwrot z kupna Bitcoina w Boże Narodzenie (25 grudnia) w horyzoncie 1 do 4 lat. Historia pokazuje, że pełny potencjał zysku najczęściej uwalnia się po 3–4 latach trzymania.|Return from buying Bitcoin on Christmas (Dec 25) over a 1 to 4 year horizon. History shows full profit potential typically unfolds after 3-4 years of holding.
-Zagraniczne zakupy papierów USA (TIC)|Foreign TIC Purchases of US Securities
-Zagraniczne TIC|Foreign TIC
 ↓ Wskaźniki: #|↓ Indicators: #
 ↑ Wykres|↑ Chart
-Global Net Liquidity (Top 5)|Global Net Liquidity (Top 5)
-Poziom 25 bln USD|25 Trillion USD Level
-Poziom 30 bln USD|30 Trillion USD Level
-Global Net Liquidity|Global Net Liquidity
-Sprzedaż domów jednorodzinnych (HSN1F)|Single-Family Home Sales (HSN1F)
-Ostra słabnięcie sprzedaży domów jednorodzinnych historycznie wyprzedzało recesje i załamanie akcji kredytowej.|Sharp weakening of single-family home sales historically preceded recessions and credit crunch.
 Sprzedaż domów na wtórnym rynku|Existing Home Sales
+Depozyt zagranicy|Foreign custody
+Obligacje USA zagranicy|Foreign-held Treasuries
+Obligacje USA zagranicznych banków centralnych|US Treasuries of foreign central banks
+Spadek znaczy, że zagranica sprzedaje obligacje USA albo potrzebuje dolarów.|A drop means foreigners sell US Treasuries or need dollars.
+Sprzedaż nowych domów|New home sales

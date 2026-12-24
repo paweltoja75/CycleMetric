@@ -20,6 +20,17 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.54.20',
+    changes: ['fix'],
+    date: '24.12.2026',
+    title: 'Poprawki po automacie: płynność i rynek domów',
+    items: [
+      'Płynność: wróciła nazwa „Świat (Fed+EBC+BoJ)”. Poziomy 25 i 30 bln USD zniknęły, bo dotyczyły sumy pięciu banków, a wykres liczy trzy.',
+      'Płynność: zamiast pustych danych TIC są obligacje USA, które zagraniczne banki centralne trzymają w depozycie Fed.',
+      'Zegar koniunktury: działa sprzedaż domów na wtórnym rynku. Wcześniej wiersz się nie pokazywał.',
+    ],
+  },
+  {
     version: '1.54.19',
     changes: ['new'],
     date: '24.12.2026',
@@ -34,9 +45,9 @@ export const CHANGELOG: Release[] = [
     version: '1.53.19',
     changes: ['new'],
     date: '24.12.2026',
-    title: 'Globalna płynność netto (Top 5) z poziomami 25 i 30 bln USD',
+    title: 'Globalna płynność netto z poziomami 25 i 30 bln USD',
     items: [
-      'W karcie Płynność netto Fed dodano przełącznik Global Net Liquidity (Top 5) z czytelnymi poziomami referencyjnymi na 25 i 30 bilionów USD.',
+      'W karcie Płynność netto Fed dodano przełącznik Global Net Liquidity z czytelnymi poziomami referencyjnymi na 25 i 30 bilionów USD.',
     ],
   },
   {

@@ -3,13 +3,14 @@ import { existingHomeSalesSignal } from '../src/features/macro/businessView';
 import type { Point } from '../src/math/stats';
 
 describe('existingHomeSalesSignal', () => {
-  it('calculates existing home sales metrics correctly', () => {
-    const pts: Point[] = Array.from({ length: 90 }, (_, i) => [Date.UTC(2015, i, 1), 4000 + Math.sin(i / 10) * 500] as Point);
-    const res = existingHomeSalesSignal(pts);
-    expect(res).not.toBeNull();
-    expect(res?.now).toBeDefined();
-    expect(res?.yoy).toBeDefined();
-    expect(res?.fromPeak).toBeDefined();
-    expect(res?.peakYear).toBeDefined();
+  const pts = Array.from({ length: 13 }, (_, i) => [Date.UTC(2025, 10 + i, 1), 4_000_000 - i * 50_000] as Point);
+  it('liczy tysiące i zmianę roczną z 13 miesięcy, bo tyle daje FRED', () => {
+    const r = existingHomeSalesSignal(pts)!;
+    expect(r.now).toBe(3400);
+    expect(r.yoy).toBeCloseTo(-15, 5);
+  });
+  it('bez roku historii nie podaje zmiany', () => {
+    expect(existingHomeSalesSignal(pts.slice(3))!.yoy).toBeNull();
+    expect(existingHomeSalesSignal([])).toBeNull();
   });
 });

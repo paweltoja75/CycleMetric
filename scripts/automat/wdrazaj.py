@@ -7,7 +7,7 @@ w repo. Wynik (łatka + opis) odbiera zadanie 2: publikuj.py.
 Użycie:  python scripts/automat/wdrazaj.py KATALOG_WYNIKU [--issue NR] [--ile 3]
 Zmienne: GITHUB_TOKEN (odczyt), GITHUB_REPOSITORY, GEMINI_API_KEY; opcjonalnie OPENROUTER_API_KEY, NVIDIA_API_KEY, GROQ_API_KEY, GEMINI_MODEL_KOD
 """
-import argparse, difflib, json, os, re, subprocess, sys, tempfile, time
+import argparse, difflib, json, os, re, subprocess, sys, tempfile, time, urllib.error
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -335,7 +335,7 @@ def wdroz(ai, sugestia, zrobione, box, zgoda, znane, nauka=None, bledy=None):
         raise Odrzucone("Model nie wskazał, gdzie to dodać.")
     d = ai.ask(PISZ.format(wstep=wstep, sugestia=sugestia, plan=p.get("plan", ""), pliki=tresc(pliki)))
     opis = {k: d.get(k) for k in ("tytul", "zmiany", "co_nowego")}
-    recenzja = 0
+    recenzja, sprawdzone = 0, {}
     for proba in range(POPRAWKI + 1):
         d["_nowe"] = nowe_pliki()
         problem = "\n".join(naloz(d))
@@ -348,6 +348,7 @@ def wdroz(ai, sugestia, zrobione, box, zgoda, znane, nauka=None, bledy=None):
             problem += "\nNiedozwolone nowe adresy: " + ", ".join(sorted(nowe))
         elif nowe:
             problem += martwe(zmiana, nowe)
+        problem += fred(zmiana, sprawdzone)
         if not zmiana.strip():
             problem += "\nZmiana jest pusta."
         if not problem.strip():
@@ -420,6 +421,35 @@ def na_swiezy_main(opisy, wyniki, baza):
             wyniki[:] = [w for w in wyniki if w.get("nr_opisu") != o["nr_opisu"]]
     print("Przeniesione na aktualny main:", nowa[:7])
     return nowa
+
+
+def fred(zmiana, sprawdzone):
+    """Nowa seria FRED musi istnieć. Modele zmyślały jej symbol, a wtedy karta była w aplikacji, ale nic nie pokazywała (24.12.2026)."""
+    out = ""
+    for s in dict.fromkeys(m for l in zasady.dodane(zmiana) for m in re.findall(r"\{ id: '([A-Z0-9]+)', name: .*freq: '[DWMQ]'", l)):
+        if s in sprawdzone and not sprawdzone[s]:
+            continue
+        try:
+            # FRED nie odpowiada na nagłówek przeglądarki z serwera, stąd własny User-Agent
+            csv = analyze.http(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={s}&cosd=1950-01-01", headers={"User-Agent": "curl/8.5.0"}, timeout=30).decode("utf-8", "ignore")
+            w = [l for l in csv.splitlines()[1:] if re.match(r"\d{4}-\d\d-\d\d,-?[\d.]*\d$", l)]
+            if not w:
+                raise ValueError("brak odczytów")
+        except urllib.error.HTTPError as e:
+            if e.code in (400, 404):
+                out += f"\nNie ma serii FRED {s}. Nie zgaduj symboli: użyj serii, którą aplikacja już ma, albo takiej, której symbolu jesteś pewien."
+            continue
+        except ValueError as e:
+            out += f"\nSeria FRED {s}: {e}."
+            continue
+        except OSError as e:   # chwilowa awaria FRED to nie wina modelu
+            print(f"  FRED {s}: nie sprawdzono ({e})")
+            continue
+        # Raz pokazujemy zakres i ostatnią wartość: po nich widać złą jednostkę i za krótką historię.
+        if len(w) < 60:
+            out += f"\nSeria FRED {s} ma tylko {len(w)} odczytów, od {w[0]} do {w[-1]}. Sprawdź jednostkę i to, czy kod z tak krótką historią cokolwiek pokaże."
+        sprawdzone[s] = ""
+    return out
 
 
 def martwe(zmiana, nowe):

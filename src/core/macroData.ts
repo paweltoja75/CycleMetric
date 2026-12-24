@@ -48,8 +48,9 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'NASDAQ100', name: 'Nasdaq-100', unit: 'pkt', freq: 'D', since: '2015-01-01' },
   { id: 'CPIAUCSL', name: 'CPI', unit: 'indeks', freq: 'M', since: '1985-01-01' },
   { id: 'HOUST', name: 'Rozpoczęte budowy domów', unit: 'tys. rocznie', freq: 'M', since: '1990-01-01' },
-  { id: 'HSN1F', name: 'Sprzedaż domów jednorodzinnych', unit: 'tys. rocznie', freq: 'M', since: '1990-01-01' },
-  { id: 'EXHOSLUS', name: 'Sprzedaż domów na wtórnym rynku', unit: 'tys. rocznie', freq: 'M', since: '1990-01-01' },
+  { id: 'HSN1F', name: 'Sprzedaż nowych domów jednorodzinnych', unit: 'tys. rocznie', freq: 'M', since: '1990-01-01' },
+  // FRED udostępnia tylko ostatnie 13 miesięcy (licencja NAR)
+  { id: 'EXHOSLUSM495S', name: 'Sprzedaż domów na wtórnym rynku', unit: 'szt. rocznie', freq: 'M', since: '1990-01-01' },
   { id: 'CPILFESL', name: 'CPI bazowa', unit: 'indeks', freq: 'M', since: '2018-01-01' },
   // sugestie 19.12.2026 (#187, #198): inflacja energii z BLS przez FRED (EIA wymaga klucza)
   { id: 'CPIENGSL', name: 'CPI energia', unit: 'indeks', freq: 'M', since: '2000-01-01' },
@@ -128,7 +129,7 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'TRESEGCNM052N', name: 'Rezerwy walutowe Chin', unit: 'mln USD', freq: 'M', since: '2015-01-01' },
   { id: 'CSUSHPINSA', name: 'Ceny domów Case-Shiller', unit: 'indeks', freq: 'M', since: '1987-01-01' },
   { id: 'CPIAUCNS', name: 'CPI od 1913 (bez korekty sezonowej)', unit: 'indeks', freq: 'M', since: '1913-01-01' },
-  { id: 'TINTM01USM189NN', name: 'Zagraniczne zakupy papierów USA (TIC)', unit: 'mln USD', freq: 'M', since: '2015-01-01' },
+  { id: 'WMTSECL1', name: 'Obligacje USA w depozycie Fed (zagranica)', unit: 'mln USD', freq: 'W', since: '2015-01-01' },
 ];
 
 export interface SeriesData {
