@@ -489,6 +489,17 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.43.17",
+      "data": "24.12.2026",
+      "tytul": "Wrzuć film do analizy: link z YouTube i kolejka",
+      "punkty": [
+        "Wiadomości → Odcinki: okienko na link do filmu z YouTube. Wklej jeden albo kilka linków, a filmy trafią do kolejki i zostaną przeanalizowane tak jak odcinki obserwowanych kanałów, razem z sugestiami.",
+        "Film z linku zostaje w kolejce, aż analiza się uda. Przeciążenie Google albo wyczerpany limit tylko przesuwa następną próbę, a karta pokazuje, na czym stoi.",
+        "Bardzo długie filmy, które nie mieściły się w limicie Gemini, są oglądane w mniejszej rozdzielczości.",
+        "Poprawka: automat YouTube nie robił nowych notatek od 22.12. Znów działa i nadrobi odcinki z ostatnich 7 dni."
+      ]
+    },
+    {
       "wersja": "1.42.16",
       "data": "23.12.2026",
       "tytul": "Jastrząb czy gołąb: wszystkie dane ważne dla Fed",
@@ -569,19 +580,6 @@
         "Cykle → Gdzie jesteśmy: nowa karta „Dziś przypomina…”. Ostatnie pół roku BTC nałożone na trzy najbardziej podobne okresy z historii. Przesuwasz palcem i widzisz dzień dziś i ten sam dzień wtedy, z datami i cenami, a za linią „dziś” to, co działo się dalej.",
         "Memo dnia: najtrafniejszy spełniony sygnał i jedno zdanie „przypomina…” z linkiem do wykresu.",
         "Automaty YouTube i artykułów (i analiza w telefonie) dostają listę tego, co już jest w aplikacji, i sugestii już zgłoszonych. Powtórki i rzeczy, które już mamy, nie trafiają do Sugestii ani do „Akceptuj wszystkie”; rozbudowa istniejącej karty ma znacznik „rozszerza”."
-      ]
-    },
-    {
-      "wersja": "1.36.13",
-      "data": "21.12.2026",
-      "tytul": "Sugestie 19–21.12: 200W SMA, cykle, QT, dolar, ETH i ETF",
-      "punkty": [
-        "Historia i średnie: mnożnik 200W SMA (strefa okazji poniżej 5% premii, euforia od 3×, szczyty mnożnika w każdym cyklu) i linie 200W SMA oraz 3× na wykresie. Oba progi liczą się w Obserwacji dna i szczytu.",
-        "Porównywarka cykli: średnia zamkniętych cykli z pasem ±1σ, zwrot szczyt → szczyt i dno → dno ze średnią 3 ostatnich, dolar DXY w trybie Rok do roku (cykl prezydencki), próg 10,5% w zwrocie 4-letnim.",
-        "Płynność: przełącznik „Analogia QT” (BTC i płynność netto od startu QT 2017–2019 i 2022–2025). Stopy: DXY przy oporze 106–107, koszt alternatywy BTC a bon 1-letni, reżim dezinflacji. Krzywa: Korea Płd. i spread 5Y–2Y.",
-        "Kompas: flaga dolara przy oporze. Kolejność dołków: SMA 150 Nasdaq-100 i BTC; warstwa SMA 150 w Chart Lab. Zegar koniunktury: inwestycje w sprzęt IT do PKB (CapEx AI).",
-        "Altcoiny: ETH na tle BTC (faza cyklu, zmienność 30 dni, ETH/BTC i jego poziomy). ETF: widok tygodniowy i skarbiec Strategy. Nastroje: szczyt apatyczny czy mania. Złoto: zmienność BTC, MSTR, SPY i GLD.",
-        "Nowa notatka ITC: model fortecy Saylora. Automat artykułów dostaje ETH, przepływy ETF, ryzyko płynności i skarbiec Strategy."
       ]
     }
   ]

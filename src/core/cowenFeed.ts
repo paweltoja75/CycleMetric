@@ -5,7 +5,8 @@
  */
 import { fetchWithTimeout } from './dataClient';
 import { type Video } from './streetData';
-import { COWEN_ID, normSugg, analyzeManual, analyzeNext, analyzingNow, creatorFeeds, creators, dueRetry, geminiKey, interruptedRun, localAnalyses, notifyRun } from './creators';
+import { COWEN_ID, normSugg, analyzeManual, analyzeNext, analyzingNow, creatorFeeds, creatorMode, creators, dueLinkVideo, dueRetry, geminiKey, interruptedRun, localAnalyses, notifyRun } from './creators';
+import { applyLinks, linkOf, links, type QueueItem } from './videoLinks';
 export { interruptedRun };
 
 export const FEED_URL = 'https://raw.githubusercontent.com/paweltoja75/CycleMetric/main/docs/cowen/feed.json';
@@ -60,8 +61,13 @@ export interface Episode {
   zgodnosc?: string;
   /** scenariusze „jeśli → to” z kierunkiem i mierzalnymi warunkami (src/math/expertScenarios.ts) */
   scen?: unknown;
+  /** film dodany linkiem: kiedy (ISO), czy brak daty publikacji, czy ogląda go automat i stan jego kolejki */
+  dodano?: string;
+  bezDaty?: boolean;
+  auto?: boolean;
+  kolejka?: QueueItem;
 }
-export interface CowenCache { at: number; episodes: Episode[] }
+export interface CowenCache { at: number; episodes: Episode[]; queue?: QueueItem[] }
 
 const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
@@ -70,6 +76,12 @@ export function parseFeed(j: unknown): Episode[] {
   if (!Array.isArray(eps)) return [];
   return eps.filter((e): e is Episode => !!e && typeof (e as Episode).id === 'string' && typeof (e as Episode).title === 'string')
     .map((e) => ({ ...e, thumb: e.thumb || thumb(e.id), url: e.url || `https://www.youtube.com/watch?v=${e.id}` }));
+}
+
+/** Kolejka filmów z linku, które ogląda automat. */
+export function parseQueue(j: unknown): QueueItem[] {
+  const q = (j as { kolejka?: unknown[] })?.kolejka;
+  return Array.isArray(q) ? q.filter((x): x is QueueItem => !!x && /^[\w-]{11}$/.test((x as QueueItem).id) && typeof (x as QueueItem).dodano === 'string') : [];
 }
 
 /** Łączy przeanalizowane odcinki z RSS: nowe filmy (bez Shorts, do 14 dni) trafiają na górę jako „w analizie”. */
@@ -112,12 +124,12 @@ export function saveCowen(out: CowenCache): void {
 export function keepPending(prev: Episode[], rss: Video[], done: Episode[], now = Date.now()): Episode[] {
   const okCh = new Set(rss.map((v) => v.ch));
   const have = new Set([...done.map((e) => e.id), ...rss.map((v) => v.id)]);
-  return prev.filter((e) => e.pending && !okCh.has(e.ch || 'Benjamin Cowen') && !have.has(e.id) && now - Date.parse(e.pub || e.date + 'T12:00:00Z') < 30 * 86_400_000);
+  return prev.filter((e) => e.pending && !e.dodano && !okCh.has(e.ch || 'Benjamin Cowen') && !have.has(e.id) && now - Date.parse(e.pub || e.date + 'T12:00:00Z') < 30 * 86_400_000);
 }
 
-/** Odcinki z automatu pokazujemy tylko dla kanałów, które ten użytkownik obserwuje. */
-export function filterRepo(eps: Episode[], followed: Array<{ id: string }>): Episode[] {
-  return eps.filter((e) => followed.some((x) => x.id === (e.chId || COWEN_ID)));
+/** Odcinki z automatu pokazujemy tylko dla kanałów, które ten użytkownik obserwuje; filmy z linku temu, kto je dodał. */
+export function filterRepo(eps: Episode[], followed: Array<{ id: string }>, mine: (e: Episode) => boolean = () => false): Episode[] {
+  return eps.filter((e) => mine(e) || (!!e.chId || !e.dodano) && followed.some((x) => x.id === (e.chId || COWEN_ID)));
 }
 
 export async function loadCowen(force = false): Promise<CowenCache> {
@@ -126,20 +138,21 @@ export async function loadCowen(force = false): Promise<CowenCache> {
   const list = creators();
   const bust = '?t=' + Math.floor(Date.now() / TTL);
   const [f, r, a] = await Promise.allSettled([
-    fetchWithTimeout(FEED_URL + bust, 12000).then((x) => x.json()).then(parseFeed),
+    fetchWithTimeout(FEED_URL + bust, 12000).then((x) => x.json()).then((j) => ({ eps: parseFeed(j), queue: parseQueue(j) })),
     creatorFeeds(list),
     fetchWithTimeout(AUTO_URL + bust, 8000).then((x) => x.json() as Promise<Array<{ id: string }>>),
   ]);
   if (f.status === 'rejected' && r.status === 'rejected' && c) return c;
   if (a.status === 'fulfilled' && Array.isArray(a.value)) autoIds = new Set(a.value.map((x) => x.id));
-  const repo = filterRepo(f.status === 'fulfilled' ? f.value : (c?.episodes ?? []).filter((e) => !e.pending && !e.local), list);
-  const local = Object.values(localAnalyses()).filter((e) => list.some((x) => x.name === e.ch));
+  const author = creatorMode();
+  const repo = filterRepo(f.status === 'fulfilled' ? f.value.eps : (c?.episodes ?? []).filter((e) => !e.pending && !e.local), list, (e) => !!linkOf(e.id) || (author && !!e.dodano));
+  const local = Object.values(localAnalyses()).filter((e) => list.some((x) => x.name === e.ch) || !!linkOf(e.id));
+  const queue = f.status === 'fulfilled' ? f.value.queue : c?.queue ?? [];
   const done = [...repo, ...local.filter((e) => !repo.some((x) => x.id === e.id))];
   const rss = r.status === 'fulfilled' ? r.value : [];
   const kept = keepPending(c?.episodes ?? [], rss, done);
   const merged = mergeEpisodes(done, rss);
-  const ts = (e: Episode) => Date.parse(e.pub || e.date + 'T12:00:00Z') || 0;
-  const out = { at: Date.now(), episodes: kept.length ? [...merged, ...kept].sort((x, y) => ts(y) - ts(x)) : merged };
+  const out: CowenCache = { at: Date.now(), queue, episodes: applyLinks([...merged, ...kept], links(), author ? queue : queue.filter((x) => linkOf(x.id))) };
   saveCowen(out);
   lastVideos = r.status === 'fulfilled' ? r.value : lastVideos;
   repoIds = new Set(repo.map((e) => e.id));
@@ -152,6 +165,7 @@ let autoIds = new Set<string>([COWEN_ID]);
 let busy = false;
 /** Telefon analizuje (własnym kluczem Gemini) tylko kanały, których nie ogląda automat w repo. */
 export async function analyzePending(): Promise<boolean> {
+  if (await retryOverloaded()) return true; // filmy z linku i ponowienia mają pierwszeństwo
   if (busy) return false;
   busy = true;
   try {
@@ -184,9 +198,17 @@ export async function analyzeNow(id: string): Promise<CowenCache> {
   return out;
 }
 
-/** Ponawia odcinek, który wcześniej odbił się od przeciążenia Google (jeden naraz, gdy aplikacja jest otwarta). */
+/** Lista po dodaniu albo usunięciu filmu z linku, bez czekania na sieć. */
+export function relinkCached(): CowenCache {
+  const c = cachedCowen() ?? { at: 0, episodes: [] };
+  const out = { ...c, episodes: applyLinks(c.episodes.filter((e) => !(e.pending && e.dodano)), links(), creatorMode() ? c.queue ?? [] : (c.queue ?? []).filter((x) => linkOf(x.id))) };
+  saveCowen(out);
+  return out;
+}
+
+/** Następny film z linku albo odcinek, który odbił się od przeciążenia Google (jeden naraz, gdy aplikacja jest otwarta). */
 export async function retryOverloaded(): Promise<boolean> {
-  const v = dueRetry();
+  const v = dueLinkVideo(repoIds) ?? dueRetry();
   if (!v || busy || analyzingNow() || !geminiKey()) return false;
   busy = true;
   try { await analyzeManual(v); } catch { return false; } finally { busy = false; notifyRun(); }

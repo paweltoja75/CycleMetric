@@ -8,6 +8,7 @@ import { fetchWithTimeout } from './dataClient';
 import { appSnapshotText } from './appSnapshot';
 import { parseYtFeed, type Video } from './streetData';
 import type { Episode } from './cowenFeed';
+import { dueLink, failKind, linkFailed, linkOf, parsePublished, type LinkMeta } from './videoLinks';
 
 export const COWEN_ID = 'UCRvqjQPSeaWn-uEx-w0XOIg';
 export interface Creator { id: string; name: string }
@@ -148,6 +149,20 @@ export async function resolveChannel(input: string): Promise<Creator> {
     : 'Nie znalazłem tego kanału. Spróbuj @nazwy z adresu kanału albo wklej link do jego filmu.');
 }
 
+/** Tytuł, kanał i data publikacji filmu z linku. Rzuca, gdy YouTube mówi, że takiego filmu nie ma. */
+export async function videoMeta(id: string): Promise<LinkMeta | undefined> {
+  const url = `https://www.youtube.com/watch?v=${id}`;
+  const [o, page] = await Promise.allSettled([
+    fetchWithTimeout(`https://www.youtube.com/oembed?format=json&url=${url}`, 10000).then((r) => r.json() as Promise<{ title?: string; author_name?: string }>),
+    ytPage(url),
+  ]);
+  if (o.status === 'rejected') {
+    if ([400, 404].includes((o.reason as { status?: number })?.status ?? 0)) throw new Error('YouTube nie zna takiego filmu. Sprawdź link.');
+    return undefined; // brak sieci albo film z ograniczeniami: i tak może czekać w kolejce
+  }
+  return o.value.title ? { title: o.value.title, ch: o.value.author_name || 'YouTube', t: page.status === 'fulfilled' ? parsePublished(page.value) : undefined } : undefined;
+}
+
 export async function creatorFeeds(list = creators()): Promise<Video[]> {
   const r = await Promise.allSettled(list.map((c) =>
     fetchWithTimeout(`https://www.youtube.com/feeds/videos.xml?channel_id=${c.id}`, 10000).then((x) => x.text()).then((x) => parseYtFeed(x, c.name))));
@@ -247,6 +262,12 @@ function dropRetry(id: string): void { const all = ls.get<Record<string, Retry>>
 export function dueRetry(now = Date.now()): Video | null {
   const r = Object.values(ls.get<Record<string, Retry>>(RETRY_KEY, {})).filter((x) => x.at <= now).sort((a, b) => a.at - b.at)[0];
   return r?.v ?? null;
+}
+/** Film z linku, na który przyszła pora (gdy limit Google jest wyczerpany, czeka na odnowienie). */
+export function dueLinkVideo(skip: Set<string>, now = Date.now()): Video | null {
+  if (now < learnedCap(now).pauseUntil) return null;
+  const l = dueLink(new Set([...skip, ...Object.keys(localAnalyses())]), now);
+  return l ? { id: l.id, title: l.title || 'Film z YouTube', ch: l.ch || 'YouTube', t: l.t ?? l.added, views: 0, short: false } : null;
 }
 /** Ekran nie gaśnie w trakcie analizy (Android usypia aplikację w tle i zrywa połączenie). */
 async function keepAwake(): Promise<() => void> {
@@ -402,7 +423,10 @@ export function analyzeOnPhone(v: Video, key = geminiKey()): Promise<Episode> {
         }
         let busyOnly = true;
         for (const m of list) {
-          try { return await analyzeWith(v, key, m); } catch (e) {
+          try {
+            // film dłuższy niż ok. godzina nie mieści się w limicie: druga próba z mniejszym obrazem
+            return await analyzeWith(v, key, m).catch((e) => { if (/token count/i.test(String(e))) return analyzeWith(v, key, m, true); throw e; });
+          } catch (e) {
             last = e;
             if (!/HTTP (500|503)/.test(String(e))) busyOnly = false;
             if (!/HTTP (400|403|404|429|500|503)/.test(String(e))) break;
@@ -424,18 +448,18 @@ export function analyzeOnPhone(v: Video, key = geminiKey()): Promise<Episode> {
   return p;
 }
 
-async function analyzeWith(v: Video, key: string, model: string): Promise<Episode> {
+async function analyzeWith(v: Video, key: string, model: string, lowRes = false): Promise<Episode> {
   const ctl = new AbortController();
   const timer = setTimeout(() => ctl.abort(), 300_000);
   try {
     const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
       method: 'POST', signal: ctl.signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
       body: JSON.stringify({ contents: [{ parts: [{ file_data: { file_uri: `https://www.youtube.com/watch?v=${v.id}` } }, { text: PHONE_PROMPT(v.ch, await appMapText(), appSnapshotText(), await knownText()) }] }],
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.2 } }),
+        generationConfig: { responseMimeType: 'application/json', temperature: 0.2, ...(lowRes ? { mediaResolution: 'MEDIA_RESOLUTION_LOW' } : {}) } }),
     });
     if (!r.ok) {
       // Treść błędu mówi, który limit się skończył (na minutę czy na dobę); bez niej każde 429 wyglądało jak koniec dnia.
-      const why = (await r.text().catch(() => '')).match(/PerMinute|PerDay|RESOURCE_EXHAUSTED|UNAVAILABLE/g)?.join(' ') ?? '';
+      const why = (await r.text().catch(() => '')).match(/PerMinute|PerDay|RESOURCE_EXHAUSTED|UNAVAILABLE|token count/g)?.join(' ') ?? '';
       throw new Error(`Gemini: HTTP ${r.status} ${why}`.trim());
     }
     const j = (await r.json()) as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> };
@@ -518,6 +542,15 @@ export async function analyzeManual(v: Video): Promise<Episode> {
     return e;
   } catch (err) {
     const m = String(err);
+    if (linkOf(v.id)) { // film z linku zostaje w kolejce po każdym błędzie
+      if (/HTTP (429|50\d)/.test(m)) { delete tries[v.id]; ls.set(TRY_KEY, tries); }
+      const kind = failKind(m);
+      if (kind === 'day') onQuotaHit(today + 1);
+      const at = linkFailed(v.id, m, nextQuotaReset());
+      const why = kind === 'day' ? 'Dzienny limit Gemini jest wyczerpany.' : kind === 'minute' ? 'Google ogranicza liczbę analiz na minutę.' : kind === 'busy' ? 'Serwery Google są przeciążone.'
+        : kind === 'refused' ? 'Google nie przyjął klucza albo tego filmu (np. prywatny, „Members first” lub transmisja na żywo).' : 'Analiza się nie udała.';
+      throw new Error(`${why} Film zostaje w kolejce. Następna próba ok. ${hhmm(at)}, gdy aplikacja będzie otwarta.`);
+    }
     if (!/HTTP 50[03]/.test(m)) dropRetry(v.id);
     if (/HTTP 429/.test(m) && /PerMinute/.test(m) && !/PerDay/.test(m)) { delete tries[v.id]; ls.set(TRY_KEY, tries); throw new Error('Google ogranicza liczbę analiz na minutę (długi film zużywa dużo). Poczekaj 1–2 minuty i kliknij ponownie.'); }
     if (/HTTP 429/.test(m)) { delete tries[v.id]; ls.set(TRY_KEY, tries); onQuotaHit(today + 1); throw new Error('Wyczerpany dzienny limit Gemini. Spróbuj jutro.'); }

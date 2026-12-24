@@ -37,7 +37,8 @@ const moodOf = (s?: string): Mood | undefined => {
   return x.startsWith('bycz') ? 'byczy' : x.startsWith('niedz') ? 'niedzwiedzi' : x.startsWith('miesz') ? 'mieszany' : x.startsWith('neutr') ? 'neutralny' : undefined;
 };
 
-const when = (e: Episode): number => Date.parse(e.pub || e.date + 'T12:00:00Z') || 0;
+// Film z linku bez znanej daty publikacji może być stary, więc nie udaje świeżej opinii.
+const when = (e: Episode): number => (e.bezDaty ? 0 : Date.parse(e.pub || e.date + 'T12:00:00Z') || 0);
 const https = (u?: string): string | undefined => (u && /^https:\/\//.test(u) ? u : undefined);
 
 /** Jedna lista tez z filmów i artykułów, od najnowszej. Pomija filmy jeszcze w analizie i wpisy bez tezy. */

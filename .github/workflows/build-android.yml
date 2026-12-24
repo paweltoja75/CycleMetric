@@ -41,6 +41,9 @@ jobs:
       - name: Zainstaluj zależności
         run: npm ci
 
+      - name: Testy kolejki filmów (Python)
+        run: python3 scripts/cowen/test_filmy.py
+
       - name: Testy jednostkowe (Vitest)
         run: npm test
 

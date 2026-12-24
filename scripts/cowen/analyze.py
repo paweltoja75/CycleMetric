@@ -7,6 +7,8 @@ i odświeża zbiorcze pliki w docs/cowen/.
 Użycie:
   python scripts/cowen/analyze.py                # nowe odcinki z RSS kanału
   python scripts/cowen/analyze.py --video ID     # jeden konkretny odcinek
+  python scripts/cowen/analyze.py --ponawiaj 45  # tylko filmy z linku odrzucone przez przeciążenie, do 45 minut
+Filmy wrzucone linkiem z aplikacji: scripts/cowen/filmy.py (mają pierwszeństwo przed odcinkami z RSS).
 Zmienne: GEMINI_API_KEY (wymagana), GEMINI_MODEL, COWEN_MAX (ile na raz, dom. 2)
 """
 import argparse, json, os, re, sys, time, urllib.request, urllib.error
@@ -15,6 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
+import filmy  # noqa: E402  kolejka filmów wrzuconych linkiem
 import znane  # noqa: E402  wspólna wiedza automatów: co już jest w aplikacji i co już zgłoszono
 OUT = ROOT / "docs" / "cowen"
 EP_DIR = OUT / "odcinki"
@@ -197,8 +200,15 @@ Put a timestamp [mm:ss] at the start of each paragraph (about every 20-30 second
 Output plain text only."""
 
 
+def analysis_prompt(kanal, bez_transkrypcji=False):
+    base = PROMPT
+    if bez_transkrypcji:  # bardzo długi film: transkrypcja w tym samym JSON-ie ucina odpowiedź
+        base = re.sub(r'"transkrypcja": ".*"', '"transkrypcja": ""', base)
+    return base.replace("{kanal}", kanal).replace("{mierniki}", metrics_text()).replace("{mapa}", app_map_text()).replace("{znane}", znane.known_text())
+
+
 def gemini(video_url, key, models, prompt=None, as_json=True, kanal="Benjamin Cowen"):
-    prompt = prompt or PROMPT.replace("{kanal}", kanal).replace("{mierniki}", metrics_text()).replace("{mapa}", app_map_text()).replace("{znane}", znane.known_text())
+    prompt = prompt or analysis_prompt(kanal)
     cfg = {"temperature": 0.2 if as_json else 0.0, "maxOutputTokens": 65536}
     if as_json:
         cfg["responseMimeType"] = "application/json"
@@ -221,10 +231,14 @@ def gemini(video_url, key, models, prompt=None, as_json=True, kanal="Benjamin Co
                 data["_model"] = model
                 return data
             except urllib.error.HTTPError as e:
-                last = f"{model}: HTTP {e.code} {e.read()[:300]!r}"
+                why = e.read()
+                last = f"{model}: HTTP {e.code} {why[:300]!r}"
                 print("  próba", attempt + 1, last[:200], file=sys.stderr)
                 if e.code in (429, 500, 503):
                     time.sleep(30 * (attempt + 1)); continue
+                if e.code == 400 and b"token count" in why.lower() and "mediaResolution" not in cfg:
+                    cfg["mediaResolution"] = "MEDIA_RESOLUTION_LOW"  # film dłuższy niż ok. godzina: mniejszy obraz mieści się w limicie
+                    continue
                 break  # 400/403/404 -> następny model
             except (KeyError, ValueError, IndexError) as e:
                 last = f"{model}: zła odpowiedź {e}"
@@ -302,7 +316,8 @@ def write_feed(eps):
     for d in eps[:FEED_MAX]:
         v = d["_video"]
         items.append({
-            "id": v["id"], "title": v["title"], "date": v["published"], "pub": v.get("published_at") or v["published"], "ch": v.get("ch", "Benjamin Cowen"), "chId": v.get("chId") or CHANNEL_ID, "url": f"https://www.youtube.com/watch?v={v['id']}",
+            "id": v["id"], "title": v["title"], "date": v["published"], "pub": v.get("published_at") or v["published"], "ch": v.get("ch", "Benjamin Cowen"), "chId": v.get("chId") or ("" if v.get("dodano") else CHANNEL_ID), "url": f"https://www.youtube.com/watch?v={v['id']}",
+            **({"dodano": v["dodano"], "bezDaty": bool(v.get("bez_daty"))} if v.get("dodano") else {}),
             "thumb": f"https://i.ytimg.com/vi/{v['id']}/hqdefault.jpg", "note": REPO_BLOB + v["file"],
             "teza": d.get("teza_glowna", ""), "nastawienie": d.get("nastawienie", ""), "horyzont": d.get("horyzont", ""),
             "streszczenie": d.get("streszczenie", ""), "punkty": d.get("kluczowe_punkty") or [],
@@ -313,7 +328,7 @@ def write_feed(eps):
             "pomysly": znane.drop_known(d.get("pomysly_dla_cyclemetric")),
             "dane": d.get("potrzebne_dane") or [],
         })
-    (OUT / "feed.json").write_text(json.dumps({"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "episodes": items}, ensure_ascii=False, indent=0))
+    (OUT / "feed.json").write_text(json.dumps({"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "kolejka": filmy.public(load_state()["filmy"]), "episodes": items}, ensure_ascii=False, indent=0))
     by = {}
     for d in eps:
         v = d["_video"]
@@ -335,7 +350,7 @@ def rebuild_aggregates():
     for f in sorted(EP_DIR.glob("*.json")):
         d = json.loads(f.read_text())
         eps.append(d)
-    eps.sort(key=lambda d: d["_video"].get("published_at") or d["_video"]["published"], reverse=True)
+    eps.sort(key=lambda d: d["_video"].get("dodano") or d["_video"].get("published_at") or d["_video"]["published"], reverse=True)
     ind, charts = {}, {}
     for d in eps:
         v = d["_video"]
@@ -363,7 +378,13 @@ def rebuild_aggregates():
 
 def process(v, key, models):
     url = v["url"].replace("/shorts/", "/watch?v=")
-    d = gemini(url, key, models, kanal=v.get("ch", "Benjamin Cowen"))
+    ch = v.get("ch", "Benjamin Cowen")
+    try:
+        d = gemini(url, key, models, kanal=ch)
+    except RuntimeError as e:
+        if "zła odpowiedź" not in str(e):
+            raise
+        d = gemini(url, key, models, analysis_prompt(ch, bez_transkrypcji=True))
     # Osobne zapytanie tylko o dosłowną transkrypcję: w jednym JSON-ie model ją skraca.
     try:
         t = gemini(url, key, models, TRANSCRIPT_PROMPT, as_json=False)
@@ -385,16 +406,88 @@ def process(v, key, models):
     print("OK", name, v["title"])
 
 
+def load_state():
+    state = json.loads(STATE.read_text()) if STATE.exists() else {}
+    for k, d in (("zrobione", []), ("bledy", {}), ("proby", {}), ("dzis", []), ("filmy", {})):
+        state.setdefault(k, d)
+    return state
+
+
+def save_state(state):
+    state["dzis"] = [t for t in state["dzis"] if time.time() - t < 86400]
+    state["zrobione"] = state["zrobione"][-500:]
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1))
+
+
+def video_meta(vid):
+    """Tytuł i kanał filmu z oEmbed (bez klucza). None, gdy YouTube go nie pokazuje."""
+    try:
+        o = json.loads(http(f"https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={vid}", timeout=30))
+        return {"title": o["title"], "ch": o.get("author_name") or "YouTube"}
+    except Exception as e:
+        print("oEmbed:", vid, e, file=sys.stderr)
+        return None
+
+
+def room_today(state):
+    return max(0, DAILY_MAX - len([t for t in state["dzis"] if time.time() - t < 86400]))
+
+
+def run_links(state, key, limit):
+    """Filmy z linku, na które przyszła pora. Zwraca liczbę prób; zatrzymuje się na limicie Google."""
+    todo = filmy.due(state["filmy"], time.time())[: min(limit, room_today(state))]
+    models = pick_models(key) if todo else []
+    for n, vid in enumerate(todo, 1):
+        q = state["filmy"][vid]
+        try:
+            process(filmy.video(vid, q), key, models)
+            state["filmy"].pop(vid)
+            if vid not in state["zrobione"]:
+                state["zrobione"].append(vid)
+            state["dzis"].append(time.time())
+        except Exception as e:
+            now = time.time()
+            if "HTTP 429" in str(e):
+                state["pauza_do"] = now + 3 * 3600
+            why = filmy.failed(q, str(e), now, state.get("pauza_do", 0))
+            print("BŁĄD filmu z linku", vid, why, e, file=sys.stderr)
+            if why == "limit":
+                return n
+    return len(todo)
+
+
+def retry_links(state, key, minutes):
+    """Przeciążenie Google zwykle mija: czekamy i ponawiamy tylko filmy z linku. Reszta idzie co godzinę."""
+    end = time.time() + minutes * 60
+    while time.time() < end:
+        state["filmy"] = filmy.sync(state["filmy"], filmy.requests(), video_meta)
+        waiting = [q.get("nastepna", 0) for q in state["filmy"].values() if q.get("powod") in (None, "przeciazenie")]
+        if not waiting or time.time() < state.get("pauza_do", 0) or not room_today(state):
+            return
+        wait = min(waiting) - time.time()
+        if wait > 0:
+            if time.time() + wait > end:
+                return
+            print(f"Przeciążenie Google: następna próba za {wait / 60:.0f} min", flush=True)
+            time.sleep(wait)
+        run_links(state, key, 1)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--video"); ap.add_argument("--title", default="")
     ap.add_argument("--date", default=time.strftime("%Y-%m-%d"))
     ap.add_argument("--channel", default="Benjamin Cowen")
+    ap.add_argument("--ponawiaj", type=float, metavar="MINUTY")
     a = ap.parse_args()
     key = os.environ.get("GEMINI_API_KEY") or sys.exit("Brak GEMINI_API_KEY")
     EP_DIR.mkdir(parents=True, exist_ok=True)
-    state = json.loads(STATE.read_text()) if STATE.exists() else {}
-    state.setdefault("zrobione", []); state.setdefault("bledy", {}); state.setdefault("proby", {})
+    state = load_state()
+    if a.ponawiaj:
+        retry_links(state, key, a.ponawiaj)
+        save_state(state)
+        rebuild_aggregates()
+        return
     if a.video:
         title = a.title
         if not title:
@@ -405,7 +498,11 @@ def main():
         todo = [{"id": a.video, "title": title, "published": a.date, "ch": a.channel, "chId": "",
                  "url": f"https://www.youtube.com/watch?v={a.video}", "short": False}]
     else:
-        now, tries = time.time(), state.setdefault("proby", {})
+        state["filmy"] = filmy.sync(state["filmy"], filmy.requests(), video_meta)
+        if time.time() >= state.get("pauza_do", 0):
+            run_links(state, key, 3)
+            save_state(state)
+        now, tries = time.time(), state["proby"]
         if now < state.get("pauza_do", 0):
             print("Przerwa po limicie Google do", time.strftime("%H:%M", time.gmtime(state["pauza_do"])), "UTC")
             todo = []
@@ -418,10 +515,9 @@ def main():
                 except Exception as e:
                     print("RSS niedostępny:", c["name"], e, file=sys.stderr)
             # film z błędem (np. "Members first") ponawiamy najwyżej co 3 godziny
-            todo = [v for v in vids if not v["short"] and v["id"] not in state["zrobione"] and v["published"] >= fresh
+            todo = [v for v in vids if not v["short"] and v["id"] not in state["zrobione"] and v["id"] not in state["filmy"] and v["published"] >= fresh
                     and now - tries.get(v["id"], 0) > 3 * 3600]
-            done_today = [t for t in state.setdefault("dzis", []) if now - t < 86400]
-            room = max(0, DAILY_MAX - len(done_today))
+            room = room_today(state)
             # Cowen (pierwszy na liście) ma pierwszeństwo, potem najnowsze
             first = channels()[0]["id"]
             todo = sorted(todo, key=lambda v: v["published"], reverse=True)
@@ -437,16 +533,14 @@ def main():
             if v["id"] not in state["zrobione"]:
                 state["zrobione"].append(v["id"])
             state["bledy"].pop(v["id"], None)
-            state.setdefault("dzis", []).append(time.time())
+            state["dzis"].append(time.time())
         except Exception as e:  # np. "Members first" - film jeszcze niepubliczny, spróbujemy jutro
             if "HTTP 429" in str(e):  # Google obniżył limit: przerwa 3 h, reszta czeka w kolejce
                 state["pauza_do"] = time.time() + 3 * 3600
             state["proby"][v["id"]] = time.time()
             state["bledy"][v["id"]] = f"{time.strftime('%Y-%m-%d')}: {e}"[:400]
             print("BŁĄD", v["id"], e, file=sys.stderr)
-    state["dzis"] = [t for t in state.get("dzis", []) if time.time() - t < 86400]
-    state["zrobione"] = state["zrobione"][-500:]
-    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1))
+    save_state(state)
     rebuild_aggregates()
 
 
