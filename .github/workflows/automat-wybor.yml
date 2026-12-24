@@ -4,7 +4,11 @@ name: Automat wybiera sugestie
 # Do 3 na dobę. Wyłącznik: „…” → Disable workflow. Opis: docs/automat.md
 on:
   schedule:
-    - cron: "17 */4 * * *"
+    - cron: "17 * * * *"   # co godzinę; AI pytamy tylko, gdy są nowe sugestie
+  workflow_run:            # od razu po analizie filmu albo artykułów
+    workflows: ["Cowen Watcher (notatki z odcinków YouTube)", "Automat artykułów (RSS analityków + newsy, Groq)"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 concurrency: automat-wybor
@@ -12,6 +16,7 @@ permissions: {}
 
 jobs:
   ocen:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

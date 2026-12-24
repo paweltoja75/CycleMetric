@@ -106,6 +106,10 @@ def kolejka(repo, tylko=None):
     return out
 
 
+def ile_czeka(zgl):
+    return sum(not zalatwiony(z["stan"].get(n), z["zgoda"]) for z in zgl for n in z["punkty"])
+
+
 def etykieta(repo, nazwa, opis):
     try:
         gh("POST", f"/repos/{repo}/labels", {"name": nazwa, "color": "0e8a16", "description": opis})

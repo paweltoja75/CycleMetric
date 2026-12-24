@@ -44,10 +44,12 @@ limit przez tydzień, co najmniej połowa nieudanych prób). Zmniejszenie wykryw
 
 ## Automat sam wybiera najlepsze sugestie
 
-Co 4 godziny `automat-wybor.yml` (`scripts/automat/wybor.py`) ocenia nowe sugestie z filmów i artykułów. Dwa różne modele oceniają niezależnie.
+Co godzinę i zaraz po analizie filmu albo artykułów `automat-wybor.yml` (`scripts/automat/wybor.py`) ocenia nowe sugestie z filmów i artykułów. Dwa różne modele oceniają niezależnie.
 Przechodzi tylko sugestia z oceną co najmniej 8/10 od obu, która działa w każdym cyklu, używa danych już obecnych w aplikacji i niczego nie usuwa.
-Do 3 na dobę i tylko, gdy w kolejce czeka mniej niż 10, żeby nie wypierać sugestii Saz. Sugestie sprzed 24.12.2026 zostają do jego decyzji.
-Reszta czeka w aplikacji jak dotąd. Wybrane trafiają do zgłoszenia „[Sugestia wybrana]”; zamknięcie zgłoszenia je odrzuca.
+Do 3 na dobę (`NA_DOBE`, potwierdził Saz 24.12.2026) i tylko, gdy w kolejce czeka mniej niż 20 punktów, czyli ok. 2 dni pracy darmowych AI.
+Gdy limit się skończy, próbuje w następnej godzinie. Sugestie o tym samym łączy w jeden punkt, który liczy się do limitu raz. Ten sam przebieg odświeża licznik „w kolejce” w aplikacji. Sugestie sprzed 24.12.2026 zostają do jego decyzji.
+Automat widzi tylko sugestie z notatek w repo. Filmy przeanalizowane przez telefon (kanały spoza listy automatu) zostają w telefonie: żeby ich
+sugestie też akceptowały się same, dodaj kanał w Obserwowani → „Do automatu”. Reszta czeka w aplikacji jak dotąd. Wybrane trafiają do zgłoszenia „[Sugestia wybrana]”; zamknięcie zgłoszenia je odrzuca.
 
 ## Sterowanie
 
