@@ -20,6 +20,16 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.57.21',
+    changes: ['new'],
+    date: '25.12.2026',
+    title: 'Sezonowość wokół Świąt (Christmas ROI Window); Moduł symulatora AI Coach w decyzjach w ciemno',
+    items: [
+      'Dodano opcję Sezonowość wokół Świąt (Christmas ROI Window) w oknie -60 do +180 dni względem 25 grudnia z filtrem lat midterm w karcie Midterm i sezon.',
+      'Dodano moduł symulatora AI Coach z wyborem scenariuszy (wszystkie cykle lub trudna bessa) oraz trenerską analizą alokacji kapitału i zarządzania ryzykiem w grze Decyzja w ciemno.',
+    ],
+  },
+  {
     version: '1.56.21',
     changes: ['new'],
     date: '25.12.2026',
