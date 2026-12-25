@@ -238,7 +238,7 @@ class Kod(unittest.TestCase):
         class Ai:
             recenzent = "maly"
 
-            def __init__(self, *o): self.o, self.bez = list(o), []
+            def __init__(self, *o, maly=False): self.o, self.bez, self.maly = list(o), [], maly
 
             def ocen(self, p, bez=None):
                 self.bez.append(bez)
@@ -251,6 +251,9 @@ class Kod(unittest.TestCase):
             ai = Ai(*odp)
             self.assertEqual((wdrazaj.recenzja_kodu(ai, "s", "d")["ok"], len(ai.bez)), (ok, ile))
         self.assertEqual(ai.bez, [None, "maly"])
+        for odp, ok in (((True, True), True), ((True, False), False), ((True, None), True)):   # zgodę małego modelu też ktoś sprawdza
+            ai = Ai(*odp, maly=True)
+            self.assertEqual((wdrazaj.recenzja_kodu(ai, "s", "d")["ok"], len(ai.bez)), (ok, 2))
 
     def test_prosby_do_modelu(self):
         self.assertGreater(len(wdrazaj.ostatnie().splitlines()), 10)

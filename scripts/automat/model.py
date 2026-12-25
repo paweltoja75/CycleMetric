@@ -92,6 +92,7 @@ class Zespol:
         self.used, self.autor, self.recenzent = [], None, None
         self.limity = {}  # dostawca -> {model: dzienny limit podany w odmowie}
         self.wyniki = {}  # dostawca -> powody kolejnych odpowiedzi („ok”, „limit”, …): dla obserwatora limitów
+        self.maly = False  # czy ostatnią recenzję zrobił mały model (Groq)
         self.zle = {}     # model -> ile razy oddał zepsutą odpowiedź
         self.modele = []  # (dostawca, model, limit znaków), w kolejności pisania
         lite = []
@@ -213,7 +214,7 @@ class Zespol:
             r, why = self._call(d, m, prompt)
             if r is not None and isinstance(r.get("ok"), bool):
                 self._uzyty(d, m)
-                self.recenzent = m
+                self.recenzent, self.maly = m, d == "groq"
                 print(f"  recenzja ({m}):", r)
                 return r
             if why != "chwilowo":

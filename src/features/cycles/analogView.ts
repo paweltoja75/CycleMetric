@@ -1,6 +1,7 @@
 import { getData } from '../../core/store';
+import { globalSeries, loadGlobalRows } from '../../core/globalHistory';
 import { activeRisk } from '../../core/riskSelect';
-import { findAnalogs, getRegimeComparison, type AnalogResult } from '../../math/analog';
+import { findAnalogs, macroContext, type AnalogResult, type MacroContext } from '../../math/analog';
 import { valueAt } from '../../math/stats';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { DAY, dateStr, esc, fx, live, sgn, usd } from '../ui';
@@ -83,24 +84,30 @@ export function mountAnalog(el: HTMLElement): void {
       });
     }
     const aft = (v: number | null) => (v == null ? '—' : `<b class="${v >= 0 ? 'ok' : 'er'}">${sgn(v, 0, '%')}</b>`);
-    const regime = getRegimeComparison(a.t, D.macro);
+    const rate = D.macro?.DFEDTARU?.pts ?? [], walcl = D.macro?.WALCL?.pts ?? [];
+    const dom = globalSeries('BTC.D').map((k) => [k[0], k[4]] as [number, number]);
+    const [mNow, mThen] = [Date.now(), a.t].map((t) => macroContext(t, rate, walcl, dom));
+    const fed = (m: MacroContext): string => (m.cuts == null ? '—' : `${m.cuts} / ${m.hikes}`);
     const row = (l: string, now: string, then: string) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 2px">${l}</td><td style="text-align:right;padding:5px 2px"><b>${now}</b></td><td style="text-align:right;padding:5px 2px">${then}</td></tr>`;
     const ups = r.list.filter((x) => x.after.d90 != null && x.after.d90 > 0).length;
     const known = r.list.filter((x) => x.after.d90 != null).length;
-    body.innerHTML = `      <p style="margin:6px 0">Po ${dateStr(a.t)} BTC: 30 d ${aft(a.after.d30)} · 90 d ${aft(a.after.d90)} · 180 d ${aft(a.after.d180)} · rok ${aft(a.after.d365)}</p>
-      <p class="sm" style="margin:4px 0"><b>Regime (2019 vs 2025):</b> Cięcia stóp Fed: ${regime.rateCuts != null ? regime.rateCuts : 'brak'} · Dominacja BTC: ${regime.btcDomNote}</p>
-      <table style="width:100%;border-collapse:collapse;font-size:13px"><tr class="sm"><th style="text-align:left;padding:3px 2px">Co było podobne</th><th style="text-align:right;padding:3px 2px">teraz</th><th style="text-align:right;padding:3px 2px">wtedy</th></tr>
+    body.innerHTML = `<p style="margin:6px 0">Po ${dateStr(a.t)} BTC: 30 d ${aft(a.after.d30)} · 90 d ${aft(a.after.d90)} · 180 d ${aft(a.after.d180)} · rok ${aft(a.after.d365)}</p>
+      <table style="width:100%;border-collapse:collapse;font-size:13px"><tr class="sm"><th style="text-align:left;padding:3px 2px">Porównanie</th><th style="text-align:right;padding:3px 2px">teraz</th><th style="text-align:right;padding:3px 2px">wtedy</th></tr>
       ${row(`Zmiana ceny w ${r.win} dni`, sgn(r.chgNow, 0, '%'), sgn(a.chgThen, 0, '%'))}
       ${row('Obsunięcie od szczytu', sgn(r.ddNow, 0, '%'), sgn(a.ddThen, 0, '%'))}
       ${row('Ryzyko ceny', r.riskNow == null ? '—' : fx(r.riskNow, 2), a.riskThen == null ? '—' : fx(a.riskThen, 2))}
       ${row('Dni od halvingu', r.halvNow == null ? '—' : String(r.halvNow), a.halvThen == null ? '—' : String(a.halvThen))}
+      ${row('Stopy Fed w rok: obniżki / podwyżki', fed(mNow), fed(mThen))}
+      ${row('Bilans Fed w rok', mNow.balance == null ? '—' : sgn(mNow.balance, 0, '%'), mThen.balance == null ? '—' : sgn(mThen.balance, 0, '%'))}
+      ${row('Dominacja BTC', mNow.dom == null ? '—' : `${fx(mNow.dom, 0)}%`, mThen.dom == null ? '—' : `${fx(mThen.dom, 0)}%`)}
       ${row('Zgodność kształtu ceny', '', `${fx(a.corr * 100, 0)}%`)}</table>
       <p class="sm" style="margin:8px 0">Wszystkie ${r.list.length} analogie: po 90 dniach BTC wyżej w ${ups} z ${known}. ${r.list.map((x) => `${esc(monthYear(x.t))}: rok później ${x.after.d365 == null ? '—' : sgn(x.after.d365, 0, '%')}`).join(' · ')}.</p>
       ${(() => {
         const pc = calcPostCrashRetest(D.closes);
         return pc.total > 0 ? `<p class="sm" style="margin:6px 0"><b>Zachowanie po kapitulacji (>25% w 3 dni):</b> w historii ${pc.total} zakończonych epizodów, pogłębienie dołka w 90 dni wystąpiło w ${pc.pct}% przypadków.</p>` : '';
       })()}
-      <details><summary class="sm">Jak to liczymy</summary><p class="sm">Porównujemy kształt ceny z ostatnich ${r.win} dni (skala logarytmiczna, 40% wagi), skalę ruchu, obsunięcie od szczytu, ryzyko ceny i dni od halvingu (po 15%). Każda data z historii jest oceniana tylko danymi do tego dnia. Ostatni rok jest pominięty, a analogie dzieli co najmniej 8 miesięcy, żeby nie pokazać trzy razy tego samego okresu. Linia „wtedy” za dniem 0 to jedna z dróg, którą rynek już kiedyś poszedł, nie prognoza. Trzy analogie to mało dowodu.</p></details>`;
+      <details><summary class="sm">Jak to liczymy</summary><p class="sm">Porównujemy kształt ceny z ostatnich ${r.win} dni (skala logarytmiczna, 40% wagi), skalę ruchu, obsunięcie od szczytu, ryzyko ceny i dni od halvingu (po 15%). Stopy, bilans Fed i dominacja BTC to tylko tło: nie wpływają na wybór okresu. Dane Fed mamy od 2015 r. Każda data z historii jest oceniana tylko danymi do tego dnia. Ostatni rok jest pominięty, a analogie dzieli co najmniej 8 miesięcy, żeby nie pokazać trzy razy tego samego okresu. Linia „wtedy” za dniem 0 to jedna z dróg, którą rynek już kiedyś poszedł, nie prognoza. Trzy analogie to mało dowodu.</p></details>`;
   };
   live(el, draw);
+  if (!globalSeries('BTC.D').length) void loadGlobalRows().then(() => { if (el.isConnected) draw(); }).catch(() => undefined);
 }
