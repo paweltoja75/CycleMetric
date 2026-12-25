@@ -1,6 +1,26 @@
 {
  "lekcje": [
   {
+   "tekst": "Sprawdzaj, czy obiekt istnieje przed dostępem do jego właściwości, aby uniknąć błędu odwołania do undefined.",
+   "ile": 1,
+   "ostatnio": "2026-12-25"
+  },
+  {
+   "tekst": "Usuwaj nieużywane zmienne i parametry, które kompilator TypeScript zgłasza jako niewykorzystane.",
+   "ile": 1,
+   "ostatnio": "2026-12-25"
+  },
+  {
+   "tekst": "Sprawdzaj, czy wszystkie używane typy i funkcje są zaimportowane lub zdefiniowane w pliku.",
+   "ile": 1,
+   "ostatnio": "2026-12-25"
+  },
+  {
+   "tekst": "Dopasuj liczbę argumentów w wywołaniu funkcji do liczby parametrów w jej definicji TypeScript.",
+   "ile": 1,
+   "ostatnio": "2026-12-25"
+  },
+  {
    "tekst": "Pilnuj poprawności składniowej kodu TypeScript i konstrukcji JSX, unikając błędów zagnieżdżania.",
    "ile": 1,
    "ostatnio": "2026-12-24"
@@ -21,9 +41,5 @@
    "ostatnio": "2026-12-24"
   }
  ],
- "czeka": [
-  "src/ui/shell.js: fragment „szukaj” występuje 0 razy, a musi dokładnie raz: \"const lvl=()=>{const L=[['Cena realizowana',LV.rpLive||53200,LV.rpLive?LV.rpDate+' (BGeometrics)':'23.11.2026'],['Cena zrównoważona (balanced)',38000,'30.10.2026'],['1. percentyl siatki kwantylowej',7\"",
-  "FAIL  tests/sugestie2212.test.ts > źródła i podpięcia > Podłoga ceny rysuje stałą strefę z parametrów | TypeError: Cannot read properties of undefined (reading 'barDays')",
-  "src/ui/shell.js: fragment „szukaj” występuje 0 razy, a musi dokładnie raz: \"const CYX=[\\n['Halving BTC','4 lata','Rynek','Obliczone',()=>(NOW()-new Date(2024,3,20))/(1461*DAY),()=>Math.round((NOW()-new Date(2024,3,20))/DAY)+' dni od halvingu (kwiecień 2024). Dno 2022 wypadło o\""
- ]
+ "czeka": []
 }
