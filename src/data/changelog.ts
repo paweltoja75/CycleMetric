@@ -20,6 +20,17 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.58.21',
+    changes: ['new'],
+    date: '25.12.2026',
+    title: 'Wykres znormalizowanego zwrotu i okno dna cyklu wokół 25 XII; Dodanie kalendarzowego okna dołka cyklu do obserwacji dna; Szablon promptowani',
+    items: [
+      'W widoku \'Święta (-60/+180d)\' w karcie zakupów pod koniec roku midterm dodano interaktywny wykres znormalizowanego zwrotu z zaznaczonym Oknem Dna Cyklu 4-letniego (21 lis - 14 sty) oraz medianą ścieżki.',
+      'W karcie Obserwacja dna i szczytu w Kompasie dodano nowy warunek: \'Kalendarzowe okno dołka cyklu (21 listopada – 14 stycznia)\', wskazujący aktywność okna czasowego formowania się dna cyklu.',
+      'Wdrożono szablon promptowania AIMS (Actor, Input, Mission, Shape) w zakładce Raporty → Notatki oraz w sekcji analiz ekspertów.',
+    ],
+  },
+  {
     version: '1.57.21',
     changes: ['new'],
     date: '25.12.2026',
