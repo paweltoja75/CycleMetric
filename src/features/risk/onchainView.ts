@@ -38,11 +38,11 @@ function rpExtra(rp: number, price: number): string {
   return `<br>Indeks kapitulacji <b class="${cls}">${fx(ci.v, 2)}</b> (${ci.zone})${st ? ` · zamknięcia: ${Math.abs(st.streak)} dni z rzędu ${st.streak > 0 ? 'nad' : 'pod'} ceną realizowaną, ${st.aboveOfN}/${st.n} ostatnich nad nią` : ''}`;
 }
 
-type OcMode = 'mvrv' | 'activity' | 'gap' | 'below' | 'term' | 'cdd' | 'whale';
+type OcMode = 'mvrv' | 'activity' | 'gap' | 'below' | 'term' | 'cdd' | 'dormant' | 'whale';
 let ocMode: OcMode = 'mvrv';
-const OC_MODES: Array<[OcMode, string]> = [['mvrv', 'MVRV Z'], ['activity', 'Aktywność on-chain'], ['gap', 'Luka do realizowanej'], ['below', 'Dni pod realizowaną'], ['term', 'Terminal i Balanced'], ['cdd', 'Stare monety i straty'], ['whale', 'Duże portfele']];
+const OC_MODES: Array<[OcMode, string]> = [['mvrv', 'MVRV Z'], ['activity', 'Aktywność on-chain'], ['gap', 'Luka do realizowanej'], ['below', 'Dni pod realizowaną'], ['term', 'Terminal i Balanced'], ['cdd', 'Stare monety i straty'], ['dormant', 'Dormant BTC Movement'], ['whale', 'Duże portfele']];
 /** Serie z osobnej, oszczędnej kolejki (limit darmowego API). */
-const NEED: Partial<Record<OcMode, ExtraId[]>> = { term: ['terminal-price'], cdd: ['cdd', 'realized-loss'], whale: ['coins-addr-10K-BTC', 'coins-addr-10K-1K-BTC', 'coins-addr-1K-100-BTC'] };
+const NEED: Partial<Record<OcMode, ExtraId[]>> = { term: ['terminal-price'], cdd: ['cdd', 'realized-loss'], dormant: ['cdd', 'hodl-waves-supply'], whale: ['coins-addr-10K-BTC', 'coins-addr-10K-1K-BTC', 'coins-addr-1K-100-BTC'] };
 const WAIT = '<p class="sm">Ta seria dociąga się powoli, po kilka dziennie, bo darmowe źródło ma limit 15 zapytań na dobę. Zajrzyj później.</p>';
 const pln = (v: number): string => Math.round(v).toLocaleString('pl-PL');
 
@@ -80,6 +80,15 @@ function extraLines(): LineSeries[] {
     if (!c.length && !l.length) return [];
     return [...(l.length ? [{ name: 'Realizowana strata, śr. 30 dni', color: '#f87171', axis: 'L', pts: l, fmt: (v: number) => fx(v, 0) + ' mln USD' } as LineSeries] : [{ name: 'Coin Days Destroyed, śr. 30 dni', color: '#38bdf8', axis: 'L', pts: c, fmt: (v: number) => fx(v, 1) + ' mln' } as LineSeries]), btcCut((l[0] ?? c[0])[0])];
   }
+  if (ocMode === 'dormant') {
+    const h = extraSeries('hodl-waves-supply'), c = cdd30();
+    if (!h.length && !c.length) return [];
+    return [
+      ...(h.length ? [{ name: 'Stare monety (HODL 10y+)', color: '#38bdf8', axis: 'L', pts: h, fmt: (v: number) => fx(v, 2) + '%' } as LineSeries] : []),
+      ...(c.length ? [{ name: 'Coin Days Destroyed, śr. 30 dni', color: '#f87171', axis: 'L', pts: c, fmt: (v: number) => fx(v, 1) + ' mln' } as LineSeries] : []),
+      btcCut((h[0] ?? c[0])[0])
+    ];
+  }
   const w = WHALES.flatMap(([id, name, color]) => { const p = extraSeries(id); return p.length ? [{ name, color, axis: 'L', pts: p, fmt: (v: number) => pln(v) + ' BTC' } as LineSeries] : []; });
   return w.length ? [...w, btcCut(w[0].pts[0][0])] : [];
 }
@@ -104,6 +113,14 @@ function extraNote(): string {
     if (!lc && !ll) return WAIT;
     return (ll ? row('Realizowana strata (średnia 30 dni)', `ile sprzedający tracą dziennie; wysokie słupki to kapitulacja, często blisko dna<br>${pct(l)}`, `${fx(ll[1], 0)} mln USD`) : '') +
       (lc ? row('Coin Days Destroyed (średnia 30 dni)', `BTC × dni bezruchu; skok znaczy, że ruszyły stare monety<br>${pct(c)}`, `${fx(lc[1], 1)} mln`) : '');
+  }
+  if (ocMode === 'dormant') {
+    const h = extraSeries('hodl-waves-supply'), lh = last(h);
+    const c = cdd30(), lc = last(c);
+    if (!lh && !lc) return WAIT;
+    return (lh ? row('Stare monety (HODL 10y+)', 'odsetek podaży nieruszanej od ponad 10 lat', `${fx(lh[1], 2)}%`) : '') +
+      (lc ? row('Coin Days Destroyed (średnia 30 dni)', 'aktywność uśpionych monet', `${fx(lc[1], 1)} mln`) : '') +
+      '<p class="sm">Dormant BTC Movement śledzi ruchy dawno uśpionych monet. Skoki oznaczają aktywację wczesnych zasobów.</p>';
   }
   if (ocMode === 'whale') {
     const r = WHALES.flatMap(([id, name]) => { const p = extraSeries(id), l = last(p), c = changeOver(p, 90); return l ? [row(`Portfele ${name}`, `90 dni ${c == null ? '—' : sgn(c, 0, ' BTC')} · ${dateUtc(l[0])}`, `${fx(l[1] / 1e6, 2)} mln BTC`)] : []; });
@@ -206,8 +223,17 @@ function govHtml(price: number): string {
   return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>BTC w rękach rządów<br><span class="sm">${g.list.slice(0, 3).map((x) => `${esc(x.name)} ${pln(x.btc)}`).join(' · ')}<br>W USA to głównie monety zajęte przez Departament Sprawiedliwości: sprzedaż dokłada podaży, zamrożenie ją zdejmuje.${ch ? '<br>' + ch.trim() : ''}</span></span><b style="text-align:right">${pln(g.total)} BTC${price ? `<br><span class="sm">${fx((g.total * price) / 1e9, 1)} mld USD</span>` : ''}</b></div>`;
 }
 
-type EtfMode = 'd' | 'w' | 'm' | '5';
+type EtfMode = 'd' | 'w' | 'm' | '5' | 'holiday';
 let etfMode: EtfMode = 'd';
+
+function holidayFlows(f: Point[]): Point[] {
+  return f.filter(([t]) => {
+    const d = new Date(t);
+    const m = d.getUTCMonth();
+    const day = d.getUTCDate();
+    return m === 11 || (m === 0 && day <= 10);
+  });
+}
 
 /** Miesięczne przepływy: bieżący, rekordowy odpływ i napływ, udział napływów z 14 dni (#250.2, #256.8, #257.1). */
 function monthsHtml(f: Point[]): string {
@@ -225,7 +251,7 @@ function monthsHtml(f: Point[]): string {
 
 export function mountEtf(el: HTMLElement): void {
   el.innerHTML = `<div data-etf-c></div><div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Przepływy ETF w czasie</h2><span class="chip">pinch-zoom</span></div>
-  <div class="pills" style="padding:0 12px">${([['d', 'Dziennie'], ['w', 'Tygodniowo'], ['m', 'Miesięcznie'], ['5', '5 sesji']] as const).map(([k, l]) => `<button data-etfw="${k}" class="${k === etfMode ? 'on' : ''}">${l}</button>`).join('')}</div>
+  <div class="pills" style="padding:0 12px">${([['d', 'Dziennie'], ['w', 'Tygodniowo'], ['m', 'Miesięcznie'], ['5', '5 sesji'], ['holiday', 'Holiday ETF Flow']] as const).map(([k, l]) => `<button data-etfw="${k}" class="${k === etfMode ? 'on' : ''}">${l}</button>`).join('')}</div>
   <div data-etf-ch style="padding:0 4px"></div><div class="sm" data-etf-ro style="padding:4px 12px"></div></div>`;
   const c = el.querySelector<HTMLElement>('[data-etf-c]')!;
   const cum = (): Point[] => { let s = 0; return S('etf-flow-btc').map(([t, v]) => [t, (s += v)] as Point); };
@@ -238,6 +264,7 @@ export function mountEtf(el: HTMLElement): void {
       ? { name: 'Przepływ miesięczny', color: '#38bdf8', axis: 'L', pts: monthlySums(S('etf-flow-btc')), width: 1.8, fmt: (v) => sgn(v, 0, ' BTC') }
       : etfMode === 'w' ? { name: 'Przepływ tygodniowy', color: '#38bdf8', axis: 'L', pts: weeklySums(S('etf-flow-btc')), width: 1.6, fmt: (v) => sgn(v, 0, ' BTC') }
       : etfMode === '5' ? { name: 'Net flow 5 sesji', color: '#38bdf8', axis: 'L', pts: rolling5(S('etf-flow-btc')), width: 1.6, fmt: (v) => sgn(v, 0, ' BTC') }
+      : etfMode === 'holiday' ? { name: 'Holiday ETF Flow', color: '#38bdf8', axis: 'L', pts: holidayFlows(S('etf-flow-btc')), width: 1.6, fmt: (v) => sgn(v, 0, ' BTC') }
       : { name: 'Przepływ dzienny', color: '#38bdf8', axis: 'L', pts: S('etf-flow-btc'), width: 1, fmt: (v) => sgn(v, 0, ' BTC') });
     if (S('etf-btc-total').length) out.push({ name: 'BTC w ETF', color: '#f59e0b', axis: 'R', pts: S('etf-btc-total'), fmt: (v) => Math.round(v).toLocaleString('pl-PL') + ' BTC' });
     else if (S('etf-flow-btc').length) out.push({ name: 'Suma przepływów', color: '#f59e0b', axis: 'R', pts: cum(), fmt: (v) => Math.round(v).toLocaleString('pl-PL') + ' BTC' });

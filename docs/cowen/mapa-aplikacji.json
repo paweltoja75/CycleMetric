@@ -489,6 +489,15 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.60.21",
+      "data": "25.12.2026",
+      "tytul": "Dodanie Holiday ETF Flow oraz Dormant BTC Movement w On-chain i ETF",
+      "punkty": [
+        "Dodano przełącznik 'Holiday ETF Flow' w wykresie przepływów ETF do analizy sezonowości świątecznej.",
+        "Dodano tryb 'Dormant BTC Movement' w szczegółach on-chain śledzący ruch uśpionych monet i fale HODL."
+      ]
+    },
+    {
       "wersja": "1.59.21",
       "data": "25.12.2026",
       "tytul": "Dodanie modułu 4C AI Framework do Akademii",
@@ -550,16 +559,6 @@
         "Płynność: wróciła nazwa „Świat (Fed+EBC+BoJ)”. Poziomy 25 i 30 bln USD zniknęły, bo dotyczyły sumy pięciu banków, a wykres liczy trzy.",
         "Płynność: zamiast pustych danych TIC są obligacje USA, które zagraniczne banki centralne trzymają w depozycie Fed.",
         "Zegar koniunktury: działa sprzedaż domów na wtórnym rynku. Wcześniej wiersz się nie pokazywał."
-      ]
-    },
-    {
-      "wersja": "1.54.19",
-      "data": "24.12.2026",
-      "tytul": "Dodanie wskaźnika sprzedaży domów jednorodzinnych (HSN1F) z FRED; Dodanie miesięcznych danych sprzedaży domów w USA (Existing Home Sales",
-      "punkty": [
-        "W zakładce Analiza → Makro → Zegar koniunktury USA dodano nowy wskaźnik sprzedaży domów jednorodzinnych (HSN1F) na tle historycznych cykli.",
-        "Dodano nową serię FRED (Existing Home Sales, EXHOSLUS) śledzącą sprzedaż domów na wtórnym rynku.",
-        "Uwzględniono odczyty i wskaźnik dynamiki sprzedaży domów wtórnych w module Zegara koniunktury USA (Analiza → Makro)."
       ]
     }
   ]
