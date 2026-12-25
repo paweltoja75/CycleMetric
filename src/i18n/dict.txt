@@ -2848,3 +2848,13 @@ Góra strefy (% SMA 200W lub USD)|Top zone (% 200W SMA or USD)
 Strefa wsparcia jako % 200-tygodniowej średniej (SMA 200W) lub własne kwoty USD (gdy wartość > 1000). Działa przy każdej cenie.|Floor support zone as % of 200-week average (200W SMA) or custom USD amounts (when > 1000). Works at any price.
 — Brak danych o cenie|— No price data
 — Brak danych o szczycie|— No peak data
+Święta (-60/+180d)|Christmas (-60/+180d)
+Tylko lata midterm|Midterm years only
+Wszystkie lata|All years
+Scenariusz AI Coach:|AI Coach Scenario:
+Trudna bessa|Hard bear market
+AI Coach: Świetna alokacja w strefie głębokiej korekty. Akumulacja kapitału przy niskim ryzyku buduje fundament przyszłego zysku.|AI Coach: Great allocation in the deep correction zone. Capital accumulation at low risk builds the foundation for future profit.
+AI Coach: W strefie paniki i niskiego ryzyka wstrzymywanie się lub sprzedaż to błąd kapitulancki.|AI Coach: In the panic and low risk zone, hesitating or selling is a capitulation mistake.
+AI Coach: Bardzo dobre zarządzanie ryzykiem w strefie przegrzania. Realizacja zysków chroni kapitał przed bessą.|AI Coach: Very good risk management in the overheating zone. Taking profits protects capital from a bear market.
+AI Coach: Kupowanie lub trzymanie przy wysokim ryzyku zwiększa ekspozycję na silną korektę.|AI Coach: Buying or holding at high risk increases exposure to a strong correction.
+AI Coach: Neutralne warunki rynkowe. Kluczem jest trzymanie się planu DCA i kontrolowanie wielkości pozycji.|AI Coach: Neutral market conditions. The key is to stick to the DCA plan and control position size.

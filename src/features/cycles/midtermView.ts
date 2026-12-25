@@ -1,6 +1,7 @@
 import { getData } from '../../core/store';
 import { midtermAccumulator } from '../../math/riskTools';
 import { decemberReturns } from '../../math/cycleMetrics';
+import { calculateChristmasWindow } from '../../math/christmasWindow';
 import { fx, live, sgn, usd } from '../ui';
 
 /**
@@ -9,15 +10,40 @@ import { fx, live, sgn, usd } from '../ui';
 export function mountMidterm(el: HTMLElement): void {
   let mode = 'midterm';
   let months = [9, 10, 11];
+  let xmasFilter: 'all' | 'midterm' = 'midterm';
   el.innerHTML = `<div class="card"><div class="row"><h2>Zakupy pod koniec roku midterm</h2><span class="chip">2014 · 2018 · 2022 · 2026</span></div>
   <div class="sm">Cowen: sprzedaż w grudniu roku midterm historycznie była złym pomysłem na dłuższą metę. Tu widać, co dawało kupowanie w tym czasie oraz macierz zwrotów z grudnia w horyzontach 1–4 lat.</div>
-  <div class="pills" data-mt-p style="padding:6px 0"><button data-mtm="9,10,11" class="on">paź–gru</button><button data-mtm="11">tylko grudzień</button><button data-mt-mat>macierz 1–4 lat</button></div>
+  <div class="pills" data-mt-p style="padding:6px 0"><button data-mtm="9,10,11" class="on">paź–gru</button><button data-mtm="11">tylko grudzień</button><button data-mt-mat>macierz 1–4 lat</button><button data-mt-xmas>Święta (-60/+180d)</button></div>
   <div data-mt-out></div>
   <details style="margin-top:6px"><summary class="sm">Jak czytać</summary><p class="sm">Codziennie ta sama kwota w wybranym oknie roku midterm lub macierz zakupów w grudniu z horyzontem 1–4 lat. Średnia cena w grudniu i zwroty po 1, 2, 3 i 4 latach pokazują, że pełen potencjał zysku ujawnia się po latach.</p></details></div>`;
   const draw = (): void => {
     const D = getData();
     const out = el.querySelector<HTMLElement>('[data-mt-out]')!;
     const c = (v: number | null): string => (v == null ? '<span class="sm">—</span>' : `<span class="${v >= 0 ? 'ok' : 'er'}">${sgn(v, 0, '%')}</span>`);
+    const mult = (v: number | null): string => (v == null ? '<span class="sm">—</span>' : `${fx(v, 2)}×`);
+    if (mode === 'xmas') {
+      const win = calculateChristmasWindow(D.closes);
+      if (!win.series.length) { out.innerHTML = '<p class="sm">Czekam na historię BTC…</p>'; return; }
+      const list = xmasFilter === 'midterm' ? win.series.filter((s) => s.isMidterm) : win.series;
+      const getValAt = (pts: Array<[number, number]>, d: number) => pts.find(([day]) => day === d)?.[1] ?? null;
+      const medPts = xmasFilter === 'midterm' ? win.medianMidterm : win.medianAll;
+      out.innerHTML = `<div class="pills" style="padding:4px 0">
+        <button data-xf="midterm" class="${xmasFilter === 'midterm' ? 'on' : ''}">Tylko lata midterm</button>
+        <button data-xf="all" class="${xmasFilter === 'all' ? 'on' : ''}">Wszystkie lata</button>
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:4px"><thead><tr class="sm"><th style="text-align:left">Rok</th><th style="text-align:right">-60d</th><th style="text-align:right">-30d</th><th style="text-align:right">25 XII</th><th style="text-align:right">+30d</th><th style="text-align:right">+90d</th><th style="text-align:right">+180d</th></tr></thead><tbody>
+      ${list.map((s) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 2px"><b>${s.year}</b>${s.isMidterm ? ' <span class="chip" style="font-size:10px;padding:1px 4px">midterm</span>' : ''}</td><td style="text-align:right">${mult(getValAt(s.pts, -60))}</td><td style="text-align:right">${mult(getValAt(s.pts, -30))}</td><td style="text-align:right">1.00×</td><td style="text-align:right">${mult(getValAt(s.pts, 30))}</td><td style="text-align:right">${mult(getValAt(s.pts, 90))}</td><td style="text-align:right">${mult(getValAt(s.pts, 180))}</td></tr>`).join('')}
+      <tr style="border-top:2px solid var(--d);font-weight:700"><td style="padding:5px 2px">Mediana</td><td style="text-align:right">${mult(getValAt(medPts, -60))}</td><td style="text-align:right">${mult(getValAt(medPts, -30))}</td><td style="text-align:right">1.00×</td><td style="text-align:right">${mult(getValAt(medPts, 30))}</td><td style="text-align:right">${mult(getValAt(medPts, 90))}</td><td style="text-align:right">${mult(getValAt(medPts, 180))}</td></tr>
+      </tbody></table>
+      <p class="sm" style="margin-top:6px">Sezonowość wokół Świąt (Christmas ROI Window): znormalizowana ścieżka zwrotu BTC od -60 do +180 dni względem 25 grudnia (25 XII = 1,00×).</p>`;
+      out.querySelectorAll<HTMLButtonElement>('[data-xf]').forEach((btn) => {
+        btn.onclick = () => {
+          xmasFilter = btn.dataset.xf as 'all' | 'midterm';
+          draw();
+        };
+      });
+      return;
+    }
     if (mode === 'matrix') {
       const rows = decemberReturns(D.closes);
       if (!rows.length) { out.innerHTML = '<p class="sm">Czekam na historię BTC…</p>'; return; }
@@ -45,6 +71,14 @@ export function mountMidterm(el: HTMLElement): void {
     matBtn.onclick = () => {
       mode = 'matrix';
       el.querySelectorAll('[data-mt-p button]').forEach((x) => x.classList.toggle('on', x === matBtn));
+      draw();
+    };
+  }
+  const xmasBtn = el.querySelector<HTMLButtonElement>('[data-mt-xmas]');
+  if (xmasBtn) {
+    xmasBtn.onclick = () => {
+      mode = 'xmas';
+      el.querySelectorAll('[data-mt-p button]').forEach((x) => x.classList.toggle('on', x === xmasBtn));
       draw();
     };
   }

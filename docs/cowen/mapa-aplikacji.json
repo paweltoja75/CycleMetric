@@ -489,6 +489,15 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.57.21",
+      "data": "25.12.2026",
+      "tytul": "Sezonowość wokół Świąt (Christmas ROI Window); Moduł symulatora AI Coach w decyzjach w ciemno",
+      "punkty": [
+        "Dodano opcję Sezonowość wokół Świąt (Christmas ROI Window) w oknie -60 do +180 dni względem 25 grudnia z filtrem lat midterm w karcie Midterm i sezon.",
+        "Dodano moduł symulatora AI Coach z wyborem scenariuszy (wszystkie cykle lub trudna bessa) oraz trenerską analizą alokacji kapitału i zarządzania ryzykiem w grze Decyzja w ciemno."
+      ]
+    },
+    {
       "wersja": "1.56.21",
       "data": "25.12.2026",
       "tytul": "Dynamiczne poziomy do obserwacji; Podłoga ceny (Floor Support) jako % SMA 200W; Dynamiczne zegary halvingu i szczytu w Mapie cykli",
@@ -548,15 +557,6 @@
       "tytul": "Chart Lab: stała wielkość wykresu także bez pełnego ekranu",
       "punkty": [
         "W zwykłym widoku Chart Lab wskaźniki też nie zwężają już wykresu. Są pod nim: przewiń palcem po wykresie albo dotknij „↓ Wskaźniki”."
-      ]
-    },
-    {
-      "wersja": "1.52.18",
-      "data": "24.12.2026",
-      "tytul": "Chart Lab: stała wielkość wykresu na pełnym ekranie",
-      "punkty": [
-        "Na pełnym ekranie dodanie wskaźników (Mayer, Ryzyko 0–1 itd.) nie zwęża już wykresu. Panele są pod nim: przewiń palcem w dół albo dotknij „↓ Wskaźniki”.",
-        "Po ręcznym ustawieniu skali ceny pionowy ruch palca nadal przesuwa cenę; do wskaźników przewiniesz wtedy przyciskiem albo ruchem po osi czasu."
       ]
     }
   ]
