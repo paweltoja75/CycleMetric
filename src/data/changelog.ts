@@ -20,6 +20,15 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.55.21',
+    changes: ['fix'],
+    date: '25.12.2026',
+    title: '„Dziś przypomina”: poprawne tło makro',
+    items: [
+      'Tabela porównuje teraz i wtedy: obniżki i podwyżki stóp Fed w rok, zmianę bilansu Fed i dominację BTC. Wcześniejsza linijka „2019 vs 2025” źle liczyła obniżki.',
+    ],
+  },
+  {
     version: '1.55.20',
     changes: ['new'],
     date: '25.12.2026',

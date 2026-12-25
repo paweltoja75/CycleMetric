@@ -132,6 +132,13 @@ Bywa, że się myli. Sprawdź każdy zarzut w diffie. "ok": false tylko wtedy, g
 """
 
 
+PRZEPUSCIL = """Mały model już przepuścił tę zmianę, ale często nie widzi błędów w sensie. Sprawdź sam:
+- czy wzór i dane liczą to, co mówi podpis (np. spadki dziennej stopy rynkowej to nie „obniżki stóp Fed”),
+- czy na prawdziwych danych użytkownik zobaczy sensowną wartość, a nie na stałe wpisane „brak danych” lub pusty wiersz,
+- czy porównanie naprawdę pokazuje obie porównywane rzeczy.
+"""
+
+
 class Odrzucone(Exception):
     """Model nie dał rady z tą sugestią. `co`: na czym padła ostatnia próba."""
     def __init__(self, powod, co=""):
@@ -362,7 +369,7 @@ def wdroz(ai, sugestia, zrobione, box, zgoda, znane, nauka=None, bledy=None):
         print(f"  próba {proba + 1}:", problem[-1500:])
         if bledy is not None:
             bledy.append(lekcje.skrot(problem))
-        if proba == POPRAWKI or recenzja == 2:
+        if proba == POPRAWKI or recenzja == 3:
             break
         zmienione = diff("--name-only").splitlines()
         d = ai.ask(POPRAW.format(wstep=wstep, sugestia=sugestia, diff=zmiana[:120_000], problem=problem[-9000:],
@@ -374,7 +381,14 @@ def recenzja_kodu(ai, sugestia, zmiana):
     """Odrzucenie musi potwierdzić drugi model: mały recenzent często odrzucał dobry kod z wymyślonych powodów."""
     r = ai.ocen(OCEN.format(sugestia=sugestia, diff=zmiana, uczciwosc=uczciwosc(), wczesniej=""))
     if r.get("ok") is True and not r.get("powody"):
-        return r
+        if not ai.maly:
+            return r
+        try:
+            r2 = ai.ocen(OCEN.format(sugestia=sugestia, diff=zmiana, uczciwosc=uczciwosc(), wczesniej=PRZEPUSCIL), bez=ai.recenzent)
+        except BrakModelu:
+            return r
+        print("  drugi sędzia:", "zgoda" if r2.get("ok") is True else "znalazł błąd, którego mały model nie widział")
+        return r2
     r["ok"] = False   # „ok” z listą poważnych zarzutów to nie zgoda: tak 24.12.2026 przeszły zmyślone długi spółek
     zarzuty = "\n".join(f"- {str(x)[:700]}" for x in (r.get("powody") if isinstance(r.get("powody"), list) else [])[:6]) or "- bez podania powodu"
     try:

@@ -1,5 +1,5 @@
 import { HALVINGS } from './cycleStats';
-import type { Point } from './stats';
+import { valueAt, type Point } from './stats';
 
 /**
  * „Dziś przypomina…” (prośba Saz, 21.12.2026): szukamy w historii BTC okresów, które wyglądały jak
@@ -44,31 +44,33 @@ export interface AnalogResult {
   list: Analog[];
 }
 
-export interface RegimeComparison {
-  rateCuts: number | null;
-  qtEnded: boolean | null;
-  btcDomNote: string;
+export interface MacroContext {
+  /** ile razy Fed obniżył i podniósł stopę w ostatnim roku */
+  cuts: number | null;
+  hikes: number | null;
+  /** zmiana bilansu Fed w rok (%): ujemna to QT */
+  balance: number | null;
+  /** dominacja BTC (%) */
+  dom: number | null;
 }
 
-export function getRegimeComparison(t: number, macro?: Record<string, { pts: Point[] }>): RegimeComparison {
-  let rateCuts: number | null = null;
-  const fedFunds = macro?.['FEDFUNDS']?.pts || macro?.['SOFR']?.pts;
-  if (fedFunds && fedFunds.length > 0) {
-    const windowStart = t - 180 * DAY;
-    const ptsInWindow = fedFunds.filter(([pt]) => pt >= windowStart && pt <= t);
-    if (ptsInWindow.length >= 2) {
-      let cuts = 0;
-      for (let i = 1; i < ptsInWindow.length; i++) {
-        if (ptsInWindow[i][1] < ptsInWindow[i - 1][1]) cuts++;
-      }
-      rateCuts = cuts;
+/** Tło makro w dniu t: ruchy stopy Fed (górna granica, DFEDTARU), bilans (WALCL) i dominacja BTC. Null, gdy dane nie sięgają roku wstecz. */
+export function macroContext(t: number, rate: Point[], walcl: Point[], dom: Point[]): MacroContext {
+  const from = t - 365 * DAY;
+  const pelne = (p: Point[]): boolean => p.length > 1 && p[0][0] <= from && p[p.length - 1][0] >= t - 45 * DAY;
+  let cuts: number | null = null, hikes: number | null = null;
+  if (pelne(rate)) {
+    cuts = hikes = 0;
+    for (let i = 1; i < rate.length; i++) {
+      if (rate[i][0] <= from || rate[i][0] > t) continue;
+      const d = rate[i][1] - rate[i - 1][1];
+      if (d < -1e-6) cuts++;
+      else if (d > 1e-6) hikes++;
     }
   }
-  return {
-    rateCuts,
-    qtEnded: null,
-    btcDomNote: 'brak danych historycznych BTC.D',
-  };
+  const b0 = valueAt(walcl, from), b1 = valueAt(walcl, t);
+  const okDom = dom.length > 0 && dom[dom.length - 1][0] >= t - 45 * DAY;
+  return { cuts, hikes, balance: pelne(walcl) && b0 && b1 ? (b1 / b0 - 1) * 100 : null, dom: okDom ? valueAt(dom, t) : null };
 }
 
 export interface AnalogOpts {

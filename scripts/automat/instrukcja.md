@@ -40,6 +40,8 @@ lekcji (`lekcje.py`). Gdy lekcja z tej listy okaże się stałą zasadą, człow
   Gdy brakuje składnika, zrób skromniejszą wersję z tego, co jest, albo w planie odpowiedz „brak_danych”.
 - Nazwa mówi dokładnie, co jest policzone. Suma Fed, EBC i BoJ nie może się nazywać „Top 5 banków”. Dobrej nazwy karty lub serii nie zmieniaj.
 - Zanim pomnożysz lub dodasz serie, sprowadź je do jednej jednostki. Poziomy na wykresie podaj w tej samej jednostce co seria.
+- Obniżki i podwyżki stóp Fed licz z `DFEDTARU` (stopa docelowa). SOFR i EFFR zmieniają się codziennie, więc ich spadki to nie decyzje Fed.
+- Nie dodawaj wiersza, który zawsze pokaże „brak danych”. Gdy danych nie ma, pomiń go.
 - Tekst w interfejsie po polsku.
 
 ## Zmiana widoku
