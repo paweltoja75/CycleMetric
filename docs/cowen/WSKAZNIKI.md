@@ -6,6 +6,8 @@ Generowane automatycznie z odcinków.
 |---|---|---|---|---|---|
 | Realized Price | 2 | 2026-12-21 | Powyżej ceny rynkowej (BTC spadł poniżej Realized Price) | Średnia cena zakupu wszystkich monet w sieci w oparciu o ostatni ruch UTXO | [2026-12-21](odcinki/2026-12-21_2PoKzD_fWJQ.md), [2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md) |
 | 200-Week Simple Moving Average (200W SMA) | 2 | 2026-12-20 | Kotwica fundamentalna | Średnia arytmetyczna cen zamknięcia Bitcoina z ostatnich 200 tygodni, traktowana jako długoterminowa linia bazowa i fundamentalne wsparcie sieci. | [2026-12-20](odcinki/2026-12-20_N9aNyK85_mA.md), [2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md) |
+| Christmas ROI Window | 1 | 2026-12-25 | Waha się w zależności od wybranego roku mid-term |  | [2026-12-25](odcinki/2026-12-25_Y9GgouRfpk0.md) |
+| Mid-term Year Drawdown | 1 | 2026-12-25 | Około 67% spadku od szczytu w obecnym cyklu |  | [2026-12-25](odcinki/2026-12-25_Y9GgouRfpk0.md) |
 | ROI Around Christmas Window | 1 | 2026-12-24 | BTC konsoliduje w rejonie ok. 49k USD, blisko poziomu odniesienia z 25 grudnia. | Wskaźnik ROI bazujący na cenie zamknięcia 25 grudnia (wartość 0% w dniu odniesienia), analizujący ścieżkę ceny od 60 dni przed do 180 dni po świętach. | [2026-12-24](odcinki/2026-12-24_nV7tjtX9bRE.md) |
 | Risk Metric (poziom poniżej 0.30) | 1 | 2026-12-24 | W lecie poniżej 0.30 (okno akumulacji). | Logarytmiczno-regresyjny model ryzyka wyceny BTC w skali 0 do 1. | [2026-12-24](odcinki/2026-12-24_nV7tjtX9bRE.md) |
 | 4C Framework Index | 1 | 2026-12-24 | Faza ewolucji od użytkownika do trenera |  | [2026-12-24](odcinki/2026-12-24_d0b2sxvGz88.md) |
@@ -73,6 +75,8 @@ Generowane automatycznie z odcinków.
 ## Wykresy
 - Bitcoin Realized Price (2×)
 - CME FedWatch Tool (2×)
+- Year-to-Date ROI (Christmas ROI Window) (1×)
+- Wykres cenowy BTC z analizą obsunięć (1×)
 - ROI Around Christmas (1×)
 - BTC/USD Daily Chart (1×)
 - Year To Date ROI (Pre-Halving Years) (1×)

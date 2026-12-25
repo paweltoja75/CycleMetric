@@ -4,6 +4,9 @@ Lista kanałów: [kanaly.json](kanaly.json).
 
 Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odcinki/`, zbiór wskaźników w [WSKAZNIKI.md](WSKAZNIKI.md), surowe dane w `odcinki/*.json`.
 
+## 2026-12-25 · Benjamin Cowen · [Bitcoin: The Ghost of Christmas Past](odcinki/2026-12-25_Y9GgouRfpk0.md)
+- mieszany: W latach mid-term, do czasu Świąt Bożego Narodzenia, większość strat i kapitulacji Bitcoina ma już zazwyczaj charakter historycznie przeszły.
+
 ## 2026-12-24 · Benjamin Cowen · [Bitcoin: 'Twas The Night Before Christmas](odcinki/2026-12-24_nV7tjtX9bRE.md)
 - neutralny: Historyczny dołek 4-letniego cyklu Bitcoina w latach midterm formuje się w oknie czasowym między 21 listopada a 14 stycznia, a nadrzędnym celem inwestora w tym okresie jest przetrwanie rynkowych narracji i kapitulacji z płynnym kapitałem.
 

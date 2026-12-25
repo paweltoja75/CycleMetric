@@ -1,7 +1,81 @@
 {
-"updated": "2026-12-25T13:54:23Z",
+"updated": "2026-12-25T20:08:13Z",
 "kolejka": [],
 "episodes": [
+{
+"id": "Y9GgouRfpk0",
+"title": "Bitcoin: The Ghost of Christmas Past",
+"date": "2026-12-25",
+"pub": "2026-12-25T17:46:36+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=Y9GgouRfpk0",
+"thumb": "https://i.ytimg.com/vi/Y9GgouRfpk0/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-25_Y9GgouRfpk0.md",
+"teza": "W latach mid-term, do czasu Świąt Bożego Narodzenia, większość strat i kapitulacji Bitcoina ma już zazwyczaj charakter historycznie przeszły.",
+"nastawienie": "mieszany",
+"horyzont": "cykl / miesiące",
+"streszczenie": "W tym odcinku Benjamin Cowen analizuje historyczne zachowanie Bitcoina wokół okresu świątecznego oraz w trakcie mid-term years (lat międzysesyjnych/wyborczych). Autor omawia koncepcję 'The Ghost of Christmas Past', wskazując, że w większości takich lat główne spadki i kapitulacje miały miejsce przed Bożym Narodzeniem. Porównuje obecną sytuację cenową (okolice 50 tys. USD) do analogicznych okresów z 2018 i 2022 roku, zwracając uwagę na powtarzalność schematów spadkowych i późniejszą stabilizację. Wskazuje, że deterministyczny niedźwiedzi sentyment pod koniec roku rzadko znajduje odzwierciedlenie w długoterminowych statystykach. W filmie zaprezentowano wykresy Year-to-Date ROI, roczne okna porównawcze oraz analizę kapitulacji na interwałach dziennych i tygodniowych. Ostatecznie autor sugeruje, że rynkowa zmienność w okresie letnim oraz jesiennym często wywołuje niepotwierdzone obawy, podczas gdy kluczowe dołki cykliczne bywają już za inwestorami.",
+"punkty": [
+"W latach mid-term dołek bessy ma tendencję do pojawiania się przed Bożym Narodzeniem.",
+"Większość historycznych strat w tych latach występuje przed końcem grudnia.",
+"Obecny poziom cenowy w okolicach 50 tys. USD wpisuje się w modelowy spadek o 66-74% od ATH.",
+"Panika i wyprzedaż w okresie świątecznym lub tuż po nim rzadko oznaczają nowe absolutne minima cyklu w latach mid-term.",
+"Porównania z rokiem 2018 i 2022 pokazują podobne wzorce zachowania po dużych kapitulacjach."
+],
+"wskazniki": [
+{
+"n": "Christmas ROI Window",
+"o": "Waha się w zależności od wybranego roku mid-term",
+"i": "Pokazuje, czy dołek bessy w danym cyklu wydarzył się przed czy po świętach",
+"nowy": false
+},
+{
+"n": "Mid-term Year Drawdown",
+"o": "Około 67% spadku od szczytu w obecnym cyklu",
+"i": "Pozwala oszacować modelowy zakres docelowy dla korekty mid-term",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli Bitcoin powtarza schemat lat mid-term (2018, 2022), gdzie dołek następuje przed lub w okolicach grudnia → Większość strat wynikających z bessy jest już za inwestorami przed Świętami"
+],
+"scen": [
+{
+"jesli": "Bitcoin powtarza schemat lat mid-term (2018, 2022), gdzie dołek następuje przed lub w okolicach grudnia",
+"to": "Większość strat wynikających z bessy jest już za inwestorami przed Świętami",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 50000.0
+}
+]
+}
+],
+"sekcje": [
+{
+"sekcja": "Cykle",
+"co_wyjasnia": "Sezonowość rynkowa w latach midterm i zachowanie ceny wokół świąt Bozego Narodzenia",
+"sugestia": "Rozbudować widok o dodatkowe statystyki prawdopodobieństwa osiągnięcia ostatecznego dołka przed 25 grudnia w latach midterm",
+"gdzie": "Analiza → Cykle → Cycle BTC → Cykle BTC",
+"laczy_z": "Zakupy pod koniec roku midterm",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Zakupy pod koniec roku midterm"
+}
+],
+"pomysly": [],
+"dane": [
+{
+"dane": "Znormalizowane indeksy zwrotów świątecznych dla wszystkich aktywów alternatywnych",
+"po_co": "Umożliwienie szerszego porównania zachowania altcoinów w oknach świątecznych",
+"zrodlo_darmowe": "wewnętrzna baza danych",
+"gdzie": "Analiza → Cykle → Cykle BTC"
+}
+]
+},
 {
 "id": "nV7tjtX9bRE",
 "title": "Bitcoin: 'Twas The Night Before Christmas",

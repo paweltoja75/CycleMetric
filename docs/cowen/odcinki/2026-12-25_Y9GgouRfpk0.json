@@ -1,0 +1,191 @@
+{
+ "streszczenie": "W tym odcinku Benjamin Cowen analizuje historyczne zachowanie Bitcoina wokół okresu świątecznego oraz w trakcie mid-term years (lat międzysesyjnych/wyborczych). Autor omawia koncepcję 'The Ghost of Christmas Past', wskazując, że w większości takich lat główne spadki i kapitulacje miały miejsce przed Bożym Narodzeniem. Porównuje obecną sytuację cenową (okolice 50 tys. USD) do analogicznych okresów z 2018 i 2022 roku, zwracając uwagę na powtarzalność schematów spadkowych i późniejszą stabilizację. Wskazuje, że deterministyczny niedźwiedzi sentyment pod koniec roku rzadko znajduje odzwierciedlenie w długoterminowych statystykach. W filmie zaprezentowano wykresy Year-to-Date ROI, roczne okna porównawcze oraz analizę kapitulacji na interwałach dziennych i tygodniowych. Ostatecznie autor sugeruje, że rynkowa zmienność w okresie letnim oraz jesiennym często wywołuje niepotwierdzone obawy, podczas gdy kluczowe dołki cykliczne bywają już za inwestorami.",
+ "teza_glowna": "W latach mid-term, do czasu Świąt Bożego Narodzenia, większość strat i kapitulacji Bitcoina ma już zazwyczaj charakter historycznie przeszły.",
+ "nastawienie": "mieszany",
+ "horyzont": "cykl / miesiące",
+ "os_czasu": [
+  {
+   "czas": "00:00",
+   "co_mowi": "Hey everyone, welcome back into the CryptoVerse. Today we're going to talk about Bitcoin, the ghost of Christmas past.",
+   "co_widac": "Wykres Year-to-Date ROI (BTC), czarny motyw, widoczny prelegent w lewym górnym rogu, po lewej panel wyszukiwania.",
+   "wniosek": "Wstęp do analizy sezonowości Bitcoina pod koniec roku."
+  },
+  {
+   "czas": "00:40",
+   "co_mowi": "So if you look at the ROI around Christmas, we can look at prior Christmases... 2025 you can see Bitcoin sold off after Christmas.",
+   "co_widac": "Wykres YTD ROI w oknie wokół Bożego Narodzenia (Christmas ROI Window), widoczne linie dla lat 2021, 2024, 2025.",
+   "wniosek": "Porównanie zachowania ceny Bitcoina tuż po świętach w różnych latach."
+  },
+  {
+   "czas": "01:55",
+   "co_mowi": "At the time of this recording, Bitcoin is currently trading just below 50,000 dollars... and you know it often is a very common pattern after large drops.",
+   "co_widac": "Wykres świecowy TradingView, para BTC/USD, interwał dzienny, cena w okolicach 49,450 USD, widoczne średnie kroczące (biała i różowa).",
+   "wniosek": "Analiza bieżącej ceny w pobliżu 50k USD i powtarzalności schematów po krachach."
+  },
+  {
+   "czas": "03:30",
+   "co_mowi": "I have said that I think Bitcoin would drop between about 66 to 74 percent from the all-time high by the end of the mid-term year.",
+   "co_widac": "Wykres TradingView z zaznaczonym prostokątem spadku, odręczne napisy na ekranie '66 - 74%', cena poniżej 50k USD.",
+   "wniosek": "Szacowanie głębokości korekty w oparciu o historyczne bessa mid-term."
+  },
+  {
+   "czas": "07:00",
+   "co_mowi": "In a lot of prior mid-term years by Christmas, the low was either in like in 2018 and in 2022... or in the case of 2014, it was close to being in.",
+   "co_widac": "Wykres cykli BTC, zaznaczone linie pionowe dla okresów grudniowych w latach 2014, 2018, 2022.",
+   "wniosek": "Większość dołków w latach mid-term została ustanowiona najpóźniej do Świąt."
+  },
+  {
+   "czas": "09:40",
+   "co_mowi": "If you look at 2025, we actually went down a lot after Christmas, same thing in 2024. A lot of times in mid-term years, most of the losses from the bear market have already occurred.",
+   "co_widac": "Wykres Christmas ROI Window z widocznymi rocznymi ścieżkami zwrotu.",
+   "wniosek": "Różnice w zachowaniu aktywów w okresach poświątecznych w zależności od typu roku."
+  }
+ ],
+ "wykresy": [
+  {
+   "nazwa": "Year-to-Date ROI (Christmas ROI Window)",
+   "zrodlo": "ITC app",
+   "symbol": "BTC",
+   "interwal": "dzienny",
+   "wskazniki": [
+    "Year-to-Date ROI",
+    "Pre-Halving Window"
+   ],
+   "co_pokazuje": "Zwrot z inwestycji od początku roku z perspektywą okna świątecznego (-60 do +180 dni)",
+   "czas": "00:40"
+  },
+  {
+   "nazwa": "Wykres cenowy BTC z analizą obsunięć",
+   "zrodlo": "TradingView",
+   "symbol": "BTC/USD",
+   "interwal": "dzienny",
+   "wskazniki": [
+    "SMA",
+    "Range Tool"
+   ],
+   "co_pokazuje": "Historyczne spadki o 66-74% i poziomy cenowe w okolicach 50k USD",
+   "czas": "01:55"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "Christmas ROI Window",
+   "definia": "Procentowy zwrot YTD znormalizowany wokół 25 grudnia w oknie -60 do +180 dni",
+   "odczyt_teraz": "Waha się w zależności od wybranego roku mid-term",
+   "interpretacja": "Pokazuje, czy dołek bessy w danym cyklu wydarzył się przed czy po świętach",
+   "nowy": false
+  },
+  {
+   "nazwa": "Mid-term Year Drawdown",
+   "definia": "Maksymalne obsunięcie od ATH w latach międzysesyjnych (zazwyczaj 66-74%)",
+   "odczyt_teraz": "Około 67% spadku od szczytu w obecnym cyklu",
+   "interpretacja": "Pozwala oszacować modelowy zakres docelowy dla korekty mid-term",
+   "nowy": false
+  }
+ ],
+ "poziomy_cenowe": [
+  {
+   "aktywo": "BTC",
+   "poziom": "50000",
+   "rola": "psychologiczny poziom handlu w momencie nagrania"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "43000",
+   "rola": "dolny szacunek spadku (66%)"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "32000",
+   "rola": "głęboki szacunek spadku (74%)"
+  }
+ ],
+ "daty_i_analogie": [
+  "2014",
+  "2015",
+  "2018",
+  "2019",
+  "2022",
+  "2023",
+  "2024",
+  "2025",
+  "cykl midterm"
+ ],
+ "makro": [
+  "Brak szczegółowych wątków makroekonomicznych; skupienie na cykliczności kalendarzowej i strukturze rynku kryptowalut."
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "Bitcoin powtarza schemat lat mid-term (2018, 2022), gdzie dołek następuje przed lub w okolicach grudnia",
+   "to": "Większość strat wynikających z bessy jest już za inwestorami przed Świętami",
+   "prawdopodobienstwo": "wysokie historycznie",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": "<",
+     "prog": 50000
+    }
+   ]
+  }
+ ],
+ "cytaty": [
+  {
+   "czas": "00:00",
+   "tekst": "Hey everyone, and thanks jumping back into the crypto verse. Today, we're going to talk about Bitcoin, the ghost of Christmas past."
+  },
+  {
+   "czas": "03:30",
+   "tekst": "I have said that I think Bitcoin would drop between about 66 to 74 percent from the all-time high by the end of the mid-term year."
+  },
+  {
+   "czas": "07:00",
+   "tekst": "In a lot of prior mid-term years by Christmas, the low was either in like in 2018 and in 2022."
+  }
+ ],
+ "co_nowego": [
+  "Szczegółowa analiza zachowania ceny w ujęciu 'Ghost of Christmas Past' z perspektywy lat mid-term"
+ ],
+ "kluczowe_punkty": [
+  "W latach mid-term dołek bessy ma tendencję do pojawiania się przed Bożym Narodzeniem.",
+  "Większość historycznych strat w tych latach występuje przed końcem grudnia.",
+  "Obecny poziom cenowy w okolicach 50 tys. USD wpisuje się w modelowy spadek o 66-74% od ATH.",
+  "Panika i wyprzedaż w okresie świątecznym lub tuż po nim rzadko oznaczają nowe absolutne minima cyklu w latach mid-term.",
+  "Porównania z rokiem 2018 i 2022 pokazują podobne wzorce zachowania po dużych kapitulacjach."
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Cykle",
+   "co_wyjasnia": "Sezonowość rynkowa w latach midterm i zachowanie ceny wokół świąt Bozego Narodzenia",
+   "sugestia": "Rozbudować widok o dodatkowe statystyki prawdopodobieństwa osiągnięcia ostatecznego dołka przed 25 grudnia w latach midterm",
+   "gdzie": "Analiza → Cykle → Cycle BTC → Cykle BTC",
+   "laczy_z": "Zakupy pod koniec roku midterm",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Zakupy pod koniec roku midterm"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [],
+ "potrzebne_dane": [
+  {
+   "dane": "Znormalizowane indeksy zwrotów świątecznych dla wszystkich aktywów alternatywnych",
+   "po_co": "Umożliwienie szerszego porównania zachowania altcoinów w oknach świątecznych",
+   "zrodlo_darmowe": "wewnętrzna baza danych",
+   "gdzie": "Analiza → Cykle → Cykle BTC"
+  }
+ ],
+ "transkrypcja": "[00:00] Hey everyone and thanks jumping back into the cryptoverse. Today we're going to talk about bitcoin, the ghost of Christmas past. If you guys like the content make sure you subscribe to the channel, get the video a thumbs up and also check out the holiday sale on into the cryptoverse premium at intothecryptoverse.com. You can use the coupon code holiday at checkout.\n[00:23] So I'm also recording this video on December 24 because I'm not going to be recording a video on Christmas. But I just thought to kind of follow up with a video on the 24th just kind of look again at how does Bitcoin normally do around Christmas time. So if you look at the ROI around Christmas, we can look at prior Christmases, 2025 you can see Bitcoin sold off after Christmas.\n[00:49] 2024 you can see Bitcoin also sold off after Christmas, but the thing that is more important to look at is to look at what has Bitcoin done after Christmas in midterm years, and so you have your 2022 where Bitcoin went up after Christmas, you have 2018 where Bitcoin went down slightly after Christmas, but the low was already in, and then you have 2014 where Bitcoin went down after Christmas, and it led us to a new low.\n[01:22] So, if you average the last three pre, or sorry if you average the last three midterm years, let me not include that, that actually averages the last four. If we average the last three, you can see that on average, maybe there's a little bit of weakness in Bitcoin, um but in two of the three times, the low was already in, and in one of the three, the low was still ahead of us.\n[01:49] So, it's hard to know right, like it's hard to know for sure which way it's going to play out. At the time of this recording, Bitcoin is currently trading just below $50,000, and you know, it often this is a very sort of a very common pattern after after large drops, you can see in February of 2026, we capitulated down and then we just kind of zigzag around for a while.\n[02:19] Uh, look at the same thing and in going into the summer, right? Like a big low, we just kind of zigzag around for a while. And and kind of something similar in um in November as well, right? Like a big capitulation, we just zigzag around. So, what you're seeing right now is is a really common pattern uh for this year.\n[02:29] But as we're later in the year, it it doesn't make as much sense to be deterministically bearish, right? Like it it made sense to be deterministically bearish throughout the year, right? To be bearish at at at all these other periods. And you know, once you get around the Christmas period in midterm years,\n[02:53] it it doesn't normally pay to be as bearish. Like yes, price could go lower, um, but the the the downside historically by Christmas time is mostly behind us. At least if history is any indication. So, in one of the three times we did go lower, right? In in 2014, going into 2015, and then we even again tested that low in August of of that year as well.\n[03:21] But by Christmas time, most of the losses are behind us. Now, throughout this year, I have said that I think Bitcoin will drop between about 66 to 74% from the all-time high by the end of the midterm year. And you can see that as measured from the high, Bitcoin dropped about 67%.\n[03:49] The way I came up with that number, it was not rocket science, right? It wasn't anything like that, it was just looking at Bitcoin's prior bear markets and saying that the first bear market had about a 94% drop, and then the second one was about 87, the third one was around 84, and then the fourth one was around 77.\n[04:13] So, what I thought was, okay, well the next one maybe will be around 70, and the reason why I said 70 was because in 2019, which I've drawn a lot of comparisons to, that ended up being about a 71% drop. Right, it doesn't usually make a lot of sense to just pick a single number because oftentimes Bitcoin doesn't bottom at that exact number.\n[04:38] So I said somewhere between 66 to the downside and then 74 to the upside. So if you think about a 66 to 74% drop, a 66% drop would have put the low um at around 43,000 or so, whereas a 74% drop would put the low at around 32 to 33,000. And then in terms of a four-year cycle low, I would I would likely expect it to be in the in the back half of Q4 or the front half of Q1.\n[05:16] So, in terms of like drawing it on on the chart, sometime between say mid-November to uh mid-February. Now, when we started when we started it, I said the low could be as early as October, because an October low would be about one year from the top, right? It'd be about about 52 weeks.\n[05:42] And so I suggested that we could see a low as early as October. There's some cases where it could have even come earlier than that, right? Like it's not like it was impossible for a low to have occurred earlier in the year, especially if we had deteriorated a lot more back then. But the reason why, I mean, I know a lot of people think this bear market has gone on a long time and it has.\n[06:09] But they draw based on what happened in 2021, 2022, and the 2018 bear market, and those were about a year. But in 2014, sorry 2013 to 2015, that bear market was actually closer to about 59 to 60 weeks. And if you if you include the low in August, later that year, that ended up being about 90 weeks.\n[06:25] So, I know that like a a bear market in this case that has lasted at least 60 weeks, right? And if that's the low, then it was about a 60-week bear market. I know a bear market that like seems longer, but remember, we have seen those bear markets before. It's not like those bear markets haven't existed. They have.\n[06:47] So, hopefully you can view it through that lens and say, you know what, what what I think is is the most prudent thing to do here when you sort of talk about the ghost of Christmas past, is to say in a lot of prior midterm years by Christmas, the low was either in, like in 2018 and in 2022,\n[07:18] right? Like the low was either in or in the case of 2014, it was close to being in. So, normally by the time you have Christmas time, most of the losses are already behind you in terms of the bear market.\n[07:32] So, if you were to look at the 2013 bear market, by Christmas time, you know, Bitcoin had already dropped like 75%. I mean, from that point on, we did drop more, but it was it was relative it was relatively short lived and I mean, I don't know exactly what it is, I could look at at the daily time frame and and see very quickly if you guys want an exact number.\n[07:54] Um, so if you look at it from December 25th to the actual low, I mean it went that was a sizable drop, but also, I mean also back then um there wasn't we weren't really looking at a capitulation low in December. It was still a higher low.\n[08:20] This time we've had more of a capitulation low. Um, you can see back then we had multiple capitulations. We also had one out in like the August to September time frame of of 2015. Now, in 2018, when you look at the the December 25th, so we actually rallied into Christmas in 2018.\n[08:38] You see that? Like we had a we had a rally into the 20th, and then we rallied again on the 24th, but then from the local high on the 24th, Bitcoin then dropped about 20 21%. Now, that did not lead us to a new low, but it did lead us to about a 20% drop.\n[09:00] So, we could we could quickly compare that just because, hey, like, you know, there have been some similarities between 2018 and 2026. We already have taken out the December 22 high. You can see we are now at at a at a new local high. We're not as high as as 51k, maybe by tomorrow we will be.\n[09:20] But uh let's just say a 21% drop from 51,000 would just basically be a sweep of the prior low if we were to repeat 2018 and get that 20% drop. So, the point is is like when we when we talk about what does Bitcoin do around Christmas in midterm years, it's actually different than a lot of the other years.\n[09:40] If you look at 2025, we actually went down a lot after Christmas, same thing in 2024. A lot of times in midterm years, most of the losses from the bear market had have already occurred. It's possible that we could inch back down a little bit like in the case of 2015, and in 2018 we had a 20% drop after Christmas, but in that case the low was already in.\n[10:10] But in those cases, it it never made sense to be the one panic selling in Christmas of a midterm year, right? So like if you panic sold Bitcoin in Christmas of 2022, you basically sold a little bit off the lows.\n[10:24] If you panic sold in Christmas in 2018, you probably felt like a genius when Bitcoin dropped 20%, but then by the summer you probably felt like an idiot. In 2014, if you sold Bitcoin at at Christmas, you would have felt good for a little for a a little while, but then you look at the bull market that happened and it it probably didn't make a whole lot of sense.\n[10:48] And if you look at the bear market that had already occurred, you were selling kind of in the back third of of that bear market. So, I tend to think that the time to be deterministically bearish is from Q4 of a post-halving year to Q4 of midterm year. Beyond that to be open to price revisiting the lows and in one of the three cases putting in a new low, but not to be as deterministically bearish.\n[11:19] My forecast in general for 2027 would be to there's going to be a lot of volatility for sure, but my guess is that we'll set a local high around the summer, like June, July, and then we'll set a local low in August to September. That doesn't mean necessarily needs to be a new low, but just I'd be looking at a at a local high around the summer time and then a local low around August to September.\n[11:50] And we've actually seen that in every pre-halving year, right? 2019 we rallied into the summer and saw weakness into August, September. In that case we went lower. I'm not forecasting as far out as that. I'm just saying I think there is strength in the summer, uh and then weakness into August, September.\n[12:06] 2023 was the same thing, strength into the summer, weakness into August, September. And then 2015 was um kind of similar, right? You can see there was strength into July and then weakness into August, September. So that's what I would guess is you'll see strength into the summer, weakness into August, September, and there'll likely be some volatility around that um that make people second guess everything, right? Whether there's a correction in the new year, um you know, or or right after Christmas, whenever, often these things will happen and they'll make people kind of second guess their resolve.\n[12:45] But those are my views, and that's the video on the Ghost of Christmas Past. If you guys like the content, make sure you subscribe to the channel, get the video a thumbs up, and use the coupon code holiday at checkout to get a discount on your first ITC invoice. If you go for the yearly pairing, it'll be a 40% discount.\n[13:01] So, hopefully by looking at the Ghost of Christmas Past, we can get a better idea of what to expect in the future. Unfortunately, we cannot jump ahead and look at the ghosts of Christmas future to know what will happen in the future, but we can at least look to see what happened in the past to try to help better understand what might happen in the present.\n[13:22] I'll see you guys next time. Bye.",
+ "_model": "gemini-3.5-flash-lite",
+ "_model_transkrypcji": "gemini-3.5-flash-lite",
+ "_video": {
+  "id": "Y9GgouRfpk0",
+  "title": "Bitcoin: The Ghost of Christmas Past",
+  "published": "2026-12-25",
+  "published_at": "2026-12-25T17:46:36+00:00",
+  "url": "https://www.youtube.com/watch?v=Y9GgouRfpk0",
+  "short": false,
+  "ch": "Benjamin Cowen",
+  "chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+  "file": "odcinki/2026-12-25_Y9GgouRfpk0.md"
+ }
+}
