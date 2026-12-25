@@ -11,6 +11,37 @@ export interface ChristmasWindowSummary {
   series: ChristmasWindowSeries[];
   medianAll: Array<[number, number]>;
   medianMidterm: Array<[number, number]>;
+  denseMedianAll: Array<[number, number]>;
+  denseMedianMidterm: Array<[number, number]>;
+}
+
+export const MIDTERM_BOTTOM_WINDOW = {
+  startDay: -34,
+  endDay: 20,
+  label: 'Okno Dna Cyklu 4-letniego (21 lis - 14 sty)',
+} as const;
+
+export function isInMidtermBottomWindow(d: number): boolean {
+  return d >= MIDTERM_BOTTOM_WINDOW.startDay && d <= MIDTERM_BOTTOM_WINDOW.endDay;
+}
+
+export function computeDenseMedian(series: ChristmasWindowSeries[]): Array<[number, number]> {
+  if (!series.length) return [];
+  const res: Array<[number, number]> = [];
+  for (let d = -60; d <= 180; d++) {
+    const vals: number[] = [];
+    for (const s of series) {
+      const hit = s.pts.find(([day]) => day === d);
+      if (hit != null) {
+        vals.push(hit[1]);
+      }
+    }
+    if (vals.length > 0) {
+      vals.sort((a, b) => a - b);
+      res.push([d, vals[Math.floor(vals.length / 2)]]);
+    }
+  }
+  return res;
 }
 
 export function isMidtermYear(y: number): boolean {
@@ -19,7 +50,7 @@ export function isMidtermYear(y: number): boolean {
 
 export function calculateChristmasWindow(closes: Point[]): ChristmasWindowSummary {
   if (!closes.length) {
-    return { series: [], medianAll: [], medianMidterm: [] };
+    return { series: [], medianAll: [], medianMidterm: [], denseMedianAll: [], denseMedianMidterm: [] };
   }
   const closesMap = new Map<number, number>();
   for (const [t, p] of closes) {
@@ -77,5 +108,7 @@ export function calculateChristmasWindow(closes: Point[]): ChristmasWindowSummar
       medianMidterm.push([d, valsMidterm[Math.floor(valsMidterm.length / 2)]]);
     }
   }
-  return { series, medianAll, medianMidterm };
+  const denseMedianAll = computeDenseMedian(series);
+  const denseMedianMidterm = computeDenseMedian(series.filter((s) => s.isMidterm));
+  return { series, medianAll, medianMidterm, denseMedianAll, denseMedianMidterm };
 }

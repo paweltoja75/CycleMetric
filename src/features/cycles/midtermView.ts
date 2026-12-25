@@ -1,7 +1,8 @@
 import { getData } from '../../core/store';
 import { midtermAccumulator } from '../../math/riskTools';
 import { decemberReturns } from '../../math/cycleMetrics';
-import { calculateChristmasWindow } from '../../math/christmasWindow';
+import { calculateChristmasWindow, MIDTERM_BOTTOM_WINDOW, isInMidtermBottomWindow } from '../../math/christmasWindow';
+import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { fx, live, sgn, usd } from '../ui';
 
 /**
@@ -27,15 +28,63 @@ export function mountMidterm(el: HTMLElement): void {
       const list = xmasFilter === 'midterm' ? win.series.filter((s) => s.isMidterm) : win.series;
       const getValAt = (pts: Array<[number, number]>, d: number) => pts.find(([day]) => day === d)?.[1] ?? null;
       const medPts = xmasFilter === 'midterm' ? win.medianMidterm : win.medianAll;
+      const MIDTERM_COLORS: Record<number, string> = {
+        2014: '#38bdf8',
+        2018: '#a855f7',
+        2022: '#f97316',
+        2026: '#ec4899',
+      };
+      const chartSeries: LineSeries[] = list.map((s) => ({
+        name: `${s.year}`,
+        color: MIDTERM_COLORS[s.year] ?? (s.isMidterm ? '#38bdf8' : 'rgba(148, 163, 184, 0.4)'),
+        width: s.isMidterm ? 1.8 : 1.2,
+        pts: s.pts,
+      }));
+      const denseMed = xmasFilter === 'midterm' ? win.denseMedianMidterm : win.denseMedianAll;
+      if (denseMed.length > 0) {
+        chartSeries.push({
+          name: xmasFilter === 'midterm' ? 'Mediana midterm' : 'Mediana',
+          color: '#10b981',
+          width: 2.6,
+          pts: denseMed,
+        });
+      }
       out.innerHTML = `<div class="pills" style="padding:4px 0">
         <button data-xf="midterm" class="${xmasFilter === 'midterm' ? 'on' : ''}">Tylko lata midterm</button>
         <button data-xf="all" class="${xmasFilter === 'all' ? 'on' : ''}">Wszystkie lata</button>
       </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:6px 0 2px">
+        <span class="chip" style="background:rgba(16,185,129,0.15);color:var(--ok,#10b981);border:1px solid rgba(16,185,129,0.35);font-size:11px">Okno Dna Cyklu 4-letniego (21 lis - 14 sty)</span>
+        <span class="sm">baza: 25 XII = 1,00×</span>
+      </div>
+      <div data-xmas-ro class="sm" style="min-height:18px;margin-bottom:2px"></div>
+      <div data-xmas-chart style="margin:4px 0 8px;height:220px"></div>
       <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:4px"><thead><tr class="sm"><th style="text-align:left">Rok</th><th style="text-align:right">-60d</th><th style="text-align:right">-30d</th><th style="text-align:right">25 XII</th><th style="text-align:right">+30d</th><th style="text-align:right">+90d</th><th style="text-align:right">+180d</th></tr></thead><tbody>
       ${list.map((s) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 2px"><b>${s.year}</b>${s.isMidterm ? ' <span class="chip" style="font-size:10px;padding:1px 4px">midterm</span>' : ''}</td><td style="text-align:right">${mult(getValAt(s.pts, -60))}</td><td style="text-align:right">${mult(getValAt(s.pts, -30))}</td><td style="text-align:right">1.00×</td><td style="text-align:right">${mult(getValAt(s.pts, 30))}</td><td style="text-align:right">${mult(getValAt(s.pts, 90))}</td><td style="text-align:right">${mult(getValAt(s.pts, 180))}</td></tr>`).join('')}
       <tr style="border-top:2px solid var(--d);font-weight:700"><td style="padding:5px 2px">Mediana</td><td style="text-align:right">${mult(getValAt(medPts, -60))}</td><td style="text-align:right">${mult(getValAt(medPts, -30))}</td><td style="text-align:right">1.00×</td><td style="text-align:right">${mult(getValAt(medPts, 30))}</td><td style="text-align:right">${mult(getValAt(medPts, 90))}</td><td style="text-align:right">${mult(getValAt(medPts, 180))}</td></tr>
       </tbody></table>
       <p class="sm" style="margin-top:6px">Sezonowość wokół Świąt (Christmas ROI Window): znormalizowana ścieżka zwrotu BTC od -60 do +180 dni względem 25 grudnia (25 XII = 1,00×).</p>`;
+      const chartEl = out.querySelector<HTMLElement>('[data-xmas-chart]');
+      if (chartEl) {
+        new MultiChart(chartEl, chartSeries, {
+          height: 220,
+          xMode: 'number',
+          xLabel: (x: number) => (x === 0 ? '25 XII' : `${x > 0 ? '+' : ''}${x}d`),
+          fmtL: (v: number) => `${fx(v, 2)}×`,
+          hlinesL: [{ y: 1.0, color: 'rgba(148, 163, 184, 0.25)' }],
+          vlines: [
+            { x: MIDTERM_BOTTOM_WINDOW.startDay, label: '21 lis · Okno dna', color: '#10b981' },
+            { x: 0, label: '25 XII', color: '#f59e0b' },
+            { x: MIDTERM_BOTTOM_WINDOW.endDay, label: '14 sty · Okno dna', color: '#10b981' },
+          ],
+          readout: out.querySelector<HTMLElement>('[data-xmas-ro]'),
+          xReadout: (x: number) => {
+            const dStr = x === 0 ? '25 XII (baza 1,00×)' : `${x > 0 ? '+' : ''}${x}d od 25 XII`;
+            const inWin = isInMidtermBottomWindow(x);
+            return `${dStr}${inWin ? ' · Okno dna cyklu 4-letniego' : ''}`;
+          },
+        });
+      }
       out.querySelectorAll<HTMLButtonElement>('[data-xf]').forEach((btn) => {
         btn.onclick = () => {
           xmasFilter = btn.dataset.xf as 'all' | 'midterm';

@@ -489,6 +489,16 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.58.21",
+      "data": "25.12.2026",
+      "tytul": "Wykres znormalizowanego zwrotu i okno dna cyklu wokół 25 XII; Dodanie kalendarzowego okna dołka cyklu do obserwacji dna; Szablon promptowani",
+      "punkty": [
+        "W widoku 'Święta (-60/+180d)' w karcie zakupów pod koniec roku midterm dodano interaktywny wykres znormalizowanego zwrotu z zaznaczonym Oknem Dna Cyklu 4-letniego (21 lis - 14 sty) oraz medianą ścieżki.",
+        "W karcie Obserwacja dna i szczytu w Kompasie dodano nowy warunek: 'Kalendarzowe okno dołka cyklu (21 listopada – 14 stycznia)', wskazujący aktywność okna czasowego formowania się dna cyklu.",
+        "Wdrożono szablon promptowania AIMS (Actor, Input, Mission, Shape) w zakładce Raporty → Notatki oraz w sekcji analiz ekspertów."
+      ]
+    },
+    {
       "wersja": "1.57.21",
       "data": "25.12.2026",
       "tytul": "Sezonowość wokół Świąt (Christmas ROI Window); Moduł symulatora AI Coach w decyzjach w ciemno",
@@ -549,14 +559,6 @@
       "tytul": "Globalna płynność netto z poziomami 25 i 30 bln USD",
       "punkty": [
         "W karcie Płynność netto Fed dodano przełącznik Global Net Liquidity z czytelnymi poziomami referencyjnymi na 25 i 30 bilionów USD."
-      ]
-    },
-    {
-      "wersja": "1.52.19",
-      "data": "24.12.2026",
-      "tytul": "Chart Lab: stała wielkość wykresu także bez pełnego ekranu",
-      "punkty": [
-        "W zwykłym widoku Chart Lab wskaźniki też nie zwężają już wykresu. Są pod nim: przewiń palcem po wykresie albo dotknij „↓ Wskaźniki”."
       ]
     }
   ]

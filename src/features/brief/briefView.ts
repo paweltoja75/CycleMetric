@@ -8,6 +8,7 @@ import { cachedArticles, loadArticles } from '../../core/articleFeed';
 import { closeness, condText, outlook, scenarioState, stateLabel } from '../../math/expertScenarios';
 import { metricValues } from './scenarioValues';
 import { MOOD_LABEL, MOODS, consensusSentence, expertConsensus, expertTheses, reviewMonths, whoTag, type ExpertThesis } from '../../math/expertTheses';
+import { buildAimsPrompt } from '../../math/aims';
 
 /**
  * Raporty → Notatki (BRIEF) i Scenariusze.
@@ -92,6 +93,15 @@ function formHtml(): string {
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><select class="fld" id="b-c" style="margin:0">${CATS.map((c) => `<option>${c}</option>`).join('')}</select>
     <input class="fld" id="b-p" list="b-pl" value="BTC/USD" style="margin:0" aria-label="Para"><datalist id="b-pl">${pairs.map((p) => `<option value="${p}">`).join('')}</datalist></div>
     <textarea class="fld" id="b-b" rows="4" style="padding:10px;margin-top:8px" placeholder="Obserwacja albo teza: co ma się stać i dlaczego"></textarea>
+    <details class="rw" style="margin-top:8px"><summary><span class="sm">Szablon promptowania AIMS (Actor, Input, Mission, Shape)</span></summary>
+      <div style="margin-top:6px;display:flex;flex-direction:column;gap:6px">
+        <input class="fld" id="aims-a" placeholder="Actor (rola, np. Analityk On-Chain)" style="margin:0">
+        <input class="fld" id="aims-i" placeholder="Input (dane wejściowe, np. wskaźnik ryzyka, SOPR)" style="margin:0">
+        <input class="fld" id="aims-m" placeholder="Mission (zadanie dla AI, np. oceń prawdopodobieństwo szczytu)" style="margin:0">
+        <input class="fld" id="aims-s" placeholder="Shape (format wyniku, np. 3 wnioski i rekomendacja)" style="margin:0">
+        <button class="chip" data-aims-insert style="min-height:36px;margin-top:4px">Wstaw AIMS do treści</button>
+      </div>
+    </details>
     <input class="fld" id="b-g" placeholder="Tagi, np. fed, cpi, dno">
     <div data-rev style="display:none"><div class="sm">Oceń tezę za:</div><div class="pills">${[3, 6, 12].map((x, i) => `<button data-rv="${x}" class="${i === 2 ? 'on' : ''}">${x} mies.</button>`).join('')}</div></div>
     <label class="row" style="min-height:48px"><span>Dołącz migawkę stanu (cena, ryzyko, DCA, BTC w złocie)</span><input type="checkbox" id="b-s" checked style="width:22px;height:22px;accent-color:var(--p)"></label>
@@ -134,6 +144,15 @@ function expertsHtml(list: ExpertThesis[], notes: NoteRow[]): string {
       <div class="big" style="font-size:18px;margin-top:4px">${esc(c.label)}</div>${bar}
       <p class="sm">${esc(consensusSentence(c, 30, false))} Tezy zbierają automaty z filmów i artykułów (te same co w Wiadomościach). „Śledź tezę” zapisze ją w Moich notatkach z terminem oceny, żeby po czasie sprawdzić, kto miał rację.</p>
       ${rates.length ? `<p class="sm">Skuteczność śledzonych: ${rates.map((r) => `${esc(r.w)} <b>${Math.round((r.rate ?? 0) * 100)}%</b> (${r.n})`).join(', ')}.</p>` : ''}</div>
+    <div class="card"><details class="rw"><summary><b>Szablon promptowania AIMS</b> (Actor, Input, Mission, Shape)</summary>
+      <div style="margin-top:8px;display:flex;flex-direction:column;gap:6px">
+        <input class="fld" id="ex-aims-a" placeholder="Actor (np. Starszy Analityk Cyklu)" style="margin:0">
+        <input class="fld" id="ex-aims-i" placeholder="Input (np. Tezy ekspertów i dane on-chain)" style="margin:0">
+        <input class="fld" id="ex-aims-m" placeholder="Mission (np. Porównaj tezy z danymi i wskaż sprzeczności)" style="margin:0">
+        <input class="fld" id="ex-aims-s" placeholder="Shape (np. Tabela z oceną wiarygodności)" style="margin:0">
+        <div class="row" style="gap:8px;margin-top:4px"><button class="chip" data-ex-copy style="min-height:36px">Kopiuj prompt AIMS</button><button class="chip" data-ex-save style="min-height:36px">Zapisz jako notatkę</button></div>
+      </div>
+    </details></div>
     ${names.length > 1 ? `<div class="pills">${names.map((n) => `<button data-xwho="${esc(n)}" class="${who === n ? 'on' : ''}" style="min-height:36px">${esc(n)}</button>`).join('')}</div>` : ''}
     ${shown.length ? shown.slice(0, 40).map((x) => expertCard(x, notes.find((n) => n[6]?.src === x.id))).join('') : '<div class="card"><p class="sm">Czekam na tezy z filmów i artykułów. Lista ładuje się z tych samych automatów co Wiadomości.</p></div>'}`;
 }
@@ -168,6 +187,31 @@ export function mountBrief(el: HTMLElement): void {
       const x = allExperts().find((e) => e.id === card.dataset.xid);
       if (btn && x) btn.onclick = () => { const m = followExpert(x); window.__CM_TOAST__?.(`Śledzisz tezę. Ocena za ${m} mies. w Moich notatkach.`); render(); };
     });
+    const exCopy = el.querySelector<HTMLElement>('[data-ex-copy]');
+    if (exCopy) exCopy.onclick = () => {
+      const a = (el.querySelector('#ex-aims-a') as HTMLInputElement)?.value || '';
+      const i = (el.querySelector('#ex-aims-i') as HTMLInputElement)?.value || '';
+      const m = (el.querySelector('#ex-aims-m') as HTMLInputElement)?.value || '';
+      const s = (el.querySelector('#ex-aims-s') as HTMLInputElement)?.value || '';
+      const prompt = buildAimsPrompt({ actor: a, input: i, mission: m, shape: s });
+      void navigator.clipboard?.writeText(prompt);
+      window.__CM_TOAST__?.('Skopiowano prompt AIMS do schowka');
+    };
+    const exSave = el.querySelector<HTMLElement>('[data-ex-save]');
+    if (exSave) exSave.onclick = () => {
+      const a = (el.querySelector('#ex-aims-a') as HTMLInputElement)?.value || '';
+      const i = (el.querySelector('#ex-aims-i') as HTMLInputElement)?.value || '';
+      const m = (el.querySelector('#ex-aims-m') as HTMLInputElement)?.value || '';
+      const s = (el.querySelector('#ex-aims-s') as HTMLInputElement)?.value || '';
+      const prompt = buildAimsPrompt({ actor: a, input: i, mission: m, shape: s });
+      const now = Date.now();
+      const meta: NoteMeta = { id: 'n' + now.toString(36), t: now, tags: ['aims', 'prompt'], pair: 'BTC/USD', kind: 'note' };
+      rows().unshift(['Szablon AIMS', new Date(now).toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' }), prompt, 'CYKL', 0, null, meta]);
+      persist();
+      window.__CM_TOAST__?.('Zapisano szablon AIMS jako notatkę');
+      mode = 'mine';
+      render();
+    };
     if (!fetched) {
       fetched = true;
       void Promise.allSettled([loadCowen(), loadArticles()]).then(() => { if (el.isConnected && mode === 'experts') render(); });
@@ -192,6 +236,16 @@ export function mountBrief(el: HTMLElement): void {
     bindMode();
     const q = <T extends HTMLElement>(s: string) => el.querySelectorAll<T>(s);
     q('[data-bnew]').forEach((b) => (b.onclick = () => { editing = true; render(); }));
+    q('[data-aims-insert]').forEach((b) => (b.onclick = () => {
+      const a = (el.querySelector('#aims-a') as HTMLInputElement).value;
+      const i = (el.querySelector('#aims-i') as HTMLInputElement).value;
+      const m = (el.querySelector('#aims-m') as HTMLInputElement).value;
+      const s = (el.querySelector('#aims-s') as HTMLInputElement).value;
+      const prompt = buildAimsPrompt({ actor: a, input: i, mission: m, shape: s });
+      const ta = el.querySelector('#b-b') as HTMLTextAreaElement;
+      ta.value = ta.value ? ta.value + '\n\n' + prompt : prompt;
+      window.__CM_TOAST__?.('Wstawiono szablon AIMS');
+    }));
     q('[data-bcancel]').forEach((b) => (b.onclick = () => { editing = false; render(); }));
     q('[data-nkind]').forEach((b) => (b.onclick = () => {
       kind = b.dataset.nkind as 'note' | 'thesis';

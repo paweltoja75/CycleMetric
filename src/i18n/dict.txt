@@ -2858,3 +2858,30 @@ AI Coach: W strefie paniki i niskiego ryzyka wstrzymywanie się lub sprzedaż to
 AI Coach: Bardzo dobre zarządzanie ryzykiem w strefie przegrzania. Realizacja zysków chroni kapitał przed bessą.|AI Coach: Very good risk management in the overheating zone. Taking profits protects capital from a bear market.
 AI Coach: Kupowanie lub trzymanie przy wysokim ryzyku zwiększa ekspozycję na silną korektę.|AI Coach: Buying or holding at high risk increases exposure to a strong correction.
 AI Coach: Neutralne warunki rynkowe. Kluczem jest trzymanie się planu DCA i kontrolowanie wielkości pozycji.|AI Coach: Neutral market conditions. The key is to stick to the DCA plan and control position size.
+Okno Dna Cyklu 4-letniego (21 lis - 14 sty)|4-Year Cycle Bottom Window (Nov 21 - Jan 14)
+baza: 25 XII = 1,00×|base: Dec 25 = 1.00×
+21 lis · Okno dna|Nov 21 · Bottom window
+14 sty · Okno dna|Jan 14 · Bottom window
+25 XII (baza 1,00×)|Dec 25 (base 1.00×)
+od 25 XII|from Dec 25
+Okno dna cyklu 4-letniego|4-year cycle bottom window
+Mediana midterm|Midterm median
+Kalendarzowe okno dołka cyklu (21 listopada – 14 stycznia)|Calendar cycle bottom window (Nov 21 – Jan 14)
+teraz w oknie (21 listopada – 14 stycznia) · historyczny przedział formowania dołka cyklu|currently in window (Nov 21 – Jan 14) · historical cycle bottom window
+teraz poza oknem · dołek cyklu formował się zwykle między 21 listopada a 14 stycznia|currently outside window · cycle bottom usually formed between Nov 21 and Jan 14
+Szablon promptowania AIMS (Actor, Input, Mission, Shape)|AIMS Prompt Template (Actor, Input, Mission, Shape)
+Actor (rola, np. Analityk On-Chain)|Actor (role, e.g. On-Chain Analyst)
+Input (dane wejściowe, np. wskaźnik ryzyka, SOPR)|Input (data, e.g. risk metric, SOPR)
+Mission (zadanie dla AI, np. oceń prawdopodobieństwo szczytu)|Mission (task for AI, e.g. evaluate peak probability)
+Shape (format wyniku, np. 3 wnioski i rekomendacja)|Shape (output format, e.g. 3 conclusions and recommendation)
+Wstaw AIMS do treści|Insert AIMS into content
+Wstawiono szablon AIMS|AIMS template inserted
+Skopiowano prompt AIMS do schowka|AIMS prompt copied to clipboard
+Zapisano szablon AIMS jako notatkę|AIMS template saved as note
+Actor (np. Starszy Analityk Cyklu)|Actor (e.g. Senior Cycle Analyst)
+Input (np. Tezy ekspertów i dane on-chain)|Input (e.g. Expert theses and on-chain data)
+Mission (np. Porównaj tezy z danymi i wskaż sprzeczności)|Mission (e.g. Compare theses with data and point out contradictions)
+Shape (np. Tabela z oceną wiarygodności)|Shape (e.g. Table with credibility rating)
+Kopiuj prompt AIMS|Copy AIMS prompt
+Zapisz jako notatkę|Save as note
+Szablon AIMS|AIMS Template
