@@ -20,6 +20,16 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.60.21',
+    changes: ['new'],
+    date: '25.12.2026',
+    title: 'Dodanie Holiday ETF Flow oraz Dormant BTC Movement w On-chain i ETF',
+    items: [
+      'Dodano przełącznik \'Holiday ETF Flow\' w wykresie przepływów ETF do analizy sezonowości świątecznej.',
+      'Dodano tryb \'Dormant BTC Movement\' w szczegółach on-chain śledzący ruch uśpionych monet i fale HODL.',
+    ],
+  },
+  {
     version: '1.59.21',
     changes: ['new'],
     date: '25.12.2026',

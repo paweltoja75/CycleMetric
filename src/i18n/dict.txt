@@ -2915,3 +2915,5 @@ Konsultant podejmuje decyzje za nas|A consultant makes decisions for us
 Nie ma żadnej różnicy|There is no difference
 Trener dba o ciągłość, ocenę wykonania planu i ulepszanie procesu w czasie.|A coach ensures continuity, plan execution evaluation, and process improvement over time.
 Poziom 0 dla początkujących, a potem kolejne poziomy w kolejności rozwoju metody Cowena oraz 4C AI Framework dla inwestorów. Każda lekcja ma zadanie w aplikacji. Odhacz, gdy rozumiesz.|Level 0 for beginners, followed by further levels in the order of Cowen method development and 4C AI Framework for investors. Each lesson has an in-app task. Check off when understood.
+Holiday ETF Flow|Holiday ETF Flow
+Dormant BTC Movement|Dormant BTC Movement
