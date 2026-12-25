@@ -2833,3 +2833,5 @@ Obligacje USA zagranicy|Foreign-held Treasuries
 Obligacje USA zagranicznych banków centralnych|US Treasuries of foreign central banks
 Spadek znaczy, że zagranica sprzedaje obligacje USA albo potrzebuje dolarów.|A drop means foreigners sell US Treasuries or need dollars.
 Sprzedaż nowych domów|New home sales
+Regime (2019 vs 2025): Cięcia stóp Fed|Regime (2019 vs 2025): Fed rate cuts
+brak danych historycznych BTC.D|no historical BTC.D data

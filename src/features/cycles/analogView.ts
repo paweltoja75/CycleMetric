@@ -1,6 +1,6 @@
 import { getData } from '../../core/store';
 import { activeRisk } from '../../core/riskSelect';
-import { findAnalogs, type AnalogResult } from '../../math/analog';
+import { findAnalogs, getRegimeComparison, type AnalogResult } from '../../math/analog';
 import { valueAt } from '../../math/stats';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { DAY, dateStr, esc, fx, live, sgn, usd } from '../ui';
@@ -83,10 +83,12 @@ export function mountAnalog(el: HTMLElement): void {
       });
     }
     const aft = (v: number | null) => (v == null ? '—' : `<b class="${v >= 0 ? 'ok' : 'er'}">${sgn(v, 0, '%')}</b>`);
+    const regime = getRegimeComparison(a.t, D.macro);
     const row = (l: string, now: string, then: string) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 2px">${l}</td><td style="text-align:right;padding:5px 2px"><b>${now}</b></td><td style="text-align:right;padding:5px 2px">${then}</td></tr>`;
     const ups = r.list.filter((x) => x.after.d90 != null && x.after.d90 > 0).length;
     const known = r.list.filter((x) => x.after.d90 != null).length;
-    body.innerHTML = `<p style="margin:6px 0">Po ${dateStr(a.t)} BTC: 30 d ${aft(a.after.d30)} · 90 d ${aft(a.after.d90)} · 180 d ${aft(a.after.d180)} · rok ${aft(a.after.d365)}</p>
+    body.innerHTML = `      <p style="margin:6px 0">Po ${dateStr(a.t)} BTC: 30 d ${aft(a.after.d30)} · 90 d ${aft(a.after.d90)} · 180 d ${aft(a.after.d180)} · rok ${aft(a.after.d365)}</p>
+      <p class="sm" style="margin:4px 0"><b>Regime (2019 vs 2025):</b> Cięcia stóp Fed: ${regime.rateCuts != null ? regime.rateCuts : 'brak'} · Dominacja BTC: ${regime.btcDomNote}</p>
       <table style="width:100%;border-collapse:collapse;font-size:13px"><tr class="sm"><th style="text-align:left;padding:3px 2px">Co było podobne</th><th style="text-align:right;padding:3px 2px">teraz</th><th style="text-align:right;padding:3px 2px">wtedy</th></tr>
       ${row(`Zmiana ceny w ${r.win} dni`, sgn(r.chgNow, 0, '%'), sgn(a.chgThen, 0, '%'))}
       ${row('Obsunięcie od szczytu', sgn(r.ddNow, 0, '%'), sgn(a.ddThen, 0, '%'))}
