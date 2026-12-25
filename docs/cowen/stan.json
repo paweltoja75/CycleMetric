@@ -21,11 +21,10 @@
   "2PoKzD_fWJQ",
   "XxW1KzUENe4",
   "qOTzi3n0A30",
-  "d0b2sxvGz88"
+  "d0b2sxvGz88",
+  "nV7tjtX9bRE"
  ],
- "bledy": {
-  "nV7tjtX9bRE": "2026-12-24: gemini-3.5-flash-lite: zła odpowiedź Expecting ',' delimiter: line 178 column 13359 (char 20771)"
- },
+ "bledy": {},
  "proby": {
   "oGzMA9J2Qr0": 1797504059.4322722,
   "kPUa6jnTyts": 1797558335.973075,
@@ -34,9 +33,8 @@
   "nV7tjtX9bRE": 1798156115.8707826
  },
  "dzis": [
-  1798112514.416016,
-  1798119227.215426,
-  1798142372.1511843
+  1798142372.1511843,
+  1798206860.1108024
  ],
  "filmy": {}
 }

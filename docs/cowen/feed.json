@@ -1,7 +1,121 @@
 {
-"updated": "2026-12-25T05:49:02Z",
+"updated": "2026-12-25T13:54:20Z",
 "kolejka": [],
 "episodes": [
+{
+"id": "nV7tjtX9bRE",
+"title": "Bitcoin: 'Twas The Night Before Christmas",
+"date": "2026-12-24",
+"pub": "2026-12-24T19:48:35+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=nV7tjtX9bRE",
+"thumb": "https://i.ytimg.com/vi/nV7tjtX9bRE/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-24_nV7tjtX9bRE.md",
+"teza": "Historyczny dołek 4-letniego cyklu Bitcoina w latach midterm formuje się w oknie czasowym między 21 listopada a 14 stycznia, a nadrzędnym celem inwestora w tym okresie jest przetrwanie rynkowych narracji i kapitulacji z płynnym kapitałem.",
+"nastawienie": "neutralny",
+"horyzont": "miesiące / cykl",
+"streszczenie": "Benjamin Cowen analizuje historyczne zachowanie Bitcoina wokół Świąt Bożego Narodzenia (okno od 60 dni przed do 180 dni po 25 grudnia) ze szczególnym uwzględnieniem lat midterm (2010, 2014, 2018, 2022). Zwraca uwagę, że w dwóch z trzech ostatnich lat midterm (2018 i 2022) dołek cyklu 4-letniego był już ukształtowany przed Bożym Narodzeniem, podczas gdy w 2014 roku ostateczny dołek nastąpił dopiero w połowie stycznia 2015 roku. Historyczne okno formowania 4-letniego dołka przypada dokładnie między 21 listopada a 14 stycznia, co tworzy kluczową strefę czasową procesu wyznaczania dna. Autor przypomina mechanikę roku midterm: letnie dołki zazwyczaj dają mocny rajd w Q3, po którym następuje spadek i kapitulacja w Q4. Cowen ostrzega przed uleganiem rynkowym narracjom (takim jak supercykl, narracja Jane Street czy negowanie podwyżek stóp), podkreślając, że głównym celem inwestora w roku midterm jest po prostu przetrwanie z zachowanym kapitałem. W kontekście nadchodzącego roku przedhalvingowego/przedwyborczego analiza wskaźnika YTD ROI wskazuje, że początek roku bywa ospały lub zmienny, jednak wyznaczone w oknie listopad-styczeń minima historycznie nie były już trwale wybijane.",
+"punkty": [
+"Dołek 4-letniego cyklu Bitcoina w latach midterm historycznie przypada w przedziale między 21 listopada a 14 stycznia.",
+"W 2018 i 2022 roku dno cyklu było uformowane przed 25 grudnia, natomiast w cyklu 2014 roku ostateczny dołek wyznaczono 14 stycznia 2015 roku.",
+"Sezonowość roku midterm wykazuje powtarzalny schemat: letnie dno, silny rajd ulgi w Q3 i głęboka kapitulacja w Q4.",
+"Zastosowanie DCA w okresie letnim przy wskaźniku ryzyka poniżej 0,30 chroni psychikę inwestora przed uleganiem FOMO na szczycie Q3 i paniką w dołku Q4.",
+"Głównym celem strategicznym w roku midterm jest zachowanie kapitału i unikanie narracji zmuszających do kupowania na lokalnych szczytach i kapitulowania na dnie.",
+"W latach przedhalvingowych (pre-halving) po uformowaniu dna rynek rzadko wybija nowe minima, choć tempo startu nowego trendu bywa bardzo zróżnicowane (styczeń, kwiecień lub październik)."
+],
+"wskazniki": [
+{
+"n": "ROI Around Christmas Window",
+"o": "BTC konsoliduje w rejonie ok. 49k USD, blisko poziomu odniesienia z 25 grudnia.",
+"i": "W latach midterm minima wyznaczane są w oknie -34 do +20 dni względem Bożego Narodzenia.",
+"nowy": true
+},
+{
+"n": "Risk Metric (poziom poniżej 0.30)",
+"o": "W lecie poniżej 0.30 (okno akumulacji).",
+"i": "Strefa poniżej 0.30 w okresie letnim roku midterm jest optymalnym obszarem na rozpoczęcie transzowego DCA.",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli Cena BTC utrzyma dołek uformowany w oknie między 21 listopada a 14 stycznia → Zgodnie z analogią lat 2018 i 2022 ostateczny dołek 4-letniego cyklu został już ustanowiony i rozpoczyna się faza akumulacji/odbicia w roku przedhalvingowym",
+"Jeśli Rynek powtórzy scenariusz z cyklu 2014/2015 → Dołek nie został jeszcze w pełni ukształtowany przed Bożym Narodzeniem i nastąpi finalna kapitulacja w pierwszej połowie stycznia (do ok. 14 stycznia)"
+],
+"scen": [
+{
+"jesli": "Cena BTC utrzyma dołek uformowany w oknie między 21 listopada a 14 stycznia",
+"to": "Zgodnie z analogią lat 2018 i 2022 ostateczny dołek 4-letniego cyklu został już ustanowiony i rozpoczyna się faza akumulacji/odbicia w roku przedhalvingowym",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": ">",
+"prog": 45000.0
+},
+{
+"m": "btc_ryzyko",
+"op": "<",
+"prog": 0.3
+}
+]
+},
+{
+"jesli": "Rynek powtórzy scenariusz z cyklu 2014/2015",
+"to": "Dołek nie został jeszcze w pełni ukształtowany przed Bożym Narodzeniem i nastąpi finalna kapitulacja w pierwszej połowie stycznia (do ok. 14 stycznia)",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 48000.0
+}
+]
+}
+],
+"sekcje": [
+{
+"sekcja": "Cykle",
+"co_wyjasnia": "Definiuje dokładne okno czasowe dołka 4-letniego cyklu Bitcoina w latach midterm (21 listopada - 14 stycznia) oraz sezonowość wokół 25 grudnia.",
+"sugestia": "W karcie 'Zakupy pod koniec roku midterm' dodać znacznik okna czasowego 'Okno Dna Cyklu 4-letniego (21 lis - 14 sty)' oraz podgląd krzywej znormalizowanego zwrotu wokół 25 grudnia (-60 do +180 dni).",
+"gdzie": "Analiza → Cykle → Cykle BTC → Zakupy pod koniec roku midterm",
+"laczy_z": "Zakupy pod koniec roku midterm",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Zakupy pod koniec roku midterm"
+},
+{
+"sekcja": "Kompas",
+"co_wyjasnia": "Uzupełnia procedurę wyznaczania dołka o kryterium kalendarzowego okna 21 listopada – 14 stycznia.",
+"sugestia": "Dodać do listy warunków dna pozycję: 'Kalendarzowe okno dołka cyklu (21 listopada – 14 stycznia)' z aktywnym statusem w tym przedziale.",
+"gdzie": "Analiza → Kompas → Dno i szczyt → Obserwacja dna i szczytu",
+"laczy_z": "Obserwacja dna i szczytu",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Obserwacja dna i szczytu"
+}
+],
+"pomysly": [
+{
+"pomysl": "Dodanie wskaźnika 'Sezonowość wokół Świąt (Christmas ROI Window)' pokazującego znormalizowaną ścieżkę zwrotu BTC w oknie od -60 dni do +180 dni względem 25 grudnia z filtrem na lata midterm.",
+"dane_darmowe": "dane dzienne BTC/USD (Yahoo Finance / CoinGecko / Binance API)",
+"priorytet": "sredni",
+"gdzie": "Analiza → Cykle → Cykle BTC → Kontekst sezonowy",
+"laczy_z": "Kontekst sezonowy",
+"forma": "przełącznik/opcja w karcie",
+"status": "rozszerza",
+"istnieje": "Kontekst sezonowy"
+}
+],
+"dane": [
+{
+"dane": "Brak - aplikacja posiada dzienne szeregi cenowe BTC pozwalające na wyliczenie znormalizowanego ROI wokół 25 grudnia oraz okna 21 lis - 14 sty.",
+"po_co": "Umożliwienie precyzyjnej analizy sezonowości świątecznej i dołków lat midterm.",
+"zrodlo_darmowe": "dane historyczne BTC z CoinGecko/Yahoo",
+"gdzie": "Analiza → Cykle → Cykle BTC → Kontekst sezonowy"
+}
+]
+},
 {
 "id": "d0b2sxvGz88",
 "title": "Getting Good At AI Is Disturbingly Easy In 2027",

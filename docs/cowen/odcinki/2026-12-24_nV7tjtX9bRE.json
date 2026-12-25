@@ -1,0 +1,274 @@
+{
+ "streszczenie": "Benjamin Cowen analizuje historyczne zachowanie Bitcoina wokół Świąt Bożego Narodzenia (okno od 60 dni przed do 180 dni po 25 grudnia) ze szczególnym uwzględnieniem lat midterm (2010, 2014, 2018, 2022). Zwraca uwagę, że w dwóch z trzech ostatnich lat midterm (2018 i 2022) dołek cyklu 4-letniego był już ukształtowany przed Bożym Narodzeniem, podczas gdy w 2014 roku ostateczny dołek nastąpił dopiero w połowie stycznia 2015 roku. Historyczne okno formowania 4-letniego dołka przypada dokładnie między 21 listopada a 14 stycznia, co tworzy kluczową strefę czasową procesu wyznaczania dna. Autor przypomina mechanikę roku midterm: letnie dołki zazwyczaj dają mocny rajd w Q3, po którym następuje spadek i kapitulacja w Q4. Cowen ostrzega przed uleganiem rynkowym narracjom (takim jak supercykl, narracja Jane Street czy negowanie podwyżek stóp), podkreślając, że głównym celem inwestora w roku midterm jest po prostu przetrwanie z zachowanym kapitałem. W kontekście nadchodzącego roku przedhalvingowego/przedwyborczego analiza wskaźnika YTD ROI wskazuje, że początek roku bywa ospały lub zmienny, jednak wyznaczone w oknie listopad-styczeń minima historycznie nie były już trwale wybijane.",
+ "teza_glowna": "Historyczny dołek 4-letniego cyklu Bitcoina w latach midterm formuje się w oknie czasowym między 21 listopada a 14 stycznia, a nadrzędnym celem inwestora w tym okresie jest przetrwanie rynkowych narracji i kapitulacji z płynnym kapitałem.",
+ "nastawienie": "neutralny",
+ "horyzont": "miesiące / cykl",
+ "os_czasu": [
+  {
+   "czas": "00:00",
+   "co_mowi": "Przywitanie i wprowadzenie do tematu zwrotu z inwestycji (ROI) Bitcoina wokół Świąt Bożego Narodzenia.",
+   "co_widac": "Platforma IntoTheCryptoverse, wykres 'ROI Around Christmas' dla Bitcoina od 2009 roku, oś X od -60 do +180 dni względem 25 grudnia.",
+   "wniosek": "Wstęp do analizy sezonowości i zachowania kursu BTC wokół Bożego Narodzenia w ujęciu wieloletnim."
+  },
+  {
+   "czas": "00:30",
+   "co_mowi": "Omówienie aktualnego kursu BTC w rejonie 49 000 USD i odbicia od lokalnych dołków.",
+   "co_widac": "Wykres TradingView BTC/USD, interwał dzienny. Widoczna biała średnia krocząca (długoterminowa) oraz różowa wstęga/średnia, kurs w okolicach 49 250 USD.",
+   "wniosek": "Rynek znajduje się w fazie konsolidacji po dynamicznym spadku w IV kwartale."
+  },
+  {
+   "czas": "01:00",
+   "co_mowi": "Przegląd poszczególnych lat (2009, 2010, 2011, 2012, 2013) na wykresie ROI wokół Świąt Bożego Narodzenia.",
+   "co_widac": "Wykres ITC 'ROI Around Christmas' z włączanymi kolejno pojedynczymi seriami rocznymi.",
+   "wniosek": "Wczesne lata wykazywały zróżnicowaną dynamikę, jednak kluczowe dla współczesnego rynku są cykliczne lata midterm."
+  },
+  {
+   "czas": "01:40",
+   "co_mowi": "Zestawienie lat midterm: 2014, 2018 oraz 2022 i porównanie momentu ukształtowania dołka.",
+   "co_widac": "Wykres ITC 'ROI Around Christmas' z nałożonymi liniami lat 2014, 2018 i 2022.",
+   "wniosek": "W latach 2018 i 2022 dołek uformował się przed 25 grudnia, natomiast w 2014 roku nastąpił dopiero po świętach (styczeń 2015)."
+  },
+  {
+   "czas": "02:20",
+   "co_mowi": "Analiza uśrednionej krzywej dla lat midterm: sprzedaż przed świętami, wyklepywanie dna i wyjście w górę.",
+   "co_widac": "Uśredniona krzywa (biała linia) dla lat midterm na wykresie ITC 'ROI Around Christmas'.",
+   "wniosek": "Średnia wskazuje na tendencję do spadków do okolic świąt, po czym następuje stabilizacja i stopniowe odreagowanie."
+  },
+  {
+   "czas": "03:00",
+   "co_mowi": "Definicja okna czasowego 4-letniego dołka: od 21 listopada do 14 stycznia.",
+   "co_widac": "Wykres TradingView BTC/USD, autor cofa się do historii 2014, 2018 i 2022 roku, weryfikując daty minimów.",
+   "wniosek": "Historyczne dołki bessy w cyklu 4-letnim zawsze zamykały się w tym wąskim oknie kalendarzowym."
+  },
+  {
+   "czas": "04:30",
+   "co_mowi": "Zaznaczenie prostokąta czasowego na aktualnym wykresie pomiędzy 21 listopada a 14 stycznia.",
+   "co_widac": "TradingView: rysowanie żółtego prostokąta obejmującego świece od 21 listopada do 14 stycznia na dnie obecnego spadku.",
+   "wniosek": "Bieżąca konsolidacja w rejonie 49k USD idealnie wpisuje się w okno formowania dołka cyklu."
+  },
+  {
+   "czas": "06:00",
+   "co_mowi": "Ostrzeżenie przed fałszywymi narracjami rynkowymi z przeszłości: supercykl w Q4, Jane Street w lutym, negowanie podwyżek stóp latem.",
+   "co_widac": "TradingView: Cowen zaznacza poszczególne szczyty i korekty na wykresie, przypominając popularne wówczas teorie.",
+   "wniosek": "Tłum i influencerzy zawsze tworzą racjonalizacje na szczytach i panikują na dołkach, co prowadzi do błędnych decyzji kapitałowych."
+  },
+  {
+   "czas": "09:00",
+   "co_mowi": "Przypomnienie strategii zakupów letnich: akumulacja w lecie pozwala uniknąć FOMO w Q3 i paniki w Q4.",
+   "co_widac": "Wykres BTC/USD z naniesionymi strzałkami pokazującymi dołki letnie, rajdy w Q3 i późniejszy zjazd w Q4 w 2018 i 2022 r.",
+   "wniosek": "DCA w okresie letnim poniżej progu ryzyka 0,30 pozwala zachować równowagę psychiczną podczas kapitulacji w Q4."
+  },
+  {
+   "czas": "11:55",
+   "co_mowi": "Podsumowanie filozofii roku midterm: najważniejsze to przetrwać ten rok z kapitałem, nie dając się zwieść narracjom.",
+   "co_widac": "Zbliżenie na wykres dzienny BTC/USD, zaznaczona sekwencja szczytów i pułapek płynnościowych.",
+   "wniosek": "Przetrwanie roku midterm bez utraty środków przygotowuje inwestora na akumulację w roku przedhalvingowym."
+  },
+  {
+   "czas": "14:20",
+   "co_mowi": "Przejście do wykresu Year-To-Date (YTD) ROI w latach przedhalvingowych (2015, 2019, 2023).",
+   "co_widac": "Wykres ITC 'Date ROI' z wybranymi latami 2015, 2019 i 2023 nałożonymi od 1 stycznia do 31 grudnia.",
+   "wniosek": "W latach przedhalvingowych rynek często startuje wolno (np. 2019 ruszył dopiero w kwietniu, 2015 w październiku, a 2023 od stycznia), ale uformowane dno nie jest już negowane."
+  },
+  {
+   "czas": "16:00",
+   "co_mowi": "Podsumowanie: nikt nie ma kryształowej kuli, ale dane historyczne jasno określają prawdopodobne okno dna; życzenia świąteczne i pożegnanie.",
+   "co_widac": "Wykres TradingView BTC/USD, Benjamin Cowen podsumowuje sytuację rynkową.",
+   "wniosek": "Zrozumienie reżimu cyklicznego redukuje emocje i chroni przed kapitulacją w dołku."
+  }
+ ],
+ "wykresy": [
+  {
+   "nazwa": "ROI Around Christmas",
+   "zrodlo": "ITC app",
+   "symbol": "BTC",
+   "interwal": "D",
+   "wskazniki": [
+    "ROI znormalizowane do 25 grudnia",
+    "Średnia krocząca dla lat midterm"
+   ],
+   "co_pokazuje": "Zwrot z inwestycji w oknie od -60 dni do +180 dni względem 25 grudnia w poszczególnych latach i ich średnią.",
+   "czas": "00:48"
+  },
+  {
+   "nazwa": "BTC/USD Daily Chart",
+   "zrodlo": "TradingView",
+   "symbol": "BTCUSD",
+   "interwal": "D",
+   "wskazniki": [
+    "Biała średnia krocząca (długoterminowa)",
+    "Różowa średnia krocząca (krótkoterminowa)"
+   ],
+   "co_pokazuje": "Strukturę ceny BTC w roku midterm, sekwencję letnich dołków, rajdu Q3, kapitulacji Q4 oraz okno czasowe 21 listopada – 14 stycznia.",
+   "czas": "03:12"
+  },
+  {
+   "nazwa": "Year To Date ROI (Pre-Halving Years)",
+   "zrodlo": "ITC app",
+   "symbol": "BTC",
+   "interwal": "D",
+   "wskazniki": [
+    "YTD ROI znormalizowane do 1 stycznia"
+   ],
+   "co_pokazuje": "Trajektorie cenowe Bitcoina w latach przedhalvingowych (2015, 2019, 2023) od początku roku.",
+   "czas": "14:21"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "ROI Around Christmas Window",
+   "definicja": "Wskaźnik ROI bazujący na cenie zamknięcia 25 grudnia (wartość 0% w dniu odniesienia), analizujący ścieżkę ceny od 60 dni przed do 180 dni po świętach.",
+   "odczyt_teraz": "BTC konsoliduje w rejonie ok. 49k USD, blisko poziomu odniesienia z 25 grudnia.",
+   "interpretacja": "W latach midterm minima wyznaczane są w oknie -34 do +20 dni względem Bożego Narodzenia.",
+   "nowy": true
+  },
+  {
+   "nazwa": "Risk Metric (poziom poniżej 0.30)",
+   "definicja": "Logarytmiczno-regresyjny model ryzyka wyceny BTC w skali 0 do 1.",
+   "odczyt_teraz": "W lecie poniżej 0.30 (okno akumulacji).",
+   "interpretacja": "Strefa poniżej 0.30 w okresie letnim roku midterm jest optymalnym obszarem na rozpoczęcie transzowego DCA.",
+   "nowy": false
+  }
+ ],
+ "poziomy_cenowe": [
+  {
+   "aktywo": "BTC",
+   "poziom": "49000 - 49500",
+   "rola": "aktualna konsolidacja wokół Bożego Narodzenia"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "3000 - 3200",
+   "rola": "historyczny dołek cyklu z grudnia 2018 r."
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "15500 - 16000",
+   "rola": "historyczny dołek cyklu z listopada 2022 r."
+  }
+ ],
+ "daty_i_analogie": [
+  "Okno 21 listopada - 14 stycznia: historyczne okno wyznaczania dołków 4-letniego cyklu w latach midterm",
+  "2014 vs 2018 vs 2022: porównanie lat spadkowych cyklu 4-letniego",
+  "Lata przedhalvingowe 2015, 2019, 2023: zachowanie YTD po uformowaniu dna"
+ ],
+ "makro": [
+  "Podwyżki stóp procentowych Fed i opóźniona reakcja rynku (wzrost, a następnie wyprzedaż po pierwszej podwyżce)",
+  "Płynność M2 i wskaźnik ISM: błędne ekstrapolacje supercyklu oparte na opóźnionej płynności"
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "Cena BTC utrzyma dołek uformowany w oknie między 21 listopada a 14 stycznia",
+   "to": "Zgodnie z analogią lat 2018 i 2022 ostateczny dołek 4-letniego cyklu został już ustanowiony i rozpoczyna się faza akumulacji/odbicia w roku przedhalvingowym",
+   "prawdopodobienstwo": "wysokie w ujęciu historycznym (2 na 3 przypadki przed świętami, 3 na 3 w oknie do 14 stycznia)",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": ">",
+     "prog": 45000
+    },
+    {
+     "m": "btc_ryzyko",
+     "op": "<",
+     "prog": 0.3
+    }
+   ]
+  },
+  {
+   "jesli": "Rynek powtórzy scenariusz z cyklu 2014/2015",
+   "to": "Dołek nie został jeszcze w pełni ukształtowany przed Bożym Narodzeniem i nastąpi finalna kapitulacja w pierwszej połowie stycznia (do ok. 14 stycznia)",
+   "prawdopodobienstwo": "umiarkowane (1 na 3 przypadki)",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": "<",
+     "prog": 48000
+    }
+   ]
+  }
+ ],
+ "cytaty": [
+  {
+   "czas": "02:56",
+   "tekst": "This is like the time frame for four-year cycle lows to occur. Historically, four-year cycle lows have occurred between November of the midterm year and January of the pre-halving year."
+  },
+  {
+   "czas": "08:14",
+   "tekst": "The data suggests that the lows have occurred between November 21st and around January 14th."
+  },
+  {
+   "czas": "12:11",
+   "tekst": "The goal of the midterm year historically is just to survive. Survive the midterm year with some capital."
+  }
+ ],
+ "co_nowego": [
+  "Narzędzie 'ROI Around Christmas' w aplikacji ITC mierzące znormalizowaną ścieżkę cenową od -60 do +180 dni wokół 25 grudnia",
+  "Precyzyjne wyznaczenie przedziału czasowego dna 4-letniego cyklu: od 21 listopada do 14 stycznia"
+ ],
+ "kluczowe_punkty": [
+  "Dołek 4-letniego cyklu Bitcoina w latach midterm historycznie przypada w przedziale między 21 listopada a 14 stycznia.",
+  "W 2018 i 2022 roku dno cyklu było uformowane przed 25 grudnia, natomiast w cyklu 2014 roku ostateczny dołek wyznaczono 14 stycznia 2015 roku.",
+  "Sezonowość roku midterm wykazuje powtarzalny schemat: letnie dno, silny rajd ulgi w Q3 i głęboka kapitulacja w Q4.",
+  "Zastosowanie DCA w okresie letnim przy wskaźniku ryzyka poniżej 0,30 chroni psychikę inwestora przed uleganiem FOMO na szczycie Q3 i paniką w dołku Q4.",
+  "Głównym celem strategicznym w roku midterm jest zachowanie kapitału i unikanie narracji zmuszających do kupowania na lokalnych szczytach i kapitulowania na dnie.",
+  "W latach przedhalvingowych (pre-halving) po uformowaniu dna rynek rzadko wybija nowe minima, choć tempo startu nowego trendu bywa bardzo zróżnicowane (styczeń, kwiecień lub październik)."
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Cykle",
+   "co_wyjasnia": "Definiuje dokładne okno czasowe dołka 4-letniego cyklu Bitcoina w latach midterm (21 listopada - 14 stycznia) oraz sezonowość wokół 25 grudnia.",
+   "sugestia": "W karcie 'Zakupy pod koniec roku midterm' dodać znacznik okna czasowego 'Okno Dna Cyklu 4-letniego (21 lis - 14 sty)' oraz podgląd krzywej znormalizowanego zwrotu wokół 25 grudnia (-60 do +180 dni).",
+   "gdzie": "Analiza → Cykle → Cykle BTC → Zakupy pod koniec roku midterm",
+   "laczy_z": "Zakupy pod koniec roku midterm",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Zakupy pod koniec roku midterm"
+  },
+  {
+   "sekcja": "Kompas",
+   "co_wyjasnia": "Uzupełnia procedurę wyznaczania dołka o kryterium kalendarzowego okna 21 listopada – 14 stycznia.",
+   "sugestia": "Dodać do listy warunków dna pozycję: 'Kalendarzowe okno dołka cyklu (21 listopada – 14 stycznia)' z aktywnym statusem w tym przedziale.",
+   "gdzie": "Analiza → Kompas → Dno i szczyt → Obserwacja dna i szczytu",
+   "laczy_z": "Obserwacja dna i szczytu",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Obserwacja dna i szczytu"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Dodanie wskaźnika 'Sezonowość wokół Świąt (Christmas ROI Window)' pokazującego znormalizowaną ścieżkę zwrotu BTC w oknie od -60 dni do +180 dni względem 25 grudnia z filtrem na lata midterm.",
+   "dane_darmowe": "dane dzienne BTC/USD (Yahoo Finance / CoinGecko / Binance API)",
+   "priorytet": "sredni",
+   "gdzie": "Analiza → Cykle → Cykle BTC → Kontekst sezonowy",
+   "laczy_z": "Kontekst sezonowy",
+   "forma": "przełącznik/opcja w karcie",
+   "status": "rozszerza",
+   "istnieje": "Kontekst sezonowy"
+  }
+ ],
+ "potrzebne_dane": [
+  {
+   "dane": "Brak - aplikacja posiada dzienne szeregi cenowe BTC pozwalające na wyliczenie znormalizowanego ROI wokół 25 grudnia oraz okna 21 lis - 14 sty.",
+   "po_co": "Umożliwienie precyzyjnej analizy sezonowości świątecznej i dołków lat midterm.",
+   "zrodlo_darmowe": "dane historyczne BTC z CoinGecko/Yahoo",
+   "gdzie": "Analiza → Cykle → Cykle BTC → Kontekst sezonowy"
+  }
+ ],
+ "transkrypcja": "[00:00] Hey everyone, and thanks for jumping back into the cryptoverse. Today, we're going to talk about Bitcoin and the return on investment around Christmas. If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and also check out the holiday sale on ITC Premium at intothecryptoverse.com by using the coupon code holiday at checkout.\n\n[00:26] Let's go ahead and jump in. So, it's currently December 24th, Bitcoin uh is trading at around $49,000, so you can see we've come off the lows a little bit here. And what's interesting is looking to see how has Bitcoin behaved historically\n\n[00:48] around Christmas. So, what we what we have is on the website, you can see 60 days before Christmas to then 180 days after Christmas. Of course, you can change that as well. And you can go through the years and just kind of see what Bitcoin did around that time. So, in 2009, you can see we sold off\n\n[01:10] into it, and um and and went up after it. If you look at 2010, again, relatively lackluster interest. And then after Christmas, we picked up. If you look at 2011, bottomed out before Christmas and then went up. 2012,\n\n[01:29] can see pretty good after that. 2013, we did go a little bit lower, uh but not too much. What I think is most interesting is to just compare prior midterm years. Uh if you compare prior midterm years, you can look at 2014, 2018,\n\n[01:46] and 2022. And what you'll notice is that we have three examples, and that in 2022, the low was already in. In 2018, the low was already in. In 2014,\n\n[02:04] the low is not in. There's also 2010 as well. That was technically a mid-term year, and in that case, the low was in. If we average out just the last three, because, you know, 2010 was right basically when Bitcoin came out. Um,\n\n[02:18] if we average out just prior midterm years, this is what it looks like, right? So, you can see previously, Bitcoin sells off into Christmas time,\n\n[02:35] and then it it bases out. And the reason why, on average, it goes lower is is because of what happened after Christmas in 2014, right? So, it's interesting to look at it this way, because it it allows you And this is kind of what I've talked about previously with with the the the bottoming process\n\n[02:56] is that this is like the timeframe for four-year cycle lows to occur. Historically, four-year cycle lows have occurred between November of the midterm year and January of the pre-halving year. So, there's been\n\n[03:13] a pretty a pretty substantial window. So, if if we actually nail down the exact dates, the lows occurred between, say, January 14th\n\n[03:31] of the pre-halving or of the mid of the pre-halving year, and as early as November 21st of the midterm year. So, if we were to just draw a box, right? Draw a box\n\n[03:52] from um What was it? What did I say? November 14th or so? Maybe it was a little bit later. Let me Let me zoom in here. What did I say it was? Oh, sorry. November 21st to around mid-January. Yeah. So, November 21st to January 14th.\n\n[04:03] If we draw a box from November 21st here, I'm not really sure why this is not uh It's nearly There we go.\n\n[04:27] All right, we're just going to draw the box. Now, I'll see if I can get this to work. Um. Oh well. Anyways, November 21st\n\n[04:36] to January 14th. So, usually, the low occurs kind of in this area, right? And that's why, and and that's the reason why I have said that once you know, like once you go into that into that zone,\n\n[04:55] you you like the the bottoming process is in play, right? No one knows like the exact day that Bitcoin bottoms. No one knows any of that stuff. People pretend to know, but no one really knows. And if this year has taught people anything,\n\n[05:14] it's that no one really knows. Think about how many people are so convinced about Bitcoin having bottomed back in November of 2025 or in February of 2026. I mean, if you guys remember, there were plenty of narratives back in uh November 2025,\n\n[05:32] the the common narratives back then were that we were going into a super cycle and that Bitcoin was following a lagged money supply, lagged M2, and and that was the narrative. And the narrative was that the ISM was going up, and so because of that,\n\n[05:51] you know, Bitcoin would have a super cycle. And then the the other way that they phrased it back then was that because everyone believed in the four-year cycle, it wouldn't happen. But I said it I said this back then. I was like, \"Look, guys, there's more people saying that everyone believes in the four-year cycle than there are people that actually believe in it.\" I don't know if you guys remember that, but back in like Q4 of 2025,\n\n[06:12] like I was calling for, you know, the four-year cycle to to to, you know, to continue and for us to go to a bear market, and there were a few other people as well. But I I actually felt like the vast majority of people or influencers were were basically pretending like everyone else was calling for a four-year cycle bear market,\n\n[06:33] and that and that because everyone else was, it wouldn't happen. So, I would be careful with with that sort of stuff, because that happens a lot where people will will say that everyone believes something, but not everyone believes it, right? And and a lot of the people that are saying it, they're the people that don't believe it.\n\n[06:52] For instance, like I can't even express an opinion now without people saying that, \"Well, that's the consensus view,\" right? So, just remember that it it's easy for people to form narratives to sort of justify\n\n[07:11] why a low is in. But but then it wasn't. You know, the low wasn't in back then. And and then in February, I don't know if you guys remember, but the narrative was more so Jane Street. Does anyone remember that? I'm sure some of you guys, it might ring a bell. It was the Jane Street narrative.\n\n[07:29] And then in in July, you know, there was all sorts of narratives surrounding like what was going on, whether it was the ISM continuing to to to do well, um whether it was, you know, people a lot of people were saying that the reason Bitcoin was weak was because of of people worried about rate hikes, but those rate hikes were not actually going to happen.\n\n[07:49] And then maybe this drop was people realizing, \"Okay, you know, rate hikes are happening.\" And we first went up and then we sold off. But that's actually a really common pattern for Bitcoin uh after the first rate hike is to actually first go up and then sell off. So,\n\n[08:08] I think that there's been plenty of narratives about lows, but just from like a from from just a a what does the data say? The data suggest that the lows have occurred between November 21st\n\n[08:29] and around January 14th. That doesn't mean you can't ever have a low before November 21st, and it doesn't mean you can't ever have a low after mid-January. It's just that this this box is historically\n\n[08:49] where the four-year cycle lows have occurred. And so because of that, to me, it made more sense to kind of rebuke these other lows as as being the actual lows. One of the things we talked about this year\n\n[09:07] was how the summer low is often a decent time to buy some, because usually there's a fairly spectacular Q3 rally, and if you don't buy any in the summer, then you might end up FOMOing in\n\n[09:25] at at on the Q3 rally, right? And so I kind of talked about what like what I did in 2022 was I bought some in June and July so that when we had this rally back up, I wasn't as likely to then like YOLO in everything at the top only then to panic sell it in Q4 when the FTX drop occurred.\n\n[09:44] And then in 2018, I basically did the same thing. The difference between 2018 and 2022 and 2026 was that in 2018, in the summer, I was also buying a lot of altcoins, not just Bitcoin, and then I realized those altcoins continued to bleed to Bitcoin for a long time,\n\n[10:04] even after the drop, right? Alts also bled to Bitcoin during that rally too, and they they a lot of them collectively continue to bleed to Bitcoin even until like way over here during Bitcoin's future parabolic rally. But in 2018,\n\n[10:24] buying at around 6k seemed reasonable. Then Bitcoin rallied up to around 8400, 8500, and then ultimately, it fell uh, you know, into the 3000s. But by starting here, it maybe allowed me not to FOMO in as much at the top. I mean, obviously,\n\n[10:43] in hindsight, would it have made more sense in 2018 not to buy at 6k and to just buy at 3k? Well, yeah. I mean, obviously, but you guys have seen the human emotions that exist with these moves. Like think about how how emotional people were back in September\n\n[11:03] and how there was like this like this anger towards me. And and that's why that's why I have said, you know, fairly consistently that starting to DCA in the second half of the midterm year in the summer usually is worthwhile, even though we tend to go lower in Q4,\n\n[11:21] right? So, you start in the summer, and then you're aware that Bitcoin normally goes lower in Q4. It's what happened in 2018, and then in 2022, kind of the same thing, right? If you start buying here, know that there's likely going to be a rally in Q3, and then know that you're likely going to go lower in Q4. And we've probably talked about that a thousand times this year,\n\n[11:39] right? Start, you know, I would start buying a little bit in the summer when we're below 0.3 risk, there's likely going to be a Q3 rally, and then we're going to go lower in Q4. And what's interesting is that it all played out, right? It all played out, but it often felt like it wasn't, you know? And that's why I think like one of the things about midterm years\n\n[11:59] that I think is is really useful for people to think about is to focus on just surviving the midterm year. Because a lot of times, the midterm year constantly convinces us that other things are happening, and then the the same thing just ends up happening.\n\n[12:19] So, that's why I would argue the goal of the midterm year historically is just to survive, right? Like survive the midterm year with some capital, because otherwise, you end up falling for all the narratives that are are presented on Twitter, right? Whether it was the super cycle narrative and the four-year cycle is dead narrative\n\n[12:38] back in December of 2025, whether it was Jane Street narrative back in February of 2026, or whether it was the \"this time is different\" narrative in Q3 of 2026. There was always a narrative,\n\n[12:58] but if you fell for these narratives, then that's how you go through the midterm year losing a lot of your money, right? Like imagine if you you're buying at the top, and then if you sell on a capitulation, only to then buy again\n\n[13:17] at a you know, and and to fall for the narratives. And this is what happens with people in midterm years is they they buy when the price is high, and then they sell, they panic sell when the price is low. So, I think this is this is one of those things that we, you know, we have to be aware of, that and this is the way the markets work. The By the way, what's interesting about the capitulation we had\n\n[13:38] is that in that capitulation, a lot of the people that were so convinced of the narratives over here were finally the one ones capitulating in 2026, at the end of the year. So, just consider that. Now, going forward, we'll probably need to start talking more about\n\n[13:58] the pre-election years. On average, like if you if you just look at at what Bitcoin does sort of on average around Christmas time in midterm years, you can see that one of In one of the the last three cases, the low was still ahead of us,\n\n[14:18] and in two of those three cases, the low was already in. So, there's there's several different outcomes, right? But you can see historically that that's where the bottoming process takes place. Now, the other chart that we'll briefly look at, and then we'll go ahead and wrap it up, is looking at what does Bitcoin normally do at the beginning of pre-\n\n[14:38] halving years, right? So, you have 2015, 2019, 2023. And in this case, in one of the years, in 2023, Bitcoin basically went up right after the yearly open.\n\n[14:57] In 2023, in 2018, we went up, and then we had one more correction, and then the bull market continued, but note that the correction that we had was to a higher low from the 2018 low. And then the one where the low was still ahead of us was in 2015,\n\n[15:16] where we sold off initially. So, if you average out those pre-halving years, pre-election years, you can see that we kind of often get off to a slow start,\n\n[15:35] um and then things pick up a little bit later. And I mean, there's different, you know, obviously different ways this could this could play out. Uh, 2019, heck, we didn't even really get moving until April, even though the low was in December of 2018, Bitcoin really didn't get moving until April.\n\n[15:53] Um, 2023, we were moving in January, and then in in 2015, we didn't even pass the yearly open until October. But in all three cases, the low that it ended up sort of establishing the four-year cycle low was either\n\n[16:13] the the back half of Q4, right, like the second half of Q4, or the first half of Q1. And and that is where those four-year cycle lows have historically occurred. So,\n\n[16:32] no one has a crystal ball, and I'm I'm not here to sort of figure out exactly when markets bottom and and what not. All I'm here to do is to see which way is the wind generally blowing and, you know, how do I how do I navigate that? And I I've done the best job I can this year of of trying to help people navigate that as best I could. Hopefully, it's been helpful to you guys.\n\n[16:51] Hopefully, everyone has uh a good holiday season. Thank you guys for being here. Subscribe, give the video a thumbs up, and also you can use the coup- coupon code holiday at checkout to get uh a discount on ITC Premium. I'll see you guys next time. Bye.",
+ "_model": "gemini-3.7-flash",
+ "_model_transkrypcji": "gemini-3.8-flash",
+ "_video": {
+  "id": "nV7tjtX9bRE",
+  "title": "Bitcoin: 'Twas The Night Before Christmas",
+  "published": "2026-12-24",
+  "published_at": "2026-12-24T19:48:35+00:00",
+  "url": "https://www.youtube.com/watch?v=nV7tjtX9bRE",
+  "short": false,
+  "ch": "Benjamin Cowen",
+  "chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+  "file": "odcinki/2026-12-24_nV7tjtX9bRE.md"
+ }
+}

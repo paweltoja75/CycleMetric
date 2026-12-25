@@ -4,6 +4,9 @@ Lista kanałów: [kanaly.json](kanaly.json).
 
 Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odcinki/`, zbiór wskaźników w [WSKAZNIKI.md](WSKAZNIKI.md), surowe dane w `odcinki/*.json`.
 
+## 2026-12-24 · Benjamin Cowen · [Bitcoin: 'Twas The Night Before Christmas](odcinki/2026-12-24_nV7tjtX9bRE.md)
+- neutralny: Historyczny dołek 4-letniego cyklu Bitcoina w latach midterm formuje się w oknie czasowym między 21 listopada a 14 stycznia, a nadrzędnym celem inwestora w tym okresie jest przetrwanie rynkowych narracji i kapitulacji z płynnym kapitałem.
+
 ## 2026-12-24 · Sandeep Swadia · [Getting Good At AI Is Disturbingly Easy In 2027](odcinki/2026-12-24_d0b2sxvGz88.md)
 - mieszany: Aby opanować AI w 2027 roku, nie próbuj nadążyć za wszystkim, lecz zastosuj ramy 4C Framework, aby rozwijać własne myślenie i unikać atrofii umiejętności.
 
