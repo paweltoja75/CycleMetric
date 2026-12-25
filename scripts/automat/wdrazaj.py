@@ -20,7 +20,7 @@ MAPA = "docs/cowen/mapa-aplikacji.json"
 DICT = "src/i18n/dict.txt"
 POZA = r"Gdzie w aplikacji:\*\*\s*\S*(scripts/|\.github/)"  # sugestie dotyczące samych automatów
 LIMIT_PLIKOW = 420_000   # znaków w jednym zapytaniu: darmowy limit to 250 tys. tokenów na minutę
-POPRAWKI = 3
+POPRAWKI = 5         # 25.12.2026: przy 3 trudniejsza sugestia padła na ostatnim teście, choć każda próba usuwała poprzedni błąd
 
 WSTEP = """Jesteś doświadczonym programistą TypeScript aplikacji CycleMetric (Vite, bez frameworka, Android przez Capacitor).
 Wdrażasz JEDNĄ sugestię. Zasady repozytorium:
