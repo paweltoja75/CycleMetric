@@ -44,6 +44,33 @@ export interface AnalogResult {
   list: Analog[];
 }
 
+export interface RegimeComparison {
+  rateCuts: number | null;
+  qtEnded: boolean | null;
+  btcDomNote: string;
+}
+
+export function getRegimeComparison(t: number, macro?: Record<string, { pts: Point[] }>): RegimeComparison {
+  let rateCuts: number | null = null;
+  const fedFunds = macro?.['FEDFUNDS']?.pts || macro?.['SOFR']?.pts;
+  if (fedFunds && fedFunds.length > 0) {
+    const windowStart = t - 180 * DAY;
+    const ptsInWindow = fedFunds.filter(([pt]) => pt >= windowStart && pt <= t);
+    if (ptsInWindow.length >= 2) {
+      let cuts = 0;
+      for (let i = 1; i < ptsInWindow.length; i++) {
+        if (ptsInWindow[i][1] < ptsInWindow[i - 1][1]) cuts++;
+      }
+      rateCuts = cuts;
+    }
+  }
+  return {
+    rateCuts,
+    qtEnded: null,
+    btcDomNote: 'brak danych historycznych BTC.D',
+  };
+}
+
 export interface AnalogOpts {
   /** długość porównywanego kształtu (dni) */
   win?: number;

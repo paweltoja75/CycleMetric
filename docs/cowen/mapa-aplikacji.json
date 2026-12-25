@@ -489,6 +489,14 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.55.20",
+      "data": "25.12.2026",
+      "tytul": "Dodanie wskaźnika regime 2019 vs 2025 do analogii cykli",
+      "punkty": [
+        "W karcie 'Dziś przypomina…' dodano zestawienie reżimu makro (cięcia stóp Fed i kontekst dominacji BTC) dla porównywanych okresów historycznych."
+      ]
+    },
+    {
       "wersja": "1.54.20",
       "data": "24.12.2026",
       "tytul": "Poprawki po automacie: płynność i rynek domów",
@@ -552,15 +560,6 @@
         "W przepływach ETF dodano przełącznik 5-sesyjnego net flow ułatwiający ocenę krótkoterminowej presji funduszy.",
         "Dodano sekcję z zakresem cenowym i zmiennością 30-dniową w karcie Obserwacja dna (Analiza → Kompas).",
         "Dodano macierz stóp zwrotu z zakupów w grudniu w horyzontach 1, 2, 3 i 4 lat w module cykli (rozbudowa karty zakupów pod koniec roku)."
-      ]
-    },
-    {
-      "wersja": "1.50.17",
-      "data": "24.12.2026",
-      "tytul": "Rozszerzenie danych Deribit o Open Interest per strike w opcjach; Dodanie wskaźnika reżimu płynności (Excess Liquidity Regime) do karty",
-      "punkty": [
-        "Dodano podgląd kluczowych poziomów strike z największym otwartym pozycjonowaniem (OI) w karcie Wygasania opcji.",
-        "W karcie 'Przypływ i łódka' w Kompasie dodano wskaźnik reżimu płynności (Luźna vs Ciasna płynność) bazujący na rocznej zmianie płynności netto/globalnej."
       ]
     }
   ]

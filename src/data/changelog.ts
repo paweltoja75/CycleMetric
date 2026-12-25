@@ -20,6 +20,15 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.55.20',
+    changes: ['new'],
+    date: '25.12.2026',
+    title: 'Dodanie wskaźnika regime 2019 vs 2025 do analogii cykli',
+    items: [
+      'W karcie \'Dziś przypomina…\' dodano zestawienie reżimu makro (cięcia stóp Fed i kontekst dominacji BTC) dla porównywanych okresów historycznych.',
+    ],
+  },
+  {
     version: '1.54.20',
     changes: ['fix'],
     date: '24.12.2026',
