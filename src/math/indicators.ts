@@ -166,7 +166,7 @@ function atr(b: IBar[], n: number): Vals {
   return emaN(tr, n);
 }
 
-const bars = (days: number, ctx: IndCtx): number => Math.max(2, Math.round(days / Math.max(ctx.barDays, 1e-9)));
+const bars = (days: number, ctx?: IndCtx): number => Math.max(2, Math.round(days / Math.max(ctx?.barDays ?? 1, 1e-9)));
 
 /** Regresja ln(cena) = a + b·ln(x), x = dni od genezy (BTC) albo numer świecy. */
 function logFit(b: IBar[], ctx: IndCtx): { fair: Vals; sd: number } {
@@ -559,15 +559,23 @@ export const INDICATORS: IndicatorDef[] = [
     },
   },
   {
-    id: 'floor', name: 'Podłoga ceny (Floor Support)', kind: 'overlay', color: '#22c55e', params: [P('lo', 'Dół strefy (USD)', 40000, 0, 1000000, 500), P('hi', 'Góra strefy (USD)', 42500, 0, 1000000, 500)],
-    info: 'Strefa wsparcia z odcinka: 40 000–42 500 USD dla BTC. Poziomy są stałe i ustawiasz je ręcznie. To opinia autora odcinka, a nie wynik obliczeń; na innych parach ustaw własne liczby.',
-    compute: (b, p) => ({
-      lines: [
-        { name: 'Podłoga: góra', color: '#22c55e', vals: b.map(() => Math.max(p.lo, p.hi)), dash: [6, 4] },
-        { name: 'Podłoga: dół', color: '#22c55e', vals: b.map(() => Math.min(p.lo, p.hi)), width: 2 },
-      ],
-      bands: [{ upper: b.map(() => Math.max(p.lo, p.hi)), lower: b.map(() => Math.min(p.lo, p.hi)), color: 'rgba(34,197,94,.12)' }],
-    }),
+    id: 'floor', name: 'Podłoga ceny (Floor Support)', kind: 'overlay', color: '#22c55e', params: [P('lo', 'Dół strefy (% SMA 200W lub USD)', 90, 1, 1000000, 1), P('hi', 'Góra strefy (% SMA 200W lub USD)', 105, 1, 1000000, 1)],
+    info: 'Strefa wsparcia jako % 200-tygodniowej średniej (SMA 200W) lub własne kwoty USD (gdy wartość > 1000). Działa przy każdej cenie.',
+    compute: (b, p, ctx) => {
+      const sma200w = sma(b.map((k) => k.c), bars(1400, ctx));
+      const useAbs = p.lo > 1000 || p.hi > 1000;
+      const lv = b.map((k, i) => (useAbs ? p.lo : (sma200w[i] != null ? (sma200w[i] as number) * (p.lo / 100) : k.c * (p.lo / 100))));
+      const hv = b.map((k, i) => (useAbs ? p.hi : (sma200w[i] != null ? (sma200w[i] as number) * (p.hi / 100) : k.c * (p.hi / 100))));
+      const upper = lv.map((v, i) => Math.max(v, hv[i]));
+      const lower = lv.map((v, i) => Math.min(v, hv[i]));
+      return {
+        lines: [
+          { name: 'Podłoga: góra', color: '#22c55e', vals: upper, dash: [6, 4] },
+          { name: 'Podłoga: dół', color: '#22c55e', vals: lower, width: 2 },
+        ],
+        bands: [{ upper, lower, color: 'rgba(34,197,94,.12)' }],
+      };
+    },
   },
   {
     id: 'fvg', name: 'Luki wartości (FVG)', kind: 'overlay', color: '#22c55e', params: [P('count', 'Ile ostatnich luk', 15, 1, 60), P('minPct', 'Min. wielkość %', 0.2, 0, 10, 0.05)],

@@ -2836,3 +2836,15 @@ Sprzedaż nowych domów|New home sales
 Stopy Fed w rok: obniżki / podwyżki|Fed moves in a year: cuts / hikes
 Bilans Fed w rok|Fed balance sheet, 1 year
 Porównanie|Comparison
+zniesienie 61,8–65% od dna do szczytu|61.8–65% retracement from bottom to top
+od środka strefy|from zone center
+względem poziomu|relative to level
+Poziomy liczone na żywo z danych on-chain, siatki kwantylowej i cykli.|Levels computed live from on-chain data, quantile fan and cycles.
+Brak danych do obliczenia poziomów.|No data to compute levels.
+1. percentyl siatki kwantylowej (Q1)|1st percentile of quantile fan (Q1)
+Mediana siatki kwantylowej (Q50)|Quantile fan median (Q50)
+Dół strefy (% SMA 200W lub USD)|Bottom zone (% 200W SMA or USD)
+Góra strefy (% SMA 200W lub USD)|Top zone (% 200W SMA or USD)
+Strefa wsparcia jako % 200-tygodniowej średniej (SMA 200W) lub własne kwoty USD (gdy wartość > 1000). Działa przy każdej cenie.|Floor support zone as % of 200-week average (200W SMA) or custom USD amounts (when > 1000). Works at any price.
+— Brak danych o cenie|— No price data
+— Brak danych o szczycie|— No peak data
