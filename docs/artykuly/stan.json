@@ -32,8 +32,6 @@
   "a-91c7bc21fe9b": "2026-12-25: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n"
  },
  "dzis": [
-  1798109026.5350602,
-  1798109124.3118415,
   1798138771.4513657
  ],
  "proby": {
@@ -43,10 +41,9 @@
   "a-91c7bc21fe9b": 1798162139.9205625
  },
  "rss_bledy": {
-  "Lyn Alden": "2026-12-25: not well-formed (invalid token): line 1, column 119",
   "Ecoinometrics": "2026-12-25: HTTP Error 403: Forbidden",
   "CoinDesk": "2026-12-25: HTTP Error 429: Too Many Requests"
  },
  "przeglad_at": 1798109026.535059,
- "pauza_do": 1797971406.951439
+ "pauza_do": 1798199558.36615
 }
