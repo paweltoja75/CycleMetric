@@ -31,6 +31,11 @@
    "ostatnio": "2026-12-25"
   },
   {
+   "tekst": "Sprawdź, czy każdy wymagany fragment tekstu występuje w kodzie dokładnie tyle razy, ile nakazują testy.",
+   "ile": 1,
+   "ostatnio": "2026-12-25"
+  },
+  {
    "tekst": "Pilnuj poprawności składniowej kodu TypeScript i konstrukcji JSX, unikając błędów zagnieżdżania.",
    "ile": 1,
    "ostatnio": "2026-12-24"
