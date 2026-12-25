@@ -20,6 +20,16 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.59.21',
+    changes: ['new'],
+    date: '25.12.2026',
+    title: 'Dodanie modułu 4C AI Framework do Akademii',
+    items: [
+      'W zakładce Akademia dodano Poziom 6 z materiałami szkoleniowymi i quizem dotyczącym 4C AI Framework dla inwestorów.',
+      'Lekcje prowadzą krok po kroku od pytania konsultacyjnego do rola trenera AI (Coach) przy zachowaniu dyscypliny inwestycyjnej.',
+    ],
+  },
+  {
     version: '1.58.21',
     changes: ['new'],
     date: '25.12.2026',
