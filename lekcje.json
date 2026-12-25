@@ -1,6 +1,11 @@
 {
  "lekcje": [
   {
+   "tekst": "Sprawdzaj, czy wszystkie używane typy i funkcje są zaimportowane lub zdefiniowane w pliku.",
+   "ile": 3,
+   "ostatnio": "2026-12-25"
+  },
+  {
    "tekst": "Sprawdzaj, czy obiekt istnieje przed dostępem do jego właściwości, aby uniknąć błędu odwołania do undefined.",
    "ile": 1,
    "ostatnio": "2026-12-25"
@@ -11,12 +16,17 @@
    "ostatnio": "2026-12-25"
   },
   {
-   "tekst": "Sprawdzaj, czy wszystkie używane typy i funkcje są zaimportowane lub zdefiniowane w pliku.",
+   "tekst": "Dopasuj liczbę argumentów w wywołaniu funkcji do liczby parametrów w jej definicji TypeScript.",
    "ile": 1,
    "ostatnio": "2026-12-25"
   },
   {
-   "tekst": "Dopasuj liczbę argumentów w wywołaniu funkcji do liczby parametrów w jej definicji TypeScript.",
+   "tekst": "Dodawaj słowo kluczowe new przed nazwą klasy podczas tworzenia jej nowej instancji.",
+   "ile": 1,
+   "ostatnio": "2026-12-25"
+  },
+  {
+   "tekst": "Dopisuj kod do istniejących modułów zamiast tworzyć nowe pliki, aby nie przekraczać limitów architektury.",
    "ile": 1,
    "ostatnio": "2026-12-25"
   },
