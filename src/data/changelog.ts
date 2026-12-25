@@ -20,6 +20,17 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.56.21',
+    changes: ['new'],
+    date: '25.12.2026',
+    title: 'Dynamiczne poziomy do obserwacji; Podłoga ceny (Floor Support) jako % SMA 200W; Dynamiczne zegary halvingu i szczytu w Mapie cykli',
+    items: [
+      'Karta „Poziomy do obserwacji” wylicza teraz wartości na żywo z danych on-chain (cena realizowana), modelu kwantylowego (Q1 i Q50) oraz geometrii cyklu (Złoty kieszonek 61,8–65%), wyliczając dystans ceny w % i pomijając brakujące dane.',
+      'Wskaźnik Floor Support w Chart Lab automatycznie dopasowuje strefę jako % średniej 200W, zachowując pełną kompatybilność z własnymi kwotami USD.',
+      'Wiersze „Halving BTC” i „Zegar BTC od szczytu” w Analiza → Cykle → Mapa cykli pobierają teraz wartości dynamicznie z HALVINGS i detectCycles.',
+    ],
+  },
+  {
     version: '1.55.21',
     changes: ['fix'],
     date: '25.12.2026',

@@ -489,6 +489,16 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.56.21",
+      "data": "25.12.2026",
+      "tytul": "Dynamiczne poziomy do obserwacji; Podłoga ceny (Floor Support) jako % SMA 200W; Dynamiczne zegary halvingu i szczytu w Mapie cykli",
+      "punkty": [
+        "Karta „Poziomy do obserwacji” wylicza teraz wartości na żywo z danych on-chain (cena realizowana), modelu kwantylowego (Q1 i Q50) oraz geometrii cyklu (Złoty kieszonek 61,8–65%), wyliczając dystans ceny w % i pomijając brakujące dane.",
+        "Wskaźnik Floor Support w Chart Lab automatycznie dopasowuje strefę jako % średniej 200W, zachowując pełną kompatybilność z własnymi kwotami USD.",
+        "Wiersze „Halving BTC” i „Zegar BTC od szczytu” w Analiza → Cykle → Mapa cykli pobierają teraz wartości dynamicznie z HALVINGS i detectCycles."
+      ]
+    },
+    {
       "wersja": "1.55.21",
       "data": "25.12.2026",
       "tytul": "„Dziś przypomina”: poprawne tło makro",
@@ -547,16 +557,6 @@
       "punkty": [
         "Na pełnym ekranie dodanie wskaźników (Mayer, Ryzyko 0–1 itd.) nie zwęża już wykresu. Panele są pod nim: przewiń palcem w dół albo dotknij „↓ Wskaźniki”.",
         "Po ręcznym ustawieniu skali ceny pionowy ruch palca nadal przesuwa cenę; do wskaźników przewiniesz wtedy przyciskiem albo ruchem po osi czasu."
-      ]
-    },
-    {
-      "wersja": "1.52.17",
-      "data": "24.12.2026",
-      "tytul": "Rozkład otwartych pozycji (Open Interest) na strike'ach opcji; Tabela zyskowności prezentu bożonarodzeniowego z BTC (1-4 lata); Monitorowani",
-      "punkty": [
-        "Analiza -> Ryzyko -> Sentyment -> Wygasania opcji: dodano wizualny rozkład otwartych pozycji (Call/Put) na poszczególnych strike'ach dla najbliższego wygaśnięcia.",
-        "Dodano rozwijaną sekcję z tabelą zyskowności zakupu Bitcoina 25 grudnia od 2011 roku w horyzoncie 1 do 4 lat.",
-        "Dodano serię danych US Treasury TIC z FRED do modułu Płynności oraz wykres i podsumowanie zagranicznych zakupów papierów USA."
       ]
     }
   ]
