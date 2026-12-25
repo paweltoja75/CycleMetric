@@ -65,6 +65,7 @@ Generowane automatycznie (automat artykułów, Groq).
 - dodaj przełącznik "Status soft‑forków" umożliwiający podgląd postępu implementacji i daty planowanych aktywacji · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z-Score i cena; Koszt nabycia holderów · forma: przełącznik/opcja w karcie ([2026-12-21 · Checkonchain](wpisy/2026-12-21_checkonchain_4c8f51.md))
 
 ## On-chain i ETF
+- dodaj przełącznik "Holiday ETF Flow" oraz serię "Dormant BTC Movement" w karcie Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Przepływy ETF, Podaż stablecoinów · forma: rozbudowa istniejącej karty ([2026-12-25 · Przegląd newsów](wpisy/2026-12-25_przegl-d-news-w_news-2.md))
 - Rozszerzyć kartę "Szczegóły on-chain" o serię "ETF net outflow (Nov 2026)" z podkreśleniem jednorazowego odpływu > 5 bn USD · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: istniejąca karta "Przepływy ETF" · forma: rozbudowa istniejącej karty ([2026-12-21 · Ecoinometrics](wpisy/2026-12-21_ecoinometrics_1f7353.md))
 - rozbuduj kartę "Realized price" o wykres miesięcznej liczby dni poniżej tego poziomu oraz historię bear marketów · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z‑Score, Koszt nabycia holderów · forma: nowa seria na istniejącym wykresie ([2020-01-05 · Benjamin Cowen: raporty](wpisy/2020-01-05_benjamin-cowen-raporty_1eadb3.md))
 

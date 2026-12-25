@@ -1,0 +1,105 @@
+{
+ "streszczenie": "W ostatniej dobie Bitcoin odnotował powrót do poziomu $50 000, wspierany silnym napływem kapitału do spotowych ETF – 282 mln USD w dniu Bożego Narodzenia i 7,6 mln USD w tygodniu. Jednocześnie duża liczba nieaktywnych monet (70 725 BTC) została przetransferowana, co wskazuje na rosnącą aktywność dużych posiadaczy. W mediach pojawiły się komentarze o roli Fed oraz o potencjalnym „death cross” w styczniu, co podsyca niepewność. Pozytywne sygnały ETF i sezonowy „Santa rally” mogą przyspieszyć dalszy wzrost, ale ryzyko spadku przy formacji technicznej pozostaje wysokie.",
+ "teza_glowna": "Silny napływ do ETF i sezonowy rally podtrzymują cenę BTC wokół $50 k, ale techniczne zagrożenia i niepewność polityki Fed mogą odwrócić trend.",
+ "nastawienie": "mieszany",
+ "horyzont": "tygodnie",
+ "kluczowe_punkty": [
+  "Bitcoin powrócił do $50 k, co jest najbliższym poziomem wsparcia po silnym spadku.",
+  "ETF przyciągnęły 282 mln USD jednorazowo i 7,6 mln USD w tygodniu, odwracając poprzednie wypływy.",
+  "Dormant BTC o wartości $3,3 mld zostało przetransferowane, co sugeruje aktywność dużych inwestorów.",
+  "Komentarze o Fed i możliwym death crossie w styczniu podnoszą ryzyko spadku cen.",
+  "Sezonowy „Santa rally” może wzmocnić krótkoterminowy trend wzrostowy."
+ ],
+ "liczby": [
+  {
+   "co": "cena BTC",
+   "wartosc": "50 000 USD (2026‑12‑25)"
+  },
+  {
+   "co": "ETF inflow Christmas Eve",
+   "wartosc": "282 000 000 USD (2026‑12‑24)"
+  },
+  {
+   "co": "ETF net inflow week",
+   "wartosc": "7 600 000 USD (2026‑12‑21‑27)"
+  },
+  {
+   "co": "ETF outflow Mon‑Tue",
+   "wartosc": "294 000 000 USD (2026‑12‑19‑20)"
+  },
+  {
+   "co": "przemieszczone dormant BTC",
+   "wartosc": "70 725 BTC ≈ 3,32 mld USD (12 miesięcy, 2026‑12)"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "Holiday ETF Flow",
+   "definicja": "Jednorazowy napływ do spotowych ETF w dniu Bożego Narodzenia",
+   "odczyt_teraz": "282 M USD",
+   "interpretacja": "Wysoki napływ może podnieść popyt i wsparcie cenowe",
+   "nowy": true
+  },
+  {
+   "nazwa": "Dormant BTC Movement",
+   "definicja": "Wartość przetransferowanej nieaktywnej podaży BTC w ciągu ostatnich 12 miesięcy",
+   "odczyt_teraz": "3,32 mld USD",
+   "interpretacja": "Aktywacja dużych posiadaczy może zwiększyć płynność i presję kupna",
+   "nowy": true
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "btc_cena > 50000",
+   "to": "kontynuacja wzrostu przy wsparciu ETF i sezonowym popytem",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": ">",
+     "prog": 50000
+    }
+   ]
+  },
+  {
+   "jesli": "btc_cena < 45000",
+   "to": "potencjalny spadek spowodowany death cross i rosnącym ryzykiem płynności",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": "<",
+     "prog": 45000
+    }
+   ]
+  }
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "On-chain i ETF",
+   "co_wyjasnia": "ETF inflow Christmas Eve oraz dormancy movement pokazują aktualny napływ kapitału i aktywację dużych posiadaczy",
+   "sugestia": "dodaj przełącznik \"Holiday ETF Flow\" oraz serię \"Dormant BTC Movement\" w karcie Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "Przepływy ETF, Podaż stablecoinów",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Przepływy ETF"
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-news-2026-12-25",
+  "kind": "digest",
+  "title": "Przegląd newsów o Bitcoinie, 2026-12-25",
+  "ch": "Przegląd newsów",
+  "date": "2026-12-25",
+  "pub": "2026-12-25T18:52:13Z",
+  "url": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/",
+  "zrodla": [
+   "Bitcoin Magazine",
+   "Bitcoin.com News",
+   "Cointelegraph"
+  ],
+  "file": "wpisy/2026-12-25_przegl-d-news-w_news-2.md"
+ }
+}
