@@ -254,6 +254,36 @@ const LEVELS: Level[] = [
       },
     ],
   },
+  {
+    title: 'Poziom 6: 4C AI Framework dla inwestorów',
+    era: 'od konsultanta do trenera AI (2026/2027)',
+    lessons: [
+      {
+        id: 'ai-context', title: 'Context (Kontekst): ramy i dane wejściowe',
+        text: 'Zamiast pytać AI w próżni „czy BTC urośnie?”, przekaż pełny kontekst: Twój horyzont czasowy, profil ryzyka oraz aktualne odczyty Kompasu i wskaźników on-chain.',
+        task: 'Zgromadź zestaw odczytów z Kompasu przed przygotowaniem promptu dla AI.',
+        nav: { page: 'analiza', an: 'kompas' },
+      },
+      {
+        id: 'ai-control', title: 'Constraint (Kryteria i kontrola): nienaruszalne reguły',
+        text: 'Określ sztywne granice dla wnioskowania AI: maksymalne zaangażowanie kapitału, wymóg wskazania czynników zanegowania scenariusza i zakaz opierania się na samych obietnicach.',
+        task: 'Ustaw swoje sztywne progi kupna i sprzedaży w Dynamic DCA.',
+        nav: { page: 'start', sheet: 'dca' },
+      },
+      {
+        id: 'ai-challenge', title: 'Critique (Krytyka): AI jako adwokat diabła',
+        text: 'Używaj AI do podważania własnych hipotez. Poproś model o przedstawienie 3 najsilniejszych kontrargumentów dla Twojej tezy, aby wykryć ślepe plamy i błąd potwierdzenia.',
+        task: 'Zapisz punkty zanegowania tezy w Dzienniku tez (BRIEF).',
+        nav: { page: 'raporty', rp: 0 },
+      },
+      {
+        id: 'ai-continuity', title: 'Continuity (Ciągłość): AI jako trener dyscypliny',
+        text: 'Przejdź od roli konsultanta (jednorazowe pytania) do trenera (coach), który regularnie weryfikuje wykonanie Twojego planu i trafność wyciąganych wniosków.',
+        task: 'Przejrzyj Notatki w BRIEF i oceń realizację dotychczasowych tez.',
+        nav: { page: 'raporty', feat: 'brief' },
+      },
+    ],
+  },
 ];
 
 
@@ -282,6 +312,11 @@ const QUIZ: Q[][] = [
   [
     ['Co powinna mieć dobra teza inwestycyjna?', ['Warunek unieważnienia i datę przeglądu', 'Pewność 100%', 'Tylko cel ceny'], 0, 'Bez warunku unieważnienia teza nie da się sprawdzić. Dziennik tez w Raportach to wymusza.'],
     ['Scenariusze z prawdopodobieństwami to…', ['Kilka ścieżek z wagami, aktualizowanymi po nowych danych', 'Jedna prognoza z datą', 'Lista ulubionych monet'], 0, 'Nie trzeba zgadywać jednej przyszłości. Wystarczy wiedzieć, co zmieni wagi.'],
+  ],
+  [
+    ['Jak właściwie stosować zasady Context i Constraint w 4C AI Framework?', ['Podawać pełny profil ryzyka, dane i sztywne granice inwestycyjne', 'Pytając AI o prognozę ceny bez żadnych dodatkowych informacji', 'Proszenie AI o losową poradę giełdową'], 0, 'Precyzyjny kontekst i sztywne kryteria chronią przed błędem i halucynacjami AI.'],
+    ['Do czego służy funkcja Critique (Krytyka / Adwokat diabła) w pracy z AI?', ['Do szukania ślepych plam i podważania własnych założeń', 'Do ślepego potwierdzania naszych pomysłów', 'Do automatycznego składania zleceń'], 0, 'AI jako adwokat diabła pomaga uniknąć błędu potwierdzenia (confirmation bias).'],
+    ['Czym różni się rola Trenera AI (Continuity) od Konsultanta?', ['Trener ciągle weryfikuje reżim i kalibruje tezy w czasie', 'Konsultant podejmuje decyzje za nas', 'Nie ma żadnej różnicy'], 0, 'Trener dba o ciągłość, ocenę wykonania planu i ulepszanie procesu w czasie.'],
   ],
 ];
 const QKEY = 'cm_acad_quiz';
@@ -320,7 +355,7 @@ export function academyHtml(): string {
   const n = all.filter((l) => d.has(l.id)).length;
   const head = `<div class="card"><div class="row"><h2>Akademia</h2><span class="chip">${n} z ${all.length}</span></div>
     <div style="height:8px;border-radius:5px;background:var(--d);margin:8px 0"><div style="width:${Math.round((n / all.length) * 100)}%;height:100%;border-radius:5px;background:var(--p)"></div></div>
-    <p class="sm">Poziom 0 dla początkujących, a potem pięć poziomów w kolejności, w jakiej rozwijała się metoda Benjamina Cowena: od samej ceny do przypływu makro i scenariuszy. Każda lekcja ma odczyt na żywo i zadanie w aplikacji. Odhacz, gdy rozumiesz.</p></div>`;
+    <p class="sm">Poziom 0 dla początkujących, a potem kolejne poziomy w kolejności rozwoju metody Cowena oraz 4C AI Framework dla inwestorów. Każda lekcja ma zadanie w aplikacji. Odhacz, gdy rozumiesz.</p></div>`;
   return head + LEVELS.map((lv, li) => {
     const lvDone = lv.lessons.filter((l) => d.has(l.id)).length;
     const lessons = lv.lessons.map((l) => {

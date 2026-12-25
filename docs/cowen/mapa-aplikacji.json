@@ -489,6 +489,15 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.59.21",
+      "data": "25.12.2026",
+      "tytul": "Dodanie modułu 4C AI Framework do Akademii",
+      "punkty": [
+        "W zakładce Akademia dodano Poziom 6 z materiałami szkoleniowymi i quizem dotyczącym 4C AI Framework dla inwestorów.",
+        "Lekcje prowadzą krok po kroku od pytania konsultacyjnego do rola trenera AI (Coach) przy zachowaniu dyscypliny inwestycyjnej."
+      ]
+    },
+    {
       "wersja": "1.58.21",
       "data": "25.12.2026",
       "tytul": "Wykres znormalizowanego zwrotu i okno dna cyklu wokół 25 XII; Dodanie kalendarzowego okna dołka cyklu do obserwacji dna; Szablon promptowani",
@@ -551,14 +560,6 @@
         "W zakładce Analiza → Makro → Zegar koniunktury USA dodano nowy wskaźnik sprzedaży domów jednorodzinnych (HSN1F) na tle historycznych cykli.",
         "Dodano nową serię FRED (Existing Home Sales, EXHOSLUS) śledzącą sprzedaż domów na wtórnym rynku.",
         "Uwzględniono odczyty i wskaźnik dynamiki sprzedaży domów wtórnych w module Zegara koniunktury USA (Analiza → Makro)."
-      ]
-    },
-    {
-      "wersja": "1.53.19",
-      "data": "24.12.2026",
-      "tytul": "Globalna płynność netto z poziomami 25 i 30 bln USD",
-      "punkty": [
-        "W karcie Płynność netto Fed dodano przełącznik Global Net Liquidity z czytelnymi poziomami referencyjnymi na 25 i 30 bilionów USD."
       ]
     }
   ]

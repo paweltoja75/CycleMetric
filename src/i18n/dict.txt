@@ -2885,3 +2885,33 @@ Shape (np. Tabela z oceną wiarygodności)|Shape (e.g. Table with credibility ra
 Kopiuj prompt AIMS|Copy AIMS prompt
 Zapisz jako notatkę|Save as note
 Szablon AIMS|AIMS Template
+Poziom 6: 4C AI Framework dla inwestorów|Level 6: 4C AI Framework for Investors
+od konsultanta do trenera AI (2026/2027)|from consultant to AI coach (2026/2027)
+Context (Kontekst): ramy i dane wejściowe|Context: framework and input data
+Zamiast pytać AI w próżni „czy BTC urośnie?”, przekaż pełny kontekst: Twój horyzont czasowy, profil ryzyka oraz aktualne odczyty Kompasu i wskaźników on-chain.|Instead of asking AI in a vacuum "will BTC rise?", provide full context: your time horizon, risk profile, and current Compass and on-chain readings.
+Zgromadź zestaw odczytów z Kompasu przed przygotowaniem promptu dla AI.|Gather a set of Compass readings before preparing a prompt for AI.
+Constraint (Kryteria i kontrola): nienaruszalne reguły|Constraint: strict rules and control
+Określ sztywne granice dla wnioskowania AI: maksymalne zaangażowanie kapitału, wymóg wskazania czynników zanegowania scenariusza i zakaz opierania się na samych obietnicach.|Define strict boundaries for AI reasoning: maximum capital commitment, requirement to identify invalidation triggers, and prohibition of relying on hype alone.
+Ustaw swoje sztywne progi kupna i sprzedaży w Dynamic DCA.|Set your strict buy and sell thresholds in Dynamic DCA.
+Critique (Krytyka): AI jako adwokat diabła|Critique: AI as a devil's advocate
+Używaj AI do podważania własnych hipotez. Poproś model o przedstawienie 3 najsilniejszych kontrargumentów dla Twojej tezy, aby wykryć ślepe plamy i błąd potwierdzenia.|Use AI to challenge your own hypotheses. Ask the model to present 3 strongest counterarguments to your thesis to detect blind spots and confirmation bias.
+Zapisz punkty zanegowania tezy w Dzienniku tez (BRIEF).|Record thesis invalidation points in the Thesis Journal (BRIEF).
+Continuity (Ciągłość): AI jako trener dyscypliny|Continuity: AI as a discipline coach
+Przejdź od roli konsultanta (jednorazowe pytania) do trenera (coach), który regularnie weryfikuje wykonanie Twojego planu i trafność wyciąganych wniosków.|Move from the role of a consultant (one-off questions) to a coach who regularly verifies plan execution and reasoning quality.
+Przejrzyj Notatki w BRIEF i oceń realizację dotychczasowych tez.|Review BRIEF Notes and evaluate the execution of previous theses.
+Jak właściwie stosować zasady Context i Constraint w 4C AI Framework?|How to properly apply Context and Constraint rules in 4C AI Framework?
+Podawać pełny profil ryzyka, dane i sztywne granice inwestycyjne|Provide full risk profile, data, and strict investment boundaries
+Pytając AI o prognozę ceny bez żadnych dodatkowych informacji|Asking AI for a price forecast without any additional information
+Proszenie AI o losową poradę giełdową|Asking AI for random market advice
+Precyzyjny kontekst i sztywne kryteria chronią przed błędem i halucynacjami AI.|Precise context and strict criteria protect against AI errors and hallucinations.
+Do czego służy funkcja Critique (Krytyka / Adwokat diabła) w pracy z AI?|What is the Critique / Devil's Advocate function used for when working with AI?
+Do szukania ślepych plam i podważania własnych założeń|To find blind spots and challenge one's own assumptions
+Do ślepego potwierdzania naszych pomysłów|To blindly confirm our ideas
+Do automatycznego składania zleceń|For automated order placement
+AI jako adwokat diabła pomaga uniknąć błędu potwierdzenia (confirmation bias).|AI as a devil's advocate helps avoid confirmation bias.
+Czym różni się rola Trenera AI (Continuity) od Konsultanta?|How does the role of AI Coach (Continuity) differ from AI Consultant?
+Trener ciągle weryfikuje reżim i kalibruje tezy w czasie|A coach continuously verifies discipline and calibrates theses over time
+Konsultant podejmuje decyzje za nas|A consultant makes decisions for us
+Nie ma żadnej różnicy|There is no difference
+Trener dba o ciągłość, ocenę wykonania planu i ulepszanie procesu w czasie.|A coach ensures continuity, plan execution evaluation, and process improvement over time.
+Poziom 0 dla początkujących, a potem kolejne poziomy w kolejności rozwoju metody Cowena oraz 4C AI Framework dla inwestorów. Każda lekcja ma zadanie w aplikacji. Odhacz, gdy rozumiesz.|Level 0 for beginners, followed by further levels in the order of Cowen method development and 4C AI Framework for investors. Each lesson has an in-app task. Check off when understood.
