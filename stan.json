@@ -1,8 +1,8 @@
 {
- "at": "2026-12-26T01:44:20Z",
+ "at": "2026-12-26T13:15:02Z",
  "petla": "dziala",
  "od": "2026-12-25T17:33:09Z",
- "kolejka": 2,
+ "kolejka": 0,
  "dostawcy": {
   "gemini": {
    "stan": "ok",
@@ -49,5 +49,6 @@
   true,
   true,
   true
- ]
+ ],
+ "propozycje": 0
 }
