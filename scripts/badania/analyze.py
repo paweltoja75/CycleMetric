@@ -38,7 +38,7 @@ Dodaj KONTRTEZĘ: najmocniejsze inne wyjaśnienie, np. zbieg okoliczności przy 
 Do każdej przyczyny i do kontrtezy podaj 2 zapytania PO ANGIELSKU do bazy prac naukowych: 3-6 słów, język naukowy, samo zjawisko (np. "tax-loss selling
 turn-of-the-year effect"), bez dat i bez nazwisk. Badań o samym Bitcoinie jest mało, więc pytaj też o akcje i o zachowania ludzi.
 
-ZBADANE:
+ZBADANE (nie wybieraj tego samego zjawiska innymi słowami, np. drugi raz dna koło Świąt):
 {zbadane}
 
 TEZY:
@@ -62,6 +62,7 @@ Zasady:
 - "strona": "za", gdy wynik wspiera tę przyczynę, "przeciw", gdy ją podważa. Szukaj obu.
 - "cytat": jedno zdanie lub jego część (co najmniej 6 słów) skopiowane DOSŁOWNIE ze streszczenia, z wynikiem, nie z zapowiedzią tematu. Skrypt to sprawdza.
 - "dotyczy": czego naprawdę dotyczyło badanie: "bitcoin", "akcje", "ludzie" albo "inne". Wyniku o akcjach nie przedstawiaj jak wyniku o Bitcoinie.
+- Pisz poprawną polszczyzną, bez obcych i wymyślonych słów. Google Trends nie ma darmowego dostępu dla aplikacji.
 - Nie podawaj liczb, których nie ma w streszczeniach. Nie pisz, że coś jest udowodnione.
 - "ukryte": jedna współzależność, którą łatwo przeoczyć, wynikająca z połączenia tych przyczyn, i co by ją odróżniło od przypadku.
 - "sugestie": 0-2. Nie proponuj zapisania tezy ani napisu „prawdopodobnie tak będzie”. Zaproponuj dane, które pokażą, czy dana PRZYCZYNA teraz działa

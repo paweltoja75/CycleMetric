@@ -2947,3 +2947,26 @@ Ceny mieszkań po odjęciu inflacji, ze średniej krajowej (BIS przez FRED, raz 
 Wydajność inwestycji|Investment efficiency
 Średnia z 5 lat; im wyższa liczba, tym mniej wzrostu z tych samych pieniędzy. To wszystkie inwestycje, publiczne i prywatne razem, bo samych publicznych nie ma w darmowym źródle. Penn World Table przez FRED, dane roczne z kilkuletnim opóźnieniem.|5-year average; the higher the number, the less growth from the same money. This is all investment, public and private together, because public-only data has no free source. Penn World Table via FRED, annual data with a lag of a few years.
 Uwaga: AI do Bitcoina|Attention: AI vs Bitcoin
+Więcej ›|More ›
+Jak to wygląda w życiu|What it means in daily life
+Wczytuję opis…|Loading the description…
+Nie udało się wczytać opisu. Sprawdź internet i spróbuj ponownie.|Could not load the description. Check your connection and try again.
+▶ Posłuchaj wszystkiego|▶ Listen to everything
+Stan na #|As of #
+Państwo Smith w Stanach|The Smiths in the US
+Państwo Kowalscy w Polsce|The Kowalskis in Poland
+Bitcoin prostymi słowami|Bitcoin in plain words
+Co się teraz dzieje|What is happening now
+Co się zmieniło przez rok|What changed in a year
+Skąd to wiadomo: liczby|How we know: the numbers
+lżej|easier
+ciężej|harder
+podobnie|about the same
+„Lżej” i „ciężej” liczymy względem tego, co było rok wcześniej. Smithowie i Kowalscy to przykładowe osoby, a liczby to średnie dla całego kraju. Zdania pisze darmowe AI, a skrypt sprawdza, czy każda liczba jest w danych. To nie jest porada.|“Easier” and “harder” compare with a year earlier. The Smiths and the Kowalskis are example people, and the numbers are national averages. Free AI writes the sentences (in Polish), and a script checks that every number is in the data. This is not advice.
+„Lżej” i „ciężej” liczymy względem tego, co było rok wcześniej. Smithowie i Kowalscy to przykładowe osoby, a liczby to średnie dla całego kraju. Darmowe AI jest dziś niedostępne, więc widzisz same fakty. To nie jest porada.|“Easier” and “harder” compare with a year earlier. The Smiths and the Kowalskis are example people, and the numbers are national averages. Free AI is unavailable today, so you see only the facts (in Polish). This is not advice.
+Czym różni się życie w USA i w Polsce|How life differs in the US and Poland
+Zdrowie: w Polsce jest publiczna opieka ze składki, ale z kolejkami. W Stanach ubezpieczenie jest zwykle z pracy, a część rachunku za leczenie i tak płaci się samemu.|Health: Poland has public care paid from contributions, but with queues. In the US, insurance usually comes with a job, and people still pay part of the bill themselves.
+Praca: Kowalskiego na etacie chroni okres wypowiedzenia. Smitha można zwolnić niemal z dnia na dzień, ale zwykle szybciej znajduje nową pracę.|Work: a notice period protects Mr Kowalski in a permanent job. Mr Smith can be let go almost overnight, but usually finds a new job faster.
+Majątek: Polacy trzymają go głównie w mieszkaniu. Amerykanie częściej mają też akcje, na przykład na koncie emerytalnym.|Wealth: Poles keep it mostly in their homes. Americans more often own shares too, for example in a retirement account.
+Kredyt na dom: w Stanach rata jest zwykle stała przez # lat. W Polsce stopa jest zmienna albo stała tylko na kilka lat, więc rata może się zmienić.|Home loan: in the US the payment is usually fixed for # years. In Poland the rate is variable or fixed for only a few years, so the payment can change.
+Firma: pani Kowalska płaci składki ZUS także wtedy, gdy nie zarabia. Pani Smith ma ogromny rynek, ale drogie ubezpieczenia pracowników.|Business: Ms Kowalska pays social insurance (ZUS) even when she earns nothing. Ms Smith has a huge market but expensive employee insurance.

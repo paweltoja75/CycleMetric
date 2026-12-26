@@ -60,6 +60,10 @@ limit przez tydzień, co najmniej połowa nieudanych prób). Zmniejszenie wykryw
 
 Szuka przyczyn, kontrtezy i prac naukowych do zależności z filmów i artykułów. Opis: `docs/badania/README.md`.
 
+## Dane z życia (`zycie-watcher.yml`)
+
+Codzienny opis dla państwa Smith i Kowalskich, otwierany z „Rano w 30 s” → „Więcej”. Opis: `docs/zycie/README.md`.
+
 ## Automat sam wybiera najlepsze sugestie
 
 Co godzinę i zaraz po analizie filmu albo artykułów `automat-wybor.yml` (`scripts/automat/wybor.py`) ocenia nowe sugestie z filmów i artykułów. Dwa różne modele oceniają niezależnie.

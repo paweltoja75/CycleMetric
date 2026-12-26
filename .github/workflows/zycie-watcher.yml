@@ -1,0 +1,44 @@
+name: Dane z życia (państwo Smith i Kowalscy)
+
+# Codzienny opis do „Rano w 30 s” → „Więcej”: skrypt liczy z FRED, darmowe AI opisuje. Pisze tylko do docs/zycie. Opis: docs/zycie/README.md
+on:
+  schedule:
+    - cron: "11 4,7,10,16 * * *"   # GitHub gubi część uruchomień; po udanym opisie następne nic nie robią
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/zycie/**]
+
+permissions:
+  contents: write
+
+concurrency: zycie-watcher
+
+jobs:
+  opisz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python scripts/zycie/test_zycie.py
+      - name: Policz i opisz
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/zycie/opis.py
+      - name: Zapisz w repo
+        run: |
+          git config user.name "zycie-watcher"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/zycie
+          git diff --cached --quiet && exit 0
+          git commit -m "Dane z życia: nowy opis [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done
+          exit 1

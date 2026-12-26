@@ -489,6 +489,19 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.63.23",
+      "data": "26.12.2026",
+      "tytul": "Państwo Smith i Kowalscy: dane z życia prostymi słowami",
+      "punkty": [
+        "„Rano w 30 s” ma przycisk „Więcej”. Otwiera opis tego, co dane znaczą na co dzień. Sam skrót na Starcie się nie zmienił.",
+        "Pan Smith i pan Kowalski: zakupy, wypłata, pewność pracy, dom, kredyt i długi, zdrowie, oszczędności, paliwo i prąd. Pani Smith i pani Kowalska prowadzą małe firmy: klienci, kredyt firmowy, pracownicy i koszty.",
+        "Przy każdym temacie widać, czy jest lżej, czy ciężej niż rok temu. Liczby są pod spodem.",
+        "Osobno krótko o tym, czym różni się życie w USA i w Polsce.",
+        "Można czytać albo słuchać: wszystkiego, jednej osoby albo samego Bitcoina.",
+        "Liczby liczy skrypt z darmowych danych FRED, a zdania pisze darmowe AI. Gdy AI nie działa, zostają same fakty."
+      ]
+    },
+    {
       "wersja": "1.62.23",
       "data": "26.12.2026",
       "tytul": "Dno przed Świętami, baza CME, Chiny na tle Japonii",
@@ -560,16 +573,6 @@
       "punkty": [
         "Dodano opcję Sezonowość wokół Świąt (Christmas ROI Window) w oknie -60 do +180 dni względem 25 grudnia z filtrem lat midterm w karcie Midterm i sezon.",
         "Dodano moduł symulatora AI Coach z wyborem scenariuszy (wszystkie cykle lub trudna bessa) oraz trenerską analizą alokacji kapitału i zarządzania ryzykiem w grze Decyzja w ciemno."
-      ]
-    },
-    {
-      "wersja": "1.56.21",
-      "data": "25.12.2026",
-      "tytul": "Dynamiczne poziomy do obserwacji; Podłoga ceny (Floor Support) jako % SMA 200W; Dynamiczne zegary halvingu i szczytu w Mapie cykli",
-      "punkty": [
-        "Karta „Poziomy do obserwacji” wylicza teraz wartości na żywo z danych on-chain (cena realizowana), modelu kwantylowego (Q1 i Q50) oraz geometrii cyklu (Złoty kieszonek 61,8–65%), wyliczając dystans ceny w % i pomijając brakujące dane.",
-        "Wskaźnik Floor Support w Chart Lab automatycznie dopasowuje strefę jako % średniej 200W, zachowując pełną kompatybilność z własnymi kwotami USD.",
-        "Wiersze „Halving BTC” i „Zegar BTC od szczytu” w Analiza → Cykle → Mapa cykli pobierają teraz wartości dynamicznie z HALVINGS i detectCycles."
       ]
     }
   ]
