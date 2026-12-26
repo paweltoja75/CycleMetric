@@ -1,5 +1,5 @@
 /** Panel „Więcej” z „Rano w 30 s”: co dane znaczą dla zwykłych ludzi i małych firm w USA i w Polsce. Można czytać albo słuchać. */
-import { cachedLife, lifeSpeech, lines, loadLife, type Life, type LifeMood, type LifePerson } from '../../core/lifeFeed';
+import { cachedLife, LIFE_DIFF, lifeSpeech, lines, loadLife, type Life, type LifeMood, type LifePerson } from '../../core/lifeFeed';
 import { canSpeak, speak, stopSpeaking } from '../../core/speech';
 import { esc } from '../ui';
 
@@ -23,8 +23,9 @@ ${o.wstep ? `<p>${txt(o.wstep)}</p>` : ''}
 export function lifeHtml(l: Life): string {
   const of = (kraj: string, title: string) => { const p = l.osoby.filter((o) => o.kraj === kraj); return p.length ? `<div class="eb">${title}</div>${p.map(personHtml).join('')}` : ''; };
   const btc = l.bitcoin.tekst || l.bitcoin.fakty.length ? `<div class="eb">Bitcoin prostymi słowami</div><article class="card cw"><div class="row"><b>Co się teraz dzieje</b>${playBtn('bitcoin', 'Posłuchaj: Bitcoin')}</div><p>${txt(lines(l.bitcoin))}</p></article>` : '';
+  const diff = `<article class="card cw"><details data-life="roznice"${openIds.has('roznice') ? ' open' : ''}><summary>Czym różni się życie w USA i w Polsce</summary>${LIFE_DIFF.map((x) => `<p>${x}</p>`).join('')}${playBtn('roznice', 'Posłuchaj: różnice')}</details></article>`;
   return `<div class="row"><span class="sm">Stan na ${new Date(l.updated).toLocaleDateString('pl-PL')}</span>${canSpeak() ? `<button class="chip" data-life-play="all" style="min-height:44px">${playing === 'all' ? '■ Zatrzymaj' : '▶ Posłuchaj wszystkiego'}</button>` : ''}</div>
-${of('USA', 'Państwo Smith w Stanach')}${of('Polska', 'Państwo Kowalscy w Polsce')}${btc}
+${of('USA', 'Państwo Smith w Stanach')}${of('Polska', 'Państwo Kowalscy w Polsce')}${diff}${btc}
 <p class="sm">„Lżej” i „ciężej” liczymy względem tego, co było rok wcześniej. Smithowie i Kowalscy to przykładowe osoby, a liczby to średnie dla całego kraju. ${l.ai ? 'Zdania pisze darmowe AI, a skrypt sprawdza, czy każda liczba jest w danych.' : 'Darmowe AI jest dziś niedostępne, więc widzisz same fakty.'} To nie jest porada.</p>`;
 }
 

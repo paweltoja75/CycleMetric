@@ -48,6 +48,15 @@ export async function loadLife(): Promise<Life> {
   }
 }
 
+/** Stałe różnice między krajami, których nie widać w liczbach co miesiąc. Bez kwot, żeby się nie zestarzały. */
+export const LIFE_DIFF = [
+  'Zdrowie: w Polsce jest publiczna opieka ze składki, ale z kolejkami. W Stanach ubezpieczenie jest zwykle z pracy, a część rachunku za leczenie i tak płaci się samemu.',
+  'Praca: Kowalskiego na etacie chroni okres wypowiedzenia. Smitha można zwolnić niemal z dnia na dzień, ale zwykle szybciej znajduje nową pracę.',
+  'Majątek: Polacy trzymają go głównie w mieszkaniu. Amerykanie częściej mają też akcje, na przykład na koncie emerytalnym.',
+  'Kredyt na dom: w Stanach rata jest zwykle stała przez 30 lat. W Polsce stopa jest zmienna albo stała tylko na kilka lat, więc rata może się zmienić.',
+  'Firma: pani Kowalska płaci składki ZUS także wtedy, gdy nie zarabia. Pani Smith ma ogromny rynek, ale drogie ubezpieczenia pracowników.',
+];
+
 /** Fakt do czytania na głos: bez dat w nawiasach, „%” słownie. */
 const say = (s: string): string => s.replace(/ \([^)]*\d{4}[^)]*\)/g, '').replace(/%/g, ' procent').replace(/\.?$/, '.');
 /** Tekst AI, a gdy go nie ma, dwa pierwsze fakty ze skryptu. */
@@ -59,6 +68,7 @@ export function lifeSpeech(l: Life, id?: string): string {
   const person = (o: LifePerson) => [`${o.imie}, ${o.kraj === 'USA' ? 'Stany Zjednoczone' : o.kraj}.`, o.wstep ? say(o.wstep) : '', ...o.tematy.map((t) => `${t.t}. ${read(t)}`)].filter(Boolean).join(' ');
   const btc = l.bitcoin.tekst || l.bitcoin.fakty.length ? `Bitcoin. ${read(l.bitcoin)}` : '';
   if (id === 'bitcoin') return btc;
+  if (id === 'roznice') return LIFE_DIFF.join(' ');
   if (id) return l.osoby.filter((o) => o.id === id).map(person).join(' ');
   return [...l.osoby.map(person), btc].filter(Boolean).join(' ');
 }

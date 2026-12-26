@@ -15,12 +15,12 @@ MIES = ["styczeń", "luty", "marzec", "kwiecień", "maj", "czerwiec", "lipiec", 
 # seria: po ilu dniach od daty odczytu uznajemy ją za martwą (dane miesięczne mają datę pierwszego dnia miesiąca)
 SERIE = {
     **dict.fromkeys(["CPIAUCSL", "CUSR0000SAF11", "CUSR0000SEFV", "APU0000709112", "APU0000708111", "APU0000717311", "APU0000703112", "CUSR0000SEHA", "APU000072610",
-                     "CES0500000003", "UNRATE", "RSAFS", "PPIFIS", "JTSJOL", "BABATOTALSAUS", "PSAVERT", "UMCSENT",
-                     "CP0000PLM086NEST", "CP0110PLM086NEST", "CP0114PLM086NEST", "CP0111PLM086NEST", "CP0112PLM086NEST", "CP0117PLM086NEST", "CP0410PLM086NEST",
+                     "CES0500000003", "UNRATE", "RSAFS", "PPIFIS", "JTSJOL", "JTSQUR", "CPIMEDSL", "CUSR0000SAM2", "BABATOTALSAUS", "PSAVERT", "UMCSENT",
+                     "CP0000PLM086NEST", "CP0110PLM086NEST", "CP0114PLM086NEST", "CP0111PLM086NEST", "CP0112PLM086NEST", "CP0117PLM086NEST", "CP0410PLM086NEST", "CP0600PLM086NEST", "CP0610PLM086NEST",
                      "CP0451PLM086NEST", "CP0722PLM086NEST", "CP1111PLM086NEST", "IR3TIB01PLM156N", "CCUSMA02PLM618N", "BSCICP02PLM460S", "BSOBLV02PLM460S"], 130),
     **dict.fromkeys(["LRHUTTTTPLM156S", "XTEXVA01PLM664S"], 190),
-    **dict.fromkeys(["LCEAMN01PLM659S", "TERMCBCCALLNS", "TERMCBAUTO48NS", "DRTSCIS", "CLVMNACSCAB1GQPL"], 260),
-    **dict.fromkeys(["GASREGW", "MORTGAGE30US", "DPRIME", "DGS3MO"], 40),
+    **dict.fromkeys(["LCEAMN01PLM659S", "TERMCBCCALLNS", "TERMCBAUTO48NS", "DRTSCIS", "CLVMNACSCAB1GQPL", "LES1252881500Q", "TDSP", "DRCCLACBS", "DRBLACBS"], 260),
+    **dict.fromkeys(["GASREGW", "MORTGAGE30US", "DPRIME", "DGS3MO", "ICSA"], 40),
 }
 
 
@@ -71,6 +71,14 @@ class Dane:
     def rr(self, sid):
         p = self.para(sid)
         return None if not p else (p[1] / p[2] - 1) * 100
+
+
+def srednia4(D, sid):
+    """Średnia z 4 ostatnich odczytów i z 4 odczytów sprzed roku (dane tygodniowe skaczą)."""
+    s = D.s.get(sid) or []
+    if not D.para(sid) or len(s) < 57:
+        return None
+    return s[-1][0], sum(v for _, v in s[-4:]) / 4, sum(v for _, v in s[-56:-52]) / 4
 
 
 def rata(kwota, proc, lat):
@@ -133,13 +141,22 @@ def smith(D):
     x, b = roznica(inf, plca), D.para("UNRATE")
     o.temat("praca", "Praca i wypłata", x is not None and b and ("ciezej" if b[1] - b[2] >= .5 else jak(x, .3)),
             f(D.para("CES0500000003"), lambda d, v, r: f"Średnia płaca: {l(v, 2)} dolara za godzinę, {wiecej((v / r - 1) * 100)} ({mies(d)})"),
-            koszyk(D, "CPIAUCSL", "Wszystkie ceny razem"), procent(D, "UNRATE", "Bezrobocie"))
+            koszyk(D, "CPIAUCSL", "Wszystkie ceny razem"), procent(D, "UNRATE", "Bezrobocie"),
+            f(D.para("LES1252881500Q"), lambda d, v, r: f"Środkowy pracownik na pełnym etacie (połowa zarabia mniej, połowa więcej): {l(v, 0)} dolarów tygodniowo przed podatkiem, {wiecej((v / r - 1) * 100)} ({(d.month + 2) // 3}. kwartał {d.year})"))
+    z = srednia4(D, "ICSA")
+    o.temat("pewnosc", "Pewność pracy", z and jak((z[1] / z[2] - 1) * 100, 10), z and f"Osoby, które co tydzień pierwszy raz proszą o zasiłek po zwolnieniu: {l(z[1] / 1000, 0)} tys., rok wcześniej {l(z[2] / 1000, 0)} tys.; ta liczba zwykle rośnie wcześniej niż bezrobocie",
+            f(D.para("JTSQUR"), lambda d, v, r: f"Ze 100 pracowników w miesiącu sami odchodzą z pracy średnio {l(v)}, rok wcześniej {l(r)}; im więcej, tym pewniej czują się ludzie ({mies(d)})"))
     m = D.para("MORTGAGE30US")
     x = m and (rata(300_000, m[1], 30) / rata(300_000, m[2], 30) - 1) * 100
     o.temat("dom", "Dom i czynsz", m and jak(x, 2), procent(D, "MORTGAGE30US", "Oprocentowanie nowego kredytu na dom na 30 lat"),
             m and f"Rata nowego kredytu na 300 000 dolarów: {l(round(rata(300_000, m[1], 30), -1), 0)} dolarów miesięcznie, rok wcześniej {l(round(rata(300_000, m[2], 30), -1), 0)}", koszyk(D, "CUSR0000SEHA", "Czynsz najmu"))
     k = D.para("TERMCBCCALLNS")
     o.temat("kredyt", "Karta i kredyt na auto", k and jak(k[1] - k[2], .5), procent(D, "TERMCBCCALLNS", "Oprocentowanie karty kredytowej"), procent(D, "TERMCBAUTO48NS", "Kredyt na nowe auto"))
+    t, c = D.para("TDSP"), D.para("DRCCLACBS")
+    o.temat("dlugi", "Raty i długi", t and c and jak((t[1] - t[2]) + (c[1] - c[2]), .3), t and f"Ze 100 dolarów dochodu po podatku na raty idzie średnio {l(t[1])}, rok wcześniej {l(t[2])}",
+            c and f"Długi na kartach spłacane z opóźnieniem: {l(c[1])}%, rok wcześniej {l(c[2])}%")
+    x = roznica(D.rr("CPIMEDSL"), plca)
+    o.temat("zdrowie", "Lekarz i leki", x is not None and jak(x, .5), koszyk(D, "CPIMEDSL", "Leczenie razem"), koszyk(D, "CUSR0000SAM2", "Wizyty i szpital"))
     b = D.para("DGS3MO")
     o.temat("oszczednosci", "Oszczędności", b and inf is not None and jak(inf - b[1], .3), procent(D, "DGS3MO", "Bezpieczne oszczędzanie (3-miesięczne bony skarbowe) daje rocznie"), koszyk(D, "CPIAUCSL", "Wszystkie ceny razem"),
             f(D.para("PSAVERT"), lambda d, v, r: f"Z każdych 100 dolarów dochodu odkłada się średnio {l(v)}, rok wcześniej {l(r)} ({mies(d)})"))
@@ -157,7 +174,8 @@ def pani_smith(D):
     k = D.para("DPRIME")
     o.temat("kredyt", "Kredyt dla firmy", k and jak(k[1] - k[2], .25), procent(D, "DPRIME", "Podstawowe oprocentowanie kredytów w bankach (prime)", 2),
             k and f"Odsetki od przykładowego kredytu obrotowego na 100 000 dolarów: {l(k[1] * 1000, 0)} dolarów rocznie, rok wcześniej {l(k[2] * 1000, 0)}",
-            f(D.para("DRTSCIS"), lambda d, v, r: f"Banki {'częściej zaostrzają, niż łagodzą' if v > 0 else 'częściej łagodzą, niż zaostrzają'} warunki dla małych firm: przewaga {l(v)} pkt proc., rok wcześniej {l(r)}"))
+            f(D.para("DRTSCIS"), lambda d, v, r: f"Banki {'częściej zaostrzają, niż łagodzą' if v > 0 else 'częściej łagodzą, niż zaostrzają'} warunki dla małych firm: przewaga {l(v)} pkt proc., rok wcześniej {l(r)}"),
+            f(D.para("DRBLACBS"), lambda d, v, r: f"Kredyty firm spłacane z opóźnieniem: {l(v)}%, rok wcześniej {l(r)}%"))
     w, e = D.rr("CES0500000003"), D.para("JTSJOL")
     o.temat("ludzie", "Pracownicy", w is not None and s is not None and jak(w - s, .5), f(D.para("CES0500000003"), lambda d, v, r: f"Płace, które musi płacić: {wiecej((v / r - 1) * 100)} ({mies(d)})"),
             f(e, lambda d, v, r: f"Wolne miejsca pracy w kraju: {l(v / 1000)} mln, rok wcześniej {l(r / 1000)} mln; im więcej, tym trudniej znaleźć ludzi ({mies(d)})"))
@@ -184,6 +202,8 @@ def kowalski(D):
     e, pal = D.rr("CP0451PLM086NEST"), D.rr("CP0722PLM086NEST")
     o.temat("rachunki", "Prąd i paliwo", e is not None and pal is not None and jak((e + pal) / 2, 4), koszyk(D, "CP0451PLM086NEST", "Prąd w domu"), koszyk(D, "CP0722PLM086NEST", "Paliwo do auta"))
     o.temat("oszczednosci", "Oszczędności", k and inf is not None and jak(inf - k[1], .3), procent(D, "IR3TIB01PLM156N", "Stopa, od której zależą lokaty (3 miesiące, między bankami)"), koszyk(D, "CP0000PLM086NEST", "Wszystkie ceny razem"))
+    x = roznica(D.rr("CP0600PLM086NEST"), pl and pl[1])
+    o.temat("zdrowie", "Lekarz i leki", x is not None and jak(x, .5), koszyk(D, "CP0600PLM086NEST", "To, co płaci się za zdrowie z własnej kieszeni"), koszyk(D, "CP0610PLM086NEST", "Leki i wyroby medyczne"))
     u = D.rr("CCUSMA02PLM618N")
     o.temat("waluta", "Dolar i zakupy z zagranicy", u is not None and jak(u, 3), cena(D, "CCUSMA02PLM618N", "Dolar", "zł"))
     return o.d

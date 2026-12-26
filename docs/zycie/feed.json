@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T13:25:32Z",
+ "updated": "2026-12-26T13:33:08Z",
  "modele": [
   "Claude"
  ],
@@ -31,9 +31,20 @@
      "fakty": [
       "Średnia płaca: 38,10 dolara za godzinę, więcej o 3% niż rok wcześniej (listopad 2026)",
       "Wszystkie ceny razem: drożej o 3,7% niż rok wcześniej (listopad 2026)",
-      "Bezrobocie: 4%, rok wcześniej 4,5% (listopad 2026)"
+      "Bezrobocie: 4%, rok wcześniej 4,5% (listopad 2026)",
+      "Środkowy pracownik na pełnym etacie (połowa zarabia mniej, połowa więcej): 1 239 dolarów tygodniowo przed podatkiem, więcej o 2% niż rok wcześniej (3. kwartał 2026)"
      ],
-     "tekst": "Zarabia średnio 38,10 dolara za godzinę, o 3 procent więcej niż rok temu. Ceny urosły jednak o 3,7 procent, więc za wypłatę kupi trochę mniej. O pracę jest łatwiej niż rok temu."
+     "tekst": "Zarabia średnio 38,10 dolara za godzinę, o 3 procent więcej niż rok temu. Ceny urosły jednak o 3,7 procent, więc za wypłatę kupi trochę mniej. Środkowy pracownik dostaje 1 239 dolarów tygodniowo przed podatkiem."
+    },
+    {
+     "id": "pewnosc",
+     "t": "Pewność pracy",
+     "jak": "lzej",
+     "fakty": [
+      "Osoby, które co tydzień pierwszy raz proszą o zasiłek po zwolnieniu: 184 tys., rok wcześniej 222 tys.; ta liczba zwykle rośnie wcześniej niż bezrobocie",
+      "Ze 100 pracowników w miesiącu sami odchodzą z pracy średnio 2,1, rok wcześniej 1,9; im więcej, tym pewniej czują się ludzie (październik 2026)"
+     ],
+     "tekst": "Pan Smith może spać spokojniej niż rok temu. Po zasiłek zgłasza się co tydzień 184 tysiące nowych osób zamiast 222 tysięcy, a więcej ludzi samo zmienia pracę."
     },
     {
      "id": "dom",
@@ -55,6 +66,26 @@
       "Kredyt na nowe auto: 7,5%, rok wcześniej 7,5% (sierpień 2026)"
      ],
      "tekst": "Karta kredytowa dalej jest bardzo droga: 21,2 procent rocznie. Kredyt na nowe auto kosztuje tyle samo co rok temu, około 7,5 procent."
+    },
+    {
+     "id": "dlugi",
+     "t": "Raty i długi",
+     "jak": "podobnie",
+     "fakty": [
+      "Ze 100 dolarów dochodu po podatku na raty idzie średnio 11,1, rok wcześniej 11,2",
+      "Długi na kartach spłacane z opóźnieniem: 2,8%, rok wcześniej 3%"
+     ],
+     "tekst": "Ze 100 dolarów wypłaty na raty idzie średnio 11,1 dolara, prawie tyle samo co rok temu. Ludzie nie spóźniają się ze spłatą kart częściej niż wtedy."
+    },
+    {
+     "id": "zdrowie",
+     "t": "Lekarz i leki",
+     "jak": "lzej",
+     "fakty": [
+      "Leczenie razem: drożej o 1,6% niż rok wcześniej (listopad 2026)",
+      "Wizyty i szpital: drożej o 2,5% niż rok wcześniej (listopad 2026)"
+     ],
+     "tekst": "Leczenie zdrożało o 1,6 procent, czyli wolniej, niż urosła wypłata. Wizyty i szpital podrożały bardziej, o 2,5 procent."
     },
     {
      "id": "oszczednosci",
@@ -104,7 +135,8 @@
      "fakty": [
       "Podstawowe oprocentowanie kredytów w bankach (prime): 7,25%, rok wcześniej 6,75% (grudzień 2026)",
       "Odsetki od przykładowego kredytu obrotowego na 100 000 dolarów: 7 250 dolarów rocznie, rok wcześniej 6 750",
-      "Banki częściej zaostrzają, niż łagodzą warunki dla małych firm: przewaga 5,1 pkt proc., rok wcześniej 8,3"
+      "Banki częściej zaostrzają, niż łagodzą warunki dla małych firm: przewaga 5,1 pkt proc., rok wcześniej 8,3",
+      "Kredyty firm spłacane z opóźnieniem: 1,3%, rok wcześniej 1,3%"
      ],
      "tekst": "Pani Smith idzie do banku po kredyt dla firmy i słyszy, że jest drożej niż rok temu. Od 100 000 dolarów zapłaci 7 250 dolarów odsetek rocznie. Banki nadal częściej zaostrzają warunki, niż je łagodzą."
     },
@@ -202,6 +234,16 @@
       "Wszystkie ceny razem: drożej o 3,7% niż rok wcześniej (listopad 2026)"
      ],
      "tekst": "Stopa, od której zależą lokaty, to 3,9 procent, a ceny rosną o 3,7 procent. Oszczędności w banku ledwo nadążają za cenami."
+    },
+    {
+     "id": "zdrowie",
+     "t": "Lekarz i leki",
+     "jak": "lzej",
+     "fakty": [
+      "To, co płaci się za zdrowie z własnej kieszeni: drożej o 4,6% niż rok wcześniej (listopad 2026)",
+      "Leki i wyroby medyczne: drożej o 3% niż rok wcześniej (listopad 2026)"
+     ],
+     "tekst": "Za zdrowie z własnej kieszeni płaci o 4,6 procent więcej niż rok temu, a za same leki o 3 procent więcej. Wypłata urosła jednak trochę szybciej."
     },
     {
      "id": "waluta",
