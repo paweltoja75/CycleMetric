@@ -39,14 +39,14 @@ const [, , url = 'http://localhost:4173/', out = 'smoke-out'] = process.argv;
     await p.screenshot({ path: `${out}/${k}.png` });
   }
   // Widoki ukryte za przełącznikami i rozwijane (sugestie 22.12.2026): kliknij, rozwiń i odczytaj
-  const extra = [['riskchart', '[data-rct=r]'], ['costbasis', '[data-cbm=trend]'], ['onchain', '[data-ocm=below]'], ['etf', '[data-etfw=m]'], ['correlation', '[data-com=days]'], ['correlation', '[data-com=ath]'], ['riskdca'], ['hashribbons'], ['fng'], ['watch'], ['rates', '[data-rx=ai]'], ['stress'], ['calendar', '[data-calf="5"]'], ['horizon'], ['commodities'], ['gold'], ['business'], ['bottomorder'], ['onchain', '[data-ocm=term]'], ['curve'], ['liquidity'], ['where'], ['etf'], ['etf', '[data-etfw=basis]'], ['midterm', '[data-mt-xmas]'], ['midterm', '[data-xa=ALT]'], ['interest'], ['street'], ['leverage']];
+  const extra = [['riskchart', '[data-rct=r]'], ['costbasis', '[data-cbm=trend]'], ['onchain', '[data-ocm=below]'], ['etf', '[data-etfw=m]'], ['correlation', '[data-com=days]'], ['correlation', '[data-com=ath]'], ['riskdca'], ['hashribbons'], ['fng'], ['watch'], ['rates', '[data-rx=ai]'], ['stress'], ['calendar', '[data-calf="5"]'], ['horizon'], ['commodities'], ['gold'], ['business'], ['bottomorder'], ['onchain', '[data-ocm=term]'], ['curve'], ['liquidity'], ['where'], ['etf'], ['etf', '[data-etfw=basis]'], ['midterm', '[data-mt-xmas]'], ['midterm', '[data-mt-xmas]>>[data-xa=ALT]'], ['interest'], ['street'], ['leverage']];
   for (const [k, sel] of extra) {
     const known = await p.evaluate((k) => { window.__CM_NAV__({ page: 'analiza', feat: k === 'horizon' ? 'kalkulator' : k }); return true; }, k);
     await p.waitForTimeout(1500);
     const txt = await p.evaluate(([k, sel]) => {
       const el = document.querySelector(`[data-feat='${k}']`);
       if (!el) return '(brak karty)';
-      if (sel) el.querySelector(sel)?.click();
+      if (sel) sel.split('>>').forEach((x) => el.querySelector(x)?.click());
       el.querySelectorAll('details').forEach((d) => { d.open = true; });
       return null;
     }, [k, sel]);
