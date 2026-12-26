@@ -1,0 +1,58 @@
+{
+ "streszczenie": "W ostatniej dobie pojawiły się istotne informacje wpływające na Bitcoina: rekordowe odpływy z ETF, duży zakup BTC przez Strategy, uwolnienie 104 mln USD z fizycznych monet Casascius oraz możliwy zwrot w polityce Fed po utracie głosów przez hawków. Odpływy ETF wskazują na spadek zainteresowania instytucjonalnego, natomiast zakup Strategy i dodatkowa podaż z fizycznych monet mogą w krótkim terminie zwiększyć płynność i podnieść cenę. Zmiany w Fed sugerują potencjalne luzowanie, co może wspierać rynek w perspektywie miesięcznej. Łącznie sygnały są mieszane, ale dominują czynniki krótkoterminowo negatywne, z możliwością odbicia przy dalszych zakupach dużych graczy i dovish polityce Fed.",
+ "teza_glowna": "ETF odnotowują rekordowe odpływy, ale duży kupujący i możliwy luz Fed mogą złagodzić presję na cenę BTC.",
+ "nastawienie": "mieszany",
+ "horyzont": "miesiące",
+ "kluczowe_punkty": [
+  "ETF Bitcoin 2026 zanotowały rekordowe odpływy $7,10 mld, co jest silnym sygnałem niedźwiedzim.",
+  "Strategy zwiększyło swoje zasoby do 855 tys. BTC po wydatkach $14,7 mld, co może podnieść cenę.",
+  "Uwolniono $104 mln BTC z 761 fizycznych monet Casascius, zwiększając podaż on‑chain.",
+  "Czterej hawki Fed stracili głosy, co może zwiastować bardziej dovish politykę i wsparcie dla ryzyka.",
+  "Mimo negatywnych przepływów ETF, duży kupujący i potencjalne luzowanie Fed mogą stabilizować rynek w najbliższych miesiącach."
+ ],
+ "liczby": [
+  {
+   "co": "uwolnione BTC z Casascius",
+   "wartosc": "104M USD (51.6% w grudniu) 2026"
+  },
+  {
+   "co": "liczba fizycznych monet Casascius",
+   "wartosc": "761 szt."
+  },
+  {
+   "co": "ETF net outflows 2026 (do 15‑go Dec)",
+   "wartosc": "7.10B USD"
+  },
+  {
+   "co": "ETF November exit 2026",
+   "wartosc": "6.2B USD"
+  },
+  {
+   "co": "Strategy BTC holdings",
+   "wartosc": "855000 BTC"
+  },
+  {
+   "co": "Strategy purchases value 2026",
+   "wartosc": "14.7B USD"
+  },
+  {
+   "co": "liczba utraconych głosów hawków Fed",
+   "wartosc": "4"
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-news-2026-12-26",
+  "kind": "digest",
+  "title": "Przegląd newsów o Bitcoinie, 2026-12-26",
+  "ch": "Przegląd newsów",
+  "date": "2026-12-26",
+  "pub": "2026-12-26T17:45:51Z",
+  "url": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/",
+  "zrodla": [
+   "Bitcoin.com News",
+   "Cointelegraph"
+  ],
+  "file": "wpisy/2026-12-26_przegl-d-news-w_news-2.md"
+ }
+}
