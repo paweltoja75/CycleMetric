@@ -22,7 +22,8 @@
   "pliki": [
    "src/features/cycles/midtermView.ts",
    "src/math/signals2612.ts"
-  ]
+  ],
+  "przegladarka": "success"
  },
  {
   "issue": 319,
@@ -52,6 +53,7 @@
    "src/math/signals2212.ts",
    "src/features/layout.ts",
    "src/features/layoutInfo.ts"
-  ]
+  ],
+  "przegladarka": "success"
  }
 ]
