@@ -1,0 +1,290 @@
+{
+ "updated": "2026-12-26T13:25:32Z",
+ "modele": [
+  "Claude"
+ ],
+ "osoby": [
+  {
+   "id": "smith",
+   "kraj": "USA",
+   "imie": "Pan Smith",
+   "kto": "przeciętny Amerykanin: pracuje na etacie, robi zakupy, spłaca kredyt",
+   "tematy": [
+    {
+     "id": "zakupy",
+     "t": "Zakupy w sklepie",
+     "jak": "podobnie",
+     "fakty": [
+      "Jedzenie do domu: drożej o 3,1% niż rok wcześniej (listopad 2026)",
+      "Mleko: 4,19 dolara za galon (3,8 litra), rok wcześniej 4,00 (listopad 2026)",
+      "Jajka: 2,30 dolara za tuzin, rok wcześniej 2,86 (listopad 2026)",
+      "Kawa: 9,33 dolara za funt (pół kilo), rok wcześniej 9,26 (listopad 2026)",
+      "Mielona wołowina: 6,76 dolara za funt (pół kilo), rok wcześniej 6,54 (listopad 2026)",
+      "Jedzenie na mieście: drożej o 3,9% niż rok wcześniej (listopad 2026)"
+     ],
+     "tekst": "Pan Smith idzie po mleko i płaci 4,19 dolara za galon, trochę więcej niż rok temu. Jajka są tańsze, po 2,30 dolara za tuzin. Cały koszyk jedzenia zdrożał o 3,1 procent."
+    },
+    {
+     "id": "praca",
+     "t": "Praca i wypłata",
+     "jak": "ciezej",
+     "fakty": [
+      "Średnia płaca: 38,10 dolara za godzinę, więcej o 3% niż rok wcześniej (listopad 2026)",
+      "Wszystkie ceny razem: drożej o 3,7% niż rok wcześniej (listopad 2026)",
+      "Bezrobocie: 4%, rok wcześniej 4,5% (listopad 2026)"
+     ],
+     "tekst": "Zarabia średnio 38,10 dolara za godzinę, o 3 procent więcej niż rok temu. Ceny urosły jednak o 3,7 procent, więc za wypłatę kupi trochę mniej. O pracę jest łatwiej niż rok temu."
+    },
+    {
+     "id": "dom",
+     "t": "Dom i czynsz",
+     "jak": "ciezej",
+     "fakty": [
+      "Oprocentowanie nowego kredytu na dom na 30 lat: 7,2%, rok wcześniej 6,2% (grudzień 2026)",
+      "Rata nowego kredytu na 300 000 dolarów: 2 040 dolarów miesięcznie, rok wcześniej 1 830",
+      "Czynsz najmu: drożej o 3% niż rok wcześniej (listopad 2026)"
+     ],
+     "tekst": "Jeśli dziś chce kupić dom, kredyt jest droższy niż rok temu. Przy pożyczce na 300 000 dolarów rata wynosi 2 040 dolarów miesięcznie, a rok temu było to 1 830. Czynsz też wzrósł."
+    },
+    {
+     "id": "kredyt",
+     "t": "Karta i kredyt na auto",
+     "jak": "podobnie",
+     "fakty": [
+      "Oprocentowanie karty kredytowej: 21,2%, rok wcześniej 21,4% (sierpień 2026)",
+      "Kredyt na nowe auto: 7,5%, rok wcześniej 7,5% (sierpień 2026)"
+     ],
+     "tekst": "Karta kredytowa dalej jest bardzo droga: 21,2 procent rocznie. Kredyt na nowe auto kosztuje tyle samo co rok temu, około 7,5 procent."
+    },
+    {
+     "id": "oszczednosci",
+     "t": "Oszczędności",
+     "jak": "lzej",
+     "fakty": [
+      "Bezpieczne oszczędzanie (3-miesięczne bony skarbowe) daje rocznie: 4,5%, rok wcześniej 3,6% (grudzień 2026)",
+      "Wszystkie ceny razem: drożej o 3,7% niż rok wcześniej (listopad 2026)",
+      "Z każdych 100 dolarów dochodu odkłada się średnio 4,2, rok wcześniej 4,9 (listopad 2026)"
+     ],
+     "tekst": "Bezpieczne oszczędzanie daje 4,5 procent rocznie, czyli więcej, niż rosną ceny. Mało kto z tego korzysta w pełni: z każdych 100 dolarów dochodu odkłada się średnio 4,2."
+    },
+    {
+     "id": "rachunki",
+     "t": "Paliwo i prąd",
+     "jak": "ciezej",
+     "fakty": [
+      "Benzyna: 3,32 dolara za galon (3,8 litra), rok wcześniej 2,84 (grudzień 2026)",
+      "Prąd: 0,194 dolara za kilowatogodzinę, rok wcześniej 0,189 (listopad 2026)"
+     ],
+     "tekst": "Na stacji płaci 3,32 dolara za galon benzyny, a rok temu 2,84. Prąd zdrożał tylko trochę."
+    }
+   ],
+   "wstep": "Panu Smithowi najbardziej ciążą dom i paliwo. Za to oszczędności znowu trochę zarabiają."
+  },
+  {
+   "id": "smithowa",
+   "kraj": "USA",
+   "imie": "Pani Smith",
+   "kto": "prowadzi małą firmę: płaci ludziom, bierze kredyt firmowy, szuka klientów",
+   "tematy": [
+    {
+     "id": "klienci",
+     "t": "Klienci",
+     "jak": "lzej",
+     "fakty": [
+      "Zakupy w sklepach w całym kraju: więcej o 6,2% niż rok wcześniej (listopad 2026)",
+      "Ceny w tym czasie: drożej o 3,7% niż rok wcześniej (listopad 2026)",
+      "Nastroje klientów: 51,5 punktu, rok wcześniej 51; im wyżej, tym chętniej kupują (listopad 2026)"
+     ],
+     "tekst": "Ludzie zostawiają w sklepach o 6,2 procent więcej niż rok temu, a ceny wzrosły o 3,7 procent. Czyli naprawdę kupują więcej, choć nastroje mają prawie takie same jak rok temu."
+    },
+    {
+     "id": "kredyt",
+     "t": "Kredyt dla firmy",
+     "jak": "ciezej",
+     "fakty": [
+      "Podstawowe oprocentowanie kredytów w bankach (prime): 7,25%, rok wcześniej 6,75% (grudzień 2026)",
+      "Odsetki od przykładowego kredytu obrotowego na 100 000 dolarów: 7 250 dolarów rocznie, rok wcześniej 6 750",
+      "Banki częściej zaostrzają, niż łagodzą warunki dla małych firm: przewaga 5,1 pkt proc., rok wcześniej 8,3"
+     ],
+     "tekst": "Pani Smith idzie do banku po kredyt dla firmy i słyszy, że jest drożej niż rok temu. Od 100 000 dolarów zapłaci 7 250 dolarów odsetek rocznie. Banki nadal częściej zaostrzają warunki, niż je łagodzą."
+    },
+    {
+     "id": "ludzie",
+     "t": "Pracownicy",
+     "jak": "lzej",
+     "fakty": [
+      "Płace, które musi płacić: więcej o 3% niż rok wcześniej (listopad 2026)",
+      "Wolne miejsca pracy w kraju: 7,7 mln, rok wcześniej 7,2 mln; im więcej, tym trudniej znaleźć ludzi (październik 2026)"
+     ],
+     "tekst": "Pracownikom płaci o 3 procent więcej niż rok temu, a sprzedaż w sklepach rośnie szybciej niż płace. Wolnych miejsc pracy jest więcej, więc o dobrych ludzi trzeba bardziej się postarać."
+    },
+    {
+     "id": "koszty",
+     "t": "Koszty towaru i energii",
+     "jak": "ciezej",
+     "fakty": [
+      "Ceny, po których sprzedają producenci: drożej o 5,7% niż rok wcześniej (listopad 2026)",
+      "Prąd: 0,194 dolara za kilowatogodzinę, rok wcześniej 0,189 (listopad 2026)",
+      "Benzyna: 3,32 dolara za galon (3,8 litra), rok wcześniej 2,84 (grudzień 2026)"
+     ],
+     "tekst": "Towar od producentów zdrożał o 5,7 procent, czyli bardziej niż ceny w sklepach. Do tego droższa jest benzyna do dostaw."
+    },
+    {
+     "id": "konkurencja",
+     "t": "Nowe firmy",
+     "jak": "podobnie",
+     "fakty": [
+      "Nowe firmy zgłaszane w miesiącu: 514 tys., mniej o 6,2% niż rok wcześniej (listopad 2026)"
+     ],
+     "tekst": "W całym kraju zgłoszono w miesiącu 514 tysięcy nowych firm. To o 6,2 procent mniej niż rok temu."
+    }
+   ],
+   "wstep": "Klienci pani Smith wydają więcej, ale droższy towar i droższy kredyt zjadają część zarobku."
+  },
+  {
+   "id": "kowalski",
+   "kraj": "Polska",
+   "imie": "Pan Kowalski",
+   "kto": "przeciętny Polak: pracuje na etacie, robi zakupy, spłaca mieszkanie",
+   "tematy": [
+    {
+     "id": "zakupy",
+     "t": "Zakupy w sklepie",
+     "jak": "lzej",
+     "fakty": [
+      "Koszyk jedzenia, który rok wcześniej kosztował 100 zł, kosztuje 100,47 zł (listopad 2026)",
+      "Mleko, sery i jajka: prawie tyle samo co rok wcześniej (listopad 2026)",
+      "Pieczywo, mąka i makaron: drożej o 1,6% niż rok wcześniej (listopad 2026)",
+      "Mięso: taniej o 2,6% niż rok wcześniej (listopad 2026)",
+      "Warzywa: drożej o 3,8% niż rok wcześniej (listopad 2026)",
+      "Jedzenie na mieście: drożej o 4,2% niż rok wcześniej (listopad 2026)"
+     ],
+     "tekst": "Koszyk jedzenia, który rok temu kosztował 100 zł, kosztuje teraz około 100 zł, czyli prawie tyle samo. Mięso jest tańsze, za to warzywa i obiad na mieście są droższe."
+    },
+    {
+     "id": "praca",
+     "t": "Praca i wypłata",
+     "jak": "lzej",
+     "fakty": [
+      "Płace w przemyśle: więcej o 5,8% niż rok wcześniej (lipiec 2026)",
+      "Wszystkie ceny razem: drożej o 3,7% niż rok wcześniej (listopad 2026)",
+      "Bezrobocie (liczone jak w całej Unii): 3,6%, rok wcześniej 3,2% (październik 2026)"
+     ],
+     "tekst": "Płace w przemyśle urosły o 5,8 procent, a ceny o 3,7 procent, więc wypłata starcza na trochę więcej. Bezrobocie jest niskie, choć nieco wyższe niż rok temu."
+    },
+    {
+     "id": "kredyt",
+     "t": "Kredyt na mieszkanie",
+     "jak": "lzej",
+     "fakty": [
+      "Stopa, od której zależą raty (3 miesiące, między bankami): 3,9%, rok wcześniej 4,3% (listopad 2026)",
+      "Rata przykładowego kredytu na 400 000 zł na 25 lat, z marżą 2%: 2 550 zł miesięcznie, rok wcześniej 2 650 zł",
+      "Czynsz najmu: drożej o 3,6% niż rok wcześniej (listopad 2026)"
+     ],
+     "tekst": "Kredyt na mieszkanie jest tańszy niż rok temu, choć dalej nie jest tani. Przy pożyczce na 400 000 zł na 25 lat rata to 2 550 zł miesięcznie. Czynsz najmu poszedł w górę."
+    },
+    {
+     "id": "rachunki",
+     "t": "Prąd i paliwo",
+     "jak": "ciezej",
+     "fakty": [
+      "Prąd w domu: drożej o 3,4% niż rok wcześniej (listopad 2026)",
+      "Paliwo do auta: drożej o 10,8% niż rok wcześniej (listopad 2026)"
+     ],
+     "tekst": "Tankowanie boli najbardziej: paliwo zdrożało o 10,8 procent. Prąd w domu podrożał o 3,4 procent."
+    },
+    {
+     "id": "oszczednosci",
+     "t": "Oszczędności",
+     "jak": "podobnie",
+     "fakty": [
+      "Stopa, od której zależą lokaty (3 miesiące, między bankami): 3,9%, rok wcześniej 4,3% (listopad 2026)",
+      "Wszystkie ceny razem: drożej o 3,7% niż rok wcześniej (listopad 2026)"
+     ],
+     "tekst": "Stopa, od której zależą lokaty, to 3,9 procent, a ceny rosną o 3,7 procent. Oszczędności w banku ledwo nadążają za cenami."
+    },
+    {
+     "id": "waluta",
+     "t": "Dolar i zakupy z zagranicy",
+     "jak": "ciezej",
+     "fakty": [
+      "Dolar: 4,00 zł, rok wcześniej 3,67 (listopad 2026)"
+     ],
+     "tekst": "Dolar kosztuje 4,00 zł, a rok temu 3,67. Zakupy z zagranicy i wakacje w Stanach są więc droższe."
+    }
+   ],
+   "wstep": "Pan Kowalski ma dziś trochę lżej w sklepie i w banku. Najbardziej boli go tankowanie."
+  },
+  {
+   "id": "kowalska",
+   "kraj": "Polska",
+   "imie": "Pani Kowalska",
+   "kto": "prowadzi małą firmę: płaci ludziom, bierze kredyt firmowy, szuka klientów",
+   "tematy": [
+    {
+     "id": "klienci",
+     "t": "Zamówienia i klienci",
+     "jak": "podobnie",
+     "fakty": [
+      "Nastroje firm produkcyjnych: minus 14,9 punktu, rok wcześniej minus 15; poniżej zera narzeka więcej firm, niż chwali (listopad 2026)",
+      "Ocena zamówień: minus 40,7 punktu, rok wcześniej minus 42 (listopad 2026)",
+      "Cała polska gospodarka: więcej o 3,6% niż rok wcześniej (3. kwartał 2026)"
+     ],
+     "tekst": "Firmy produkcyjne częściej narzekają na zamówienia, niż je chwalą, podobnie jak rok temu. A jednak cała polska gospodarka urosła o 3,6 procent."
+    },
+    {
+     "id": "kredyt",
+     "t": "Kredyt dla firmy",
+     "jak": "lzej",
+     "fakty": [
+      "Stopa, od której zależą kredyty firm (3 miesiące, między bankami): 3,9%, rok wcześniej 4,3% (listopad 2026)",
+      "Odsetki od przykładowego kredytu obrotowego na 100 000 zł, z marżą 2%: 5 900 zł rocznie, rok wcześniej 6 280 zł"
+     ],
+     "tekst": "Kredyt dla firmy jest tańszy niż rok temu. Od 100 000 zł, z marżą banku 2 procent, zapłaci 5 900 zł odsetek rocznie zamiast 6 280 zł."
+    },
+    {
+     "id": "ludzie",
+     "t": "Pracownicy",
+     "jak": "ciezej",
+     "fakty": [
+      "Płace, które musi płacić: więcej o 5,8% niż rok wcześniej (lipiec 2026, przemysł)",
+      "Wszystkie ceny razem: drożej o 3,7% niż rok wcześniej (listopad 2026)",
+      "Bezrobocie; im niższe, tym trudniej o ludzi: 3,6%, rok wcześniej 3,2% (październik 2026)"
+     ],
+     "tekst": "Pracownikom musi płacić o 5,8 procent więcej, a ceny rosną wolniej, o 3,7 procent. Wypłaty są więc dla niej większym ciężarem niż rok temu."
+    },
+    {
+     "id": "koszty",
+     "t": "Paliwo i dojazdy",
+     "jak": "ciezej",
+     "fakty": [
+      "Paliwo: drożej o 10,8% niż rok wcześniej (listopad 2026)"
+     ],
+     "tekst": "Dostawy i dojazdy są droższe, bo paliwo zdrożało o 10,8 procent."
+    },
+    {
+     "id": "eksport",
+     "t": "Sprzedaż za granicę",
+     "jak": "lzej",
+     "fakty": [
+      "Polski eksport: więcej o 6,6% niż rok wcześniej (wrzesień 2026)",
+      "Dolar: 4,00 zł, rok wcześniej 3,67 (listopad 2026)"
+     ],
+     "tekst": "Polskie firmy sprzedają za granicę o 6,6 procent więcej niż rok temu. Kto dostaje zapłatę w dolarach, ma z nich więcej złotych, bo dolar kosztuje 4,00 zł."
+    }
+   ],
+   "wstep": "Pani Kowalska taniej pożycza, ale więcej wydaje na ludzi i paliwo. Firmy wokół niej wciąż częściej narzekają, niż się cieszą."
+  }
+ ],
+ "bitcoin": {
+  "fakty": [
+   "Bitcoin kosztuje 48 890 dolarów, to 60% poniżej szczytu",
+   "Przez 4 tygodnie cena spadła o 16,9%",
+   "Cena jest 1,8% poniżej średniej ceny, po której kupili wszyscy posiadacze",
+   "Wskaźnik strachu i chciwości: 15 na 100; blisko zera ludzie się boją, blisko stu są zachłanni",
+   "Fundusze giełdowe (ETF) w ostatnich 20 dniach giełdowych oddały 62 000 bitcoinów",
+   "Pieniądz na świecie: ciasno, trudniej o niego (wskaźnik 0,78 w skali od 0 do 1)"
+  ],
+  "tekst": "Bitcoin kosztuje 48 890 dolarów, o 60 procent mniej niż na szczycie. Ludzie bardzo się boją: wskaźnik nastroju pokazuje 15 na 100. Przeciętny posiadacz jest teraz lekko pod kreską, a fundusze giełdowe w ostatnich tygodniach oddawały bitcoiny. O pieniądz na świecie jest trudniej."
+ }
+}

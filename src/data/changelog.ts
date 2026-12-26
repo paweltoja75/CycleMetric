@@ -20,6 +20,19 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.63.23',
+    changes: ['new'],
+    date: '26.12.2026',
+    title: 'Państwo Smith i Kowalscy: dane z życia prostymi słowami',
+    items: [
+      '„Rano w 30 s” ma przycisk „Więcej”. Otwiera opis tego, co dane znaczą na co dzień. Sam skrót na Starcie się nie zmienił.',
+      'Pan Smith i pan Kowalski: zakupy, wypłata, dom, kredyt, oszczędności, paliwo i prąd. Pani Smith i pani Kowalska prowadzą małe firmy: klienci, kredyt firmowy, pracownicy i koszty.',
+      'Przy każdym temacie widać, czy jest lżej, czy ciężej niż rok temu. Liczby są pod spodem.',
+      'Można czytać albo słuchać: wszystkiego, jednej osoby albo samego Bitcoina.',
+      'Liczby liczy skrypt z darmowych danych FRED, a zdania pisze darmowe AI. Gdy AI nie działa, zostają same fakty.',
+    ],
+  },
+  {
     version: '1.62.23',
     changes: ['new', 'fix'],
     date: '26.12.2026',

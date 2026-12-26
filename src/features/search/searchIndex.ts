@@ -42,7 +42,7 @@ const RAW_INDEX: SearchEntry[] = [
   { title: 'Dynamic DCA', where: 'Start', kw: 'dca dynamiczne kupowanie mnożnik power law cowen reset ile inwestować sprzedaż', nav: { page: 'start', find: 'w:dca' } },
   { title: 'Ustawienia Dynamic DCA', where: 'Start · arkusz', kw: 'dca kwota bazowa sprzedaż ustawienia', nav: { page: 'start', sheet: 'dca' } },
   { title: 'Cykl i średnie', where: 'Start', kw: 'średnie sma ema 20w 21w 50w 200w 200d mayer cykl faza ath analiza cyklu kluczowe', nav: { page: 'start', find: 'w:avgs' } },
-  { title: 'Rano w 30 s: skrót dnia', where: 'Start', kw: 'rano dziś w skrócie skrót podsumowanie posłuchaj radar struktura memo', nav: { page: 'start', find: 'w:morning' } },
+  { title: 'Rano w 30 s: skrót dnia', where: 'Start', kw: 'rano dziś w skrócie skrót podsumowanie posłuchaj radar struktura memo więcej życie smith kowalski kowalska ceny sklep mleko kredyt firma', nav: { page: 'start', find: 'w:morning' } },
   { title: 'Jastrząb czy gołąb: polityka Fed', where: 'Start', kw: 'jastrząb gołąb jastrzębia gołębia polityka fed licznik zacieśnianie luzowanie stopy najbliższe wydarzenie makro dane odczyt prognoza pkb pce cpi', nav: { page: 'start', find: 'w:macro' } },
   { title: 'Portfel i aktywa', where: 'Start · arkusz', kw: 'portfel aktywa ilość średnia cena zakupu holdings kula', nav: { page: 'start', sheet: 'hold' } },
   // Analiza: Terminal

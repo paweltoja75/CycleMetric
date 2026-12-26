@@ -17,6 +17,7 @@ import { liqInput } from '../compass/compassView';
 import { upcoming } from '../macro/events';
 import { hist } from './memoView';
 import { esc, live, navAttr } from '../ui';
+import { openLife } from './lifeView';
 
 const lsNum = (k: string, d: number): number => {
   try {
@@ -103,12 +104,14 @@ export function mountMorning(el: HTMLElement): void {
   live(el, () => {
     const lines = currentMorning();
     const playing = isSpeaking();
-    el.innerHTML = `<div class="row"><h2>Rano w 30 s</h2>${canSpeak() ? `<button class="chip" data-mo-play style="min-height:40px">${playing ? '■ Zatrzymaj' : '▶ Posłuchaj'}</button>` : ''}</div>
+    el.innerHTML = `<div class="row"><h2>Rano w 30 s</h2><span style="display:flex;gap:6px;flex-shrink:0">${canSpeak() ? `<button class="chip" data-mo-play style="min-height:40px">${playing ? '■ Zatrzymaj' : '▶ Posłuchaj'}</button>` : ''}<button class="chip" data-mo-more style="min-height:40px">Więcej ›</button></span></div>
     ${lines.length ? `<ul class="sm" style="margin:8px 0 0;padding-left:18px;color:var(--t);font-size:14px;line-height:1.45">${lines.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : '<p class="sm">Czekam na cenę i ryzyko.</p>'}
     <p class="sm" style="margin:8px 0 0">Krótki skrót do odsłuchania rano. Dodaj widget „Rano w 30 s” na ekran główny: stuknięcie otwiera aplikację i od razu czyta.</p>
     <button class="sbtn" ${navAttr({ page: 'analiza', feat: 'memo' })} style="margin-top:10px;background:transparent">Pełne Memo dnia ›</button>`;
     const b = el.querySelector<HTMLElement>('[data-mo-play]');
     if (b) b.onclick = () => play(b);
+    const more = el.querySelector<HTMLElement>('[data-mo-more]');
+    if (more) more.onclick = () => { if (b) b.textContent = '▶ Posłuchaj'; openLife(); };
     if (wantPlay && lines.length && getData().price) {
       wantPlay = false;
       el.scrollIntoView({ block: 'start', behavior: 'smooth' });
