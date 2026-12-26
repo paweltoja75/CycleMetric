@@ -65,6 +65,8 @@ export interface StreetRaw {
   tone?: Point[];
   vol?: Point[];
   gdeltAt?: number;
+  /** Kiedy ostatnio udało się pobrać filmy (starsze zapisy tego pola nie mają). */
+  ytAt?: number;
 }
 
 const KEY = 'cm_street_v1';
@@ -105,16 +107,19 @@ export function loadStreet(force = false): Promise<StreetRaw | null> {
     let tone = c?.tone, vol = c?.vol, gdeltAt = c?.gdeltAt;
     if (!gdeltAt || Date.now() - gdeltAt > GDELT_TTL || force) {
       // GDELT prosi o odstęp kilku sekund między zapytaniami.
+      // Każde osobno (sugestia #305.2): błąd jednego nie kasuje drugiego, a zostaje poprzedni odczyt.
       try {
         const t = parseGdelt(await fetchWithTimeout(gdeltUrl('timelinetone'), 20000).then((r) => r.json()));
-        await new Promise((r) => setTimeout(r, 6000));
-        const v = parseGdelt(await fetchWithTimeout(gdeltUrl('timelinevol'), 20000).then((r) => r.json()));
         if (t.length > 10 && t.every((p) => Math.abs(p[1]) < 30)) { tone = t; gdeltAt = Date.now(); }
+      } catch { /* GDELT bywa przeciążony */ }
+      await new Promise((r) => setTimeout(r, 6000));
+      try {
+        const v = parseGdelt(await fetchWithTimeout(gdeltUrl('timelinevol'), 20000).then((r) => r.json()));
         if (v.length > 10 && v.every((p) => p[1] >= 0 && p[1] < 100)) vol = v;
-      } catch { /* GDELT bywa przeciążony: zostaje poprzedni odczyt */ }
+      } catch { /* zostaje poprzedni odczyt */ }
     }
     if (!videos.length && !tone) return c;
-    const d: StreetRaw = { at: Date.now(), videos: videos.length ? videos : c?.videos ?? [], okCh, tone, vol, gdeltAt };
+    const d: StreetRaw = { at: Date.now(), videos: videos.length ? videos : c?.videos ?? [], okCh, tone, vol, gdeltAt, ytAt: videos.length ? Date.now() : c?.ytAt ?? c?.at };
     try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { /* brak miejsca */ }
     return d;
   })().finally(() => { inflight = null; });

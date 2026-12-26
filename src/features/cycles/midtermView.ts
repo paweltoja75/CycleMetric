@@ -1,8 +1,9 @@
 import { getData } from '../../core/store';
 import { midtermAccumulator } from '../../math/riskTools';
 import { decemberReturns } from '../../math/cycleMetrics';
-import { calculateChristmasWindow, MIDTERM_BOTTOM_WINDOW, isInMidtermBottomWindow } from '../../math/christmasWindow';
+import { MIDTERM_BOTTOM_WINDOW, isInMidtermBottomWindow } from '../../math/christmasWindow';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
+import { bindXmasPills, bottomHtml, xmasNote, xmasPills, xmasWait, xmasWindow } from './midtermXmas';
 import { fx, live, sgn, usd } from '../ui';
 
 /**
@@ -23,8 +24,9 @@ export function mountMidterm(el: HTMLElement): void {
     const c = (v: number | null): string => (v == null ? '<span class="sm">—</span>' : `<span class="${v >= 0 ? 'ok' : 'er'}">${sgn(v, 0, '%')}</span>`);
     const mult = (v: number | null): string => (v == null ? '<span class="sm">—</span>' : `${fx(v, 2)}×`);
     if (mode === 'xmas') {
-      const win = calculateChristmasWindow(D.closes);
-      if (!win.series.length) { out.innerHTML = '<p class="sm">Czekam na historię BTC…</p>'; return; }
+      const redraw = (): void => { if (el.isConnected && mode === 'xmas') draw(); };
+      const win = xmasWindow(D.closes, redraw);
+      if (!win.series.length) { out.innerHTML = `${xmasPills()}<p class="sm">${xmasWait()}</p>`; bindXmasPills(out, redraw); return; }
       const list = xmasFilter === 'midterm' ? win.series.filter((s) => s.isMidterm) : win.series;
       const getValAt = (pts: Array<[number, number]>, d: number) => pts.find(([day]) => day === d)?.[1] ?? null;
       const medPts = xmasFilter === 'midterm' ? win.denseMedianMidterm : win.denseMedianAll;
@@ -49,7 +51,7 @@ export function mountMidterm(el: HTMLElement): void {
           pts: denseMed,
         });
       }
-      out.innerHTML = `<div class="pills" style="padding:4px 0">
+      out.innerHTML = `${xmasPills()}<div class="pills" style="padding:4px 0">
         <button data-xf="midterm" class="${xmasFilter === 'midterm' ? 'on' : ''}">Tylko lata midterm</button>
         <button data-xf="all" class="${xmasFilter === 'all' ? 'on' : ''}">Wszystkie lata</button>
       </div>
@@ -63,7 +65,8 @@ export function mountMidterm(el: HTMLElement): void {
       ${list.map((s) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 2px"><b>${s.year}</b>${s.isMidterm ? ' <span class="chip" style="font-size:10px;padding:1px 4px">midterm</span>' : ''}</td><td style="text-align:right">${mult(getValAt(s.pts, -60))}</td><td style="text-align:right">${mult(getValAt(s.pts, -30))}</td><td style="text-align:right">1,00×</td><td style="text-align:right">${mult(getValAt(s.pts, 30))}</td><td style="text-align:right">${mult(getValAt(s.pts, 90))}</td><td style="text-align:right">${mult(getValAt(s.pts, 180))}</td></tr>`).join('')}
       <tr style="border-top:2px solid var(--d);font-weight:700"><td style="padding:5px 2px">Mediana</td><td style="text-align:right">${mult(getValAt(medPts, -60))}</td><td style="text-align:right">${mult(getValAt(medPts, -30))}</td><td style="text-align:right">1,00×</td><td style="text-align:right">${mult(getValAt(medPts, 30))}</td><td style="text-align:right">${mult(getValAt(medPts, 90))}</td><td style="text-align:right">${mult(getValAt(medPts, 180))}</td></tr>
       </tbody></table>
-      <p class="sm" style="margin-top:6px">Sezonowość wokół Świąt: znormalizowana ścieżka zwrotu BTC od -60 do +180 dni względem 25 grudnia (25 XII = 1,00×).</p>`;
+      <p class="sm" style="margin-top:6px">Sezonowość wokół Świąt: znormalizowana ścieżka ceny od -60 do +180 dni względem 25 grudnia (25 XII = 1,00×).</p>${xmasNote()}${bottomHtml(D.closes)}`;
+      bindXmasPills(out, redraw);
       const chartEl = out.querySelector<HTMLElement>('[data-xmas-chart]');
       if (chartEl) {
         new MultiChart(chartEl, chartSeries, {

@@ -13,7 +13,7 @@ export interface SeriesMeta {
   id: string;
   name: string;
   unit: string;
-  freq: 'D' | 'W' | 'M' | 'Q';
+  freq: 'D' | 'W' | 'M' | 'Q' | 'A';
   since: string; // od kiedy pobieramy (RRRR-MM-DD)
 }
 
@@ -129,6 +129,17 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'TRESEGCNM052N', name: 'Rezerwy walutowe Chin', unit: 'mln USD', freq: 'M', since: '2015-01-01' },
   { id: 'CSUSHPINSA', name: 'Ceny domów Case-Shiller', unit: 'indeks', freq: 'M', since: '1987-01-01' },
   { id: 'CPIAUCNS', name: 'CPI od 1913 (bez korekty sezonowej)', unit: 'indeks', freq: 'M', since: '1913-01-01' },
+  // sugestie #306 (24.12.2026): nieruchomości i kredyt Chin na tle Japonii (BIS), inwestycje i PKB rynków wschodzących (Penn World Table)
+  { id: 'QCNR628BIS', name: 'Realne ceny mieszkań Chiny', unit: 'indeks', freq: 'Q', since: '2005-01-01' },
+  { id: 'QJPR628BIS', name: 'Realne ceny mieszkań Japonia', unit: 'indeks', freq: 'Q', since: '1970-01-01' },
+  { id: 'QCNPAM770A', name: 'Kredyt sektora prywatnego Chiny', unit: '% PKB', freq: 'Q', since: '1985-01-01' },
+  { id: 'QJPPAM770A', name: 'Kredyt sektora prywatnego Japonia', unit: '% PKB', freq: 'Q', since: '1970-01-01' },
+  { id: 'CSHICPCNA156NRUG', name: 'Udział inwestycji w PKB Chiny', unit: 'ułamek PKB', freq: 'A', since: '2000-01-01' },
+  { id: 'CSHICPINA156NRUG', name: 'Udział inwestycji w PKB Indie', unit: 'ułamek PKB', freq: 'A', since: '2000-01-01' },
+  { id: 'CSHICPBRA156NRUG', name: 'Udział inwestycji w PKB Brazylia', unit: 'ułamek PKB', freq: 'A', since: '2000-01-01' },
+  { id: 'RGDPNACNA666NRUG', name: 'Realny PKB Chiny', unit: 'mln USD', freq: 'A', since: '2000-01-01' },
+  { id: 'RGDPNAINA666NRUG', name: 'Realny PKB Indie', unit: 'mln USD', freq: 'A', since: '2000-01-01' },
+  { id: 'RGDPNABRA666NRUG', name: 'Realny PKB Brazylia', unit: 'mln USD', freq: 'A', since: '2000-01-01' },
   { id: 'WMTSECL1', name: 'Obligacje USA w depozycie Fed (zagranica)', unit: 'mln USD', freq: 'W', since: '2015-01-01' },
 ];
 

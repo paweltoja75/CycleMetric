@@ -2,6 +2,7 @@ import { getData } from '../../core/store';
 import { lateCycle, stressRows } from '../../math/macroStress';
 import { stressHeat, viscosity } from '../../math/signals2212';
 import { refiPressure, reservesGdp, reservesZone } from '../../math/signals2412';
+import { icor, sincePeak } from '../../math/signals2612';
 import type { Point } from '../../math/stats';
 import { dateStr, dateUtc, esc, fredWait, fx, live, sgn, spark } from '../ui';
 import { riskColor } from '../risk/riskChartView';
@@ -10,6 +11,7 @@ let lateOpen = false;
 let heatOpen = false;
 let viscOpen = false;
 let refiOpen = false;
+let asiaOpen = false;
 
 /** Mapa cieplna: te same oceny na koniec każdego z 12 miesięcy (sugestia #258.2). */
 function heatHtml(get: (id: string) => Point[] | undefined): string {
@@ -48,6 +50,24 @@ function refiHtml(get: (id: string) => Point[] | undefined): string {
     <p class="sm">Ocena 0–1 na tle danych od 1990 r. Pokrycie odsetek pokazuje, ile razy zysk firm USA przewyższa odsetki; dla pojedynczej firmy „zombie” byłoby poniżej 1. Dane o długu prywatnym (KBRA, Moody’s) i osobno o spółkach technologicznych są płatne, więc to średnia z całej gospodarki USA (Fed i BEA przez FRED, raz na kwartał).</p></details>`;
 }
 
+/** Nieruchomości Chin na tle Japonii po 1991 r. i wydajność inwestycji (sugestie #306.3, #306.4, #306.7). */
+const EM: Array<[string, string, string]> = [['Chiny', 'CSHICPCNA156NRUG', 'RGDPNACNA666NRUG'], ['Indie', 'CSHICPINA156NRUG', 'RGDPNAINA666NRUG'], ['Brazylia', 'CSHICPBRA156NRUG', 'RGDPNABRA666NRUG']];
+function asiaHtml(get: (id: string) => Point[] | undefined): string {
+  const cn = sincePeak(get('QCNR628BIS') ?? []), jp = sincePeak(get('QJPR628BIS') ?? []);
+  if (!cn || !jp) return '';
+  const jpNow = jp.at(cn.years), d = jpNow == null ? null : cn.now - jpNow, y = (t: number): number => new Date(t).getUTCFullYear();
+  const txt = cn.years < 0.5 ? 'ceny w Chinach są przy szczycie' : d == null ? `ceny w Chinach ${sgn(cn.now, 0, '%')} od szczytu` : d < -3 ? 'Chiny spadają szybciej niż Japonia po 1991 r.' : d > 3 ? 'Chiny spadają wolniej niż Japonia po 1991 r.' : 'Chiny idą śladem Japonii po 1991 r.';
+  const cell = (v: number | null): string => `<td style="text-align:right">${v == null ? '—' : sgn(v, 0, '%')}</td>`;
+  const steps = [1, 3, 5, 10, 15].map((n) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 0">${n} ${n === 1 ? 'rok' : n < 5 ? 'lata' : 'lat'}</td>${cell(cn.at(n))}${cell(jp.at(n))}</tr>`).join('');
+  const cr = (id: string): string => { const p = get(id), l = p?.[p.length - 1]; return l ? `${fx(l[1], 0)}% PKB` : '—'; };
+  const em = EM.flatMap(([n, s, g]) => { const r = icor(get(s) ?? [], get(g) ?? []); return r ? [`<div class="row sm" style="min-height:34px"><span>${n} (do ${r.year})</span><span>inwestycje ${fx(r.share, 0)}% PKB · wzrost ${fx(r.growth, 1)}% · <b>${r.icor == null ? '—' : fx(r.icor, 1)}</b></span></div>`] : []; }).join('');
+  return `<details data-st-as style="border-top:1px solid var(--d);padding:6px 0"${asiaOpen ? ' open' : ''}><summary class="row" style="min-height:44px;cursor:pointer"><span>Nieruchomości Chin na tle Japonii<br><span class="sm">${txt}</span></span><b class="${cn.now < -10 ? 'er' : cn.now < -3 ? 'wa' : ''}">${sgn(cn.now, 0, '%')}</b></summary>
+    <table style="width:100%;border-collapse:collapse;font-size:13px"><tr class="sm"><th style="text-align:left">Od szczytu</th><th style="text-align:right">Chiny (${y(cn.peakT)})</th><th style="text-align:right">Japonia (${y(jp.peakT)})</th></tr>${steps}</table>
+    <div class="row sm" style="min-height:34px;border-top:1px solid var(--d)"><span>Kredyt firm i gospodarstw</span><span>Chiny ${cr('QCNPAM770A')} · Japonia ${cr('QJPPAM770A')}</span></div>
+    <p class="sm">Ceny mieszkań po odjęciu inflacji, ze średniej krajowej (BIS przez FRED, raz na kwartał). W Japonii po szczycie ceny spadały kilkanaście lat, a gospodarka stała w miejscu. Danych o pustostanach w Chinach nikt nie publikuje za darmo, więc nadwyżkę mieszkań widać tu tylko pośrednio, po cenach.</p>
+    ${em ? `<div class="sm" style="border-top:1px solid var(--d);padding-top:6px"><b>Wydajność inwestycji</b>: ile punktów PKB inwestycji daje punkt wzrostu</div>${em}<p class="sm">Średnia z 5 lat; im wyższa liczba, tym mniej wzrostu z tych samych pieniędzy. To wszystkie inwestycje, publiczne i prywatne razem, bo samych publicznych nie ma w darmowym źródle. Penn World Table przez FRED, dane roczne z kilkuletnim opóźnieniem.</p>` : ''}</details>`;
+}
+
 /** Panel stresu finansowego i ryzyka recesji: 10 serii FRED, każda z oceną 0–1 względem własnej historii. */
 export function mountStress(el: HTMLElement): void {
   el.innerHTML = `<div class="card"><div class="row"><h2>Stres finansowy i recesja</h2><span class="chip" data-st-v>…</span></div>
@@ -69,8 +89,9 @@ export function mountStress(el: HTMLElement): void {
     el.querySelector('[data-st-ld]')?.addEventListener('toggle', (e) => { lateOpen = (e.currentTarget as HTMLDetailsElement).open; });
     const get = (id: string): Point[] | undefined => D.macro?.[id]?.pts;
     const x = el.querySelector<HTMLElement>('[data-st-x]')!;
-    x.innerHTML = reservesHtml(get) + refiHtml(get) + viscHtml(get) + heatHtml(get);
+    x.innerHTML = reservesHtml(get) + refiHtml(get) + asiaHtml(get) + viscHtml(get) + heatHtml(get);
     x.querySelector('[data-st-re]')?.addEventListener('toggle', (e) => { refiOpen = (e.currentTarget as HTMLDetailsElement).open; });
+    x.querySelector('[data-st-as]')?.addEventListener('toggle', (e) => { asiaOpen = (e.currentTarget as HTMLDetailsElement).open; });
     x.querySelector('[data-st-h]')?.addEventListener('toggle', (e) => { heatOpen = (e.currentTarget as HTMLDetailsElement).open; });
     x.querySelector('[data-st-vi]')?.addEventListener('toggle', (e) => { viscOpen = (e.currentTarget as HTMLDetailsElement).open; });
     el.querySelector<HTMLElement>('[data-st-list]')!.innerHTML = rows.every((r) => r.value == null) ? fredWait('stres, spready, recesja') : rows.map((r) => `<div style="padding:6px 0;border-top:1px solid var(--d)"><div class="row"><span>${esc(r.d.name)}</span><span><b>${r.value == null ? '—' : fx(r.value, r.d.dec) + (r.d.unit ? ' ' + r.d.unit : '')}</b></span></div>

@@ -2927,3 +2927,23 @@ Ktoś w filmie albo artykule zauważa zależność, a automat szuka, skąd się 
 Pierwsze badania pojawią się po najbliższym przebiegu automatu.|The first research will appear after the next bot run.
 Przyczyny wymyśla i badania dobiera darmowe AI, czasem Claude. Skrypt sprawdza, czy cytat naprawdę jest w streszczeniu pracy.|Free AI, sometimes Claude, proposes the causes and picks the papers. A script checks that each quote really is in the paper's abstract.
 Sugestie robi AI z filmów, artykułów i badań. Liczby warto sprawdzić w źródle.|AI makes suggestions from videos, articles and research. Check the numbers at the source.
+Alty razem|Alts combined
+Dno było już przed 25 grudnia|Bottom was already in before December 25
+Spadku za nami|Decline behind us
+Potem niżej o|Lower afterwards by
+Dno|Bottom
+Baza CME|CME basis
+Baza CME (rocznie)|CME basis (annualised)
+Przepływ netto 30 dni|30-day net flow
+dni kalendarzowe; tylko BTC, bo przepływów ETF na ETH nie ma w darmowym źródle|calendar days; BTC only, because ETH ETF flows have no free source
+Strategy: dług do wartości BTC|Strategy: debt to BTC value
+Nieruchomości Chin na tle Japonii|China property vs Japan
+Chiny spadają szybciej niż Japonia po 1991 r.|China is falling faster than Japan did after 1991
+Chiny spadają wolniej niż Japonia po 1991 r.|China is falling slower than Japan did after 1991
+Chiny idą śladem Japonii po 1991 r.|China is tracking Japan after 1991
+Od szczytu|Since peak
+Kredyt firm i gospodarstw|Corporate and household credit
+Ceny mieszkań po odjęciu inflacji, ze średniej krajowej (BIS przez FRED, raz na kwartał). W Japonii po szczycie ceny spadały kilkanaście lat, a gospodarka stała w miejscu. Danych o pustostanach w Chinach nikt nie publikuje za darmo, więc nadwyżkę mieszkań widać tu tylko pośrednio, po cenach.|Home prices after inflation, national average (BIS via FRED, quarterly). In Japan prices fell for well over a decade after the peak while the economy stood still. Nobody publishes Chinese vacancy data for free, so the housing surplus shows here only indirectly, through prices.
+Wydajność inwestycji|Investment efficiency
+Średnia z 5 lat; im wyższa liczba, tym mniej wzrostu z tych samych pieniędzy. To wszystkie inwestycje, publiczne i prywatne razem, bo samych publicznych nie ma w darmowym źródle. Penn World Table przez FRED, dane roczne z kilkuletnim opóźnieniem.|5-year average; the higher the number, the less growth from the same money. This is all investment, public and private together, because public-only data has no free source. Penn World Table via FRED, annual data with a lag of a few years.
+Uwaga: AI do Bitcoina|Attention: AI vs Bitcoin
