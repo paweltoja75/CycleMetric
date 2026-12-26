@@ -2,8 +2,14 @@ name: Dane z życia (państwo Smith i Kowalscy)
 
 # Codzienny opis do „Rano w 30 s” → „Więcej”: skrypt liczy z FRED, darmowe AI opisuje. Pisze tylko do docs/zycie. Opis: docs/zycie/README.md
 on:
+  # Opis ma być gotowy przed 6:00 w Polsce, zimą i latem (Saz, 26.12.2026). GitHub gubi wiele uruchomień, więc prób jest dużo,
+  # a najpewniejsza jest nocna po automacie artykułów. Po udanym opisie następne nic nie robią.
   schedule:
-    - cron: "11 4,7,10,16 * * *"   # GitHub gubi część uruchomień; po udanym opisie następne nic nie robią
+    - cron: "11,31,51 0-3 * * *"
+    - cron: "11 4,7,10,16 * * *"
+  workflow_run:
+    workflows: ["Automat artykułów (RSS analityków + newsy, Groq)"]
+    types: [completed]
   workflow_dispatch:
   push:
     branches: [main]

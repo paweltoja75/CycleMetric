@@ -8,7 +8,7 @@ pan Smith i pan Kowalski (etat, zakupy, kredyt), pani Smith i pani Kowalska (ma�
 - `scripts/zycie/opis.py`: darmowy model (najpierw OpenRouter) pisze zdania. Skrypt odrzuca zdanie z liczbą, której nie ma w faktach, a drugi model zdania sprzeczne z faktami.
   Bez AI powstaje plik z samymi faktami i aplikacja pokazuje je zamiast zdań.
 - `feed.json`: wynik dla aplikacji (`src/core/lifeFeed.ts`, `src/features/start/lifeView.ts`).
-- Workflow `zycie-watcher.yml`: rano, najwyżej jeden opis na dobę (2–5 zapytań do darmowych modeli).
+- Workflow `zycie-watcher.yml`: w nocy, żeby opis był gotowy przed 6:00 w Polsce; najwyżej jeden na dobę (2–5 zapytań do darmowych modeli).
 
 Nowy temat dopisuje się w `dane.py`: seria do `SERIE` z terminem ważności i `o.temat(...)` u właściwej osoby.
 Granice: to średnie krajowe. Płace w Polsce dotyczą przemysłu, raty to przykłady, a „stopa między bankami” to nie oferta banku.
