@@ -4,6 +4,7 @@ import { decemberReturns } from '../../math/cycleMetrics';
 import { MIDTERM_BOTTOM_WINDOW, isInMidtermBottomWindow } from '../../math/christmasWindow';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { bindXmasPills, bottomHtml, xmasNote, xmasPills, xmasWait, xmasWindow } from './midtermXmas';
+import { calculateTaxPressure } from '../../math/signals2612';
 import { fx, live, sgn, usd } from '../ui';
 
 /**
@@ -15,7 +16,7 @@ export function mountMidterm(el: HTMLElement): void {
   let xmasFilter: 'all' | 'midterm' = 'midterm';
   el.innerHTML = `<div class="card"><div class="row"><h2>Zakupy pod koniec roku midterm</h2><span class="chip">2014 · 2018 · 2022 · 2026</span></div>
   <div class="sm">Cowen: sprzedaż w grudniu roku midterm historycznie była złym pomysłem na dłuższą metę. Tu widać, co dawało kupowanie w tym czasie oraz macierz zwrotów z grudnia w horyzontach 1–4 lat.</div>
-  <div class="pills" data-mt-p style="padding:6px 0"><button data-mtm="9,10,11" class="on">paź–gru</button><button data-mtm="11">tylko grudzień</button><button data-mt-mat>macierz 1–4 lat</button><button data-mt-xmas>Święta (-60/+180d)</button></div>
+  <div class="pills" data-mt-p style="padding:6px 0"><button data-mtm="9,10,11" class="on">paź–gru</button><button data-mtm="11">tylko grudzień</button><button data-mt-mat>macierz 1–4 lat</button><button data-mt-xmas>Święta (-60/+180d)</button><button data-mt-tax>Presja podatkowa</button></div>
   <div data-mt-out></div>
   <details style="margin-top:6px"><summary class="sm">Jak czytać</summary><p class="sm">Codziennie ta sama kwota w wybranym oknie roku midterm lub macierz zakupów w grudniu z horyzontem 1–4 lat. Średnia cena w grudniu i zwroty po 1, 2, 3 i 4 latach pokazują, że pełen potencjał zysku ujawnia się po latach.</p></details></div>`;
   const draw = (): void => {
@@ -96,6 +97,15 @@ export function mountMidterm(el: HTMLElement): void {
       });
       return;
     }
+    if (mode === 'tax') {
+      const taxRows = calculateTaxPressure(D.closes);
+      if (!taxRows.length) { out.innerHTML = '<p class="sm">Czekam na historię BTC…</p>'; return; }
+      out.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr class="sm"><th style="text-align:left">Rok</th><th style="text-align:right">Cena 1 XII</th><th style="text-align:right">Presja (dni wyżej)</th><th style="text-align:right">Zwrot XII</th><th style="text-align:right">Zwrot I</th></tr></thead><tbody>
+      ${taxRows.map((r) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 2px"><b>${r.year}</b></td><td style="text-align:right">${usd(r.dec1Price)}</td><td style="text-align:right">${fx(r.taxPressurePct, 0)}%</td><td style="text-align:right">${c(r.decReturn)}</td><td style="text-align:right">${c(r.janReturn)}</td></tr>`).join('')}
+      </tbody></table>
+      <p class="sm" style="margin-top:6px">Presja podatkowa = % dni od początku roku do 1 grudnia z ceną wyższą niż 1 XII (jaka część tegorocznych inwestorów jest na stracie, co zachęca do realizacji strat podatkowych w grudniu).</p>`;
+      return;
+    }
     if (mode === 'matrix') {
       const rows = decemberReturns(D.closes);
       if (!rows.length) { out.innerHTML = '<p class="sm">Czekam na historię BTC…</p>'; return; }
@@ -131,6 +141,14 @@ export function mountMidterm(el: HTMLElement): void {
     xmasBtn.onclick = () => {
       mode = 'xmas';
       el.querySelectorAll('[data-mt-p] button').forEach((x) => x.classList.toggle('on', x === xmasBtn));
+      draw();
+    };
+  }
+  const taxBtn = el.querySelector<HTMLButtonElement>('[data-mt-tax]');
+  if (taxBtn) {
+    taxBtn.onclick = () => {
+      mode = 'tax';
+      el.querySelectorAll('[data-mt-p] button').forEach((x) => x.classList.toggle('on', x === taxBtn));
       draw();
     };
   }

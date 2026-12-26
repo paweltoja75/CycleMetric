@@ -2970,3 +2970,9 @@ Praca: Kowalskiego na etacie chroni okres wypowiedzenia. Smitha można zwolnić 
 Majątek: Polacy trzymają go głównie w mieszkaniu. Amerykanie częściej mają też akcje, na przykład na koncie emerytalnym.|Wealth: Poles keep it mostly in their homes. Americans more often own shares too, for example in a retirement account.
 Kredyt na dom: w Stanach rata jest zwykle stała przez # lat. W Polsce stopa jest zmienna albo stała tylko na kilka lat, więc rata może się zmienić.|Home loan: in the US the payment is usually fixed for # years. In Poland the rate is variable or fixed for only a few years, so the payment can change.
 Firma: pani Kowalska płaci składki ZUS także wtedy, gdy nie zarabia. Pani Smith ma ogromny rynek, ale drogie ubezpieczenia pracowników.|Business: Ms Kowalska pays social insurance (ZUS) even when she earns nothing. Ms Smith has a huge market but expensive employee insurance.
+Presja podatkowa|Tax pressure
+Presja (dni wyżej)|Pressure (days higher)
+Zwrot XII|Dec return
+Zwrot I|Jan return
+Cena 1 XII|Dec 1 Price
+Presja podatkowa = % dni od początku roku do 1 grudnia z ceną wyższą niż 1 XII (jaka część tegorocznych inwestorów jest na stracie, co zachęca do realizacji strat podatkowych w grudniu).|Tax pressure = % of YTD days up to Dec 1 with price higher than Dec 1 (share of year-to-date buyers at a loss, incentivizing tax loss harvesting in December).

@@ -149,3 +149,79 @@ export function treasuryLeverage(b: TreasuryBalance, btc: number, price: number)
   const claims = b.debt + b.preferred, cost = b.interest + b.dividends;
   return { claims, ratio: (claims / (btc * price)) * 100, floor: claims / btc, runway: cost > 0 && b.cash >= 0 ? (b.cash / cost) * 12 : null };
 }
+
+export interface TaxPressureRow {
+  year: number;
+  dec1Price: number;
+  taxPressurePct: number;
+  decReturn: number | null;
+  janReturn: number | null;
+}
+
+/** Oblicza presję podatkową z 1 grudnia (% dni w roku z ceną wyższą niż 1 XII) oraz zwroty BTC w grudniu i styczniu. */
+export function calculateTaxPressure(closes: Point[]): TaxPressureRow[] {
+  if (!closes || closes.length === 0) return [];
+  const yearsMap = new Map<number, Point[]>();
+  for (const p of closes) {
+    const y = new Date(p[0]).getUTCFullYear();
+    let arr = yearsMap.get(y);
+    if (!arr) {
+      arr = [];
+      yearsMap.set(y, arr);
+    }
+    arr.push(p);
+  }
+
+  const result: TaxPressureRow[] = [];
+  const sortedYears = Array.from(yearsMap.keys()).sort((a, b) => a - b);
+
+  for (const y of sortedYears) {
+    const yearPts = yearsMap.get(y)!;
+    const dec1Pts = yearPts.filter((p) => {
+      const d = new Date(p[0]);
+      return d.getUTCMonth() === 11 && d.getUTCDate() === 1;
+    });
+    const dec1Point = dec1Pts.length > 0 ? dec1Pts[0] : yearPts.find((p) => {
+      const d = new Date(p[0]);
+      return d.getUTCMonth() === 11 && d.getUTCDate() <= 5;
+    });
+
+    if (!dec1Point) continue;
+
+    const dec1T = dec1Point[0];
+    const dec1Price = dec1Point[1];
+    const YtdPts = yearPts.filter((p) => p[0] <= dec1T);
+    if (YtdPts.length < 30) continue;
+
+    const higherDays = YtdPts.filter((p) => p[1] > dec1Price).length;
+    const taxPressurePct = (higherDays / YtdPts.length) * 100;
+
+    const decPts = yearPts.filter((p) => new Date(p[0]).getUTCMonth() === 11);
+    const dec31Point = decPts.length > 0 ? decPts[decPts.length - 1] : null;
+
+    let decReturn: number | null = null;
+    if (dec31Point && dec31Point[0] > dec1T) {
+      decReturn = ((dec31Point[1] - dec1Price) / dec1Price) * 100;
+    }
+
+    const nextYearPts = yearsMap.get(y + 1);
+    let janReturn: number | null = null;
+    if (nextYearPts && dec31Point) {
+      const janPts = nextYearPts.filter((p) => new Date(p[0]).getUTCMonth() === 0);
+      if (janPts.length > 0) {
+        const jan31Point = janPts[janPts.length - 1];
+        janReturn = ((jan31Point[1] - dec31Point[1]) / dec31Point[1]) * 100;
+      }
+    }
+
+    result.push({
+      year: y,
+      dec1Price,
+      taxPressurePct,
+      decReturn,
+      janReturn,
+    });
+  }
+
+  return result;
+}
