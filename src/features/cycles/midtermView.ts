@@ -74,7 +74,7 @@ export function mountMidterm(el: HTMLElement): void {
           hlinesL: [{ y: 1.0, color: 'rgba(148, 163, 184, 0.25)' }],
           vlines: [
             { x: MIDTERM_BOTTOM_WINDOW.startDay, label: '21 XI', color: '#10b981' },
-            { x: 0, color: '#f59e0b' },
+            { x: 0, label: '', color: '#f59e0b' },
             { x: MIDTERM_BOTTOM_WINDOW.endDay, label: '14 I', color: '#10b981' },
           ],
           readout: out.querySelector<HTMLElement>('[data-xmas-ro]'),
