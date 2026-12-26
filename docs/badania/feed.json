@@ -1,0 +1,199 @@
+{
+ "badania": [
+  {
+   "id": "b-165f65062c48",
+   "date": "2026-12-26",
+   "pub": "2026-12-26T03:31:27Z",
+   "ch": "Badania",
+   "url": "https://www.youtube.com/watch?v=Y9GgouRfpk0",
+   "rodzaj": "zal",
+   "title": "Dno w roku midterm wypada koło Świąt",
+   "teza": "W latach midterm Bitcoin zwykle kończył największe spadki pod koniec roku, w okolicy Bożego Narodzenia.",
+   "zrodlo": {
+    "t": "Bitcoin: The Ghost of Christmas Past",
+    "ch": "Benjamin Cowen",
+    "url": "https://www.youtube.com/watch?v=Y9GgouRfpk0",
+    "teza": "W latach mid-term, do czasu Świąt Bożego Narodzenia, większość strat i kapitulacji Bitcoina ma już zazwyczaj charakter historycznie przeszły."
+   },
+   "przyczyny": [
+    {
+     "n": "Sprzedaż dla podatku",
+     "m": "Rok midterm to zwykle rok spadków, więc wielu ma stratę. W USA stratę można odliczyć od podatku, jeśli sprzeda się do 31 grudnia. Podaż rośnie w grudniu i znika w styczniu.",
+     "stan": "spor",
+     "prace": [
+      {
+       "t": "Tax-loss harvesting with cryptocurrencies",
+       "rok": 2023,
+       "cyt": 91,
+       "url": "https://doi.org/10.1016/j.jacceco.2023.101607",
+       "gdzie": "Journal of Accounting and Economics",
+       "preprint": false,
+       "dotyczy": "bitcoin",
+       "wynik": "Gdy urząd skarbowy mocniej pilnował krypto, amerykańscy inwestorzy częściej sprzedawali ze stratą dla podatku.",
+       "cytat": "domestic traders increase tax-loss harvesting following the increase in tax scrutiny",
+       "strona": "za"
+      },
+      {
+       "t": "Institutions and Individuals at the Turn-of-the-Year",
+       "rok": 1997,
+       "cyt": 309,
+       "url": "https://doi.org/10.1111/j.1540-6261.1997.tb01120.x",
+       "gdzie": "The Journal of Finance",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Pod koniec grudnia słabiej radziły sobie akcje trzymane głównie przez zwykłych ludzi, a na początku stycznia odbijały. Najlepiej tłumaczy to sprzedaż dla podatku.",
+       "cytat": "in early January (late December), stocks with greater individual investor interest outperform (underperform) stocks with greater institutional investor interest",
+       "strona": "za"
+      },
+      {
+       "t": "The Turn-of-the-Year in Canada",
+       "rok": 1984,
+       "cyt": 245,
+       "url": "https://doi.org/10.1111/j.1540-6261.1984.tb03867.x",
+       "gdzie": "The Journal of Finance",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "W Kanadzie styczeń był mocny także wtedy, gdy podatku od zysków jeszcze nie było. Podatek nie tłumaczy więc wszystkiego.",
+       "cytat": "January returns in Canada exceed returns for other months of the year before and after this date",
+       "strona": "przeciw"
+      }
+     ]
+    },
+    {
+     "n": "Wybory zdejmują niepewność",
+     "m": "Wybory do Kongresu są w listopadzie. Przed nimi ludzie boją się ryzyka i trzymają gotówkę, a po nich część pieniędzy wraca na rynek.",
+     "stan": "spor",
+     "prace": [
+      {
+       "t": "Global Political Uncertainty and Asset Prices",
+       "rok": 2019,
+       "cyt": 250,
+       "url": "https://doi.org/10.1093/rfs/hhz087",
+       "gdzie": "Review of Financial Studies",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Niepewność wokół wyborów prezydenckich w USA obniżała ceny akcji w 50 innych krajach i zwiększała wahania. Badanie nie dotyczy samych wyborów midterm.",
+       "cytat": "global political uncertainty, measured by the U.S. election cycle, on average, leads to a fall in equity returns in fifty non-U.S. countries",
+       "strona": "za"
+      },
+      {
+       "t": "Presidential Election Cycles and the Turn‐of‐the‐Month Effect",
+       "rok": 2004,
+       "cyt": 19,
+       "url": "https://doi.org/10.1111/j.0038-4941.2004.00253.x",
+       "gdzie": "Social Science Quarterly",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Akcje w USA rosły mocniej w drugiej połowie kadencji, czyli po wyborach midterm. Prawie cała różnica przypadała na przełomy miesięcy.",
+       "cytat": "The results provide evidence of higher turn-of-the-month returns in the second half of presidential terms",
+       "strona": "za"
+      },
+      {
+       "t": "The Presidential Puzzle: Political Cycles and the Stock Market",
+       "rok": 2003,
+       "cyt": 687,
+       "url": "https://doi.org/10.1111/1540-6261.00590",
+       "gdzie": "The Journal of Finance",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Giełda zachowywała się różnie za różnych prezydentów, ale różnica nie skupiała się wokół dat wyborów.",
+       "cytat": "is not concentrated around election dates",
+       "strona": "przeciw"
+      }
+     ]
+    },
+    {
+     "n": "Święta: nastrój i pusty rynek",
+     "m": "Przed Świętami ludzie wydają pieniądze i mają inne sprawy, a na rynku zostaje mniej kupujących i sprzedających. Ta sama zmiana zleceń mocniej rusza ceną, a dobry nastrój świąteczny pomaga odbiciu.",
+     "stan": "spor",
+     "prace": [
+      {
+       "t": "Cultural Holidays and Equity Returns",
+       "rok": 2015,
+       "cyt": 0,
+       "url": "https://openalex.org/W7112479520",
+       "gdzie": "DigiNole (Florida State University)",
+       "preprint": true,
+       "dotyczy": "akcje",
+       "wynik": "W 11 krajach giełdy rosły bardziej w dniach wokół tamtejszego Nowego Roku. Autorzy łączą to z dobrym nastrojem i przypływem gotówki.",
+       "cytat": "a positive holiday mood in conjunction with cash infusions prior to the cultural New Year produces elevated stock prices",
+       "strona": "za"
+      },
+      {
+       "t": "Cross‐listing and Trading on the Domestic Market: Evidence from Canada–US Partial Holidays",
+       "rok": 2008,
+       "cyt": 7,
+       "url": "https://doi.org/10.1111/j.1468-5957.2008.02105.x",
+       "gdzie": "Journal of Business Finance & Accounting",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Gdy w USA było częściowe święto, na giełdzie w Toronto spadał obrót.",
+       "cytat": "trading volume on the Toronto Stock Exchange (TSX) drop during US partial holidays",
+       "strona": "za"
+      },
+      {
+       "t": "Calendar anomalies in the Russian stock market",
+       "rok": 2017,
+       "cyt": 53,
+       "url": "https://doi.org/10.1016/j.ruje.2017.02.007",
+       "gdzie": "Russian Journal of Economics",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Na giełdzie w Rosji efekty kalendarza znikały po doliczeniu kosztów handlu.",
+       "cytat": "once these are incorporated into the analysis, calendar anomalies disappear",
+       "strona": "przeciw"
+      }
+     ]
+    }
+   ],
+   "kontrteza": {
+    "n": "Zegar halvingu, nie Święta",
+    "m": "Cykl Bitcoina trwa około czterech lat, tak samo jak kadencja w USA. Dno mogło wypadać pod koniec roku midterm tylko dlatego, że oba zegary się pokrywają. Do tego mamy zaledwie kilka takich lat, więc to może być przypadek.",
+    "stan": "za",
+    "prace": [
+     {
+      "t": "Regularity in Cryptocurrency Market Cycles: A Halving-to-Halving Analysis Using Data from Google Trends and Wikipedia",
+      "rok": 2026,
+      "cyt": 0,
+      "url": "https://doi.org/10.48550/arxiv.2611.10674",
+      "gdzie": "arXiv",
+      "preprint": true,
+      "dotyczy": "bitcoin",
+      "wynik": "Szczyty całego rynku krypto wypadały w podobnym miejscu między halvingami: po 38–39% cyklu. Autorzy nazywają to możliwą, a nie pewną regularnością.",
+      "cytat": "The maxima of the aggregate market capitalization in the two most recent completed cycles occurred at 39.0% and 37.9% of cycle completion",
+      "strona": "za"
+     },
+     {
+      "t": "The History of the Cross-Section of Stock Returns",
+      "rok": 2018,
+      "cyt": 316,
+      "url": "https://doi.org/10.1093/rfs/hhy030",
+      "gdzie": "Review of Financial Studies",
+      "preprint": false,
+      "dotyczy": "akcje",
+      "wynik": "Większość „prawidłowości” znalezionych na giełdzie w danych księgowych słabła na danych z innych lat. To ostrzeżenie przed regułą z kilku przypadków.",
+      "cytat": "the average returns and Sharpe ratios of most anomalies decrease",
+      "strona": "za"
+     }
+    ]
+   },
+   "wniosek": "Najwięcej badań stoi za sprzedażą dla podatku, a jedno z nich dotyczy wprost krypto. Żadna z tych prac nie sprawdzała dna Bitcoina w Święta, a przy kilku latach midterm przypadku nie da się wykluczyć. Wpływ Świąt i wyborów na to dno zostaje przypuszczeniem.",
+   "ukryte": "Te przyczyny mogą się nakładać: najpierw listopadowe wybory, potem sprzedaż ze stratą do 31 grudnia, a wszystko przy pustym świątecznym rynku. Jeśli to podatek, grudzień powinien być słabszy tylko w latach, w których większość kupujących ma stratę. Jeśli Święta, to w każdym roku.",
+   "sekcje": [
+    {
+     "sekcja": "Cykle",
+     "sugestia": "Dodaj przełącznik „Presja podatkowa”: ile procent dni tego roku miało cenę wyższą niż dziś, czyli jaka część tegorocznych kupujących jest na stracie. Pokaż ten odczyt z 1 grudnia obok zmiany ceny w grudniu i styczniu dla wszystkich lat, nie tylko midterm. Jeśli podatek działa, grudzień powinien być słabszy tylko przy wysokim odczycie · źródło: dzienne ceny BTC, które aplikacja już ma",
+     "gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC → Zakupy pod koniec roku midterm",
+     "laczy_z": "Zakupy pod koniec roku midterm",
+     "forma": "przełącznik w karcie",
+     "status": "rozszerza",
+     "istnieje": "Zakupy pod koniec roku midterm"
+    }
+   ],
+   "modele": [
+    "Claude"
+   ]
+  }
+ ],
+ "updated": "2026-12-26T03:31:27Z"
+}

@@ -38,18 +38,20 @@ export function addRound(s: GameStats, you: { pts: number; verdict: string }, mo
 
 export type MarketScenario = 'all' | 'bear';
 
+/** Komentarz do decyzji: stały tekst zależny od ryzyka, bez AI i bez oceniania wyniku, który znamy dopiero po fakcie. */
 export function coachAdvice(chosen: Choice, risk: number | null): string {
-  if (risk != null && risk < 0.35) {
+  if (risk == null) return '';
+  if (risk < 0.35) {
     return chosen === 'buy'
-      ? 'AI Coach: Świetna alokacja w strefie głębokiej korekty. Akumulacja kapitału przy niskim ryzyku buduje fundament przyszłego zysku.'
-      : 'AI Coach: W strefie paniki i niskiego ryzyka wstrzymywanie się lub sprzedaż to błąd kapitulancki.';
+      ? 'Trener: przy niskim ryzyku kupowanie na raty pasuje do planu DCA.'
+      : 'Trener: ryzyko było niskie. Sprawdź, czy o decyzji nie przesądził strach.';
   }
-  if (risk != null && risk > 0.65) {
+  if (risk > 0.65) {
     return chosen === 'sell'
-      ? 'AI Coach: Bardzo dobre zarządzanie ryzykiem w strefie przegrzania. Realizacja zysków chroni kapitał przed bessą.'
-      : 'AI Coach: Kupowanie lub trzymanie przy wysokim ryzyku zwiększa ekspozycję na silną korektę.';
+      ? 'Trener: przy wysokim ryzyku realizacja części zysków pasuje do planu.'
+      : 'Trener: ryzyko było wysokie. Sprawdź, czy pozycja nie była za duża.';
   }
-  return 'AI Coach: Neutralne warunki rynkowe. Kluczem jest trzymanie się planu DCA i kontrolowanie wielkości pozycji.';
+  return 'Trener: ryzyko było pośrodku. Tu najwięcej daje trzymanie się planu i wielkości pozycji.';
 }
 
 export function pickScenarioWeek(wk: Point[], scenario: MarketScenario, rnd: () => number): number | null {
@@ -57,10 +59,7 @@ export function pickScenarioWeek(wk: Point[], scenario: MarketScenario, rnd: () 
   for (let i = 120; i < wk.length - 52; i++) {
     const p = wk[i][1];
     if (scenario === 'bear') {
-      const pastSlice = wk.slice(0, i + 1);
-      const hi = Math.max(...pastSlice.map((x) => x[1]));
-      const dd = p / hi - 1;
-      if (dd < -0.25) validIndices.push(i);
+      if (p / Math.max(...wk.slice(0, i + 1).map((x) => x[1])) - 1 < -0.5) validIndices.push(i);   // bessa: co najmniej połowa od szczytu
     } else {
       validIndices.push(i);
     }

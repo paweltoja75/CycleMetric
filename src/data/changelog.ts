@@ -20,6 +20,33 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.61.22',
+    changes: ['new'],
+    date: '26.12.2026',
+    title: 'Badania: skąd biorą się zależności',
+    items: [
+      'Wiadomości mają zakładkę „Badania”. Gdy ktoś w filmie albo artykule zauważy zależność, automat szuka jej przyczyn, kontrtezy i prac naukowych.',
+      'Przy każdej przyczynie widać, czy badania ją wspierają, podważają, czy to na razie przypuszczenie. Jest też napisane, czy badanie dotyczyło Bitcoina, akcji czy zachowania ludzi.',
+      'Na początek: dlaczego dno w roku midterm wypada koło Świąt.',
+      'Raz w tygodniu dochodzą nowe badania o Bitcoinie, powiązane z ostatnimi filmami i artykułami.',
+      'Automat nie wybiera już sugestii, które tylko zapisują czyjąś tezę bez danych o jej przyczynie.',
+    ],
+  },
+  {
+    version: '1.60.22',
+    changes: ['fix'],
+    date: '26.12.2026',
+    title: 'Poprawki po automacie: przyciski midterm, lista dna, podłoga ceny',
+    items: [
+      'Zakupy pod koniec roku midterm: przyciski „tylko grudzień”, „macierz 1–4 lat” i „Święta” znowu działają. Mediana liczy się poprawnie także przy parzystej liczbie lat.',
+      'Obserwacja dna: okno 21 listopada – 14 stycznia dotyczy tylko cyklu midterm i jest częścią „Pory roku”. Wcześniej zapalało się każdej zimy i liczyło się podwójnie.',
+      'Podłoga ceny w Chart Lab nie rysuje już zmyślonej strefy, gdy na wykresie brakuje 200 tygodni historii.',
+      'On-chain: powtórzony tryb o uśpionych monetach połączony ze „Stare monety i straty”. Przepływy ETF w święta to teraz kropki, bez linii między zimami.',
+      'Decyzja w ciemno: komentarze trenera bez napisu „AI”, bo to stałe wskazówki. „Trudna bessa” to teraz co najmniej 50% od szczytu.',
+      'Darmowe AI nie wydają już same wersji. Piszą propozycje, które najpierw sprawdza Claude.',
+    ],
+  },
+  {
     version: '1.60.21',
     changes: ['new'],
     date: '25.12.2026',

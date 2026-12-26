@@ -50,7 +50,7 @@ def pomysly(raport, wynik):
 
 def tresc(lista):
     out = ["Aplikacja sprawdziła sama siebie i proponuje poniższe usprawnienia.", "",
-           f"**Żeby je wdrożyć, dodaj temu zgłoszeniu etykietę `{zgloszenia.ETYKIETA}`.** Niechciane punkty najpierw usuń z treści. Żeby odrzucić wszystko, zamknij zgłoszenie.", ""]
+           f"**Żeby darmowe AI napisały do nich kod, dodaj temu zgłoszeniu etykietę `{zgloszenia.ETYKIETA}`.** Niechciane punkty najpierw usuń z treści. Żeby odrzucić wszystko, zamknij zgłoszenie.", ""]
     for i, x in enumerate(lista, 1):
         out += [f"### {i}. {czysty(x.get('gdzie'), 120)}", f"**Sugestia:** {czysty(x['sugestia'], 900)}",
                 f"**Gdzie w aplikacji:** {czysty(x.get('gdzie'), 200)}", f"**Forma:** {czysty(x.get('forma'), 100)}", ""]

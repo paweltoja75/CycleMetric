@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MAP_FILE = ROOT / "docs" / "cowen" / "mapa-aplikacji.json"
-FEEDS = [ROOT / "docs" / "cowen" / "feed.json", ROOT / "docs" / "artykuly" / "feed.json"]
+FEEDS = [ROOT / "docs" / "cowen" / "feed.json", ROOT / "docs" / "artykuly" / "feed.json", ROOT / "docs" / "badania" / "feed.json"]
 
 STATUS_FIELDS = ('"status":"nowe | rozszerza | juz_jest (porównaj z MAPĄ APLIKACJI, JUŻ W APLIKACJI i JUŻ ZGŁOSZONE)",'
                  '"istnieje":"nazwa istniejącej karty/funkcji, którą to dubluje lub rozszerza, albo pusto"')
@@ -28,7 +28,9 @@ Lepiej zero sugestii niż powtórka."""
 CYCLE_RULE = """Każda sugestia ma działać w każdym cyklu Bitcoina, przy 50 tys. i przy 250 tys. USD.
 - Nie proponuj stałych kwot ani zakresów (np. strefa 45–50 tys. USD). Podaj miarę względną: odległość od szczytu cyklu, wielokrotność
   ceny realizowanej lub średniej 200-tygodniowej, percentyl, ryzyko 0–1. Gdy się nie da, nie rób z tego sugestii.
-- Nie proponuj usuwania wskaźników ani danych, nawet gdy teraz słabo trafiają: mogą się przydać w następnym cyklu. Proponuj naprawę lub przeróbkę."""
+- Nie proponuj usuwania wskaźników ani danych, nawet gdy teraz słabo trafiają: mogą się przydać w następnym cyklu. Proponuj naprawę lub przeróbkę.
+Nie przepisuj tezy autora do aplikacji (Saz, 26.12.2026). Samo „ktoś zauważył, że X zwykle dzieje się w Y” albo „prawdopodobnie tak będzie” to nie sugestia.
+Zaproponuj dane, które pokażą, czy działa PRZYCZYNA tej zależności: co robią wtedy ludzie, firmy, płynność lub polityka. Przyczyn i badań szuka osobny automat."""
 
 
 def norm_calosc(t):
@@ -62,7 +64,7 @@ def asked_texts(n=45):
             raw = json.loads(f.read_text())
         except Exception:
             continue
-        for e in raw.get("episodes") or raw.get("articles") or []:
+        for e in raw.get("episodes") or raw.get("articles") or raw.get("badania") or []:
             for x in (e.get("sekcje") or []) + (e.get("pomysly") or []):
                 t = (x.get("sugestia") or x.get("pomysl") or "").strip()
                 k = norm(t)

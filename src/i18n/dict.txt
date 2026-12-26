@@ -1161,11 +1161,9 @@ Klucz API FRED (opcjonalny: daty publikacji po #r.)|FRED API key (optional: rele
 #rok temu|#year ago
 #dni temu|#days ago
 #dzień temu|#day ago
-#mies. temu|#mo ago
 #tyg. temu|#wk ago
 #godz. temu|#h ago
 #min temu|#min ago
-za #dni|in #days
 za #dzień|in #day
 za #godz.|in #h
 #dni|#days
@@ -1277,7 +1275,6 @@ percentyl #/#z #dni|percentile #/#of #days
 #dni #vs #mies. #(GDELT, ujemny = negatywnie)|#days #vs #mo #(GDELT, negative = negative)
 Ton prasy|Press tone
 Oglądalność YouTube|YouTube views
-Jak to liczymy|How we calculate it
 Nastrój ulicy: co myśli zwykły Kowalski|Street mood: what the average person thinks
 Ryzyko › Sentyment: nowa karta „Nastrój ulicy”. Łączy wyszukiwania w Wikipedii, oglądalność nowych odcinków na #największych kanałach krypto na YouTube, ton tytułów filmów i ton światowej prasy (GDELT).|Risk › Sentiment: new "Street mood" card. Combines Wikipedia searches, views of new episodes on the #biggest crypto YouTube channels, video title tone and world press tone (GDELT).
 Werdykt: apatia, spokój, ożywienie, euforia albo strach. Gdy cena jest wysoko w cyklu, a ulica śpi, karta mówi wprost, że rosną instytucje i wieloryby, nie tłum.|Verdict: apathy, calm, revival, euphoria or fear. When price is high in the cycle and the street sleeps, the card says plainly that institutions and whales are rising, not the crowd.
@@ -1298,7 +1295,6 @@ Teza:|Thesis:
 Sugestie|Ideas
 Akceptuj|Accept
 Odrzuć|Reject
-Cofnij|Undo
 Przywróć|Restore
 Zaakceptowana|Accepted
 Zgłoszenie na GitHubie|GitHub issue
@@ -1584,7 +1580,6 @@ Razem otrzymane (ile × po ile)|Total received (units × price)
 Wartość portfela w czasie|Portfolio value over time
 Bez średniej|No average
 Średnia # dni|Average # days
-Wartość portfela|Portfolio value
 Wpłacony kapitał|Capital paid in
 Pas górny|Upper band
 Pas dolny|Lower band
@@ -1689,7 +1684,6 @@ ETH: wsparcia wieloletnie|ETH: multi-year supports
 wsparcie złamane|support broken
 wsparcia trzymają|supports hold
 Dołek zamknięć z #lat|#-year closing low
-Dołek zamknięć z #lat|#-year closing low
 Złamanie wsparcia z kilku lat to sygnał słabości całego rynku altów, który zwykle traci wtedy więcej niż BTC.|Breaking a multi-year support signals weakness across the alt market, which then usually loses more than BTC.
 Poziom #Bitcoin od zera|Level #Bitcoin from scratch
 Czym jest bitcoin i dlaczego ma limit|What bitcoin is and why it has a cap
@@ -1713,7 +1707,6 @@ Bull flattener|Bull flattener
 Bear flattener|Bear flattener
 Równoległy wzrost|Parallel rise
 Równoległy spadek|Parallel fall
-Spokój|Calm
 Krótkie stopy spadają szybciej niż długie: rynek wycenia cięcia Fed.|Short rates fall faster than long ones: the market prices Fed cuts.
 Długie stopy rosną szybciej niż krótkie: rynek boi się długu i inflacji.|Long rates rise faster than short ones: the market fears debt and inflation.
 Długie stopy spadają szybciej: kapitał ucieka do bezpiecznych obligacji.|Long rates fall faster: capital flees to safe bonds.
@@ -1870,7 +1863,6 @@ liczę…|calculating…
 Cena BTC (model ryzyka)|BTC price (risk model)
 On-chain|On-chain
 Płynność (przypływ)|Liquidity (tide)
-Stres i recesja|Stress and recession
 Cykl 4-letni|4-year cycle
 Prawie wszystko mówi: tanio i luźno|Almost everything says: cheap and loose
 Raczej sprzyja|Mostly supportive
@@ -1959,7 +1951,6 @@ Słabnie|Weakening
 Środek|Middle
 Ożywienie|Recovery
 Pompowanie|Pumping
-czekam na dane|waiting for data
 Czekam na co najmniej trzy filary.|Waiting for at least three pillars.
 Tak wyglądał rynek w kryzysach i na dnach (2015, 2018, 2022): strach, tanio, ciasno. Dla cierpliwych to był czas spokojnego kupowania.|This is how the market looked in crises and at bottoms (2015, 2018, 2022): fear, cheap, tight. For the patient it was a time of calm buying.
 Rynek chłodnieje: ceny i nastroje słabną albo płynność się zacieśnia. Warto patrzeć, czy linia dalej schodzi ku czerwieni.|The market is cooling: prices and mood weaken or liquidity tightens. Watch whether the line keeps sliding toward red.
@@ -2281,7 +2272,6 @@ Dni pod w miesiącu|Days below in month
 Po szczycie|After the top
 dni pod|days below
 miesiące|months
-najgłębiej|deepest
 Miesięcznie|Monthly
 Przepływ miesięczny|Monthly flow
 Nastrój ETF (#dni)|ETF sentiment (#days)
@@ -2320,7 +2310,6 @@ Powrót do szczytu|Return to the peak
 cały czas|all days
 bez #najlepszych|without #best
 bez #najgorszych|without #worst
-Aktywo|Asset
 Zachwianie równowagi (overbalance)|Overbalance
 cena i czas|price and time
 tylko cena|price only
@@ -2654,8 +2643,6 @@ Klucz do AI przestał działać. Załóż nowy i podmień go w sekretach repozyt
 Automat sugestii stoi: klucz do AI nie działa|Suggestion automation stopped: the AI key is not working
 Darmowy limit jest zużyty albo modele są przeciążone. Automat sam ruszy, gdy limit się odnowi.|The free quota is used up or the models are overloaded. The automation resumes by itself when the quota renews.
 Automat sugestii od 3 dni czeka na darmowy limit AI|Suggestion automation has been waiting 3 days for free AI quota
-Automat wdraża zaakceptowane sugestie. Każda paczka to nowa wersja aplikacji.|The automation is implementing accepted suggestions. Each batch becomes a new app version.
-Wszystko wdrożone. Automat ruszy, gdy zaakceptujesz następną sugestię.|Everything is implemented. The automation starts when you accept the next suggestion.
 Automat sugestii: kłopot z AI|Suggestion automation: AI trouble
 Gemini: darmowy dostęp wyłączony, pracują pozostałe AI.|Gemini: free access switched off, the other AIs keep working.
 Gemini: klucz nie działa, pracują pozostałe AI.|Gemini: the key is not working, the other AIs keep working.
@@ -2845,30 +2832,18 @@ Brak danych do obliczenia poziomów.|No data to compute levels.
 Mediana siatki kwantylowej (Q50)|Quantile fan median (Q50)
 Dół strefy (% SMA 200W lub USD)|Bottom zone (% 200W SMA or USD)
 Góra strefy (% SMA 200W lub USD)|Top zone (% 200W SMA or USD)
-Strefa wsparcia jako % 200-tygodniowej średniej (SMA 200W) lub własne kwoty USD (gdy wartość > 1000). Działa przy każdej cenie.|Floor support zone as % of 200-week average (200W SMA) or custom USD amounts (when > 1000). Works at any price.
 — Brak danych o cenie|— No price data
 — Brak danych o szczycie|— No peak data
 Święta (-60/+180d)|Christmas (-60/+180d)
 Tylko lata midterm|Midterm years only
 Wszystkie lata|All years
-Scenariusz AI Coach:|AI Coach Scenario:
 Trudna bessa|Hard bear market
-AI Coach: Świetna alokacja w strefie głębokiej korekty. Akumulacja kapitału przy niskim ryzyku buduje fundament przyszłego zysku.|AI Coach: Great allocation in the deep correction zone. Capital accumulation at low risk builds the foundation for future profit.
-AI Coach: W strefie paniki i niskiego ryzyka wstrzymywanie się lub sprzedaż to błąd kapitulancki.|AI Coach: In the panic and low risk zone, hesitating or selling is a capitulation mistake.
-AI Coach: Bardzo dobre zarządzanie ryzykiem w strefie przegrzania. Realizacja zysków chroni kapitał przed bessą.|AI Coach: Very good risk management in the overheating zone. Taking profits protects capital from a bear market.
-AI Coach: Kupowanie lub trzymanie przy wysokim ryzyku zwiększa ekspozycję na silną korektę.|AI Coach: Buying or holding at high risk increases exposure to a strong correction.
-AI Coach: Neutralne warunki rynkowe. Kluczem jest trzymanie się planu DCA i kontrolowanie wielkości pozycji.|AI Coach: Neutral market conditions. The key is to stick to the DCA plan and control position size.
 Okno Dna Cyklu 4-letniego (21 lis - 14 sty)|4-Year Cycle Bottom Window (Nov 21 - Jan 14)
 baza: 25 XII = 1,00×|base: Dec 25 = 1.00×
-21 lis · Okno dna|Nov 21 · Bottom window
-14 sty · Okno dna|Jan 14 · Bottom window
 25 XII (baza 1,00×)|Dec 25 (base 1.00×)
 od 25 XII|from Dec 25
 Okno dna cyklu 4-letniego|4-year cycle bottom window
 Mediana midterm|Midterm median
-Kalendarzowe okno dołka cyklu (21 listopada – 14 stycznia)|Calendar cycle bottom window (Nov 21 – Jan 14)
-teraz w oknie (21 listopada – 14 stycznia) · historyczny przedział formowania dołka cyklu|currently in window (Nov 21 – Jan 14) · historical cycle bottom window
-teraz poza oknem · dołek cyklu formował się zwykle między 21 listopada a 14 stycznia|currently outside window · cycle bottom usually formed between Nov 21 and Jan 14
 Szablon promptowania AIMS (Actor, Input, Mission, Shape)|AIMS Prompt Template (Actor, Input, Mission, Shape)
 Actor (rola, np. Analityk On-Chain)|Actor (role, e.g. On-Chain Analyst)
 Input (dane wejściowe, np. wskaźnik ryzyka, SOPR)|Input (data, e.g. risk metric, SOPR)
@@ -2915,5 +2890,40 @@ Konsultant podejmuje decyzje za nas|A consultant makes decisions for us
 Nie ma żadnej różnicy|There is no difference
 Trener dba o ciągłość, ocenę wykonania planu i ulepszanie procesu w czasie.|A coach ensures continuity, plan execution evaluation, and process improvement over time.
 Poziom 0 dla początkujących, a potem kolejne poziomy w kolejności rozwoju metody Cowena oraz 4C AI Framework dla inwestorów. Każda lekcja ma zadanie w aplikacji. Odhacz, gdy rozumiesz.|Level 0 for beginners, followed by further levels in the order of Cowen method development and 4C AI Framework for investors. Each lesson has an in-app task. Check off when understood.
-Holiday ETF Flow|Holiday ETF Flow
-Dormant BTC Movement|Dormant BTC Movement
+Strefa wsparcia jako % 200-tygodniowej średniej (SMA 200W) lub własne kwoty USD (gdy wartość > 1000). Działa przy każdej cenie. Procenty potrzebują 200 tygodni historii na wykresie, najłatwiej na interwale tygodniowym.|Support zone as % of the 200-week average (200W SMA) or custom USD amounts (when > 1000). Works at any price. Percentages need 200 weeks of history on the chart, easiest on the weekly interval.
+dna BTC wypadały zwykle w IV kw. lat 2014, 2018, 2022, najczęściej od 21 listopada do 14 stycznia|BTC bottoms usually fell in Q4 of 2014, 2018, 2022, most often from Nov 21 to Jan 14
+dna BTC wypadały zwykle w IV kw. lat 2014, 2018, 2022, najczęściej od 21 listopada do 14 stycznia (teraz w tym oknie)|BTC bottoms usually fell in Q4 of 2014, 2018, 2022, most often from Nov 21 to Jan 14 (now in this window)
+Monety nieruszane ponad 10 lat|Coins unmoved for over 10 years
+udział w całej podaży; nagły spadek znaczy, że ruszyły najstarsze monety|share of total supply; a sudden drop means the oldest coins moved
+Święta (XII–10 I)|Holidays (Dec–Jan 10)
+Przepływ w okresie świąt|Holiday-season flow
+Cała historia|Full history
+Trener: przy niskim ryzyku kupowanie na raty pasuje do planu DCA.|Coach: at low risk, buying in parts fits a DCA plan.
+Trener: ryzyko było niskie. Sprawdź, czy o decyzji nie przesądził strach.|Coach: risk was low. Check whether fear drove the decision.
+Trener: przy wysokim ryzyku realizacja części zysków pasuje do planu.|Coach: at high risk, taking some profit fits the plan.
+Trener: ryzyko było wysokie. Sprawdź, czy pozycja nie była za duża.|Coach: risk was high. Check whether the position was too large.
+Trener: ryzyko było pośrodku. Tu najwięcej daje trzymanie się planu i wielkości pozycji.|Coach: risk was in the middle. Sticking to the plan and position size helps most here.
+Darmowe AI piszą kod do zaakceptowanych sugestii jako propozycje. Same niczego nie zmieniają w aplikacji: każdą propozycję najpierw sprawdza Claude.|Free AI models write code for accepted suggestions as proposals. They change nothing in the app on their own: Claude reviews every proposal first.
+do sprawdzenia: #|to review: #
+Badania|Research
+badania wspierają|research supports it
+badania podważają|research disputes it
+badania się spierają|research is split
+przypuszczenie, bez badań|a guess, no research
+o Bitcoinie i krypto|about Bitcoin and crypto
+o akcjach, nie o Bitcoinie|about stocks, not Bitcoin
+o zachowaniu ludzi|about human behavior
+o innym rynku|about another market
+bez recenzji naukowej|not peer-reviewed
+cytowań: #|citations: #
+Przeciw|Against
+Mówił o tym|Mentioned by
+Zależność:|Link:
+Wniosek:|Conclusion:
+Dlaczego tak może być|Why it might be so
+A może to coś innego|Or maybe something else
+Łatwo przeoczyć:|Easy to miss:
+Ktoś w filmie albo artykule zauważa zależność, a automat szuka, skąd się bierze: możliwe przyczyny, kontrteza i prace naukowe. Raz w tygodniu dochodzą nowe badania o Bitcoinie.|Someone in a video or article notices a link, and the bot looks for where it comes from: possible causes, a counter-thesis and scientific papers. New Bitcoin research is added once a week.
+Pierwsze badania pojawią się po najbliższym przebiegu automatu.|The first research will appear after the next bot run.
+Przyczyny wymyśla i badania dobiera darmowe AI, czasem Claude. Skrypt sprawdza, czy cytat naprawdę jest w streszczeniu pracy.|Free AI, sometimes Claude, proposes the causes and picks the papers. A script checks that each quote really is in the paper's abstract.
+Sugestie robi AI z filmów, artykułów i badań. Liczby warto sprawdzić w źródle.|AI makes suggestions from videos, articles and research. Check the numbers at the source.

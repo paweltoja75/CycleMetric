@@ -122,6 +122,8 @@ html,body{overscroll-behavior-y:contain}
 .cw-th{position:relative;display:block;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:var(--d)}
 .cw-th img{width:100%;height:100%;object-fit:cover;display:block}
 .cw-play{position:absolute;inset:0;margin:auto;width:56px;height:40px;border-radius:12px;background:rgba(220,0,0,.88);color:#fff;display:grid;place-items:center;font-size:18px}
+/* Wiadomości: pięć zakładek w dwóch rzędach, 3 + 2 */
+#cwSeg{grid-template-columns:repeat(6,1fr)}#cwSeg>*{grid-column:span 2;padding-inline:4px}#cwSeg>:nth-child(n+4){grid-column:span 3}
 .cw-h{margin:10px 0 6px}.cw-h b{display:block;font-size:15px;line-height:1.3}
 .cw p{margin:6px 0;font-size:14px;color:var(--t2)}
 .cw details summary,.cw+details summary,#cwBody>details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--p);border-top:1px solid var(--d)}

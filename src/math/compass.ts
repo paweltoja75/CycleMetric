@@ -303,11 +303,12 @@ function rpTxt(b?: WatchInput['belowRP']): string {
 const yes = (c: boolean | null | undefined): boolean | null => (c == null ? null : c);
 const n2 = (v: number | null | undefined, d = 2) => (v == null ? '—' : f(v, d));
 
+/** Od 21 listopada roku midterm do 14 stycznia: tu wypadły dna 2015, 2018 i 2022. W innych latach okna nie ma. */
 export function isInCalendarBottomWindow(now: number): boolean {
   const d = new Date(now);
   const m = d.getUTCMonth();
   const day = d.getUTCDate();
-  return (m === 10 && day >= 21) || m === 11 || (m === 0 && day <= 14);
+  return isMidterm(d.getUTCFullYear() - (m === 0 ? 1 : 0)) && ((m === 10 && day >= 21) || m === 11 || (m === 0 && day <= 14));
 }
 
 /** Lista obserwacji dna (warunki z procedury Cowena, liczone z danych). */
@@ -338,14 +339,7 @@ export function bottomWatch(i: WatchInput): { items: CheckItem[]; confirm: Check
       ok: i.daysFromTop == null || !i.bottomWindow ? null : i.daysFromTop >= i.bottomWindow[0] - 30 && i.daysFromTop <= i.bottomWindow[1] + 30,
       detail: i.daysFromTop == null || !i.bottomWindow ? 'brak danych' : `dzień ${i.daysFromTop} od szczytu · poprzednie dna: ${i.bottomWindow[0]}–${i.bottomWindow[1]} dni (±30)`,
     },
-    { label: 'Pora roku: IV kw. roku midterm albo I kw. po nim', ok: season, detail: 'dna BTC wypadały zwykle w IV kw. lat 2014, 2018, 2022' },
-    {
-      label: 'Kalendarzowe okno dołka cyklu (21 listopada – 14 stycznia)',
-      ok: isInCalendarBottomWindow(i.now),
-      detail: isInCalendarBottomWindow(i.now)
-        ? 'teraz w oknie (21 listopada – 14 stycznia) · historyczny przedział formowania dołka cyklu'
-        : 'teraz poza oknem · dołek cyklu formował się zwykle między 21 listopada a 14 stycznia',
-    },
+    { label: 'Pora roku: IV kw. roku midterm albo I kw. po nim', ok: season, detail: `dna BTC wypadały zwykle w IV kw. lat 2014, 2018, 2022, najczęściej od 21 listopada do 14 stycznia${isInCalendarBottomWindow(i.now) ? ' (teraz w tym oknie)' : ''}` },
     crossItem(i.cross),
     {
       label: 'Płynność się poluzowuje (ryzyko płynności niższe niż 3 mies. temu)',

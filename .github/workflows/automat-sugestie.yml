@@ -1,7 +1,8 @@
-name: Automat wdraża sugestie (bez Claude'a)
+name: Automat pisze propozycje kodu
 
-# Pętla: zaakceptowana sugestia (issue) → Gemini pisze kod → testy → próba w przeglądarce → scalenie → nowa wersja aplikacji.
-# Rusza od razu po nowym zgłoszeniu, po każdej wydanej wersji (dopóki coś czeka) i co godzinę, żeby złapać odnowiony darmowy limit.
+# Zaakceptowana sugestia (issue) → darmowe AI pisze kod → testy → gałąź automat/propozycja-… do sprawdzenia przez Claude'a.
+# NICZEGO NIE SCALA I NIE WYDAJE (Saz, 26.12.2026). Pilnuje tego test w scripts/automat/test_automat.py.
+# Rusza od razu po nowym zgłoszeniu i co godzinę, żeby złapać odnowiony darmowy limit.
 # Wyłączenie: Actions → ten workflow → „…” → Disable workflow. Opis i zabezpieczenia: docs/automat.md
 on:
   issues:
@@ -14,7 +15,7 @@ on:
         description: "Opcjonalnie: numer jednego zgłoszenia (np. 268)"
         required: false
       ile:
-        description: "Ile sugestii najwyżej w jednej wersji"
+        description: "Ile propozycji najwyżej w jednym przebiegu"
         default: "3"
         required: false
 
@@ -65,7 +66,7 @@ jobs:
           path: wynik-automatu
           if-no-files-found: ignore
 
-  # Otwiera PR. Ma prawo zapisu, więc nie uruchamia kodu od modelu, tylko drugi raz sprawdza listę plików.
+  # Zapisuje gałąź z propozycją. Ma prawo zapisu, więc nie uruchamia kodu od modelu, tylko drugi raz sprawdza listę plików.
   publikuj:
     needs: pisz
     if: always() && contains(fromJSON('["success", "failure"]'), needs.pisz.result)   # po błędzie też zapisuje stan limitów
@@ -74,12 +75,10 @@ jobs:
     permissions:
       contents: write
       issues: write
-      pull-requests: write
     outputs:
-      pr: ${{ steps.pr.outputs.pr }}
+      galaz: ${{ steps.pr.outputs.galaz }}
       sha: ${{ steps.pr.outputs.sha }}
       baza: ${{ steps.pr.outputs.baza }}
-      dalej: ${{ steps.pr.outputs.dalej }}
       karty: ${{ steps.pr.outputs.karty }}
     steps:
       - uses: actions/checkout@v7
@@ -93,13 +92,12 @@ jobs:
       - id: pr
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          AUTOMAT_BAZA: ${{ github.ref_name }}
         run: python3 scripts/automat/publikuj.py "$RUNNER_TEMP/wynik"
 
   # Otwiera wszystkie karty na prawdziwych danych, przed zmianą i po niej. Bez sekretów i bez prawa zapisu.
   przegladarka:
     needs: publikuj
-    if: needs.publikuj.outputs.pr != ''
+    if: needs.publikuj.outputs.galaz != ''
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
@@ -122,7 +120,7 @@ jobs:
       - run: npm i --no-save --prefix przed playwright && cd przed && npx playwright install --with-deps chromium
       - name: Otwórz wszystkie karty przed zmianą i po niej
         env:
-          KARTY: ${{ needs.publikuj.outputs.karty }}   # karty, które ten PR miał naprawić albo usunąć
+          KARTY: ${{ needs.publikuj.outputs.karty }}   # karty, które ta propozycja miała naprawić albo usunąć
         run: |
           port=4173
           for k in przed po; do
@@ -138,21 +136,18 @@ jobs:
           name: przegladarka
           path: raport-*
 
-  # Scala i uruchamia budowanie nowej wersji. Aplikacja pokaże ją jak każdą aktualizację.
-  wydaj:
+  # Dopisuje do listy propozycji, czy karty otworzyły się bez błędów.
+  wynik:
     needs: [publikuj, przegladarka]
-    if: always() && github.ref_name == 'main' && needs.publikuj.outputs.pr != '' && contains(fromJSON('["success", "failure", "cancelled"]'), needs.przegladarka.result)
+    if: always() && needs.publikuj.outputs.galaz != ''
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: write
-      issues: write
-      pull-requests: write
-      actions: write
+      contents: write   # tylko gałąź automat-stan
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 scripts/automat/wydaj.py "${{ needs.publikuj.outputs.pr }}" "${{ needs.publikuj.outputs.sha }}" "${{ needs.przegladarka.result }}" "${{ needs.publikuj.outputs.dalej }}"
+        run: python3 scripts/automat/publikuj.py --przegladarka "${{ needs.publikuj.outputs.galaz }}" "${{ needs.przegladarka.result }}"
