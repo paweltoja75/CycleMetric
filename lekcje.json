@@ -6,6 +6,11 @@
    "ostatnio": "2026-12-25"
   },
   {
+   "tekst": "Sprawdź, czy każdy wymagany fragment tekstu występuje w kodzie dokładnie tyle razy, ile nakazują testy.",
+   "ile": 2,
+   "ostatnio": "2026-12-26"
+  },
+  {
    "tekst": "Sprawdzaj, czy obiekt istnieje przed dostępem do jego właściwości, aby uniknąć błędu odwołania do undefined.",
    "ile": 1,
    "ostatnio": "2026-12-25"
@@ -27,11 +32,6 @@
   },
   {
    "tekst": "Dopisuj kod do istniejących modułów zamiast tworzyć nowe pliki, aby nie przekraczać limitów architektury.",
-   "ile": 1,
-   "ostatnio": "2026-12-25"
-  },
-  {
-   "tekst": "Sprawdź, czy każdy wymagany fragment tekstu występuje w kodzie dokładnie tyle razy, ile nakazują testy.",
    "ile": 1,
    "ostatnio": "2026-12-25"
   },
