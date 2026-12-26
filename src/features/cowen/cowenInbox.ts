@@ -9,6 +9,8 @@ import { COWEN_ID, MAX_CREATORS, MAX_PER_DAY, analyzingNow, isAnalyzing, onRunCh
 import { analyzeNow, analyzePending, interruptedRun, relinkCached, retryOverloaded, AUTO_EDIT_URL, autoChannelIssue, isAuto } from '../../core/cowenFeed';
 import { addLinks, filmIssue, linkOf, parseVideoLinks, patchLink, removeLink, type LinkMeta } from '../../core/videoLinks';
 import { cachedArticles, cachedSources, loadArticles, loadSources, sourceIssue, SRC_EDIT_URL } from '../../core/articleFeed';
+import { cachedResearch, loadResearch } from '../../core/researchFeed';
+import { researchHtml } from './researchView';
 
 const ICON = '<svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>';
 const MOOD: Record<string, string> = { byczy: '🟢 byczy', niedzwiedzi: '🔴 niedźwiedzi', neutralny: '⚪ neutralny', mieszany: '🟡 mieszany' };
@@ -222,9 +224,11 @@ export function pendingSuggestions(eps: Episode[]): number {
   return suggestionsBySection(eps).reduce((n, [, v]) => n + v.filter((s) => !dec[suggKey(s.ep.id, s.text)]).length, 0);
 }
 
-type Tab = 'odc' | 'art' | 'sug' | 'tw';
+type Tab = 'odc' | 'art' | 'bad' | 'sug' | 'tw';
 /** Artykuły z automatu artykułów (osobny feed, ta sama skrzynka i lista sugestii). */
 let arts: Episode[] = cachedArticles()?.items ?? [];
+/** Przyczyny zależności i nowe badania z automatu badań (docs/badania). */
+let res = cachedResearch()?.items ?? [];
 
 function creatorsHtml(): string {
   const list = creators();
@@ -244,13 +248,13 @@ ${creatorMode()
 }
 
 function render(eps: Episode[], tab: Tab): string {
-  const all = [...eps, ...arts], nSug = pendingSuggestions(all);
-  const seg = `<div class="seg" id="cwSeg" style="grid-template-columns:repeat(4,1fr)"><button data-cw="odc" class="${tab === 'odc' ? 'on' : ''}">Odcinki</button><button data-cw="art" class="${tab === 'art' ? 'on' : ''}">Artykuły</button><button data-cw="sug" class="${tab === 'sug' ? 'on' : ''}">Sugestie${nSug ? ` (${nSug})` : ''}</button><button data-cw="tw" class="${tab === 'tw' ? 'on' : ''}">Obserwowani</button></div>`;
-  const body = tab === 'tw' ? creatorsHtml() : tab === 'art' ? articlesHtml(arts) : tab === 'odc'
+  const all = [...eps, ...arts, ...res], nSug = pendingSuggestions(all);
+  const seg = `<div class="seg" id="cwSeg"><button data-cw="odc" class="${tab === 'odc' ? 'on' : ''}">Odcinki</button><button data-cw="art" class="${tab === 'art' ? 'on' : ''}">Artykuły</button><button data-cw="bad" class="${tab === 'bad' ? 'on' : ''}">Badania</button><button data-cw="sug" class="${tab === 'sug' ? 'on' : ''}">Sugestie${nSug ? ` (${nSug})` : ''}</button><button data-cw="tw" class="${tab === 'tw' ? 'on' : ''}">Obserwowani</button></div>`;
+  const body = tab === 'tw' ? creatorsHtml() : tab === 'art' ? articlesHtml(arts) : tab === 'bad' ? researchHtml(res) : tab === 'odc'
     ? `<div class="row" style="margin-bottom:8px"><span class="sm" id="cwUpd">${lastRefresh ? `Sprawdzone ${new Date(lastRefresh).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' })}` : ''}</span><button class="cw-b" id="cwRefresh" aria-label="Sprawdź nowe odcinki">⟳ Odśwież</button></div>` +
       linkBox() + episodesHtml(eps)
     : suggestionsHtml(all);
-  const foot = tab === 'art' ? 'Notatki robi darmowe AI (Groq) z tekstu artykułu. Liczby warto sprawdzić w oryginale.' : tab === 'sug' ? 'Sugestie robi AI z filmów i artykułów. Liczby warto sprawdzić w źródle.' : 'Notatki robi AI, które ogląda cały film (obraz i dźwięk). Liczby z wykresów warto sprawdzić w odcinku.';
+  const foot = tab === 'art' ? 'Notatki robi darmowe AI (Groq) z tekstu artykułu. Liczby warto sprawdzić w oryginale.' : tab === 'bad' ? 'Przyczyny wymyśla i badania dobiera darmowe AI, czasem Claude. Skrypt sprawdza, czy cytat naprawdę jest w streszczeniu pracy.' : tab === 'sug' ? 'Sugestie robi AI z filmów, artykułów i badań. Liczby warto sprawdzić w źródle.' : 'Notatki robi AI, które ogląda cały film (obraz i dźwięk). Liczby z wykresów warto sprawdzić w odcinku.';
   return seg + `<div id="cwBody" style="margin-top:10px">${body}</div><p class="sm" style="margin-top:10px">${foot}</p>`;
 }
 
@@ -427,7 +431,12 @@ function open(): void {
   // Start i koniec analizy (też automatycznej) przełączają przyciski „Analizuj” na tej samej liście.
   stopRun?.(); stopRun = onRunChange(() => { if (live() && curTab === 'odc') show(busyIds.size ? shown : cachedCowen()?.episodes ?? shown, 'odc'); });
   if (c) { markSeen(c.episodes); setBadge(0); }
-  markSeen(arts);
+  markSeen(arts); markSeen(res);
+  loadResearch().then((r) => {
+    const fresh = r.items.some((x) => !res.some((y) => y.id === x.id));
+    res = r.items; markSeen(res);
+    if (fresh && live() && curTab !== 'tw') show(cachedCowen()?.episodes ?? c?.episodes ?? []);
+  }).catch(() => { /* zostaje pamięć */ });
   loadSources().catch(() => { /* offline */ });
   loadArticles().then((a) => {
     const fresh = a.items.some((x) => !arts.some((y) => y.id === x.id));
@@ -456,8 +465,8 @@ export function mountCowenButton(): void {
   b.innerHTML = ICON;
   priv.before(b);
   b.onclick = open;
-  const badge = (eps: Episode[]) => setBadge(unseenCount(eps) + unseenCount(arts));
-  const tick = () => loadArticles().then((a) => { arts = a.items; }).catch(() => { /* offline */ })
+  const badge = (eps: Episode[]) => setBadge(unseenCount(eps) + unseenCount(arts) + unseenCount(res));
+  const tick = () => Promise.allSettled([loadArticles().then((a) => { arts = a.items; }), loadResearch().then((r) => { res = r.items; })])
     .then(() => { if (creatorMode()) { loadStan().catch(() => { /* offline */ }); loadWybor().then(applyWybor).catch(() => { /* offline */ }); } return loadCowen(); })
     .then((x) => { badge(x.episodes); return analyzePending(); })
     .then((done) => { const n = done ? cachedCowen() : null; if (n) badge(n.episodes); })

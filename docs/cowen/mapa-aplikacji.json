@@ -489,6 +489,18 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.61.22",
+      "data": "26.12.2026",
+      "tytul": "Badania: skąd biorą się zależności",
+      "punkty": [
+        "Wiadomości mają zakładkę „Badania”. Gdy ktoś w filmie albo artykule zauważy zależność, automat szuka jej przyczyn, kontrtezy i prac naukowych.",
+        "Przy każdej przyczynie widać, czy badania ją wspierają, podważają, czy to na razie przypuszczenie. Jest też napisane, czy badanie dotyczyło Bitcoina, akcji czy zachowania ludzi.",
+        "Na początek: dlaczego dno w roku midterm wypada koło Świąt.",
+        "Raz w tygodniu dochodzą nowe badania o Bitcoinie, powiązane z ostatnimi filmami i artykułami.",
+        "Automat nie wybiera już sugestii, które tylko zapisują czyjąś tezę bez danych o jej przyczynie."
+      ]
+    },
+    {
       "wersja": "1.60.22",
       "data": "26.12.2026",
       "tytul": "Poprawki po automacie: przyciski midterm, lista dna, podłoga ceny",
@@ -554,14 +566,6 @@
       "tytul": "„Dziś przypomina”: poprawne tło makro",
       "punkty": [
         "Tabela porównuje teraz i wtedy: obniżki i podwyżki stóp Fed w rok, zmianę bilansu Fed i dominację BTC. Wcześniejsza linijka „2019 vs 2025” źle liczyła obniżki."
-      ]
-    },
-    {
-      "wersja": "1.55.20",
-      "data": "25.12.2026",
-      "tytul": "Dodanie wskaźnika regime 2019 vs 2025 do analogii cykli",
-      "punkty": [
-        "W karcie 'Dziś przypomina…' dodano zestawienie reżimu makro (cięcia stóp Fed i kontekst dominacji BTC) dla porównywanych okresów historycznych."
       ]
     }
   ]

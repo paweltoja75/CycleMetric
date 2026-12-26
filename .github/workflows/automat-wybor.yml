@@ -6,7 +6,7 @@ on:
   schedule:
     - cron: "17 * * * *"   # co godzinę; AI pytamy tylko, gdy są nowe sugestie
   workflow_run:            # od razu po analizie filmu albo artykułów
-    workflows: ["Cowen Watcher (notatki z odcinków YouTube)", "Automat artykułów (RSS analityków + newsy, Groq)"]
+    workflows: ["Cowen Watcher (notatki z odcinków YouTube)", "Automat artykułów (RSS analityków + newsy, Groq)", "Automat badań (przyczyny zależności, OpenRouter)"]
     types: [completed]
     branches: [main]
   workflow_dispatch:

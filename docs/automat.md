@@ -56,6 +56,10 @@ a automat przy każdym przebiegu pyta, czy darmowy limit wrócił.
 Pomoc i aktualizacje: autor widzi notkę tylko wtedy, gdy jest kłopot (brak darmowego dostępu, zły klucz, długie przeciążenie, zmniejszony
 limit przez tydzień, co najmniej połowa nieudanych prób). Zmniejszenie wykrywamy z liczby, którą dostawca podaje przy odmowie.
 
+## Automat badań (`badania-watcher.yml`)
+
+Szuka przyczyn, kontrtezy i prac naukowych do zależności z filmów i artykułów. Opis: `docs/badania/README.md`.
+
 ## Automat sam wybiera najlepsze sugestie
 
 Co godzinę i zaraz po analizie filmu albo artykułów `automat-wybor.yml` (`scripts/automat/wybor.py`) ocenia nowe sugestie z filmów i artykułów. Dwa różne modele oceniają niezależnie.

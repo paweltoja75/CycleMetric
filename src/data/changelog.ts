@@ -20,6 +20,19 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.61.22',
+    changes: ['new'],
+    date: '26.12.2026',
+    title: 'Badania: skąd biorą się zależności',
+    items: [
+      'Wiadomości mają zakładkę „Badania”. Gdy ktoś w filmie albo artykule zauważy zależność, automat szuka jej przyczyn, kontrtezy i prac naukowych.',
+      'Przy każdej przyczynie widać, czy badania ją wspierają, podważają, czy to na razie przypuszczenie. Jest też napisane, czy badanie dotyczyło Bitcoina, akcji czy zachowania ludzi.',
+      'Na początek: dlaczego dno w roku midterm wypada koło Świąt.',
+      'Raz w tygodniu dochodzą nowe badania o Bitcoinie, powiązane z ostatnimi filmami i artykułami.',
+      'Automat nie wybiera już sugestii, które tylko zapisują czyjąś tezę bez danych o jej przyczynie.',
+    ],
+  },
+  {
     version: '1.60.22',
     changes: ['fix'],
     date: '26.12.2026',

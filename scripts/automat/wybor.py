@@ -30,6 +30,7 @@ Flagi (true/false):
 - "nowe_zrodlo": potrzebuje danych, których aplikacja jeszcze nie pobiera, płatnych albo o niejasnym źródle,
 - "jeden_cykl": ma sens tylko przy dzisiejszej cenie albo w obecnej bessie i nie da się tego przeliczyć na miarę względną,
 - "juz_jest": aplikacja to już ma albo jest na liście zgłoszonych i wdrożonych,
+- "sam_cytat": tylko zapisuje w aplikacji tezę lub prognozę autora („zwykle wtedy wypada dno”), bez danych, które na bieżąco pokazują, czy działa jej przyczyna,
 - "usuwa": usuwa wskaźnik, kartę lub dane.
 
 {mapa}
@@ -39,9 +40,9 @@ Flagi (true/false):
 SUGESTIE:
 {lista}
 
-Odpowiedz WYŁĄCZNIE JSON-em: {{"ok":true,"oceny":[{{"nr":1,"ocena":0,"razem":0,"nowe_zrodlo":false,"jeden_cykl":false,"juz_jest":false,"usuwa":false,"powod":"1 krótkie zdanie"}}]}}
+Odpowiedz WYŁĄCZNIE JSON-em: {{"ok":true,"oceny":[{{"nr":1,"ocena":0,"razem":0,"nowe_zrodlo":false,"jeden_cykl":false,"juz_jest":false,"sam_cytat":false,"usuwa":false,"powod":"1 krótkie zdanie"}}]}}
 """
-FLAGI = ("nowe_zrodlo", "jeden_cykl", "juz_jest", "usuwa")
+FLAGI = ("nowe_zrodlo", "jeden_cykl", "juz_jest", "sam_cytat", "usuwa")
 
 
 def klucz(ep, tekst):
@@ -145,7 +146,7 @@ def feedy():
             d = json.loads(f.read_text())
         except (OSError, ValueError):
             continue
-        out += d.get("episodes") or d.get("articles") or []
+        out += d.get("episodes") or d.get("articles") or d.get("badania") or []
     return out
 
 

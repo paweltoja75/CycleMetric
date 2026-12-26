@@ -2905,3 +2905,25 @@ Trener: ryzyko było wysokie. Sprawdź, czy pozycja nie była za duża.|Coach: r
 Trener: ryzyko było pośrodku. Tu najwięcej daje trzymanie się planu i wielkości pozycji.|Coach: risk was in the middle. Sticking to the plan and position size helps most here.
 Darmowe AI piszą kod do zaakceptowanych sugestii jako propozycje. Same niczego nie zmieniają w aplikacji: każdą propozycję najpierw sprawdza Claude.|Free AI models write code for accepted suggestions as proposals. They change nothing in the app on their own: Claude reviews every proposal first.
 do sprawdzenia: #|to review: #
+Badania|Research
+badania wspierają|research supports it
+badania podważają|research disputes it
+badania się spierają|research is split
+przypuszczenie, bez badań|a guess, no research
+o Bitcoinie i krypto|about Bitcoin and crypto
+o akcjach, nie o Bitcoinie|about stocks, not Bitcoin
+o zachowaniu ludzi|about human behavior
+o innym rynku|about another market
+bez recenzji naukowej|not peer-reviewed
+cytowań: #|citations: #
+Przeciw|Against
+Mówił o tym|Mentioned by
+Zależność:|Link:
+Wniosek:|Conclusion:
+Dlaczego tak może być|Why it might be so
+A może to coś innego|Or maybe something else
+Łatwo przeoczyć:|Easy to miss:
+Ktoś w filmie albo artykule zauważa zależność, a automat szuka, skąd się bierze: możliwe przyczyny, kontrteza i prace naukowe. Raz w tygodniu dochodzą nowe badania o Bitcoinie.|Someone in a video or article notices a link, and the bot looks for where it comes from: possible causes, a counter-thesis and scientific papers. New Bitcoin research is added once a week.
+Pierwsze badania pojawią się po najbliższym przebiegu automatu.|The first research will appear after the next bot run.
+Przyczyny wymyśla i badania dobiera darmowe AI, czasem Claude. Skrypt sprawdza, czy cytat naprawdę jest w streszczeniu pracy.|Free AI, sometimes Claude, proposes the causes and picks the papers. A script checks that each quote really is in the paper's abstract.
+Sugestie robi AI z filmów, artykułów i badań. Liczby warto sprawdzić w źródle.|AI makes suggestions from videos, articles and research. Check the numbers at the source.
