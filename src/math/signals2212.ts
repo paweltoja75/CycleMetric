@@ -228,6 +228,26 @@ export function belowByBear(closes: Point[], realized: Point[], tops: number[]):
 
 /* ---------- ETF: miesiące, rekordowy odpływ i zmiana nastroju (#250.2, #256.8, #257.1) ---------- */
 
+export interface MonthAvgFlow { month: number; name: string; avg: number; count: number }
+
+/** Średnie miesięczne netto przepływów ETF dla każdego miesiąca roku (0=Styczeń, 11=Grudzień). */
+export function monthAvgFlows(daily: Point[]): MonthAvgFlow[] {
+  const mSums = monthlySums(daily);
+  if (!mSums.length) return [];
+  const groups: number[][] = Array.from({ length: 12 }, () => []);
+  const names = ['Sty', 'Lut', 'Mar', 'Kwi', 'Maj', 'Cze', 'Lip', 'Sie', 'Wrze', 'Paź', 'Lis', 'Gru'];
+  for (const [t, v] of mSums) {
+    const m = new Date(t).getUTCMonth();
+    groups[m].push(v);
+  }
+  return groups.map((arr, i) => ({
+    month: i,
+    name: names[i],
+    avg: arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0,
+    count: arr.length,
+  }));
+}
+
 /** Sumy miesięczne. Punkt = pierwszy dzień miesiąca (UTC). */
 export function monthlySums(daily: Point[]): Point[] {
   const m = new Map<number, number>();

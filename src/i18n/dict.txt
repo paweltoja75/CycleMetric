@@ -2976,3 +2976,8 @@ Zwrot XII|Dec return
 Zwrot I|Jan return
 Cena 1 XII|Dec 1 Price
 Presja podatkowa = % dni od początku roku do 1 grudnia z ceną wyższą niż 1 XII (jaka część tegorocznych inwestorów jest na stracie, co zachęca do realizacji strat podatkowych w grudniu).|Tax pressure = % of YTD days up to Dec 1 with price higher than Dec 1 (share of year-to-date buyers at a loss, incentivizing tax loss harvesting in December).
+Średnie miesięczne (rok obrotowy):|Monthly averages (fiscal year):
+Grudzień (koniec roku obrotowego): śr.|December (fiscal year-end): avg.
+rok|year
+Instytucje netto wycofują kapitał na koniec roku obrotowego.|Institutions net withdraw capital at fiscal year-end.
+Instytucje utrzymały dodatni bilans netto na koniec roku.|Institutions maintained positive net balance at year-end.

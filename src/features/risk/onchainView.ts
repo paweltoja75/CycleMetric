@@ -4,7 +4,7 @@ import { MultiChart, compactNum, type LineSeries } from '../../ui/chart/multiCha
 import { dateUtc, esc, freshChip, fx, sgn, usd } from '../ui';
 import { capitulationIndex, closesVsLevel } from '../../math/cycleMetrics';
 import { weeklySums } from '../../math/signals2112';
-import { belowByBear, etfSentiment, flowsUsd, monthlyDaysBelow, monthlySums } from '../../math/signals2212';
+import { belowByBear, etfSentiment, flowsUsd, monthAvgFlows, monthlyDaysBelow, monthlySums } from '../../math/signals2212';
 import { detectCycles } from '../../math/cycleStats';
 import { ensureRealized, realizedHistory } from '../../core/realized';
 import { extraSeries, loadExtra, type ExtraId } from '../../core/onchainExtra';
@@ -233,7 +233,10 @@ function monthsHtml(f: Point[]): string {
   const lo = byUsd[0], hi = byUsd[byUsd.length - 1], cur = b[b.length - 1];
   const s = etfSentiment(f), now = s[s.length - 1]?.[1], prev = s.length > 10 ? s[s.length - 11][1] : null;
   const line = (l: string, p: Point, cls: string) => `<div class="row sm" style="min-height:34px;border-top:1px solid var(--d)"><span>${l}: ${nm(p[0])}</span><b class="${cls}">${sgn(p[1], 0, ' BTC')}${mld(p[0])}</b></div>`;
-  return line('Ten miesiąc', cur, cur[1] >= 0 ? 'up' : 'er') + (lo[1] < 0 ? line('Rekordowy odpływ', lo, 'er') : '') + (hi[1] > 0 ? line('Rekordowy napływ', hi, 'up') : '') +
+  const mAvg = monthAvgFlows(f);
+  const decAvg = mAvg.find((m) => m.month === 11);
+  const decHtml = decAvg && decAvg.count > 0 ? `<div class="row sm" style="min-height:34px;border-top:1px solid var(--d)"><span>Grudzień (koniec roku obrotowego): śr. ${sgn(decAvg.avg, 0, ' BTC')}<br><span class="sm">${decAvg.avg < 0 ? 'Instytucje netto wycofują kapitał na koniec roku obrotowego.' : 'Instytucje utrzymały dodatni bilans netto na koniec roku.'}</span></span><b class="${decAvg.avg >= 0 ? 'up' : 'er'}">${sgn(decAvg.avg, 0, ' BTC')}</b></div>` : '';
+  return line('Ten miesiąc', cur, cur[1] >= 0 ? 'up' : 'er') + (lo[1] < 0 ? line('Rekordowy odpływ', lo, 'er') : '') + (hi[1] > 0 ? line('Rekordowy napływ', hi, 'up') : '') + decHtml +
     (now == null ? '' : `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Nastrój ETF (14 dni)<br><span class="sm">jaka część ruchu to napływy; 50% = równowaga. ${prev == null ? '' : `10 sesji temu ${fx(prev, 0)}%.`} Linia jest też przy Strachu i chciwości.</span></span><b class="${now >= 50 ? 'up' : 'er'}">${fx(now, 0)}%</b></div>`);
 }
 
