@@ -1,1 +1,57 @@
-[]
+[
+ {
+  "issue": 319,
+  "punkt": "1",
+  "galaz": "automat/propozycja-51962315826",
+  "commit": "b0020a5218",
+  "tytul": "Przełącznik Presja podatkowa w cyklach BTC",
+  "zmiany": "new",
+  "co_nowego": [
+   "Dodano przełącznik Presja podatkowa w karcie Zakupy pod koniec roku midterm, pokazujący % dni w roku z ceną wyższą niż 1 grudnia oraz zwroty BTC w grudniu i styczniu."
+  ],
+  "zmienione": [
+   "src/features/cycles/midtermView.ts +19 -1",
+   "src/i18n/dict.txt +6 -0",
+   "src/math/signals2612.ts +76 -0",
+   "tests/taxPressure.test.ts +37 -0"
+  ],
+  "plan": "1. W `src/math/signals2612.ts` utworzyć funkcję wyliczającą dla każdego roku kalendarzowego odsetek dni przed 1 grudnia z ceną wyższą od ceny 1 grudnia (presja podatkowa) oraz zwroty w grudniu i styczniu. 2. W `src/features/cycles/midtermView.ts` dodać nowy tryb/przełącznik „Presja podatkowa” w karcie Zakupy pod koniec roku midterm, wyświetlający tabelę wyników dla wszystkich lat z oznaczeniem lat z wysoką presją. 3. Dodać testy jednostkowe w nowym pliku `tests/taxPressure.test.ts`.",
+  "podobne": "Karta Zakupy pod koniec roku midterm (`src/features/cycles/midtermView.ts`), funkcja `calculateChristmasWindow` w `src/math/christmasWindow.ts` oraz wyliczenia świąteczne w `src/math/signals2612.ts`.",
+  "dane": "Dzienne zamknięcia BTC z `getData().closes` (czas ms, cena) dostępne w `src/core/store.ts` dla całej historii BTC od 2010 roku.",
+  "ryzyka": "Dla lat o małej liczbie dni przed 1 grudnia (np. 2010 r.) wyliczenia mogą być mniej reprezentatywne, dlatego należy uwzględniać tylko lata z wystarczającą historią.",
+  "pliki": [
+   "src/features/cycles/midtermView.ts",
+   "src/math/signals2612.ts"
+  ]
+ },
+ {
+  "issue": 319,
+  "punkt": "3",
+  "galaz": "automat/propozycja-51962315826",
+  "commit": "1515f963b7",
+  "tytul": "Średnie miesięczne netto ETF i wyróżnienie grudnia",
+  "zmiany": "new",
+  "co_nowego": [
+   "W podzakładce Przepływy ETF dodano zestawienie średnich miesięcznych netto z wyrazistym wyróżnieniem grudnia, co pozwala ocenić czy instytucje wycofują środki na koniec roku obrotowego."
+  ],
+  "zmienione": [
+   "src/features/layoutInfo.ts +1 -1",
+   "src/features/risk/onchainView.ts +5 -2",
+   "src/i18n/dict.txt +5 -0",
+   "src/math/signals2212.ts +20 -0",
+   "tests/monthAvgFlows.test.ts +36 -0"
+  ],
+  "plan": "W podzakładce Przepływy ETF wyliczymy z istniejących dziennych/miesięcznych serii przepływów ETF średnie bilanse dla poszczególnych miesięcy i zaprezentujemy zestawienie średnich miesięcznych netto z wyrazistym wyróżnieniem grudnia.",
+  "podobne": "Widok Przepływy ETF w src/features/risk/onchainView.ts i wstawki w src/features/risk/etfExtra.ts posiadają już przełączniki (np. tryb miesięczny, podsumowanie 30 dni).",
+  "dane": "Seria przepływów ETF (etf / etf_flow) z src/core/onchainData.ts w mln USD.",
+  "ryzyka": "Historia spot ETF BTC w USA zaczyna się w styczniu 2024 r., więc dane obejmują ograniczoną liczbę grudni. Należy jasno opisać liczbę uwzględnionych miesięcy, by odczyt był rzetelny.",
+  "pliki": [
+   "src/features/risk/onchainView.ts",
+   "src/features/risk/etfExtra.ts",
+   "src/core/onchainData.ts",
+   "src/math/signals2212.ts",
+   "src/features/layout.ts",
+   "src/features/layoutInfo.ts"
+  ]
+ }
+]
