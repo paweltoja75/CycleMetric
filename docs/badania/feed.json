@@ -1,6 +1,225 @@
 {
  "badania": [
   {
+   "id": "b-db62470771da",
+   "date": "2026-12-26",
+   "pub": "2026-12-26T13:14:56Z",
+   "ch": "Badania",
+   "url": "https://github.com/paweltoja75/CycleMetric/tree/main/docs/badania",
+   "rodzaj": "nowe",
+   "title": "Nowe badania o Bitcoinie",
+   "teza": "",
+   "wniosek": "Wybrane prace pokazują, że ruchy Bitcoina zależą od makro (Chiny, dolar, złoto), struktury rynku (ETF) oraz wczesnych sygnałów kryzysowych, co potwierdza znaczenie czynników zewnętrznych w cyklach.",
+   "nowe": [
+    {
+     "t": "Parameter Selection for Topological Data Analysis of Financial Market Instabilities",
+     "rok": 2026,
+     "cyt": null,
+     "url": "https://arxiv.org/abs/2612.31824v1",
+     "gdzie": "arXiv",
+     "preprint": true,
+     "dotyczy": "bitcoin",
+     "wynik": "Metoda TDA wychwytuje wczesne sygnały niestabilności rynkowej, w tym krach Bitcoina z 2018 roku, co pozwala zauważyć zagrożenie z wyprzedzeniem.",
+     "cytat": "Bitcoin during the 2018 cryptocurrency market crash.",
+     "po_co": "Pomaga śledzić cykle i unikać kapitulacji w momentach wzrostowego ryzyka.",
+     "mowi": "Benjamin Cowen: artykuły: Bieżący cykl Bitcoina jest w fazie bessy, ale spadki są mniejsze niż w poprzednich cyklach, co świadczy o \"diminishing returns\"."
+    },
+    {
+     "t": "China's Local Government Debt, Strategic Competition, and Bitcoin Demand: A Conditional Transmission Framework",
+     "rok": 2026,
+     "cyt": null,
+     "url": "https://arxiv.org/abs/2611.18767v1",
+     "gdzie": "arXiv",
+     "preprint": true,
+     "dotyczy": "bitcoin",
+     "wynik": "Zadłużenie chińskich jednostek samorządu i rywalizacja strategiczna mogą zmieniać popyt na Bitcoina, ale ograniczenia dostępu i warunki finansowania mogą odwrócić ten związek.",
+     "cytat": "access constraints and global funding conditions can reverse the sign.",
+     "po_co": "Pokazuje, że makro z Chin nie przekłada się na cenę BTC w prosty sposób, co jest ważne przy ocenie ryzyka i cyklu.",
+     "mowi": "Przegląd newsów: Wzrost ryzyka makro (inflacja, możliwa podwyżka Fed) i negatywne przepływy ETF przy jednoczesnym ograniczeniu podaży przez Chiny oraz niepewność kwantową tworzą krótkoterminowy presję na spadek BTC."
+    },
+    {
+     "t": "Volatility Dynamics and Spillovers in Cryptocurrency Markets: Evidence from the Bitcoin ETF Approval",
+     "rok": 2026,
+     "cyt": 6,
+     "url": "https://doi.org/10.3905/jai.2026.018",
+     "gdzie": "The Journal of Alternative Investments",
+     "preprint": false,
+     "dotyczy": "bitcoin",
+     "wynik": "Po zatwierdzeniu ETF na Bitcoina krótkoterminowe powiązania zmienności z Ethereum osłabły, ale długoterminowe zależności między rynkami się wzmocniły.",
+     "cytat": "short-term cross-market volatility spillovers between Bitcoin and Ethereum markedly weaken",
+     "po_co": "Pomaga zrozumieć, jak napływy do ETF i powiązania z innymi aktywami krypto wpływają na stabilność Bitcoina w cyklu.",
+     "mowi": "Przegląd newsów: Silny napływ do ETF i sezonowy rally podtrzymują cenę BTC wokół $50 k, ale techniczne zagrożenia i niepewność polityki Fed mogą odwrócić trend."
+    },
+    {
+     "t": "Correlation dynamics among gold and Brent crude oil futures prices, the US Dollar Index (DXY), and the Bitcoin price in 2011–2025 and early 2026",
+     "rok": 2026,
+     "cyt": 0,
+     "url": "https://doi.org/10.37405/3041-1629.2026.2(51).35-41",
+     "gdzie": "Herald of the Economic Sciences of Ukraine",
+     "preprint": false,
+     "dotyczy": "bitcoin",
+     "wynik": "Korelacje między Bitcoinem, złotem, indeksem dolara i ropą Brent zmieniają się w zależności od warunków rynkowych i geopolitycznych, a złoto i dolar mają zazwyczaj ujemną korelację.",
+     "cytat": "The findings demonstrate that the relationship between gold and the US Dollar Index was predominantly negative.",
+     "po_co": "Ułatwia ocenę, czy Bitcoin zachowuje się jak aktywo ryzykowne czy jak bezpieczna przystań w różnych režimach płynności.",
+     "mowi": "Benjamin Cowen: Bitcoin jest wyrazem nadmiarowej płynności, dlatego w reżimie ciasnej płynności (trwającym od 2022 roku) underperformuje złoto oraz akcje i nie jest w stanie wejść w fazę euforycznej hossy."
+    }
+   ],
+   "sekcje": [],
+   "modele": [
+    "nvidia/nemotron-3.5-super-vl:free",
+    "qwen/qwen3.8-27b"
+   ]
+  },
+  {
+   "id": "b-c173abec0720",
+   "date": "2026-12-26",
+   "pub": "2026-12-26T13:14:55Z",
+   "ch": "Badania",
+   "url": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/",
+   "rodzaj": "zal",
+   "title": "Sezonowy dołek Bitcoina w roku midterm",
+   "teza": "W latach midterm Bitcoin historycznie tworzy dołek czteroletniego cyklu między listopadem a styczniem.",
+   "zrodlo": {
+    "t": "Przegląd newsów o Bitcoinie, 2026-12-25",
+    "ch": "Przegląd newsów",
+    "url": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/",
+    "teza": "Silny napływ do ETF i sezonowy rally podtrzymują cenę BTC wokół $50 k, ale techniczne zagrożenia i niepewność polityki Fed mogą odwrócić trend."
+   },
+   "przyczyny": [
+    {
+     "n": "Panika końcówki roku i FOMO",
+     "m": "Inwestorzy widzą czerwone miesiące Q4 i panikują → sprzedają BTC, by uniknąć dalszych strat → presja podażowa naciska na cenę przed Nowym Rokiem.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Unraveling Investor Behavior: The Role of Hyperbolic Discounting in Panic Selling Behavior on the Global COVID-19 Financial Crisis",
+       "rok": 2024,
+       "cyt": 24,
+       "url": "https://doi.org/10.3390/bs14090795",
+       "gdzie": "Behavioral Sciences",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Badanie wykazało, że hiperboliczne dyskontowanie odgrywa centralną rolę w impulsywnej panicznej sprzedarży inwestorów wywołanej lękiem przed stratą.",
+       "cytat": "hyperbolic discounting plays a central role in triggering investors' impulsive panic selling behavior",
+       "strona": "za"
+      },
+      {
+       "t": "Overconfidence, financial literacy, and panic selling: Evidence from Japan",
+       "rok": 2025,
+       "cyt": 25,
+       "url": "https://doi.org/10.1371/journal.pone.0315622",
+       "gdzie": "PLoS ONE",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Inwestorzy przeoceni częściej panicznie sprzedają podczas spadków rynkowych, nawet gdy posiadają wysoką wiedzę finansową.",
+       "cytat": "overconfident investors are more likely to engage in panic selling during market downturns",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Podatkowa realizacja strat przed Nowym Rokiem",
+     "m": "Blisko końca roku inwestorzy sprzedają BTC ze stratą, by obniżyć podatek od zysków → pieniądze wychodzą z krypto lub są wstrzymane → zwiększona podaż w grudniu i styczniu obniża cenę.",
+     "stan": "spor",
+     "prace": [
+      {
+       "t": "Tax-Loss Selling and the Year-End Behavior of Dow Jones Stocks",
+       "rok": 2012,
+       "cyt": 3,
+       "url": "https://doi.org/10.5430/afr.v2n1p40",
+       "gdzie": "Accounting and Finance Research",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Stwierdzono wysoki wolumen grudniowej sprzedaży spadkowych akcji, ale niewielki lub żaden wpływ na ich ceny ze względu na ich płynność.",
+       "cytat": "abnormally high December volume for depressed stocks, but little or no effect on prices",
+       "strona": "przeciw"
+      },
+      {
+       "t": "Tax‐Loss Selling and the January Effect: Evidence from Municipal Bond Closed‐End Funds",
+       "rok": 2006,
+       "cyt": 161,
+       "url": "https://doi.org/10.1111/j.1540-6261.2006.01011.x",
+       "gdzie": "The Journal of Finance",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Zauważono efekt styczniowy w zamkniętych funduszach obligacji komunalnych, który w dużej mierze tłumaczy się sprzedażą w celu odliczenia strat pod koniec poprzedniego roku.",
+       "cytat": "this effect can be largely explained by tax-loss selling activities at the previous year-end",
+       "strona": "za"
+      },
+      {
+       "t": "Seasonality in Canadian Stock Prices: A Test of the \"Tax-Loss-Selling\" Hypothesis",
+       "rok": 1987,
+       "cyt": 84,
+       "url": "https://doi.org/10.2307/2330869",
+       "gdzie": "Journal of Financial and Quantitative Analysis",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Badanie nie potwierdziło, że podatkowa realizacja strat jest jedyną przyczyną sezonowości zwrotów akcji w Kanadzie.",
+       "cytat": "the findings do not support the proposition that tax-induced trading is the sole cause",
+       "strona": "przeciw"
+      }
+     ]
+    },
+    {
+     "n": "Instytucjonalne rebalansowanie portfeli na koniec roku",
+     "m": "Fundusze i ETF-y kończą rok obrotowy i dostosowują poziom ryzyka → sprzedają ryzykowne aktywa lub wstrzymują napływy → mniejsza płynność i presja podażowa w Q4 naciskają na cenę.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Portfolio Rebalancing and the Turn-Of-The-Year Effect",
+       "rok": 1989,
+       "cyt": 249,
+       "url": "https://doi.org/10.1111/j.1540-6261.1989.tb02409.x",
+       "gdzie": "The Journal of Finance",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Wskazano, że wyjaśnienie poprzez rebalansowanie portfeli jest zgodne ze wzorcem efektu przełomu roku na rynku akcji.",
+       "cytat": "This is consistent with the portfolio rebalancing explanation of the turn-of-the-year effect",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Wydatki świąteczne i budżety domowe",
+     "m": "Ludzie wydają więcej na prezenty i rachunki zimą → ograniczają inwestycje lub wypłacają środki z giełd → mniejszy popyt na BTC w grudniu i styczniu naciska na cenę w dół.",
+     "stan": "brak",
+     "prace": []
+    }
+   ],
+   "kontrteza": {
+    "n": "Wspólna przyczyna spółek i Bitcoina",
+    "m": "Dołki w listopadzie i styczniu to nie tylko zależność Bitcoina, ale ogólna sezonowa słabość rynków w Q4 → inwestorzy wycofują się z ryzyka na wszystkich aktywach → cena BTC spada wraz z akcjami.",
+    "stan": "brak",
+    "prace": []
+   },
+   "wniosek": "Podane badania potwierdzają istnienie zjawisk paniki, sprzedaży podatkowej i rebalansowania portfeli na rynkach akcji i obligacji, stanowiąc argument „za” ich występowaniem. Nie dostarczają jednak bezpośrednich dowodów na to, że mechanizmy te działają specyficznie na rynku Bitcoina w cyklu midterm. Wniosek o istnieniu świątecznego dołka BTC wymagałby badań bezpośrednio dotyczących kryptowalut, a nie wyłącznie analogii z rynkami tradycyjnymi.",
+   "ukryte": "Sprzedaż podatkowa i instytucjonalne rebalansowanie mogą wystąpić w tym samym oknie grudniowym, nakładając presję podażową i pogłębiając dołek. Odróżnia to od przypadku przez jednoczesny wzrost wolumenu sprzedaży i spadek napływów do ETF w grudniu, podczas gdy w czystej panice dominuje jedynie wzrost wolumenu bez ritiryzacji instytucji.",
+   "sekcje": [
+    {
+     "sekcja": "Analiza → Ryzyko → Sentyment → Nastroje → Nastrój ulicy",
+     "sugestia": "Dodaj nową serię wolumenu wyszukiwań fraz związanych z paniczna sprzedażą BTC (np. 'sell Bitcoin', 'bitcoin crash') w oknie listopad–styczeń, aby sprawdzić czy panika końcówka roku faktycznie rośnie w tym okresie. · źródło: Google Trends",
+     "gdzie": "Analiza → Ryzyko → Sentyment → Nastroje → Nastrój ulicy",
+     "laczy_z": "Nastrój ulicy",
+     "forma": "nowa seria na istniejącym wykresie",
+     "status": "rozszerza",
+     "istnieje": "Nastrój ulicy"
+    },
+    {
+     "sekcja": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain → Przepływy ETF",
+     "sugestia": "Dodaj zestawienie średnich miesięcznych netto przepływów ETF spot BTC z osobnym słupkiem dla grudnia, aby sprawdzić czy instytucje wypychają środki na koniec roku obrotowego. · źródło: ETF.com",
+     "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain → Przepływy ETF",
+     "laczy_z": "Przepływy ETF",
+     "forma": "nowa seria na istniejącym wykresie",
+     "status": "rozszerza",
+     "istnieje": "Przepływy ETF"
+    }
+   ],
+   "modele": [
+    "nvidia/nemotron-3.5-super-vl:free",
+    "qwen/qwen3.8-27b"
+   ]
+  },
+  {
    "id": "b-165f65062c48",
    "date": "2026-12-26",
    "pub": "2026-12-26T03:31:27Z",
@@ -195,5 +414,5 @@
    ]
   }
  ],
- "updated": "2026-12-26T03:31:27Z"
+ "updated": "2026-12-26T13:14:56Z"
 }
