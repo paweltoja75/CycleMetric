@@ -12,7 +12,7 @@ TYTUL = re.compile(r"^\s*\[Sugestia\b", re.I)
 ETYKIETA = "wdrazaj"
 ZGODA = "nowe-zrodlo"   # właściciel zgadza się, żeby sugestie z tego zgłoszenia łączyły aplikację z nowymi adresami
 ZNACZNIK = re.compile(r"<!-- automat:(\{.*?\}) -->", re.S)
-GALAZ = "automat/sugestie"
+CLAUDE = "claude"        # to zgłoszenie robi Claude, automat go nie rusza
 MAX_PROB = 2
 # Podnieś, gdy automat zaczyna radzić sobie z czymś, na czym wcześniej padał: nieudane punkty dostają wtedy nowe próby.
 SILNIK = 3
@@ -36,7 +36,7 @@ def strony(path):
 
 
 def przyjete(issue, owner):
-    if "pull_request" in issue:
+    if "pull_request" in issue or any(l["name"] == CLAUDE for l in issue["labels"]):
         return False
     autor = issue["user"]["login"]
     if autor.lower() == owner.lower():
@@ -118,8 +118,3 @@ def etykieta(repo, nazwa, opis):
     except urllib.error.HTTPError as e:
         if e.code != 422:  # 422: etykieta już jest
             raise
-
-
-def otwarty_pr(repo):
-    rows = gh("GET", f"/repos/{repo}/pulls?state=open&head={repo.split('/')[0]}:{GALAZ}")
-    return rows[0] if rows else None

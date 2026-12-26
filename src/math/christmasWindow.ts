@@ -9,8 +9,6 @@ export interface ChristmasWindowSeries {
 
 export interface ChristmasWindowSummary {
   series: ChristmasWindowSeries[];
-  medianAll: Array<[number, number]>;
-  medianMidterm: Array<[number, number]>;
   denseMedianAll: Array<[number, number]>;
   denseMedianMidterm: Array<[number, number]>;
 }
@@ -38,7 +36,8 @@ export function computeDenseMedian(series: ChristmasWindowSeries[]): Array<[numb
     }
     if (vals.length > 0) {
       vals.sort((a, b) => a - b);
-      res.push([d, vals[Math.floor(vals.length / 2)]]);
+      const m = vals.length >> 1;
+      res.push([d, vals.length % 2 ? vals[m] : (vals[m - 1] + vals[m]) / 2]);
     }
   }
   return res;
@@ -50,7 +49,7 @@ export function isMidtermYear(y: number): boolean {
 
 export function calculateChristmasWindow(closes: Point[]): ChristmasWindowSummary {
   if (!closes.length) {
-    return { series: [], medianAll: [], medianMidterm: [], denseMedianAll: [], denseMedianMidterm: [] };
+    return { series: [], denseMedianAll: [], denseMedianMidterm: [] };
   }
   const closesMap = new Map<number, number>();
   for (const [t, p] of closes) {
@@ -84,31 +83,7 @@ export function calculateChristmasWindow(closes: Point[]): ChristmasWindowSummar
       });
     }
   }
-  const medianAll: Array<[number, number]> = [];
-  const medianMidterm: Array<[number, number]> = [];
-  const days = [-60, -30, 0, 30, 60, 90, 120, 150, 180];
-  for (const d of days) {
-    const valsAll: number[] = [];
-    const valsMidterm: number[] = [];
-    for (const s of series) {
-      const hit = s.pts.find(([day]) => day === d);
-      if (hit) {
-        valsAll.push(hit[1]);
-        if (s.isMidterm) {
-          valsMidterm.push(hit[1]);
-        }
-      }
-    }
-    if (valsAll.length > 0) {
-      valsAll.sort((a, b) => a - b);
-      medianAll.push([d, valsAll[Math.floor(valsAll.length / 2)]]);
-    }
-    if (valsMidterm.length > 0) {
-      valsMidterm.sort((a, b) => a - b);
-      medianMidterm.push([d, valsMidterm[Math.floor(valsMidterm.length / 2)]]);
-    }
-  }
   const denseMedianAll = computeDenseMedian(series);
   const denseMedianMidterm = computeDenseMedian(series.filter((s) => s.isMidterm));
-  return { series, medianAll, medianMidterm, denseMedianAll, denseMedianMidterm };
+  return { series, denseMedianAll, denseMedianMidterm };
 }

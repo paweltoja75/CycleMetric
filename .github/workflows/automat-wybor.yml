@@ -1,6 +1,6 @@
 name: Automat wybiera sugestie
 
-# Najlepsze nowe sugestie z filmów i artykułów same trafiają do wdrożenia, gdy dobrze ocenią je dwa różne darmowe modele.
+# Najlepsze nowe sugestie z filmów i artykułów same trafiają do pisania propozycji kodu, gdy dobrze ocenią je dwa różne darmowe modele.
 # Do 3 na dobę. Wyłącznik: „…” → Disable workflow. Opis: docs/automat.md
 on:
   schedule:
@@ -50,7 +50,7 @@ jobs:
     permissions:
       contents: write   # tylko gałąź automat-stan
       issues: write
-      actions: write    # od razu uruchamia wdrażanie
+      actions: write    # od razu uruchamia pisanie propozycji
     steps:
       - uses: actions/checkout@v7
         with:

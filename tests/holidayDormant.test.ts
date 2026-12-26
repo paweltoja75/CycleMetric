@@ -1,20 +1,9 @@
 import { describe, it, expect } from 'vitest';
+import { holidayFlows } from '../src/features/risk/onchainView';
 
-describe('Holiday ETF and Dormant BTC', () => {
-  it('filters holiday flows correctly', () => {
-    const pts: Array<[number, number]> = [
-      [Date.UTC(2025, 11, 25), 500],
-      [Date.UTC(2025, 5, 10), -100],
-      [Date.UTC(2026, 0, 3), 300]
-    ];
-    const holiday = pts.filter(([t]) => {
-      const d = new Date(t);
-      const m = d.getUTCMonth();
-      const day = d.getUTCDate();
-      return m === 11 || (m === 0 && day <= 10);
-    });
-    expect(holiday.length).toBe(2);
-    expect(holiday[0][1]).toBe(500);
-    expect(holiday[1][1]).toBe(300);
+describe('przepływy ETF w okresie świąt', () => {
+  it('bierze sesje od 1 grudnia do 10 stycznia', () => {
+    const d = (y: number, m: number, day: number): number => Date.UTC(y, m, day);
+    expect(holidayFlows([[d(2025, 10, 30), 1], [d(2025, 11, 1), 2], [d(2026, 0, 10), 3], [d(2026, 0, 11), 4]]).map((p) => p[1])).toEqual([2, 3]);
   });
 });

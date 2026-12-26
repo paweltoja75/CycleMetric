@@ -560,14 +560,15 @@ export const INDICATORS: IndicatorDef[] = [
   },
   {
     id: 'floor', name: 'Podłoga ceny (Floor Support)', kind: 'overlay', color: '#22c55e', params: [P('lo', 'Dół strefy (% SMA 200W lub USD)', 90, 1, 1000000, 1), P('hi', 'Góra strefy (% SMA 200W lub USD)', 105, 1, 1000000, 1)],
-    info: 'Strefa wsparcia jako % 200-tygodniowej średniej (SMA 200W) lub własne kwoty USD (gdy wartość > 1000). Działa przy każdej cenie.',
+    info: 'Strefa wsparcia jako % 200-tygodniowej średniej (SMA 200W) lub własne kwoty USD (gdy wartość > 1000). Działa przy każdej cenie. Procenty potrzebują 200 tygodni historii na wykresie, najłatwiej na interwale tygodniowym.',
     compute: (b, p, ctx) => {
       const sma200w = sma(b.map((k) => k.c), bars(1400, ctx));
       const useAbs = p.lo > 1000 || p.hi > 1000;
-      const lv = b.map((k, i) => (useAbs ? p.lo : (sma200w[i] != null ? (sma200w[i] as number) * (p.lo / 100) : k.c * (p.lo / 100))));
-      const hv = b.map((k, i) => (useAbs ? p.hi : (sma200w[i] != null ? (sma200w[i] as number) * (p.hi / 100) : k.c * (p.hi / 100))));
-      const upper = lv.map((v, i) => Math.max(v, hv[i]));
-      const lower = lv.map((v, i) => Math.min(v, hv[i]));
+      // bez pełnych 200 tygodni historii strefy nie ma: procent dzisiejszej ceny nie jest wsparciem
+      const poziom = (v: number): Vals => sma200w.map((m) => (useAbs ? v : m == null ? null : m * (v / 100)));
+      const lv = poziom(p.lo), hv = poziom(p.hi);
+      const upper = lv.map((v, i) => (v == null || hv[i] == null ? null : Math.max(v, hv[i]!)));
+      const lower = lv.map((v, i) => (v == null || hv[i] == null ? null : Math.min(v, hv[i]!)));
       return {
         lines: [
           { name: 'Podłoga: góra', color: '#22c55e', vals: upper, dash: [6, 4] },

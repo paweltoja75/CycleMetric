@@ -1,28 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { bottomWatch, isInCalendarBottomWindow } from '../src/math/compass';
 
-describe('isInCalendarBottomWindow', () => {
-  it('returns true during 21 Nov - 14 Jan window', () => {
-    expect(isInCalendarBottomWindow(Date.UTC(2022, 10, 21))).toBe(true);
-    expect(isInCalendarBottomWindow(Date.UTC(2022, 11, 25))).toBe(true);
-    expect(isInCalendarBottomWindow(Date.UTC(2023, 0, 14))).toBe(true);
+describe('okno dna 21 listopada – 14 stycznia', () => {
+  it('jest tylko w cyklu midterm, nie w każdą zimę', () => {
+    for (const t of [Date.UTC(2022, 10, 21), Date.UTC(2015, 0, 14), Date.UTC(2018, 11, 15), Date.UTC(2030, 11, 1)]) expect(isInCalendarBottomWindow(t)).toBe(true);
+    // szczyty z grudnia 2017 i zima 2024/25 to nie okno dna
+    for (const t of [Date.UTC(2017, 11, 17), Date.UTC(2024, 11, 20), Date.UTC(2025, 0, 5), Date.UTC(2022, 10, 20), Date.UTC(2023, 0, 15)]) expect(isInCalendarBottomWindow(t)).toBe(false);
   });
-
-  it('returns false outside 21 Nov - 14 Jan window', () => {
-    expect(isInCalendarBottomWindow(Date.UTC(2022, 10, 20))).toBe(false);
-    expect(isInCalendarBottomWindow(Date.UTC(2023, 0, 15))).toBe(false);
-    expect(isInCalendarBottomWindow(Date.UTC(2023, 5, 1))).toBe(false);
-  });
-
-  it('adds calendar window condition to bottomWatch', () => {
-    const resInside = bottomWatch({ now: Date.UTC(2022, 11, 1) });
-    const itemInside = resInside.items.find((x) => x.label.includes('Kalendarzowe okno dołka cyklu'));
-    expect(itemInside).toBeDefined();
-    expect(itemInside?.ok).toBe(true);
-
-    const resOutside = bottomWatch({ now: Date.UTC(2023, 5, 1) });
-    const itemOutside = resOutside.items.find((x) => x.label.includes('Kalendarzowe okno dołka cyklu'));
-    expect(itemOutside).toBeDefined();
-    expect(itemOutside?.ok).toBe(false);
+  it('na liście dna pora roku liczy się raz', () => {
+    const f = (t: number) => bottomWatch({ now: t }).items.filter((x) => /pora roku|kalendarz/i.test(x.label));
+    expect(f(Date.UTC(2022, 11, 1))).toHaveLength(1);
+    expect(f(Date.UTC(2022, 11, 1))[0]).toMatchObject({ ok: true, detail: expect.stringContaining('teraz w tym oknie') });
+    expect(f(Date.UTC(2024, 11, 1))[0].ok).toBe(false);
   });
 });

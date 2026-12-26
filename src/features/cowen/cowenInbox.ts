@@ -161,7 +161,7 @@ function automatHtml(): string {
   const s = cachedStan();
   if (!s) return '';
   const i = automatInfo(s);
-  return `<details class="card" style="padding:0 12px;margin:8px 0"><summary class="row" style="min-height:44px;cursor:pointer"><span>Automat sugestii${s.kolejka ? ` <span class="sm">w kolejce: ${s.kolejka}</span>` : ''}</span><span class="chip ${i.cls}">${i.label}</span></summary>
+  return `<details class="card" style="padding:0 12px;margin:8px 0"><summary class="row" style="min-height:44px;cursor:pointer"><span>Automat sugestii${s.kolejka ? ` <span class="sm">w kolejce: ${s.kolejka}</span>` : ''}${s.propozycje ? ` <span class="sm">do sprawdzenia: ${s.propozycje}</span>` : ''}</span><span class="chip ${i.cls}">${i.label}</span></summary>
 <p class="sm">${i.text}</p>${dostawcyText(s).map(([n, t]) => `<div class="row sm" style="min-height:28px"><span>${n}</span><b>${t}</b></div>`).join('')}<div class="cw-act"><a class="cw-b" href="${AUTOMAT_URL}" target="_blank" rel="noopener">Przebiegi na GitHubie</a></div></details>`;
 }
 

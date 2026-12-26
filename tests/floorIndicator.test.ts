@@ -20,6 +20,8 @@ describe('Floor Support Indicator', () => {
     const outPct = def!.compute(bars, { lo: 90, hi: 110 }, { barDays: 1, genesis: 0 });
     expect(outPct.lines.length).toBe(2);
     expect(outPct.bands).toBeDefined();
-    expect(outPct.lines[0].vals[1499]).not.toBeNull();
+    // średnia z ostatnich 1400 zamknięć (sprzed 1399 dni do dziś): 10000 + 10 × 799,5 = 17995
+    expect(outPct.lines[0].vals[1499]).toBeCloseTo(17995 * 1.1, 4);
+    expect(outPct.lines[1].vals[1000]).toBeNull();   // za mało historii: nie zmyślamy strefy
   });
 });
