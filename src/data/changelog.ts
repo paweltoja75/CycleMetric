@@ -20,6 +20,20 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.61.22',
+    changes: ['new', 'fix'],
+    date: '26.12.2026',
+    title: 'Dno przed Świętami, baza CME, Chiny na tle Japonii',
+    items: [
+      'Zakupy pod koniec roku midterm → Święta: ile razy dno bessy było już przed 25 grudnia i jaka część spadku była wtedy za rynkiem. To samo okno dla 10 altcoinów i „Alty razem”.',
+      'Przepływy ETF: suma netto z 30 dni, baza kontraktów CME na tle bonu 3M oraz dług Strategy do wartości jej BTC i zapas gotówki w miesiącach.',
+      'Stres finansowy: nieruchomości Chin na tle Japonii po 1991 r. i wydajność inwestycji Chin, Indii i Brazylii.',
+      'Zainteresowanie publiczne: uwaga dla AI w porównaniu z Bitcoinem. Memo dnia: stablecoiny wobec bonu 3M.',
+      'Dźwignia bierze dane z Deribit, gdy Binance nie odpowiada, a Nastrój ulicy pokazuje ostatni odczyt z datą.',
+      'Naprawa: w karcie midterm znów działają przyciski „macierz 1–4 lat” i „Święta”.',
+    ],
+  },
+  {
     version: '1.60.21',
     changes: ['new'],
     date: '25.12.2026',

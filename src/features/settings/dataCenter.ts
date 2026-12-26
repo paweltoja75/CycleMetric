@@ -16,7 +16,7 @@ export type Status = 'ok' | 'stale' | 'cache' | 'off' | 'err';
 export interface SourceRow { name: string; status: Status; detail: string; why: string }
 
 const DAY = 86_400_000;
-const LAG: Record<'D' | 'W' | 'M' | 'Q', number> = { D: 10, W: 16, M: 50, Q: 130 };
+const LAG: Record<'D' | 'W' | 'M' | 'Q' | 'A', number> = { D: 10, W: 16, M: 50, Q: 130, A: 1500 };
 const d = (t?: number) => (t ? new Date(t).toLocaleDateString('pl-PL') : '—');
 const dt = (t?: number) => (t ? new Date(t).toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' }) : '—');
 const cacheAt = (k: string): number | undefined => {

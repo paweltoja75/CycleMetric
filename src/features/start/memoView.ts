@@ -12,6 +12,7 @@ import { dcaSuggestion } from '../../math/dcaPlan';
 import { liqInput, liqMover, watchInput } from '../compass/compassView';
 import { loadCycleGauges } from '../../core/chainExtra';
 import { upcoming } from '../macro/events';
+import { cachedStableYield, loadStableYield } from '../../core/stableYield';
 import { bondSentence } from '../../math/yieldCurve';
 import { clockTrail, PHASES } from '../../math/businessCycle';
 import { esc, fx, live, navAttr, sgn } from '../ui';
@@ -89,6 +90,13 @@ export function changes(now: Day, prev: Day | null): string[] {
   return out;
 }
 
+/** Koszt alternatywny stablecoinów (sugestia #305.3): ta sama różnica co w karcie Stopy procentowe. */
+export function stableSentence(bill?: number, usdc?: number): string {
+  if (bill == null || usdc == null) return '';
+  const p = usdc - bill;
+  return ` Stablecoiny: USDC ${fx(usdc, 1)}% wobec ${fx(bill, 1)}% z bonu 3M (${p < 0 ? 'bon płaci więcej' : p < 1 ? 'mała premia za ryzyko' : 'wyraźna premia za ryzyko'}).`;
+}
+
 function memoLines(): { head: string; cls: string; rows: Array<[string, string, Record<string, unknown>]>; diff: string[]; text: string } | null {
   const D = getData();
   const cur = current();
@@ -138,7 +146,7 @@ function memoLines(): { head: string; cls: string; rows: Array<[string, string, 
       if (st.total == null) return '';
       const top = st.rows.filter((r) => r.score != null).sort((x, y) => y.score! - x.score!)[0];
       return ` Stres makro ${fx(st.total, 2)}${top ? ` (najwyżej: ${top.d.name.split(' (')[0].toLowerCase()})` : ''}.`;
-    })(), { page: 'analiza', feat: 'curve' }],
+    })() + stableSentence(D.macro?.DGS3MO?.pts.at(-1)?.[1], cachedStableYield().USDC?.at(-1)?.[1]), { page: 'analiza', feat: 'curve' }],
     ['Nastroje', `${cur.fng == null ? 'F&G —' : `Fear & Greed ${cur.fng}`}${is ? `, zainteresowanie (Wikipedia) ${is.score}/100` : ''}.`, { page: 'analiza', an: 'risk', rk: 1 }],
     ['Eksperci', consensusSentence(expertConsensus(allExperts())) + (() => { const o = expertScenarioRows().out; return o.share == null ? '' : ` Scenariusze: ${o.label.toLowerCase()} (bycze ${Math.round(o.share * 100)}%).`; })(), { page: 'raporty', feat: 'scenarios' }],
     ...((): Array<[string, string, Record<string, unknown>]> => { const l = policyLine(); return l ? [['Polityka Fed', l, { page: 'start', find: 'w:macro' }]] : []; })(),
@@ -182,5 +190,6 @@ export function mountMemo(el: HTMLElement): void {
       <p class="sm">Liczone z danych na żywo. Kontekst do decyzji, nie porada inwestycyjna.</p></div>`;
     el.querySelector<HTMLElement>('[data-memo-share]')!.onclick = () => void share(m.text);
   });
+  void loadStableYield().then((y) => y.USDC?.length && el.dispatchEvent(new Event('cm-redraw')));
   void loadCycleGauges().then((got) => got && el.dispatchEvent(new Event('cm-redraw')));
 }

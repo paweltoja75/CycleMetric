@@ -3,7 +3,7 @@ import { cachedInterest, interestScore, loadInterest } from '../../core/interest
 import { cachedStreet, CHANNELS, loadStreet, pushHistory, streetHistory, type StreetRaw } from '../../core/streetData';
 import { freshViews, percentile, recentVsBase, streetMood, titleTone, type StreetMood } from '../../math/street';
 import { MultiChart } from '../../ui/chart/multiChart';
-import { DAY, esc, fx, live, sgn, usd } from '../ui';
+import { DAY, dateUtc, esc, fx, live, sgn, usd } from '../ui';
 
 const MOOD: Record<StreetMood, [string, string, string]> = {
   apatia: ['Apatia', 'var(--ok)', 'Ulica się nie interesuje. Historycznie tak wyglądały okolice den: mało kto ogląda, mało kto szuka.'],
@@ -48,14 +48,16 @@ export function mountStreet(el: HTMLElement): void {
       : risk != null && attention != null && risk <= 0.3 && attention >= 70
         ? '<p class="sm" style="color:var(--wa)">Cena nisko w cyklu, a uwaga duża: tłum się boi albo panikuje. Tak bywało przy kapitulacji.</p>'
         : '';
+    // Źródło chwilowo milczy: pokazujemy ostatni zapis z jego datą zamiast „brak danych” (sugestia #305.2).
+    const old = (t?: number): string => (t && Date.now() - t > DAY ? ` · ostatni odczyt ${dateUtc(t)}` : '');
     const row = (a: string, b: string, sub = ''): string => `<div class="row" style="min-height:40px;border-top:1px solid var(--d)"><span>${a}${sub ? `<br><span class="sm">${sub}</span>` : ''}</span><b style="white-space:nowrap">${b}</b></div>`;
     box.innerHTML = (mood
       ? `<div class="row" style="min-height:52px"><span class="sm">Werdykt</span><b style="font-size:22px;color:${MOOD[mood][1]}">${MOOD[mood][0]}</b></div><p class="sm">${MOOD[mood][2]}</p>${gap}`
       : '<p class="sm">Pobieram dane…</p>')
       + row('Wikipedia: wyszukiwania', ws ? `${ws.score}/100` : '—', ws ? `percentyl od 2015 · ${sgn(ws.vsYear, 0, '%')} vs rok` : 'brak danych')
-      + row('YouTube: oglądalność nowych odcinków', fv ? fmtK(fv.total) : '—', fv ? (fvP != null ? `percentyl ${fvP}/100 z ${hist.length} dni` : `suma median z ${fv.channels} kanałów · porównanie po 7 dniach zapisu (${hist.length}/7)`) : 'brak danych')
-      + row('Tytuły filmów (7 dni)', tt ? (tt.fear + tt.greed ? `${tt.fear} strach · ${tt.greed} chciwość` : 'neutralne') : '—', tt ? `${tt.n} filmów` : 'brak danych')
-      + row('Prasa światowa: ton', tone ? `${sgn(tone.diff, 2)}` : '—', tone ? `7 dni ${fx(tone.recent, 2)} vs 3 mies. ${fx(tone.base, 2)} (GDELT, ujemny = negatywnie)` : 'GDELT chwilowo nie odpowiada, spróbuję później')
+      + row('YouTube: oglądalność nowych odcinków', fv ? fmtK(fv.total) : '—', fv ? (fvP != null ? `percentyl ${fvP}/100 z ${hist.length} dni${old(raw?.ytAt)}` : `suma median z ${fv.channels} kanałów · porównanie po 7 dniach zapisu (${hist.length}/7)${old(raw?.ytAt)}`) : hist.length ? `YouTube chwilowo nie odpowiada. Ostatni odczyt ${dateUtc(hist[hist.length - 1][0])}: ${fmtK(hist[hist.length - 1][1])}` : 'YouTube chwilowo nie odpowiada, spróbuję później')
+      + row('Tytuły filmów (7 dni)', tt ? (tt.fear + tt.greed ? `${tt.fear} strach · ${tt.greed} chciwość` : 'neutralne') : '—', tt ? `${tt.n} filmów${old(raw?.ytAt)}` : 'brak filmów z ostatnich 7 dni')
+      + row('Prasa światowa: ton', tone ? `${sgn(tone.diff, 2)}` : '—', tone ? `7 dni ${fx(tone.recent, 2)} vs 3 mies. ${fx(tone.base, 2)} (GDELT, ujemny = negatywnie)${old(raw?.gdeltAt)}` : 'GDELT chwilowo nie odpowiada, spróbuję później')
       + row('Prasa światowa: ilość tekstów', vol ? `${sgn((vol.recent / vol.base - 1) * 100, 0, '%')}` : '—', vol ? 'udział artykułów o Bitcoinie, 7 dni vs 3 mies.' : '');
     const top = raw ? raw.videos.filter((v) => !v.short && Date.now() - v.t <= 7 * DAY).sort((a, b) => b.views - a.views).filter((v, i, a) => a.findIndex((x) => x.ch === v.ch && x.title === v.title) === i).slice(0, 5) : [];
     el.querySelector<HTMLElement>('[data-st-top]')!.innerHTML = top.length

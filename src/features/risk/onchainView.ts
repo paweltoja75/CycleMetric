@@ -10,6 +10,9 @@ import { ensureRealized, realizedHistory } from '../../core/realized';
 import { extraSeries, loadExtra, type ExtraId } from '../../core/onchainExtra';
 import { balancedPrice, rankLast, smooth } from '../../math/signals2412';
 import { cachedGovernments, cachedTreasury, loadGovernments, loadTreasury, treasuryHistory } from '../../core/treasuryData';
+import { basisHtml, basisLines, flow30Line, strategyDebtHtml } from './etfExtra';
+import { loadBasis } from '../../core/cmeBasis';
+import { loadBalance } from '../../core/strategyBalance';
 import { cachedMetcalfe, loadMetcalfe } from '../../core/metcalfeData';
 
 const DAY = 86_400_000;
@@ -223,7 +226,7 @@ function govHtml(price: number): string {
   return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>BTC w rękach rządów<br><span class="sm">${g.list.slice(0, 3).map((x) => `${esc(x.name)} ${pln(x.btc)}`).join(' · ')}<br>W USA to głównie monety zajęte przez Departament Sprawiedliwości: sprzedaż dokłada podaży, zamrożenie ją zdejmuje.${ch ? '<br>' + ch.trim() : ''}</span></span><b style="text-align:right">${pln(g.total)} BTC${price ? `<br><span class="sm">${fx((g.total * price) / 1e9, 1)} mld USD</span>` : ''}</b></div>`;
 }
 
-type EtfMode = 'd' | 'w' | 'm' | '5' | 'holiday';
+type EtfMode = 'd' | 'w' | 'm' | '5' | '30' | 'basis' | 'holiday';
 let etfMode: EtfMode = 'd';
 
 function holidayFlows(f: Point[]): Point[] {
@@ -251,18 +254,22 @@ function monthsHtml(f: Point[]): string {
 
 export function mountEtf(el: HTMLElement): void {
   el.innerHTML = `<div data-etf-c></div><div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Przepływy ETF w czasie</h2><span class="chip">pinch-zoom</span></div>
-  <div class="pills" style="padding:0 12px">${([['d', 'Dziennie'], ['w', 'Tygodniowo'], ['m', 'Miesięcznie'], ['5', '5 sesji'], ['holiday', 'Holiday ETF Flow']] as const).map(([k, l]) => `<button data-etfw="${k}" class="${k === etfMode ? 'on' : ''}">${l}</button>`).join('')}</div>
+  <div class="pills" style="padding:0 12px">${([['d', 'Dziennie'], ['w', 'Tygodniowo'], ['m', 'Miesięcznie'], ['5', '5 sesji'], ['30', '30 dni'], ['basis', 'Baza CME'], ['holiday', 'Holiday ETF Flow']] as const).map(([k, l]) => `<button data-etfw="${k}" class="${k === etfMode ? 'on' : ''}">${l}</button>`).join('')}</div>
   <div data-etf-ch style="padding:0 4px"></div><div class="sm" data-etf-ro style="padding:4px 12px"></div></div>`;
   const c = el.querySelector<HTMLElement>('[data-etf-c]')!;
   const cum = (): Point[] => { let s = 0; return S('etf-flow-btc').map(([t, v]) => [t, (s += v)] as Point); };
   void loadTreasury().then((t) => { if (t) draw(); });
   void loadGovernments().then((g) => { if (g) draw(); });
+  void loadBalance().then((b) => { if (b && el.isConnected) draw(); });
+  void loadBasis().then((b) => { if (b && el.isConnected) { draw(); if (etfMode === 'basis') chart.setSeries(lines()); } });
   const lines = (): LineSeries[] => {
     const out: LineSeries[] = [];
+    if (etfMode === 'basis') return basisLines(S('etf-flow-btc'));
     // tygodniowe sumy (sugestie #225, #242.1): mniej szumu, widać, czy fundusze kupują czy oddają w trendzie
     if (S('etf-flow-btc').length) out.push(etfMode === 'm'
       ? { name: 'Przepływ miesięczny', color: '#38bdf8', axis: 'L', pts: monthlySums(S('etf-flow-btc')), width: 1.8, fmt: (v) => sgn(v, 0, ' BTC') }
       : etfMode === 'w' ? { name: 'Przepływ tygodniowy', color: '#38bdf8', axis: 'L', pts: weeklySums(S('etf-flow-btc')), width: 1.6, fmt: (v) => sgn(v, 0, ' BTC') }
+      : etfMode === '30' ? flow30Line(S('etf-flow-btc'))
       : etfMode === '5' ? { name: 'Net flow 5 sesji', color: '#38bdf8', axis: 'L', pts: rolling5(S('etf-flow-btc')), width: 1.6, fmt: (v) => sgn(v, 0, ' BTC') }
       : etfMode === 'holiday' ? { name: 'Holiday ETF Flow', color: '#38bdf8', axis: 'L', pts: holidayFlows(S('etf-flow-btc')), width: 1.6, fmt: (v) => sgn(v, 0, ' BTC') }
       : { name: 'Przepływ dzienny', color: '#38bdf8', axis: 'L', pts: S('etf-flow-btc'), width: 1, fmt: (v) => sgn(v, 0, ' BTC') });
@@ -294,7 +301,7 @@ export function mountEtf(el: HTMLElement): void {
     ${f.length >= 5 ? (sum(5) >= 0
       ? `<p class="sm">5 sesji ETF = <b>${fx((sum(5) / issuance5) * 100, 0)}%</b> nowej podaży z wydobycia w tym czasie (ok. 450 BTC dziennie). Powyżej 100% fundusze wchłaniają więcej, niż kopacze wydobywają.</p>`
       : `<p class="sm">5 sesji: fundusze <b>oddały na rynek ${fx(-sum(5) / issuance5, 1)}×</b> tyle BTC, ile w tym czasie wydobyto (ok. 450 BTC dziennie). Do podaży z kopalni dochodzi więc podaż z ETF.</p>`) : ''}
-    ${weeksHtml(f)}${monthsHtml(f)}${treasuryHtml(tot ? tot[1] : null, price)}${govHtml(price)}
+    ${basisHtml(f)}${weeksHtml(f)}${monthsHtml(f)}${treasuryHtml(tot ? tot[1] : null, price)}${strategyDebtHtml(cachedTreasury()?.strategy ?? 0, price)}${govHtml(price)}
     <p class="sm">Źródło: BGeometrics (bitcoin-data.com). Dane z dnia poprzedniego, sesje giełdowe USA.</p></div>`;
   }
   draw();

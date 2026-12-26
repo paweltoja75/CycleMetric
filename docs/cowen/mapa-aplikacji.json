@@ -19,7 +19,7 @@
         {
           "id": "memo",
           "nazwa": "Memo dnia",
-          "co_pokazuje": "Krótkie podsumowanie dnia: cena, łódka, przypływ (z największą zmianą w 30 dni), cykl (z najtrafniejszym spełnionym sygnałem dna/szczytu), „przypomina” (najbliższy okres z historii), obligacje (reżim krzywej, recesja NY Fed, faza zegara koniunktury), nastroje, polityka Fed (licznik jastrząb–gołąb), makro 7 dni."
+          "co_pokazuje": "Krótkie podsumowanie dnia: cena, łódka, przypływ (z największą zmianą w 30 dni), cykl (z najtrafniejszym spełnionym sygnałem dna/szczytu), „przypomina” (najbliższy okres z historii), obligacje (reżim krzywej, recesja NY Fed, faza zegara koniunktury, stablecoiny wobec bonu 3M), nastroje, polityka Fed (licznik jastrząb–gołąb), makro 7 dni."
         }
       ]
     },
@@ -148,7 +148,7 @@
         {
           "id": "interest",
           "nazwa": "Zainteresowanie publiczne",
-          "co_pokazuje": "Odsłony Wikipedii „Bitcoin” od 2015; przełącznik „Ryzyko społeczne” (0–1, apatia < 0,10) z Wikipedii i obrotu Binance; szczyt apatyczny czy mania: ryzyko społeczne w miesiącu szczytu każdego cyklu."
+          "co_pokazuje": "Odsłony Wikipedii „Bitcoin” od 2015; przełącznik „Ryzyko społeczne” (0–1, apatia < 0,10) z Wikipedii i obrotu Binance; szczyt apatyczny czy mania: ryzyko społeczne w miesiącu szczytu każdego cyklu. Uwaga: AI do Bitcoina (Wikipedia)."
         },
         {
           "id": "street",
@@ -164,7 +164,7 @@
         {
           "id": "leverage",
           "nazwa": "Dźwignia i ryzyko likwidacji",
-          "co_pokazuje": "Finansowanie, otwarte pozycje, long/short i napięcie dźwigni."
+          "co_pokazuje": "Finansowanie, otwarte pozycje, long/short i napięcie dźwigni (Binance; zapas: Deribit)."
         },
         {
           "id": "dvol",
@@ -215,7 +215,7 @@
         {
           "id": "etf",
           "nazwa": "Przepływy ETF",
-          "co_pokazuje": "Dzienne i skumulowane przepływy ETF spot BTC; przełącznik dziennie/tygodniowo, ostatnie 4 tygodnie, skarbiec Strategy i wszystkich spółek (CoinGecko) na tle ETF. Tryb miesięczny, rekordowy odpływ i napływ miesiąca w USD, nastrój ETF 14 dni. BTC w rękach rządów (CoinGecko)."
+          "co_pokazuje": "Dzienne i skumulowane przepływy ETF spot BTC; przełącznik dziennie/tygodniowo, ostatnie 4 tygodnie, skarbiec Strategy i wszystkich spółek (CoinGecko) na tle ETF. Tryb miesięczny, rekordowy odpływ i napływ miesiąca w USD, nastrój ETF 14 dni. Przepływ netto 30 dni i baza kontraktów CME (rocznie, na tle bonu 3M). Dług i akcje uprzywilejowane Strategy do wartości jej BTC, na ile miesięcy starczy gotówki. BTC w rękach rządów (CoinGecko)."
         }
       ]
     },
@@ -261,7 +261,7 @@
         {
           "id": "stress",
           "nazwa": "Stres finansowy i recesja",
-          "co_pokazuje": "Indeksy stresu, spready, Sahm, krzywa, kredyt, nastroje, odsetki od długu USA / podatki i / wydatki obronne, wzrost długu, wskaźnik Buffetta, Fed ponad neutralną, niepewność handlowa (cła); kruchość późnego cyklu (CPI, bazowa, energia, zasiłki, bezrobocie; „pułapka Fed”), zasiłki ponad dołkiem roku, inflacja energii. Mapa cieplna 12 miesięcy i lepkość rynku pieniężnego (SOFR, IORB, repo, krótki dług banków). Rezerwy banków USA do PKB (progi 10% i 8%) i presja refinansowania długu firm (dług krótkoterminowy, pokrycie odsetek, kredyty po terminie)."
+          "co_pokazuje": "Indeksy stresu, spready, Sahm, krzywa, kredyt, nastroje, odsetki od długu USA / podatki i / wydatki obronne, wzrost długu, wskaźnik Buffetta, Fed ponad neutralną, niepewność handlowa (cła); kruchość późnego cyklu (CPI, bazowa, energia, zasiłki, bezrobocie; „pułapka Fed”), zasiłki ponad dołkiem roku, inflacja energii. Mapa cieplna 12 miesięcy i lepkość rynku pieniężnego (SOFR, IORB, repo, krótki dług banków). Rezerwy banków USA do PKB (progi 10% i 8%) i presja refinansowania długu firm (dług krótkoterminowy, pokrycie odsetek, kredyty po terminie). Nieruchomości Chin na tle Japonii po 1991 r. (realne ceny, kredyt do PKB) i wydajność inwestycji Chin, Indii i Brazylii."
         }
       ]
     },
@@ -348,7 +348,7 @@
         {
           "id": "midterm",
           "nazwa": "Zakupy pod koniec roku midterm",
-          "co_pokazuje": "Wyniki zakupów w Q4 lat midterm."
+          "co_pokazuje": "Wyniki zakupów w Q4 lat midterm, macierz zwrotów 1–4 lat. Tryb „Święta”: ścieżka ceny -60/+180 dni wokół 25 grudnia dla BTC, dużych altcoinów i indeksu „Alty razem” (mediana 10 monet), oraz ile razy dno bessy było już przed 25 grudnia."
         },
         {
           "id": "midtermmonths",
@@ -489,6 +489,19 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.61.22",
+      "data": "26.12.2026",
+      "tytul": "Dno przed Świętami, baza CME, Chiny na tle Japonii",
+      "punkty": [
+        "Zakupy pod koniec roku midterm → Święta: ile razy dno bessy było już przed 25 grudnia i jaka część spadku była wtedy za rynkiem. To samo okno dla 10 altcoinów i „Alty razem”.",
+        "Przepływy ETF: suma netto z 30 dni, baza kontraktów CME na tle bonu 3M oraz dług Strategy do wartości jej BTC i zapas gotówki w miesiącach.",
+        "Stres finansowy: nieruchomości Chin na tle Japonii po 1991 r. i wydajność inwestycji Chin, Indii i Brazylii.",
+        "Zainteresowanie publiczne: uwaga dla AI w porównaniu z Bitcoinem. Memo dnia: stablecoiny wobec bonu 3M.",
+        "Dźwignia bierze dane z Deribit, gdy Binance nie odpowiada, a Nastrój ulicy pokazuje ostatni odczyt z datą.",
+        "Naprawa: w karcie midterm znów działają przyciski „macierz 1–4 lat” i „Święta”."
+      ]
+    },
+    {
       "wersja": "1.60.21",
       "data": "25.12.2026",
       "tytul": "Dodanie Holiday ETF Flow oraz Dormant BTC Movement w On-chain i ETF",
@@ -549,16 +562,6 @@
       "tytul": "Dodanie wskaźnika regime 2019 vs 2025 do analogii cykli",
       "punkty": [
         "W karcie 'Dziś przypomina…' dodano zestawienie reżimu makro (cięcia stóp Fed i kontekst dominacji BTC) dla porównywanych okresów historycznych."
-      ]
-    },
-    {
-      "wersja": "1.54.20",
-      "data": "24.12.2026",
-      "tytul": "Poprawki po automacie: płynność i rynek domów",
-      "punkty": [
-        "Płynność: wróciła nazwa „Świat (Fed+EBC+BoJ)”. Poziomy 25 i 30 bln USD zniknęły, bo dotyczyły sumy pięciu banków, a wykres liczy trzy.",
-        "Płynność: zamiast pustych danych TIC są obligacje USA, które zagraniczne banki centralne trzymają w depozycie Fed.",
-        "Zegar koniunktury: działa sprzedaż domów na wtórnym rynku. Wcześniej wiersz się nie pokazywał."
       ]
     }
   ]

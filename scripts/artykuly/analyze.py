@@ -509,6 +509,9 @@ def etf_snapshot():
     out = {"etf_przeplyw_5_sesji_btc": round(sum(v for _, v in rows[-5:])), "etf_przeplyw_20_sesji_btc": round(sum(v for _, v in rows[-20:]))}
     weeks = {}
     import datetime as _dt
+    # sugestia #288.1: suma z 30 dni kalendarzowych (Glassnode „30-day net flow”)
+    od = (_dt.date.fromisoformat(rows[-1][0][:10]) - _dt.timedelta(days=30)).isoformat()
+    out["etf_przeplyw_30_dni_btc"] = round(sum(v for d, v in rows if d[:10] > od))
     for d, v in rows[-40:]:
         dt = _dt.date.fromisoformat(d[:10])
         wk = (dt - _dt.timedelta(days=dt.weekday())).isoformat()
@@ -566,6 +569,7 @@ def market_text(snap):
              "eth_usd": "ETH (USD)", "eth_zmiennosc_30d_proc": "zmienność ETH 30 dni (%, rocznie)", "btc_zmiennosc_30d_proc": "zmienność BTC 30 dni (%, rocznie)",
              "eth_od_szczytu_proc": "ETH od szczytu (%)", "eth_btc": "ETH/BTC", "eth_btc_zmiana_90d_proc": "ETH/BTC zmiana 90 dni (%)",
              "etf_przeplyw_5_sesji_btc": "ETF BTC: przepływ 5 sesji (BTC)", "etf_przeplyw_20_sesji_btc": "ETF BTC: przepływ 20 sesji (BTC)",
+             "etf_przeplyw_30_dni_btc": "ETF BTC: przepływ netto 30 dni kalendarzowych (BTC)",
              "etf_tygodnie_btc": "ETF BTC: ostatnie tygodnie (BTC)", "ryzyko_plynnosci_0_1": "ryzyko płynności 0–1 (Liquidity Risk Score, Kompas)",
              "strategy_btc": "BTC w skarbcu Strategy", "zainteresowanie_percentyl_3_lata": "zainteresowanie BTC (Wikipedia), percentyl z 3 lat",
              "zainteresowanie_do_sredniej_roku": "zainteresowanie BTC do średniej z roku (×)", "spolki_btc_razem": "BTC wszystkich spółek giełdowych"}
