@@ -1,6 +1,155 @@
 {
  "badania": [
   {
+   "id": "b-84b4b4c4fdfd",
+   "date": "2026-12-26",
+   "pub": "2026-12-26T21:42:54Z",
+   "ch": "Badania",
+   "url": "https://www.youtube.com/watch?v=M8SuPxnk5Cw",
+   "rodzaj": "zal",
+   "title": "Rok przedwyborczy a indeks dolara i BTC",
+   "teza": "W roku przedwyborczym w USA indeks dolara tendencyjnie konsoliduje się przy oporze, co zmienia płynność globalną i presję na cenę Bitcoina.",
+   "zrodlo": {
+    "t": "DXY Faces Resistance",
+    "ch": "Benjamin Cowen",
+    "url": "https://www.youtube.com/watch?v=M8SuPxnk5Cw",
+    "teza": "Indeks dolara (DXY) osiągnął docelowy opór na poziomie 106–107, skąd najbardziej prawdopodobne jest krótkoterminowe lokalne odrzucenie i konsolidacja, zanim spróbuje wybić tę barierę w roku przedwyborczym."
+   },
+   "przyczyny": [
+    {
+     "n": "Niepewność wyborcza a unikanie ryzyka",
+     "m": "Przed wyborami rośnie niepewność co do wyniku i przyszłej polityki gospodarczej. Inwestorzy przeliczają środki z ryzykownych aktywów na dolara i gotówkę, co obniża popyt na Bitcoina i sprzyja konsolidacji ceny.",
+     "stan": "spor",
+     "prace": [
+      {
+       "t": "The impact of us elections on the dollar’s exchange rate",
+       "rok": 2023,
+       "cyt": 1,
+       "url": "https://doi.org/10.2298/eka2338007a",
+       "gdzie": "Economic Annals",
+       "preprint": false,
+       "dotyczy": "inne",
+       "wynik": "Zmienność kursów walut rośnie miesiąc przed wyborami w USA.",
+       "cytat": "exchange rate volatility seems to increase one month before an election",
+       "strona": "za"
+      },
+      {
+       "t": "Safe havens in the face of Presidential election uncertainty: A comparison between Bitcoin, oil and precious metals",
+       "rok": 2019,
+       "cyt": 70,
+       "url": "https://doi.org/10.1080/00036846.2019.1645289",
+       "gdzie": "Applied Economics",
+       "preprint": false,
+       "dotyczy": "bitcoin",
+       "wynik": "Bitcoin w krótkim okresie działa jako bezpieczna przystań przed stratami na akcjach w czasie niepewności wyborczej.",
+       "cytat": "Bitcoin also serves as a safe haven against U.S. stock losses but in the short-term.",
+       "strona": "przeciw"
+      },
+      {
+       "t": "Economic policy uncertainty and Bitcoin. Is Bitcoin a safe-haven asset?",
+       "rok": 2020,
+       "cyt": 108,
+       "url": "https://doi.org/10.1108/ejmbe-07-2019-0116",
+       "gdzie": "European Journal of Management and Business Economics",
+       "preprint": false,
+       "dotyczy": "bitcoin",
+       "wynik": "Zwroty i zmienność Bitcoina rosną w czasie większej niepewności, podobnie jak złoto.",
+       "cytat": "Bitcoin's returns and volatility increase during more uncertain times, just like gold",
+       "strona": "przeciw"
+      }
+     ]
+    },
+    {
+     "n": "Stymulacja przedwyborcza a konsumpcja domowa",
+     "m": "Rząd przed wyborami zwiększa transfery i wydatki, by poprawić nastrój wyborców. Gospodarstwa domowe wydają więcej na towary importowane, zwiększając popyt na dolara, co wzmacnia DXY i odpływa kapitał z Bitcoina.",
+     "stan": "spor",
+     "prace": [
+      {
+       "t": "Fixing Market Failures or Fixing Elections? Agricultural Credit in India",
+       "rok": 2009,
+       "cyt": 559,
+       "url": "https://doi.org/10.1257/app.1.1.219",
+       "gdzie": "American Economic Journal: Applied Economics",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Kredyty rolnicze od banków państwowych rosną w roku wyborczym, szczególnie w okręgach z wyrównaną walką.",
+       "cytat": "agricultural credit increasing by 5–10 percentage points in an election year.",
+       "strona": "za"
+      },
+      {
+       "t": "Partisan Bias, Economic Expectations, and Household Spending",
+       "rok": 2023,
+       "cyt": 199,
+       "url": "https://doi.org/10.1162/rest_a_01056",
+       "gdzie": "The Review of Economics and Statistics",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Zmiana nastrojów partyjnych nie przekłada się na rzeczywiste wydatki gospodarstw domowych.",
+       "cytat": "administrative data on spending shows no effect of these shifts on actual household spending.",
+       "strona": "przeciw"
+      }
+     ]
+    },
+    {
+     "n": "Płynność systemowa w cyklu prewyborczym",
+     "m": "Bank centralny i skarb państwa starają się utrzymać stabilną płynność przed wyborami, aby uniknąć kryzysu zaufania. Instytucje finansowe trzymają więcej rezerw w dolarach i ograniczają ekspozycję na kryptowaluty, co ucisza dynamikę ceny BTC.",
+     "stan": "brak",
+     "prace": []
+    },
+    {
+     "n": "Niepewność regulacyjna przed wyborami",
+     "m": "Kandydaci przed wyborami sygnalizują różne podejścia do regulacji kryptowalut, co zawiesza decyzje inwestycyjne. Fundusze instytucjonalne wstrzymują napływy do ETF-ów na Bitcoina i wzmacniają pozycje w dolara, co obniża cenę BTC.",
+     "stan": "brak",
+     "prace": []
+    }
+   ],
+   "kontrteza": {
+    "n": "Wspólna przyczyna: stopy procentowe i dolar",
+    "m": "Korelacja między rokiem przedwyborczym a DXY może być przypadkowa, bo w tych samych okresach występuje zażywanie lub zacieśnianie polityki pieniężnej. To stopy procentowe i inflacja jednocześnie wzmacniają dolara i obniżają apetyt na Bitcoina, a wybory tylko nakładają się na ten trend.",
+    "stan": "za",
+    "prace": [
+     {
+      "t": "The Crypto Cycle and US Monetary Policy",
+      "rok": 2023,
+      "cyt": 38,
+      "url": "https://doi.org/10.5089/9798400245411.001",
+      "gdzie": "IMF Working Paper",
+      "preprint": false,
+      "dotyczy": "bitcoin",
+      "wynik": "Zaostrzenie polityki pieniężnej Fed obniża faktor cen kryptowalut przez kanał ryzyka.",
+      "cytat": "US Fed tightening reduces the crypto factor through the risk-taking channel",
+      "strona": "za"
+     }
+    ]
+   },
+   "wniosek": "Analizowane prace potwierdzają wpływ polityki monetarnej Fed na kryptowaluty oraz wzrost zmienności walutowej przed wyborami, ale nie dowodzą bezpośredniego mechanizmu łączącego te czynniki z indeksem dolara i płynnością w cyklu czteroletnim. Pozostałe pozycje opisują korelacje oderwane od kontekstu prezydenckiego lub dotyczą innych rynków, co uzasadnia wniosek o braku solidnego oparcia dla postawionej tezy.",
+   "ukryte": "Ukryta zależność to nakładanie się zaostrzania polityki pieniężnej na przedwyborcze wydatki budżetowe: dolar może się wzmocnić przez stopy, a nie przez niepewność wyborczą, a Bitcoin tracić przez obie siły naraz. Odróżni to od przypadku to, czy DXY rośnie wraz z realnymi rentownościami i odpływem z ETF-ów niezależnie od sondaży przed wyborami.",
+   "sekcje": [
+    {
+     "sekcja": "Analiza → Makro → Stres finansowy i recesja",
+     "sugestia": "Dodaj serię Indeksu Niepewności Politycznej (EPU) dla USA, by sprawdzić czy niepewność rośnie przed wyborami i czy idzie w parze ze słabszym popytem na Bitcoina. · źródło: Indeks EPU (Baker, Bloom, Davis), darmowe dane",
+     "gdzie": "Analiza → Makro → Stres finansowy i recesja",
+     "laczy_z": "Stres finansowy i recesja",
+     "forma": "nowa seria na istniejącym wykresie",
+     "status": "nowe",
+     "istnieje": "Stres finansowy i recesja"
+    },
+    {
+     "sekcja": "Analiza → Makro → Kalendarz i koniunktury",
+     "sugestia": "Dodaj roczną zmianę wydatków konsumpcyjnych gospodarstw domowych (PCE) tylko w latach przedwyborczych, by sprawdzić czy konsumpcja realmente rośnie przed wyborami. · źródło: FRED (darmowe dane Fed)",
+     "gdzie": "Analiza → Makro → Kalendarz i koniunktury → Zegar koniunktury USA",
+     "laczy_z": "Zegar koniunktury USA",
+     "forma": "nowa seria na istniejącym wykresie",
+     "status": "nowe",
+     "istnieje": "Zegar koniunktury USA"
+    }
+   ],
+   "modele": [
+    "nvidia/nemotron-3.5-super-vl:free",
+    "qwen/qwen3.8-27b"
+   ]
+  },
+  {
    "id": "b-db62470771da",
    "date": "2026-12-26",
    "pub": "2026-12-26T13:14:56Z",
@@ -414,5 +563,5 @@
    ]
   }
  ],
- "updated": "2026-12-26T13:14:56Z"
+ "updated": "2026-12-26T21:42:54Z"
 }
