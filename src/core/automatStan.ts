@@ -1,5 +1,5 @@
 /**
- * Stan automatu wdrażającego sugestie (GitHub Actions + darmowe modele AI): czy ma darmowy limit, ile sugestii czeka
+ * Stan automatu, który pisze propozycje kodu do sugestii (GitHub Actions + darmowe modele AI, bez prawa do wydawania wersji): czy ma darmowy limit, ile sugestii czeka
  * i czy darmowy dostęp nie zniknął. Plik zapisuje scripts/automat/stan_ai.py na gałęzi automat-stan. Opis: docs/automat.md.
  */
 import { fetchWithTimeout } from './dataClient';
@@ -12,7 +12,7 @@ const DAY = 86_400_000;
 
 export type Petla = 'dziala' | 'czeka' | 'platne' | 'klucz';
 export interface Dostawca { stan: string; od?: string; zmniejszono?: { model: string; z: number; na: number; kiedy: string } }
-export interface AutomatStan { at: string; petla: Petla; od: string; kolejka: number; dostawcy: Record<string, Dostawca>; proby?: boolean[] }
+export interface AutomatStan { at: string; petla: Petla; od: string; kolejka: number; propozycje?: number; dostawcy: Record<string, Dostawca>; proby?: boolean[] }
 export interface AutomatInfo { cls: 'ok' | 'wa' | 'er'; label: string; text: string; alert: string | null }
 
 const NAZWY: Record<string, string> = { gemini: 'Gemini', openrouter: 'OpenRouter', nvidia: 'NVIDIA', groq: 'Groq' };
@@ -21,7 +21,7 @@ const STANY: Record<string, string> = { ok: 'działa', limit: 'limit na dziś zu
 export function parseStan(j: unknown): AutomatStan | null {
   const s = j as AutomatStan | null;
   if (!s || !['dziala', 'czeka', 'platne', 'klucz'].includes(s.petla) || !Number.isFinite(Date.parse(s.at)) || !Number.isFinite(Date.parse(s.od))) return null;
-  return { at: s.at, petla: s.petla, od: s.od, kolejka: Number(s.kolejka) || 0, dostawcy: s.dostawcy && typeof s.dostawcy === 'object' ? s.dostawcy : {}, proby: Array.isArray(s.proby) ? s.proby : [] };
+  return { at: s.at, petla: s.petla, od: s.od, kolejka: Number(s.kolejka) || 0, propozycje: Number(s.propozycje) || 0, dostawcy: s.dostawcy && typeof s.dostawcy === 'object' ? s.dostawcy : {}, proby: Array.isArray(s.proby) ? s.proby : [] };
 }
 
 /** Co powiedzieć o automacie. `alert` trafia na Start: dopiero po dobie, bo pojedyncza odmowa bywa pomyłką dostawcy. */
@@ -31,7 +31,7 @@ export function automatInfo(s: AutomatStan, now = Date.now()): AutomatInfo {
   if (s.petla === 'platne') return { cls: 'er', label: 'tylko płatne', text: 'Darmowy dostęp do AI został wyłączony. Żeby pętla dalej działała, potrzebna jest płatna wersja albo klucz do innego darmowego modelu. Automat sam nic nie kupi: decyzja należy do Ciebie. Co godzinę sprawdza, czy darmowy limit wrócił, i wtedy rusza.', alert: days >= 1 ? 'Automat sugestii stoi: darmowe AI wyłączone, potrzebna płatna wersja' : null };
   if (s.petla === 'klucz') return { cls: 'er', label: 'zły klucz', text: 'Klucz do AI przestał działać. Załóż nowy i podmień go w sekretach repozytorium.', alert: days >= 1 ? 'Automat sugestii stoi: klucz do AI nie działa' : null };
   if (s.petla === 'czeka') return { cls: 'wa', label: 'czeka na limit', text: 'Darmowy limit jest zużyty albo modele są przeciążone. Automat sam ruszy, gdy limit się odnowi.', alert: days >= 3 ? 'Automat sugestii od 3 dni czeka na darmowy limit AI' : null };
-  return { cls: 'ok', label: 'działa', text: s.kolejka ? 'Automat wdraża zaakceptowane sugestie. Każda paczka to nowa wersja aplikacji.' : 'Wszystko wdrożone. Automat ruszy, gdy zaakceptujesz następną sugestię.', alert: null };
+  return { cls: 'ok', label: 'działa', text: 'Darmowe AI piszą kod do zaakceptowanych sugestii jako propozycje. Same niczego nie zmieniają w aplikacji: każdą propozycję najpierw sprawdza Claude.', alert: null };
 }
 
 /** Problemy darmowych AI, po jednym zdaniu. Pusta lista = wszystko w porządku i notki w Pomocy nie ma. */

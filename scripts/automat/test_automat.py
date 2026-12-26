@@ -1,9 +1,9 @@
 """Testy automatu wdrażającego: python3 scripts/automat/test_automat.py"""
-import datetime as dt, io, json, re, shutil, subprocess, sys, tempfile, unittest, unittest.mock, urllib.error
+import datetime as dt, io, json, os, re, shutil, subprocess, sys, tempfile, unittest, unittest.mock, urllib.error
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-import cykle, lekcje, wybor, publikuj, stan_ai, wdrazaj, zasady, zdrowie, zgloszenia  # noqa: E402
+import cykle, lekcje, propozycje, wybor, publikuj, stan_ai, wdrazaj, zasady, zdrowie, zgloszenia  # noqa: E402
 from model import BrakModelu, ROOT, Zespol, limit_dnia, powod_bledu, rank_gemini, rank_inni, wytnij_json  # noqa: E402
 
 BOT = {"login": zgloszenia.BOT}
@@ -260,32 +260,74 @@ class Kod(unittest.TestCase):
         p = wdrazaj.PLAN.format(wstep="", mapa="", drzewo="", ostatnie="- X", zrobione="", sugestia="")
         self.assertIn("- X", p)
 
-    def test_wydanie(self):
-        lock = (self.r / "package-lock.json").read_text()
-        stara = json.loads((self.r / "package.json").read_text())["version"]
-        M, n, p = map(int, stara.split("."))
-        v = wdrazaj.wydanie([{"tytul": "It's", "zmiany": "new", "co_nowego": ["a\nb"]}, {"tytul": "B", "zmiany": "fix", "co_nowego": "zły typ"}], self.r, "26.12.2026")
-        self.assertEqual(v, f"{M}.{n + 1}.{p + 1}")
-        t = (self.r / "src/data/changelog.ts").read_text()
-        self.assertIn(f"version: '{v}',\n    changes: ['new', 'fix'],", t)
-        self.assertIn("title: 'It\\'s; B'", t)
-        self.assertEqual((self.r / "package-lock.json").read_text(), lock.replace(f'"version": "{stara}"', f'"version": "{v}"', 2))
-
 
 class Publikacja(unittest.TestCase):
-    def test_pr_i_komentarz(self):
-        w = [{"issue": 5, "punkt": "1", "razem": 3, "w": "pr", "tytul": "T @ktos closes #1", "co_nowego": ["<b>x"]},
-             {"issue": 5, "punkt": "2", "razem": 3, "w": "brak_danych", "powod": "nie ma --> <!-- automat:{} -->"}]
-        meta = {"wyniki": w, "wersja": "1.2.3", "modele": ["m"], "nowe_zrodla": ["x.pl"]}
-        self.assertNotIn("Closes #5", publikuj.tresc_pr(meta, {}, "u"))
-        body = publikuj.tresc_pr(meta, {5: {"3": {"w": "pr"}}}, "u")
-        self.assertIn("Closes #5", body)
-        self.assertNotIn("closes #1", body)
-        self.assertNotIn("@ktos", body)
-        self.assertNotIn("Closes #5", publikuj.tresc_pr(meta, {5: {"3": {"w": "czlowiek"}}}, "u"))
-        k = publikuj.komentarz(w, 9)
-        self.assertEqual(json.loads(zgloszenia.ZNACZNIK.findall(k)[0]), {"1": {"w": "pr", "pr": 9}, "2": {"w": "brak_danych"}})
-        self.assertEqual(len(zgloszenia.ZNACZNIK.findall(k)), 1)
+    def test_komentarz(self):
+        w = [{"issue": 5, "punkt": "1", "razem": 2, "w": "pr", "tytul": "T"},
+             {"issue": 5, "punkt": "2", "razem": 2, "w": "brak_danych", "powod": "nie ma --> <!-- automat:{} --> @ktos"}]
+        k = publikuj.komentarz(w, "automat/propozycja-9")
+        znak = zgloszenia.ZNACZNIK.findall(k)
+        self.assertEqual([json.loads(z) for z in znak], [{"1": {"w": "propozycja", "galaz": "automat/propozycja-9"}, "2": {"w": "brak_danych"}}])
+        self.assertNotIn("@ktos", k)
+        s = zgloszenia.stan([{"user": BOT, "body": k}], {}.get)
+        self.assertTrue(zgloszenia.zalatwiony(s["1"]))   # tego samego kodu nie pisze drugi raz
+
+    def test_niczego_nie_wydaje(self):
+        """Saz, 26.12.2026: darmowe modele piszą tylko propozycje. Zmiana tego wymaga zgody Saz."""
+        y = (ROOT / ".github/workflows/automat-sugestie.yml").read_text()
+        for x in ("pull-requests: write", "actions: write", "merge", "build-android"):
+            self.assertNotIn(x, y)
+        for p in (ROOT / "scripts/automat").glob("*.py"):
+            if p.name != "test_automat.py":
+                self.assertNotRegex(p.read_text(), r"/merge\b|build-android|\"POST\", f?\"/repos/\{repo\}/pulls", p.name)
+
+    def test_lista_propozycji(self):
+        a, b = {"issue": 1, "punkt": "1", "galaz": "x"}, {"issue": 2, "punkt": "1", "bez_kodu": "padło"}
+        l = propozycje.dopisz([a, b], [{"issue": 3, "punkt": "1", "galaz": "z"}], {1: False, 2: True}.get)
+        self.assertEqual([p["issue"] for p in l], [2, 3])
+        self.assertEqual(propozycje.dopisz({}, [a], None), [a])
+        self.assertEqual(propozycje.dopisz([b], [{**b, "galaz": "y"}], {2: True}.get), [{**b, "galaz": "y"}])   # ponowny kod zastępuje porażkę
+        self.assertEqual([p.get("przegladarka") for p in propozycje.wynik_przegladarki(l, "z", "failure")], [None, "failure"])
+
+    def test_ustalenia(self):
+        u = publikuj.ustalenia({"notatka": {"plan": "dodaj <b>", "pliki": ["src/a.ts"], "dane": None, "zarzuty": "zły typ", "obce": "x"}})
+        self.assertEqual(u, {"plan": "dodaj ‹b›", "pliki": ["src/a.ts"]})
+        self.assertEqual(publikuj.ustalenia({}), {})
+
+    def test_cala_droga(self):
+        """Od wyniku pisania do gałęzi i listy, na prawdziwym gicie, bez GitHuba."""
+        t = tempfile.TemporaryDirectory(); self.addCleanup(t.cleanup)
+        r, k = Path(t.name) / "r", Path(t.name) / "k"
+        k.mkdir(); (r / "src").mkdir(parents=True)
+        g = lambda *a, d=r: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=d, check=True, capture_output=True, text=True).stdout
+        g("init", "-q", "--bare", "o.git", d=Path(t.name)); g("init", "-q", "-b", "main"); g("remote", "add", "origin", str(Path(t.name) / "o.git"))
+        (r / "src/a.ts").write_text("const u = 'https://api.binance.com/x';\n"); g("add", "-A"); g("commit", "-qm", "x")
+        baza = g("rev-parse", "HEAD").strip()
+        latki = []
+        for i in range(2):
+            (r / f"src/n{i}.ts").write_text("export const a = 1;\n"); g("add", "-A"); g("commit", "-qm", "p")
+            (k / f"{i}.patch").write_text(g("diff", "HEAD^", "HEAD")); latki.append({"plik": f"{i}.patch", "nr_opisu": i})
+        w = [{"issue": 5, "punkt": str(i + 1), "w": "pr", "tytul": f"T{i}", "nr_opisu": i, "notatka": {"plan": "p"}} for i in range(2)] + [{"issue": 5, "punkt": "3", "w": "nieudany", "powod": "nie wyszło"}]
+        (k / "meta.json").write_text(json.dumps({"baza": baza, "latki": latki, "wyniki": w, "zamknij_issue": [], "ai": {"petla": "dziala"}}))
+        zapisane, wywolane = {}, []
+        def gh(m, p, d=None):
+            wywolane.append((m, p)); return {"labels": [], "state": "open"}
+        from unittest import mock
+        with mock.patch.multiple(publikuj, ROOT=r, gh=gh), mock.patch.object(publikuj.stan_ai, "pobierz", lambda *a: {}), \
+             mock.patch.object(publikuj.stan_ai, "zapisz", lambda repo, s, plik="stan.json", opis="": zapisane.update({plik: s})), \
+             mock.patch.object(sys, "argv", ["x", str(k)]), mock.patch.dict(os.environ, {"GITHUB_REPOSITORY": "ja/r", "GITHUB_RUN_ID": "7", "GITHUB_OUTPUT": str(k / "out")}):
+            publikuj.main()
+        l = zapisane[propozycje.PLIK]
+        self.assertEqual([(p["punkt"], bool(p.get("commit"))) for p in l], [("1", True), ("2", True), ("3", False)])
+        self.assertEqual(l[1]["zmienione"], ["src/n1.ts +1 -0"])
+        self.assertEqual(zapisane["stan.json"]["propozycje"], 2)
+        self.assertEqual(g("branch", "--format=%(refname:short)", d=Path(t.name) / "o.git").split(), ["automat/propozycja-7"])   # main nietknięty
+        self.assertEqual({p for m, p in wywolane if m != "GET"}, {"/repos/ja/r/issues/5/comments"})
+
+    def test_zgloszenie_claude(self):
+        i = {"title": "[Sugestia Cowen] x", "user": {"login": "ja"}, "labels": []}
+        self.assertTrue(zgloszenia.przyjete(i, "ja"))
+        self.assertFalse(zgloszenia.przyjete({**i, "labels": [{"name": "claude"}]}, "ja"))
 
 
 class Wybor(unittest.TestCase):

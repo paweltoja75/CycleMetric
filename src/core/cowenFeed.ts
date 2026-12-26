@@ -52,7 +52,7 @@ export interface Episode {
   /** dokładny czas publikacji (ISO z YouTube), do sortowania od najnowszych */
   pub?: string;
   /** wpis z automatu artykułów (docs/artykuly): artykuł analityka albo dzienny przegląd newsów */
-  kind?: 'art' | 'digest';
+  kind?: 'art' | 'digest' | 'bad';
   /** liczby wyjęte z artykułu („co: wartość”) */
   liczby?: string[];
   /** przegląd newsów: najważniejsze wiadomości doby */
@@ -296,7 +296,7 @@ export function issueUrl(section: string, text: string, ep: Episode, place?: Pla
     ? ['', place.gdzie ? `**Gdzie w aplikacji:** ${place.gdzie}` : '', place.laczy_z ? `**Łączy się z:** ${place.laczy_z}` : '', place.forma ? `**Forma:** ${place.forma}` : '', place.istnieje ? `**Rozszerza istniejące:** ${place.istnieje}` : '',
       '_Przy wdrożeniu sprawdź, czy to miejsce jest trafne. Jeśli lepiej pasuje gdzie indziej (obok podobnych danych), przenieś i scal._'].filter(Boolean)
     : [];
-  const from = ep.kind ? `**Z artykułu (${ep.ch ?? ''}):**` : '**Z odcinka:**';
+  const from = ep.kind === 'bad' ? '**Z badania zależności:**' : ep.kind ? `**Z artykułu (${ep.ch ?? ''}):**` : '**Z odcinka:**';
   const body = [`**Sekcja:** ${section}`, `**Sugestia:** ${text}`, ...where, '', `${from} [${ep.title}](${ep.url}) (${ep.date})`,
     ep.note ? `**${ep.kind ? 'Notatka' : 'Notatka i transkrypcja'}:** ${ep.note}` : '', ep.teza ? `**Teza${ep.kind ? '' : ' odcinka'}:** ${ep.teza}` : '', '',
     '_Zaakceptowane w aplikacji CycleMetric (Wiadomości → Sugestie)._'].filter((x) => x !== null).join('\n');
@@ -318,7 +318,7 @@ function bulkUrl(items: BulkItem[], noteMax: number): string {
   const one = (it: BulkItem, i: number) => [`### ${i + 1}. ${it.section}`, `**Sugestia:** ${it.text}`,
     it.place?.gdzie ? `**Gdzie w aplikacji:** ${it.place.gdzie}` : '', it.place?.laczy_z ? `**Łączy się z:** ${it.place.laczy_z}` : '', it.place?.forma ? `**Forma:** ${it.place.forma}` : '', it.place?.istnieje ? `**Rozszerza istniejące:** ${it.place.istnieje}` : '',
     `**Źródło:** [${srcs.indexOf(it.ep) + 1}] ${it.ep.title} (${it.ep.date})`].filter(Boolean).join('\n');
-  const src = (e: Episode, i: number) => [`**[${i + 1}] ${e.kind ? `Artykuł (${e.ch ?? ''})` : 'Odcinek'}:** [${e.title}](${e.url}) (${e.date})`,
+  const src = (e: Episode, i: number) => [`**[${i + 1}] ${e.kind === 'bad' ? 'Badanie zależności' : e.kind ? `Artykuł (${e.ch ?? ''})` : 'Odcinek'}:** [${e.title}](${e.url}) (${e.date})`,
     e.note && noteMax ? `${e.kind ? 'Notatka' : 'Notatka i transkrypcja'}: ${e.note}` : '', e.teza && noteMax ? `Teza: ${cut(e.teza, noteMax)}` : ''].filter(Boolean).join('\n');
   const body = [`Zgłoszenie zbiorcze: ${items.length} sugestii zaakceptowanych naraz. Każdą wdrażaj osobno, jak pojedyncze zgłoszenie.`,
     '_Przy wdrożeniu sprawdź, czy wskazane miejsca są trafne. Jeśli coś lepiej pasuje gdzie indziej (obok podobnych danych), przenieś i scal._', '',

@@ -489,7 +489,7 @@
   ],
   "ostatnio_dodane": [
     {
-      "wersja": "1.61.22",
+      "wersja": "1.62.23",
       "data": "26.12.2026",
       "tytul": "Dno przed Świętami, baza CME, Chiny na tle Japonii",
       "punkty": [
@@ -497,8 +497,32 @@
         "Przepływy ETF: suma netto z 30 dni, baza kontraktów CME na tle bonu 3M oraz dług Strategy do wartości jej BTC i zapas gotówki w miesiącach.",
         "Stres finansowy: nieruchomości Chin na tle Japonii po 1991 r. i wydajność inwestycji Chin, Indii i Brazylii.",
         "Zainteresowanie publiczne: uwaga dla AI w porównaniu z Bitcoinem. Memo dnia: stablecoiny wobec bonu 3M.",
-        "Dźwignia bierze dane z Deribit, gdy Binance nie odpowiada, a Nastrój ulicy pokazuje ostatni odczyt z datą.",
-        "Naprawa: w karcie midterm znów działają przyciski „macierz 1–4 lat” i „Święta”."
+        "Dźwignia bierze dane z Deribit, gdy Binance nie odpowiada, a Nastrój ulicy pokazuje ostatni odczyt z datą."
+      ]
+    },
+    {
+      "wersja": "1.61.22",
+      "data": "26.12.2026",
+      "tytul": "Badania: skąd biorą się zależności",
+      "punkty": [
+        "Wiadomości mają zakładkę „Badania”. Gdy ktoś w filmie albo artykule zauważy zależność, automat szuka jej przyczyn, kontrtezy i prac naukowych.",
+        "Przy każdej przyczynie widać, czy badania ją wspierają, podważają, czy to na razie przypuszczenie. Jest też napisane, czy badanie dotyczyło Bitcoina, akcji czy zachowania ludzi.",
+        "Na początek: dlaczego dno w roku midterm wypada koło Świąt.",
+        "Raz w tygodniu dochodzą nowe badania o Bitcoinie, powiązane z ostatnimi filmami i artykułami.",
+        "Automat nie wybiera już sugestii, które tylko zapisują czyjąś tezę bez danych o jej przyczynie."
+      ]
+    },
+    {
+      "wersja": "1.60.22",
+      "data": "26.12.2026",
+      "tytul": "Poprawki po automacie: przyciski midterm, lista dna, podłoga ceny",
+      "punkty": [
+        "Zakupy pod koniec roku midterm: przyciski „tylko grudzień”, „macierz 1–4 lat” i „Święta” znowu działają. Mediana liczy się poprawnie także przy parzystej liczbie lat.",
+        "Obserwacja dna: okno 21 listopada – 14 stycznia dotyczy tylko cyklu midterm i jest częścią „Pory roku”. Wcześniej zapalało się każdej zimy i liczyło się podwójnie.",
+        "Podłoga ceny w Chart Lab nie rysuje już zmyślonej strefy, gdy na wykresie brakuje 200 tygodni historii.",
+        "On-chain: powtórzony tryb o uśpionych monetach połączony ze „Stare monety i straty”. Przepływy ETF w święta to teraz kropki, bez linii między zimami.",
+        "Decyzja w ciemno: komentarze trenera bez napisu „AI”, bo to stałe wskazówki. „Trudna bessa” to teraz co najmniej 50% od szczytu.",
+        "Darmowe AI nie wydają już same wersji. Piszą propozycje, które najpierw sprawdza Claude."
       ]
     },
     {
@@ -546,22 +570,6 @@
         "Karta „Poziomy do obserwacji” wylicza teraz wartości na żywo z danych on-chain (cena realizowana), modelu kwantylowego (Q1 i Q50) oraz geometrii cyklu (Złoty kieszonek 61,8–65%), wyliczając dystans ceny w % i pomijając brakujące dane.",
         "Wskaźnik Floor Support w Chart Lab automatycznie dopasowuje strefę jako % średniej 200W, zachowując pełną kompatybilność z własnymi kwotami USD.",
         "Wiersze „Halving BTC” i „Zegar BTC od szczytu” w Analiza → Cykle → Mapa cykli pobierają teraz wartości dynamicznie z HALVINGS i detectCycles."
-      ]
-    },
-    {
-      "wersja": "1.55.21",
-      "data": "25.12.2026",
-      "tytul": "„Dziś przypomina”: poprawne tło makro",
-      "punkty": [
-        "Tabela porównuje teraz i wtedy: obniżki i podwyżki stóp Fed w rok, zmianę bilansu Fed i dominację BTC. Wcześniejsza linijka „2019 vs 2025” źle liczyła obniżki."
-      ]
-    },
-    {
-      "wersja": "1.55.20",
-      "data": "25.12.2026",
-      "tytul": "Dodanie wskaźnika regime 2019 vs 2025 do analogii cykli",
-      "punkty": [
-        "W karcie 'Dziś przypomina…' dodano zestawienie reżimu makro (cięcia stóp Fed i kontekst dominacji BTC) dla porównywanych okresów historycznych."
       ]
     }
   ]

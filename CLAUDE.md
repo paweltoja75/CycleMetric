@@ -56,7 +56,21 @@ Nic nie może działać tylko przy dzisiejszej cenie BTC: zamiast stałych kwot 
 po 8 latach i za zgodą Saz. Wskaźniki i dane zostają. Zasady: `docs/przeglad-cykli.md`.
 Przestarzałe dane (martwe źródło): szukaj nowego darmowego źródła, ale niczego nie usuwaj. Co nie przydaje się dziś, może się przydać w następnym cyklu.
 
-## Automat sugestii (Saz, 24.12.2026)
+## Automat sugestii (Saz, 26.12.2026)
 
-Zaakceptowane sugestie wdraża sam GitHub Actions z darmowym Gemini, razem ze scaleniem i nową wersją: `docs/automat.md`.
-Zanim zaczniesz wdrażać issue, sprawdź w jego komentarzach, które punkty automat już zrobił.
+Darmowe modele robią rozpoznanie i **piszą propozycje kodu**, a Claude je sprawdza, poprawia i wydaje. Automatowi nie wolno niczego
+scalać ani wydawać bez zgody Saz. Jakość jest ważniejsza niż oszczędność tokenów. Oszczędność bierze się z gotowego rozpoznania. Opis: `docs/automat.md`.
+
+Zanim zaczniesz wdrażać sugestie:
+1. `git fetch origin automat-stan && git show FETCH_HEAD:propozycje.json`. Każdy wpis ma plan, pliki, podobne karty, dane, ryzyka i zarzuty recenzenta, a z kodem także gałąź i commit.
+   Zacznij od tego zamiast od szukania w repo. Ustalenia pisał model: to, na czym się oprzesz, potwierdź w kodzie. `fred_istnieje` sprawdził skrypt.
+2. Przeczytaj diff raz (`git fetch origin <galaz>`, `git show <commit>`) i od razu zdecyduj:
+   - dobry kod: `git cherry-pick -n <commit>` i poprawki (konflikt w mapie aplikacji: `npm run mapa`),
+   - słaby kod: nie łataj go, napisz własną wersję na podstawie rozpoznania,
+   - zły pomysł: odrzuć i napisz w zgłoszeniu dlaczego.
+3. Testy i typy już przeszły, więc szukaj błędów w sensie: czy wzór liczy to, co mówi podpis, czy coś takiego już jest, czy działa w każdym cyklu,
+   czy każdy nowy przycisk działa po kliknięciu, czy nie ma zmyślonych liczb. Kartę obejrzyj w przeglądarce.
+4. Błąd, który poprawiasz, dopisz jednym zdaniem do `scripts/automat/instrukcja.md`, jeśli może się powtórzyć. Dzięki temu modele piszą coraz lepiej.
+5. Jeden PR na całą paczkę, z numerem wersji i `Closes #…`. Zamknięcie zgłoszenia zdejmuje jego propozycje z listy.
+
+Zgłoszenie, które robisz sam od zera, oznacz etykietą `claude`: automat je pominie.

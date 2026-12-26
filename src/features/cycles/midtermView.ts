@@ -29,7 +29,7 @@ export function mountMidterm(el: HTMLElement): void {
       if (!win.series.length) { out.innerHTML = `${xmasPills()}<p class="sm">${xmasWait()}</p>`; bindXmasPills(out, redraw); return; }
       const list = xmasFilter === 'midterm' ? win.series.filter((s) => s.isMidterm) : win.series;
       const getValAt = (pts: Array<[number, number]>, d: number) => pts.find(([day]) => day === d)?.[1] ?? null;
-      const medPts = xmasFilter === 'midterm' ? win.medianMidterm : win.medianAll;
+      const medPts = xmasFilter === 'midterm' ? win.denseMedianMidterm : win.denseMedianAll;
       const MIDTERM_COLORS: Record<number, string> = {
         2014: '#38bdf8',
         2018: '#a855f7',
@@ -62,10 +62,10 @@ export function mountMidterm(el: HTMLElement): void {
       <div data-xmas-ro class="sm" style="min-height:18px;margin-bottom:2px"></div>
       <div data-xmas-chart style="margin:4px 0 8px;height:220px"></div>
       <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:4px"><thead><tr class="sm"><th style="text-align:left">Rok</th><th style="text-align:right">-60d</th><th style="text-align:right">-30d</th><th style="text-align:right">25 XII</th><th style="text-align:right">+30d</th><th style="text-align:right">+90d</th><th style="text-align:right">+180d</th></tr></thead><tbody>
-      ${list.map((s) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 2px"><b>${s.year}</b>${s.isMidterm ? ' <span class="chip" style="font-size:10px;padding:1px 4px">midterm</span>' : ''}</td><td style="text-align:right">${mult(getValAt(s.pts, -60))}</td><td style="text-align:right">${mult(getValAt(s.pts, -30))}</td><td style="text-align:right">1.00×</td><td style="text-align:right">${mult(getValAt(s.pts, 30))}</td><td style="text-align:right">${mult(getValAt(s.pts, 90))}</td><td style="text-align:right">${mult(getValAt(s.pts, 180))}</td></tr>`).join('')}
-      <tr style="border-top:2px solid var(--d);font-weight:700"><td style="padding:5px 2px">Mediana</td><td style="text-align:right">${mult(getValAt(medPts, -60))}</td><td style="text-align:right">${mult(getValAt(medPts, -30))}</td><td style="text-align:right">1.00×</td><td style="text-align:right">${mult(getValAt(medPts, 30))}</td><td style="text-align:right">${mult(getValAt(medPts, 90))}</td><td style="text-align:right">${mult(getValAt(medPts, 180))}</td></tr>
+      ${list.map((s) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 2px"><b>${s.year}</b>${s.isMidterm ? ' <span class="chip" style="font-size:10px;padding:1px 4px">midterm</span>' : ''}</td><td style="text-align:right">${mult(getValAt(s.pts, -60))}</td><td style="text-align:right">${mult(getValAt(s.pts, -30))}</td><td style="text-align:right">1,00×</td><td style="text-align:right">${mult(getValAt(s.pts, 30))}</td><td style="text-align:right">${mult(getValAt(s.pts, 90))}</td><td style="text-align:right">${mult(getValAt(s.pts, 180))}</td></tr>`).join('')}
+      <tr style="border-top:2px solid var(--d);font-weight:700"><td style="padding:5px 2px">Mediana</td><td style="text-align:right">${mult(getValAt(medPts, -60))}</td><td style="text-align:right">${mult(getValAt(medPts, -30))}</td><td style="text-align:right">1,00×</td><td style="text-align:right">${mult(getValAt(medPts, 30))}</td><td style="text-align:right">${mult(getValAt(medPts, 90))}</td><td style="text-align:right">${mult(getValAt(medPts, 180))}</td></tr>
       </tbody></table>
-      <p class="sm" style="margin-top:6px">Sezonowość wokół Świąt (Christmas ROI Window): znormalizowana ścieżka ceny od -60 do +180 dni względem 25 grudnia (25 XII = 1,00×).</p>${xmasNote()}${bottomHtml(D.closes)}`;
+      <p class="sm" style="margin-top:6px">Sezonowość wokół Świąt: znormalizowana ścieżka ceny od -60 do +180 dni względem 25 grudnia (25 XII = 1,00×).</p>${xmasNote()}${bottomHtml(D.closes)}`;
       bindXmasPills(out, redraw);
       const chartEl = out.querySelector<HTMLElement>('[data-xmas-chart]');
       if (chartEl) {
@@ -76,9 +76,9 @@ export function mountMidterm(el: HTMLElement): void {
           fmtL: (v: number) => `${fx(v, 2)}×`,
           hlinesL: [{ y: 1.0, color: 'rgba(148, 163, 184, 0.25)' }],
           vlines: [
-            { x: MIDTERM_BOTTOM_WINDOW.startDay, label: '21 lis · Okno dna', color: '#10b981' },
-            { x: 0, label: '25 XII', color: '#f59e0b' },
-            { x: MIDTERM_BOTTOM_WINDOW.endDay, label: '14 sty · Okno dna', color: '#10b981' },
+            { x: MIDTERM_BOTTOM_WINDOW.startDay, label: '21 XI', color: '#10b981' },
+            { x: 0, label: '', color: '#f59e0b' },
+            { x: MIDTERM_BOTTOM_WINDOW.endDay, label: '14 I', color: '#10b981' },
           ],
           readout: out.querySelector<HTMLElement>('[data-xmas-ro]'),
           xReadout: (x: number) => {

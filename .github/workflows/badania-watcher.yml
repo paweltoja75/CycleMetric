@@ -1,0 +1,47 @@
+name: Automat badań (przyczyny zależności, OpenRouter)
+
+# Bierze tezy z filmów i artykułów i szuka, skąd się biorą: przyczyny, kontrteza, prace naukowe z darmowych baz.
+# Pisze tylko do docs/badania. Do 3 tez na dobę, raz w tygodniu nowe badania. Opis: docs/badania/README.md
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_run:            # zaraz po nowych notatkach
+    workflows: ["Cowen Watcher (notatki z odcinków YouTube)", "Automat artykułów (RSS analityków + newsy, Groq)"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: badania-watcher
+
+jobs:
+  badaj:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python scripts/badania/test_badania.py
+      - name: Szukaj przyczyn i badań
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/badania/analyze.py
+      - name: Zapisz w repo
+        run: |
+          git config user.name "badania-watcher"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/badania
+          git diff --cached --quiet && exit 0
+          git commit -m "Badania: nowe przyczyny i prace [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase -q && git push && exit 0; sleep $((i * 5)); done
+          exit 1

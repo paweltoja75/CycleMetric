@@ -1,6 +1,6 @@
 import { getData } from '../../core/store';
 import { cowenRiskSeries } from '../../math/cowenRisk';
-import { addRound, EMPTY_STATS, modelChoice, scoreChoice, type Choice, type GameStats } from '../../math/replayGame';
+import { addRound, coachAdvice, EMPTY_STATS, modelChoice, pickScenarioWeek, scoreChoice, type Choice, type GameStats, type MarketScenario } from '../../math/replayGame';
 import { valueAt, type Point } from '../../math/stats';
 import { MultiChart, compactNum } from '../../ui/chart/multiChart';
 import { dateUtc, fx, live, sgn } from '../ui';
@@ -11,8 +11,6 @@ const LBL: Record<Choice, string> = { buy: 'Kupuję', hold: 'Trzymam', sell: 'Sp
 const loadStats = (): GameStats => { try { return { ...EMPTY_STATS, ...(JSON.parse(localStorage.getItem(KEY) || '{}') as Partial<GameStats>) }; } catch { return { ...EMPTY_STATS }; } };
 
 /** Gra „Decyzja w ciemno” w Raporty → Market Replay. */
-import { coachAdvice, pickScenarioWeek, type MarketScenario } from '../../math/replayGame';
-
 export function mountReplayGame(el: HTMLElement): void {
   let idx: number | null = null;
   let chosen: Choice | null = null;
@@ -43,13 +41,13 @@ export function mountReplayGame(el: HTMLElement): void {
       res = `<div class="card" style="border-color:${you.verdict === 'good' ? 'var(--ok)' : you.verdict === 'bad' ? 'var(--er)' : 'var(--wa)'};margin-top:10px">
       <b>${you.verdict === 'good' ? 'Dobra decyzja' : you.verdict === 'bad' ? 'Rynek poszedł w drugą stronę' : 'Bez wyraźnej przewagi'} (${you.pts > 0 ? '+' : ''}${you.pts} pkt)</b>
       <p class="sm">Po roku (${dateUtc(wk[idx + 52][0])}) BTC kosztował ${Math.round(fut).toLocaleString('pl-PL')} USD, czyli ${sgn(ret * 100, 0, '%')}.</p>
-      <p class="sm">${advice}</p>
+      ${advice ? `<p class="sm">${advice}</p>` : ''}
       ${mc ? `<p class="sm">Model ryzyka mówił wtedy: <b>${LBL[mc]}</b> (ryzyko ${fx(r!, 2)}), ${ms!.pts > 0 ? '+' : ''}${ms!.pts} pkt. ${ms!.pts > you.pts ? 'Tym razem model był lepszy.' : ms!.pts < you.pts ? 'Pokonałeś model!' : 'Remis z modelem.'}</p>` : ''}
       <button class="sbtn" data-gm="next">Następny tydzień</button></div>`;
     }
     el.innerHTML = `<div class="card"><div class="row"><h2>Decyzja w ciemno</h2><span class="chip">${st.rounds ? `${st.pts} pkt · ${Math.round((st.good / st.rounds) * 100)}% trafień` : 'gra'}</span></div>
     <p class="sm">Losowy tydzień z historii. Widzisz tylko to, co było wiadomo wtedy. Co robisz? Potem zobaczysz, co stało się w ciągu roku i co mówił model ryzyka.</p>
-    <div class="row" style="margin-top:6px;margin-bottom:6px"><span class="sm">Scenariusz AI Coach:</span><div class="row"><button class="chip ${scenario === 'all' ? 'active' : ''}" data-gm-sc="all">Wszystkie</button><button class="chip ${scenario === 'bear' ? 'active' : ''}" data-gm-sc="bear">Trudna bessa</button></div></div>
+    <div class="pills" style="padding:6px 0"><button class="${scenario === 'all' ? 'on' : ''}" data-gm-sc="all">Cała historia</button><button class="${scenario === 'bear' ? 'on' : ''}" data-gm-sc="bear">Trudna bessa</button></div>
     <div class="row"><b class="big">${chosen ? dateUtc(t) : '???'}</b><span class="sm">BTC ${Math.round(p).toLocaleString('pl-PL')} USD</span></div>
     <div class="grid"><div class="m"><span class="l">Od szczytu</span><b>${sgn((p / hi - 1) * 100, 0, '%')}</b></div><div class="m"><span class="l">Zmiana 52 tyg.</span><b>${idx >= 52 ? sgn((p / wk[idx - 52][1] - 1) * 100, 0, '%') : '—'}</b></div><div class="m"><span class="l">Ryzyko wtedy</span><b>${r != null ? fx(r, 2) : '—'}</b></div></div>
     <div data-gm-ch style="margin-top:8px"></div>

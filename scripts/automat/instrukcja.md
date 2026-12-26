@@ -42,7 +42,12 @@ lekcji (`lekcje.py`). Gdy lekcja z tej listy okaże się stałą zasadą, człow
 - Zanim pomnożysz lub dodasz serie, sprowadź je do jednej jednostki. Poziomy na wykresie podaj w tej samej jednostce co seria.
 - Obniżki i podwyżki stóp Fed licz z `DFEDTARU` (stopa docelowa). SOFR i EFFR zmieniają się codziennie, więc ich spadki to nie decyzje Fed.
 - Nie dodawaj wiersza, który zawsze pokaże „brak danych”. Gdy danych nie ma, pomiń go.
-- Tekst w interfejsie po polsku.
+- Warunek z kalendarza cyklu (np. „okno dna”) sprawdza też, który to rok cyklu. Inaczej zapali się każdej zimy.
+- Zanim dodasz warunek do listy sygnałów albo tryb wykresu, sprawdź, czy taki już jest. Powtórka zawyża wynik listy: dopisz szczegół do istniejącego.
+- Za mało historii do średniej = brak linii (`null`). Nie zastępuj jej procentem dzisiejszej ceny.
+- Jedna oś = jedna jednostka. Procenty i miliony nie idą na tę samą oś. Dane z przerwami (np. tylko grudzień) pokaż kropkami, nie linią.
+- Stały tekst z warunku to nie „AI”. Nie podpisuj tak czegoś, co nie używa modelu.
+- Tekst w interfejsie po polsku, bez angielskich nazw przełączników.
 
 ## Zmiana widoku
 
@@ -51,8 +56,12 @@ lekcji (`lekcje.py`). Gdy lekcja z tej listy okaże się stałą zasadą, człow
 - Same obliczenia i test to za mało: użytkownik musi coś zobaczyć w karcie.
 - Nie wywołuj `setData` ani pobierania danych przy każdym rysowaniu, bo karta zawiesi aplikację.
 
+- Przycisk z obsługą kliknięcia: selektor listy to `'[data-x] button'` (nawias zamknięty przed spacją). `'[data-x button]'` rzuca błąd dopiero po kliknięciu, a testy tego nie widzą.
+- Nie zostawiaj kodu, którego używa tylko test.
+
 ## Test
 
+- Test importuje prawdziwą funkcję z `src/`. Przepisanie jej treści do testu niczego nie sprawdza.
 - Mały, z umownymi liczbami. Oczekiwany wynik policz ręcznie z danych wejściowych i sprawdź, ile elementów naprawdę powinno wyjść.
 - Gdy test nie przechodzi, najpierw ustal, czy myli się kod, czy oczekiwanie w twoim teście. Nie zmieniaj ich na przemian.
 - Istniejąca funkcja o podobnej nazwie może działać inaczej, niż myślisz: przeczytaj ją przed napisaniem testu.

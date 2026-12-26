@@ -14,7 +14,7 @@ const failed = new Set<XmasAsset>();
 export function xmasWindow(btc: Point[], redraw: () => void): ChristmasWindowSummary {
   if (asset === 'BTC') return calculateChristmasWindow(btc);
   const series = altSeries(redraw), all = computeDenseMedian(series), mid = computeDenseMedian(series.filter((s) => s.isMidterm));
-  return { series, medianAll: all, medianMidterm: mid, denseMedianAll: all, denseMedianMidterm: mid };
+  return { series, denseMedianAll: all, denseMedianMidterm: mid };
 }
 function altSeries(redraw: () => void): ChristmasWindowSeries[] {
   const a = asset, need = syms(a), missing = need.filter((s) => !altDaily(s).length);
