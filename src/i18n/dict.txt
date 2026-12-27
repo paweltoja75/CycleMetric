@@ -81,6 +81,7 @@ Rozmywa kwoty portfela, rejestru i DCA, np. do zrzutów ekranu. Wyłączenie wym
 Pokaż aktywa (#)|Show assets (#)
 Pokaż aktywa|Show assets
 Kwoty portfela, Kuli Śnieżnej, rejestru i DCA będą widoczne dla każdego, kto patrzy na ekran.|Portfolio, Snowball, ledger and DCA amounts will be visible to anyone looking at the screen.
+Ilości i ceny zakupu będą widoczne tylko w oknie edycji. Tryb prywatny zostaje włączony.|Amounts and purchase prices will be visible only in the edit window. Private mode stays on.
 Na pewno pokazać aktywa?|Show your assets for sure?
 Gęstość widoku|View density|Ansichtsdichte|Densidad de vista|Densité d'affichage|Densità della vista|Densidade da vista
 Wyciąg danych|Data export|Datenexport|Exportación de datos|Export des données|Esportazione dati|Exportação de dados

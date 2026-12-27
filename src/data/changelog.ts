@@ -20,6 +20,15 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.66.24',
+    changes: ['new'],
+    date: '27.12.2026',
+    title: 'Edycja aktywów też chroniona w trybie prywatnym',
+    items: [
+      'W trybie prywatnym „Edytuj aktywa i cel” najpierw pyta i odlicza 10 sekund, bo w tym oknie widać ilości. Tryb prywatny zostaje włączony.',
+    ],
+  },
+  {
     version: '1.65.24',
     changes: ['new'],
     date: '27.12.2026',
