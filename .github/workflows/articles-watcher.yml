@@ -1,4 +1,4 @@
-name: Automat artykułów (RSS analityków + newsy, Groq)
+name: Automat artykułów (RSS analityków i newsy, Groq)
 
 # Drugi, osobny od YouTube automat sugestii. Nie dotyka docs/cowen ani cowen-watcher.yml.
 # Czyta docs/artykuly/zrodla.json, analizuje darmowym modelem Groq (sekret GROQ_API_KEY)

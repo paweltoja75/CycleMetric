@@ -6,7 +6,7 @@ on:
   schedule:
     - cron: "41 */6 * * *"
   workflow_run:            # zaraz po nowych notatkach
-    workflows: ["Cowen Watcher (notatki z odcinków YouTube)", "Automat artykułów (RSS analityków + newsy, Groq)"]
+    workflows: ["Cowen Watcher (notatki z odcinków YouTube)", "Automat artykułów (RSS analityków i newsy, Groq)"]
     types: [completed]
     branches: [main]
   workflow_dispatch:
