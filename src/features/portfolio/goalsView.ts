@@ -2,35 +2,29 @@ import { getData } from '../../core/store';
 import { goalRows, yearsToPrice } from '../../math/goals';
 import { evaluatePowerLawRisk, NORM_FROM } from '../../math/powerLaw';
 import { DAY, esc, fx, live, sgn, usd } from '../ui';
+import { isOpen } from './kulaGate';
+import { isPriv, dotsChart } from './kulaPriv';
+import { loadGoal, loadHold } from './holdStore';
+import { LEDGER_EVENT, loadLedger } from './ledgerStore';
 import { BTC24, btc24Path } from '../../math/costBasis';
 
 /**
  * Kula Śnieżna: cele na 5, 10 i 20 lat z trendu Power Law, z opcjonalnym DCA miesięcznym.
  * To ekstrapolacja modelu, nie prognoza.
  */
-const KEY = 'cm_goal'; // wspólne z kartą Kula Śnieżna (cel i wpłata miesięczna)
-interface GoalCfg { monthly: number; target: number }
-const cfg = (): GoalCfg => {
-  try {
-    return { monthly: 250, target: 1_000_000, ...(JSON.parse(localStorage.getItem(KEY) || '{}') as Partial<GoalCfg>) };
-  } catch {
-    return { monthly: 250, target: 1_000_000 };
-  }
-};
-
 function btcQty(): number {
-  try {
-    const h = (JSON.parse(localStorage.getItem('cm_hold') ?? '[]') as Array<{ t: string; a: number }>).find((x) => x.t === 'BTC')?.a ?? 0;
-    if (h > 0) return h;
-    const l = JSON.parse(localStorage.getItem('cm_ledger_v1') ?? '[]') as Array<{ a: string; side: string; q: number }>;
-    return l.filter((e) => e.a === 'BTC').reduce((s, e) => s + (e.side === 'sell' ? -1 : 1) * (Number(e.q) || 0), 0);
-  } catch {
-    return 0;
-  }
+  const h = loadHold().find((x) => x.t === 'BTC')?.a ?? 0;
+  if (h > 0) return h;
+  return loadLedger().filter((e) => e.a === 'BTC').reduce((n, e) => n + (e.side === 'sell' ? -1 : 1) * e.q, 0);
 }
 
 export function mountGoals(el: HTMLElement): void {
+  if (!isOpen('kula')) return;
   const draw = (): void => {
+    if (isPriv()) {
+      el.innerHTML = `<div class="card"><div class="row"><h2>Cele na 5, 10 i 20 lat</h2><span class="chip">Power Law</span></div>${dotsChart()}<p class="sm">Tryb prywatny ukrywa cele i wyceny portfela.</p></div>`;
+      return;
+    }
     const D = getData();
     if (!D.weekly.length) {
       el.innerHTML = '';
@@ -39,7 +33,7 @@ export function mountGoals(el: HTMLElement): void {
     const pts = D.weekly.map((k) => [k[0] + 7 * DAY, k[4]] as [number, number]).filter(([t]) => t >= NORM_FROM && t <= Date.now());
     const pl = evaluatePowerLawRisk(pts);
     if (!pl) return;
-    const c = cfg();
+    const c = loadGoal();
     const q = btcQty();
     const rows = goalRows(Math.max(0, q), c.monthly, pl.minMultiple, pl.maxMultiple);
     const need = q > 0 ? c.target / q : null;
@@ -64,4 +58,9 @@ export function mountGoals(el: HTMLElement): void {
     <details><summary class="sm">Jak to liczę</summary><p class="sm">Trend: model potęgowy ceny względem dni od bloku genezy. Dno bessy: trend × najniższa krotność trendu od 2017 r. (${fx(pl.minMultiple, 2)}×). Hossa: połowa drogi (w skali log) do najwyższej krotności (${fx(pl.maxMultiple, 2)}×). DCA kupuje po cenie trendu. Wpłatę miesięczną i cel zmieniasz przyciskiem „Edytuj aktywa i cel” wyżej. Im dalej w czasie, tym mniej pewny model: 20 lat to ekstrapolacja, nie prognoza.</p></details></div>`;
   };
   live(el, draw);
+  const onL = (): void => {
+    if (!el.isConnected) return window.removeEventListener(LEDGER_EVENT, onL);
+    draw();
+  };
+  window.addEventListener(LEDGER_EVENT, onL);
 }

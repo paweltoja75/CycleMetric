@@ -1,6 +1,6 @@
 import type { LedgerEntry } from '../../math/ledger';
 
-/** Wspólny zapis rejestru transakcji (Więcej → Rejestr i okno „Kula Śnieżna · aktywa”). */
+/** Wspólny zapis rejestru transakcji (Rejestr i okno „Kula Śnieżna · aktywa”). */
 export const LEDGER_KEY = 'cm_ledger_v1';
 export const LEDGER_EVENT = 'cm-ledger';
 

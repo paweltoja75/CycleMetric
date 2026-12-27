@@ -71,12 +71,12 @@ export function planMacro(events: EventLite[], s: NotifySettings, now = Date.now
   return out;
 }
 
-export function planDca(s: NotifySettings, base: number, mult: string): PlannedNote[] {
+export function planDca(s: NotifySettings, mult: string): PlannedNote[] {
   if (!s.dca) return [];
   return [{
     id: DCA_ID,
     title: 'Dzień DCA',
-    body: `Sprawdź sugestię Dynamic DCA (kwota bazowa ${base} USD${mult ? `, ostatnio ${mult}` : ''}).`,
+    body: `Sprawdź sugestię Dynamic DCA ${mult ? ` (ostatnio ${mult})` : ''}. Kwota jest w Kuli Śnieżnej.`,
     weekly: { weekday: s.dcaWeekday, hour: s.dcaHour, minute: 0 },
   }];
 }

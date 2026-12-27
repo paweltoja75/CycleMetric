@@ -3,9 +3,12 @@
  * kamieniami milowymi, serią miesięcy z zakupem i podpowiedziami.
  */
 import { threeBuckets } from '../../math/cycleMetrics';
-import { getData } from '../../core/store';
 import { buyStreak, cheer, GOAL_PRESETS, goalProgress, MILESTONES, type LifeGoal } from '../../math/lifeGoals';
 import { esc, fx, live, usd } from '../ui';
+import { loadGoal, portfolioUsd } from './holdStore';
+import { isOpen } from './kulaGate';
+import { DOTS, isPriv, privField } from './kulaPriv';
+import { LEDGER_EVENT, loadLedger } from './ledgerStore';
 
 export const LGOALS_KEY = 'cm_lgoals_v1';
 const toast = (t: string) => (window as unknown as { __CM_TOAST__?: (t: string) => void }).__CM_TOAST__?.(t);
@@ -19,15 +22,6 @@ const read = <T>(k: string, d: T): T => {
 };
 export const loadGoals = (): LifeGoal[] => read<LifeGoal[]>(LGOALS_KEY, []).filter((g) => g && typeof g.name === 'string');
 const saveGoals = (l: LifeGoal[]) => localStorage.setItem(LGOALS_KEY, JSON.stringify(l));
-
-/** Wartość portfela w USD: z karty Kula Śnieżna, gdy ceny są na żywo, inaczej BTC × cena na żywo. */
-export function portfolioUsd(): { v: number; live: boolean } {
-  const pv = (window as unknown as { __CM_PV__?: { tot: number; live: boolean } }).__CM_PV__;
-  if (pv?.live && pv.tot > 0) return { v: pv.tot, live: true };
-  const D = getData();
-  const q = read<Array<{ t: string; a: number }>>('cm_hold', []).find((h) => h.t === 'BTC')?.a ?? 0;
-  return { v: D.price && q > 0 ? q * D.price : 0, live: !!D.price };
-}
 
 const STATUS: Record<string, [string, string]> = {
   done: ['osiągnięty', 'ok'], ontrack: ['zgodnie z planem', 'ok'], behind: ['poniżej planu', 'wa'], overdue: ['po terminie', 'er'], start: ['start', ''],
@@ -46,25 +40,28 @@ function bucketsHtml(total: number): string {
 }
 
 export function mountLifeGoals(el: HTMLElement): void {
+  if (!isOpen('kula')) return;
   let edit: LifeGoal | null = null;
   const draw = (): void => {
     const goals = loadGoals();
     const pf = portfolioUsd();
-    const monthly = read<{ monthly?: number }>('cm_goal', {}).monthly ?? 0;
-    const streak = buyStreak(read<Array<{ d: string; side: string }>>('cm_ledger_v1', []));
+    const monthly = loadGoal().monthly;
+    const streak = buyStreak(loadLedger());
     const shares = goals.reduce((s, g) => s + g.share, 0);
+    // Istniejący cel w trybie prywatnym: puste pola „•••”; to, co wpiszesz, zastąpi starą wartość.
+    const hid = isPriv() && !!edit && goals.some((g) => g.id === edit!.id);
     const today = new Date().toISOString().slice(0, 10);
     const form = edit ? `<div class="card" style="margin-top:10px;border-color:var(--p)">
-      <div class="pills" style="flex-wrap:wrap">${GOAL_PRESETS.map((p) => `<button data-lg-pre="${esc(p.icon)}|${esc(p.name)}" class="${edit!.icon === p.icon ? 'on' : ''}">${p.icon} ${esc(p.name)}</button>`).join('')}</div>
-      <label class="sm" for="lg-n">Nazwa</label><input class="fld" id="lg-n" maxlength="60" value="${esc(edit.name)}">
-      <label class="sm" for="lg-t">Kwota celu (USD)</label><input class="fld" id="lg-t" inputmode="decimal" value="${edit.target || ''}" placeholder="np. 20000">
-      <label class="sm" for="lg-d">Termin</label><input class="fld" id="lg-d" type="date" value="${esc(edit.due)}">
-      <label class="sm" for="lg-s">Część portfela na ten cel (%)</label><input class="fld" id="lg-s" inputmode="decimal" value="${edit.share}">
+      <div class="pills" style="flex-wrap:wrap">${GOAL_PRESETS.map((p) => `<button data-lg-pre="${esc(p.icon)}|${esc(p.name)}" class="${!hid && edit!.icon === p.icon ? 'on' : ''}">${p.icon} ${esc(p.name)}</button>`).join('')}</div>
+      <label class="sm" for="lg-n">Nazwa</label><input class="fld" id="lg-n" maxlength="60" ${hid ? privField('') : `value="${esc(edit.name)}"`}>
+      <label class="sm" for="lg-t">Kwota celu (USD)</label><input class="fld" id="lg-t" inputmode="decimal" ${hid ? privField('') : `value="${edit.target || ''}" placeholder="np. 20000"`}>
+      <label class="sm" for="lg-d">Termin</label><input class="fld" id="lg-d" type="date" value="${hid ? '' : esc(edit.due)}">
+      <label class="sm" for="lg-s">Część portfela na ten cel (%)</label><input class="fld" id="lg-s" inputmode="decimal" ${hid ? privField('') : `value="${edit.share}"`}>
       <p class="sm">Postęp to ta część bieżącej wartości portfela. Suma udziałów wszystkich celów nie powinna przekraczać 100%.</p>
       <div class="row"><button class="sbtn" data-lgo="cancel">Anuluj</button>${goals.some((g) => g.id === edit!.id) ? '<button class="sbtn" data-lgo="del">Usuń</button>' : ''}<button class="sbtn" data-lgo="save">Zapisz</button></div></div>` : '';
-    el.innerHTML = `<div class="card"><div class="row"><h2>Moje cele</h2>${streak > 0 ? `<span class="chip ok">🔥 ${streak} ${streak === 1 ? 'miesiąc' : streak < 5 ? 'miesiące' : 'miesięcy'} z zakupem</span>` : '<span class="chip">auto, dom, kredyt…</span>'}</div>
+    el.innerHTML = `<div class="card"><div class="row"><h2>Moje cele</h2>${streak > 0 && !isPriv() ? `<span class="chip ok">🔥 ${streak} ${streak === 1 ? 'miesiąc' : streak < 5 ? 'miesiące' : 'miesięcy'} z zakupem</span>` : '<span class="chip">auto, dom, kredyt…</span>'}</div>
     ${!goals.length && !edit ? '<p class="sm">Zapisz, na co odkładasz: samochód, wkład na dom, spłatę kredytu. Pokażę postęp, kamienie milowe i ile odkładać miesięcznie, żeby zdążyć.</p>' : ''}
-    ${goals.map((g) => {
+    ${isPriv() ? goals.map((g, i) => `<div class="row" style="border-top:1px solid var(--d);min-height:48px"><span>Cel ${i + 1} · ${DOTS}</span><button class="chip" data-lg-ed="${esc(g.id)}">Edytuj</button></div>`).join('') : goals.map((g) => {
       const p = goalProgress(g, pf.v, Date.now(), monthly);
       const [st, cls] = STATUS[p.status];
       return `<div style="border-top:1px solid var(--d);padding:10px 0">
@@ -76,11 +73,11 @@ export function mountLifeGoals(el: HTMLElement): void {
         ${p.tips.length ? `<details><summary class="sm">Podpowiedź</summary>${p.tips.map((t) => `<p class="sm">${esc(t)}</p>`).join('')}</details>` : ''}
         <button class="chip" data-lg-ed="${esc(g.id)}" style="margin-top:4px">Edytuj</button></div>`;
     }).join('')}
-    ${shares > 100 ? `<p class="sm" style="color:var(--wa)">Cele zajmują razem ${fx(shares, 0)}% portfela. Zmniejsz udziały, żeby suma nie przekraczała 100%.</p>` : ''}
+    ${shares > 100 && !isPriv() ? `<p class="sm" style="color:var(--wa)">Cele zajmują razem ${fx(shares, 0)}% portfela. Zmniejsz udziały, żeby suma nie przekraczała 100%.</p>` : ''}
     ${form}
     ${!edit ? '<button class="sbtn" data-lgo="add" style="margin-top:8px">+ Dodaj cel</button>' : ''}
-    ${bucketsHtml(pf.v)}
-    <p class="sm">${pf.v > 0 ? `Portfel teraz: ${usd(pf.v)}${pf.live ? '' : ' (ceny niepełne)'}.` : 'Wpisz aktywa w Kuli Śnieżnej, żeby liczyć postęp.'} „Ile miesięcznie” zakłada, że ceny stoją w miejscu. Seria liczy miesiące z zakupem w rejestrze transakcji.</p></div>`;
+    ${isPriv() ? '' : bucketsHtml(pf.v)}
+    <p class="sm">${isPriv() ? `Portfel teraz: ${DOTS}.` : pf.v > 0 ? `Portfel teraz: ${usd(pf.v)}${pf.live ? '' : ' (ceny niepełne)'}.` : 'Wpisz aktywa w Kuli Śnieżnej, żeby liczyć postęp.'} „Ile miesięcznie” zakłada, że ceny stoją w miejscu. Seria liczy miesiące z zakupem w rejestrze transakcji.</p></div>`;
     el.querySelector('[data-lg-bk]')?.addEventListener('toggle', (e) => { bucketsOpen = (e.currentTarget as HTMLDetailsElement).open; });
     const on = (sel: string, f: (b: HTMLElement) => void) => el.querySelectorAll<HTMLElement>(sel).forEach((b) => (b.onclick = () => f(b)));
     on('[data-lgo=add]', () => {
@@ -92,7 +89,7 @@ export function mountLifeGoals(el: HTMLElement): void {
     on('[data-lg-pre]', (b) => {
       const [icon, name] = b.dataset.lgPre!.split('|');
       const cur = el.querySelector<HTMLInputElement>('#lg-n')?.value ?? '';
-      const wasPreset = GOAL_PRESETS.some((p) => p.name === cur) || !cur;
+      const wasPreset = !hid && (GOAL_PRESETS.some((p) => p.name === cur) || !cur);
       keep();
       edit!.icon = icon;
       if (wasPreset) edit!.name = name;
@@ -103,9 +100,9 @@ export function mountLifeGoals(el: HTMLElement): void {
       const v = (id: string) => el.querySelector<HTMLInputElement>('#' + id)?.value ?? '';
       const n = (id: string) => +v(id).replace(',', '.').replace(/\s/g, '') || 0;
       edit.name = v('lg-n').trim() || edit.name;
-      edit.target = n('lg-t');
+      if (!hid || v('lg-t').trim()) edit.target = n('lg-t');
       edit.due = v('lg-d') || edit.due;
-      edit.share = Math.max(0, Math.min(100, n('lg-s')));
+      if (!hid || v('lg-s').trim()) edit.share = Math.max(0, Math.min(100, n('lg-s')));
     };
     on('[data-lgo=cancel]', () => { edit = null; draw(); });
     on('[data-lgo=del]', () => { saveGoals(goals.filter((g) => g.id !== edit!.id)); edit = null; draw(); toast('Usunięto cel'); });
@@ -121,4 +118,10 @@ export function mountLifeGoals(el: HTMLElement): void {
     });
   };
   live(el, () => { if (!edit) draw(); });
+  const onL = (): void => {
+    if (!el.isConnected) return window.removeEventListener(LEDGER_EVENT, onL);
+    if (isPriv()) edit = null;
+    if (!edit) draw();
+  };
+  window.addEventListener(LEDGER_EVENT, onL);
 }

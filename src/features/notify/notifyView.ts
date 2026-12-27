@@ -64,7 +64,7 @@ export async function rescheduleNotifications(ask = false): Promise<string> {
     if (mine.length) await LocalNotifications.cancel({ notifications: mine.map((n) => ({ id: n.id })) });
     const band = lastRisk == null ? null : dcaBand(lastRisk);
     const mult = band == null ? '' : band > 0 ? `kupno ${band}x` : band < 0 ? `sprzedaż ${-band}y` : 'trzymaj';
-    const plan = [...planMacro(allEvents(), s), ...planDca(s, num('cm_base', 100), mult)];
+    const plan = [...planMacro(allEvents(), s), ...planDca(s, mult)];
     if (plan.length) await LocalNotifications.schedule({ notifications: plan.map(toNative) });
     return plan.length ? `Zaplanowano ${plan.length} powiadomień.` : 'Nic do zaplanowania.';
   } catch (e) {

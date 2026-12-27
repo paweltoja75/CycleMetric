@@ -75,7 +75,7 @@ const LEVELS: Level[] = [
         id: 'b101-small', title: 'Zacznij od małych kwot (DCA)',
         text: 'Nie trzeba trafić w dołek. Stała, mała kwota co tydzień (DCA) uśrednia cenę i usuwa emocje. Lepiej zacząć od 10–50 USD tygodniowo i wytrwać latami, niż wejść całą kwotą na szczycie. Gdy ryzyko jest niskie, aplikacja podpowiada większą transzę.',
         task: 'Ustaw kwotę bazową w Start → Dynamic DCA i dodaj pierwszy zakup w Kuli Śnieżnej.',
-        nav: { page: 'start', sheet: 'dca' },
+        nav: { page: 'kula', sheet: 'dca' },
       },
       {
         id: 'b101-keys', title: 'Twoje klucze, twoje monety',
@@ -141,7 +141,7 @@ const LEVELS: Level[] = [
         id: 'ddca', title: 'Dynamic DCA',
         text: 'Kupujesz regularnie, ale kwota zależy od ryzyka: im niżej, tym więcej. Powyżej wybranego progu przestajesz kupować, a jeszcze wyżej sprzedajesz w krokach rosnących liniowo (np. y, 2y, 3y, 4y, 5y, gdzie y = 1/15 pozycji).',
         task: 'Ustaw w Dynamic DCA swoją kwotę bazową i procent sprzedaży.',
-        nav: { page: 'start', sheet: 'dca' },
+        nav: { page: 'kula', sheet: 'dca' },
       },
       {
         id: 'bmsb', title: 'Wstęga wsparcia hossy (BMSB)',
@@ -268,7 +268,7 @@ const LEVELS: Level[] = [
         id: 'ai-control', title: 'Constraint (Kryteria i kontrola): nienaruszalne reguły',
         text: 'Określ sztywne granice dla wnioskowania AI: maksymalne zaangażowanie kapitału, wymóg wskazania czynników zanegowania scenariusza i zakaz opierania się na samych obietnicach.',
         task: 'Ustaw swoje sztywne progi kupna i sprzedaży w Dynamic DCA.',
-        nav: { page: 'start', sheet: 'dca' },
+        nav: { page: 'kula', sheet: 'dca' },
       },
       {
         id: 'ai-challenge', title: 'Critique (Krytyka): AI jako adwokat diabła',

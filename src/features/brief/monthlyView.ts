@@ -8,7 +8,7 @@ import type { Point } from '../../math/stats';
 import { esc, fx, live, sgn, usd } from '../ui';
 
 /**
- * Raport miesięczny do udostępnienia: BTC, ryzyko, złoto i akcje, makro i Twoje zakupy w miesiącu.
+ * Raport miesięczny do udostępnienia: BTC, ryzyko, złoto, akcje i makro w miesiącu.
  * Wszystko z danych w aplikacji. Tekst gotowy do wysłania (udostępnianie Androida albo schowek).
  */
 let off = 1;
@@ -34,13 +34,6 @@ export function mountMonthly(el: HTMLElement): void {
     const dxy = change(M.DTWEXBGS?.pts, r);
     const hy = change(M.BAMLH0A0HYM2?.pts, r);
     const liq = M.WALCL?.pts.length ? change(netLiquidity(M.WALCL.pts, M.WTREGEN?.pts ?? [], M.RRPONTSYD?.pts ?? []), r) : change(undefined, r);
-    let buys = 0, spent = 0, qty = 0;
-    try {
-      for (const e of JSON.parse(localStorage.getItem('cm_ledger_v1') ?? '[]') as Array<{ d: string; a: string; side: string; q: number; p: number }>) {
-        const t = Date.parse(e.d + 'T12:00:00Z');
-        if (e.a === 'BTC' && e.side === 'buy' && t > r.from && t <= r.to) { buys++; spent += e.q * e.p; qty += e.q; }
-      }
-    } catch { /* brak rejestru */ }
     const btcVsGold = btc.pct != null && gold.pct != null ? ((1 + btc.pct / 100) / (1 + gold.pct / 100) - 1) * 100 : null;
     const rows: Array<[string, string, string]> = [
       ['BTC', btc.b != null ? usd(btc.b) : '—', `${pct(btc)}${hl ? ` · zakres ${usd(hl.lo)}–${usd(hl.hi)}` : ''}`],
@@ -51,7 +44,6 @@ export function mountMonthly(el: HTMLElement): void {
       ['Dolar (szeroki indeks)', pct(dxy), 'rosnący dolar = wiatr w oczy'],
       ['Spread HY', hy.b != null ? fx(hy.b, 2) + ' pp' : '—', pp(hy)],
       ['Płynność netto Fed', liq.diff == null ? '—' : sgn(liq.diff, 0, ' mld USD'), 'bilans − TGA − RRP'],
-      ['Twoje zakupy BTC', buys ? `${buys} × ${usd(spent)}` : 'brak', buys ? `${fx(qty, 6)} BTC, śr. ${usd(spent / qty)}` : 'z rejestru zakupów'],
     ];
     const head = btc.pct == null ? '' : btc.pct > 10 ? 'Mocny miesiąc dla BTC.' : btc.pct < -10 ? 'Słaby miesiąc dla BTC.' : 'Miesiąc bez dużego ruchu BTC.';
     const tide = [liq.diff != null ? (liq.diff > 0 ? 'płynność rosła' : 'płynność malała') : null, dxy.pct != null ? (dxy.pct < 0 ? 'dolar słabł' : 'dolar się umacniał') : null, hy.diff != null ? (hy.diff > 0 ? 'stres kredytowy rósł' : 'stres kredytowy malał') : null].filter(Boolean).join(', ');

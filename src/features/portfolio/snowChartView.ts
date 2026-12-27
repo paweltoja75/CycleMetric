@@ -4,9 +4,11 @@ import { portfolioHistory, valueBand } from '../../math/ledger';
 import { MultiChart, compactNum } from '../../ui/chart/multiChart';
 import { live, usd } from '../ui';
 import { LEDGER_EVENT, loadLedger } from './ledgerStore';
+import { isOpen } from './kulaGate';
+import { dotsChart, isPriv } from './kulaPriv';
 
 /**
- * Start → Kula Śnieżna: wykres wartości całego portfela w czasie (z rejestru zakupów),
+ * Kula Śnieżna: wykres wartości całego portfela w czasie (z rejestru zakupów),
  * wpłacony kapitał i opcjonalnie średnia krocząca z pasem. Pinch-zoom jak w innych wykresach.
  */
 
@@ -62,17 +64,25 @@ const lsGet = (k: string, d: number): number => {
 };
 
 export function mountSnowChart(el: HTMLElement): void {
+  if (!isOpen('kula')) return;
   let chart: MultiChart | null = null;
   let sig = '';
   let win = lsGet(AVG_KEY, 90);
   let log = lsGet(LOG_KEY, 0) === 1;
   const draw = (force = false): void => {
+    if (isPriv()) {
+      chart?.destroy();
+      chart = null;
+      sig = '';
+      el.innerHTML = dotsChart(200);
+      return;
+    }
     const list = loadLedger();
     if (!list.length) {
       chart?.destroy();
       chart = null;
       sig = '';
-      el.innerHTML = `<p class="sm" style="margin-top:8px">Wykres wartości portfela pojawi się, gdy dodasz zakupy z datą (⚙ → Dodaj zakup).</p>`;
+      el.innerHTML = `<p class="sm" style="margin-top:8px">Wykres wartości portfela pojawi się, gdy dodasz zakupy z datą (Edytuj aktywa i cel → Dodaj zakup).</p>`;
       return;
     }
     const first = Date.parse([...list].sort((x, y) => (x.d < y.d ? -1 : 1))[0].d + 'T00:00:00Z');

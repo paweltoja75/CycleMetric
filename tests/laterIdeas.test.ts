@@ -10,13 +10,13 @@ const DAY = 86_400_000;
 const T0 = Date.UTC(2026, 11, 17, 7);
 
 describe('Rano w 30 s', () => {
-  const base = { now: T0, price: 87450.4, chg24: 2.13, risk: 0.42, riskPrev: 0.4, sum: 0.38, fng: 30, dca: { side: 'buy' as const, band: 2, usd: 200 }, tide: 'Przypływ sprzyja, BTC tani', event: { short: 'CPI', t: T0 + 2 * DAY }, dvol: 44.6, alt: 18 };
+  const base = { now: T0, price: 87450.4, chg24: 2.13, risk: 0.42, riskPrev: 0.4, sum: 0.38, fng: 30, dca: { side: 'buy' as const, band: 2 }, tide: 'Przypływ sprzyja, BTC tani', event: { short: 'CPI', t: T0 + 2 * DAY }, dvol: 44.6, alt: 18 };
   it('składa zdania tylko z dostępnych danych', () => {
     const l = morningLines(base);
     expect(l[0]).toBe('Bitcoin kosztuje 87\u00a0450 dolarów, plus 2,1 procent w dobę.');
     expect(l[1]).toContain('Ryzyko cyklu 0,42, neutralnie, plus 0,02 od wczoraj. Ryzyko łączne 0,38.');
     expect(l.some((x) => x.includes('Strach i chciwość: 30, strach.'))).toBe(true);
-    expect(l.some((x) => x.includes('kup 2 razy, czyli 200 dolarów'))).toBe(true);
+    expect(l.some((x) => x.includes('kup 2 razy.'))).toBe(true);
     expect(l.some((x) => x.startsWith('Najbliżej z makro: CPI w '))).toBe(true);
     expect(l.some((x) => x.includes('sezon bitcoina'))).toBe(true);
     const none = morningLines({ ...base, price: null, risk: null, fng: null, dca: null, tide: null, event: null, dvol: null, alt: null });

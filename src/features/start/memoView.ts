@@ -9,7 +9,7 @@ import { stressRows } from '../../math/macroStress';
 import { getData } from '../../core/store';
 import { cachedInterest, interestScore } from '../../core/interestData';
 import { bottomWatch, liquidityRisk, tideBoat, topWatch } from '../../math/compass';
-import { dcaSuggestion } from '../../math/dcaPlan';
+import { dcaBand } from '../../math/dcaPlan';
 import { liqInput, liqMover, watchInput } from '../compass/compassView';
 import { loadCycleGauges } from '../../core/chainExtra';
 import { upcoming } from '../macro/events';
@@ -126,7 +126,7 @@ function memoLines(): { head: string; cls: string; rows: Array<[string, string, 
   const b = bottomWatch(w);
   const t = topWatch(w);
   const ev = upcoming(6).filter((e) => e.t < Date.now() + 7 * DAY);
-  const sg = cur.risk == null ? null : dcaSuggestion(cur.risk, cur.price, { base: Number(localStorage.getItem('cm_base') ?? 100) || 100, sellBase: Number(localStorage.getItem('cm_sb') ?? 100) || 100, sellPct: Number(localStorage.getItem('cm_sp') ?? 0) || 0, hold: 0 });
+  const dcaB = cur.risk == null ? null : dcaBand(cur.risk);
   const wi = cachedInterest();
   const is = wi ? interestScore(wi.pts) : null;
   const zone = zoneName;
@@ -154,7 +154,7 @@ function memoLines(): { head: string; cls: string; rows: Array<[string, string, 
     ...((): Array<[string, string, Record<string, unknown>]> => { const l = linksLine(); return l ? [['Powiązania', l, { page: 'analiza', feat: 'correlation' }]] : []; })(),
     ['Makro 7 dni', ev.length ? ev.map((e) => `${e.short} ${new Date(e.t).toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric' })}`).join(', ') + '.' : 'Brak ważnych publikacji w tym tygodniu.', { page: 'analiza', an: 'macro', mc: 1 }],
     ...regsSoon(30).slice(0, 1).map((r): [string, string, Record<string, unknown>] => ['Regulacje', `${r.title} (${r.region}) za ${regDays(r)} dni.`, { page: 'analiza', feat: 'calendar' }]),
-    ['Plan DCA', sg ? `${sg.label}${sg.side === 'buy' ? ` (${Math.round(sg.usd)} USD)` : ''}. Plan wykonujesz bez względu na nastrój.` : '—', { page: 'start', sheet: 'dca' }],
+    ['Plan DCA', dcaB == null ? '—' : `${dcaB > 0 ? `Kup ${dcaB}x` : dcaB < 0 ? `Sprzedaj ${-dcaB}y` : 'Trzymaj: dziś bez transakcji'}. Plan wykonujesz bez względu na nastrój.`, { page: 'start', find: 'w:dca' }],
   ];
   const diff = changes(cur, prev);
   const head = tb ? tb.title : 'Czekam na komplet danych';

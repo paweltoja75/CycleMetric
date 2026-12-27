@@ -3,7 +3,7 @@ import { pathLabel } from '../layout';
 /** Indeks wyszukiwarki: każde miejsce w aplikacji z kluczowymi słowami i adresem nawigacji. */
 
 export interface NavTarget {
-  page: 'start' | 'analiza' | 'raporty' | 'wiecej';
+  page: 'start' | 'analiza' | 'raporty' | 'wiecej' | 'kula';
   /** zakładka Analizy (features/layout.ts); stare: terminal */
   an?: 'terminal' | 'kompas' | 'chart' | 'risk' | 'macro' | 'cycles';
   /** podzakładka (id z layout.ts) */
@@ -40,11 +40,11 @@ const RAW_INDEX: SearchEntry[] = [
   { title: 'Metryki: ryzyko, faza cyklu', where: 'Start', kw: 'metryki ryzyko faza cyklu', nav: { page: 'start', find: 'w:metrics' } },
   { title: 'Skala ryzyka', where: 'Start', kw: 'skala ryzyka power law strefy', nav: { page: 'start', find: 'w:riskscale' } },
   { title: 'Dynamic DCA', where: 'Start', kw: 'dca dynamiczne kupowanie mnożnik power law cowen reset ile inwestować sprzedaż', nav: { page: 'start', find: 'w:dca' } },
-  { title: 'Ustawienia Dynamic DCA', where: 'Start · arkusz', kw: 'dca kwota bazowa sprzedaż ustawienia', nav: { page: 'start', sheet: 'dca' } },
+  { title: 'Ustawienia Dynamic DCA', where: 'Kula Śnieżna · arkusz', kw: 'dca kwota bazowa sprzedaż ustawienia', nav: { page: 'kula', sheet: 'dca' } },
   { title: 'Cykl i średnie', where: 'Start', kw: 'średnie sma ema 20w 21w 50w 200w 200d mayer cykl faza ath analiza cyklu kluczowe', nav: { page: 'start', find: 'w:avgs' } },
   { title: 'Rano w 30 s: skrót dnia', where: 'Start', kw: 'rano dziś w skrócie skrót podsumowanie posłuchaj radar struktura memo więcej życie smith kowalski kowalska ceny sklep mleko kredyt firma', nav: { page: 'start', find: 'w:morning' } },
   { title: 'Jastrząb czy gołąb: polityka Fed', where: 'Start', kw: 'jastrząb gołąb jastrzębia gołębia polityka fed licznik zacieśnianie luzowanie stopy najbliższe wydarzenie makro dane odczyt prognoza pkb pce cpi', nav: { page: 'start', find: 'w:macro' } },
-  { title: 'Portfel i aktywa', where: 'Start · arkusz', kw: 'portfel aktywa ilość średnia cena zakupu holdings kula', nav: { page: 'start', sheet: 'hold' } },
+  { title: 'Portfel i aktywa', where: 'Kula Śnieżna · arkusz', kw: 'portfel aktywa ilość średnia cena zakupu holdings kula', nav: { page: 'kula', sheet: 'hold' } },
   // Analiza: Terminal
   { title: 'Terminal: podsumowanie', where: 'Analiza · Terminal', kw: 'terminal wycena cyklu dystans do średnich tempo dca zegar cyklu spadek od ath', nav: A('terminal', { find: 'Podsumowanie' }) },
   { title: 'Szybki kalkulator', where: 'Analiza · Terminal', kw: 'kalkulator kwota ilość jednostek', nav: A('terminal', { find: 'Szybki kalkulator' }) },
@@ -101,12 +101,12 @@ const RAW_INDEX: SearchEntry[] = [
   { title: 'Wiedza', where: 'Raporty', kw: 'wiedza edukacja cowen keynote', nav: { page: 'analiza', feat: 'know' } },
   // Więcej
   { title: 'Workspace (układ pulpitu)', where: 'Więcej', kw: 'workspace układ pulpitu profil karty', nav: { page: 'wiecej', feat: 'workspace' } },
-  { title: 'Kula Śnieżna i cel', where: 'Więcej', kw: 'kula śnieżna snowball cel symulator zysk strata pnl portfel', nav: { page: 'wiecej', feat: 'snow' } },
+  { title: 'Kula Śnieżna i cel', where: 'Kula Śnieżna', kw: 'kula śnieżna snowball cel symulator zysk strata pnl portfel', nav: { page: 'kula', feat: 'snow' } },
   { title: 'Centrum danych', where: 'Więcej', kw: 'centrum danych źródła fred klucz etf binance mempool status', nav: { page: 'wiecej', sheet: 'info:data' } },
   { title: 'Strategia: opisz, udostępnij, wczytaj', where: 'Więcej', kw: 'strategia plan udostępnij kolega wczytaj kod podziel się', nav: { page: 'wiecej', feat: 'strategy' } },
   { title: 'Wyciąg danych i kopia', where: 'Ustawienia', kw: 'wyciąg dane eksport pobierz ai analiza kopia import json backup przywróć', nav: { page: 'start', sheet: 'set' } },
   { title: 'Profil inwestora (quiz)', where: 'Więcej · Strategia', kw: 'profil inwestora quiz ankieta horyzont ryzyko ostrożny zrównoważony dynamiczny', nav: { page: 'wiecej', feat: 'strategy' } },
-  { title: 'Moje cele (samochód, dom, kredyt)', where: 'Więcej · Kula Śnieżna', kw: 'cele moje cele samochód auto dom mieszkanie kredyt spłata oszczędzanie motywacja postęp', nav: { page: 'wiecej', feat: 'lifegoals' } },
+  { title: 'Moje cele (samochód, dom, kredyt)', where: 'Kula Śnieżna', kw: 'cele moje cele samochód auto dom mieszkanie kredyt spłata oszczędzanie motywacja postęp', nav: { page: 'kula', feat: 'lifegoals' } },
   { title: 'Rano w 30 s', where: 'Start', kw: 'rano poranek skrót 30 sekund posłuchaj czytaj na głos mowa widget podsumowanie dnia', nav: { page: 'start', find: 'w:morning' } },
   { title: 'Zmienność opcji (DVOL)', where: 'Analiza · Ryzyko · Opcje', kw: 'dvol deribit opcje zmienność implikowana vix zrealizowana premia volatility', nav: A('risk', { rk: 4 }) },
   { title: 'Wygasania opcji', where: 'Analiza · Ryzyko · Opcje', kw: 'wygasanie opcji expiry deribit max pain put call open interest kwartalne piątek', nav: A('risk', { rk: 4, find: 'Wygasania opcji' }) },

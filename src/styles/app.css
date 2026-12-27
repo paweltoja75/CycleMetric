@@ -96,8 +96,7 @@ svg[style*="width:100%"]{height:auto}
 .wh:active{background:var(--d)}
 @media (prefers-reduced-motion:reduce){.flash{transition:none}}
 
-/* Tryb prywatny: kwoty osobiste rozmyte (portfel, rejestr, kwota DCA). */
-[data-priv=on] :is(#pv,#prow,#ptick0,#amt,.snowc b,.snowc .src,.snowc .m .sm,[data-feat=ledger] b,[data-feat=ledger] .row .sm,[data-feat=ledger] details,[data-feat=ledger] input,[data-feat=ledger] canvas){filter:blur(7px);user-select:none}
+/* Pytanie przed wyłączeniem trybu prywatnego. */
 .privdlg{width:min(90vw,400px);padding:20px;background:var(--s);color:var(--t);border:1px solid var(--b);border-radius:20px}
 .privdlg::backdrop{background:rgba(0,0,0,.6)}
 .privdlg p{margin:8px 0 18px;color:var(--t2);font-size:14px}

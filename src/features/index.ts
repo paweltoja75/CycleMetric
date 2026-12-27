@@ -37,6 +37,8 @@ import { mountRiskHistory } from './risk/riskHistoryView';
 import { mountLeverage } from './sentiment/leverageView';
 import { mountFng } from './sentiment/fngView';
 import { mountLedger } from './portfolio/ledgerView';
+import { mountMyDca, mountSnow, openDcaConfig, openHoldEdit } from './portfolio/kulaView';
+import { mountJarvisSettings } from './settings/jarvisView';
 import { mountAnalog } from './cycles/analogView';
 import { mountAcademy, mountCompass, mountDrawdown, mountMidtermMonths, mountWatch } from './compass/compassView';
 import { mountHoldAdd } from './portfolio/holdAddView';
@@ -107,6 +109,9 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
   leverage: mountLeverage,
   fng: mountFng,
   ledger: mountLedger,
+  snow: mountSnow,
+  mydca: mountMyDca,
+  jarvis: mountJarvisSettings,
   holdadd: mountHoldAdd,
   snowchart: mountSnowChart,
   loukas: mountLoukas,
@@ -170,6 +175,7 @@ declare global {
 export function initFeatures(): void {
   window.__CM_FEAT__ = mountFeatures;
   window.__CM_FIND__ = findAndFlash;
+  window.__CM_KULA_SHEET__ = (s) => (s === 'dca' ? openDcaConfig() : openHoldEdit());
   document.addEventListener('click', (e) => {
     if ((e.target as HTMLElement).closest('[data-help],#d-help')) { openHelp(); return; }
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-nav]');

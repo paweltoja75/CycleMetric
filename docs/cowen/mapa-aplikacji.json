@@ -423,35 +423,14 @@
       "sciezka": "Więcej",
       "karty": [
         {
-          "id": "snow",
-          "nazwa": "Kula Śnieżna",
-          "co_pokazuje": "Wartość portfela, wynik (także po podatku Belki 19%) i cel nominalny."
+          "id": "kulabtn",
+          "nazwa": "Przycisk Kuli Śnieżnej",
+          "co_pokazuje": "Sam przycisk do ekranu Kula Śnieżna, bez kwot. Znika po wyłączeniu karty w Ustawieniach."
         },
         {
           "id": "helpcard",
           "nazwa": "Pomoc",
           "co_pokazuje": "Pomoc, lista zmian i wersja aplikacji."
-        }
-      ]
-    },
-    {
-      "sciezka": "Więcej → Plan i zakupy",
-      "przelacznik": "wq-plan",
-      "karty": [
-        {
-          "id": "ledger",
-          "nazwa": "Rejestr zakupów",
-          "co_pokazuje": "Wpisy zakupów, średnia cena, wynik, CSV, import z Binance."
-        },
-        {
-          "id": "lifegoals",
-          "nazwa": "Moje cele",
-          "co_pokazuje": "Cele życiowe (auto, dom, kredyt) z postępem; trzy koszyki Yusko (płynność, stay-rich, get-rich)."
-        },
-        {
-          "id": "goals",
-          "nazwa": "Cele 5/10/20 lat",
-          "co_pokazuje": "Symulacja celów długoterminowych."
         }
       ]
     },
@@ -483,6 +462,42 @@
           "id": "changelog",
           "nazwa": "Co nowego",
           "co_pokazuje": "Lista zmian w wersjach."
+        }
+      ]
+    },
+    {
+      "sciezka": "Kula Śnieżna",
+      "karty": [
+        {
+          "id": "snow",
+          "nazwa": "Kula Śnieżna",
+          "co_pokazuje": "Wartość portfela i wynik, wykres wartości w czasie, cel nominalny i czas do celu. Ekran za PIN-em, jedyne miejsce z prywatnymi kwotami; w trybie prywatnym „•••”."
+        },
+        {
+          "id": "mydca",
+          "nazwa": "DCA dziś",
+          "co_pokazuje": "Kwota zakupu albo sprzedaży według pasma ryzyka, wpis sugestii do rejestru, zakupy BTC w tym i poprzednim miesiącu, ustawienia kwot Dynamic DCA."
+        }
+      ]
+    },
+    {
+      "sciezka": "Kula Śnieżna → Plan i zakupy",
+      "przelacznik": "wq-plan",
+      "karty": [
+        {
+          "id": "ledger",
+          "nazwa": "Rejestr zakupów",
+          "co_pokazuje": "Wpisy zakupów, średnia cena, wynik, CSV, import z Binance."
+        },
+        {
+          "id": "lifegoals",
+          "nazwa": "Moje cele",
+          "co_pokazuje": "Cele życiowe (auto, dom, kredyt) z postępem; trzy koszyki Yusko (płynność, stay-rich, get-rich)."
+        },
+        {
+          "id": "goals",
+          "nazwa": "Cele 5/10/20 lat",
+          "co_pokazuje": "Symulacja celów długoterminowych."
         }
       ]
     }

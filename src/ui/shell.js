@@ -35,6 +35,8 @@ const ic={
 const S=n=>`<svg viewBox="0 0 24 24"${n==='gear'?' class="gear"':''}>${ic[n]}</svg>`;
 const tabs=[['start','Start','home'],['analiza','Analiza','an'],['raporty','Raporty','rep'],['wiecej','Więcej','more']];
 let cur='start';
+// Sam przycisk do Kuli Śnieżnej, bez kwot. Znika, gdy karta jest wyłączona w Ustawieniach.
+const kulaBtn=l=>window.__CM_KULA__&&!window.__CM_KULA__.enabled()?'':`<button data-w="snow" ${l?`data-lvl="${l}" `:''}class="card" data-nav='{"page":"kula"}' style="width:100%;text-align:left;display:block"><div class="row"><span style="display:flex;gap:12px;align-items:center"><span style="color:var(--p)">${S('snow')}</span><span><b>Kula Śnieżna</b><br><span class="sm">Aktywa, zakupy, cele i kwota DCA. Wejście z PIN-em.</span></span></span><span class="mut">›</span></div></button>`;
 const startHTML=()=>`
 <button class="fresh" data-info="data" style="width:100%"><span class="dot" style="background:${srcDot()}"></span><span>${srcTxt()}</span><span class="sm">· ${LV.time} · szczegóły</span><span style="margin-left:auto">›</span></button>
 <div data-feat="update"></div><div data-feat="alerts"></div>
@@ -52,35 +54,34 @@ const startHTML=()=>`
  <div class="row sm"><span>0,00</span><b id="rtxt" style="color:var(--t);font-size:13px">${fr(LV.risk)} · ${rlab(LV.risk)}</b><span>1,00</span></div></section>
 <button data-w="fng" data-lvl="s" class="card" style="width:100%;text-align:left;display:block" data-nav='{"page":"analiza","feat":"fng"}'><div data-feat="fng-gauge"></div></button>
 <section data-w="quick" data-lvl="s" class="card"><div data-feat="quick"></div></section>
-<section data-w="dca" class="card"><div class="row"><h2>Dynamic DCA</h2><span style="display:flex;align-items:center;gap:6px"><span class="chip" id="simlab" style="display:none;color:var(--wa)">Symulacja</span><button class="ib" data-cfg="dca" aria-label="Ustawienia DCA"><svg class="gear" viewBox="0 0 24 24"><path d="M10.93 4.48 L10.80 1.87 L13.20 1.87 L13.07 4.48 L16.56 5.92 L18.31 3.99 L20.01 5.69 L18.08 7.44 L19.52 10.93 L22.13 10.80 L22.13 13.20 L19.52 13.07 L18.08 16.56 L20.01 18.31 L18.31 20.01 L16.56 18.08 L13.07 19.52 L13.20 22.13 L10.80 22.13 L10.93 19.52 L7.44 18.08 L5.69 20.01 L3.99 18.31 L5.92 16.56 L4.48 13.07 L1.87 13.20 L1.87 10.80 L4.48 10.93 L5.92 7.44 L3.99 5.69 L5.69 3.99 L7.44 5.92Z M15.3 12A3.3 3.3 0 1 0 8.7 12A3.3 3.3 0 1 0 15.3 12Z"/></svg></button></span></div>
- <div class="row" style="align-items:end;margin-top:8px"><div><div class="sm" id="mlab">Mnożnik</div><div class="big" id="mult">+4x</div></div><div style="text-align:right"><div class="sm" id="alab" style="max-width:190px"></div><div class="big" id="amt">250 USD</div></div></div>
+<section data-w="dca" class="card"><div class="row"><h2>Dynamic DCA</h2><span style="display:flex;align-items:center;gap:6px"><span class="chip" id="simlab" style="display:none;color:var(--wa)">Symulacja</span></span></div>
+ <div class="row" style="align-items:end;margin-top:8px"><div><div class="sm" id="mlab">Mnożnik</div><div class="big" id="mult">+4x</div></div><div class="sm" id="alab" style="max-width:190px;text-align:right"></div></div>
  <div class="zones" id="zones" style="grid-template-columns:repeat(11,1fr);align-items:end"></div>
  <div class="row sm"><b id="zname" style="color:var(--t)">DCA IN+</b><span>Pasma co ok. 0,09</span></div>
  <div class="eb" style="margin-top:14px">Symulator „co jeśli” · ryzyko</div>
  <input type="range" id="sim" min="0" max="100" value="${R0()}" aria-label="Ryzyko w symulatorze">
  <div class="row"><span class="sm">To symulacja, nie zlecenie. Aplikacja nie wykonuje transakcji.</span><button class="chip" id="simreset" style="min-height:36px">Reset</button></div></section>
 <section data-w="avgs" data-lvl="s" class="card"><div class="row"><h2>Cykl i średnie</h2><span class="chip ${rcls(LV.risk)}">${LV.regime}</span></div>${[['20W SMA',LV.sma20],['21W EMA',LV.ema21],['200W SMA',LV.sma200]].map(r=>`<div class="row sm" style="margin-top:8px"><span>${r[0]}</span><span>${r[1]?f0(r[1])+' USD · cena '+sg((PX.BTC/r[1]-1)*100,0)+'%':'—'}</span></div>`).join('')}<div class="row sm" style="margin-top:8px"><span>Spadek od ATH</span><span>${sg(LV.ath,0)}%</span></div><button class="sbtn" data-avgmore style="margin-top:10px;background:transparent">Historia ryzyka i średnie ›</button></section>
-<section data-w="snow" data-lvl="s" class="card"><div class="row"><div style="display:flex;gap:12px;align-items:center"><span style="color:var(--p)">${S('snow')}</span><div><h2>Kula Śnieżna</h2><span class="sm">Wartość portfela w USD</span></div></div><button class="ib" data-cfg="hold" aria-label="Ustawienia Kuli Śnieżnej"><svg class="gear" viewBox="0 0 24 24"><path d="M10.93 4.48 L10.80 1.87 L13.20 1.87 L13.07 4.48 L16.56 5.92 L18.31 3.99 L20.01 5.69 L18.08 7.44 L19.52 10.93 L22.13 10.80 L22.13 13.20 L19.52 13.07 L18.08 16.56 L20.01 18.31 L18.31 20.01 L16.56 18.08 L13.07 19.52 L13.20 22.13 L10.80 22.13 L10.93 19.52 L7.44 18.08 L5.69 20.01 L3.99 18.31 L5.92 16.56 L4.48 13.07 L1.87 13.20 L1.87 10.80 L4.48 10.93 L5.92 7.44 L3.99 5.69 L5.69 3.99 L7.44 5.92Z M15.3 12A3.3 3.3 0 1 0 8.7 12A3.3 3.3 0 1 0 15.3 12Z"/></svg></button></div>
-<div class="price" id="pv" style="font-size:28px">—</div><div id="pbar" style="display:flex;gap:3px;height:10px;margin:10px 0"></div><div id="prow"></div>
-<div class="sm" id="ptick0" style="margin-top:6px">${(()=>{const k=snowCalc();return (k.pct==null?"":(k.pnl>=0?"Zysk ":"Strata ")+sg(k.pct)+"% · ")+"cel "+Math.round(k.prog*100)+"% z "+f0(GOAL.target)+" USD"})()}</div>
-<div data-feat="snowchart"></div><button class="sbtn" data-go="wiecej" style="margin-top:10px;background:transparent">Szczegóły Kuli Śnieżnej ›</button></section>
+${kulaBtn("s")}
 <button class="sbtn" id="snap" data-lvl="s" style="margin-top:12px">+ Zapisz migawkę do BRIEF</button>
 `;
 function render(){
+ const K=window.__CM_KULA__;if(cur==='kula'&&!(K&&K.isOpen()))cur='start';
  const v=document.getElementById('view');
- v.innerHTML=cur==='start'?startHTML():cur==='analiza'?anHTML():cur==='raporty'?repHTML():cur==='wiecej'?moreHTML():`<p class="eb">${tabs.find(t=>t[0]===cur)[1]}</p><h1>${tabs.find(t=>t[0]===cur)[1]}</h1><div class="ph">Ekran w budowie.<br>Najpierw ustalamy wygląd Startu.</div>`;
- document.getElementById('nav').innerHTML=tabs.map(t=>`<button data-go="${t[0]}" ${t[0]===cur?'aria-current="page"':''}>${S(t[2])}${t[1]}</button>`).join('');
+ v.innerHTML=cur==='start'?startHTML():cur==='analiza'?anHTML():cur==='raporty'?repHTML():cur==='wiecej'?moreHTML():cur==='kula'?kulaHTML():`<p class="eb">${tabs.find(t=>t[0]===cur)[1]}</p><h1>${tabs.find(t=>t[0]===cur)[1]}</h1><div class="ph">Ekran w budowie.<br>Najpierw ustalamy wygląd Startu.</div>`;
+ document.getElementById('nav').innerHTML=tabs.map(t=>`<button data-go="${t[0]}" ${t[0]===(cur==='kula'?'wiecej':cur)?'aria-current="page"':''}>${S(t[2])}${t[1]}</button>`).join('');
  v.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));bind();bindA();bindB();paint();if(window.__CM_FEAT__)window.__CM_FEAT__(v);
  document.querySelectorAll('#nav [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+ if(cur!=='kula'&&K)K.left();
 }
+window.addEventListener('cm-kula',()=>{if(cur!=='kula')render()});
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
 function bands(r){const e=[.09,.18,.27,.36,.45];for(let i=0;i<5;i++)if(r<e[i])return 5-i;if(r<.55)return 0;const s=[.64,.73,.82,.91];for(let i=0;i<4;i++)if(r<s[i])return-(i+1);return-5}
 function sim(v){const r=v/100;$('mk').style.left=v+'%';const st=rlab(r);$('rtxt').textContent=r.toFixed(2).replace('.',',')+' \u00b7 '+st+(v!==R0()?' (symulacja)':'');
- const m=bands(r),btc=(HOLD.find(x=>x.t==='BTC')||{a:0}).a,sy=sellPct>0?btc*sellPct/100*PX.BTC:sellBase,mu=$('mult'),am=$('amt');
+ const m=bands(r),mu=$('mult');
  $('mlab').textContent=m>0?'Mno\u017cnik zakupu (x)':m<0?'Mno\u017cnik sprzeda\u017cy (y)':'Mno\u017cnik';
  mu.textContent=m>0?'+'+m+'x':m<0?'\u2212'+(-m)+'y':'0';mu.style.color=m>0?'var(--ok)':m<0?'var(--er)':'';
- am.textContent=m>0?'Kup '+f0(m*baseUsd)+' USD':m<0?'Sprzedaj '+f0(-m*sy)+' USD':'0 USD';am.style.color=mu.style.color;
- $('alab').textContent=m>0?'Sugestia (x = '+f0(baseUsd)+' USD)':m<0?'Sugestia (y = '+f0(sy)+' USD'+(sellPct>0?', '+sellPct+'% BTC':'')+')':'Trzymaj: nie kupuj i nie sprzedawaj';
+ $('alab').textContent=m===0?'Trzymaj: nie kupuj i nie sprzedawaj':'Kwotę widać w Kuli Śnieżnej';
  $('zname').textContent=m>0?(m===5?'ALL-IN':'KUP '+m+'x'):m<0?'SPRZEDAJ '+(-m)+'y':'HOLD';
  const ai=m>0?5-m:m===0?5:5-m;$('zones').innerHTML=Array.from({length:11},(_,i)=>`<span style='height:${i===ai?16:8}px;background:${i<5?'var(--ok)':i===5?'var(--t3)':'var(--er)'};opacity:${i===ai?1:.3}'></span>`).join('');
  $('simlab').style.display=v!==R0()?'inline-flex':'none'}
@@ -90,7 +91,7 @@ const INFO={
  ma:['Cena a kluczowe średnie','Procentowy dystans ceny BTC od średnich: 20W SMA i 21W EMA (wstęga wsparcia hossy, BMSB), 50W SMA (trend średni), 200W SMA (historyczna podłoga bessy) i 200D SMA (Mayer Multiple).','Cena nad wstęgą BMSB zwykle oznacza hossę, długie przebywanie pod nią bessę. Zbliżanie się do 200W SMA historycznie dawało najlepsze okazje długoterminowe.','Średnie są opóźnione i nie przewidują przyszłości. W każdym cyklu reagowały trochę inaczej, a malejące zwroty przesuwają progi.'],
  cycle:['Faza cyklu','Pozycja w orientacyjnym rytmie halvingowym (rok 3 z 4 ≈ 75%).','Rośnie wraz z upływem czasu, nie z ceną. To oś czasu, a nie sygnał.','Historyczny rytm nie gwarantuje powtórzenia. Traktuj jako kontekst.']};
 window.__CM_SHEET2__=(t,h)=>sheet2(t,h);
-function sheet2(t,h){$('s2t').textContent=t;$('s2b').innerHTML=h;closeAll();$('sheet2').classList.add('on');$('scrim').classList.add('on')}
+function sheet2(t,h){closeAll();$('s2t').textContent=t;$('s2b').innerHTML=h;$('sheet2').classList.add('on');$('scrim').classList.add('on')}
 function info(k){
  if(INFO[k]){const i=INFO[k].slice();if(k==='risk'){let m='cowen';try{m=JSON.parse(localStorage.getItem('cm_risk_model')||'"cowen"')}catch(e){}i[0]+=m==='pl'?' (Power Law)':m==='mix'?' (Cowen + Power Law)':' (w stylu Cowena)';i[1]=m==='pl'?'Położenie ceny względem długoterminowego trendu potęgowego BTC (Power Law), przeskalowane na historii od 2017: 0 to najtańsze obszary, 1 to najbardziej przegrzane.':(m==='mix'?'Średnia dwóch modeli: w stylu Cowena i Power Law. ':'')+'Model w stylu wskaźnika ryzyka Benjamina Cowena: logarytm ceny do średniej z 374 dni, skalowany czasem od bloku genezy, przeskalowany na całej historii od 2010 r. 0 to dna cykli (2011, 2015, 2018, 2022), 1 to szczyty. Otwarta replika, nie jego oryginalna formuła.'}return sheet2(i[0],`<h3>Co to mierzy?</h3><p>${i[1]}</p><h3>Jak czytać ruch w górę i w dół?</h3><p>${i[2]}</p><h3>Pułapki i zastrzeżenia</h3><p>${i[3]}</p><p class="sm" style="margin-top:12px">${LV.live?(k==='risk'?'Liczone z dziennych i tygodniowych zamknięć BTC/USD (Bitstamp, Binance; przed 2011 r. CoinDesk).':'Liczone z tygodniowych świec BTC/USD (Binance).'):'Wartości przykładowe, brak danych rynkowych.'}</p>`)}
  if(k==='data'){const X=LV.ext||{},st=(o,ok)=>o?[ok(o),'ok']:['Niedostępne','wa'];
@@ -121,7 +122,7 @@ const LY=window.__CM_LAYOUT__;
 const SHF={
 wycena:()=>`<div class='card'><div class='row'><h2>Szczegóły wyceny</h2><span class='chip'>zamknięta świeca</span></div>${[['Wycena cyklu',rlab(LV.risk),'Ryzyko '+fr(LV.risk)+' · pasmo '+mstr(LV.risk)+'.'],['Dystans do średnich',sg(LV.d20)+'% / 20W','Odległość ceny od 20W SMA, 21W EMA i 200W SMA.'],['Tempo DCA i bufor',mstr(LV.risk),'Pasma ryzyka: kupno x do 5x, HOLD 0,45–0,55, sprzedaż y do 5y. Bufor histerezy ogranicza skakanie na granicy pasma.'],['Spadek od ATH',sg(LV.ath,0)+'%','Odległość ceny od szczytu (ATH zamknięcia tygodnia '+f0(LV.athPrice)+' USD).']].map(r=>`<details class='rw'><summary><span>${r[0]}</span><b>${r[1]}</b></summary><p class='sm'>${r[2]}</p></details>`).join('')}<div data-feat='sthregime'></div></div>`,
 kalkulator:()=>`<div class='card'><h2>Szybki kalkulator</h2><label class='sm' for='ca'>Kwota (USD)</label><input class='fld' id='ca' inputmode='decimal' value='250'><label class='sm' for='cp'>Cena wejścia</label><input class='fld' id='cp' inputmode='decimal' value='${Math.round(PX.BTC)}'><div class='row'><span class='mut'>Ilość</span><b class='big' id='cu'>—</b></div><p class='sm'>Symulacja. Aplikacja nie wykonuje zleceń.</p><div data-feat='horizon'></div></div>`,
-poziomy:()=>lvl(),season:()=>season(),mapa:()=>mapa(),snow:()=>snowHTML(),
+poziomy:()=>lvl(),season:()=>season(),mapa:()=>mapa(),kulabtn:()=>kulaBtn(''),
 chartlab:()=>`<div class='card cc' style='padding:10px 0'><div id='cl-root'></div><p class='sm' style='padding:0 12px'>Jeden palec: przewijanie. Dwa palce: powiększenie. Przytrzymaj: kursor z ceną i datą. Przeciągnij oś cen w górę/dół: skala. Dotknij rysunku, żeby go przenieść, zablokować albo usunąć.</p></div>`,
 risknow:()=>`<div class='card'><div class='row'><h2>Wskaźnik ryzyka</h2><button class='i' data-info='risk' aria-label='Informacje'>ⓘ</button></div><div class='big' style='margin-top:6px'>${fr(LV.risk)} <span class='chip ${rcls(LV.risk)}' style='vertical-align:middle'>${rlab(LV.risk)}</span></div><div class='scale'><div class='mk' style='left:${R0()}%'></div></div><div class='sm'>${LV.riskPrev==null?'Brak poprzedniego odczytu':'Zmiana w 7 dni: '+sg(LV.risk-LV.riskPrev,2)}</div></div>`,
 markers:()=>{const ML=window.__CM_CHART__?window.__CM_CHART__.markers():[];return `<details class='card' id='mk-box'${window.__mkOpen?' open':''}><summary style='cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px'><h2 style='margin:0'>Markery na wykresie</h2><span class='sm'>${ML.filter(m=>m.on).length} z ${ML.length} włączonych ▾</span></summary>${ML.map(m=>`<label class='src'><span>${esc(m.label)}<br><span class='sm'>${new Date(m.t).toLocaleDateString('pl-PL')}</span></span><input type='checkbox' data-mk='${m.id}' ${m.on?'checked':''} style='margin-left:auto;width:22px;height:22px;accent-color:var(--p)'>${m.custom?`<button class='ib' data-mkdel='${m.id}' aria-label='Usuń marker'><svg viewBox='0 0 24 24'><path d='M6 6l12 12M18 6L6 18'/></svg></button>`:''}</label>`).join('')}<div class='eb' style='margin-top:12px'>Własny marker</div><input class='fld' id='mk-d' type='date'><input class='fld' id='mk-l' placeholder='Opis, np. CPI, FOMC, moje wejście'><button class='sbtn' id='mk-add'>+ Dodaj marker</button><p class='sm'>Włączone markery pokazują się w Chart Lab jako pionowe linie.</p></details>`},
@@ -136,7 +137,7 @@ function anHTML(){const T=LY.LAYOUT.filter(t=>t.page==='analiza');if(!tabOf(an))
 function bindA(){
  document.querySelectorAll('[data-an]').forEach(b=>b.onclick=()=>{an=b.dataset.an;render()});
  document.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{const [t,x]=b.dataset.sub.split(':');SUB[t]=x;render()});
- document.querySelectorAll('[data-swp]').forEach(b=>b.onclick=()=>{const [w,j]=b.dataset.swp.split(':');PICK[w]=+j;save('cm_sw',PICK);render()});
+ document.querySelectorAll('[data-swp]').forEach(b=>b.onclick=()=>{const [w,j]=b.dataset.swp.split(':');PICK[w]=+j;save('cm_sw',Object.assign(load('cm_sw',{}),{[w]:+j}));render()});
  const ca=$('ca'),cp=$('cp');if(ca){const u=()=>{const a=+ca.value.replace(',','.'),p=+cp.value.replace(',','.');$('cu').textContent=a>0&&p>0?(a/p).toFixed(6).replace('.',',')+' BTC':'—'};ca.oninput=cp.oninput=u;u()}
  if(window.__CM_CHART__&&$('cl-root'))window.__CM_CHART__.lab($('cl-root'));
 }
@@ -149,65 +150,25 @@ const NOTES=load('cm_notes',[]);window.__CM_NOTES__=NOTES;
 const PIN="<svg class='pin' viewBox='0 0 24 24'><path d='M9 3h6l-1 6 3 3H7l3-3zM12 12v9'/></svg>";
 function repHTML(){return subHTML(tabOf('raporty'))}
 function moreHTML(){return subHTML(tabOf('wiecej'))}
+// Ekran Kuli jest niewidoczny dla ułatwień dostępu. Kwoty wstawiają dopiero moduły, i to tylko przy otwartym zamku.
+function kulaHTML(){return `<div id="kula" aria-hidden="true">${subHTML(tabOf('kula'))}</div>`}
 function bindB(){drawAsset();applyWs();{const mb=$('mk-box');if(mb)mb.ontoggle=()=>{window.__mkOpen=mb.open}}if(window.__CM_CHART__){const C2=window.__CM_CHART__;document.querySelectorAll('[data-mk]').forEach(b=>b.onchange=()=>{const l=C2.markers();const m=l.find(x=>x.id===b.dataset.mk);if(m)m.on=b.checked;C2.setMarkers(l)});document.querySelectorAll('[data-mkdel]').forEach(b=>b.onclick=e=>{e.preventDefault();C2.setMarkers(C2.markers().filter(x=>x.id!==b.dataset.mkdel));render()});const ma=$('mk-add');if(ma)ma.onclick=()=>{const d=$('mk-d').value,l=$('mk-l').value.trim();if(!d||!l)return toast('Podaj datę i opis');const L2=C2.markers();L2.push({id:'u'+Date.now(),t:Date.parse(d+'T00:00:00Z'),label:l,on:true,custom:true});C2.setMarkers(L2);toast('Dodano marker');render()}}{const b=$('nt-save');if(b)b.onclick=()=>{const t=$('nt-t').value.trim(),x=$('nt-b').value.trim();if(!t&&!x)return toast('Wpisz tytuł albo treść');NOTES.unshift([t||'Notatka',new Date().toLocaleString('pl-PL',{dateStyle:'short',timeStyle:'short'}),x,$('nt-c').value,0,$('nt-s').checked?snapObj():null]);save('cm_notes',NOTES);toast('Zapisano notatkę');render()}}document.querySelectorAll('[data-mf]').forEach(b=>b.onclick=()=>{mf=+b.dataset.mf;render()});
  document.querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>{sn=+b.dataset.sn;render()});
  document.querySelectorAll('[data-ws]').forEach(b=>b.onclick=()=>{ws=+b.dataset.ws;save('cm_ws',ws);render();toast('Układ pulpitu: '+b.textContent+'. Zobacz ekran Start.')});document.querySelectorAll('[data-wsc]').forEach(b=>b.onchange=()=>{const k=b.dataset.wsc;WSC=b.checked?[...new Set(WSC.concat(k))]:WSC.filter(x=>x!==k);save('cm_ws_custom',WSC)});
  document.querySelectorAll('[data-toast]').forEach(b=>b.onclick=()=>toast(b.dataset.toast));
- document.querySelectorAll('[data-cfg]').forEach(b=>b.onclick=()=>b.dataset.cfg==='dca'?cfgDca():openHold());
  document.querySelectorAll('[data-avgmore]').forEach(b=>b.onclick=()=>window.__CM_NAV__({page:'analiza',feat:'riskhist'}));
  document.querySelectorAll('[data-macro]').forEach(b=>b.onclick=()=>window.__CM_NAV__({page:'analiza',feat:b.dataset.macro==='liq'?'liquidity':'calendar'}));
 }
 function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-let HOLD=load('cm_hold',[{t:'BTC',a:0}]),baseUsd=load('cm_base',100);
 const PX=Object.assign({BTC:59935.67,ETH:3120,SOL:148,LINK:14.2,XRP:2.1,ADA:.62,DOGE:.17,AVAX:34},LV.prices||{});
-const num=v=>+String(v).replace(',','.')||0;
-function paint(){const val=h=>PX[h.t]?h.a*PX[h.t]:null,tot=HOLD.reduce((s,h)=>s+(val(h)||0),0);window.__CM_PV__={tot,live:!!LV.live};
- paintAsset();const pv=$('pv');if(pv)pv.textContent=f0(tot)+' USD';
- const pr=$('prow');if(pr)pr.innerHTML=HOLD.map(h=>{const v=val(h);return `<div class='row sm' style='min-height:28px'><span><b style='color:var(--t)'>${h.t}</b> ${h.a.toLocaleString('pl-PL',{maximumFractionDigits:6})}</span><span>${v==null?'brak wyceny':f0(v)+' USD'+(tot?' \u00b7 '+Math.round(v/tot*100)+'%':'')}</span></div>`}).join('')||`<div class='sm'>Dodaj aktywa w ustawieniach (\u2699).</div>`;
- const pb=$('pbar');if(pb)pb.innerHTML=HOLD.filter(val).map((h,i)=>`<span style='flex:${val(h)};background:var(--p);opacity:${Math.max(.3,1-i*.2)};border-radius:4px'></span>`).join('');
- const pt=$('ptick');if(pt)pt.textContent=LV.live?'Ceny z Binance \u00b7 '+LV.time:'Ceny przyk\u0142adowe, symulowane';
- const sv=$('sval');if(sv)sv.textContent=f0(tot)+' USD'}
+function paint(){paintAsset()}
 setInterval(paint,3000);
-function setBase(v){if(!(v>0))return;baseUsd=v;save('cm_base',v);if($('sim'))sim(+$('sim').value)}
-function setSell(b,pc){if(b>0)sellBase=b;sellPct=pc;save('cm_sb',sellBase);save('cm_sp',sellPct);if($('sim'))sim(+$('sim').value)}
-function cfgDca(){const pc=sellPct>0;sheet2('Dynamic DCA \u00b7 ustawienia',`<p class='sm'>Pasma co ok. 0,09: po lewej kupno x do 5x, na \u015brodku HOLD (0,45\u20130,55), po prawej sprzeda\u017c y do 5y. Parametry mo\u017cna dostroi\u0107.</p><label class='sm' for='bu'>Baza zakupu x (USD)</label><input class='fld' id='bu' inputmode='decimal' value='${baseUsd}'><div class='pills'>${[50,100,250,500,1000].map(v=>`<button data-bq='${v}'>${v}</button>`).join('')}</div><label class='sm' for='sb'>Baza sprzeda\u017cy y (USD)</label><input class='fld' id='sb' inputmode='decimal' value='${sellBase}'><div class='pills'>${[100,200,500,1000].map(v=>`<button data-sq='${v}'>${v}</button>`).join('')}</div><label class='sm'>albo procent posiadanych BTC${pc?' (teraz '+sellPct+'%)':''}</label><div class='pills' style='flex-wrap:wrap'>${[10,20,30,40,50,60,70,80,90,100].map(v=>`<button data-sp='${sellPct===v?0:v}' class='${sellPct===v?'on':''}'>${v}%</button>`).join('')}</div><p class='sm'>${pc?'Sprzedaż liczona jako '+sellPct+'% posiadanych BTC. Dotknij ponownie, żeby wrócić do kwoty w USD.':'Teraz: stała kwota w USD. Wybierz procent, żeby liczyć sprzedaż od posiadanych BTC.'}</p><p class='sm'>Aplikacja nie wykonuje zlece\u0144. To sugestia do Twojej decyzji.</p>`);
- $('bu').oninput=e=>setBase(num(e.target.value));$('sb').oninput=e=>setSell(num(e.target.value),0);
- document.querySelectorAll('[data-bq]').forEach(b=>b.onclick=()=>{setBase(+b.dataset.bq);$('bu').value=b.dataset.bq});
- document.querySelectorAll('[data-sq]').forEach(b=>b.onclick=()=>{setSell(+b.dataset.sq,0);cfgDca()});
- document.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{setSell(0,+b.dataset.sp);cfgDca()})}
-window.__CM_HOLD_RELOAD__=()=>{HOLD=load('cm_hold',[{t:'BTC',a:0}]);if($('sheet2').classList.contains('on')&&$('s2b').querySelector('[data-feat=holdadd]'))cfgHold();paint();if(document.querySelector('.snowc'))render()};
-// W trybie prywatnym edycja aktywów pokazuje ilości, więc najpierw pytanie z odliczaniem (privacy.ts).
-function openHold(){const g=window.__CM_REVEAL__;if(g)g(cfgHold);else cfgHold()}
-window.__CM_CFG_HOLD__=openHold;
-function cfgHold(){sheet2('Kula \u015anie\u017cna \u00b7 aktywa',`<p class='sm'>Nowe zakupy dodawaj niżej: co, ile, po ile i kiedy. Trafiają do rejestru, a ilość i średnia cena poniżej liczą się same. Ręcznie możesz tu poprawić ilość i średnią cenę.</p><div class='row'><span class='sm'>Razem</span><b class='big' id='sval' style='font-size:22px'></b></div><div class='eb' style='margin-top:12px'>Masz teraz</div>`+(HOLD.length?`<div class='row sm' style='gap:8px;margin-top:6px;min-height:0'><span style='width:56px'>Aktywo</span><span style='flex:1'>Ilość (sztuk)</span><span style='flex:1'>Średnia cena zakupu (USD)</span><span style='width:44px'></span></div>`:'')+HOLD.map((h,i)=>`<div class='row' style='gap:8px;margin-top:8px'><b style='width:56px'>${h.t}</b><input class='fld' style='margin:0' inputmode='decimal' data-h='${i}' value='${String(h.a).replace('.',',')}' aria-label='Ilość ${h.t}' placeholder='Ilość'><input class='fld' style='margin:0' inputmode='decimal' data-hc='${i}' value='${h.c?String(+h.c.toFixed(h.c<10?4:2)).replace('.',','):''}' aria-label='Średnia cena zakupu ${h.t}' placeholder='Śr. cena USD'><button class='ib' data-del='${i}' aria-label='Usu\u0144 ${h.t}'><svg viewBox='0 0 24 24'><path d='M6 6l12 12M18 6L6 18'/></svg></button></div>`).join('')+`<div data-feat='holdadd'></div><div class='sm' id='ptick'></div><div class='eb' style='margin-top:16px'>Cel</div><label class='sm' for='g-t'>Cel nominalny (USD)</label><input class='fld' id='g-t' inputmode='decimal' value='${GOAL.target}'><label class='sm' for='g-m'>Wpłata miesięczna (USD)</label><input class='fld' id='g-m' inputmode='decimal' value='${GOAL.monthly}'><label class='sm' for='g-r'>Zakładany zwrot roczny (%)</label><input class='fld' id='g-r' inputmode='decimal' value='${GOAL.ret}'><label class='sm' for='g-i'>Inflacja (%)</label><input class='fld' id='g-i' inputmode='decimal' value='${GOAL.infl}'>`);
- ['g-t','g-m','g-r','g-i'].forEach(id=>$(id).oninput=()=>{GOAL={target:num($('g-t').value),monthly:num($('g-m').value),ret:num($('g-r').value),infl:num($('g-i').value)};save('cm_goal',GOAL)});
- document.querySelectorAll('[data-hc]').forEach(i=>i.oninput=()=>{HOLD[+i.dataset.hc].c=num(i.value);save('cm_hold',HOLD)});
- document.querySelectorAll('[data-h]').forEach(i=>i.oninput=()=>{HOLD[+i.dataset.h].a=num(i.value);save('cm_hold',HOLD);paint()});
- document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{HOLD.splice(+b.dataset.del,1);save('cm_hold',HOLD);cfgHold();paint()});
- if(window.__CM_FEAT__)window.__CM_FEAT__($('s2b'));paint()}
 
-let GOAL=load('cm_goal',{target:1000000,monthly:250,ret:15,infl:3});
-function snowCalc(){const priced=HOLD.filter(h=>PX[h.t]),val=priced.reduce((s,h)=>s+h.a*PX[h.t],0),wc=priced.filter(h=>h.c>0),cost=wc.reduce((s,h)=>s+h.a*h.c,0),valc=wc.reduce((s,h)=>s+h.a*PX[h.t],0),pnl=valc-cost,pct=cost>0?pnl/cost*100:null,prog=GOAL.target>0?val/GOAL.target:0;
- let v=val,m=0;const r=GOAL.ret/100/12;while(v<GOAL.target&&m<1200){v=v*(1+r)+GOAL.monthly;m++}
- const when=m<1200?new Date(new Date().getFullYear(),new Date().getMonth()+m,1):null,realT=when?GOAL.target/Math.pow(1+GOAL.infl/100,m/12):null;
- return{val,cost,pnl,pct,prog,m,when,realT,missing:Math.max(0,GOAL.target-val)}}
-function snowHTML(){const k=snowCalc(),pc=Math.min(100,k.prog*100);
- return `<div class='card snowc'><div class='row'><h2>Kula Śnieżna</h2>${k.pct==null?`<span class='chip'>dodaj cenę zakupu</span>`:`<span class='chip ${k.pnl>=0?'ok':'er'}'>${k.pnl>=0?'Zysk':'Strata'} ${sg(k.pct)}%</span>`}</div>
-<div class='grid' style='grid-template-columns:1fr 1fr'><div class='m'><span class='l'>Wartość portfela</span><b style='font-size:20px'>${f0(k.val)}</b><span class='sm'>USD</span></div><div class='m'><span class='l'>Wynik</span><b style='font-size:20px' class='${k.pnl>=0?'ok':'er'}'>${k.pct==null?'—':(k.pnl>=0?'+':'−')+f0(Math.abs(k.pnl))}</b><span class='sm'>USD${k.cost>0?' · koszt '+f0(k.cost):''}</span></div></div>
-${k.pnl>0&&k.pct!=null?`<div class='row sm' style='margin-top:6px'><span>Po podatku Belki (19%) przy sprzedaży dziś</span><b style='color:var(--t)'>+${f0(k.pnl*0.81)} USD · wartość netto ${f0(k.val-k.pnl*0.19)}</b></div>`:''}
-${HOLD.map(h=>{const v=PX[h.t]?h.a*PX[h.t]:null,p=h.c>0&&PX[h.t]?(PX[h.t]/h.c-1)*100:null;return `<div class='src sm'><span><b style='color:var(--t)'>${esc(h.t)}</b> ${h.a.toLocaleString('pl-PL',{maximumFractionDigits:8})}</span><span class='s ${p==null?'':p>=0?'ok':'er'}'>${v==null?'brak wyceny':f0(v)+' USD'}${p==null?'':' · '+sg(p)+'%'}</span></div>`}).join('')}
-<div class='eb' style='margin-top:16px'>Cel nominalny</div>
-<div class='row'><b class='big' style='font-size:22px'>${f0(GOAL.target)} USD</b><span class='sm'>${Math.round(pc)}%</span></div>
-<div style='height:10px;border-radius:6px;background:var(--d);margin:8px 0'><div style='width:${pc}%;height:100%;border-radius:6px;background:${pc>=100?'var(--ok)':'var(--p)'}'></div></div>
-<div class='row sm'><span>Brakuje</span><b style='color:var(--t)'>${f0(k.missing)} USD</b></div>
-<div class='row sm'><span>Przy ${f0(GOAL.monthly)} USD/mies. i ${GOAL.ret}% rocznie</span><b style='color:var(--t)'>${k.missing<=0?'cel osiągnięty':k.when?k.when.toLocaleDateString('pl-PL',{month:'long',year:'numeric'}):'powyżej 100 lat'}</b></div>
-${k.when&&k.missing>0?`<div class='row sm'><span>Za</span><b style='color:var(--t)'>${Math.floor(k.m/12)} lat ${k.m%12} mies.</b></div><div class='row sm'><span>Cel w dzisiejszych pieniądzach (inflacja ${GOAL.infl}%)</span><b style='color:var(--t)'>≈ ${f0(k.realT)} USD</b></div>`:''}
-<button class='sbtn' data-cfg='hold' style='margin-top:10px'>Edytuj aktywa i cel</button><p class='sm'>Symulacja, nie prognoza. Wartość i postęp zmieniają się z cenami Twoich aktywów.</p></div>`}
 const IC=(t,v,s,c)=>`<div class='row' style='min-height:44px;gap:8px;border-top:1px solid var(--d)'><span style='flex:1'>${t}<br><span class='sm'>${s}</span></span><b class='${c||''}'>${v}</b></div>`;
 
 const season=()=>`<div class='card'><h2>Kontekst sezonowy</h2>${[['Lato i Q4','Letnie odbicie bywa normalne. W Q4 korekta akcji cz\u0119sto zamyka\u0142a cykl spadkowy BTC.'],['Szczyt apatyczny','Mniej entuzjazmu przy szczycie to wolniejsza kapitulacja i wi\u0119cej fa\u0142szywych wybi\u0107 w obie strony.'],['Rok midterm','Got\u00f3wka bywa rozs\u0105dna w roku midterm, ale nie na 20 lat.']].map(r=>`<details class='rw'><summary><span>${r[0]}</span><span class='mut'>\u203a</span></summary><p class='sm'>${r[1]}</p></details>`).join('')}<button class='row' style='width:100%;text-align:left;background:none;border:0;color:inherit;min-height:44px;padding:0' data-nav='{"page":"analiza","feat":"cycles"}'><span>Lata przedwyborcze (2011, 2015, 2019, 2023)<br><span class='sm'>Porównywarka → Rok do roku → Przedwyborcze: krzywe i okno lokalnego szczytu</span></span><span class='mut'>›</span></button><p class='sm'>Wzorce historyczne to kontekst, nie sygna\u0142.</p></div>`;
-let sellBase=load('cm_sb',100),sellPct=load('cm_sp',0),pair='BTC/USD',CP=load('cm_pairs',[]);
+let pair='BTC/USD',CP=load('cm_pairs',[]);
 // Notowania par: BTC/USD na żywo z modelu, pozostałe z Binance przez most wykresów (cache 30 min). Bez wartości przykładowych.
 const CH=()=>window.__CM_CHART__;
 const PQ=p=>p==='BTC/USD'?{v:PX.BTC,ch:LV.chg,dec:2,unit:''}:(CH()&&CH().quote?CH().quote(p,()=>paintAsset()):null);
@@ -250,7 +211,10 @@ let mf=0;const DAY=864e5,NOW=()=>new Date();
 const SUPPLY=h=>{let s=0,r=50,x=h+1;while(x>0&&r>1e-8){const b=Math.min(x,210000);s+=b*r;x-=b;r/=2}return s};
 window.__CM_CUR__=()=>({page:cur,an,sub:SUB[cur==='analiza'?an:cur],picks:Object.fromEntries(LY.LAYOUT.flatMap(t=>t.subs.flatMap(x=>x.blocks.filter(b=>b.sw).map(b=>[b.sw,PICK[b.sw]||0])))),mf});
 const navSet=t=>{const r=LY.resolve(t);if(r.an)an=r.an;if(r.sub)SUB[r.page==='analiza'?an:r.page]=r.sub;Object.assign(PICK,r.picks);if(r.mf!=null)mf=r.mf;cur=r.page};
-window.__CM_NAV__=(t,quiet)=>{if(quiet){navSet(t);render();return}closeAll();navSet(t);render();scrollTo(0,0);setTimeout(()=>{if(t.sheet==='agg'&&window.__CM_FIND__)window.__CM_FIND__('w:agg');else if(t.sheet==='set')openSet();else if(t.sheet==='help')document.getElementById('d-help')?.click();else if(t.sheet==='dca')cfgDca();else if(t.sheet==='hold')openHold();else if(t.sheet&&t.sheet.indexOf('info:')===0)info(t.sheet.slice(5));if(t.find&&window.__CM_FIND__)window.__CM_FIND__(t.find)},80)};
+// Do Kuli prowadzi tylko zamek (kulaGate.ts): każdy adres Kuli i jej arkuszy idzie najpierw przez niego.
+const toKula=t=>LY.resolve(t).page==='kula'||t.sheet==='hold'||t.sheet==='dca';
+window.__CM_KULA_SHOW__=t=>{const K=window.__CM_KULA__;if(!K||!K.isOpen())return;closeAll();navSet(LY.resolve(t).page==='kula'?t:{page:'kula'});render();scrollTo(0,0);setTimeout(()=>{if(cur!=='kula')return;if(t.sheet==='dca'||t.sheet==='hold')window.__CM_KULA_SHEET__&&window.__CM_KULA_SHEET__(t.sheet);else if(t.find&&window.__CM_FIND__)window.__CM_FIND__(t.find)},80)};
+window.__CM_NAV__=(t,quiet)=>{if(toKula(t)){if(!quiet&&window.__CM_KULA__)window.__CM_KULA__.enter(t);return}if(quiet){navSet(t);render();return}closeAll();navSet(t);render();scrollTo(0,0);setTimeout(()=>{if(t.sheet==='agg'&&window.__CM_FIND__)window.__CM_FIND__('w:agg');else if(t.sheet==='set')openSet();else if(t.sheet==='help')document.getElementById('d-help')?.click();else if(t.sheet&&t.sheet.indexOf('info:')===0)info(t.sheet.slice(5));if(t.find&&window.__CM_FIND__)window.__CM_FIND__(t.find)},80)};
 const CYX=[
 ['Halving BTC','4 lata','Rynek','Obliczone',() => { const h = HALVINGS.filter(x => x.t <= NOW().getTime()).pop() || HALVINGS[HALVINGS.length - 1]; return (NOW() - h.t) / (1461 * DAY); }, () => { const h = HALVINGS.filter(x => x.t <= NOW().getTime()).pop() || HALVINGS[HALVINGS.length - 1]; return Math.round((NOW() - h.t) / DAY) + ' dni od halvingu (' + new Date(h.t).getUTCFullYear() + ').'; }, 'Kalendarz halvingów'],
 ['Zegar BTC od szczytu','52–58 tyg. bessy','Rynek','Obliczone',() => { const st = typeof getData === 'function' ? getData() : null; const closes = (st && st.closes && st.closes.length) ? st.closes : []; const cycles = detectCycles(closes, NOW().getTime()); const c = cycles.slice().reverse().find(x => x.top); if (!c || !c.top) return null; return (NOW() - c.top.t) / (406 * DAY); }, () => { const st = typeof getData === 'function' ? getData() : null; const closes = (st && st.closes && st.closes.length) ? st.closes : []; const cycles = detectCycles(closes, NOW().getTime()); const c = cycles.slice().reverse().find(x => x.top); if (!c || !c.top) return '— Brak danych o szczycie'; return Math.round((NOW() - c.top.t) / DAY) + ' dni od szczytu. To okno, nie data.'; }, 'Cena dzienna, data szczytu'],
@@ -290,7 +254,7 @@ items.map((i,k)=>`<button class="item ${k===0?'act':''}" data-go="${i[0]}">${S(i
 <div class="fresh" style="margin-top:auto"><span class="dot" style="background:${srcDot()}"></span>${srcTxt()} · wersja ${window.__CM_VER__||''}</div>`;
 document.querySelectorAll('#drawer [data-go]').forEach(b=>b.onclick=()=>{if(b.dataset.go==='analiza')an=mapAn(b.textContent);go(b.dataset.go)});
 const $=id=>document.getElementById(id);
-function closeAll(){if(cur==='wiecej'&&$('sheet2').classList.contains('on')){setTimeout(render,0)}$('sheet2').classList.remove('on');$('drawer').classList.remove('on');$('sheet').classList.remove('on');$('scrim').classList.remove('on')}
+function closeAll(){if(window.__CM_KULA__)window.__CM_KULA__.sheetClosed();if((cur==='wiecej'||cur==='kula')&&$('sheet2').classList.contains('on')){setTimeout(render,0)}$('sheet2').classList.remove('on');$('drawer').classList.remove('on');$('sheet').classList.remove('on');$('scrim').classList.remove('on')}
 $('menu').onclick=()=>{$('drawer').classList.add('on');$('scrim').classList.add('on')};
 function openSet(){closeAll();$('sheet').classList.add('on');$('scrim').classList.add('on')}
 $('gear').onclick=openSet;$('d-set').onclick=openSet;$('closeSheet').onclick=closeAll;$('close2').onclick=closeAll;$('scrim').onclick=closeAll;
@@ -301,6 +265,6 @@ document.querySelectorAll('#denSeg button').forEach(b=>b.onclick=()=>{document.b
 
 {const bd=document.querySelector('.top .badge');const upd=()=>{if(!bd)return;bd.textContent=String(NOTES.length);bd.style.display=NOTES.length?'':'none'};upd();setInterval(upd,1500)}
 {const bb=document.querySelector('.top [aria-label=BRIEF]');if(bb)bb.onclick=()=>window.__CM_NAV__({page:'raporty',feat:'brief'})}
-window.__CM_TOAST__=toast;window.__CM_PX__=()=>PX;
+window.__CM_TOAST__=toast;window.__CM_CLOSE__=closeAll;window.__CM_PX__=()=>PX;
 window.__CM_BACK__=()=>{const dl=document.querySelector('dialog[open]');if(dl){dl.close();return true}const open=['sheet','sheet2','drawer'].some(id=>$(id)&&$(id).classList.contains('on'));if(open){closeAll();return true}if(cur!=='start'){go('start');return true}return false};
 window.__CM_APPLY__=(d,full)=>{Object.assign(LV,d);if(d.prices)Object.assign(PX,d.prices);if(typeof d.chg==='number')PD['BTC/USD'][2]=d.chg;full?render():paint()};

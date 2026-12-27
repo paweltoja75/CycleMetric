@@ -1,12 +1,12 @@
 /**
- * Tryb prywatny: rozmywa kwoty osobiste. Jedyny przełącznik jest na końcu Ustawień (Saz, 27.12.2026: bez skrótu
+ * Tryb prywatny: kwoty nie trafiają do HTML, zamiast nich jest „•••” (portfolio/kulaPriv.ts). Jedyny przełącznik jest na końcu Ustawień (Saz, 27.12.2026: bez skrótu
  * na górnym pasku). Włączenie działa od razu, a wyłączenie wymaga potwierdzenia, które odblokowuje się po 10 s.
- * To samo pytanie chroni edycję aktywów w Kuli Śnieżnej (`__CM_REVEAL__`), bo widać tam ilości. Stan w `cm_priv`.
+ * Stan w `cm_priv`.
  */
+import { PRIV_EVENT } from '../portfolio/kulaPriv';
+
 const KEY = 'cm_priv';
 export const REVEAL_WAIT_S = 10;
-
-declare global { interface Window { __CM_REVEAL__?: (show: () => void) => void } }
 
 /** Odlicza co sekundę od `from` do 0; `tick` dostaje też wartość początkową. Zwraca funkcję, która przerywa odliczanie. */
 export function countdown(from: number, tick: (left: number) => void): () => void {
@@ -57,16 +57,13 @@ export function initPrivacy(): void {
   const set = (on: boolean): void => {
     localStorage.setItem(KEY, on ? '1' : '0');
     apply(on);
-    window.__CM_TOAST__?.(on ? 'Tryb prywatny włączony: kwoty są rozmyte' : 'Tryb prywatny wyłączony');
+    window.dispatchEvent(new Event(PRIV_EVENT));
+    window.__CM_TOAST__?.(on ? 'Tryb prywatny włączony: kwoty są ukryte' : 'Tryb prywatny wyłączony');
   };
   apply(localStorage.getItem(KEY) === '1');
   tog?.addEventListener('change', () => {
     if (tog.checked) { set(true); return; }
     tog.checked = true; // zostaje włączony, dopóki użytkownik nie potwierdzi
-    askReveal('Kwoty portfela, Kuli Śnieżnej, rejestru i DCA będą widoczne dla każdego, kto patrzy na ekran.', () => set(false));
+    askReveal('Kwoty portfela, rejestru, celów i DCA na ekranie Kuli Śnieżnej będą widoczne dla każdego, kto patrzy na ekran.', () => set(false));
   });
-  window.__CM_REVEAL__ = (show) => {
-    if (localStorage.getItem(KEY) !== '1') { show(); return; }
-    askReveal('Ilości i ceny zakupu będą widoczne tylko w oknie edycji. Tryb prywatny zostaje włączony.', show);
-  };
 }

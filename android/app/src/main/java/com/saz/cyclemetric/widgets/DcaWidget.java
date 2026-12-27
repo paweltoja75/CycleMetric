@@ -8,7 +8,7 @@ import com.saz.cyclemetric.R;
 
 import org.json.JSONObject;
 
-/** Sygnał Dynamic DCA na dziś: kupuj / trzymaj / sprzedaj i kwota, z Twoich ustawień w aplikacji. */
+/** Sygnał Dynamic DCA na dziś: sam mnożnik, bez kwoty (kwota jest w Kuli Śnieżnej). */
 public class DcaWidget extends BaseWidget {
     @Override
     protected RemoteViews render(Context c, AppWidgetManager m, int id) {
@@ -21,13 +21,12 @@ public class DcaWidget extends BaseWidget {
         }
         JSONObject d = snap.optJSONObject("dca");
         int band = d.optInt("band", 0);
-        double usd = d.optDouble("usd", 0);
         double r = snap.optDouble("risk", 0.5);
-        String action = band > 0 ? "KUPUJ" : band < 0 ? "SPRZEDAJ" : "TRZYMAJ";
+        String action = band > 0 ? "KUP" : band < 0 ? "SPRZEDAJ" : "TRZYMAJ";
         int color = band > 0 ? WidgetData.UP : band < 0 ? WidgetData.DOWN : WidgetData.BLUE;
         v.setTextViewText(R.id.w_action, action);
         v.setTextColor(R.id.w_action, color);
-        v.setTextViewText(R.id.w_amount, band == 0 ? "nic nie rób" : Math.abs(band) + "× · " + WidgetData.usd(usd));
+        v.setTextViewText(R.id.w_amount, band == 0 ? "nic nie rób" : Math.abs(band) + (band > 0 ? "x" : "y"));
         v.setImageViewBitmap(R.id.w_riskbar, Draw.riskBar(c, r, 130, 16));
         v.setTextViewText(R.id.w_risk, "ryzyko " + WidgetData.dec(r, 2) + " · " + WidgetData.ago(snap.optLong("at", 0)));
         return v;
