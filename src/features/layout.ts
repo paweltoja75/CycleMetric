@@ -84,7 +84,7 @@ export const LAYOUT: Tab[] = [
     { id: 'kalendarz', label: 'Kalendarz i koniunktura', blocks: ['calendar', 'business'] },
     { id: 'rynki', label: 'Rynki', blocks: [
       { sw: 'mc-mkt', title: 'BTC na tle rynków', items: [
-        ['Korelacje', 'correlation'], ['Złoto', 'gold'], ['Surowce', 'commodities'], ['Kolejność dołków', 'bottomorder'],
+        ['Powiązania', 'correlation'], ['Złoto', 'gold'], ['Surowce', 'commodities'], ['Kolejność dołków', 'bottomorder'],
       ] },
     ] },
   ] },

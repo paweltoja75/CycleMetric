@@ -55,6 +55,18 @@ export const loadStables = (): Promise<Cached | null> => load('cm_stab_v1', 'htt
 export const cachedHashrate = (): Cached | null => cached('cm_hash_v1');
 export const cachedStables = (): Cached | null => cached('cm_stab_v1');
 
+/** BTC na giełdach (CoinMetrics Community, adresy znanych giełd), co 7. dzień od 2012 r. Sieć powiązań, 27.12.2026. */
+export const EXBAL_URL = 'https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc&metrics=SplyExNtv&frequency=1d&start_time=2012-01-01&page_size=10000';
+export function parseExBal(j: unknown): Point[] {
+  const rows = (j as { data?: Array<{ time?: string; SplyExNtv?: string | null }> })?.data;
+  if (!Array.isArray(rows)) return [];
+  const p = rows.map((r) => [Date.parse(r.time ?? ''), Math.round(Number(r.SplyExNtv))] as Point).filter((x) => Number.isFinite(x[0]) && x[1] > 0);
+  // od końca, żeby ostatni odczyt zawsze został
+  return p.filter((_, i) => (p.length - 1 - i) % 7 === 0);
+}
+export const loadExBal = (): Promise<Cached | null> => load('cm_exbal_v1', EXBAL_URL, parseExBal);
+export const cachedExBal = (): Cached | null => cached('cm_exbal_v1');
+
 // ------------------------------------------------- CVDD i CBBI bez klucza (19.12.2026)
 
 /**

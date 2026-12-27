@@ -93,5 +93,5 @@ export function spark(pts: Array<[number, number]> | undefined, days = 365, colo
   const Y = (v: number) => (h - 2 - ((v - lo) / span) * (h - 4)).toFixed(1);
   const d = s.map(([t, v], i) => `${i ? 'L' : 'M'}${X(t)},${Y(v)}`).join('');
   const [lt, lv] = s[s.length - 1];
-  return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" style="display:inline-block;vertical-align:middle;margin-right:6px" aria-hidden="true"><path d="${d}" fill="none" stroke="${color}" stroke-opacity=".55" stroke-width="1.2"/><circle cx="${X(lt)}" cy="${Y(lv)}" r="2" fill="${color}"/></svg>`;
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:${w}px;height:${h}px;stroke:none;display:inline-block;vertical-align:middle;margin-right:6px" aria-hidden="true"><path d="${d}" fill="none" stroke="${color}" stroke-opacity=".55" stroke-width="1.2"/><circle cx="${X(lt)}" cy="${Y(lv)}" r="2" fill="${color}"/></svg>`;
 }

@@ -66,6 +66,8 @@ const RAW_INDEX: SearchEntry[] = [
   { title: 'Płynność netto Fed', where: 'Analiza · Macro', kw: 'płynność liquidity bilans fed walcl tga reverse repo rrp net liquidity', nav: M(2) },
   { title: 'M2 i dolar', where: 'Analiza · Macro · Płynność', kw: 'm2 podaż pieniądza dolar dxy', nav: M(2, { find: 'Składowe makro' }) },
   { title: 'Rentowności i krzywa', where: 'Analiza · Macro · Płynność', kw: 'rentowność obligacje 10y 2y krzywa dochodowa odwrócenie spread hy kredyt', nav: M(2, { find: 'Składowe makro' }) },
+  { title: 'Sieć powiązań rynków i makro', where: 'Analiza · Macro', kw: 'sieć powiązań naczynia połączone zależności korelacja opóźnienie wyprzedza przyczyny hierarchia synteza', nav: M(3) },
+  { title: 'Narracja kontra twarde dane', where: 'Analiza · Macro', kw: 'euforia strach narracja nastrój twarde dane pokrycie księżyc kryzys chciwość', nav: M(3) },
   { title: 'Korelacja BTC z akcjami', where: 'Analiza · Macro', kw: 'korelacja nasdaq s&p sp500 akcje dolar rentowność', nav: M(3) },
   { title: 'Porównywarka cykli BTC', where: 'Analiza · Macro', kw: 'porównywarka cykli halving dno szczyt 2012 2016 2020 2024 nakładanie cykli', nav: M(4) },
   { title: 'Fale cykli: hossy i bessy', where: 'Analiza · Macro · Mapa cykli', kw: 'fale cykli hossa bessa nakładanie zbieżność kondratiew benner juglar kitchin saeculum hegemonia modelski 92 wyborczy pl symulacja', nav: M(5, { find: 'Fale cykli' }) },

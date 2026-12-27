@@ -286,8 +286,8 @@
       "karty": [
         {
           "id": "correlation",
-          "nazwa": "Korelacje",
-          "co_pokazuje": "Korelacja BTC z Nasdaq, S&P, złotem, DXY i jej zmiana w czasie. Przełącznik: najlepsze i najgorsze dni (BTC, S&P 500, złoto) oraz powrót do szczytu (BTC, Nasdaq, Apple, Microsoft, IBM) i overbalance."
+          "nazwa": "Powiązania i korelacje",
+          "co_pokazuje": "Sieć powiązań (domyślna): szuka zależności każdy z każdym między BTC, giełdą, złotem, ropą, miedzią, dolarem, płynnością, M2, licznikiem jastrząb–gołąb, rentownościami, VIX, spreadem kredytowym, NFCI, zasiłkami, bezrobociem, ankietami przemysłu (zamiennik ISM), CPI, stablecoinami, ETF, BTC na giełdach i uwagą tłumu, z opóźnieniem do 26 tygodni i oceną pewności; mówi, czy związek trzyma się, słabnie albo zasnął i od kiedy, hierarchia naczyń, możliwa przyczyna, siła w kryzysie i w pompowaniu. Synteza: co dziś pomaga i ciąży BTC. Narracja kontra twarde dane (euforia albo strach z pokryciem lub bez) i co BTC robił potem. Nową serię dodaje się w src/math/linkNodes.ts. Dalsze tryby: korelacja BTC z Nasdaq, S&P, złotem, DXY i jej zmiana w czasie. Przełącznik: najlepsze i najgorsze dni (BTC, S&P 500, złoto) oraz powrót do szczytu (BTC, Nasdaq, Apple, Microsoft, IBM) i overbalance."
         },
         {
           "id": "gold",
@@ -489,6 +489,20 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.64.24",
+      "data": "27.12.2026",
+      "tytul": "Sieć powiązań: co z czym się łączy i czy to nadal działa",
+      "punkty": [
+        "Makro → Rynki → Powiązania: aplikacja sama szuka zależności każdy z każdym między BTC, giełdą, surowcami, dolarem, płynnością, polityką Fed, kredytem, gospodarką i danymi z sieci BTC.",
+        "Przy każdym powiązaniu widać, czy trzyma się, słabnie albo zasnęło, i od kiedy. Uśpione zostają na liście, bo mogą wrócić w innym cyklu.",
+        "Na górze jest synteza: co dziś pomaga BTC, a co mu ciąży. Krótka wersja trafia też do Memo dnia.",
+        "Narracja kontra twarde dane: czy euforia albo strach mają pokrycie w danych i co BTC robił potem.",
+        "Każde powiązanie przechodzi test na przypadek. Możliwe przyczyny to hipotezy, a całość to domniemanie, nie prognoza.",
+        "Nowe dane: strach giełdy VIX, spread kredytowy, ankiety przemysłu Fed (zamiast płatnego ISM) i BTC na giełdach.",
+        "Poprawka: małe wykresy przy liczbach były ściśnięte do rozmiaru ikony, teraz mają pełną szerokość."
+      ]
+    },
+    {
       "wersja": "1.63.23",
       "data": "26.12.2026",
       "tytul": "Państwo Smith i Kowalscy: dane z życia prostymi słowami",
@@ -564,15 +578,6 @@
         "W widoku 'Święta (-60/+180d)' w karcie zakupów pod koniec roku midterm dodano interaktywny wykres znormalizowanego zwrotu z zaznaczonym Oknem Dna Cyklu 4-letniego (21 lis - 14 sty) oraz medianą ścieżki.",
         "W karcie Obserwacja dna i szczytu w Kompasie dodano nowy warunek: 'Kalendarzowe okno dołka cyklu (21 listopada – 14 stycznia)', wskazujący aktywność okna czasowego formowania się dna cyklu.",
         "Wdrożono szablon promptowania AIMS (Actor, Input, Mission, Shape) w zakładce Raporty → Notatki oraz w sekcji analiz ekspertów."
-      ]
-    },
-    {
-      "wersja": "1.57.21",
-      "data": "25.12.2026",
-      "tytul": "Sezonowość wokół Świąt (Christmas ROI Window); Moduł symulatora AI Coach w decyzjach w ciemno",
-      "punkty": [
-        "Dodano opcję Sezonowość wokół Świąt (Christmas ROI Window) w oknie -60 do +180 dni względem 25 grudnia z filtrem lat midterm w karcie Midterm i sezon.",
-        "Dodano moduł symulatora AI Coach z wyborem scenariuszy (wszystkie cykle lub trudna bessa) oraz trenerską analizą alokacji kapitału i zarządzania ryzykiem w grze Decyzja w ciemno."
       ]
     }
   ]

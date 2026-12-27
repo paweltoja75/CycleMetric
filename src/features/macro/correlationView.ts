@@ -4,6 +4,7 @@ import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { loadEquity } from '../../core/equityData';
 import { esc, sgn } from '../ui';
 import { extremeHtml, recoveryHtml } from './historyHtml';
+import { drawLinks, mountLinks } from './linksView';
 
 const DAY = 86_400_000;
 const PAIRS: Array<{ id: string; name: string; mode: 'log' | 'diff'; color: string; note: string }> = [
@@ -16,10 +17,10 @@ let win = 90;
 let showAsym = true;
 let asymPts: Point[] = [];
 let asymLatest: BetaAsymmetryResult | null = null;
-type CoMode = 'corr' | 'days' | 'ath';
-let coMode: CoMode = 'corr';
+type CoMode = 'net' | 'corr' | 'days' | 'ath';
+let coMode: CoMode = 'net';
 let eqTried = false;
-const CO_MODES: Array<[CoMode, string]> = [['corr', 'Korelacja'], ['days', 'Najlepsze i najgorsze dni'], ['ath', 'Powrót do szczytu']];
+const CO_MODES: Array<[CoMode, string]> = [['net', 'Sieć powiązań'], ['corr', 'Korelacja BTC'], ['days', 'Najlepsze i najgorsze dni'], ['ath', 'Powrót do szczytu']];
 
 function describe(r: number | null): string {
   if (r == null) return 'brak danych';
@@ -71,10 +72,11 @@ function compute(): Array<{ p: (typeof PAIRS)[number]; r30: number | null; r90: 
 }
 
 export function mountCorrelation(el: HTMLElement): void {
-  el.innerHTML = `<div class="card"><div class="row"><h2>Korelacja BTC z rynkami</h2><span class="chip">dzienne zwroty</span></div>
+  el.innerHTML = `<div class="card"><div class="row"><h2>Powiązania rynków</h2><span class="chip" data-co-only>dzienne zwroty</span></div>
   <div class="pills" style="padding:4px 0">${CO_MODES.map(([k, l]) => `<button data-com="${k}" class="${k === coMode ? 'on' : ''}">${l}</button>`).join('')}</div><div data-co-list></div>
   <div data-co-asym data-co-only></div>
   <p class="sm" data-co-only>Korelacja Pearsona dziennych zmian w oknie 30 i 90 sesji. +1 = ruch razem, −1 = odwrotnie, 0 = brak związku. Liczona tylko na wspólnych dniach sesji.</p></div>
+  <div data-co-net></div>
   <div class="card cc" data-co-only style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Korelacja w czasie</h2><span class="chip">pinch-zoom</span></div>
   <div class="pills" style="padding:0 12px">${[30, 90, 180].map((w) => `<button data-cow="${w}" class="${w === win ? 'on' : ''}">${w} sesji</button>`).join('')}<button data-coasym class="${showAsym ? 'on' : ''}">Asymetria NDX (120s)</button></div>
   <div data-co-ch style="padding:0 4px"></div><div class="sm" data-co-ro style="padding:4px 12px"></div>
@@ -93,8 +95,16 @@ export function mountCorrelation(el: HTMLElement): void {
     fmtL: (v) => `${v.toFixed(1)}x`,
     readout: el.querySelector<HTMLElement>('[data-co-ro]'), view: [Date.now() - 3 * 365 * DAY, Date.now() + 20 * DAY],
   });
+  let netReady = false;
   const draw = () => {
     el.querySelectorAll<HTMLElement>('[data-co-only]').forEach((x) => { x.style.display = coMode === 'corr' ? '' : 'none'; });
+    const net = el.querySelector<HTMLElement>('[data-co-net]')!;
+    net.style.display = coMode === 'net' ? '' : 'none';
+    if (coMode === 'net') {
+      list.innerHTML = '';
+      if (netReady) drawLinks(net, true); else { netReady = true; mountLinks(net); }
+      return;
+    }
     if (coMode !== 'corr') {
       if (!eqTried) { eqTried = true; void Promise.all((['SPY', 'GLD', 'SOXX', 'AAPL', 'MSFT', 'IBM'] as const).map((x) => loadEquity(x))).then(() => { if (coMode !== 'corr' && el.isConnected) draw(); }); }
       list.innerHTML = coMode === 'days' ? extremeHtml() : recoveryHtml();
