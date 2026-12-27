@@ -1,9 +1,7 @@
 {
- "updated": "2026-12-27T04:45:47Z",
+ "updated": "2026-12-26T13:33:08Z",
  "modele": [
-  "gemini-3.5-flash-lite",
-  "qwen/qwen3.8-27b",
-  "openai/gpt-oss-120b"
+  "Claude"
  ],
  "osoby": [
   {
@@ -23,7 +21,8 @@
       "Kawa: 9,33 dolara za funt (pół kilo), rok wcześniej 9,26 (listopad 2026)",
       "Mielona wołowina: 6,76 dolara za funt (pół kilo), rok wcześniej 6,54 (listopad 2026)",
       "Jedzenie na mieście: drożej o 3,9% niż rok wcześniej (listopad 2026)"
-     ]
+     ],
+     "tekst": "Pan Smith idzie po mleko i płaci 4,19 dolara za galon, trochę więcej niż rok temu. Jajka są tańsze, po 2,30 dolara za tuzin. Cały koszyk jedzenia zdrożał o 3,1 procent."
     },
     {
      "id": "praca",
@@ -35,7 +34,7 @@
       "Bezrobocie: 4%, rok wcześniej 4,5% (listopad 2026)",
       "Środkowy pracownik na pełnym etacie (połowa zarabia mniej, połowa więcej): 1 239 dolarów tygodniowo przed podatkiem, więcej o 2% niż rok wcześniej (3. kwartał 2026)"
      ],
-     "tekst": "W pracy dostaje średnio 38,10 dolara za godzinę, czyli o 3 procent więcej niż rok temu. Pracuje mu się ciężej niż rok temu, bo wszystkie ceny urosły o 3,7 procent."
+     "tekst": "Zarabia średnio 38,10 dolara za godzinę, o 3 procent więcej niż rok temu. Ceny urosły jednak o 3,7 procent, więc za wypłatę kupi trochę mniej. Środkowy pracownik dostaje 1 239 dolarów tygodniowo przed podatkiem."
     },
     {
      "id": "pewnosc",
@@ -45,7 +44,7 @@
       "Osoby, które co tydzień pierwszy raz proszą o zasiłek po zwolnieniu: 184 tys., rok wcześniej 222 tys.; ta liczba zwykle rośnie wcześniej niż bezrobocie",
       "Ze 100 pracowników w miesiącu sami odchodzą z pracy średnio 2,1, rok wcześniej 1,9; im więcej, tym pewniej czują się ludzie (październik 2026)"
      ],
-     "tekst": "Czuje się w pracy lżej niż rok temu. Na sto osób w miesiącu odchodzi z pracy średnio 2,1 osoby, a rok temu było to 1,9."
+     "tekst": "Pan Smith może spać spokojniej niż rok temu. Po zasiłek zgłasza się co tydzień 184 tysiące nowych osób zamiast 222 tysięcy, a więcej ludzi samo zmienia pracę."
     },
     {
      "id": "dom",
@@ -56,7 +55,7 @@
       "Rata nowego kredytu na 300 000 dolarów: 2 040 dolarów miesięcznie, rok wcześniej 1 830",
       "Czynsz najmu: drożej o 3% niż rok wcześniej (listopad 2026)"
      ],
-     "tekst": "Nowy kredyt na trzydzieści lat jest droższy niż rok temu, bo ma oprocentowanie 7,2 procent, a rok temu było 6,2."
+     "tekst": "Jeśli dziś chce kupić dom, kredyt jest droższy niż rok temu. Przy pożyczce na 300 000 dolarów rata wynosi 2 040 dolarów miesięcznie, a rok temu było to 1 830. Czynsz też wzrósł."
     },
     {
      "id": "kredyt",
@@ -66,7 +65,7 @@
       "Oprocentowanie karty kredytowej: 21,2%, rok wcześniej 21,4% (sierpień 2026)",
       "Kredyt na nowe auto: 7,5%, rok wcześniej 7,5% (sierpień 2026)"
      ],
-     "tekst": "Kredyt na auto i karta są tańsze lub podobne, na przykład karta ma oprocentowanie 21,2 procent, a rok temu 21,4, więc jest tańsza."
+     "tekst": "Karta kredytowa dalej jest bardzo droga: 21,2 procent rocznie. Kredyt na nowe auto kosztuje tyle samo co rok temu, około 7,5 procent."
     },
     {
      "id": "dlugi",
@@ -76,7 +75,7 @@
       "Ze 100 dolarów dochodu po podatku na raty idzie średnio 11,1, rok wcześniej 11,2",
       "Długi na kartach spłacane z opóźnieniem: 2,8%, rok wcześniej 3%"
      ],
-     "tekst": "Sytuacja z długami jest podobna jak rok temu. Z stu dolarów dochodu na raty oddaje 11,1, a rok temu było 11,2."
+     "tekst": "Ze 100 dolarów wypłaty na raty idzie średnio 11,1 dolara, prawie tyle samo co rok temu. Ludzie nie spóźniają się ze spłatą kart częściej niż wtedy."
     },
     {
      "id": "zdrowie",
@@ -85,7 +84,8 @@
      "fakty": [
       "Leczenie razem: drożej o 1,6% niż rok wcześniej (listopad 2026)",
       "Wizyty i szpital: drożej o 2,5% niż rok wcześniej (listopad 2026)"
-     ]
+     ],
+     "tekst": "Leczenie zdrożało o 1,6 procent, czyli wolniej, niż urosła wypłata. Wizyty i szpital podrożały bardziej, o 2,5 procent."
     },
     {
      "id": "oszczednosci",
@@ -96,7 +96,7 @@
       "Wszystkie ceny razem: drożej o 3,7% niż rok wcześniej (listopad 2026)",
       "Z każdych 100 dolarów dochodu odkłada się średnio 4,2, rok wcześniej 4,9 (listopad 2026)"
      ],
-     "tekst": "Oszczędza i czuje, że jest lżej niż rok temu. Bezpieczne oszczędzanie daje teraz 4,5 procent, a rok temu było to 3,6 procent."
+     "tekst": "Bezpieczne oszczędzanie daje 4,5 procent rocznie, czyli więcej, niż rosną ceny. Mało kto z tego korzysta w pełni: z każdych 100 dolarów dochodu odkłada się średnio 4,2."
     },
     {
      "id": "rachunki",
@@ -106,9 +106,10 @@
       "Benzyna: 3,32 dolara za galon (3,8 litra), rok wcześniej 2,84 (grudzień 2026)",
       "Prąd: 0,194 dolara za kilowatogodzinę, rok wcześniej 0,189 (listopad 2026)"
      ],
-     "tekst": "Płaci rachunki i widzi, że jest ciężej niż rok temu. Benzyna kosztuje 3,32 dolara za galon, a rok temu była po 2,84."
+     "tekst": "Na stacji płaci 3,32 dolara za galon benzyny, a rok temu 2,84. Prąd zdrożał tylko trochę."
     }
-   ]
+   ],
+   "wstep": "Panu Smithowi najbardziej ciążą dom i paliwo. Za to oszczędności znowu trochę zarabiają."
   },
   {
    "id": "smithowa",
@@ -125,7 +126,7 @@
       "Ceny w tym czasie: drożej o 3,7% niż rok wcześniej (listopad 2026)",
       "Nastroje klientów: 51,5 punktu, rok wcześniej 51; im wyżej, tym chętniej kupują (listopad 2026)"
      ],
-     "tekst": "Patrzy na klientów i widzi, że jest lżej niż rok temu. Zakupy w sklepach w całym kraju wzrosły o 6,2 procent, a nastroje klientów to 51,5 punktu."
+     "tekst": "Ludzie zostawiają w sklepach o 6,2 procent więcej niż rok temu, a ceny wzrosły o 3,7 procent. Czyli naprawdę kupują więcej, choć nastroje mają prawie takie same jak rok temu."
     },
     {
      "id": "kredyt",
@@ -137,7 +138,7 @@
       "Banki częściej zaostrzają, niż łagodzą warunki dla małych firm: przewaga 5,1 pkt proc., rok wcześniej 8,3",
       "Kredyty firm spłacane z opóźnieniem: 1,3%, rok wcześniej 1,3%"
      ],
-     "tekst": "Kredyt jest droższy niż rok temu, bo oprocentowanie to 7,25 procent, a rok temu było 6,75."
+     "tekst": "Pani Smith idzie do banku po kredyt dla firmy i słyszy, że jest drożej niż rok temu. Od 100 000 dolarów zapłaci 7 250 dolarów odsetek rocznie. Banki nadal częściej zaostrzają warunki, niż je łagodzą."
     },
     {
      "id": "ludzie",
@@ -147,7 +148,7 @@
       "Płace, które musi płacić: więcej o 3% niż rok wcześniej (listopad 2026)",
       "Wolne miejsca pracy w kraju: 7,7 mln, rok wcześniej 7,2 mln; im więcej, tym trudniej znaleźć ludzi (październik 2026)"
      ],
-     "tekst": "Zatrudnia ludzi i ma lżej niż rok temu. Płace, które musi płacić, są wyższe o 3 procent, a w kraju jest 7,7 miliona wolnych miejsc pracy."
+     "tekst": "Pracownikom płaci o 3 procent więcej niż rok temu, a sprzedaż w sklepach rośnie szybciej niż płace. Wolnych miejsc pracy jest więcej, więc o dobrych ludzi trzeba bardziej się postarać."
     },
     {
      "id": "koszty",
@@ -158,7 +159,7 @@
       "Prąd: 0,194 dolara za kilowatogodzinę, rok wcześniej 0,189 (listopad 2026)",
       "Benzyna: 3,32 dolara za galon (3,8 litra), rok wcześniej 2,84 (grudzień 2026)"
      ],
-     "tekst": "Płaci za towar i widzi, że jest ciężej niż rok temu. Ceny, po których sprzedają producenci, są wyższe o 5,7 procent, a prąd kosztuje 0,194 dolara."
+     "tekst": "Towar od producentów zdrożał o 5,7 procent, czyli bardziej niż ceny w sklepach. Do tego droższa jest benzyna do dostaw."
     },
     {
      "id": "konkurencja",
@@ -167,10 +168,10 @@
      "fakty": [
       "Nowe firmy zgłaszane w miesiącu: 514 tys., mniej o 6,2% niż rok wcześniej (listopad 2026)"
      ],
-     "tekst": "Patrzy na nowe firmy i widzi, że jest podobnie jak rok temu. Nowych firm zgłaszanych w miesiącu jest 514 tysięcy, co daje spadek o 6,2 procent."
+     "tekst": "W całym kraju zgłoszono w miesiącu 514 tysięcy nowych firm. To o 6,2 procent mniej niż rok temu."
     }
    ],
-   "wstep": "Pani Smith prowadzącej firmę najbardziej zmieniły się koszty towarów oraz ceny energii, które wzrosły w porównaniu do zeszłego roku."
+   "wstep": "Klienci pani Smith wydają więcej, ale droższy towar i droższy kredyt zjadają część zarobku."
   },
   {
    "id": "kowalski",
@@ -190,7 +191,7 @@
       "Warzywa: drożej o 3,8% niż rok wcześniej (listopad 2026)",
       "Jedzenie na mieście: drożej o 4,2% niż rok wcześniej (listopad 2026)"
      ],
-     "tekst": "Idzie na zakupy i ma lżej niż rok temu. Koszyk jedzenia kosztuje 100,47 złotego, a mięso jest tańsze o 2,6 procent."
+     "tekst": "Koszyk jedzenia, który rok temu kosztował 100 zł, kosztuje teraz około 100 zł, czyli prawie tyle samo. Mięso jest tańsze, za to warzywa i obiad na mieście są droższe."
     },
     {
      "id": "praca",
@@ -201,7 +202,7 @@
       "Wszystkie ceny razem: drożej o 3,7% niż rok wcześniej (listopad 2026)",
       "Bezrobocie (liczone jak w całej Unii): 3,6%, rok wcześniej 3,2% (październik 2026)"
      ],
-     "tekst": "W pracy zarabia więcej i czuje, że jest lżej niż rok temu. Płace w przemyśle wzrosły o 5,8 procent, a bezrobocie wynosi 3,6 procent."
+     "tekst": "Płace w przemyśle urosły o 5,8 procent, a ceny o 3,7 procent, więc wypłata starcza na trochę więcej. Bezrobocie jest niskie, choć nieco wyższe niż rok temu."
     },
     {
      "id": "kredyt",
@@ -212,7 +213,7 @@
       "Rata przykładowego kredytu na 400 000 zł na 25 lat, z marżą 2%: 2 550 zł miesięcznie, rok wcześniej 2 650 zł",
       "Czynsz najmu: drożej o 3,6% niż rok wcześniej (listopad 2026)"
      ],
-     "tekst": "Kredyt jest tańszy niż rok temu, bo stopa rat wynosi 3,9 procent, a rok temu była 4,3."
+     "tekst": "Kredyt na mieszkanie jest tańszy niż rok temu, choć dalej nie jest tani. Przy pożyczce na 400 000 zł na 25 lat rata to 2 550 zł miesięcznie. Czynsz najmu poszedł w górę."
     },
     {
      "id": "rachunki",
@@ -222,7 +223,7 @@
       "Prąd w domu: drożej o 3,4% niż rok wcześniej (listopad 2026)",
       "Paliwo do auta: drożej o 10,8% niż rok wcześniej (listopad 2026)"
      ],
-     "tekst": "Płaci rachunki i widzi, że jest ciężej niż rok temu. Prąd w domu zdrożał o 3,4 procent, a paliwo do auta o 10,8 procent."
+     "tekst": "Tankowanie boli najbardziej: paliwo zdrożało o 10,8 procent. Prąd w domu podrożał o 3,4 procent."
     },
     {
      "id": "oszczednosci",
@@ -232,7 +233,7 @@
       "Stopa, od której zależą lokaty (3 miesiące, między bankami): 3,9%, rok wcześniej 4,3% (listopad 2026)",
       "Wszystkie ceny razem: drożej o 3,7% niż rok wcześniej (listopad 2026)"
      ],
-     "tekst": "Oszczędza i widzi, że jest podobnie jak rok temu. Stopa, od której zależą lokaty, wynosi 3,9 procent, a rok temu była 4,3 procent."
+     "tekst": "Stopa, od której zależą lokaty, to 3,9 procent, a ceny rosną o 3,7 procent. Oszczędności w banku ledwo nadążają za cenami."
     },
     {
      "id": "zdrowie",
@@ -242,7 +243,7 @@
       "To, co płaci się za zdrowie z własnej kieszeni: drożej o 4,6% niż rok wcześniej (listopad 2026)",
       "Leki i wyroby medyczne: drożej o 3% niż rok wcześniej (listopad 2026)"
      ],
-     "tekst": "Płaci za zdrowie i ma lżej niż rok temu. Wydatki z własnej kieszeni na zdrowie zdrożały o 4,6 procent, a leki o 3 procent."
+     "tekst": "Za zdrowie z własnej kieszeni płaci o 4,6 procent więcej niż rok temu, a za same leki o 3 procent więcej. Wypłata urosła jednak trochę szybciej."
     },
     {
      "id": "waluta",
@@ -251,10 +252,10 @@
      "fakty": [
       "Dolar: 4,00 zł, rok wcześniej 3,67 (listopad 2026)"
      ],
-     "tekst": "Kupuje z zagranicy i widzi, że jest ciężej niż rok temu. Dolar kosztuje 4,00 złote, a rok temu kosztował 3,67."
+     "tekst": "Dolar kosztuje 4,00 zł, a rok temu 3,67. Zakupy z zagranicy i wakacje w Stanach są więc droższe."
     }
    ],
-   "wstep": "Panu Kowalskiemu najbardziej zmieniły się rachunki za paliwo i prąd, które są wyższe niż rok temu."
+   "wstep": "Pan Kowalski ma dziś trochę lżej w sklepie i w banku. Najbardziej boli go tankowanie."
   },
   {
    "id": "kowalska",
@@ -271,7 +272,7 @@
       "Ocena zamówień: minus 40,7 punktu, rok wcześniej minus 42 (listopad 2026)",
       "Cała polska gospodarka: więcej o 3,6% niż rok wcześniej (3. kwartał 2026)"
      ],
-     "tekst": "Rozmawia z klientami i widzi, że jest podobnie jak rok temu. Nastroje firm produkcyjnych wynoszą minus 14,9 punktu, a cała gospodarka wzrosła o 3,6 procent."
+     "tekst": "Firmy produkcyjne częściej narzekają na zamówienia, niż je chwalą, podobnie jak rok temu. A jednak cała polska gospodarka urosła o 3,6 procent."
     },
     {
      "id": "kredyt",
@@ -281,7 +282,7 @@
       "Stopa, od której zależą kredyty firm (3 miesiące, między bankami): 3,9%, rok wcześniej 4,3% (listopad 2026)",
       "Odsetki od przykładowego kredytu obrotowego na 100 000 zł, z marżą 2%: 5 900 zł rocznie, rok wcześniej 6 280 zł"
      ],
-     "tekst": "Kredyt jest tańszy niż rok temu, bo stopa kredytów wynosi 3,9 procent, a rok temu była 4,3."
+     "tekst": "Kredyt dla firmy jest tańszy niż rok temu. Od 100 000 zł, z marżą banku 2 procent, zapłaci 5 900 zł odsetek rocznie zamiast 6 280 zł."
     },
     {
      "id": "ludzie",
@@ -292,7 +293,7 @@
       "Wszystkie ceny razem: drożej o 3,7% niż rok wcześniej (listopad 2026)",
       "Bezrobocie; im niższe, tym trudniej o ludzi: 3,6%, rok wcześniej 3,2% (październik 2026)"
      ],
-     "tekst": "Zatrudnia pracowników i ma ciężej niż rok temu. Płace, które musi płacić, wzrosły o 5,8 procent, a bezrobocie wynosi 3,6 procent."
+     "tekst": "Pracownikom musi płacić o 5,8 procent więcej, a ceny rosną wolniej, o 3,7 procent. Wypłaty są więc dla niej większym ciężarem niż rok temu."
     },
     {
      "id": "koszty",
@@ -301,7 +302,7 @@
      "fakty": [
       "Paliwo: drożej o 10,8% niż rok wcześniej (listopad 2026)"
      ],
-     "tekst": "Płaci za paliwo i dojazdy, co oznacza, że jest ciężej niż rok temu. Paliwo jest droższe o 10,8 procent niż rok wcześniej."
+     "tekst": "Dostawy i dojazdy są droższe, bo paliwo zdrożało o 10,8 procent."
     },
     {
      "id": "eksport",
@@ -311,21 +312,21 @@
       "Polski eksport: więcej o 6,6% niż rok wcześniej (wrzesień 2026)",
       "Dolar: 4,00 zł, rok wcześniej 3,67 (listopad 2026)"
      ],
-     "tekst": "Sprzedaje za granicę i widzi, że jest lżej niż rok temu. Polski eksport wzrosł o 6,6 procent, a dolar kosztuje 4,00 złote."
+     "tekst": "Polskie firmy sprzedają za granicę o 6,6 procent więcej niż rok temu. Kto dostaje zapłatę w dolarach, ma z nich więcej złotych, bo dolar kosztuje 4,00 zł."
     }
    ],
-   "wstep": "Pani Kowalskiej prowadzącej firmę najbardziej zmieniły się koszty pracowników i dojazdów, które obciążają jej budżet."
+   "wstep": "Pani Kowalska taniej pożycza, ale więcej wydaje na ludzi i paliwo. Firmy wokół niej wciąż częściej narzekają, niż się cieszą."
   }
  ],
  "bitcoin": {
   "fakty": [
-   "Bitcoin kosztuje 49 358 dolarów, to 60% poniżej szczytu",
-   "Przez 4 tygodnie cena spadła o 16,2%",
-   "Cena jest 0,9% poniżej średniej ceny, po której kupili wszyscy posiadacze",
+   "Bitcoin kosztuje 48 890 dolarów, to 60% poniżej szczytu",
+   "Przez 4 tygodnie cena spadła o 16,9%",
+   "Cena jest 1,8% poniżej średniej ceny, po której kupili wszyscy posiadacze",
    "Wskaźnik strachu i chciwości: 15 na 100; blisko zera ludzie się boją, blisko stu są zachłanni",
-   "Fundusze giełdowe (ETF) w ostatnich 20 dniach giełdowych oddały 53 100 bitcoinów",
+   "Fundusze giełdowe (ETF) w ostatnich 20 dniach giełdowych oddały 62 000 bitcoinów",
    "Pieniądz na świecie: ciasno, trudniej o niego (wskaźnik 0,78 w skali od 0 do 1)"
   ],
-  "tekst": "Bitcoin kosztuje obecnie 49 358 dolarów. Wskaźnik strachu wynosi 15 punktów. Fundusze giełdowe oddały 53 100 bitcoinów, a pieniądze na świecie są mocno ograniczone."
+  "tekst": "Bitcoin kosztuje 48 890 dolarów, o 60 procent mniej niż na szczycie. Ludzie bardzo się boją: wskaźnik nastroju pokazuje 15 na 100. Przeciętny posiadacz jest teraz lekko pod kreską, a fundusze giełdowe w ostatnich tygodniach oddawały bitcoiny. O pieniądz na świecie jest trudniej."
  }
 }

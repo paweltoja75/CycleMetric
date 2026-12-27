@@ -5,10 +5,11 @@ pan Smith i pan Kowalski (etat, zakupy, kredyt), pani Smith i pani Kowalska (ma�
 
 - `scripts/zycie/dane.py`: pobiera ok. 55 serii z FRED bez klucza (w tym Eurostat dla Polski), porównuje z odczytem sprzed roku i ocenia „lżej / ciężej / podobnie”.
   Ceny porównuje z płacami, a oszczędności z cenami, więc nie ma progów na jeden cykl. Martwa seria wypada razem ze swoim zdaniem.
-- `scripts/zycie/opis.py`: darmowy model (najpierw OpenRouter) pisze zdania. Skrypt odrzuca zdanie z liczbą, której nie ma w faktach, a drugi model zdania sprzeczne z faktami.
+- `scripts/zycie/opis.py`: darmowy model (najpierw Gemini flash) pisze zdania. Skrypt odrzuca zdanie z liczbą, której nie ma w faktach, a drugi model zdania sprzeczne z faktami.
   Bez AI powstaje plik z samymi faktami i aplikacja pokazuje je zamiast zdań.
 - `feed.json`: wynik dla aplikacji (`src/core/lifeFeed.ts`, `src/features/start/lifeView.ts`).
-- Workflow `zycie-watcher.yml`: w nocy, żeby opis był gotowy przed 6:00 w Polsce; najwyżej jeden na dobę (2–5 zapytań do darmowych modeli).
+- Tekst zostaje, dopóki jego fakty się nie zmienią. Model dostaje tylko nowe tematy, z poprzednim tekstem jako wzorem stylu, więc raz dopracowane zdania nie psują się co noc.
+- Workflow `zycie-watcher.yml`: w nocy, żeby opis był gotowy przed 6:00 w Polsce; najwyżej jeden na dobę (zwykle 1–3 zapytania do darmowych modeli).
 
 Nowy temat dopisuje się w `dane.py`: seria do `SERIE` z terminem ważności i `o.temat(...)` u właściwej osoby.
 Granice: to średnie krajowe. Płace w Polsce dotyczą przemysłu, raty to przykłady, a „stopa między bankami” to nie oferta banku.

@@ -81,6 +81,29 @@ class Opis(unittest.TestCase):
         self.assertTrue(smith[0]["fakty"])
         self.assertEqual(n, sum("tekst" in t for o in d["osoby"] for t in o["tematy"]) + 4)
 
+    def test_ocena_przepisana_jako_zdanie_odpada(self):
+        for zly in ("Płaci rachunki i widzi, że jest ciężej niż rok temu.", "Idzie na zakupy i ma lżej niż rok temu.", "Rozmawia z klientami i widzi, że jest podobnie jak rok temu."):
+            self.assertFalse(opis.tekst_ok(zly, []), zly)
+        self.assertTrue(opis.tekst_ok("Zakupy kosztują prawie tyle samo co rok temu.", []))
+
+    def test_dobry_tekst_zostaje_dopoki_fakty_te_same(self):
+        stary = zbierz(serie())
+        for o in stary["osoby"]:
+            o["wstep"] = "Wstęp bez zmian."
+            for t in o["tematy"]:
+                t["tekst"] = "Stary tekst " + t["id"]
+        d = zbierz(serie())
+        self.assertEqual((opis.przenies(d, stary), opis.brakuje(d)), ({}, 0))
+        s = serie()
+        s["GASREGW"] = [(a, v * 1.001) for a, v in s["GASREGW"][:-1]] + [(dt.date(2026, 11, 20), 104)]
+        d = zbierz(s)
+        wzory = opis.przenies(d, stary)
+        self.assertEqual(set(wzory), {("smith", "rachunki"), ("smithowa", "koszty")})
+        f = opis.lista_faktow(d, wzory)
+        self.assertIn("Stary tekst rachunki", f)
+        self.assertNotIn("[zakupy]", f)
+        self.assertNotIn("kowalski", f)
+
     def test_smieci_od_modelu(self):
         for odp in ({}, {"osoby": []}, {"osoby": {"smith": {"tematy": "x"}}}):
             self.assertRaises(ValueError, opis.opisz, AI(odp), zbierz(serie()))
