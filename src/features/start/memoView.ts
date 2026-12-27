@@ -1,4 +1,5 @@
 import { policyLine } from './policyView';
+import { linksLine, refreshLinks } from '../macro/linksNow';
 import { regDays, regsSoon } from '../../data/cryptoRegs';
 import { summaryNow } from '../risk/summaryNow';
 import { zoneName } from '../../math/riskZones';
@@ -150,6 +151,7 @@ function memoLines(): { head: string; cls: string; rows: Array<[string, string, 
     ['Nastroje', `${cur.fng == null ? 'F&G —' : `Fear & Greed ${cur.fng}`}${is ? `, zainteresowanie (Wikipedia) ${is.score}/100` : ''}.`, { page: 'analiza', an: 'risk', rk: 1 }],
     ['Eksperci', consensusSentence(expertConsensus(allExperts())) + (() => { const o = expertScenarioRows().out; return o.share == null ? '' : ` Scenariusze: ${o.label.toLowerCase()} (bycze ${Math.round(o.share * 100)}%).`; })(), { page: 'raporty', feat: 'scenarios' }],
     ...((): Array<[string, string, Record<string, unknown>]> => { const l = policyLine(); return l ? [['Polityka Fed', l, { page: 'start', find: 'w:macro' }]] : []; })(),
+    ...((): Array<[string, string, Record<string, unknown>]> => { const l = linksLine(); return l ? [['Powiązania', l, { page: 'analiza', feat: 'correlation' }]] : []; })(),
     ['Makro 7 dni', ev.length ? ev.map((e) => `${e.short} ${new Date(e.t).toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric' })}`).join(', ') + '.' : 'Brak ważnych publikacji w tym tygodniu.', { page: 'analiza', an: 'macro', mc: 1 }],
     ...regsSoon(30).slice(0, 1).map((r): [string, string, Record<string, unknown>] => ['Regulacje', `${r.title} (${r.region}) za ${regDays(r)} dni.`, { page: 'analiza', feat: 'calendar' }]),
     ['Plan DCA', sg ? `${sg.label}${sg.side === 'buy' ? ` (${Math.round(sg.usd)} USD)` : ''}. Plan wykonujesz bez względu na nastrój.` : '—', { page: 'start', sheet: 'dca' }],
@@ -177,6 +179,7 @@ async function share(text: string): Promise<void> {
 
 export function mountMemo(el: HTMLElement): void {
   live(el, () => {
+    refreshLinks(() => el.dispatchEvent(new Event('cm-redraw')));
     const m = memoLines();
     if (!m) {
       el.innerHTML = '<div class="card"><h2>Memo dnia</h2><p class="sm">Czekam na cenę i ryzyko.</p></div>';

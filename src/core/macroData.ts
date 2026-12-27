@@ -140,6 +140,11 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'RGDPNACNA666NRUG', name: 'Realny PKB Chiny', unit: 'mln USD', freq: 'A', since: '2000-01-01' },
   { id: 'RGDPNAINA666NRUG', name: 'Realny PKB Indie', unit: 'mln USD', freq: 'A', since: '2000-01-01' },
   { id: 'RGDPNABRA666NRUG', name: 'Realny PKB Brazylia', unit: 'mln USD', freq: 'A', since: '2000-01-01' },
+  // sieć powiązań (Saz, 27.12.2026): strach giełdy, spread kredytowy z długą historią (HY z FRED ma tylko 3 lata), zamiennik ISM PMI
+  { id: 'VIXCLS', name: 'Strach giełdy (VIX)', unit: 'pkt', freq: 'D', since: '2011-01-01' },
+  { id: 'BAA10Y', name: 'Spread obligacji Baa do 10Y', unit: 'pp', freq: 'D', since: '2011-01-01' },
+  { id: 'GACDFSA066MSFRBPHI', name: 'Przemysł: ankieta Philadelphia Fed', unit: 'pkt', freq: 'M', since: '2010-01-01' },
+  { id: 'GACDISA066MSFRBNY', name: 'Przemysł: ankieta New York Fed (Empire)', unit: 'pkt', freq: 'M', since: '2010-01-01' },
   { id: 'WMTSECL1', name: 'Obligacje USA w depozycie Fed (zagranica)', unit: 'mln USD', freq: 'W', since: '2015-01-01' },
 ];
 

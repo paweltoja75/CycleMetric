@@ -2970,3 +2970,154 @@ Praca: Kowalskiego na etacie chroni okres wypowiedzenia. Smitha można zwolnić 
 Majątek: Polacy trzymają go głównie w mieszkaniu. Amerykanie częściej mają też akcje, na przykład na koncie emerytalnym.|Wealth: Poles keep it mostly in their homes. Americans more often own shares too, for example in a retirement account.
 Kredyt na dom: w Stanach rata jest zwykle stała przez # lat. W Polsce stopa jest zmienna albo stała tylko na kilka lat, więc rata może się zmienić.|Home loan: in the US the payment is usually fixed for # years. In Poland the rate is variable or fixed for only a few years, so the payment can change.
 Firma: pani Kowalska płaci składki ZUS także wtedy, gdy nie zarabia. Pani Smith ma ogromny rynek, ale drogie ubezpieczenia pracowników.|Business: Ms Kowalska pays social insurance (ZUS) even when she earns nothing. Ms Smith has a huge market but expensive employee insurance.
+Powiązania|Links
+Powiązania rynków|Market links
+Sieć powiązań|Network of links
+Korelacja BTC|BTC correlation
+Liczę powiązania…|Computing links…
+Synteza|Synthesis
+Co mówi sieć|What the network says
+Euforia, dane ją potwierdzają|Euphoria, backed by data
+Ludzie są chciwi, a większość twardych danych też sprzyja. Dobry czas ma pokrycie, ale chciwość i tak podnosi ryzyko.|People are greedy and most hard data is supportive too. The good times are backed, but greed still raises risk.
+Euforia bez pokrycia w danych|Euphoria not backed by data
+Ludzie są chciwi, ale większość twardych danych nie sprzyja. To raczej narracja, która sama się napędza.|People are greedy, but most hard data is not supportive. This looks like a narrative feeding itself.
+Strach większy niż w danych|More fear than the data shows
+Ludzie się boją, choć większość twardych danych sprzyja. Nastrój jest gorszy niż rzeczywistość.|People are afraid although most hard data is supportive. The mood is worse than reality.
+Strach, dane go potwierdzają|Fear, backed by data
+Ludzie się boją i większość twardych danych też nie sprzyja. Strach ma podstawy.|People are afraid and most hard data is not supportive either. The fear has grounds.
+Nastrój bez skrajności|No extreme in the mood
+Ani euforia, ani panika. Tu narracja mówi mało, ważniejsze są same dane.|Neither euphoria nor panic. The narrative says little here, the data matters more.
+Ostatnie tygodnie: działające powiązania razem sprzyjają BTC.|Recent weeks: the working links together support BTC.
+Ostatnie tygodnie: działające powiązania razem ciążą BTC.|Recent weeks: the working links together weigh on BTC.
+Ostatnie tygodnie: działające powiązania ciągną BTC w różne strony.|Recent weeks: the working links pull BTC in different directions.
+Ostatnie tygodnie: żadne działające powiązanie nie pcha BTC wyraźnie.|Recent weeks: no working link is clearly pushing BTC.
+Pomaga:|Helps:
+Ciąży:|Weighs:
+To domniemanie z danych, a nie prognoza. Większość tych sił rusza się razem z BTC, więc tłumaczy dziś, a nie jutro.|This is an inference from data, not a forecast. Most of these forces move together with BTC, so they explain today, not tomorrow.
+Narracja kontra twarde dane|Narrative versus hard data
+Nastrój ludzi (4 tygodnie)|People's mood (4 weeks)
+Twarde dane (13 tygodni)|Hard data (13 weeks)
+Nastrój ludzi (#tygodnie)|People's mood (#weeks)
+Twarde dane (#tygodni)|Hard data (#weeks)
+nie sprzyjają|not supportive
+Sprzyjają:|Supportive:
+Nie sprzyjają:|Not supportive:
+Eksperci:|Experts:
+Czekam na historię Fear & Greed.|Waiting for Fear & Greed history.
+Za mało danych, żeby ocenić tło.|Not enough data to judge the background.
+Co było potem z BTC (#tygodni)|What BTC did next (#weeks)
+Układ|Setup
+ile razy|how often
+wzrosty|rises
+Zwykłe #tygodni w tym czasie: +#%.|Typical #weeks in that time: +#%.
+Zwykłe #tygodni w tym czasie: −#%.|Typical #weeks in that time: −#%.
+Historia od #r. to tylko kilka niezależnych przypadków na układ, więc to opis, a nie reguła.|History since #gives only a few independent cases per setup, so this is a description, not a rule.
+działające: #|working: #
+zielona|green
+czerwona|red
+ruszają w tę samą stronę|move the same way
+odwrotnie|opposite
+w tę samą stronę|same direction
+równocześnie|at the same time
+ok. #tyg. wcześniej|about #wk earlier
+Grubsza linia to mocniejszy związek dziś. Dotknij kółka, żeby zobaczyć tylko jego powiązania.|A thicker line is a stronger link today. Tap a circle to see only its links.
+Dziś najważniejsze w sieci:|Most important in the network today:
+od najważniejszych|most important first
+trzyma się|holds
+słabnie|fading
+nie działa|not working
+odwróciło się|reversed
+możliwe|possible
+Siła związku w czasie|Link strength over time
+cała historia|full history
+ostatnie #lata|last #years
+świat blisko kryzysu|world near crisis
+świat pośrodku|world in the middle
+świat napompowany|world pumped up
+Możliwa przyczyna:|Possible cause:
+Nie mamy wyjaśnienia. Bez przyczyny traktuj to jako ciekawostkę.|We have no explanation. Without a cause, treat it as a curiosity.
+Dane pokazują jednak odwrotny kierunek, więc to wyjaśnienie nie pasuje.|The data shows the opposite direction, so this explanation does not fit.
+Żadne powiązanie nie przechodzi dziś testu.|No link passes the test today.
+Uśpione: kiedyś działały, dziś nie (#)|Dormant: worked before, not today (#)
+Jak to liczymy i czego nie wiemy|How we compute it and what we do not know
+Sprawdzamy każdą parę z #serii (razem #par) i przesunięcia do #tygodni. Porównujemy zmiany, nie poziomy, bo dwie rosnące linie zawsze wyglądają na powiązane.|We check every pair of #series (#pairs in total) and shifts of up to #weeks. We compare changes, not levels, because two rising lines always look related.
+Przy tylu próbach coś zawsze pasuje przypadkiem. Dlatego związek musi przejść surowszy próg i mieć ten sam kierunek w obu połowach historii. „Mocne” to najwyżej #% spodziewanych fałszywych alarmów, „możliwe” #%, „nowe” widać dopiero w ostatnich #latach.|With this many tries something always fits by chance. So a link must pass a stricter threshold and keep its direction in both halves of history. "Strong" means at most #% expected false alarms, "possible" #%, "new" is visible only in the last #years.
+Związek nie jest przyczyną. Pokazane przyczyny to hipotezy. Pary liczone z tych samych składników pomijamy. Dane miesięczne liczymy od dnia publikacji, ale w dzisiejszej, poprawionej wersji.|A link is not a cause. The causes shown are hypotheses. We skip pairs built from the same ingredients. Monthly data counts from its release day, but in today's revised version.
+Każdy model jest błędny, a przydatny bywa przez chwilę. Sieć liczy się od nowa po każdych nowych danych, więc powiązania same awansują, słabną i wracają.|Every model is wrong and useful only for a while. The network is recomputed with every new data, so links rise, fade and return on their own.
+Uwaga tłumu|Crowd attention
+BTC na giełdach|BTC on exchanges
+BTC w ETF-ach|BTC in ETFs
+Ropa|Oil
+Płynność Fed|Fed liquidity
+Płynność świata|World liquidity
+Pieniądz M2 USA|US M2 money
+Fed: jastrząb → gołąb|Fed: hawk → dove
+Rentowność 2Y|2Y yield
+Rentowność 10Y|10Y yield
+Krzywa 10Y–2Y|10Y–2Y curve
+Oczekiwana inflacja|Expected inflation
+Strach giełdy VIX|Stock fear VIX
+Spread kredytowy|Credit spread
+Ciasne finanse NFCI|Tight finance NFCI
+Przemysł (ankiety Fed)|Industry (Fed surveys)
+Inflacja CPI r/r|CPI inflation y/y
+Ci sami inwestorzy traktują BTC i spółki technologiczne jako ryzyko: kupują oba, gdy pieniądz jest tani, i sprzedają oba w strachu.|The same investors treat BTC and tech stocks as risk: they buy both when money is cheap and sell both in fear.
+Gdy na giełdzie rośnie strach, fundusze zmniejszają ryzyko, a krypto sprzedaje się najszybciej, bo handluje całą dobę.|When stock market fear rises, funds cut risk, and crypto sells first because it trades around the clock.
+Droższy kredyt dla firm oznacza mniej pieniędzy na ryzykowne aktywa.|More expensive credit for companies means less money for risky assets.
+Ciaśniejsze warunki finansowe zmuszają do ograniczania dźwigni.|Tighter financial conditions force investors to cut leverage.
+Silny dolar zaciska pieniądz na świecie, bo wiele długów jest w dolarach.|A strong dollar tightens money worldwide, because many debts are in dollars.
+Nowy pieniądz z banków centralnych szuka zwrotu i część trafia do ryzykownych aktywów.|New money from central banks looks for return and part of it reaches risky assets.
+Więcej rezerw w bankach USA ułatwia pożyczanie i kupowanie ryzykownych aktywów.|More reserves in US banks make it easier to borrow and buy risky assets.
+Więcej pieniądza w obiegu z czasem podnosi ceny aktywów o stałej podaży.|More money in circulation eventually lifts prices of assets with fixed supply.
+Nowe stablecoiny to dolary, które weszły do krypto. Bywa też odwrotnie: rosnąca cena przyciąga kapitał.|New stablecoins are dollars that entered crypto. It can also work the other way: a rising price attracts capital.
+BTC wypływające z giełd zwykle idzie do przechowania, więc mniej jest na sprzedaż.|BTC leaving exchanges usually goes into storage, so less is for sale.
+Fundusze ETF muszą kupić BTC na każdy napływ. Napływy same też gonią cenę.|ETFs must buy BTC for every inflow. The inflows themselves also chase the price.
+Rosnąca cena przyciąga uwagę, a uwaga nowych kupujących.|A rising price attracts attention, and attention brings new buyers.
+Oba bywają kupowane jako ochrona przed psuciem pieniądza.|Both are sometimes bought as protection against money debasement.
+Wyższy pewny zysk z obligacji po inflacji zniechęca do aktywów bez odsetek.|A higher safe return on bonds after inflation discourages assets without interest.
+Rynek spodziewa się wyższych stóp Fed, więc pieniądz drożeje.|The market expects higher Fed rates, so money gets more expensive.
+Dane skłaniające Fed do obniżek zapowiadają tańszy pieniądz.|Data nudging the Fed towards cuts signals cheaper money.
+Ożywienie w przemyśle zwiększa apetyt na ryzyko.|A recovery in industry raises risk appetite.
+Złoto nie płaci odsetek, więc traci, gdy realny zysk z obligacji rośnie.|Gold pays no interest, so it loses when the real return on bonds rises.
+Złoto nie płaci odsetek, więc traci, gdy rosną oczekiwane stopy.|Gold pays no interest, so it loses when expected rates rise.
+Złoto nie płaci odsetek, więc traci, gdy rentowności rosną.|Gold pays no interest, so it loses when yields rise.
+Złoto jest wyceniane w dolarze: słabszy dolar podnosi jego cenę.|Gold is priced in dollars: a weaker dollar lifts its price.
+Droższe paliwo podnosi ceny w sklepach, więc rynek oczekuje wyższej inflacji.|More expensive fuel raises shop prices, so the market expects higher inflation.
+Paliwo jest częścią koszyka inflacji i podnosi koszty transportu.|Fuel is part of the inflation basket and raises transport costs.
+Ropa jest wyceniana w dolarze, a kraje eksportujące ropę mają mocniejsze waluty, gdy drożeje.|Oil is priced in dollars, and oil exporters have stronger currencies when it gets expensive.
+Miedź jest wyceniana w dolarze: słabszy dolar podnosi jej cenę.|Copper is priced in dollars: a weaker dollar lifts its price.
+Fabryki zużywają miedź, więc ożywienie w przemyśle zwiększa popyt.|Factories use copper, so a recovery in industry raises demand.
+Mocna gospodarka podnosi i popyt na miedź, i oczekiwaną inflację.|A strong economy lifts both copper demand and expected inflation.
+Gdy firmom trudniej pożyczać, spadają i zyski, i wyceny akcji.|When companies find it harder to borrow, both profits and stock valuations fall.
+Ciasne finanse oznaczają mniej kredytu na kupowanie akcji.|Tight finance means less credit for buying stocks.
+W strachu kapitał ucieka z akcji do dolara.|In fear, capital flees from stocks to the dollar.
+Oczekiwania inflacji i akcje rosną razem, gdy rynek wierzy we wzrost.|Inflation expectations and stocks rise together when the market believes in growth.
+Popyt na ropę i zyski firm rosną razem z gospodarką.|Oil demand and company profits grow together with the economy.
+W strachu świat kupuje dolary jako bezpieczną przystań.|In fear, the world buys dollars as a safe haven.
+W stresie kredytowym rośnie popyt na dolary do spłaty długów.|In credit stress, demand for dollars to repay debts rises.
+Drogi dolar sam zacieśnia warunki finansowe na świecie.|An expensive dollar itself tightens financial conditions worldwide.
+Wyższe stopy w USA przyciągają kapitał do dolara.|Higher US rates attract capital to the dollar.
+Wyższy realny zysk z obligacji USA przyciąga kapitał do dolara.|A higher real return on US bonds attracts capital to the dollar.
+W panice rynek obawia się recesji, a ta obniża inflację.|In panic the market fears a recession, which lowers inflation.
+Ciasne finanse hamują popyt, więc rynek oczekuje niższej inflacji.|Tight finance slows demand, so the market expects lower inflation.
+W strachu inwestorzy kupują obligacje i liczą na obniżki stóp.|In fear investors buy bonds and hope for rate cuts.
+W strachu inwestorzy kupują obligacje jako bezpieczną przystań.|In fear investors buy bonds as a safe haven.
+Wyższa inflacja zmusza Fed do wyższych stóp.|Higher inflation forces the Fed to raise rates.
+Więcej rezerw w bankach ułatwia kupowanie akcji.|More reserves in banks make it easier to buy stocks.
+W kryzysie rząd i Fed drukują pieniądze, bo rośnie bezrobocie.|In a crisis the government and the Fed print money because unemployment rises.
+chciwość|greed
+Na giełdach|On exchanges
+W ETF-ach|In ETFs
+Uwaga|Attention
+Płyn. Fed|Fed liq.
+Płyn. świata|World liq.
+M2 USA|US M2
+Fed gołąb|Fed dove
+Krzywa|Curve
+Oczek. infl.|Exp. infl.
+Spread|Spread
+Zasiłki|Claims
+Przemysł|Industry
+Tło patrzy na #tygodni, powiązania głównie na ostatnie #więc mogą mówić co innego.|The background looks at #weeks, the links mainly at the last #so they can disagree.
+strach|fear
+mediana|median

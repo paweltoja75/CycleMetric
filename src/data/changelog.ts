@@ -20,6 +20,21 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.64.24',
+    changes: ['new', 'fix'],
+    date: '27.12.2026',
+    title: 'Sieć powiązań: co z czym się łączy i czy to nadal działa',
+    items: [
+      'Makro → Rynki → Powiązania: aplikacja sama szuka zależności każdy z każdym między BTC, giełdą, surowcami, dolarem, płynnością, polityką Fed, kredytem, gospodarką i danymi z sieci BTC.',
+      'Przy każdym powiązaniu widać, czy trzyma się, słabnie albo zasnęło, i od kiedy. Uśpione zostają na liście, bo mogą wrócić w innym cyklu.',
+      'Na górze jest synteza: co dziś pomaga BTC, a co mu ciąży. Krótka wersja trafia też do Memo dnia.',
+      'Narracja kontra twarde dane: czy euforia albo strach mają pokrycie w danych i co BTC robił potem.',
+      'Każde powiązanie przechodzi test na przypadek. Możliwe przyczyny to hipotezy, a całość to domniemanie, nie prognoza.',
+      'Nowe dane: strach giełdy VIX, spread kredytowy, ankiety przemysłu Fed (zamiast płatnego ISM) i BTC na giełdach.',
+      'Poprawka: małe wykresy przy liczbach były ściśnięte do rozmiaru ikony, teraz mają pełną szerokość.',
+    ],
+  },
+  {
     version: '1.63.23',
     changes: ['new'],
     date: '26.12.2026',
