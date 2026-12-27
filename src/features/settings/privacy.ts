@@ -1,21 +1,65 @@
-/** Tryb prywatny: przełącznik w ustawieniach i oko na górnym pasku. Stan w `cm_priv`. */
+/**
+ * Tryb prywatny: rozmywa kwoty osobiste. Jedyny przełącznik jest na końcu Ustawień (Saz, 27.12.2026: bez skrótu
+ * na górnym pasku). Włączenie działa od razu, a wyłączenie wymaga potwierdzenia, które odblokowuje się po 10 s.
+ * Stan w `cm_priv`.
+ */
 const KEY = 'cm_priv';
+export const REVEAL_WAIT_S = 10;
 
-function apply(on: boolean): void {
-  document.body.dataset.priv = on ? 'on' : 'off';
-  const t = document.getElementById('privTog') as HTMLInputElement | null;
-  if (t) t.checked = on;
+/** Odlicza co sekundę od `from` do 0; `tick` dostaje też wartość początkową. Zwraca funkcję, która przerywa odliczanie. */
+export function countdown(from: number, tick: (left: number) => void): () => void {
+  let left = from;
+  tick(left);
+  const id = setInterval(() => {
+    left -= 1;
+    if (left <= 0) clearInterval(id);
+    tick(left);
+  }, 1000);
+  return () => clearInterval(id);
+}
+
+/** Pyta, czy na pewno pokazać kwoty. Każde inne zamknięcie niż potwierdzenie (Anuluj, Wstecz, wyjście z aplikacji) to rezygnacja. */
+function askReveal(onConfirm: () => void): void {
+  const box = document.createElement('dialog');
+  box.className = 'privdlg';
+  box.setAttribute('aria-labelledby', 'privAskT');
+  box.innerHTML = `<h2 id="privAskT">Na pewno pokazać aktywa?</h2>
+    <p>Kwoty portfela, Kuli Śnieżnej, rejestru i DCA będą widoczne dla każdego, kto patrzy na ekran.</p>
+    <button class="sbtn" data-pv-no autofocus>Anuluj</button>
+    <button class="sbtn privyes" data-pv-yes disabled></button>`;
+  const yes = box.querySelector<HTMLButtonElement>('[data-pv-yes]')!;
+  const stop = countdown(REVEAL_WAIT_S, (left) => {
+    yes.disabled = left > 0;
+    yes.textContent = left > 0 ? `Pokaż aktywa (${left})` : 'Pokaż aktywa';
+  });
+  const onHide = (): void => { if (document.hidden) box.close(); };
+  document.addEventListener('visibilitychange', onHide);
+  box.addEventListener('close', () => {
+    stop();
+    document.removeEventListener('visibilitychange', onHide);
+    box.remove();
+  });
+  box.querySelector<HTMLButtonElement>('[data-pv-no]')!.onclick = () => box.close();
+  yes.onclick = () => { box.close(); onConfirm(); };
+  document.body.appendChild(box);
+  box.showModal();
 }
 
 export function initPrivacy(): void {
-  let on = localStorage.getItem(KEY) === '1';
-  apply(on);
-  const set = (v: boolean) => {
-    on = v;
-    localStorage.setItem(KEY, v ? '1' : '0');
-    apply(v);
-    window.__CM_TOAST__?.(v ? 'Tryb prywatny włączony: kwoty są rozmyte' : 'Tryb prywatny wyłączony');
+  const tog = document.getElementById('privTog') as HTMLInputElement | null;
+  const apply = (on: boolean): void => {
+    document.body.dataset.priv = on ? 'on' : 'off';
+    if (tog) tog.checked = on;
   };
-  document.getElementById('privBtn')?.addEventListener('click', () => set(!on));
-  document.getElementById('privTog')?.addEventListener('change', (e) => set((e.target as HTMLInputElement).checked));
+  const set = (on: boolean): void => {
+    localStorage.setItem(KEY, on ? '1' : '0');
+    apply(on);
+    window.__CM_TOAST__?.(on ? 'Tryb prywatny włączony: kwoty są rozmyte' : 'Tryb prywatny wyłączony');
+  };
+  apply(localStorage.getItem(KEY) === '1');
+  tog?.addEventListener('change', () => {
+    if (tog.checked) { set(true); return; }
+    tog.checked = true; // zostaje włączony, dopóki użytkownik nie potwierdzi
+    askReveal(() => set(false));
+  });
 }

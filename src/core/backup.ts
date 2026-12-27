@@ -49,8 +49,10 @@ export function validateBackup(text: string): { ok: true; file: BackupFile } | {
 /** Przed nadpisaniem zapisuje kopię awaryjną bieżących danych. */
 export function applyBackup(file: BackupFile, storage: Storage = localStorage): number {
   storage.setItem('cm_backup_prev', JSON.stringify(makeBackup(storage)));
+  const priv = storage.getItem('cm_priv') === '1';
   for (const k of userKeys(storage)) storage.removeItem(k);
   let n = 0;
   for (const [k, v] of Object.entries(file.data)) { if (!CACHE_KEYS.test(k)) { storage.setItem(k, v); n++; } }
+  if (priv) storage.setItem('cm_priv', '1'); // stara kopia nie może po cichu odsłonić kwot
   return n;
 }
