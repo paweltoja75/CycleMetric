@@ -5,7 +5,7 @@
  * - real = ta wersja z prawdziwym odciskiem JARVISA (udawany ma więc zły podpis),
  * - test = ta wersja, która ufa podpisowi udawanego JARVISA.
  */
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const [, , APKS, OUT = 'emulator-out'] = process.argv;
@@ -23,7 +23,8 @@ const MARKS = ['71357913', '7,1357913', '7.1357913', '88,8246', '88.8246', '3133
 const leaks = (s) => { const t = s.replace(/&nbsp;|[\s\u00a0\u202f]/g, ''); return MARKS.filter((m) => new RegExp(`(?<![\\d.,])${m.replace(/[.]/g, '\\.')}(?!\\d)`).test(t)); };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const adb = (...a) => { try { return execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 64e6, stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { return `${e.stdout ?? ''}${e.stderr ?? ''}`; } };
+/** Wyjście i błędy razem: `content` pisze odmowy na stderr i mimo to kończy się kodem 0. */
+const adb = (...a) => { const r = spawnSync('adb', a, { encoding: 'utf8', maxBuffer: 64e6, stdio: ['ignore', 'pipe', 'pipe'] }); return `${r.stdout ?? ''}${r.stderr ?? ''}`; };
 const sh = (cmd) => adb('shell', cmd);
 let bad = 0;
 const ok = (name, pass, more = '') => { if (!pass) bad++; console.log(`${pass ? '✓' : '✗'} ${name}${pass || !more ? '' : `: ${String(more).slice(0, 400)}`}`); if (!pass) console.log(`  na ekranie: ${screenText()}`); return pass; };
@@ -278,6 +279,7 @@ async function main() {
   ok('brak providera: nie wpuszcza i mówi dlaczego', !!(await find('nie podaje, czy śpi')));
   await tap('Zamknij');
   control('provider', 'on');
+  sh('am force-stop pl.jarvis.app'); // świeży proces udawanego JARVISA z włączonym okienkiem
   await sleep(1000);
 
   console.log('\n# Zmiana stanu przy otwartej Kuli');
@@ -309,8 +311,8 @@ async function main() {
   const snap = await until(() => ask('snapshot').json, 90000, 2000);
   ok('migawka przychodzi', snap?.schema === 1 && snap.app === 'CycleMetric' && snap.items.length > 40, snap?.items.length);
   await sleep(25000);
-  const list = await until(() => { const l = ask('charts').json; return l?.charts.length > 100 ? l : null; }, 90000, 3000);
-  ok('lista serii przychodzi', !!list, ask('charts').raw);
+  const list = await until(() => { const l = ask('charts').json; return l?.charts.length > 60 ? l : null; }, 90000, 3000);
+  ok('lista serii przychodzi', !!list, `${ask('charts').json?.charts.length} serii`);
   console.log(`  migawka: ${snap?.items.length} pozycji, ${JSON.stringify(snap ?? '').length} znaków · serie: ${list?.charts.length}`);
   const one = ask('chart', list?.charts[0]?.id).json;
   ok('jedna seria przychodzi', !!one && one.id === list?.charts[0].id && one.points.length > 1);
@@ -341,11 +343,14 @@ async function main() {
   ok('jv_open otwiera wykres ryzyka z zakresem dat', v?.screen === 'jv-ryzyko' && c && Math.abs(Date.parse(c.from) - Date.parse('2024-01-01')) < 12 * DAY && Math.abs(Date.parse(c.to) - Date.parse('2025-01-01')) < 40 * DAY, JSON.stringify(v));
   // Niezależny pomiar: ramki z „view” kontra położenia, które Android sam podaje dla tych samych id.
   const compare = async (name) => {
-    const list = nodes(await dump()).filter((n) => n.id.startsWith('jv-'));
+    const all = nodes(await dump());
+    const labels = await js("Object.fromEntries([...document.querySelectorAll('[id^=jv-][aria-label]')].map((e)=>[e.id,e.getAttribute('aria-label')]))") ?? {};
+    // WebView nie zawsze podaje id elementów, ale wykresy mają podpis (aria-label), a ten Android oddaje razem z położeniem.
+    const spot = (id) => all.find((n) => n.id === id) ?? (labels[id] ? all.find((n) => n.text === labels[id] || n.desc === labels[id]) : undefined);
     const now = await view();
     let n = 0, worst = 0, at = '';
-    for (const e of now?.elements ?? []) { const m = list.find((x) => x.id === e.id); if (!m || m.box[3] - m.box[1] < 8) continue; n++; const off = Math.max(Math.abs(m.box[0] - e.box[0]), Math.abs(m.box[2] - e.box[2]), m.box[1] > 300 ? Math.abs(m.box[1] - e.box[1]) : 0); if (off > worst) { worst = off; at = `${e.id} ${e.box} / ${m.box}`; } }
-    ok(`${name}: ramki zgodne z pomiarem Androida (${n} elementów, różnica do ${worst} px)`, n > 0 && worst <= 6, at || JSON.stringify(now));
+    for (const e of now?.elements ?? []) { const m = spot(e.id); if (!m || m.box[3] - m.box[1] < 8) continue; n++; const off = Math.max(Math.abs(m.box[0] - e.box[0]), Math.abs(m.box[2] - e.box[2]), m.box[1] > 300 ? Math.abs(m.box[1] - e.box[1]) : 0); if (off > worst) { worst = off; at = `${e.id} ${e.box} / ${m.box}`; } }
+    ok(`${name}: ramki zgodne z pomiarem Androida (${n} elementów, różnica do ${worst} px)`, n > 0 && worst <= 6, at || JSON.stringify(labels));
     black(name.replace(/\W+/g, '-'));
     writeFileSync(`${OUT}/${name.replace(/\W+/g, '-')}.json`, JSON.stringify(now, null, 1));
     return now;

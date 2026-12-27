@@ -17,10 +17,13 @@ let snapTimer = 0;
 let lastSnap = 0;
 let seriesTimer = 0;
 let lastSeries = 0;
+let passes = 0;
 let run = 0;
 /** Ostatnio zapisane serie bez pola `updated`: niezmienionych nie zapisujemy ponownie. */
 const saved = new Map<string, string>();
 
+/** Zaraz po starcie dane jeszcze dochodzą, więc pierwsze przebiegi są po 1, 2, 4 i 8 minutach, a kolejne co 10. */
+const seriesGap = (): number => Math.min(SERIES_EVERY_MS, SNAP_EVERY_MS * 2 ** Math.max(0, passes - 1));
 const pause = (ms: number): Promise<void> => new Promise((r) => { window.setTimeout(r, ms); });
 
 async function writeSnapshot(): Promise<void> {
@@ -45,20 +48,21 @@ async function writeSeries(): Promise<void> {
     }
     await pause(12);
   }
+  passes++;
 }
 
 function plan(): void {
   if (!on || document.hidden) return;
-  window.clearTimeout(snapTimer);
-  snapTimer = window.setTimeout(() => void writeSnapshot(), Math.max(SETTLE_MS, lastSnap + SNAP_EVERY_MS - Date.now()));
+  // Raz ustawiony zapis czeka na swój termin: częste zmiany ceny nie mogą go odsuwać w nieskończoność.
+  if (!snapTimer) snapTimer = window.setTimeout(() => { snapTimer = 0; void writeSnapshot(); }, Math.max(SETTLE_MS, lastSnap + SNAP_EVERY_MS - Date.now()));
   if (seriesTimer) return;
-  seriesTimer = window.setTimeout(() => { seriesTimer = 0; void writeSeries(); }, Math.max(3 * SETTLE_MS, lastSeries + SERIES_EVERY_MS - Date.now()));
+  seriesTimer = window.setTimeout(() => { seriesTimer = 0; void writeSeries(); }, Math.max(3 * SETTLE_MS, lastSeries + seriesGap() - Date.now()));
 }
 
 /** Karta właśnie dociągnęła dane: serie odświeżą się wcześniej niż po 10 minutach. */
 export function seriesSoon(): void {
   if (!on || Date.now() - lastSeries < SNAP_EVERY_MS) return;
-  lastSeries = Math.min(lastSeries, Date.now() - SERIES_EVERY_MS + 3 * SETTLE_MS);
+  lastSeries = Math.min(lastSeries, Date.now() - seriesGap() + 3 * SETTLE_MS);
   window.clearTimeout(seriesTimer);
   seriesTimer = 0;
   plan();
@@ -69,10 +73,10 @@ function setOn(f: JarvisFlags): void {
   on = f.read;
   run++;
   saved.clear();
-  lastSnap = lastSeries = 0;
+  lastSnap = lastSeries = passes = 0;
   window.clearTimeout(snapTimer);
   window.clearTimeout(seriesTimer);
-  seriesTimer = 0;
+  snapTimer = seriesTimer = 0;
   if (!on) return;
   void CmJarvis.keepSeries({ ids: SERIES_IDS }).catch(() => undefined);
   plan();
