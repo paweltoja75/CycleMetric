@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:label="Udawany JARVIS" android:allowBackup="false">
+        <provider android:name=".StateProvider" android:authorities="pl.jarvis.app.state" android:exported="true" />
+        <provider android:name=".ControlProvider" android:authorities="pl.jarvis.app.control" android:exported="true" />
+    </application>
+    <queries><package android:name="com.saz.cyclemetric" /></queries>
+</manifest>

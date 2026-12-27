@@ -5,7 +5,7 @@ on:
 jobs:
   smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -24,6 +24,15 @@ jobs:
           npx vite preview --port 4173 &
           sleep 4
           node scripts/smoke/realData.cjs http://localhost:4173/ smoke-out
+      - name: Prywatność (fałszywych kwot nie ma w HTML) i wspólne pokazywanie z JARVISEM
+        run: |
+          npx vite --port 4174 --strictPort &
+          sleep 5
+          node scripts/smoke/prywatnosc.cjs http://localhost:4174/
+          node scripts/smoke/jarvis.cjs http://localhost:4174/
+      - name: Czego JARVIS dziś nie dostaje (prawdziwe dane, tylko informacja)
+        run: JV_REAL=1 node scripts/smoke/jarvis.cjs http://localhost:4174/
+        continue-on-error: true
       - uses: actions/upload-artifact@v7
         if: always()
         with:

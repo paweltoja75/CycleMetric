@@ -1,4 +1,4 @@
-/** Most do okienka dla JARVISA (JarvisPlugin.java). Zgody i dane trzyma strona natywna, nie localStorage. */
+/** Most do okienka dla JARVISA (CmJarvisPlugin.java). Zgody i dane trzyma strona natywna, nie localStorage. */
 import { registerPlugin } from '@capacitor/core';
 
 export interface JarvisFlags { read: boolean; show: boolean }

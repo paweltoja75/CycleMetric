@@ -20,6 +20,18 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.67.24',
+    changes: ['new'],
+    date: '27.12.2026',
+    title: 'Kula Śnieżna za PIN-em i okienko dla JARVISA',
+    items: [
+      'Kula Śnieżna ma własny ekran. Na Starcie i w „Więcej” jest tylko przycisk, a reszta aplikacji nie pokazuje Twoich kwot. Zakupy, aktywa i cele zostają bez zmian.',
+      'Wejście do Kuli, wyciągu danych i kopii wymaga PIN-u albo odcisku palca. Ekran jest osłonięty przed zrzutami i zamyka się po wyjściu z aplikacji, zgaśnięciu ekranu i 2 minutach bez dotyku.',
+      'Tryb prywatny nie rozmywa już kwot, tylko w ogóle ich nie wstawia: zamiast nich widać „•••”.',
+      'Ustawienia → JARVIS: dwie osobne zgody, na czytanie danych rynkowych i wykresów w tle oraz na pokazywanie na ekranie. Obie są domyślnie wyłączone i nie obejmują Kuli.',
+    ],
+  },
+  {
     version: '1.66.24',
     changes: ['new'],
     date: '27.12.2026',

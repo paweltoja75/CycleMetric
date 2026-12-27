@@ -1,6 +1,7 @@
 // Sprawdza wspólne pokazywanie z JARVISEM w przeglądarce (telefon 412 px): czy każde miejsce z mapy da się otworzyć,
 // czy ramki trafiają w elementy po przewinięciu i przybliżeniu i czy nic nie prowadzi do Kuli.
-// Użycie: npx vite --port 4174 & node scripts/smoke/jarvis.cjs http://localhost:4174/
+// Na końcu wypisuje, których pozycji i serii dla JARVISA dziś brakuje (sama informacja, bo źródła bywają niedostępne).
+// Użycie: npx vite --port 4174 & node scripts/smoke/jarvis.cjs http://localhost:4174/   (JV_REAL=1 = prawdziwe ceny zamiast udawanych)
 const { chromium } = require('playwright');
 const url = process.argv[2] || 'http://localhost:4174/';
 const map = JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '../../public/jarvis-map.json'), 'utf8'));
@@ -15,7 +16,7 @@ const bad = (m) => { errs.push(m); console.log('✗', m); };
   await p.addInitScript(() => { localStorage.setItem('cm_onb_skip', '1'); localStorage.setItem('cm_seen_version', '"999.0.0"'); localStorage.setItem('cm_density', '"dense"'); });
   // Świece Binance są udawane (stałe wzory), żeby wynik nie zależał od sieci. Reszta danych przychodzi z sieci albo wcale.
   const DAY = 864e5, price = (t) => 8000 * Math.exp((t - Date.UTC(2017, 7, 17)) / (1400 * DAY) + 0.7 * Math.sin(t / (230 * DAY)));
-  await p.route(/binance\.(com|vision)\/api\/v3\//, (r) => {
+  if (!process.env.JV_REAL) await p.route(/binance\.(com|vision)\/api\/v3\//, (r) => {
     const u = new URL(r.request().url()), json = (body) => r.fulfill({ json: body, headers: { 'access-control-allow-origin': '*' } });
     if (u.pathname.endsWith('ticker/24hr')) return json(JSON.parse(u.searchParams.get('symbols') || '[]').map((symbol) => ({ symbol, lastPrice: String(price(Date.now())), priceChangePercent: '1.2' })));
     if (!u.pathname.endsWith('klines')) return r.abort();
@@ -83,6 +84,13 @@ const bad = (m) => { errs.push(m); console.log('✗', m); };
   await p.waitForTimeout(600);
   const under = await p.evaluate(() => window.__jv.collectView().charts.length);
   if (under) bad('wykres pod arkuszem liczony jako widoczny');
+  const miss = await p.evaluate(async () => {
+    const J = await import('/src/core/jarvisExport.ts'), s = J.buildSnapshot(), have = new Set(s.items.map((x) => x.id));
+    const series = J.SERIES_IDS.map((id) => [id, J.buildSeries(id)]);
+    return { items: s.items.length, kb: Math.round(JSON.stringify(s).length / 102.4) / 10, noItems: J.ITEM_IDS.filter((x) => !have.has(x)), series: series.filter((x) => x[1]).length, noSeries: series.filter((x) => !x[1]).map((x) => x[0]) };
+  });
+  console.log(`Migawka: ${miss.items} pozycji, ${miss.kb} KB; bez danych: ${miss.noItems.join(', ') || 'nic'}`);
+  console.log(`Serie: ${miss.series}; bez danych: ${miss.noSeries.join(', ') || 'nic'}`);
   await b.close();
   console.log(errs.length ? `BŁĘDY: ${errs.length}` : 'Wspólne pokazywanie: OK');
   process.exit(errs.length ? 1 : 0);

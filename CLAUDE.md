@@ -74,3 +74,12 @@ Zanim zaczniesz wdrażać sugestie:
 5. Jeden PR na całą paczkę, z numerem wersji i `Closes #…`. Zamknięcie zgłoszenia zdejmuje jego propozycje z listy.
 
 Zgłoszenie, które robisz sam od zera, oznacz etykietą `claude`: automat je pominie.
+
+## JARVIS i Kula Śnieżna (Saz, 27.12.2026)
+
+- Kwoty, zakupy i cele Saz są tylko na ekranie Kuli (`page: 'kula'`) i w kopii zapasowej, oba za zamkiem (`kulaGate.ts`, `CmLockPlugin.java`).
+  Nowa karta poza Kulą nie pokazuje kwot ani niczego, z czego da się je policzyć. Pilnuje tego `scripts/smoke/prywatnosc.cjs`.
+- Każda nowa karta, wykres i pozycja przełącznika potrzebuje wpisu w `src/core/jarvisCards.ts` (pozycja migawki, seria albo wyjątek z powodem).
+  Nowe id dopisz też do `tests/fixtures/jarvisIds.json`. `src/core/jarvisExport.ts` i `jarvisSeries.ts` nie importują modułów portfela.
+- Id `jv-…` są stałe między wersjami: nie zmieniaj ich i nie używaj ponownie do czegoś innego.
+- Zamek i okienko sprawdza na emulatorze workflow `jarvis-emulator.yml` (udawany JARVIS w `android/fakejarvis`).

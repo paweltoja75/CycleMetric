@@ -74,7 +74,7 @@ const LEVELS: Level[] = [
       {
         id: 'b101-small', title: 'Zacznij od małych kwot (DCA)',
         text: 'Nie trzeba trafić w dołek. Stała, mała kwota co tydzień (DCA) uśrednia cenę i usuwa emocje. Lepiej zacząć od 10–50 USD tygodniowo i wytrwać latami, niż wejść całą kwotą na szczycie. Gdy ryzyko jest niskie, aplikacja podpowiada większą transzę.',
-        task: 'Ustaw kwotę bazową w Start → Dynamic DCA i dodaj pierwszy zakup w Kuli Śnieżnej.',
+        task: 'Ustaw kwotę bazową DCA i dodaj pierwszy zakup w Kuli Śnieżnej.',
         nav: { page: 'kula', sheet: 'dca' },
       },
       {

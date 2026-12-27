@@ -839,7 +839,7 @@ Dotknij kafelka, żeby przejść do szczegółów. W gęstości „Dense” wida
 Cena poniżej #W EMA (#USD, −#%)|Price below #W EMA (#USD, −#%)
 Płynność netto Fed spada (#tyg. −#mld USD)|Fed net liquidity falling (#wk −#B USD)
 Cena jest pod pasmem #W SMA / #W EMA. To kontekst do obserwacji, nie sygnał transakcji.|Price is below the #W SMA / #W EMA band. Context to watch, not a trade signal.
-Calm: czysty Start (cena, metryki, ryzyko, DCA, najbliższe wydarzenie). Standard: do tego strach i chciwość, szybki podgląd, średnie, cykl, radar i Kula Śnieżna. Dense: wszystko, #kafelków (dźwignia, ETF, zainteresowanie, makro, sieć) i ciaśniejszy układ. Gęstość zmienia tylko ilość szczegółów, nigdy wyniki.|Calm: a clean Start (price, metrics, risk, DCA, next event). Standard: adds fear & greed, quick view, averages, cycle, radar and Snowball. Dense: everything, #tiles (leverage, ETF, interest, macro, network) and a tighter layout. Density only changes the amount of detail, never the results.
+Calm: czysty Start (cena, metryki, ryzyko, DCA, najbliższe wydarzenie). Standard: do tego strach i chciwość, szybki podgląd, średnie, cykl, radar i przycisk Kuli Śnieżnej. Dense: wszystko, #kafelków (dźwignia, ETF, zainteresowanie, makro, sieć) i ciaśniejszy układ. Gęstość zmienia tylko ilość szczegółów, nigdy wyniki.|Calm: a clean Start (price, metrics, risk, DCA, next event). Standard: adds fear & greed, quick view, averages, cycle, radar and the Snowball button. Dense: everything, #tiles (leverage, ETF, interest, macro, network) and a tighter layout. Density only changes the amount of detail, never the results.
 Pełna kopia i przywracanie (np. nowy telefon) · #zestawy|Full backup and restore (e.g. new phone) · #sets
 ryzyko #· Położenie ceny w modelu potęgowym, czas i zmienność.|risk #· Price position in the power-law model, time and volatility.
 ryzyko #· Jak daleko wycena odjechała od średniego kosztu monet.|risk #· How far valuation has drifted from the average coin cost.
@@ -3126,3 +3126,41 @@ Przemysł|Industry
 Tło patrzy na #tygodni, powiązania głównie na ostatnie #więc mogą mówić co innego.|The background looks at #weeks, the links mainly at the last #so they can disagree.
 strach|fear
 mediana|median
+Aktywa, zakupy, cele i kwota DCA. Wejście z PIN-em.|Assets, purchases, goals and the DCA amount. PIN needed to enter.
+Brak miejsca w pamięci telefonu|No space left on the phone
+Cele na 5, 10 i 20 lat|Goals for 5, 10 and 20 years
+DCA dziś|DCA today
+JARVIS działa tylko w aplikacji na Androida.|JARVIS works only in the Android app.
+JARVIS może czytać w tle|JARVIS may read in the background
+Rynek, ryzyko, cykle, makro i wykresy. Bez Kuli Śnieżnej, Twoich kwot, notatek i kluczy. Wyłączenie od razu kasuje zapisane dla niego dane.|Market, risk, cycles, macro and charts. Without Snowball, your amounts, notes and keys. Turning it off deletes the data saved for it at once.
+JARVIS może pokazywać na ekranie|JARVIS may point at things on screen
+Widzi, co jest teraz na ekranie i gdzie dotykasz wykresu, i może otworzyć wskazane miejsce. Nigdy Kulę Śnieżną.|It sees what is on screen now and where you touch a chart, and can open a given place. Never Snowball.
+Karta „Kula Śnieżna”|“Snowball” card
+Po wyłączeniu znika też jej przycisk ze Startu i z „Więcej”. Dane zostają. Włączenie i każde wejście wymagają PIN-u albo odcisku palca.|Turning it off also removes its button from Start and “More”. The data stays. Turning it on and every entry need the PIN or a fingerprint.
+Karta Kula Śnieżna jest wyłączona w Ustawieniach.|The Snowball card is turned off in Settings.
+Kula Śnieżna zamknięta: #minuty bez dotyku.|Snowball closed: #minutes without a touch.
+Zamek Kuli nie odpowiada. Spróbuj ponownie.|The Snowball lock is not responding. Try again.
+Nie udało się zapisać zgody.|Could not save the consent.
+Nie masz jeszcze wpisanych aktywów. Dodaj je przyciskiem niżej.|You have no assets entered yet. Add them with the button below.
+Mnożnik|Multiplier
+Kwotę widać w Kuli Śnieżnej|The amount is shown in Snowball
+Pasma co ok. #po lewej kupno x do #na środku HOLD (#), po prawej sprzedaż y do #y. Parametry można dostroić.|Bands every approx. #left: buy x up to #middle: HOLD (#), right: sell y up to #y. The parameters can be tuned.
+Tryb prywatny ukrywa cele i wyceny portfela.|Private mode hides goals and portfolio values.
+Tryb prywatny ukrywa zakupy, średnie ceny i wynik. Dodawać nowe wpisy możesz dalej.|Private mode hides purchases, average prices and the result. You can still add new entries.
+Tryb prywatny: obecne wartości są ukryte. To, co wpiszesz, zastąpi starą wartość.|Private mode: current values are hidden. What you type replaces the old value.
+Kwoty portfela, rejestru, celów i DCA na ekranie Kuli Śnieżnej będą widoczne dla każdego, kto patrzy na ekran.|Portfolio, register, goal and DCA amounts on the Snowball screen will be visible to anyone looking at the screen.
+Na ekranie Kuli Śnieżnej pokazuje „•••” zamiast kwot, ilości i celów. Wyłączenie wymaga potwierdzenia po #sekundach.|On the Snowball screen it shows “•••” instead of amounts, quantities and goals. Turning it off needs a confirmation after #seconds.
+Wyciąg danych i kopia|Data export and backup
+Wyciąg dla AI, pełna kopia i przywracanie|Export for AI, full backup and restore
+Zawierają Kulę Śnieżną, więc wymagają PIN-u albo odcisku palca.|They contain Snowball, so they need the PIN or a fingerprint.
+Wykres wartości portfela pojawi się, gdy dodasz zakupy z datą (Edytuj aktywa i cel → Dodaj zakup).|The portfolio value chart appears once you add purchases with a date (Edit assets and goal → Add purchase).
+Zakupy BTC w #dni|BTC purchases in #days
+Zakupy wpisujesz w jednym miejscu: „Edytuj aktywa i cel”. Stamtąd trafiają tutaj i do sumy aktywów.|You enter purchases in one place: “Edit assets and goal”. From there they go here and into the asset total.
+Ustawienia Dynamic DCA|Dynamic DCA settings
+Ryzyko w strefie HOLD: według planu dziś nic nie robisz.|Risk is in the HOLD zone: the plan says do nothing today.
+brak wyceny|no valuation
+cel osiągnięty|goal reached
+powyżej #lat|over #years
+Bez transakcji|No transactions
+Po podatku Belki (#) przy sprzedaży dziś|After the Polish capital gains tax (#) if sold today
+Ustaw kwotę bazową DCA i dodaj pierwszy zakup w Kuli Śnieżnej.|Set the DCA base amount and add your first purchase in Snowball.

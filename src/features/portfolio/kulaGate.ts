@@ -4,7 +4,7 @@ import { PRIV_EVENT } from './kulaPriv';
 
 /**
  * Jedyne wejście do Kuli Śnieżnej i do kopii zapasowej (Saz, 27.12.2026). O wpuszczeniu decyduje kod natywny
- * (KulaLock.java): stan JARVISA, PIN albo odcisk palca, osłona ekranu FLAG_SECURE. Tutaj są tylko dwie rzeczy:
+ * (CmLockPlugin.java): stan JARVISA, PIN albo odcisk palca, osłona ekranu FLAG_SECURE. Tutaj są tylko dwie rzeczy:
  * nic z Kuli nie trafia do HTML, zanim zamek nie odpowie „wpuszczam”, i wszystko z HTML znika, zanim osłona zniknie.
  * W przeglądarce (praca nad aplikacją) zamka nie ma, ale zamykanie po 2 minutach i po wyjściu działa tak samo.
  */

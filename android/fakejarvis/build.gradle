@@ -1,0 +1,14 @@
+// Udawany JARVIS tylko do testu na emulatorze (scripts/emulator/jarvis.mjs). Nie trafia do APK CycleMetric ani na telefon.
+apply plugin: 'com.android.application'
+
+android {
+    namespace "pl.jarvis.app"
+    compileSdk rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "pl.jarvis.app"
+        minSdkVersion 28
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "test"
+    }
+}
