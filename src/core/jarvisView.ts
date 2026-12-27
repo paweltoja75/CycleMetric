@@ -128,6 +128,26 @@ function watch(on: boolean): void {
   tick();
 }
 
+/** Przewija tak, żeby element był pod górnym paskiem (wysoki) albo na środku ekranu. */
+function bring(el: Element): void {
+  el.scrollIntoView({ block: el.getBoundingClientRect().height > window.innerHeight * 0.6 ? 'start' : 'center' });
+  if (el.getBoundingClientRect().top < 64) window.scrollBy(0, el.getBoundingClientRect().top - 64);
+}
+
+/** Karty wyżej mogą jeszcze dostać dane i zepchnąć element z ekranu. Przez 2 s wraca na miejsce, chyba że ktoś dotknie ekranu. */
+function hold(id: string): void {
+  let left = 10;
+  const stop = (): void => { left = 0; };
+  for (const ev of ['pointerdown', 'wheel'] as const) document.addEventListener(ev, stop, { capture: true, passive: true, once: true });
+  const again = (): void => {
+    const el = document.getElementById(id), r = el?.getBoundingClientRect();
+    if (left-- <= 0 || !el || !r) { for (const ev of ['pointerdown', 'wheel'] as const) document.removeEventListener(ev, stop, true); return; }
+    if (r.height > 0 && (r.top > window.innerHeight - 120 || r.bottom < 120)) bring(el);
+    window.setTimeout(again, 200);
+  };
+  window.setTimeout(again, 200);
+}
+
 /** Przechodzi do miejsca z mapy. Zmienia tylko widok: niczego nie zapisuje i nigdy nie otwiera Kuli. */
 export function openPlace(o: { id?: string; from?: string; to?: string }): boolean {
   if (!o.id || window.__CM_KULA__?.isOpen()) return false;
@@ -141,7 +161,7 @@ export function openPlace(o: { id?: string; from?: string; to?: string }): boole
   let left = 80, placed = false;
   const step = (): void => {
     const el = document.getElementById(id);
-    if (el && !placed) { placed = true; el.scrollIntoView({ block: el.getBoundingClientRect().height > window.innerHeight * 0.6 ? 'start' : 'center' }); if (el.getBoundingClientRect().top < 64) window.scrollBy(0, el.getBoundingClientRect().top - 64); }
+    if (el && !placed) { placed = true; bring(el); hold(id); }
     const c = liveChart(id), wants = Number.isFinite(from) && Number.isFinite(to) && to > from;
     if (el && (!wants || !isRangeable(id))) return;
     if (c?.range && c.view()) { c.range(from, to + DAY); return; }

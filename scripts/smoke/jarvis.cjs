@@ -13,6 +13,7 @@ const bad = (m) => { errs.push(m); console.log('✗', m); };
   const ctx = await b.newContext({ viewport: { width: 412, height: 860 }, deviceScaleFactor: 2.625, hasTouch: true, isMobile: true });
   const p = await ctx.newPage();
   p.on('pageerror', (e) => bad(`błąd strony: ${String(e).slice(0, 160)}`));
+  p.on('console', (m) => { if (m.text().startsWith('JV-SKALA')) console.log('  strona szersza niż ekran:', m.text().slice(9, 400)); });
   await p.addInitScript(() => { localStorage.setItem('cm_onb_skip', '1'); localStorage.setItem('cm_seen_version', '"999.0.0"'); localStorage.setItem('cm_density', '"dense"'); });
   // Świece Binance są udawane (stałe wzory), żeby wynik nie zależał od sieci. Reszta danych przychodzi z sieci albo wcale.
   const DAY = 864e5, price = (t) => 8000 * Math.exp((t - Date.UTC(2017, 7, 17)) / (1400 * DAY) + 0.7 * Math.sin(t / (230 * DAY)));
@@ -41,12 +42,19 @@ const bad = (m) => { errs.push(m); console.log('✗', m); };
       await new Promise((r) => setTimeout(r, 350));
       const el = document.getElementById(id);
       if (!el) return 'brak';
-      const v = window.__jv.collectView(), hit = v.elements.find((x) => x.id === id), k = devicePixelRatio;
+      // Dane, które właśnie doszły wyżej, mogą przesunąć stronę: aplikacja ma 2 s, żeby wrócić na miejsce.
+      let v = window.__jv.collectView();
+      for (let i = 0; i < 9 && v.screen !== id && el.getBoundingClientRect().height >= 8 && !v.elements.some((x) => x.id === id); i++) { await new Promise((r) => setTimeout(r, 200)); v = window.__jv.collectView(); }
       if (v.screen === id) return 'ok';
+      const hit = v.elements.find((x) => x.id === id), z = visualViewport.scale, k = devicePixelRatio * z;
+      if (Math.abs(z - 1) > 0.01) {
+        const wide = [...document.querySelectorAll('#view *')].filter((x) => x.getBoundingClientRect().right > innerWidth + 1 && ![...x.children].length).slice(0, 3).map((x) => `${x.tagName}.${x.className} ${x.textContent.slice(0, 40)}`);
+        console.log(`JV-SKALA ${id} ${z} ${innerWidth} ${document.documentElement.scrollWidth} ${wide.join(' ; ')}`);
+      }
       if (!hit) return el.getBoundingClientRect().height < 8 ? 'pusty' : 'niewidoczny';
       const r = el.getBoundingClientRect(), [l, t, rr, bb] = hit.box.map((x) => x / k);
       const inside = l >= r.left - 1 && t >= r.top - 1 && rr <= r.right + 1 && bb <= r.bottom + 1 && t >= 0 && bb <= innerHeight + 1;
-      return inside ? 'ok' : `ramka poza elementem ${JSON.stringify(hit.box)}`;
+      return inside ? 'ok' : `ramka poza elementem ${JSON.stringify({ box: [l, t, rr, bb], r, z, off: [visualViewport.offsetLeft, visualViewport.offsetTop], win: [innerWidth, innerHeight] })}`;
     }, e.id);
     if (ok === 'ok') continue;
     if (ok === 'brak' || ok === 'pusty') later.push(e.id); else bad(`${e.id}: ${ok}`);
