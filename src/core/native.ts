@@ -16,7 +16,7 @@ export const CmWidgets = registerPlugin<CmWidgetsPlugin>('CmWidgets');
 /** Zamek Kuli Śnieżnej (KulaLock.java): stan JARVISA, PIN lub odcisk palca i osłona ekranu. Decyduje kod natywny. */
 export interface CmLockPlugin {
   /** Pełna droga wejścia. ok = osłona jest już włączona i wolno rysować kwoty. */
-  enter(o: { what: 'kula' | 'backup' }): Promise<{ ok: boolean; reason?: string }>;
+  enter(o: { what: 'kula' | 'backup'; lang?: string }): Promise<{ ok: boolean; reason?: string }>;
   /** Kwot nie ma już w HTML: zdejmij osłonę i obudź JARVISA. */
   leave(): Promise<void>;
   /** Pisanie na klawiaturze też liczy się jako dotyk. */

@@ -39,7 +39,7 @@ export async function openVault(v: Vault): Promise<boolean> {
   entering = true;
   try {
     if (isNative()) {
-      const r = await CmLock.enter({ what: v });
+      const r = await CmLock.enter({ what: v, lang: document.documentElement.lang });
       if (!r.ok) {
         if (r.reason) window.__CM_TOAST__?.(r.reason);
         return false;
@@ -148,5 +148,7 @@ export function initKula(): void {
     clearVaultSheet();
     window.dispatchEvent(new Event(LEDGER_EVENT));
   });
+  // Świeżo wczytana strona nie ma nic z Kuli: potwierdza to zamkowi, gdyby czekał po awaryjnym przeładowaniu.
+  if (isNative()) void CmLock.leave().catch(() => undefined);
   if (isNative()) void CmLock.addListener('lockClose', (d) => closeVault(d.reason)).catch(() => undefined);
 }

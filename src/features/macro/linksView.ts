@@ -47,7 +47,7 @@ function netSvg(v: LinksNow, name: (id: string) => string): string {
     return `<g data-ln-node="${id}" style="cursor:pointer" opacity="${near.has(id) ? 1 : 0.3}" role="button" aria-label="${esc(name(id))}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="transparent"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${GROUP_COLOR[node.group]}" stroke="${id === focus ? 'var(--t)' : 'var(--s)'}" stroke-width="2"/>
       <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="11" fill="var(--t2)" text-anchor="${right ? 'start' : left ? 'end' : 'middle'}">${esc(node.short)}</text></g>`;
   }).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" style="display:block;width:100%;max-width:460px;margin:0 auto;stroke:none">${edges}${dots}</svg>`;
+  return `<svg id="jv-correlation-2" role="img" aria-label="Sieć powiązań rynków" viewBox="0 0 ${W} ${H}" style="display:block;width:100%;max-width:460px;margin:0 auto;stroke:none">${edges}${dots}</svg>`;
 }
 
 function linkRow(l: Link, v: LinksNow, name: (id: string) => string): string {

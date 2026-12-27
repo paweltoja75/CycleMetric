@@ -68,14 +68,16 @@ ${kulaBtn("s")}
 function render(){
  const K=window.__CM_KULA__;if(cur==='kula'&&!(K&&K.isOpen()))cur='start';
  const v=document.getElementById('view');
- v.innerHTML=cur==='start'?startHTML():cur==='analiza'?anHTML():cur==='raporty'?repHTML():cur==='wiecej'?moreHTML():cur==='kula'?kulaHTML():`<p class="eb">${tabs.find(t=>t[0]===cur)[1]}</p><h1>${tabs.find(t=>t[0]===cur)[1]}</h1><div class="ph">Ekran w budowie.<br>Najpierw ustalamy wygląd Startu.</div>`;
+ const scr=()=>{const t=cur==='analiza'?tabOf(an):LY.LAYOUT.find(x=>x.page===cur);return LY.SCREENS[t?(t.subs.find(x=>x.id===SUB[t.id])||t.subs[0]).id:'start']};
+ const page=h=>`<div id="${scr()}">${h}</div>`;
+ v.innerHTML=cur==='start'?page(startHTML()):cur==='analiza'?page(anHTML()):cur==='raporty'?page(repHTML()):cur==='wiecej'?page(moreHTML()):cur==='kula'?kulaHTML():`<p class="eb">${tabs.find(t=>t[0]===cur)[1]}</p><h1>${tabs.find(t=>t[0]===cur)[1]}</h1><div class="ph">Ekran w budowie.<br>Najpierw ustalamy wygląd Startu.</div>`;
  document.getElementById('nav').innerHTML=tabs.map(t=>`<button data-go="${t[0]}" ${t[0]===(cur==='kula'?'wiecej':cur)?'aria-current="page"':''}>${S(t[2])}${t[1]}</button>`).join('');
  v.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));bind();bindA();bindB();paint();if(window.__CM_FEAT__)window.__CM_FEAT__(v);
  document.querySelectorAll('#nav [data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
  if(cur!=='kula'&&K)K.left();
 }
 window.addEventListener('cm-kula',()=>{if(cur!=='kula')render()});
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),Math.max(2600,String(m).length*60))}
 function bands(r){const e=[.09,.18,.27,.36,.45];for(let i=0;i<5;i++)if(r<e[i])return 5-i;if(r<.55)return 0;const s=[.64,.73,.82,.91];for(let i=0;i<4;i++)if(r<s[i])return-(i+1);return-5}
 function sim(v){const r=v/100;$('mk').style.left=v+'%';const st=rlab(r);$('rtxt').textContent=r.toFixed(2).replace('.',',')+' \u00b7 '+st+(v!==R0()?' (symulacja)':'');
  const m=bands(r),mu=$('mult');
@@ -129,8 +131,8 @@ markers:()=>{const ML=window.__CM_CHART__?window.__CM_CHART__.markers():[];retur
 workspace:()=>`<div class='card'><div class='row'><h2>Workspace</h2><span class='chip'>układ pulpitu</span></div>${pl('ws',['Terminal','Analiza techniczna','Monitor ryzyka','Makro','Własny'],ws)}<p class='sm'>Profil wybiera, które karty widać na ekranie Start. Obliczenia się nie zmieniają.</p>${ws===4?WSN.map(w=>`<label class='src'>${w[1]}<input type='checkbox' data-wsc='${w[0]}' ${WSC.includes(w[0])?'checked':''} style='margin-left:auto;width:22px;height:22px;accent-color:var(--p)'></label>`).join(''):`<p class='sm'>Widoczne: ${(WSP[ws]||WSN.map(w=>w[0])).map(k=>WSN.find(w=>w[0]===k)[1]).join(', ')}.</p>`}<button class='sbtn' data-go='start' style='margin-top:8px'>Pokaż Start</button></div>`,
 datacard:()=>`<button class='card' data-info='data' style='width:100%;text-align:left;display:block'><div class='row'><h2>Centrum danych</h2><span class='mut'>›</span></div><div class='sm' style='margin-top:6px'>Rynek, on-chain, sentyment, dominacja, ETF, makro</div></button>`,
 helpcard:()=>`<div class='card'><button class='src' data-help style='width:100%;background:none;border:0;color:inherit;text-align:left'>Pomoc i aktualizacje<span class='s mut'>›</span></button><div class='src'>O aplikacji<span class='s mut'>${window.__CM_VER__||''}</span></div></div>`};
-const blkK=k=>SHF[k]?SHF[k]():`<div data-feat='${k}'></div>`;
-const blk=b=>{if(typeof b==='string')return blkK(b);const i=Math.min(PICK[b.sw]||0,b.items.length-1),ks=[].concat(b.items[i][1]);return `<div class='swh'><span class='eb'>${b.title}</span><div class='pills sw'>${b.items.map((x,j)=>`<button data-swp='${b.sw}:${j}' class='${j===i?'on':''}'>${x[0]}</button>`).join('')}</div></div>`+ks.map(blkK).join('')};
+const blkK=k=>SHF[k]?`<div data-card='${k}'>${SHF[k]()}</div>`:`<div data-feat='${k}'></div>`;
+const blk=b=>{if(typeof b==='string')return blkK(b);const i=Math.min(PICK[b.sw]||0,b.items.length-1),ks=[].concat(b.items[i][1]);return `<div class='swh' data-swh='${b.sw}'><span class='eb'>${b.title}</span><div class='pills sw'>${b.items.map((x,j)=>`<button data-swp='${b.sw}:${j}' class='${j===i?'on':''}'>${x[0]}</button>`).join('')}</div></div>`+ks.map(blkK).join('')};
 const tabOf=id=>LY.LAYOUT.find(t=>t.id===id);
 const subHTML=t=>{const s=t.subs.find(x=>x.id===SUB[t.id])||t.subs[0];return (t.subs.length>1?`<div class='pills sub'>${t.subs.map(x=>`<button data-sub='${t.id}:${x.id}' class='${x===s?'on':''}'>${x.label}</button>`).join('')}</div>`:'')+s.blocks.map(blk).join('')};
 function anHTML(){const T=LY.LAYOUT.filter(t=>t.page==='analiza');if(!tabOf(an))an=T[0].id;return `<div class='pills antop'>${T.map(t=>`<button data-an='${t.id}' class='${an===t.id?'on':''}'>${t.label}</button>`).join('')}</div><div class='fresh' style='margin-bottom:4px'><span class='dot' style='background:${srcDot()}'></span>Cena i świece BTC/USD: ${LV.live?'Binance':'przykładowe'} · makro: FRED · sieć: mempool.space · nastroje: alternative.me</div>${subHTML(tabOf(an))}`}

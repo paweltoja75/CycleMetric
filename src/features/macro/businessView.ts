@@ -36,7 +36,7 @@ function clockSvg(trail: ClockPoint[]): string {
   }).join('');
   const path = trail.map((p, i) => `${i ? 'L' : 'M'}${X(p.growth).toFixed(1)},${Y(p.infl).toFixed(1)}`).join('');
   const dots = trail.map((p, i) => `<circle cx="${X(p.growth).toFixed(1)}" cy="${Y(p.infl).toFixed(1)}" r="${i === trail.length - 1 ? 6 : 2.5}" fill="${i === trail.length - 1 ? '#38bdf8' : 'rgba(56,189,248,' + (0.25 + (0.5 * i) / trail.length).toFixed(2) + ')'}"/>`).join('');
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;max-width:420px;margin:6px auto;stroke:none" role="img" aria-label="Zegar koniunktury: ${now ? PHASES[now.phase].name : 'brak danych'}">
+  return `<svg id="jv-business" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;max-width:420px;margin:6px auto;stroke:none" role="img" aria-label="Zegar koniunktury: ${now ? PHASES[now.phase].name : 'brak danych'}">
   ${quads}<line x1="${cx}" y1="4" x2="${cx}" y2="${H - 4}" stroke="#2a3140"/><line x1="4" y1="${cy}" x2="${W - 4}" y2="${cy}" stroke="#2a3140"/>
   <text x="${W - 6}" y="${cy - 4}" text-anchor="end" font-size="10" fill="#7d8799">wzrost →</text><text x="${cx + 4}" y="12" font-size="10" fill="#7d8799">↑ inflacja</text>
   <path d="${path}" fill="none" stroke="rgba(56,189,248,.45)" stroke-width="1.5"/>${dots}</svg>`;

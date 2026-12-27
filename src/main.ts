@@ -13,7 +13,9 @@ import { syncWidgets } from './features/widgets/widgetSync';
 import { onChainRiskUpdate, onPriceUpdate, onRiskUpdate } from './features/notify/notifyView';
 import { chainRiskNow } from './core/chainRisk';
 import { initPrivacy } from './features/settings/privacy';
+import { SCREENS } from './core/jarvisCards';
 import { initJarvisSync } from './core/jarvisSync';
+import { initJarvisView } from './core/jarvisView';
 import { initKula } from './features/portfolio/kulaGate';
 import { APP_LABEL, showWhatsNewOnce } from './features/settings/changelogView';
 import { showOnboardingOnce } from './features/settings/onboardingView';
@@ -34,7 +36,7 @@ type ShellModel = Partial<LiveModel> & { ext?: ExtraData; fredKey?: string; rpLi
 declare global {
   interface Window {
     __CM__?: ShellModel;
-    __CM_LAYOUT__?: { LAYOUT: typeof LAYOUT; resolve: typeof resolveNav };
+    __CM_LAYOUT__?: { LAYOUT: typeof LAYOUT; SCREENS: typeof SCREENS; resolve: typeof resolveNav };
     __CM_APPLY__?: (data: ShellModel, full?: boolean) => void;
     __CM_REFRESH__?: () => void;
     __CM_CHART__?: {
@@ -128,7 +130,7 @@ async function boot(): Promise<void> {
   else setSeries(undefined, undefined);
 
   (window as unknown as { __CM_VER__?: string }).__CM_VER__ = APP_LABEL;
-  window.__CM_LAYOUT__ = { LAYOUT, resolve: resolveNav };
+  window.__CM_LAYOUT__ = { LAYOUT, SCREENS, resolve: resolveNav };
   (window as unknown as { __CM_ZONE__?: unknown }).__CM_ZONE__ = { label: zoneLabel, cls: zoneCls };
   initKula();
   await import('./ui/shell.js');
@@ -138,6 +140,7 @@ async function boot(): Promise<void> {
   initSheets();
   initPrivacy();
   initJarvisSync();
+  initJarvisView();
   setTimeout(() => { if (!showOnboardingOnce()) showWhatsNewOnce(); }, 1200);
   window.__CM_FEAT__?.(document);
 

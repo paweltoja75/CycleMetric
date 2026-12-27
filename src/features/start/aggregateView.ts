@@ -11,6 +11,7 @@ import { valueAt, type Point } from '../../math/stats';
 import { WORLD, worldHistory, worldNow, type WorldHistory, type WorldId } from '../../math/worldPulse';
 import { globalNow } from '../compass/compassView';
 import { esc, fx, live, navAttr } from '../ui';
+import { addChart } from '../../ui/chart/jarvisCharts';
 
 const DAY = 86_400_000;
 const PER_KEY = 'cm_agg_per';
@@ -87,7 +88,7 @@ export function mountAggregate(el: HTMLElement): void {
   let per = read<number>(PER_KEY, 1461);
   let showBtc = read<boolean>(BTC_KEY, false);
   el.innerHTML = `<div class="row"><h2>Agregat rynku</h2><span class="chip" data-ag-chip>liczę…</span></div>
-    <div data-ag-plot style="position:relative;margin-top:8px;height:${H}px;border-radius:10px;overflow:hidden;touch-action:pan-y">
+    <div data-ag-plot role="img" aria-label="Agregat rynku światowego" style="position:relative;margin-top:8px;height:${H}px;border-radius:10px;overflow:hidden;touch-action:pan-y">
       <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="display:block;width:100%;height:${H}px;position:absolute;inset:0" aria-hidden="true">
         <defs><linearGradient id="agPulseBg" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#22c55e" stop-opacity=".32"/><stop offset=".45" stop-color="#22c55e" stop-opacity="0"/>
@@ -109,6 +110,11 @@ export function mountAggregate(el: HTMLElement): void {
       <div class="sm" style="margin:2px 0 4px">Rynek światowy, bez krypto: sześć filarów z danych Fedu i FRED, każdy na tej samej osi: 0 kryzys, 1 dodruk i pompowanie. Każdy wskaźnik to jego miejsce w historii od 1990 r., a linia to średnia filarów (potrzeba co najmniej trzech). Strzałka: zmiana w 30 dni. Dotknij wiersza, żeby otworzyć kartę źródłową. Przycisk ₿ dokłada przerywaną linię ryzyka BTC do porównania. Historia jest uczciwa: każdy punkt liczy się tylko z danych znanych tamtego dnia. To kontekst, nie prognoza.</div>
       <div data-ag-rows></div></details>`;
   const plot = el.querySelector<HTMLElement>('[data-ag-plot]')!;
+  addChart('jv-start-agg', plot, { view: () => {
+    if (!shown.length) return null;
+    const r = plot.getBoundingClientRect(), kx = r.width / W, ky = r.height / H;
+    return { plot: [r.left, r.top + 8 * ky, r.left + (W - 8) * kx, r.bottom - 8 * ky], from: t0, to: t1, time: true, min: 0, max: 1, scale: 'linear' };
+  } });
   const lineEl = el.querySelector<SVGPolylineElement>('[data-ag-line]')!;
   const btcEl = el.querySelector<SVGPolylineElement>('[data-ag-btc]')!;
   const curEl = el.querySelector<SVGLineElement>('[data-ag-cur]')!;

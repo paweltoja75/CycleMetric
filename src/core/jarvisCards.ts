@@ -212,3 +212,20 @@ export const CARDS: Record<string, CardDef> = {
   lifegoals: { skip: 'Kula Śnieżna.' },
   goals: { skip: 'Kula Śnieżna.' },
 };
+
+/** Moduły rysowane wewnątrz innych kart. */
+export const NESTED: Record<string, string> = { capit: 'watch', longcycles: 'mapa', metcalfe: 'poziomy', cyclelevels: 'poziomy', horizon: 'kalkulator', sthregime: 'wycena' };
+
+/** Stałe id ekranów (podzakładek). Raz nadane nie zmieniają się między wersjami, bo zna je JARVIS. */
+export const SCREENS: Record<string, string> = {
+  start: 'jv-start', teraz: 'jv-teraz', dno: 'jv-dno', akademia: 'jv-akademia', lab: 'jv-lab', ryzyko: 'jv-ryzyko', sentyment: 'jv-sentyment',
+  onchain: 'jv-onchain-etf', alty: 'jv-alty', plynnosc: 'jv-plynnosc', kalendarz: 'jv-kalendarz', rynki: 'jv-rynki', gdzie: 'jv-gdzie', btc: 'jv-cykle-btc',
+  mapa: 'jv-mapa-cykli', notatki: 'jv-notatki', trening: 'jv-trening', all: 'jv-wiecej',
+};
+const mainChart = (c?: CardDef): boolean => !!c?.charts?.some((x) => x.n === '');
+/** Główny wykres ma krótkie id (`jv-riskchart`), a otaczająca go karta dopisek `-karta`. */
+export const cardId = (key: string): string => `jv-${key}${mainChart(CARDS[key]) ? '-karta' : ''}`;
+export const startId = (key: string): string => `jv-start-${key}${mainChart(START_CARDS[key]) ? '-karta' : ''}`;
+export const chartId = (key: string, c: CardChart): string => `jv-${key}${c.n ? `-${c.n}` : ''}`;
+export const startChartId = (key: string, c: CardChart): string => chartId(`start-${key}`, c);
+export const switchId = (sw: string): string => `jv-sw-${sw}`;

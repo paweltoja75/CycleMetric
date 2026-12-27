@@ -3,6 +3,7 @@
  * a ten rejestr montuje w nich moduły po każdym renderze. Dzięki temu logika i dane modułów
  * żyją w osobnych plikach TypeScript, a nie w jednym wielkim pliku widoku.
  */
+import { tagIds } from '../core/jarvisView';
 import { mountCalendar } from './macro/calendarView';
 import { mountLiquidity } from './macro/liquidityView';
 import { mountCorrelation } from './macro/correlationView';
@@ -153,6 +154,7 @@ const REGISTRY: Record<string, (el: HTMLElement) => void> = {
 };
 
 export function mountFeatures(root: ParentNode = document): void {
+  tagIds(root);
   root.querySelectorAll<HTMLElement>('[data-feat]').forEach((el) => {
     if (el.dataset.mounted) return;
     el.dataset.mounted = '1';

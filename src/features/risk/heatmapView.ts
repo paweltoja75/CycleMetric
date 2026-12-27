@@ -35,7 +35,7 @@ export function mountRiskHeatmap(el: HTMLElement): void {
         : `<span style="background:${mode === 'avg' ? riskColor(v) : retColor(v)}">${mode === 'avg' ? fx(v, 2).replace(/^0/, '') : Math.round(v)}</span>`;
     el.innerHTML = `<div class="card"><div class="row"><h2>Mapa cieplna</h2>
       <span><button class="chip ${mode === 'avg' ? 'ok' : ''}" data-hm="avg">Ryzyko</button> <button class="chip ${mode === 'ret' ? 'ok' : ''}" data-hm="ret">Zwrot %</button></span></div>
-      <div class="hm"><b></b>${MON.map((m) => `<b>${m}</b>`).join('')}
+      <div class="hm" id="jv-heatmap"><b></b>${MON.map((m) => `<b>${m}</b>`).join('')}
       ${grid.map((r) => `<b>${String(r.year).slice(2)}</b>${r.cells.map(cell).join('')}`).join('')}</div>
       <p class="sm">${mode === 'avg' ? 'Średnie ryzyko (model z Ustawień) w miesiącu: zielone = tanio względem trendu, czerwone = drogo. Szczyty cykli to czerwone pasy, dna to zielone.' : 'Zmiana ceny BTC od końca poprzedniego miesiąca do końca miesiąca, w procentach.'} Wiersze to lata (ostatnie 14).</p></div>`;
     el.querySelectorAll<HTMLButtonElement>('[data-hm]').forEach((b) =>
