@@ -89,26 +89,28 @@ public class CmLockPlugin extends Plugin {
     // --- wejście ---
 
     @PluginMethod
-    public void enter(PluginCall call) {
-        ui.post(() -> {
-            if (phase == Phase.OPEN) { answer(call, true); return; }
-            if (phase != Phase.IDLE || !front) { answer(call, false); return; }
-            Txt.english = "en".equals(call.getString("lang", "pl"));
-            phase = Phase.GATE;
-            turn++;
-            waiting = call;
-            credential = false;
-            touched();
-            JarvisView.setShut(true);
-            dialog = new LockDialog(getActivity(), "backup".equals(call.getString("what")) ? "Kopia zapasowa" : "Kula Śnieżna", this::cancel);
-            dialog.page("Sprawdzam, czy JARVIS śpi…", null);
-            dialog.action("Anuluj", false, this::cancel);
-            dialog.show();
-            watchScreen();
-            ui.postDelayed(idle, IDLE_MS);
-            if (Build.VERSION.SDK_INT < 23) refuse("Kula Śnieżna wymaga Androida 6 albo nowszego, bo starszy nie ma bezpiecznego miejsca na PIN.");
-            else gate(false);
-        });
+    public void enter(PluginCall call) { ui.post(() -> enter(call, 25)); }
+
+    private void enter(PluginCall call, int tries) {
+        // Tuż po zamknięciu osłona jeszcze schodzi: czekamy na nią chwilę, zamiast zignorować dotknięcie.
+        if (phase == Phase.CLOSING && tries > 0) { ui.postDelayed(() -> enter(call, tries - 1), 200); return; }
+        if (phase == Phase.OPEN) { answer(call, true); return; }
+        if (phase != Phase.IDLE || !front) { answer(call, false); return; }
+        Txt.english = "en".equals(call.getString("lang", "pl"));
+        phase = Phase.GATE;
+        turn++;
+        waiting = call;
+        credential = false;
+        touched();
+        JarvisView.setShut(true);
+        dialog = new LockDialog(getActivity(), "backup".equals(call.getString("what")) ? "Kopia zapasowa" : "Kula Śnieżna", this::cancel);
+        dialog.page("Sprawdzam, czy JARVIS śpi…", null);
+        dialog.action("Anuluj", false, this::cancel);
+        dialog.show();
+        watchScreen();
+        ui.postDelayed(idle, IDLE_MS);
+        if (Build.VERSION.SDK_INT < 23) refuse("Kula Śnieżna wymaga Androida 6 albo nowszego, bo starszy nie ma bezpiecznego miejsca na PIN.");
+        else gate(false);
     }
 
     private static void answer(PluginCall call, boolean ok) { call.resolve(new JSObject().put("ok", ok)); }

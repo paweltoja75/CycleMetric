@@ -6,6 +6,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# Nowy commit przerywa sprawdzian poprzedniego: jeden przebieg trwa ok. 20 minut.
+concurrency:
+  group: jarvis-emulator-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   emulator:
     runs-on: ubuntu-latest
