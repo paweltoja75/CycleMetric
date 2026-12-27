@@ -343,7 +343,8 @@ async function main() {
   ok('jv_open otwiera wykres ryzyka z zakresem dat', v?.screen === 'jv-ryzyko' && c && Math.abs(Date.parse(c.from) - Date.parse('2024-01-01')) < 12 * DAY && Math.abs(Date.parse(c.to) - Date.parse('2025-01-01')) < 40 * DAY, JSON.stringify(v));
   // Niezależny pomiar: ramki z „view” kontra położenia, które Android sam podaje dla tych samych id.
   const compare = async (name) => {
-    const all = nodes(await dump());
+    // Drzewo dla ułatwień dostępu powstaje z opóźnieniem: czekamy, aż będzie w nim wykres.
+    const all = (await until(async () => { const a = nodes(await dump()); return a.some((n) => n.id === 'jv-riskchart' || /Cena i ryzyko BTC/.test(n.text + n.desc)) ? a : null; }, 25000, 1000)) ?? nodes(await dump());
     const labels = await js("Object.fromEntries([...document.querySelectorAll('[id^=jv-][aria-label]')].map((e)=>[e.id,e.getAttribute('aria-label')]))") ?? {};
     // WebView nie zawsze podaje id elementów, ale wykresy mają podpis (aria-label), a ten Android oddaje razem z położeniem.
     const spot = (id) => all.find((n) => n.id === id) ?? (labels[id] ? all.find((n) => n.text === labels[id] || n.desc === labels[id]) : undefined);
