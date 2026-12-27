@@ -31,7 +31,7 @@
  ],
  "bledy": {},
  "dzis": [
-  1798307151.679253
+  1798401230.2313566
  ],
  "proby": {
   "a-6082e8caab7b": 1798109084.7435627,
@@ -41,6 +41,6 @@
   "Ecoinometrics": "2026-12-27: HTTP Error 403: Forbidden",
   "CoinDesk": "2026-12-27: HTTP Error 429: Too Many Requests"
  },
- "przeglad_at": 1798307151.6792512,
+ "przeglad_at": 1798401230.231355,
  "pauza_do": 1798199558.36615
 }

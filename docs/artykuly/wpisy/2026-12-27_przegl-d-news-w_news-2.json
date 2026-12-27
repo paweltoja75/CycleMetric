@@ -1,0 +1,93 @@
+{
+ "streszczenie": "Inflacja w USA osiągnęła 3,4 % i rośnie ryzyko kolejnych podwyżek stóp Fed, co osłabia sentyment wobec Bitcoina. Rządy utrzymują duże rezerwy BTC, ale ich potencjalna sprzedaż wywołuje niepewność na rynku. Kopacze Bitcoina w 2026 r. zmagają się ze spadkiem przychodów z opłat i rosnącą konkurencją ASIC‑ów oraz AI, co może ograniczyć podaż nowo wykopanych monet. Jednocześnie prognozy cenowe rozciągają się od 10 000 $ do 1,33 mln $, podkreślając wysoką spekulacyjną zmienność. W efekcie perspektywy krótkoterminowe są mieszane, a kluczowe czynniki to inflacja, polityka Fed, działania rządów i dynamika wydobycia.",
+ "teza_glowna": "Bitcoin stoi pod presją makroekonomiczną i operacyjną, co ogranicza jego krótkoterminowy potencjał wzrostu.",
+ "nastawienie": "mieszany",
+ "horyzont": "tygodnie / miesiące",
+ "kluczowe_punkty": [
+  "Inflacja USA 3,4 % podnosi prawdopodobieństwo dalszych podwyżek stóp Fed, co zwiększa koszt kapitału dla inwestorów BTC.",
+  "Rządowe rezerwy BTC mogą zostać sprzedane, co wywoła dodatkową podaż i presję na cenę.",
+  "Kopacze odnotowują spadek przychodów z opłat i rosnącą konkurencję technologiczną, co może ograniczyć nową podaż BTC.",
+  "Prognozy cenowe są skrajne – od 10 000 $ do 1,33 mln $, co odzwierciedla wysoką niepewność i spekulację.",
+  "Brak wyraźnych napływów do ETF spot BTC, a ostatnie tygodnie wykazują netowy odpływ ponad 35 tys. BTC."
+ ],
+ "liczby": [
+  {
+   "co": "inflacja USA (CPI r/r)",
+   "wartosc": "3,4 % (2026‑12‑27)"
+  },
+  {
+   "co": "przepływy ETF spot BTC 30‑dniowe netto",
+   "wartosc": "‑59 794 BTC (2026‑12‑21)"
+  },
+  {
+   "co": "prognoza dolna ceny BTC",
+   "wartosc": "10 000 USD (prognoza)"
+  },
+  {
+   "co": "prognoza górna ceny BTC",
+   "wartosc": "1,33 mln USD (prognoza)"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "cpi_rr",
+   "definicja": "Roczna zmiana inflacji CPI w %",
+   "odczyt_teraz": "3,4 %",
+   "interpretacja": "Wysoki poziom inflacji zwiększa prawdopodobieństwo dalszych podwyżek stóp Fed, co jest negatywne dla BTC",
+   "nowy": false
+  },
+  {
+   "nazwa": "btc_ryzyko",
+   "definicja": "Risk metric 0‑1 (wyliczany w module Ryzyko)",
+   "odczyt_teraz": "0,78 (Liquidity Risk Score)",
+   "interpretacja": "Wysokie ryzyko płynności wskazuje na napięty rynek i możliwe spadki cen",
+   "nowy": false
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "inflacja spadnie poniżej 2 % i napływy do ETF będą dodatnie >10 000 BTC w 30 dni",
+   "to": "BTC może odwrócić spadek i ruszyć w górę",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "cpi_rr",
+     "op": "<",
+     "prog": 2
+    },
+    {
+     "m": "btc_dominacja",
+     "op": ">",
+     "prog": 55
+    }
+   ]
+  },
+  {
+   "jesli": "rządowe rezerwy BTC zostaną sprzedane >100 000 BTC w ciągu tygodnia",
+   "to": "Podaż na rynku wzrośnie, wywołując spadek ceny",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "btc_dominacja",
+     "op": "<",
+     "prog": 50
+    }
+   ]
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-news-2026-12-27",
+  "kind": "digest",
+  "title": "Przegląd newsów o Bitcoinie, 2026-12-27",
+  "ch": "Przegląd newsów",
+  "date": "2026-12-27",
+  "pub": "2026-12-27T19:53:50Z",
+  "url": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/",
+  "zrodla": [
+   "Bitcoin.com News",
+   "Cointelegraph"
+  ],
+  "file": "wpisy/2026-12-27_przegl-d-news-w_news-2.md"
+ }
+}
