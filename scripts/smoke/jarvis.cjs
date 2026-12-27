@@ -47,12 +47,12 @@ const bad = (m) => { errs.push(m); console.log('✗', m); };
       for (let i = 0; i < 9 && v.screen !== id && el.getBoundingClientRect().height >= 8 && !v.elements.some((x) => x.id === id); i++) { await new Promise((r) => setTimeout(r, 200)); v = window.__jv.collectView(); }
       if (v.screen === id) return 'ok';
       const hit = v.elements.find((x) => x.id === id), z = visualViewport.scale, k = devicePixelRatio * z;
-      if (Math.abs(z - 1) > 0.01) {
-        const wide = [...document.querySelectorAll('#view *')].filter((x) => x.getBoundingClientRect().right > innerWidth + 1 && ![...x.children].length).slice(0, 3).map((x) => `${x.tagName}.${x.className} ${x.textContent.slice(0, 40)}`);
+      if (innerWidth > screen.width + 1) {
+        const wide = [...document.querySelectorAll('#view *')].filter((x) => x.getBoundingClientRect().right > screen.width + 1 && ![...x.children].length).slice(0, 3).map((x) => `${x.tagName}.${x.className} ${x.textContent.slice(0, 40)}`);
         console.log(`JV-SKALA ${id} ${z} ${innerWidth} ${document.documentElement.scrollWidth} ${wide.join(' ; ')}`);
       }
-      if (!hit) return el.getBoundingClientRect().height < 8 ? 'pusty' : 'niewidoczny';
-      const r = el.getBoundingClientRect(), [l, t, rr, bb] = hit.box.map((x) => x / k);
+      if (!hit) { const q = el.getBoundingClientRect(); return q.height < 8 ? 'pusty' : `niewidoczny ${JSON.stringify(q)} w ${el.parentElement?.outerHTML.slice(0, 120)}`; }
+      const r = el.getBoundingClientRect(), [l, t, rr, bb] = hit.box.map((x, i) => x / k + (i % 2 ? visualViewport.offsetTop : visualViewport.offsetLeft));
       const inside = l >= r.left - 1 && t >= r.top - 1 && rr <= r.right + 1 && bb <= r.bottom + 1 && t >= 0 && bb <= innerHeight + 1;
       return inside ? 'ok' : `ramka poza elementem ${JSON.stringify({ box: [l, t, rr, bb], r, z, off: [visualViewport.offsetLeft, visualViewport.offsetTop], win: [innerWidth, innerHeight] })}`;
     }, e.id);

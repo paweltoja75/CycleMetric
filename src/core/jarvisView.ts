@@ -130,6 +130,8 @@ function watch(on: boolean): void {
 
 /** Przewija tak, żeby element był pod górnym paskiem (wysoki) albo na środku ekranu. */
 function bring(el: Element): void {
+  // Element w zwiniętym „Pokaż więcej” trzeba najpierw rozwinąć, inaczej nie ma czego pokazać.
+  for (let d = el.parentElement?.closest('details'); d; d = d.parentElement?.closest('details')) d.open = true;
   el.scrollIntoView({ block: el.getBoundingClientRect().height > window.innerHeight * 0.6 ? 'start' : 'center' });
   if (el.getBoundingClientRect().top < 64) window.scrollBy(0, el.getBoundingClientRect().top - 64);
 }
