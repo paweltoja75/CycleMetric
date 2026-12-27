@@ -1,6 +1,217 @@
 {
  "badania": [
   {
+   "id": "b-28eba1120662",
+   "date": "2026-12-27",
+   "pub": "2026-12-27T01:26:30Z",
+   "ch": "Badania",
+   "url": "https://www.youtube.com/watch?v=XxW1KzUENe4",
+   "rodzaj": "zal",
+   "title": "Płynność decyduje o wycenie Bitcoina",
+   "teza": "W ciasnej płynności Bitcoin słabiej wypada niż złoto i akcje.",
+   "zrodlo": {
+    "t": "Bitcoin: An Expression of Excess Liquidity",
+    "ch": "Benjamin Cowen",
+    "url": "https://www.youtube.com/watch?v=XxW1KzUENe4",
+    "teza": "Bitcoin jest wyrazem nadmiarowej płynności, dlatego w reżimie ciasnej płynności (trwającym od 2022 roku) underperformuje złoto oraz akcje i nie jest w stanie wejść w fazę euforycznej hossy."
+   },
+   "przyczyny": [
+    {
+     "n": "Awersja do ryzyka inwestorów",
+     "m": "Gdy płynność jest ciasna, rośnie lęk przed stratą i inwestorzy wyprzedają spekulacyjne aktywa, w tym Bitcoina, co zwiększa podaż i obniża cenę.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Sovereign CDS Spreads in Europe: The Role of Global Risk Aversion, Economic Fundamentals, Liquidity, and Spillovers",
+       "rok": 2014,
+       "cyt": 122,
+       "url": "https://doi.org/10.5089/9781484393017.001",
+       "gdzie": "IMF Working Paper",
+       "preprint": false,
+       "dotyczy": "inne",
+       "wynik": "W kryzysie 2008/09 spadek płynności i wzrost awersji do ryzyka podwyższyły spready CDS, a późniejszy ich spadek wynikał głównie z mniejszej awersji do ryzyka.",
+       "cytat": "a drop in liquidity and a spike in risk aversion contributed to high spreads",
+       "strona": "za"
+      },
+      {
+       "t": "The affect of investor sentiment on the return and risk of financial assets (A comparative analytical study)",
+       "rok": 2020,
+       "cyt": 2,
+       "url": "https://doi.org/10.21533/pen.v8.i4.1400",
+       "gdzie": "Periodicals of Engineering and Natural Sciences (PEN)",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Nastroje inwestorów mają istotny wpływ na zwroty akcji, choć siła tego zjawiska różni się między rynkami.",
+       "cytat": "The results showed that investor emotion has an of importance impact on returns",
+       "strona": "za"
+      },
+      {
+       "t": "A Model of Endogenous Risk Intolerance and LSAPs: Asset Prices and Aggregate Demand in a “COVID-19” Shock",
+       "rok": 2021,
+       "cyt": 96,
+       "url": "https://doi.org/10.1093/rfs/hhab036",
+       "gdzie": "Review of Financial Studies",
+       "preprint": false,
+       "dotyczy": "inne",
+       "wynik": "Gdy ceny aktywów spadają, udział inwestorów tolerujących ryzyko maleje, co zmniejsza apetyt na ryzyko i napędza dalsze spadki cen.",
+       "cytat": "risk-tolerant agents’ wealth share declines. This decline reduces the market’s risk tolerance and triggers a downward loop in asset prices",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Wysokie koszty kredytów domowych",
+     "m": "Ciasna płynność podnosi stopy procentowe, co zwiększa raty kredytów i zmniejsza dochód do dyspozycji; ludzie mają mniej środków na zakup Bitcoina, więc popyt i cena spadają.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "House Prices and Consumer Spending",
+       "rok": 2017,
+       "cyt": 437,
+       "url": "https://doi.org/10.1093/restud/rdx060",
+       "gdzie": "The Review of Economic Studies",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Odpowiedź konsumpcji na ceny domów zależy od poziomu długu, wstrząsów cenowych i podaży kredytu, co potwierdza rolę warunków kredytowych w wydatkach gospodarstw.",
+       "cytat": "consumption responses depend on a number of factors such as the level and distribution of debt, the size and history of house price shocks, and the level of credit supply.",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Ograniczenie podaży pieniądza przez bank",
+     "m": "Bank centralny zmniejsza ilość gotówki w systemie, instytucje mają mniej środków do lokowania w ryzykowne aktywa i ograniczają pozycje w Bitcoinie, co naciska na cenę w dół.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "The Liquidity Premium of Near-Money Assets",
+       "rok": 2016,
+       "cyt": 518,
+       "url": "https://doi.org/10.1093/qje/qjw028",
+       "gdzie": "The Quarterly Journal of Economics",
+       "preprint": false,
+       "dotyczy": "inne",
+       "wynik": "Wyższe stopy procentowe podnoszą koszt alternativny trzymania pieniądza i zwiększają premię za płynność aktywów bliskich pieniądzu, co pokazuje wpływ banku centralnego na płynność rynku.",
+       "cytat": "Higher interest rates imply higher opportunity costs of holding money and hence a higher premium for the liquidity service benefits of assets that are close substitutes for money.",
+       "strona": "za"
+      },
+      {
+       "t": "Money, Liquidity, and Monetary Policy",
+       "rok": 2009,
+       "cyt": 694,
+       "url": "https://doi.org/10.1257/aer.99.2.600",
+       "gdzie": "American Economic Review",
+       "preprint": false,
+       "dotyczy": "inne",
+       "wynik": "Kurczenie bilansów pośredników rynku kapitałowego zazwyczaj poprzedza spadek wzrostu gospodarczego, więc płynność jest ważnym wskaźnikiem makroekonomicznym.",
+       "cytat": "Contractions of broker-dealer balance sheets have tended to precede declines in real economic growth",
+       "strona": "za"
+      },
+      {
+       "t": "The Effect of Central Bank Liquidity Injections on Bank Credit Supply",
+       "rok": 2017,
+       "cyt": 72,
+       "url": "https://doi.org/10.17016/feds.2017.038",
+       "gdzie": "Finance and Economics Discussion Series",
+       "preprint": false,
+       "dotyczy": "inne",
+       "wynik": "Wpłaty banku centralnego pomagają bankom odzyskać podaż kredytu po wyschnięciu finansowania hurtowego, co pokazuje bezpośredni wpływ płynności na kredytowanie instytucji.",
+       "cytat": "banks more affected by the dry-up use this facility to restore their credit supply",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Niepewność regulacyjna rządu",
+     "m": "W okresie restrykcji płynności rządy zaostrzają regulacje lub opodatkowanie kryptowalut, co zniechęca do trzymania Bitcoina, zwiększa chęć sprzedaży i obniża wycenę rynkową.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "A machine learning based regulatory risk index for cryptocurrencies",
+       "rok": 2025,
+       "cyt": 22,
+       "url": "https://doi.org/10.1007/s00180-025-01629-y",
+       "gdzie": "Computational Statistics",
+       "preprint": false,
+       "dotyczy": "bitcoin",
+       "wynik": "Rynki kryptowalut gwałtownie reagują na zmiany regulacji, a niepewność regulacyjna jest głównym czynnikiem zmienności rynku.",
+       "cytat": "regulatory risk is a leading factor in market volatility",
+       "strona": "za"
+      },
+      {
+       "t": "Investment behavior of cryptocurrency market participants under uncertainty and risk",
+       "rok": 2026,
+       "cyt": 0,
+       "url": "https://doi.org/10.25140/2411-5215-2026-2(46)-304-322",
+       "gdzie": "PROBLEMS AND PROSPECTS OF ECONOMIC AND MANAGEMENT",
+       "preprint": false,
+       "dotyczy": "bitcoin",
+       "wynik": "Rynek kryptowalut działa w warunkach niepewności, a wśród wyróżnionych rodzajów znajduje się niepewność regulacyjna kształtująca zachowanie inwestorów.",
+       "cytat": "Four types of uncertainty are identified – regulatory, technological, market, and informational",
+       "strona": "za"
+      }
+     ]
+    }
+   ],
+   "kontrteza": {
+    "n": "Wspólny cykl kredytowy i biznesowy",
+    "m": "Obserwowana zależność może być tylko zbiegiem: zarówno ciasna płynność, jak i słabsza cena Bitcoina wynikają z tego samego spowolnienia gospodarczego, więc płynność nie powoduje bezpośrednio spadków BTC.",
+    "stan": "przeciw",
+    "prace": [
+     {
+      "t": "Credit Market Development, Asset Prices and Business Cycle",
+      "rok": 2005,
+      "cyt": 0,
+      "url": "https://openalex.org/W1565101826",
+      "gdzie": "RePEc: Research Papers in Economics",
+      "preprint": true,
+      "dotyczy": "inne",
+      "wynik": "Badanie pokazuje, że ceny aktywów rosną bezpośrednio wraz z rozwojem rynku kredytowego, co wskazuje na bezpośredni kanał, a nie tylko zbieg okoliczności.",
+      "cytat": "the rise in collateral/asset prices is a direct consequence of credit market development.",
+      "strona": "przeciw"
+     },
+     {
+      "t": "Business cycles, stock returns and the transmission channels of conventional and unconventional monetary policy",
+      "rok": 2023,
+      "cyt": 3,
+      "url": "https://doi.org/10.1080/13504851.2023.2182401",
+      "gdzie": "Applied Economics Letters",
+      "preprint": false,
+      "dotyczy": "akcje",
+      "wynik": "Kanał kredytowy polityki pieniężnej działa vooral podczas recesji, co oznacza, że płynność może bezpośrednio oddziaływać na ceny aktywów w zależności od fazy cyklu.",
+      "cytat": "the credit channel operates only during recessions in the conventional period",
+      "strona": "przeciw"
+     }
+    ]
+   },
+   "wniosek": "Najmocniejsze oparcie mają przyczyny P1 (awersja do ryzyka) i P3 (ograniczenie płynności i kredytu przez bank centralny), ponieważ znajdują odzwierciedlenie w kilku niezależnych badaniach dotyczących spreadów, nastrojów i podaży kredytu. Przyczyna P4 jest wiarygodna, ale opiera się głównie na badaniach rynku kryptowalut ogółem, nie Bitcoina osobno. Pozostaje przypuszczeniem bezpośrednie przełożenie tych kanałów na cenę Bitcoina w warunkach ciasnej płynności.",
+   "ukryte": "Ukryta zależność to jednoczesne wzmocnienie się awersji do ryzyka i kurczenia kredytu: ciasna płynność może zmuszać dłużników do sprzedaży aktywów, a spadające ceny zmniejszają zastaw, co nasila wyprzedaż. Odróżni to od przypadku obserwacja, że Bitcoin słabiej wypada niż złoto i akcje właśnie wtedy, gdy narastają objawy stresu finansowego i jednocześnie rośnie awersja, a nie tylko przy ogólnym spowolnieniu.",
+   "sekcje": [
+    {
+     "sekcja": "Analiza → Makro → Rynki → BTC na tle rynków → Korelacje",
+     "sugestia": "Dodać serię VIX (wskaźnik awersji do ryzyka) na wykresie korelacji BTC z akcjami i złotem, by sprawdzić czy BTC słabiej wypada niż aktywa bezpieczne w momentach wzrostu VIX, szczególnie przy ciasnej płynności. · źródło: FRED",
+     "gdzie": "Analiza → Makro → Rynki → BTC na tle rynków → Korelacje",
+     "laczy_z": "Korelacje",
+     "forma": "nowa seria na istniejącym wykresie",
+     "status": "rozszerza",
+     "istnieje": "Korelacje"
+    },
+    {
+     "sekcja": "Analiza → Makro → Płynność → Płynność netto Fed",
+     "sugestia": "Dodać серию kurczenia bilansu pośredników rynku kapitałowego (np. z danych FRED) jako sygnał ograniczonej podaży kredytu dla instytucji, by sprawdzić czy podczas odpływu płynności banki i pośrednicy ograniczają pozycje ryzykowne zgodnie z przyczyną P3. · źródło: FRED",
+     "gdzie": "Analiza → Makro → Płynność → Płynność netto Fed",
+     "laczy_z": "Płynność netto Fed",
+     "forma": "nowa seria na istniejącym wykresie",
+     "status": "rozszerza",
+     "istnieje": "Płynność netto Fed"
+    }
+   ],
+   "modele": [
+    "nvidia/nemotron-3.5-super-vl:free",
+    "openai/gpt-oss-120b"
+   ]
+  },
+  {
    "id": "b-84b4b4c4fdfd",
    "date": "2026-12-26",
    "pub": "2026-12-26T21:42:54Z",
@@ -563,5 +774,5 @@
    ]
   }
  ],
- "updated": "2026-12-26T21:42:54Z"
+ "updated": "2026-12-27T01:26:30Z"
 }
