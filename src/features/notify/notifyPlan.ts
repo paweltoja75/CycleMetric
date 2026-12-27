@@ -122,7 +122,7 @@ export function levChange(prevHot: boolean | null, score: number): { hot: boolea
   };
 }
 
-interface DrawingLite { type?: string; pair?: string; pts?: Array<{ p: number }> }
+export interface DrawingLite { type?: string; pair?: string; pts?: Array<{ p: number }> }
 
 /** Poziomy cen z linii poziomych BTC/USD narysowanych w Chart Lab. */
 export function lineLevels(drawings: DrawingLite[]): number[] {

@@ -13,6 +13,7 @@ import { syncWidgets } from './features/widgets/widgetSync';
 import { onChainRiskUpdate, onPriceUpdate, onRiskUpdate } from './features/notify/notifyView';
 import { chainRiskNow } from './core/chainRisk';
 import { initPrivacy } from './features/settings/privacy';
+import { initJarvisSync } from './core/jarvisSync';
 import { initKula } from './features/portfolio/kulaGate';
 import { APP_LABEL, showWhatsNewOnce } from './features/settings/changelogView';
 import { showOnboardingOnce } from './features/settings/onboardingView';
@@ -136,6 +137,7 @@ async function boot(): Promise<void> {
   initFeatures();
   initSheets();
   initPrivacy();
+  initJarvisSync();
   setTimeout(() => { if (!showOnboardingOnce()) showWhatsNewOnce(); }, 1200);
   window.__CM_FEAT__?.(document);
 

@@ -184,7 +184,7 @@ let fngAsked = false;
 let trailMemo: { key: string; pts: Array<{ t: number; liq: number; sum: number }> } | null = null;
 
 /** Punkty śladu: koniec każdego z ostatnich 18 miesięcy plus teraz (ryzyko płynności, ryzyko łączne). */
-function trailPoints(): Array<{ t: number; liq: number; sum: number }> {
+export function trailPoints(): Array<{ t: number; liq: number; sum: number }> {
   const D = getData();
   const key = `${D.closes.length}|${D.closes.at(-1)?.[1]}|${Object.keys(D.macro ?? {}).length}|${D.macro?.WALCL?.fetchedAt}|${D.onchain?.fetchedAt}|${fngHist.length}`;
   if (trailMemo?.key === key) return trailMemo.pts;

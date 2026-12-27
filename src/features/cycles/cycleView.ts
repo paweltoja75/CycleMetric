@@ -22,7 +22,7 @@ const ycol = (y: number) => YCOL[(((y - 2011) % YCOL.length) + YCOL.length) % YC
 type YAsset = 'btc' | 'spx' | 'ndx' | 'dxy';
 let yAsset: YAsset = 'btc';
 // Dolar (sugestie #240.3, #236): cykl prezydencki DXY obok BTC i S&P 500. DXY z Yahoo od 1971 r., zapas: szeroki indeks z FRED.
-const YASSETS: Array<[YAsset, string]> = [['btc', 'BTC'], ['spx', 'S&P 500'], ['ndx', 'Nasdaq'], ['dxy', 'Dolar']];
+export const YASSETS: Array<[YAsset, string]> = [['btc', 'BTC'], ['spx', 'S&P 500'], ['ndx', 'Nasdaq'], ['dxy', 'Dolar']];
 let dxyTried = false;
 const ySeries = (): Point[] => {
   if (yAsset === 'btc') return getData().closes;
@@ -56,7 +56,7 @@ type AvgMode = 'off' | 'avg' | 'band';
 const avgMode = (): AvgMode => (localStorage.getItem(AVG_KEY) as AvgMode) || 'band';
 
 const COLORS = ['#94a3b8', '#a78bfa', '#38bdf8', '#f59e0b'];
-const ANCHORS: Array<[Anchor, string, string]> = [
+export const ANCHORS: Array<[Anchor, string, string]> = [
   ['halving', 'Od halvingu', 'dni od halvingu'],
   ['bottom', 'Od dna', 'dni od dna cyklu'],
   ['top', 'Od szczytu', 'dni od szczytu'],

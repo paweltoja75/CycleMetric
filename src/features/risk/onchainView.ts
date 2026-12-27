@@ -43,7 +43,7 @@ function rpExtra(rp: number, price: number): string {
 
 type OcMode = 'mvrv' | 'activity' | 'gap' | 'below' | 'term' | 'cdd' | 'whale';
 let ocMode: OcMode = 'mvrv';
-const OC_MODES: Array<[OcMode, string]> = [['mvrv', 'MVRV Z'], ['activity', 'Aktywność on-chain'], ['gap', 'Luka do realizowanej'], ['below', 'Dni pod realizowaną'], ['term', 'Terminal i Balanced'], ['cdd', 'Stare monety i straty'], ['whale', 'Duże portfele']];
+export const OC_MODES: Array<[OcMode, string]> = [['mvrv', 'MVRV Z'], ['activity', 'Aktywność on-chain'], ['gap', 'Luka do realizowanej'], ['below', 'Dni pod realizowaną'], ['term', 'Terminal i Balanced'], ['cdd', 'Stare monety i straty'], ['whale', 'Duże portfele']];
 /** Serie z osobnej, oszczędnej kolejki (limit darmowego API). */
 const NEED: Partial<Record<OcMode, ExtraId[]>> = { term: ['terminal-price'], cdd: ['cdd', 'realized-loss', 'hodl-waves-supply'], whale: ['coins-addr-10K-BTC', 'coins-addr-10K-1K-BTC', 'coins-addr-1K-100-BTC'] };
 const WAIT = '<p class="sm">Ta seria dociąga się powoli, po kilka dziennie, bo darmowe źródło ma limit 15 zapytań na dobę. Zajrzyj później.</p>';
@@ -55,7 +55,7 @@ const btcCut = (from: number): LineSeries => ({ name: 'BTC', color: '#f59e0b', a
 const WHALES: Array<[ExtraId, string, string]> = [['coins-addr-10K-BTC', 'ponad 10 tys. BTC', '#a78bfa'], ['coins-addr-10K-1K-BTC', '1–10 tys. BTC', '#38bdf8'], ['coins-addr-1K-100-BTC', '100–1000 BTC', '#22c55e']];
 
 /** Tryby z dodatkowych serii: Terminal/Balanced (#264.2, .6, .8), CDD i straty (#264.4, .9), duże portfele (#161, #168). */
-function rolling5(pts: Point[]): Point[] {
+export function rolling5(pts: Point[]): Point[] {
   const out: Point[] = [];
   for (let i = 4; i < pts.length; i++) {
     let sum = 0;
@@ -117,7 +117,7 @@ function extraNote(): string {
 }
 
 /** Luka cena / cena realizowana w %, z całej historii (sugestia #248.5). */
-function gapSeries(): Point[] {
+export function gapSeries(): Point[] {
   const rp = new Map(realizedHistory().map(([t, v]) => [Math.floor(t / DAY), v]));
   return getData().closes.filter(([t]) => rp.has(Math.floor(t / DAY))).map(([t, p]) => [t, (p / rp.get(Math.floor(t / DAY))! - 1) * 100] as Point);
 }

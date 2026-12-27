@@ -98,7 +98,7 @@ export function stableSentence(bill?: number, usdc?: number): string {
   return ` Stablecoiny: USDC ${fx(usdc, 1)}% wobec ${fx(bill, 1)}% z bonu 3M (${p < 0 ? 'bon płaci więcej' : p < 1 ? 'mała premia za ryzyko' : 'wyraźna premia za ryzyko'}).`;
 }
 
-function memoLines(): { head: string; cls: string; rows: Array<[string, string, Record<string, unknown>]>; diff: string[]; text: string } | null {
+export function memoLines(): { head: string; cls: string; rows: Array<[string, string, Record<string, unknown>]>; diff: string[]; text: string } | null {
   const D = getData();
   const cur = current();
   if (!cur) return null;
