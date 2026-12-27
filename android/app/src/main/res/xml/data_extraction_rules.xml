@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: PIN i dane dla JARVISA nie wchodzą do kopii ani na nowy telefon. Reszta jak dotąd. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="sharedpref" path="cm_lock.xml" />
+        <exclude domain="sharedpref" path="cm_jarvis.xml" />
+        <exclude domain="sharedpref" path="cm_jarvis_series.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="sharedpref" path="cm_lock.xml" />
+        <exclude domain="sharedpref" path="cm_jarvis.xml" />
+        <exclude domain="sharedpref" path="cm_jarvis_series.xml" />
+    </device-transfer>
+</data-extraction-rules>

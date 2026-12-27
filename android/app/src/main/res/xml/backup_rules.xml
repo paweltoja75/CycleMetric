@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android do 11: PIN i dane dla JARVISA nie wchodzą do kopii. Reszta jak dotąd. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="cm_lock.xml" />
+    <exclude domain="sharedpref" path="cm_jarvis.xml" />
+    <exclude domain="sharedpref" path="cm_jarvis_series.xml" />
+</full-backup-content>
