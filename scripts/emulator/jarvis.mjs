@@ -313,7 +313,7 @@ async function main() {
   ok('lista serii przychodzi', !!list, ask('charts').raw);
   console.log(`  migawka: ${snap?.items.length} pozycji, ${JSON.stringify(snap ?? '').length} znaków · serie: ${list?.charts.length}`);
   const one = ask('chart', list?.charts[0]?.id).json;
-  ok('jedna seria przychodzi', one?.id === list?.charts[0].id && one.points.length > 1);
+  ok('jedna seria przychodzi', !!one && one.id === list?.charts[0].id && one.points.length > 1);
   const all = JSON.stringify(snap) + (list?.charts ?? []).map((c) => ask('chart', c.id).raw).join('');
   ok('w migawce i seriach nie ma prywatnych kwot', !leaks(all.replace(/"points":\[\[.*?\]\]/g, '')).length && !/SEKRET/.test(all), leaks(all.replace(/"points":\[\[.*?\]\]/g, '')));
   for (const id of ['nie_ma', '../shared_prefs/cm_lock', 's0.json']) ok(`nieznane id „${id}”: odmowa`, !!ask('chart', id).no);

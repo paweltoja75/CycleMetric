@@ -479,7 +479,11 @@ public class CmLockPlugin extends Plugin {
     }
 
     @Override
-    protected void handleOnPause() { front = false; }
+    protected void handleOnPause() {
+        front = false;
+        // Już przy zejściu z ekranu, a nie dopiero w onStop: przy szybkim powrocie Android w ogóle onStop nie woła.
+        if (phase == Phase.OPEN) shut(null);
+    }
 
     @Override
     protected void handleOnStop() {

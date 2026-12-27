@@ -45,6 +45,8 @@ jobs:
           ./gradlew assembleDebug -PcmJarvisTestCert=$CERT -q
           cp app/build/outputs/apk/debug/app-debug.apk ../apk/test.apk
           cp fakejarvis/build/outputs/apk/debug/fakejarvis-debug.apk ../apk/fake.apk
+          GOT=$($(ls -d $ANDROID_HOME/build-tools/* | tail -1)/apksigner verify --print-certs ../apk/fake.apk | grep -i 'certificate SHA-256' | head -1 | awk '{print $NF}')
+          echo "klucz $CERT, udawany JARVIS $GOT"; [ "$CERT" = "$GOT" ]
       - name: Włącz KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
