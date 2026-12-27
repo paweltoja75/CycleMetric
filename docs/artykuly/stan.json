@@ -35,13 +35,12 @@
   1798307151.679253
  ],
  "proby": {
-  "a-fabba1bb0ea7": 1797744294.254361,
   "a-6082e8caab7b": 1798109084.7435627,
   "a-91c7bc21fe9b": 1798248274.0083191
  },
  "rss_bledy": {
-  "Ecoinometrics": "2026-12-26: HTTP Error 403: Forbidden",
-  "CoinDesk": "2026-12-26: HTTP Error 429: Too Many Requests"
+  "Ecoinometrics": "2026-12-27: HTTP Error 403: Forbidden",
+  "CoinDesk": "2026-12-27: HTTP Error 429: Too Many Requests"
  },
  "przeglad_at": 1798307151.6792512,
  "pauza_do": 1798199558.36615
