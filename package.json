@@ -1,7 +1,7 @@
 {
   "name": "cyclemetric-by-saz",
   "private": true,
-  "version": "1.65.24",
+  "version": "1.66.24",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -489,6 +489,14 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.66.24",
+      "data": "27.12.2026",
+      "tytul": "Edycja aktywów też chroniona w trybie prywatnym",
+      "punkty": [
+        "W trybie prywatnym „Edytuj aktywa i cel” najpierw pyta i odlicza 10 sekund, bo w tym oknie widać ilości. Tryb prywatny zostaje włączony."
+      ]
+    },
+    {
       "wersja": "1.65.24",
       "data": "27.12.2026",
       "tytul": "Aktywów nie da się odsłonić przypadkiem",
@@ -569,15 +577,6 @@
       "punkty": [
         "Dodano przełącznik 'Holiday ETF Flow' w wykresie przepływów ETF do analizy sezonowości świątecznej.",
         "Dodano tryb 'Dormant BTC Movement' w szczegółach on-chain śledzący ruch uśpionych monet i fale HODL."
-      ]
-    },
-    {
-      "wersja": "1.59.21",
-      "data": "25.12.2026",
-      "tytul": "Dodanie modułu 4C AI Framework do Akademii",
-      "punkty": [
-        "W zakładce Akademia dodano Poziom 6 z materiałami szkoleniowymi i quizem dotyczącym 4C AI Framework dla inwestorów.",
-        "Lekcje prowadzą krok po kroku od pytania konsultacyjnego do rola trenera AI (Coach) przy zachowaniu dyscypliny inwestycyjnej."
       ]
     }
   ]

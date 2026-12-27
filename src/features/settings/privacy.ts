@@ -1,10 +1,12 @@
 /**
  * Tryb prywatny: rozmywa kwoty osobiste. Jedyny przełącznik jest na końcu Ustawień (Saz, 27.12.2026: bez skrótu
  * na górnym pasku). Włączenie działa od razu, a wyłączenie wymaga potwierdzenia, które odblokowuje się po 10 s.
- * Stan w `cm_priv`.
+ * To samo pytanie chroni edycję aktywów w Kuli Śnieżnej (`__CM_REVEAL__`), bo widać tam ilości. Stan w `cm_priv`.
  */
 const KEY = 'cm_priv';
 export const REVEAL_WAIT_S = 10;
+
+declare global { interface Window { __CM_REVEAL__?: (show: () => void) => void } }
 
 /** Odlicza co sekundę od `from` do 0; `tick` dostaje też wartość początkową. Zwraca funkcję, która przerywa odliczanie. */
 export function countdown(from: number, tick: (left: number) => void): () => void {
@@ -19,12 +21,13 @@ export function countdown(from: number, tick: (left: number) => void): () => voi
 }
 
 /** Pyta, czy na pewno pokazać kwoty. Każde inne zamknięcie niż potwierdzenie (Anuluj, Wstecz, wyjście z aplikacji) to rezygnacja. */
-function askReveal(onConfirm: () => void): void {
+function askReveal(text: string, onConfirm: () => void): void {
+  if (document.querySelector('dialog[open]')) return;
   const box = document.createElement('dialog');
   box.className = 'privdlg';
   box.setAttribute('aria-labelledby', 'privAskT');
   box.innerHTML = `<h2 id="privAskT">Na pewno pokazać aktywa?</h2>
-    <p>Kwoty portfela, Kuli Śnieżnej, rejestru i DCA będą widoczne dla każdego, kto patrzy na ekran.</p>
+    <p>${text}</p>
     <button class="sbtn" data-pv-no autofocus>Anuluj</button>
     <button class="sbtn privyes" data-pv-yes disabled></button>`;
   const yes = box.querySelector<HTMLButtonElement>('[data-pv-yes]')!;
@@ -60,6 +63,10 @@ export function initPrivacy(): void {
   tog?.addEventListener('change', () => {
     if (tog.checked) { set(true); return; }
     tog.checked = true; // zostaje włączony, dopóki użytkownik nie potwierdzi
-    askReveal(() => set(false));
+    askReveal('Kwoty portfela, Kuli Śnieżnej, rejestru i DCA będą widoczne dla każdego, kto patrzy na ekran.', () => set(false));
   });
+  window.__CM_REVEAL__ = (show) => {
+    if (localStorage.getItem(KEY) !== '1') { show(); return; }
+    askReveal('Ilości i ceny zakupu będą widoczne tylko w oknie edycji. Tryb prywatny zostaje włączony.', show);
+  };
 }
