@@ -26,7 +26,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const adb = (...a) => { try { return execFileSync('adb', a, { encoding: 'utf8', maxBuffer: 64e6, stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { return `${e.stdout ?? ''}${e.stderr ?? ''}`; } };
 const sh = (cmd) => adb('shell', cmd);
 let bad = 0;
-const ok = (name, pass, more = '') => { if (!pass) bad++; console.log(`${pass ? '✓' : '✗'} ${name}${pass || !more ? '' : `: ${String(more).slice(0, 400)}`}`); return pass; };
+const ok = (name, pass, more = '') => { if (!pass) bad++; console.log(`${pass ? '✓' : '✗'} ${name}${pass || !more ? '' : `: ${String(more).slice(0, 400)}`}`); if (!pass) console.log(`  na ekranie: ${screenText()}`); return pass; };
+/** Teksty z ekranu do logu po błędzie (dane są zmyślone, więc wolno je wypisać). */
+const screenText = () => { sh('uiautomator dump /sdcard/e.xml'); return [...sh('cat /sdcard/e.xml').matchAll(/ (?:text|content-desc)="([^"]+)"/g)].map((m) => m[1]).join(' | ').slice(0, 500); };
 async function until(fn, ms = 15000, step = 300) { const end = Date.now() + ms; for (;;) { const v = await fn(); if (v) return v; if (Date.now() > end) return null; await sleep(step); } }
 
 // --- strona aplikacji przez protokół debugowania WebView (działa tylko w wersji debug) ---
@@ -82,11 +84,12 @@ async function typePin(p) {
   for (const c of p) { const i = '123456789 0'.indexOf(c); tapAt(l + (i % 3 + 0.5) * w, top + (Math.floor(i / 3) + 0.5) * h); await sleep(120); }
   return true;
 }
-/** Ile procent środka ekranu jest czarne na zrzucie. */
+/** Ile środka ekranu (0–1) jest czarne na zrzucie. Gdy system w ogóle odmawia zrzutu osłoniętego okna, zrzut jest pusty: liczymy go jako czarny i piszemy to wprost. */
 function black(name) {
   const png = execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 64e6 });
   writeFileSync(`${OUT}/${name}.png`, png);
   const b = execFileSync('adb', ['exec-out', 'screencap'], { maxBuffer: 64e6 });
+  if (b.length < 1000) { console.log(`  ${name}: system odmówił zrzutu (${b.length} B) ${b.toString('latin1').trim().slice(0, 120)}`); return 1; }
   const w = b.readUInt32LE(0), h = b.readUInt32LE(4), at = b.length - w * h * 4;
   let n = 0, all = 0;
   for (let y = Math.round(h * 0.15); y < h * 0.85; y += 7) for (let x = 10; x < w - 10; x += 7) { const i = at + (y * w + x) * 4; all++; if (b[i] + b[i + 1] + b[i + 2] < 6) n++; }
@@ -133,6 +136,7 @@ async function main() {
   await sleep(8000);
   const same = () => js(`(()=>{const s=${JSON.stringify(PRIVATE)};return Object.keys(s).filter(k=>JSON.stringify(JSON.parse(localStorage.getItem(k)))!==JSON.stringify(s[k])).join()})()`);
   ok('aktywa, zakupy, cele i kwoty DCA bez zmian po aktualizacji', (await same()) === '', await same());
+  ok('zwykły ekran daje normalny zrzut (kontrola testu)', black('start-przed') < 0.95);
   ok('Start bez kwot', !leaks(await html()).length, leaks(await html()));
 
   console.log('\n# Bez JARVISA: blokada ekranu telefonu i PIN');
@@ -375,7 +379,7 @@ async function main() {
   ok('na koniec dane w telefonie bez zmian', (await same()) === '', await same());
 }
 
-try { await main(); } catch (e) { bad++; console.log('✗ przerwane:', e.stack); black('przerwane'); writeFileSync(`${OUT}/przerwane.xml`, await dump()); }
+try { await main(); } catch (e) { bad++; console.log('✗ przerwane:', e.stack, screenText()); try { black('przerwane'); } catch { /* zrzut to tylko dodatek */ } writeFileSync(`${OUT}/przerwane.xml`, await dump()); }
 writeFileSync(`${OUT}/logcat.txt`, adb('logcat', '-d', '-t', '4000'));
 console.log(bad ? `\nBŁĘDY: ${bad}` : '\nZamek Kuli i okienko dla JARVISA: wszystko w porządku');
 process.exit(bad ? 1 : 0);
