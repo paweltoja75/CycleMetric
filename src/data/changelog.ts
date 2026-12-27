@@ -20,6 +20,17 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.65.24',
+    changes: ['new'],
+    date: '27.12.2026',
+    title: 'Aktywów nie da się odsłonić przypadkiem',
+    items: [
+      'Oko zniknęło z górnego paska. Tryb prywatny przełączysz tylko na samym końcu Ustawień.',
+      'Wyłączenie trybu prywatnego wymaga potwierdzenia. Przycisk odblokowuje się dopiero po 10 sekundach, a Anuluj działa cały czas.',
+      'Wczytanie starszej kopii danych nie wyłącza już trybu prywatnego.',
+    ],
+  },
+  {
     version: '1.64.24',
     changes: ['new', 'fix'],
     date: '27.12.2026',

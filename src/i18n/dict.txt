@@ -77,7 +77,11 @@ Jasny|Light|Hell|Claro|Clair|Chiaro|Claro
 Ciemny|Dark|Dunkel|Oscuro|Sombre|Scuro|Escuro
 Prywatność|Privacy|Datenschutz|Privacidad|Confidentialité|Privacy|Privacidade
 Tryb prywatny|Private mode|Privatmodus|Modo privado|Mode privé|Modalità privata|Modo privado
-Rozmywa kwoty portfela, rejestru i DCA, np. do zrzutów ekranu. Szybki przełącznik: oko na górnym pasku.|Blurs portfolio, ledger and DCA amounts, e.g. for screenshots. Quick toggle: the eye in the top bar.|Verwischt Beträge von Portfolio, Journal und DCA, z. B. für Screenshots. Schnellschalter: das Auge oben.|Difumina los importes de cartera, registro y DCA, p. ej. para capturas. Acceso rápido: el ojo de la barra superior.|Floute les montants du portefeuille, du registre et du DCA, p. ex. pour les captures. Raccourci : l'œil en haut.|Sfoca gli importi di portafoglio, registro e DCA, ad es. per gli screenshot. Interruttore rapido: l'occhio in alto.|Desfoca os valores da carteira, registo e DCA, p. ex. para capturas. Atalho: o olho na barra superior.
+Rozmywa kwoty portfela, rejestru i DCA, np. do zrzutów ekranu. Wyłączenie wymaga potwierdzenia po 10 sekundach.|Blurs portfolio, ledger and DCA amounts, e.g. for screenshots. Turning it off needs a confirmation after 10 seconds.
+Pokaż aktywa (#)|Show assets (#)
+Pokaż aktywa|Show assets
+Kwoty portfela, Kuli Śnieżnej, rejestru i DCA będą widoczne dla każdego, kto patrzy na ekran.|Portfolio, Snowball, ledger and DCA amounts will be visible to anyone looking at the screen.
+Na pewno pokazać aktywa?|Show your assets for sure?
 Gęstość widoku|View density|Ansichtsdichte|Densidad de vista|Densité d'affichage|Densità della vista|Densidade da vista
 Wyciąg danych|Data export|Datenexport|Exportación de datos|Export des données|Esportazione dati|Exportação de dados
 Pobierz wyciąg|Download export|Export herunterladen|Descargar exportación|Télécharger l'export|Scarica esportazione|Transferir exportação

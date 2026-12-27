@@ -300,5 +300,5 @@ document.querySelectorAll('#denSeg button').forEach(b=>b.onclick=()=>{document.b
 {const bd=document.querySelector('.top .badge');const upd=()=>{if(!bd)return;bd.textContent=String(NOTES.length);bd.style.display=NOTES.length?'':'none'};upd();setInterval(upd,1500)}
 {const bb=document.querySelector('.top [aria-label=BRIEF]');if(bb)bb.onclick=()=>window.__CM_NAV__({page:'raporty',feat:'brief'})}
 window.__CM_TOAST__=toast;window.__CM_PX__=()=>PX;
-window.__CM_BACK__=()=>{const open=['sheet','sheet2','drawer'].some(id=>$(id)&&$(id).classList.contains('on'));if(open){closeAll();return true}if(cur!=='start'){go('start');return true}return false};
+window.__CM_BACK__=()=>{const dl=document.querySelector('dialog[open]');if(dl){dl.close();return true}const open=['sheet','sheet2','drawer'].some(id=>$(id)&&$(id).classList.contains('on'));if(open){closeAll();return true}if(cur!=='start'){go('start');return true}return false};
 window.__CM_APPLY__=(d,full)=>{Object.assign(LV,d);if(d.prices)Object.assign(PX,d.prices);if(typeof d.chg==='number')PD['BTC/USD'][2]=d.chg;full?render():paint()};

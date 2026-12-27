@@ -91,14 +91,14 @@ export function findAndFlash(text: string): void {
 
 /** Lupa na górnym pasku: otwiera menu i od razu ustawia kursor w polu wyszukiwania. */
 export function mountSearchButton(): void {
-  const gear = document.getElementById('privBtn');
-  if (!gear || document.getElementById('srchBtn')) return;
+  const brief = document.getElementById('briefBtn');
+  if (!brief || document.getElementById('srchBtn')) return;
   const b = document.createElement('button');
   b.className = 'ib';
   b.id = 'srchBtn';
   b.setAttribute('aria-label', 'Szukaj');
   b.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>';
-  gear.before(b);
+  brief.before(b);
   b.onclick = () => {
     document.getElementById('menu')?.click();
     const i = document.querySelector<HTMLInputElement>('#drawer .search input');

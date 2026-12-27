@@ -456,14 +456,14 @@ declare global { interface Window { __CM_SHEET2__?: (t: string, h: string) => vo
 
 /** Dodaje ikonkę wiadomości obok lupy i co 30 min odświeża znaczek nowych odcinków. */
 export function mountCowenButton(): void {
-  const priv = document.getElementById('privBtn');
-  if (!priv || document.getElementById('cowenBtn')) return;
+  const brief = document.getElementById('briefBtn');
+  if (!brief || document.getElementById('cowenBtn')) return;
   const b = document.createElement('button');
   b.className = 'ib';
   b.id = 'cowenBtn';
   b.setAttribute('aria-label', 'Wiadomości: odcinki obserwowanych twórców');
   b.innerHTML = ICON;
-  priv.before(b);
+  brief.before(b);
   b.onclick = open;
   const badge = (eps: Episode[]) => setBadge(unseenCount(eps) + unseenCount(arts) + unseenCount(res));
   const tick = () => Promise.allSettled([loadArticles().then((a) => { arts = a.items; }), loadResearch().then((r) => { res = r.items; })])
