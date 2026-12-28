@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
         android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -27,6 +29,15 @@
             android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
         </provider>
+
+        <!-- Okienko tylko do odczytu dla JARVISA. Pakiet i podpis pytającego sprawdza JarvisProvider przy każdym wywołaniu.
+             Druga nazwa (.localview) prowadzi do tego samego okienka: pod nią szuka go JARVIS 0.7. -->
+        <provider
+            android:name=".jarvis.JarvisProvider"
+            android:authorities="com.saz.cyclemetric.jarvis;com.saz.cyclemetric.localview"
+            android:exported="true"
+            android:grantUriPermissions="false" />
+
         <receiver android:name=".widgets.PulseWidget" android:exported="false" android:label="CycleMetric · BTC Puls">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -62,9 +73,13 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Ekran PIN-u i Kula Śnieżna chowają nakładki innych aplikacji (Android 12+) -->
+    <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
 
     <!-- Czytanie na głos („Rano w 30 s”): Android 11+ wymaga widoczności usługi syntezy mowy -->
     <queries>
+        <!-- JARVIS: czy jest zainstalowany, jaki ma podpis i czy śpi -->
+        <package android:name="pl.jarvis.app" />
         <intent>
             <action android:name="android.intent.action.TTS_SERVICE" />
         </intent>

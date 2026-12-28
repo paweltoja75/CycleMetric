@@ -40,7 +40,7 @@ function applyProfile(ans: Record<string, number>, monthly: number, freq: 'week'
   set('cm_strat_meta', {
     name: `Profil ${r.label.toLowerCase()}`,
     author: meta.author ?? '',
-    desc: [monthly > 0 ? `Inwestuję około ${monthly} USD miesięcznie, ${freq === 'week' ? 'co tydzień' : 'raz w miesiącu'}.` : '', ...r.plan].filter(Boolean).join('\n'),
+    desc: r.plan.join('\n'),
   });
 }
 
@@ -49,7 +49,8 @@ export function openOnboarding(first = false): void {
   if (document.querySelector('[data-onb]')) return;
   const prev = readProfile();
   const ans: Record<string, number> = { ...(prev?.answers ?? {}) };
-  let monthly = prev?.monthly ?? 0;
+  // Zapisana kwota miesięczna nie wraca do pola: prywatne kwoty widać tylko w Kuli Śnieżnej.
+  let monthly = 0;
   let freq: 'week' | 'month' = prev?.freq ?? 'week';
   let step = -1; // -1 wstęp, 0..n-1 pytania, n kwota, n+1 wynik
   const N = QUESTIONS.length;

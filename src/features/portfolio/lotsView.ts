@@ -1,5 +1,6 @@
 import { lotSplit, openLots, type LedgerEntry } from '../../math/ledger';
 import { esc, fx, sgn, usd } from '../ui';
+import { DOTS, isPriv } from './kulaPriv';
 
 /**
  * Lista zakupów z wynikiem każdego z osobna: po ile kupione, ile zostało, ile jest dziś na plusie lub minusie.
@@ -9,6 +10,7 @@ export function lotsHtml(list: LedgerEntry[], price: (a: string) => number | nul
   let lots = openLots(list);
   if (opts.asset) lots = lots.filter((l) => l.a === opts.asset);
   if (!lots.length) return '';
+  if (isPriv()) return `<div class="eb" style="margin-top:14px">Twoje zakupy</div><p class="sm">${DOTS}</p>`;
   const s = lotSplit(lots, price);
   const rows = [...lots].sort((x, y) => (x.d < y.d ? 1 : x.d > y.d ? -1 : 0));
   const shown = opts.limit ? rows.slice(0, opts.limit) : rows;
@@ -26,5 +28,5 @@ export function lotsHtml(list: LedgerEntry[], price: (a: string) => number | nul
       return `<div class="row sm" style="min-height:46px;border-top:1px solid var(--d)"><span>${esc(l.d)} · <b style="color:var(--t)">${fx(l.q, l.q < 10 ? 6 : 2)} ${esc(l.a)}</b><br>po ${usd(l.p)}${l.note ? ' · ' + esc(l.note) : ''}</span><span style="text-align:right"><b class="${pct == null ? '' : pct >= 0 ? 'ok' : 'er'}">${pct == null ? 'brak wyceny' : sgn(pct, 1, '%')}</b><br>${pnl == null ? '' : (pnl >= 0 ? '+' : '−') + usd(Math.abs(pnl))}</span></div>`;
     })
     .join('');
-  return `<div class="eb" style="margin-top:14px">Twoje zakupy</div>${head}${body}${opts.limit && rows.length > opts.limit ? `<p class="sm">Pokazano ${opts.limit} z ${rows.length}. Wszystkie w Więcej → Rejestr zakupów.</p>` : ''}<p class="sm">Każdy zakup osobno, po dzisiejszej cenie. Sprzedaż zdejmuje najpierw najstarsze zakupy. Przy wychodzeniu widać od razu, które części portfela są na plusie.</p>`;
+  return `<div class="eb" style="margin-top:14px">Twoje zakupy</div>${head}${body}${opts.limit && rows.length > opts.limit ? `<p class="sm">Pokazano ${opts.limit} z ${rows.length}. Wszystkie w Rejestrze zakupów.</p>` : ''}<p class="sm">Każdy zakup osobno, po dzisiejszej cenie. Sprzedaż zdejmuje najpierw najstarsze zakupy. Przy wychodzeniu widać od razu, które części portfela są na plusie.</p>`;
 }

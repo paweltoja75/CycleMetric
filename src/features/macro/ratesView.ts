@@ -40,10 +40,10 @@ function btcLine(M: Record<string, { pts: Point[] } | undefined>): string {
 }
 
 /** Serie dokładane na wykres stóp (pomysł 18.12.2026: realne stopy i premia terminowa). */
-const EXTRA: Array<[string, string, string]> = [['gap', '2Y − Fed', '#e879f9'], ['real', 'Realna 10Y', '#22c55e'], ['tp', 'Premia terminowa', '#f472b6'], ['be', 'Inflacja oczek.', '#eab308'], ['bill', 'Bon 3M', '#94a3b8'], ['usdc', 'USDC w Aave', '#2dd4bf'], ['ai', 'Presja długu AI', '#fb7185']];
+export const EXTRA: Array<[string, string, string]> = [['gap', '2Y − Fed', '#e879f9'], ['real', 'Realna 10Y', '#22c55e'], ['tp', 'Premia terminowa', '#f472b6'], ['be', 'Inflacja oczek.', '#eab308'], ['bill', 'Bon 3M', '#94a3b8'], ['usdc', 'USDC w Aave', '#2dd4bf'], ['ai', 'Presja długu AI', '#fb7185']];
 const extra = new Set<string>(['real']);
 
-function extraPts(k: string, M: Record<string, { pts: Point[] } | undefined>): Point[] {
+export function extraPts(k: string, M: Record<string, { pts: Point[] } | undefined>): Point[] {
   if (k === 'real') return M.DFII10?.pts ?? [];
   if (k === 'tp') return M.THREEFYTP10?.pts ?? [];
   if (k === 'bill') return M.DGS3MO?.pts ?? [];

@@ -17,28 +17,9 @@ const HALVING_5_EST = Date.UTC(2028, 3, 15);
 export { dcaBand } from '../../math/dcaPlan';
 import { dcaBand } from '../../math/dcaPlan';
 
-const num = (k: string, d: number): number => {
-  try {
-    const v = JSON.parse(localStorage.getItem(k) ?? 'null');
-    return typeof v === 'number' && Number.isFinite(v) ? v : d;
-  } catch {
-    return d;
-  }
-};
-
 export function widgetSnapshot(m: LiveModel, now = Date.now()): Record<string, unknown> {
   const price = m.prices?.BTC ?? 0;
   const band = dcaBand(m.risk);
-  const base = num('cm_base', 100);
-  const sellBase = num('cm_sb', 100);
-  const sellPct = num('cm_sp', 0);
-  let hold = 0;
-  try {
-    hold = (JSON.parse(localStorage.getItem('cm_hold') ?? '[]') as Array<{ t: string; a: number }>).find((h) => h.t === 'BTC')?.a ?? 0;
-  } catch {
-    /* brak */
-  }
-  const sellUsd = sellPct > 0 ? (hold * sellPct * price) / 100 : sellBase;
   const events = allEvents()
     .filter((e) => e.t > now - 2 * 3600_000)
     .slice(0, 8)
@@ -59,7 +40,7 @@ export function widgetSnapshot(m: LiveModel, now = Date.now()): Record<string, u
     fromAth: m.athPrice ? (price / m.athPrice - 1) * 100 : null,
     bmsb,
     sma200: m.sma200,
-    dca: { band, usd: band > 0 ? band * base : band < 0 ? -band * sellUsd : 0, pct: sellPct },
+    dca: { band },
     events,
     morning: (() => { try { return currentMorning(now); } catch { return []; } })(),
   };

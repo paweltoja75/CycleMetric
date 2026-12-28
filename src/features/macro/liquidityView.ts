@@ -10,7 +10,7 @@ import { liqInput } from '../compass/compassView';
 import { bnUsd, dateUtc, esc, fredWait, freshChip, fx, sgn, spark } from '../ui';
 
 const DAY = 86_400_000;
-const OVERLAYS: Array<[string, string]> = [
+export const OVERLAYS: Array<[string, string]> = [
   ['net', 'Płynność netto'],
   ['global', 'Świat (Fed+EBC+BoJ)'],
   ['risk', 'Ryzyko 0–1'],
@@ -35,7 +35,7 @@ function last(p: Point[]): Point | null {
 
 let riskMemo: { key: string; pts: Point[] } | null = null;
 /** Ryzyko płynności makro z Kompasu (0–1) miesiąc po miesiącu, liczone z danych znanych w danym dniu (#264.1, #264.5). */
-function liqRiskHistory(): Point[] {
+export function liqRiskHistory(): Point[] {
   const key = `${getData().macro?.WALCL?.fetchedAt}|${pts('WALCL').length}`;
   if (riskMemo?.key === key) return riskMemo.pts;
   const out: Point[] = [], d = new Date();

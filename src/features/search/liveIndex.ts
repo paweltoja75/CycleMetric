@@ -52,6 +52,7 @@ const tick = () => new Promise<void>((r) => setTimeout(r, 0));
 export async function buildLiveIndex(): Promise<SearchEntry[]> {
   const key = `${window.__CM_VER__ ?? ''}|${localStorage.getItem('cm_lang') ?? ''}`;
   if (cache && cache.key === key) return cache.list;
+  if (window.__CM_KULA__?.isOpen()) return []; // przy otwartej Kuli nikt nie przegląda ekranów
   const nav = window.__CM_NAV__ as QuietNav | undefined;
   const view = document.getElementById('view');
   if (!nav || !view) return [];

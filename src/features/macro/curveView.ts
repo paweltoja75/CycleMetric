@@ -35,7 +35,7 @@ function curveSvg(lines: Line[]): string {
     const dots = l.width >= 2 ? l.vals.map((v, i) => (v == null ? '' : `<circle cx="${X(i).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2.6" fill="${l.color}"/>`)).join('') : '';
     return `<path d="${d}" fill="none" stroke="${l.color}" stroke-width="${l.width}" stroke-opacity="${l.op ?? 1}" ${l.dash ? `stroke-dasharray="${l.dash}"` : ''} stroke-linejoin="round"/>${dots}`;
   };
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;max-width:460px;margin:4px auto" role="img" aria-label="Krzywa rentowności USA">${grid}${xl}${[...lines].reverse().map(path).join('')}</svg>`;
+  return `<svg id="jv-curve" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;max-width:460px;margin:4px auto" role="img" aria-label="Krzywa rentowności USA">${grid}${xl}${[...lines].reverse().map(path).join('')}</svg>`;
 }
 
 const legend = (lines: Line[]): string => `<div class="sm" style="display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:center">${lines.map((l) => `<span><span style="display:inline-block;width:14px;vertical-align:middle;margin-right:4px;border-top:${l.width}px ${l.dash ? 'dashed' : 'solid'} ${l.color};opacity:${l.op ?? 1}"></span>${esc(l.label)}</span>`).join('')}</div>`;

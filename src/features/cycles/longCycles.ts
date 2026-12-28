@@ -12,7 +12,7 @@ import { esc, fx, live } from '../ui';
  */
 
 type Phase = -1 | 0 | 1;
-interface LongCycle {
+export interface LongCycle {
   name: string;
   author: string;
   period: string;
@@ -26,7 +26,7 @@ interface LongCycle {
 const MPT = (id: string) => getData().macro?.[id]?.pts ?? [];
 const fixed = (p: Phase, text: string) => () => ({ p, text });
 
-const CYCLES: LongCycle[] = [
+export const CYCLES: LongCycle[] = [
   {
     name: 'Rewolucje technologiczno-ekonomiczne', author: 'Carlota Perez', period: '40–60 lat', evidence: 2, status: 'Hipoteza',
     what: 'Każda wielka technologia przechodzi przez instalację (kapitał spekulacyjny, bańka w liderach), punkt zwrotny (krach i regulacje) i wdrożenie (szeroki „złoty wiek”). Pięć fal od 1771 r.: przemysł, kolej, stal i elektryczność, ropa i auta, informatyka.',

@@ -54,7 +54,7 @@ const NOTES: Note[] = [
   {
     title: 'Przekonanie i elastyczność', who: 'Cem Karsan, Mark Yusko, Ben Cowen · panel',
     text: 'Karsan patrzy na rozkład możliwych wyników zamiast jednej prognozy i ostrzega przed pułapką kosztów utopionych: gdy fakty się zmieniają, zmienia się pozycję. Cowen pokazał to na sobie: zrewidował prognozę na IV kwartał po danych o dominacji BTC i cyklu midterm. Yusko dzieli kapitał na trzy koszyki: płynność 10–15% (życie, bez ryzyka), „stay-rich” 70–80% (zdywersyfikowany, im większa niepewność, tym szerzej) i „get-rich” 10–15% (koncentracja, można stracić). Aktywa wielopokoleniowe to według niego tylko złoto i BTC. Najlepsze decyzje zapadały w największym dyskomforcie.',
-    app: 'Więcej → Moje cele → Trzy koszyki Yusko, Cykle → Miesiące w latach midterm (faza cyklu wyborczego).', nav: { page: 'wiecej', feat: 'lifegoals' },
+    app: 'Kula Śnieżna → Moje cele → Trzy koszyki Yusko, Cykle → Miesiące w latach midterm (faza cyklu wyborczego).', nav: { page: 'kula', feat: 'lifegoals' },
   },
   {
     title: 'Pieniądz, kredyt, kapitał', who: 'Michael Saylor · keynote zamykający',

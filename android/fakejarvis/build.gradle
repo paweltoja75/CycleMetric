@@ -1,0 +1,20 @@
+// Udawany JARVIS tylko do testu na emulatorze (scripts/emulator/jarvis.mjs). Nie trafia do APK CycleMetric ani na telefon.
+apply plugin: 'com.android.application'
+
+android {
+    namespace "pl.jarvis.app"
+    compileSdk rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId "pl.jarvis.app"
+        minSdkVersion 28
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName "test"
+    }
+    // Ten sam klucz, którego odcisk dostaje -PcmJarvisTestCert (Gradle w CI potrafi podpisać własnym, losowym).
+    def cmKs = System.getenv("CM_KEYSTORE")
+    if (cmKs && file(cmKs).exists()) {
+        signingConfigs { cm { storeFile file(cmKs); storePassword "android"; keyAlias "androiddebugkey"; keyPassword "android" } }
+        buildTypes { debug { signingConfig signingConfigs.cm } }
+    }
+}

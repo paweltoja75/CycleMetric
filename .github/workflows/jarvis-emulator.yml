@@ -1,0 +1,70 @@
+name: Zamek Kuli i JARVIS na emulatorze
+# Prawdziwy Android z udawanym JARVISEM. Uruchamia się tylko, gdy PR rusza Androida, Kulę albo dane dla JARVISA.
+on:
+  pull_request:
+    paths: ['android/**', 'src/core/jarvis*', 'src/features/portfolio/**', 'src/features/settings/**', 'scripts/emulator/**', '.github/workflows/jarvis-emulator.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+# Nowy commit przerywa sprawdzian poprzedniego: jeden przebieg trwa ok. 20 minut.
+concurrency:
+  group: jarvis-emulator-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+          cache: gradle
+      - name: Klucz jednorazowy (sekretów tu nie ma)
+        run: |
+          mkdir -p ~/.android apk
+          rm -f ~/.android/debug.keystore
+          keytool -genkeypair -keystore ~/.android/debug.keystore -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 100 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US"
+          echo "CM_KEYSTORE=$HOME/.android/debug.keystore" >> "$GITHUB_ENV"
+          echo "CERT=$(keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep SHA256: | head -1 | awk '{print $2}' | tr -d ':' | tr 'A-F' 'a-f')" >> "$GITHUB_ENV"
+      - name: Poprzednia wersja (main)
+        run: |
+          git worktree add ../old origin/main
+          cd ../old && npm ci && npm run build && npx cap sync android && cd android && chmod +x gradlew && ./gradlew assembleDebug -q
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/apk/old.apk"
+      - name: Ta wersja, testy JUnit i udawany JARVIS
+        run: |
+          npm ci && npm run build && npx cap sync android && cd android && chmod +x gradlew
+          export CM_VERSION_CODE=2
+          ./gradlew testDebugUnitTest assembleDebug -q
+          cp app/build/outputs/apk/debug/app-debug.apk ../apk/real.apk
+          ./gradlew assembleDebug -PcmJarvisTestCert=$CERT -q
+          cp app/build/outputs/apk/debug/app-debug.apk ../apk/test.apk
+          cp fakejarvis/build/outputs/apk/debug/fakejarvis-debug.apk ../apk/fake.apk
+          GOT=$($(ls -d $ANDROID_HOME/build-tools/* | tail -1)/apksigner verify --print-certs ../apk/fake.apk | grep -i 'certificate SHA-256' | head -1 | awk '{print $NF}')
+          echo "klucz $CERT, udawany JARVIS $GOT"; [ "$CERT" = "$GOT" ]
+      - name: Włącz KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: node scripts/emulator/jarvis.mjs apk emulator-out
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: emulator
+          path: emulator-out

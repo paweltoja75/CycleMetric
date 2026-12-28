@@ -130,3 +130,8 @@ export function mountFng(el: HTMLElement): void {
       el.querySelector<HTMLElement>('[data-fg-s]')!.innerHTML = '<p class="sm">Nie udało się pobrać historii indeksu.</p>';
     });
 }
+
+/** Historia F&G z pamięci telefonu, bez pobierania (dla migawki JARVISA). */
+export function cachedFng(): { at: number; pts: Point[] } | null {
+  try { return JSON.parse(localStorage.getItem(KEY) || 'null') as { at: number; pts: Point[] } | null; } catch { return null; }
+}

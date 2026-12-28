@@ -76,6 +76,7 @@ export interface ChartEvent {
 }
 
 import { EMOJI_TOOLS, captureSource, hitGeometry, paintTool, toolPoints, TEXT_TOOLS, type View } from './drawTools';
+import { registerChart, type ChartView } from './jarvisCharts';
 import { type ActiveIndicator, type IndOut, indicatorDef, runIndicator, visGroup, volumeProfile } from '../../math/indicators';
 
 export interface LayerFlags {
@@ -256,6 +257,7 @@ export class ChartEngine {
     this.ro.observe(host);
     this.bind();
     this.resize();
+    registerChart(this.canvas, host, { view: () => this.jvView(), range: (a, b) => this.jvRange(a, b) });
   }
 
   // ------------------------------------------------------------------ API
@@ -272,6 +274,24 @@ export class ChartEngine {
       this.to = n - 1 + this.rightPad(show);
       this.auto = true;
     }
+    this.draw();
+  }
+
+  /** Co wykres teraz pokazuje (dla JARVISA). Pole to dokładnie odcinek między najniższą a najwyższą ceną osi. */
+  private jvView(): ChartView | null {
+    if (!this.bars.length) return null;
+    const b = this.canvas.getBoundingClientRect();
+    return { plot: [b.left, b.top + 8, b.left + this.plotW, b.top + this.plotH - 8 - this.evReserve], from: this.timeOf(this.from), to: this.timeOf(this.to), time: true, min: this.yMin, max: this.yMax, scale: this.log ? 'log' : 'linear' };
+  }
+
+  /** Zakres dat na czas oglądania. Nie zapisuje ustawień. */
+  private jvRange(fromT: number, toT: number): void {
+    if (!this.bars.length) return;
+    this.from = this.indexOf(fromT);
+    this.to = Math.max(this.from + 3, this.indexOf(toT));
+    this.auto = true;
+    this.clampView();
+    this.emitRange();
     this.draw();
   }
 

@@ -423,35 +423,14 @@
       "sciezka": "Więcej",
       "karty": [
         {
-          "id": "snow",
-          "nazwa": "Kula Śnieżna",
-          "co_pokazuje": "Wartość portfela, wynik (także po podatku Belki 19%) i cel nominalny."
+          "id": "kulabtn",
+          "nazwa": "Przycisk Kuli Śnieżnej",
+          "co_pokazuje": "Sam przycisk do ekranu Kula Śnieżna, bez kwot. Znika po wyłączeniu karty w Ustawieniach."
         },
         {
           "id": "helpcard",
           "nazwa": "Pomoc",
           "co_pokazuje": "Pomoc, lista zmian i wersja aplikacji."
-        }
-      ]
-    },
-    {
-      "sciezka": "Więcej → Plan i zakupy",
-      "przelacznik": "wq-plan",
-      "karty": [
-        {
-          "id": "ledger",
-          "nazwa": "Rejestr zakupów",
-          "co_pokazuje": "Wpisy zakupów, średnia cena, wynik, CSV, import z Binance."
-        },
-        {
-          "id": "lifegoals",
-          "nazwa": "Moje cele",
-          "co_pokazuje": "Cele życiowe (auto, dom, kredyt) z postępem; trzy koszyki Yusko (płynność, stay-rich, get-rich)."
-        },
-        {
-          "id": "goals",
-          "nazwa": "Cele 5/10/20 lat",
-          "co_pokazuje": "Symulacja celów długoterminowych."
         }
       ]
     },
@@ -485,9 +464,56 @@
           "co_pokazuje": "Lista zmian w wersjach."
         }
       ]
+    },
+    {
+      "sciezka": "Kula Śnieżna",
+      "karty": [
+        {
+          "id": "snow",
+          "nazwa": "Kula Śnieżna",
+          "co_pokazuje": "Wartość portfela i wynik, wykres wartości w czasie, cel nominalny i czas do celu. Ekran za PIN-em, jedyne miejsce z prywatnymi kwotami; w trybie prywatnym „•••”."
+        },
+        {
+          "id": "mydca",
+          "nazwa": "DCA dziś",
+          "co_pokazuje": "Kwota zakupu albo sprzedaży według pasma ryzyka, wpis sugestii do rejestru, zakupy BTC w tym i poprzednim miesiącu, ustawienia kwot Dynamic DCA."
+        }
+      ]
+    },
+    {
+      "sciezka": "Kula Śnieżna → Plan i zakupy",
+      "przelacznik": "wq-plan",
+      "karty": [
+        {
+          "id": "ledger",
+          "nazwa": "Rejestr zakupów",
+          "co_pokazuje": "Wpisy zakupów, średnia cena, wynik, CSV, import z Binance."
+        },
+        {
+          "id": "lifegoals",
+          "nazwa": "Moje cele",
+          "co_pokazuje": "Cele życiowe (auto, dom, kredyt) z postępem; trzy koszyki Yusko (płynność, stay-rich, get-rich)."
+        },
+        {
+          "id": "goals",
+          "nazwa": "Cele 5/10/20 lat",
+          "co_pokazuje": "Symulacja celów długoterminowych."
+        }
+      ]
     }
   ],
   "ostatnio_dodane": [
+    {
+      "wersja": "1.67.24",
+      "data": "27.12.2026",
+      "tytul": "Kula Śnieżna za PIN-em i okienko dla JARVISA",
+      "punkty": [
+        "Kula Śnieżna ma własny ekran. Na Starcie i w „Więcej” jest tylko przycisk, a reszta aplikacji nie pokazuje Twoich kwot. Zakupy, aktywa i cele zostają bez zmian.",
+        "Wejście do Kuli, wyciągu danych i kopii wymaga PIN-u albo odcisku palca. Ekran jest osłonięty przed zrzutami i zamyka się po wyjściu z aplikacji, zgaśnięciu ekranu i 2 minutach bez dotyku.",
+        "Tryb prywatny nie rozmywa już kwot, tylko w ogóle ich nie wstawia: zamiast nich widać „•••”.",
+        "Ustawienia → JARVIS: dwie osobne zgody, na czytanie danych rynkowych i wykresów w tle oraz na pokazywanie na ekranie. Obie są domyślnie wyłączone i nie obejmują Kuli."
+      ]
+    },
     {
       "wersja": "1.66.24",
       "data": "27.12.2026",
@@ -568,15 +594,6 @@
         "On-chain: powtórzony tryb o uśpionych monetach połączony ze „Stare monety i straty”. Przepływy ETF w święta to teraz kropki, bez linii między zimami.",
         "Decyzja w ciemno: komentarze trenera bez napisu „AI”, bo to stałe wskazówki. „Trudna bessa” to teraz co najmniej 50% od szczytu.",
         "Darmowe AI nie wydają już same wersji. Piszą propozycje, które najpierw sprawdza Claude."
-      ]
-    },
-    {
-      "wersja": "1.60.21",
-      "data": "25.12.2026",
-      "tytul": "Dodanie Holiday ETF Flow oraz Dormant BTC Movement w On-chain i ETF",
-      "punkty": [
-        "Dodano przełącznik 'Holiday ETF Flow' w wykresie przepływów ETF do analizy sezonowości świątecznej.",
-        "Dodano tryb 'Dormant BTC Movement' w szczegółach on-chain śledzący ruch uśpionych monet i fale HODL."
       ]
     }
   ]

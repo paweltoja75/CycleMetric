@@ -184,7 +184,7 @@ let fngAsked = false;
 let trailMemo: { key: string; pts: Array<{ t: number; liq: number; sum: number }> } | null = null;
 
 /** Punkty śladu: koniec każdego z ostatnich 18 miesięcy plus teraz (ryzyko płynności, ryzyko łączne). */
-function trailPoints(): Array<{ t: number; liq: number; sum: number }> {
+export function trailPoints(): Array<{ t: number; liq: number; sum: number }> {
   const D = getData();
   const key = `${D.closes.length}|${D.closes.at(-1)?.[1]}|${Object.keys(D.macro ?? {}).length}|${D.macro?.WALCL?.fetchedAt}|${D.onchain?.fetchedAt}|${fngHist.length}`;
   if (trailMemo?.key === key) return trailMemo.pts;
@@ -242,7 +242,7 @@ function trailHtml(): string {
   const a = pts[0], b = pts[n - 1];
   const dl = b.liq - a.liq, ds = b.sum - a.sum;
   const dir = `${Math.abs(dl) < 0.05 ? 'przypływ bez większej zmiany' : dl > 0 ? 'przypływ coraz bardziej przeciw' : 'przypływ coraz bardziej sprzyja'}, ${Math.abs(ds) < 0.05 ? 'łódka podobnie wyceniona' : ds > 0 ? 'BTC drożeje względem cyklu' : 'BTC tanieje względem cyklu'}`;
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;max-width:420px;margin:6px auto" role="img" aria-label="Ślad Kompasu w czasie">
+  return `<svg id="jv-compass" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;max-width:420px;margin:6px auto" role="img" aria-label="Ślad Kompasu w czasie">
     ${quads}<line x1="${mx}" y1="${P}" x2="${mx}" y2="${H - P}" stroke="#2a3140"/><line x1="${P}" y1="${my}" x2="${W - P}" y2="${my}" stroke="#2a3140"/>
     <path d="${path}" fill="none" stroke="rgba(56,189,248,.45)" stroke-width="1.5"/>${dots}</svg>
     <p class="sm">Oś pozioma: przypływ (lewo luźno, prawo ciasno). Oś pionowa: łódka (dół tanio, góra drogo). Kropki to koniec każdego miesiąca (18 mies.), biała to dziś. Od ${new Date(a.t).toLocaleDateString('pl-PL', { month: 'long', year: 'numeric', timeZone: 'UTC' })}: <b>${dir}</b>.</p>`;

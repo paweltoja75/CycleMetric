@@ -12,6 +12,8 @@ android {
         // versionName (np. 1.27.1) pochodzi z najnowszego wpisu src/data/changelog.ts.
         versionCode((System.getenv("CM_VERSION_CODE") ?: "1").toInteger())
         versionName(System.getenv("CM_VERSION_NAME") ?: "0.0.0-lokalna")
+        // Odcisk podpisu JARVISA (prywatny asystent Saz). Tylko test na emulatorze może go podmienić, i to jawnym -PcmJarvisTestCert.
+        buildConfigField "String", "JARVIS_CERT", "\"${project.findProperty('cmJarvisTestCert') ?: '92614c37563827e0c47e0e5a6faa850a632fcfe40faca945b4c0970df8a5fc97'}\""
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -19,6 +21,7 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    buildFeatures { buildConfig true }
     // Stały klucz podpisu z CI (sekret CM_DEBUG_KEYSTORE zapisany do pliku CM_KEYSTORE).
     // Bez tego Gradle sam tworzy losowy klucz i Android odrzuca aktualizację („konflikt z pakietem”).
     def cmKs = System.getenv("CM_KEYSTORE")
@@ -53,9 +56,11 @@ dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
     implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
     implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.biometric:biometric:1.1.0"
     implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
     implementation project(':capacitor-android')
     testImplementation "junit:junit:$junitVersion"
+    testImplementation "org.json:json:20240303"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
     implementation project(':capacitor-cordova-android-plugins')

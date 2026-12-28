@@ -6,7 +6,10 @@ import { getData } from '../../core/store';
 import { activeRisk, riskModel } from '../../core/riskSelect';
 import { APP_LABEL } from './changelogView';
 import { readProfile } from './onboardingView';
-import { loadGoals, portfolioUsd } from '../portfolio/lifeGoalsView';
+import { loadGoals } from '../portfolio/lifeGoalsView';
+import { portfolioUsd } from '../portfolio/holdStore';
+import { isOpen, openVault, vaultSheet } from '../portfolio/kulaGate';
+import { pickFile } from '../../core/pickFile';
 import { goalProgress } from '../../math/lifeGoals';
 
 const ls = <T>(k: string, d: T): T => {
@@ -62,16 +65,31 @@ async function exportFile(): Promise<void> {
   await saveText(JSON.stringify(makeBackup(), null, 1), `cyclemetric-kopia-${new Date().toISOString().slice(0, 10)}.json`, 'application/json', 'Kopia CycleMetric');
 }
 
+let pending: BackupFile | null = null;
+
+/** W Ustawieniach jest sam przycisk. Wyciąg i kopia zawierają Kulę Śnieżną, więc otwiera je ten sam zamek. */
 export function mountBackup(el: HTMLElement): void {
-  let pending: BackupFile | null = null;
+  el.innerHTML = `<div class="eb">Wyciąg danych i kopia</div><button class="src" data-bk-open style="width:100%;background:none;border:0;color:inherit;padding:0;text-align:left;min-height:48px"><span>Wyciąg dla AI, pełna kopia i przywracanie<br><span class="sm">Zawierają Kulę Śnieżną, więc wymagają PIN-u albo odcisku palca.</span></span><span class="mut" style="margin-left:auto">›</span></button>`;
+  el.querySelector<HTMLElement>('[data-bk-open]')!.onclick = () => void openBackup();
+}
+
+async function openBackup(msg = ''): Promise<void> {
+  if (!(await openVault('backup'))) return;
+  const b = vaultSheet('Wyciąg danych i kopia', '<div data-bk-root></div>');
+  const root = b?.querySelector<HTMLElement>('[data-bk-root]');
+  if (root) drawBackup(root, msg);
+}
+
+function drawBackup(el: HTMLElement, first: string): void {
   const draw = (msg = '') => {
+    if (!isOpen('backup')) return;
     const n = Object.keys(makeBackup().data).length;
     el.innerHTML = `<div><div class="eb">Wyciąg danych</div>
     <p class="sm">Twoje aktywa, transakcje z ryzykiem i ceną w dniu zakupu, plan DCA, cel i notatki w jednym pliku tekstowym. Możesz go przeczytać sam albo wkleić do AI, żeby oceniło Twoje wejścia i podpowiedziało kolejne kroki. Plik zawiera też te same dane jako JSON.</p>
     <div class="grid" style="grid-template-columns:1fr 1fr"><button class="m" data-bk="ai" style="text-align:center;font-weight:600;font-size:13px">Pobierz wyciąg</button><button class="m" data-bk="aicopy" style="text-align:center;font-weight:600;font-size:13px">Kopiuj dla AI</button></div>
     <details style="margin-top:8px" ${pending || msg ? "open" : ""}><summary class="sm" style="min-height:40px;display:flex;align-items:center">Pełna kopia i przywracanie (np. nowy telefon) · ${n} ${plSets(n)}</summary>
     <p class="sm">Aktualizacje aplikacji zachowują dane same. Pełna kopia przydaje się tylko przy zmianie telefonu albo odinstalowaniu.</p>
-    <div class="grid" style="grid-template-columns:repeat(3,1fr)"><button class="m" data-bk="exp" style="text-align:center;font-weight:600;font-size:13px">Zapisz kopię</button><label class="m" style="text-align:center;font-weight:600;font-size:13px;cursor:pointer">Przywróć<input type="file" accept="application/json,.json" data-bk="imp" hidden></label><button class="m" data-bk="copy" style="text-align:center;font-weight:600;font-size:13px">Kopiuj kopię</button></div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)"><button class="m" data-bk="exp" style="text-align:center;font-weight:600;font-size:13px">Zapisz kopię</button><button class="m" data-bk="imp" style="text-align:center;font-weight:600;font-size:13px">Przywróć</button><button class="m" data-bk="copy" style="text-align:center;font-weight:600;font-size:13px">Kopiuj kopię</button></div>
     ${pending ? `<div class="card" style="border-color:var(--wa);margin-top:10px"><b>Przywrócić kopię z ${esc(new Date(pending.exportedAt).toLocaleString('pl-PL'))}?</b><p class="sm">Zawiera ${Object.keys(pending.data).length} ${plSets(Object.keys(pending.data).length)}: notatki, portfel, cel, rysunki, markery, ustawienia. Obecne dane zapiszę najpierw jako kopię awaryjną.</p><div class="row"><button class="sbtn" data-bk="cancel">Anuluj</button><button class="sbtn" data-bk="apply" style="background:var(--wa);color:#000">Przywróć</button></div></div>` : ''}
     <p class="sm">Kopia obejmuje portfel, cel, notatki, rysunki, markery, prognozy, ustawienia i klucze wpisane przez Ciebie. Nie obejmuje danych rynkowych, bo pobierają się same.</p></details>
     ${msg ? `<p class="sm">${esc(msg)}</p>` : ''}</div>`;
@@ -79,21 +97,21 @@ export function mountBackup(el: HTMLElement): void {
     el.querySelector<HTMLElement>('[data-bk=aicopy]')!.onclick = () => navigator.clipboard.writeText(aiExport().markdown).then(() => toast('Skopiowano. Wklej do czatu z AI.')).catch(() => draw('Schowek niedostępny, użyj „Pobierz wyciąg”.'));
     el.querySelector<HTMLElement>('[data-bk=exp]')!.onclick = () => exportFile().then(() => toast('Kopia gotowa')).catch((e) => draw('Nie udało się zapisać: ' + String(e)));
     el.querySelector<HTMLElement>('[data-bk=copy]')!.onclick = () => navigator.clipboard.writeText(JSON.stringify(makeBackup())).then(() => toast('Skopiowano kopię do schowka')).catch(() => draw('Schowek niedostępny, użyj eksportu.'));
-    const inp = el.querySelector<HTMLInputElement>('[data-bk=imp]')!;
-    inp.onchange = async () => {
-      const f = inp.files?.[0];
+    // Wybór pliku wychodzi poza aplikację i zamyka zamek, więc potwierdzenie pokazuje się po ponownym wejściu.
+    el.querySelector<HTMLElement>('[data-bk=imp]')!.onclick = async () => {
+      const f = await pickFile('application/json,.json');
       if (!f) return;
       const v = validateBackup(await f.text());
-      if (!v.ok) { pending = null; draw(v.error); return; }
-      pending = v.file;
-      draw();
+      pending = v.ok ? v.file : null;
+      if (v.ok) await openBackup();
+      else toast(v.error);
     };
     const ap = el.querySelector<HTMLElement>('[data-bk=apply]');
     if (ap) ap.onclick = () => { const n2 = applyBackup(pending!); toast(`Przywrócono ${n2} ${plSets(n2)}. Uruchamiam ponownie…`); setTimeout(() => location.reload(), 800); };
     const cn = el.querySelector<HTMLElement>('[data-bk=cancel]');
     if (cn) cn.onclick = () => { pending = null; draw(); };
   };
-  draw();
+  draw(first);
 }
 
 function plSets(n: number): string {

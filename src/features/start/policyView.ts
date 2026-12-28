@@ -58,7 +58,7 @@ const pt = (score: number, r: number): string => {
 };
 
 export function gaugeSvg(score: number): string {
-  return `<svg viewBox="0 0 320 152" style="display:block;width:100%;max-width:380px;margin:4px auto 0" role="img" aria-label="${score}/100">
+  return `<svg id="jv-start-macro" viewBox="0 0 320 152" style="display:block;width:100%;max-width:380px;margin:4px auto 0" role="img" aria-label="${score}/100">
     <defs><linearGradient id="polGrad" x1="0" x2="1"><stop offset="0" stop-color="#ef4444"/><stop offset=".32" stop-color="#f59e0b"/><stop offset=".68" stop-color="#eab308"/><stop offset="1" stop-color="#22c55e"/></linearGradient></defs>
     <path d="M${pt(0, R)} A${R} ${R} 0 0 1 ${pt(100, R)}" fill="none" stroke="url(#polGrad)" stroke-width="10" stroke-linecap="round"/>
     <g transform="rotate(${(score * 1.8 - 90).toFixed(1)} ${CX} ${CY})"><path d="M${CX - 4} ${CY} L${CX} ${CY - R + 22} L${CX + 4} ${CY}Z" fill="var(--t2)"/></g>

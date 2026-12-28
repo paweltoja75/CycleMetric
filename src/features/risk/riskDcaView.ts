@@ -2,6 +2,7 @@ import { activeRisk } from '../../core/riskSelect';
 import { getData } from '../../core/store';
 import { backtestRiskDca, DEFAULT_TIERS, riskMult, type DcaRun } from '../../math/riskTools';
 import { fx, live, sgn, usd } from '../ui';
+import { DOTS, isPriv } from '../portfolio/kulaPriv';
 import { cashflowBuffer } from '../../math/cycleMetrics';
 import { riskColor } from './riskChartView';
 import { cachedEquity, loadEquity } from '../../core/equityData';
@@ -43,7 +44,7 @@ function altHtml(from: number, base: number): string {
 
 export function mountRiskDca(el: HTMLElement): void {
   if (!altTried) { altTried = true; void Promise.all([loadEquity('SPXTR'), loadEquity('SPY'), loadEquity('GLD')]).then(() => el.dispatchEvent(new Event('cm-redraw'))); }
-  let base = Number(localStorage.getItem('cm_base') ?? 100) || 100;
+  let base = 100; // symulacja na przykładowej kwocie; własna kwota DCA jest tylko w Kuli Śnieżnej
   let from = FROM[1][1];
   let stopAbove = 0.7;
   el.innerHTML = `<div class="card"><div class="row"><h2>DCA ważone ryzykiem</h2><span class="chip" data-rd-now>…</span></div>
@@ -88,6 +89,7 @@ export function mountRiskDca(el: HTMLElement): void {
   const CF_KEY = 'cm_cashflow_v1';
   const cf = { cost: 3000, pass: 1000, cush: 20000, share: 50, ...(() => { try { return JSON.parse(localStorage.getItem(CF_KEY) || '{}') as Record<string, number>; } catch { return {}; } })() };
   const cfDraw = (): void => {
+    if (isPriv()) { el.querySelector<HTMLElement>('[data-cf-out]')!.innerHTML = `<p class="sm">Tryb prywatny ukrywa Twoje kwoty: ${DOTS}</p>`; return; }
     const months = cashflowBuffer(cf.cush, cf.cost, cf.pass);
     const closes = getData().closes;
     const monthly = (cf.pass * cf.share) / 100;
@@ -103,7 +105,8 @@ export function mountRiskDca(el: HTMLElement): void {
   };
   el.querySelectorAll<HTMLInputElement>('[data-cf]').forEach((x) => {
     const k = x.dataset.cf as keyof typeof cf;
-    x.value = String(cf[k]);
+    if (isPriv()) x.placeholder = DOTS;
+    else x.value = String(cf[k]);
     x.onchange = () => { const v = Number(x.value); if (v >= 0) { cf[k] = v; localStorage.setItem(CF_KEY, JSON.stringify(cf)); cfDraw(); } };
   });
   const inp = el.querySelector<HTMLInputElement>('[data-rd-base]')!;

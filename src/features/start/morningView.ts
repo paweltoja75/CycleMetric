@@ -11,22 +11,13 @@ import { canSpeak, isSpeaking, speak, stopSpeaking } from '../../core/speech';
 import { getData } from '../../core/store';
 import { currentLang } from '../../i18n/i18n';
 import { tideBoat, liquidityRisk } from '../../math/compass';
-import { dcaSuggestion } from '../../math/dcaPlan';
+import { dcaBand } from '../../math/dcaPlan';
 import { morningLines, morningSpeech, type MorningInput, type MorningLang } from '../../math/morning';
 import { liqInput } from '../compass/compassView';
 import { upcoming } from '../macro/events';
 import { hist } from './memoView';
 import { esc, live, navAttr } from '../ui';
 import { openLife } from './lifeView';
-
-const lsNum = (k: string, d: number): number => {
-  try {
-    const v = Number(JSON.parse(localStorage.getItem(k) ?? 'null'));
-    return Number.isFinite(v) && v > 0 ? v : d;
-  } catch {
-    return d;
-  }
-};
 
 export const morningLang = (): MorningLang => (currentLang().id === 'en' ? 'en' : 'pl');
 
@@ -50,15 +41,7 @@ export function morningInput(now = Date.now()): MorningInput {
   const riskPrev = prevKey ? h[prevKey].risk : null;
   let chg24: number | null = (window as unknown as { __CM__?: { chg?: number } }).__CM__?.chg ?? null;
   if (chg24 == null && price && D.closes.length > 1) chg24 = (price / D.closes[D.closes.length - 2][1] - 1) * 100;
-  let hold = 0;
-  try {
-    hold = (JSON.parse(localStorage.getItem('cm_hold') ?? '[]') as Array<{ t: string; a: number }>).find((x) => x.t === 'BTC')?.a ?? 0;
-  } catch {
-    /* brak */
-  }
-  let sp = 0;
-  try { sp = Number(JSON.parse(localStorage.getItem('cm_sp') ?? '0')) || 0; } catch { /* brak */ }
-  const sg = risk != null && price ? dcaSuggestion(risk, price, { base: lsNum('cm_base', 100), sellBase: lsNum('cm_sb', 100), sellPct: sp, hold }) : null;
+  const band = risk != null ? dcaBand(risk) : 0;
   const ev = upcoming(3, now).find((e) => e.t > now);
   const tb = morningLang() === 'pl' ? tideBoat(liq, sum) : null;
   const dv = cachedDvol();
@@ -71,7 +54,7 @@ export function morningInput(now = Date.now()): MorningInput {
     riskPrev,
     sum,
     fng,
-    dca: sg ? { side: sg.side, band: sg.band, usd: sg.usd } : null,
+    dca: risk != null ? { side: band > 0 ? 'buy' : band < 0 ? 'sell' : 'hold', band } : null,
     tide: tb ? tb.title : null,
     event: ev ? { short: ev.short, t: ev.t } : null,
     dvol: dv && now - dv.at < 3 * 86_400_000 && dv.pts.length ? dv.pts[dv.pts.length - 1][1] : null,

@@ -4,6 +4,8 @@
  * dotknięcie bez ruchu ustawia kursor z odczytem wartości. Oś X może być czasem albo liczbą (np. dni cyklu).
  */
 
+import { registerChart, type ChartView } from './jarvisCharts';
+
 export interface LineSeries {
   name: string;
   color: string;
@@ -85,6 +87,15 @@ export class MultiChart {
     this.ro = new ResizeObserver(() => this.draw());
     this.ro.observe(root);
     this.draw();
+    registerChart(this.cv, root, { view: () => this.jvView(), range: (a, b) => { if (this.o.xMode === 'time') this.setView(a, b); } });
+  }
+
+  /** Co wykres teraz pokazuje. Opisana jest oś lewa, gdy jest, bo tam leży główna seria karty. */
+  private jvView(): ChartView | null {
+    const axis = this.series.some((s) => s.axis === 'L') ? 'L' as const : 'R' as const, r = this.range(axis), b = this.cv.getBoundingClientRect();
+    if (!r || !this.series.some((s) => s.pts.length)) return null;
+    const log = !!(axis === 'L' ? this.o.logL : this.o.logR), v = (x: number): number => (log ? 10 ** x : x);
+    return { plot: [b.left + this.padL, b.top + 6, b.right - this.padR, b.bottom - this.padB], from: this.a, to: this.b, time: this.o.xMode === 'time', min: v(r[0]), max: v(r[1]), scale: log ? 'log' : 'linear' };
   }
 
   setSeries(series: LineSeries[], keepView = true): void {

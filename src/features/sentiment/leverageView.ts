@@ -57,7 +57,7 @@ async function fetchDeribit(): Promise<LevData> {
   return { at: now, src: 'Deribit', funding, oi: oi > 0 ? [[now, oi / 1e9]] : [], ls: [] };
 }
 
-function cached(): LevData | null {
+export function cached(): LevData | null {
   try {
     const raw = localStorage.getItem(KEY);
     return raw ? (JSON.parse(raw) as LevData) : null;

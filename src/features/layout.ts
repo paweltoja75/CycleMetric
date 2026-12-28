@@ -16,7 +16,7 @@ export interface SwitchBlock {
 }
 export type Block = string | SwitchBlock;
 export interface Sub { id: string; label: string; blocks: Block[] }
-export interface Tab { page: 'analiza' | 'raporty' | 'wiecej'; id: string; label: string; subs: Sub[] }
+export interface Tab { page: 'analiza' | 'raporty' | 'wiecej' | 'kula'; id: string; label: string; subs: Sub[] }
 
 export const LIMITS = {
   /** zakładek w Analizie */
@@ -32,11 +32,11 @@ export const LIMITS = {
 /** Bloki rysowane przez powłokę (shell.js), a nie przez moduły TypeScript. */
 export const SHELL_KEYS = [
   'wycena', 'poziomy', 'kalkulator', 'chartlab', 'markers', 'risknow', 'mapa', 'season',
-  'workspace', 'snow', 'datacard', 'helpcard',
+  'workspace', 'kulabtn', 'datacard', 'helpcard',
 ];
 
 /** Moduły, które żyją poza tą mapą: karty Startu, arkusze i moduły zagnieżdżone w innych. */
-export const OUTSIDE = ['aggregate', 'update', 'alerts', 'morning', 'fng-gauge', 'quick', 'policy', 'datacenter', 'backup', 'longcycles', 'capit', 'holdadd', 'snowchart', 'horizon', 'metcalfe', 'sthregime', 'cyclelevels'];
+export const OUTSIDE = ['aggregate', 'update', 'alerts', 'morning', 'fng-gauge', 'quick', 'policy', 'datacenter', 'backup', 'longcycles', 'capit', 'holdadd', 'snowchart', 'horizon', 'metcalfe', 'sthregime', 'cyclelevels', 'jarvis'];
 
 export const LAYOUT: Tab[] = [
   { page: 'analiza', id: 'kompas', label: 'Kompas', subs: [
@@ -108,12 +108,18 @@ export const LAYOUT: Tab[] = [
   ] },
   { page: 'wiecej', id: 'wiecej', label: 'Więcej', subs: [
     { id: 'all', label: 'Więcej', blocks: [
-      'snow',
-      { sw: 'wq-plan', title: 'Plan i zakupy', items: [['Rejestr zakupów', 'ledger'], ['Moje cele', 'lifegoals'], ['Cele 5/10/20 lat', 'goals']] },
+      'kulabtn',
       { sw: 'wq-set', title: 'Ustawienia', items: [
         ['Strategia', 'strategy'], ['Powiadomienia', 'notify'], ['Pulpit', 'workspace'], ['Dane', 'datacard'], ['Co nowego', 'changelog'],
       ] },
       'helpcard',
+    ] },
+  ] },
+  // Osobny ekran za zgodą Saz (27.12.2026): jedyne miejsce z prywatnymi kwotami. Wejście tylko przez kulaGate.ts.
+  { page: 'kula', id: 'kula', label: 'Kula Śnieżna', subs: [
+    { id: 'all', label: 'Kula Śnieżna', blocks: [
+      'snow', 'mydca',
+      { sw: 'wq-plan', title: 'Plan i zakupy', items: [['Rejestr zakupów', 'ledger'], ['Moje cele', 'lifegoals'], ['Cele 5/10/20 lat', 'goals']] },
     ] },
   ] },
 ];
@@ -189,10 +195,10 @@ export function pathLabel(t: NavLike): string {
   return parts.join(' · ');
 }
 
-/** Wszystkie ekrany i pozycje przełączników (do budowy indeksu wyszukiwarki). */
+/** Wszystkie ekrany i pozycje przełączników (do budowy indeksu wyszukiwarki). Bez Kuli Śnieżnej: jej treści nikt nie indeksuje. */
 export function allScreens(): NavLike[] {
   const out: NavLike[] = [];
-  for (const t of LAYOUT) for (const s of t.subs) {
+  for (const t of LAYOUT) if (t.page !== 'kula') for (const s of t.subs) {
     const base = { page: t.page, an: t.page === 'analiza' ? t.id : undefined, sub: s.id };
     const sws = s.blocks.filter((b): b is SwitchBlock => typeof b !== 'string');
     const zero = Object.fromEntries(sws.map((b) => [b.sw, 0]));

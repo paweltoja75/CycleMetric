@@ -14,7 +14,7 @@ export interface MorningInput {
   riskPrev: number | null;
   sum: number | null;
   fng: number | null;
-  dca: { side: 'buy' | 'sell' | 'hold'; band: number; usd: number } | null;
+  dca: { side: 'buy' | 'sell' | 'hold'; band: number } | null;
   /** Werdykt przypływ/łódka z Kompasu, np. „Przypływ i łódka sprzyjają”. */
   tide: string | null;
   event: { short: string; t: number } | null;
@@ -93,12 +93,11 @@ export function morningLines(i: MorningInput, lang: MorningLang = 'pl'): string[
     out.push(pl ? `Indeks altów ${Math.round(i.alt)} na 100, ${w}.` : `Altcoin index ${Math.round(i.alt)} of 100, ${w}.`);
   }
   if (i.dca) {
-    const u = Math.round(i.dca.usd).toLocaleString(pl ? 'pl-PL' : 'en-US');
     out.push(
       i.dca.side === 'buy'
-        ? pl ? `Plan DCA na dziś: kup ${i.dca.band} razy, czyli ${u} dolarów.` : `DCA plan today: buy ${i.dca.band} times, that is ${u} dollars.`
+        ? pl ? `Plan DCA na dziś: kup ${i.dca.band} razy.` : `DCA plan today: buy ${i.dca.band} times.`
         : i.dca.side === 'sell'
-          ? pl ? `Plan DCA na dziś: sprzedaj ${-i.dca.band} razy, około ${u} dolarów.` : `DCA plan today: sell ${-i.dca.band} times, about ${u} dollars.`
+          ? pl ? `Plan DCA na dziś: sprzedaj ${-i.dca.band} razy.` : `DCA plan today: sell ${-i.dca.band} times.`
           : pl ? 'Plan DCA na dziś: nic nie rób.' : 'DCA plan today: do nothing.',
     );
   }

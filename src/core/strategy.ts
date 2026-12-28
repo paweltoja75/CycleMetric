@@ -38,10 +38,13 @@ export interface StrategyFile {
 
 const MAX_LEN = 200_000;
 
+/** Quiz z wersji do 1.66 dopisywał do opisu miesięczną kwotę. Ta linia nie jest już pokazywana ani udostępniana. */
+const withoutAmount = (d: string): string => d.replace(/^Inwestuję około \S+ USD miesięcznie[^\n]*\n?/, '');
+
 export function readMeta(storage: Storage = localStorage): StrategyMeta {
   try {
     const m = JSON.parse(storage.getItem(STRAT_META) || '{}') as Partial<StrategyMeta>;
-    return { name: String(m.name ?? ''), author: String(m.author ?? ''), desc: String(m.desc ?? '') };
+    return { name: String(m.name ?? ''), author: String(m.author ?? ''), desc: withoutAmount(String(m.desc ?? '')) };
   } catch {
     return { name: '', author: '', desc: '' };
   }

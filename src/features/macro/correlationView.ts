@@ -7,7 +7,7 @@ import { extremeHtml, recoveryHtml } from './historyHtml';
 import { drawLinks, mountLinks } from './linksView';
 
 const DAY = 86_400_000;
-const PAIRS: Array<{ id: string; name: string; mode: 'log' | 'diff'; color: string; note: string }> = [
+export const PAIRS: Array<{ id: string; name: string; mode: 'log' | 'diff'; color: string; note: string }> = [
   { id: 'NASDAQCOM', name: 'Nasdaq', mode: 'log', color: '#38bdf8', note: 'akcje technologiczne' },
   { id: 'SP500', name: 'S&P 500', mode: 'log', color: '#a78bfa', note: 'szeroki rynek akcji USA' },
   { id: 'DTWEXBGS', name: 'Dolar', mode: 'log', color: '#f87171', note: 'ujemna = BTC rośnie, gdy dolar słabnie' },
@@ -20,7 +20,7 @@ let asymLatest: BetaAsymmetryResult | null = null;
 type CoMode = 'net' | 'corr' | 'days' | 'ath';
 let coMode: CoMode = 'net';
 let eqTried = false;
-const CO_MODES: Array<[CoMode, string]> = [['net', 'Sieć powiązań'], ['corr', 'Korelacja BTC'], ['days', 'Najlepsze i najgorsze dni'], ['ath', 'Powrót do szczytu']];
+export const CO_MODES: Array<[CoMode, string]> = [['net', 'Sieć powiązań'], ['corr', 'Korelacja BTC'], ['days', 'Najlepsze i najgorsze dni'], ['ath', 'Powrót do szczytu']];
 
 function describe(r: number | null): string {
   if (r == null) return 'brak danych';
