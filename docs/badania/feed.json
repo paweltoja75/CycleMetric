@@ -1,6 +1,217 @@
 {
  "badania": [
   {
+   "id": "b-ba6cf56732be",
+   "date": "2026-12-28",
+   "pub": "2026-12-28T07:20:20Z",
+   "ch": "Badania",
+   "url": "https://www.youtube.com/watch?v=r1f74qZpqYc",
+   "rodzaj": "zal",
+   "title": "18-letni cykl nieruchomościowy a euforia rynkowa",
+   "teza": "Osiemnastoletni cykl nieruchomościowy i gospodarczy powtarza fazy wzrostu, euforii i spadków, wyznaczając okresy zwiększonego ryzyka na rynkach, w tym dla Bitcoina.",
+   "zrodlo": {
+    "t": "Jason Pizzino: Three Generational Trades - ITC Conference 2026",
+    "ch": "Benjamin Cowen",
+    "url": "https://www.youtube.com/watch?v=r1f74qZpqYc",
+    "teza": "18-letni cyklu ekonomiczno-nieruchomościowy pozwala zidentyfikować trzy kluczowe transakcje pokoleniowe (kupno na dnie, dokupienie po dołku śródcyklowym i ochrona kapitału na szczycie), a obecny rynek wszedł w późną fazę euforii (Winner's Curse), która historycznie poprzedza załamanie rynkowe w ciągu 1–3 lat."
+   },
+   "przyczyny": [
+    {
+     "n": "Euforia rynkowa i Winner's Curse",
+     "m": "W fazie końcowej cyklu inwestorzy odczuwają euforię i bagatelizują ryzyko, więc biorą kredyty i kupują aktywa po zawyżonych cenach. Gdy płynność się kurczy, muszą szybko sprzedawać, co gwałtownie obniża cenę Bitcoina.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Investor Psychology and Asset Pricing",
+       "rok": 2001,
+       "cyt": 3070,
+       "url": "https://doi.org/10.1111/0022-1082.00379",
+       "gdzie": "The Journal of Finance",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Przegląd pokazał, że oczekiwane stopy zwrotu papierów wartościowych zależą zarówno od ryzyka, jak i błędnej wyceny, co potwierdza znaczenie psychologii inwestorów.",
+       "cytat": "security expected returns are determined by both risk and misvaluation.",
+       "strona": "za"
+      },
+      {
+       "t": "Momentum Strategies and Investor Sentiment in the REIT Market",
+       "rok": 2015,
+       "cyt": 18,
+       "url": "https://doi.org/10.1111/irfi.12060",
+       "gdzie": "International Review of Finance",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Badanie rynku REIT wykazało, że nastroje inwestorów lepiej przewidują zwrot z impulsu niż stany rynku, cykle gospodarcze, zmiany prawne czy polityka pieniężna.",
+       "cytat": "investor sentiment serves as a better predictive variable in explaining the REIT momentum than market states, business cycles, legislation changes, and monetary policy changes.",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Kredyty hipoteczne i wydatki domowe",
+     "m": "W fazie wzrostu banki udzielają więcej kredytów hipotecznych, co zwiększa zadłużenie domowe i ogranicza pieniądze na inne inwestycje. Przy spowolnieniu gospodarstwa domowe ograniczają wydatki i wycofują kapitał z ryzykownych aktywów, takich jak Bitcoin.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Household Debt in the Consumer Age: Source of Growth--Risk of Collapse",
+       "rok": 2008,
+       "cyt": 349,
+       "url": "https://doi.org/10.2202/1932-0213.1037",
+       "gdzie": "Capitalism and Society",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Badanie wskazało, że nieuzasadniony wzrost zadłużenia gospodarstw domowych doprowadził do kryzysu finansowego i grozi głęboką recesją.",
+       "cytat": "unprecedented household debt has now culminated in a financial crisis that threatens to cause a deep recession.",
+       "strona": "za"
+      },
+      {
+       "t": "Uniform Mortgage Regulation and Distortion in Capital Allocation",
+       "rok": 2021,
+       "cyt": 2,
+       "url": "https://doi.org/10.1093/rof/rfab026",
+       "gdzie": "European Finance Review",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Badanie wykazało, że banki przyjmowały ryzykowniejszych pożyczkobiorców, obniżały stopy hipoteczne i pogarszały jakość aktywów w długim okresie.",
+       "cytat": "extended credit to riskier borrowers, and incurred deteriorated asset quality in the long run.",
+       "strona": "za"
+      },
+      {
+       "t": "Household Debt and Business Cycles Worldwide",
+       "rok": 2017,
+       "cyt": 1025,
+       "url": "https://doi.org/10.1093/qje/qjx017",
+       "gdzie": "The Quarterly Journal of Economics",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Badanie wykazało, że wzrost wskaźnika zadłużenia gospodarstw domowych do PKB przewiduje niższy wzrost PKB i wyższe bezrobocie, a niskie spready kredytowe idą w parze ze wzrostem długu i późniejszym spadkiem wzrostu.",
+       "cytat": "Low mortgage spreads are associated with an increase in the household debt to GDP ratio and a decline in subsequent GDP growth.",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Polityka pieniężna i podaż kredytu",
+     "m": "Banki centralne w drugiej połowie cyklu podnoszą stopy, co drobnieje kredyt i zmniejsza płynność w systemie. Spekulanci zamykają dźwignię i sprzedają aktywa ryzykowne, co naciska na cenę Bitcoina.",
+     "stan": "spor",
+     "prace": [
+      {
+       "t": "Corporate Liquidity and Firm Resilience During Monetary Tightening Cycles",
+       "rok": 2026,
+       "cyt": 2,
+       "url": "https://doi.org/10.61093/fmir.10(3).28-48.2026",
+       "gdzie": "Financial Markets Institutions and Risks",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Badanie wykazało, że restrykcyjna polityka pieniężna podnosi koszty kredytowania, zaostrza warunki kredytowe i może osłabić inwestycje przedsiębiorstw, co czyni płynność kluczową odpornością.",
+       "cytat": "Restrictive monetary policy raises borrowing costs, tightens credit conditions, and can weaken corporate investment.",
+       "strona": "za"
+      },
+      {
+       "t": "Global Liquidity and Impairment of Local Monetary Policy",
+       "rok": 2019,
+       "cyt": 14,
+       "url": "https://openalex.org/W3003644047",
+       "gdzie": "RePEc: Research Papers in Economics",
+       "preprint": true,
+       "dotyczy": "inne",
+       "wynik": "Badanie wykazało, że globalna płynność ogranicza przekaz lokalnej polityki pieniężnej na rynki kredytowe, co oznacza, że podwyżki stóp nie zawsze przełożyły się na wyższe stopy pożyczek.",
+       "cytat": "We show that global liquidity limits the transmission of local monetary policy on credit markets.",
+       "strona": "przeciw"
+      },
+      {
+       "t": "The International Bank Lending Channel of Monetary Policy Rates and QE: Credit Supply, Reach‐for‐Yield, and Real Effects",
+       "rok": 2019,
+       "cyt": 338,
+       "url": "https://doi.org/10.1111/jofi.12735",
+       "gdzie": "The Journal of Finance",
+       "preprint": false,
+       "dotyczy": "inne",
+       "wynik": "Badanie wykazało, że łagodzenie polityki pieniężnej za granicą rozszerza podaż kredytu zagranicznych banków i wywiera réelne efekty na poziomie firm.",
+       "cytat": "A softening of foreign monetary policy expands credit supply of foreign banks.",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Podaż nieruchomości i cykl rynku",
+     "m": "W późnej fazie cyklu deweloperzy oddają dużo nowych nieruchomości, co zwiększa podaż i zatrzymuje ich ceny. Zwiększona podaż i pesymizm w sektorze nieruchomości rozprzestrzenia się na inne rynki, zmuszając inwestorów do wyjścia z Bitcoina.",
+     "stan": "przeciw",
+     "prace": [
+      {
+       "t": "Supply Elasticity and the Housing Cycle of the 2000s",
+       "rok": 2013,
+       "cyt": 120,
+       "url": "https://doi.org/10.1111/1540-6229.12019",
+       "gdzie": "Real Estate Economics",
+       "preprint": false,
+       "dotyczy": "inne",
+       "wynik": "Badanie nie wykazało dowodów, że różnice w elastyczności podaży wyjaśniały zróżnicowanie nasilenia cyklu mieszkaniowego w USA w latach 2000.",
+       "cytat": "There is no evidence that differences in supply elasticity caused cross‐sectional variation among U.S. housing markets in the severity of the 2000s housing cycle.",
+       "strona": "przeciw"
+      }
+     ]
+    }
+   ],
+   "kontrteza": {
+    "n": "Wspólna przyczyna: cykl kredytowy",
+    "m": "Pozorny 18-letni wzorzec może wynikać z nakładania się różnych cykli kredytowych i biznesowych, a nie z samego rynku nieruchomości. Gdy kredyt jednocześnie hamuje wiele sektorów, nieruchomości i ryzykowne aktywa spadają razem, co tworzy złudzenie jednego cyklu.",
+    "stan": "za",
+    "prace": [
+     {
+      "t": "Business and default cycles for credit risk",
+      "rok": 2005,
+      "cyt": 215,
+      "url": "https://doi.org/10.1002/jae.833",
+      "gdzie": "Journal of Applied Econometrics",
+      "preprint": false,
+      "dotyczy": "inne",
+      "wynik": "Badanie wykazało współporuszanie się PKB i upadłości firm głównie w dłuższym cyklu, co potwierdza związek między cyklem kredytowym a gospodarczym.",
+      "cytat": "Cyclical co‐movements between GDP and business failures mainly arise at the longer frequency.",
+      "strona": "za"
+     },
+     {
+      "t": "Creating Business Cycles Through Credit Constraints",
+      "rok": 2000,
+      "cyt": 375,
+      "url": "https://doi.org/10.21034/qr.2431",
+      "gdzie": "Quarterly Review",
+      "preprint": false,
+      "dotyczy": "inne",
+      "wynik": "Badanie pokazało, że ograniczenia kredytowe mogą działać jako mechanizm wzmacniający wstrząsy i tworzyć duże, trwałe wahania produkcji.",
+      "cytat": "how credit constraints can be such a mechanism.",
+      "strona": "za"
+     }
+    ]
+   },
+   "wniosek": "Najsilniejsze oparcie mają przyczyny P0 (wspólny cykl kredytowy) oraz P2 (zadłużenie gospodarstw domowych i kredyty hipoteczne), ponieważ wiele prac bezpośrednio potwierdza ich mechanizm na danych o kredycie, długu domowym i cyklach gospodarczych. Pozostałe przyczyny opierają się głównie na badaniach akcji lub nieruchomości, a nie na Bitcoinie, więc ich przełożenie na BTC pozostaje przypuszczeniem. Brak bezpośrednich dowodów na to, że 18-letni cykl nieruchomościowy sam w sobie steruje ceną Bitcoina.",
+   "ukryte": "Gdy kredyt się kurczy, gospodarstwa domowe z hipotekami ograniczają wydatki, a euforyczni inwestorzy muszą jednocześnie sprzedawać ryzykowne aktywa, co może wywołać lawinowy spadek cen niezależnie od tego, który sektor zaczął słabnąć. Odróżnia to od przypadku jednoczesny spadek kredytu, wydatków domowych i nastrojów w tej samej fazie cyklu, a nie tylko ruch w jednym rynku.",
+   "sekcje": [
+    {
+     "sekcja": "Analiza → Makro → Kalendarz i koniunktura → Zegar koniunktury USA",
+     "sugestia": "Dodaj serię rocznej zmiany wskaźnika obsługi długu gospodarstw domowych z FRED, aby sprawdzić, czy gospodarstwa domowe ograniczają wydatki i wycofują kapitał z ryzyka (przyczyna P2). · źródło: FRED",
+     "gdzie": "Analiza → Makro → Kalendarz i koniunktura → Zegar koniunktury USA",
+     "laczy_z": "Zegar koniunktury USA",
+     "forma": "nowa seria na istniejącym wykresie",
+     "status": "rozszerza",
+     "istnieje": "Zegar koniunktury USA"
+    },
+    {
+     "sekcja": "Analiza → Makro → Płynność → Stopy i stres → Stres finansowy i recesja",
+     "sugestia": "Dodaj serię odsetka banków zaostrzających standardy kredytowe (Senior Loan Officer Opinion Survey) z FRED, aby sprawdzić, czy cykl kredytowy zaostrza się w wielu sektorach naraz (przyczyny P0 i P3). · źródło: FRED",
+     "gdzie": "Analiza → Makro → Płynność → Stopy i stres → Stres finansowy i recesja",
+     "laczy_z": "Stres finansowy i recesja",
+     "forma": "nowa seria na istniejącym wykresie",
+     "status": "rozszerza",
+     "istnieje": "Stres finansowy i recesja"
+    }
+   ],
+   "modele": [
+    "nvidia/nemotron-3.5-super-vl:free",
+    "openai/gpt-oss-120b"
+   ]
+  },
+  {
    "id": "b-e59613ea37c9",
    "date": "2026-12-28",
    "pub": "2026-12-28T01:24:55Z",
@@ -879,5 +1090,5 @@
    ]
   }
  ],
- "updated": "2026-12-28T01:24:55Z"
+ "updated": "2026-12-28T07:20:20Z"
 }
