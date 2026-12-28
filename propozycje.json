@@ -81,7 +81,8 @@
    "src/math/signals2612.ts",
    "src/math/cycleMetrics.ts",
    "src/core/store.ts"
-  ]
+  ],
+  "przegladarka": "success"
  },
  {
   "issue": 325,
@@ -110,7 +111,8 @@
    "src/features/macro/liquidityView.ts",
    "src/math/liquidity.ts",
    "src/core/macroData.ts"
-  ]
+  ],
+  "przegladarka": "success"
  },
  {
   "issue": 325,
