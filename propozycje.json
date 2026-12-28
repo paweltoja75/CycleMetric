@@ -141,7 +141,8 @@
   ],
   "zarzuty": [
    "Kod nie realizuje porównania ze wskaźnikiem S&P 500 z lat 70., jak wymagała sugestia, lecz jedynie aplikuje prosty filtr wahań cenowych na danych własnego aktywa, sztucznie nazywając go w interfejsie nawiązaniem do S&P 70."
-  ]
+  ],
+  "przegladarka": "success"
  },
  {
   "issue": 326,
@@ -171,7 +172,8 @@
   ],
   "fred_istnieje": [
    "TDSP"
-  ]
+  ],
+  "przegladarka": "success"
  },
  {
   "issue": 326,
@@ -201,7 +203,8 @@
   ],
   "fred_istnieje": [
    "DRTSCIS"
-  ]
+  ],
+  "przegladarka": "success"
  },
  {
   "issue": 325,
