@@ -1,6 +1,117 @@
 {
-"updated": "2026-12-28T11:56:52Z",
+"updated": "2026-12-28T22:48:02Z",
 "articles": [
+{
+"id": "a-news-2026-12-28",
+"kind": "digest",
+"title": "Przegląd newsów o Bitcoinie, 2026-12-28",
+"date": "2026-12-28",
+"pub": "2026-12-28T22:46:47Z",
+"ch": "Przegląd newsów",
+"url": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-28_przegl-d-news-w_news-2.md",
+"teza": "BTC spada pod presją makro i ETF, co potwierdza krótkoterminowy trend spadkowy.",
+"nastawienie": "niedzwiedzi",
+"horyzont": "tygodnie",
+"streszczenie": "BTC spada pod presją makroekonomiczną i wydarzeń geopolitycznych, co potwierdza krótkoterminowy trend spadkowy. W ostatnich dniach nastąpiły wycofania z ETF‑ów, wzmocnione przez straty w sektorze korporacyjnym oraz wybuch konfliktu w Kubie. Jednocześnie spadła trudność wydobycia, co może ograniczyć przyszłe inflacje podażowe. Wzrost napięcia politycznego i obawy o podwyższenie stóp procentowych przez Fed zwiększają ryzyko rynkowe. W rezultacie perspektywa na najbliższe tygodnie wydaje się byczy, ale z dużym ryzykiem spadków.",
+"punkty": [
+"1. ETF‑y spadają, co potwierdza wycofanie kapitału z rynku.",
+"2. Wydarzenia geopolityczne (ataki na Kubę) zwiększają ryzyko rynkowe.",
+"3. Spadek trudności wydobycia może ograniczyć przyszłe inflacje podażowe.",
+"4. Korporacyjne decyzje (Strategy i Strive) pokazują zmienność w dużych holderach.",
+"5. Fed i Trump wskazują na potencjalne podwyżki stóp, co może spowodować dalsze spadki."
+],
+"liczby": [
+"Strive purchase: 94 BTC @ 48344 (2026-12-24)"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "BTC cena",
+"o": "48644",
+"i": "Wysoka cena w stosunku do średniej 200‑tygodniowej (0.7)",
+"nowy": false
+},
+{
+"n": "Ryzyko płynności",
+"o": "0.79",
+"i": "Wysokie ryzyko płynności, co zwiększa szanse na gwałtowne ruchy cenowe",
+"nowy": false
+},
+{
+"n": "ETF przepływy",
+"o": "-59794",
+"i": "Negatywny przepływ wskazuje na wycofanie kapitału z rynku",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli ETF net outflow > 50000 BTC → BTC spadnie poniżej 48000"
+],
+"scen": [
+{
+"jesli": "ETF net outflow > 50000 BTC",
+"to": "BTC spadnie poniżej 48000",
+"kierunek": "niedzwiedzi",
+"mierniki": []
+}
+],
+"zgodnosc": "",
+"sekcje": [
+{
+"sekcja": "Analiza → Kompas → Teraz",
+"co_wyjasnia": "Wskaźnik wpływu wydarzeń geopolitycznych na BTC",
+"sugestia": "dodaj serię \"Wydarzenia geopolityczne\" z progami np. 0.5% spadku ceny przy ataku",
+"gdzie": "Analiza → Kompas → Teraz",
+"laczy_z": "Przypływ i łódka",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Przypływ i łódka"
+},
+{
+"sekcja": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"co_wyjasnia": "Przepływy ETF i trudność wydobycia",
+"sugestia": "dodaj serię \"Trudność wydobycia\" z progami spadku 5%",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "Przepływy ETF",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Przepływy ETF"
+},
+{
+"sekcja": "Analiza → Ryzyko → On-chain i ETF",
+"co_wyjasnia": "Wskaźnik przepływów ETF",
+"sugestia": "dodaj progowy wskaźnik \"ETF net outflow > 50000\"",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF",
+"laczy_z": "Przepływy ETF",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Przepływy ETF"
+}
+],
+"pomysly": [
+{
+"pomysl": "Dodaj serię wydarzeń geopolitycznych (np. ataki na Kubę) z RSS feed",
+"dane_darmowe": "RSS feed",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Kompas → Teraz",
+"laczy_z": "Przypływ i łódka",
+"forma": "nowa seria na istniejącym wykresie",
+"status": "nowe",
+"istnieje": ""
+},
+{
+"pomysl": "Dodaj serię ETF net inflow/outflow daily z danych ETF",
+"dane_darmowe": "Dane z API ETF",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "Przepływy ETF",
+"forma": "nowa seria na istniejącym wykresie",
+"status": "nowe",
+"istnieje": ""
+}
+]
+},
 {
 "id": "a-news-2026-12-27",
 "kind": "digest",

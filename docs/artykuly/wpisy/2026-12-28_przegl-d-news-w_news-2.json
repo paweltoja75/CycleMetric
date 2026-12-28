@@ -1,0 +1,126 @@
+{
+ "streszczenie": "BTC spada pod presją makroekonomiczną i wydarzeń geopolitycznych, co potwierdza krótkoterminowy trend spadkowy. W ostatnich dniach nastąpiły wycofania z ETF‑ów, wzmocnione przez straty w sektorze korporacyjnym oraz wybuch konfliktu w Kubie. Jednocześnie spadła trudność wydobycia, co może ograniczyć przyszłe inflacje podażowe. Wzrost napięcia politycznego i obawy o podwyższenie stóp procentowych przez Fed zwiększają ryzyko rynkowe. W rezultacie perspektywa na najbliższe tygodnie wydaje się byczy, ale z dużym ryzykiem spadków.",
+ "teza_glowna": "BTC spada pod presją makro i ETF, co potwierdza krótkoterminowy trend spadkowy.",
+ "nastawienie": "niedzwiedzi",
+ "horyzont": "tygodnie",
+ "kluczowe_punkty": [
+  "1. ETF‑y spadają, co potwierdza wycofanie kapitału z rynku.",
+  "2. Wydarzenia geopolityczne (ataki na Kubę) zwiększają ryzyko rynkowe.",
+  "3. Spadek trudności wydobycia może ograniczyć przyszłe inflacje podażowe.",
+  "4. Korporacyjne decyzje (Strategy i Strive) pokazują zmienność w dużych holderach.",
+  "5. Fed i Trump wskazują na potencjalne podwyżki stóp, co może spowodować dalsze spadki."
+ ],
+ "liczby": [
+  {
+   "co": "Strive purchase",
+   "wartosc": "94 BTC @ 48344 (2026-12-24)"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "BTC cena",
+   "definicja": "Aktualna cena rynkowa BTC w USD",
+   "odczyt_teraz": "48644",
+   "interpretacja": "Wysoka cena w stosunku do średniej 200‑tygodniowej (0.7)",
+   "nowy": false
+  },
+  {
+   "nazwa": "Ryzyko płynności",
+   "definicja": "Liquidity Risk Score (0‑1)",
+   "odczyt_teraz": "0.79",
+   "interpretacja": "Wysokie ryzyko płynności, co zwiększa szanse na gwałtowne ruchy cenowe",
+   "nowy": false
+  },
+  {
+   "nazwa": "ETF przepływy",
+   "definicja": "Net inflow/outflow BTC z ETF‑ów w ostatnich 30 dniach",
+   "odczyt_teraz": "-59794",
+   "interpretacja": "Negatywny przepływ wskazuje na wycofanie kapitału z rynku",
+   "nowy": false
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "ETF net outflow > 50000 BTC",
+   "to": "BTC spadnie poniżej 48000",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "ETF net outflow",
+     "op": ">",
+     "prog": 50000
+    }
+   ]
+  }
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Analiza → Kompas → Teraz",
+   "co_wyjasnia": "Wskaźnik wpływu wydarzeń geopolitycznych na BTC",
+   "sugestia": "dodaj serię \"Wydarzenia geopolityczne\" z progami np. 0.5% spadku ceny przy ataku",
+   "gdzie": "Analiza → Kompas → Teraz",
+   "laczy_z": "Przypływ i łódka",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Przypływ i łódka"
+  },
+  {
+   "sekcja": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "co_wyjasnia": "Przepływy ETF i trudność wydobycia",
+   "sugestia": "dodaj serię \"Trudność wydobycia\" z progami spadku 5%",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "Przepływy ETF",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Przepływy ETF"
+  },
+  {
+   "sekcja": "Analiza → Ryzyko → On-chain i ETF",
+   "co_wyjasnia": "Wskaźnik przepływów ETF",
+   "sugestia": "dodaj progowy wskaźnik \"ETF net outflow > 50000\"",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF",
+   "laczy_z": "Przepływy ETF",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Przepływy ETF"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Dodaj serię wydarzeń geopolitycznych (np. ataki na Kubę) z RSS feed",
+   "dane_darmowe": "RSS feed",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Kompas → Teraz",
+   "laczy_z": "Przypływ i łódka",
+   "forma": "nowa seria na istniejącym wykresie",
+   "status": "nowe",
+   "istnieje": ""
+  },
+  {
+   "pomysl": "Dodaj serię ETF net inflow/outflow daily z danych ETF",
+   "dane_darmowe": "Dane z API ETF",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "Przepływy ETF",
+   "forma": "nowa seria na istniejącym wykresie",
+   "status": "nowe",
+   "istnieje": ""
+  }
+ ],
+ "_model": "openai/gpt-oss-20b",
+ "_wpis": {
+  "id": "a-news-2026-12-28",
+  "kind": "digest",
+  "title": "Przegląd newsów o Bitcoinie, 2026-12-28",
+  "ch": "Przegląd newsów",
+  "date": "2026-12-28",
+  "pub": "2026-12-28T22:46:47Z",
+  "url": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/",
+  "zrodla": [
+   "Bitcoin Magazine",
+   "Bitcoin.com News",
+   "Cointelegraph"
+  ],
+  "file": "wpisy/2026-12-28_przegl-d-news-w_news-2.md"
+ }
+}

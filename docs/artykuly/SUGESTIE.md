@@ -2,13 +2,20 @@
 
 Generowane automatycznie (automat artykułów, Groq).
 
+## Analiza → Kompas → Teraz
+- dodaj serię "Wydarzenia geopolityczne" z progami np. 0.5% spadku ceny przy ataku · gdzie: Analiza → Kompas → Teraz · łączy z: Przypływ i łódka · forma: rozbudowa istniejącej karty ([2026-12-28 · Przegląd newsów](wpisy/2026-12-28_przegl-d-news-w_news-2.md))
+
 ## Analiza → Kompas → Teraz → Szczegóły
 - dodaj sekcję "Zakres cenowy 45‑50 k" z wskaźnikiem zmienności 30‑dniowej · gdzie: Analiza → Kompas → Teraz → Szczegóły · łączy z: Poziomy do obserwacji · forma: przełącznik/opcja w karcie ([2026-12-23 · Ecoinometrics](wpisy/2026-12-23_ecoinometrics_849498.md))
 
 ## Analiza → Makro → Płynność
 - dodanie wskaźnika "Miner Cost Impact" uwzględniającego opłaty ERCOT · gdzie: Analiza → Makro → Płynność · łączy z: Płynność netto Fed · forma: rozbudowa istniejącej karty ([2026-12-19 · Przegląd newsów](wpisy/2026-12-19_przegl-d-news-w_news-2.md))
 
+## Analiza → Ryzyko → On-chain i ETF
+- dodaj progowy wskaźnik "ETF net outflow > 50000" · gdzie: Analiza → Ryzyko → On-chain i ETF · łączy z: Przepływy ETF · forma: rozbudowa istniejącej karty ([2026-12-28 · Przegląd newsów](wpisy/2026-12-28_przegl-d-news-w_news-2.md))
+
 ## Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain
+- dodaj serię "Trudność wydobycia" z progami spadku 5% · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Przepływy ETF · forma: rozbudowa istniejącej karty ([2026-12-28 · Przegląd newsów](wpisy/2026-12-28_przegl-d-news-w_news-2.md))
 - dodaj przełącznik "ETF 5‑sesyjny net flow" oraz wykres "On-chain activity trend" w tej karcie · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Przepływy ETF, MVRV Z‑Score · forma: rozbudowa istniejącej karty ([2026-12-23 · Ecoinometrics](wpisy/2026-12-23_ecoinometrics_849498.md))
 - dodanie serii "Quantum Risk Indicator" prezentującej stopień zagrożenia kwantowego · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z-Score i Hash Ribbons · forma: nowa seria na istniejącym wykresie ([2026-12-19 · Przegląd newsów](wpisy/2026-12-19_przegl-d-news-w_news-2.md))
 - dodanie wykresu "Whale Address Migration Tracker" pokazującego przepływy między typami adresów · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Przepływy ETF i Podaż stablecoinów · forma: nowa seria na istniejącym wykresie ([2026-12-19 · Przegląd newsów](wpisy/2026-12-19_przegl-d-news-w_news-2.md))
@@ -74,6 +81,8 @@ Generowane automatycznie (automat artykułów, Groq).
 - Dodanie wykresu dziennych przepływów ETF (inflow/outflow) z możliwością filtrowania po funduszach · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Istniejący wskaźnik MVRV Z‑Score oraz przepływy ETF · forma: rozbudowa istniejącej karty | nowa seria na wykresie ([2026-12-21 · Przegląd newsów](wpisy/2026-12-21_przegl-d-news-w_news-2.md))
 
 ## Pomysły ogólne
+- [wysoki] Dodaj serię wydarzeń geopolitycznych (np. ataki na Kubę) z RSS feed · dane: RSS feed ([2026-12-28 · Przegląd newsów](wpisy/2026-12-28_przegl-d-news-w_news-2.md))
+- [wysoki] Dodaj serię ETF net inflow/outflow daily z danych ETF · dane: Dane z API ETF ([2026-12-28 · Przegląd newsów](wpisy/2026-12-28_przegl-d-news-w_news-2.md))
 - [wysoki] Seria "Capitulation Week" z sygnałem wysokiego wolumenu i długim wickiem · dane: weekly volume spikes z danych giełdowych ([2026-12-23 · Benjamin Cowen: artykuły](wpisy/2026-12-23_benjamin-cowen-artyku-y_0b4989.md))
 - [wysoki] Dodaj serię stablecoin supply (USDT+USDC) do sekcji Makro → Płynność · dane: Glassnode API (free tier) ([2026-12-22 · Glassnode Research](wpisy/2026-12-22_glassnode-research_0281a4.md))
 - [wysoki] Dodaj serie Coin Days Destroyed i Realized Loss do Szczegóły on-chain · dane: Glassnode API (free tier) ([2026-12-22 · Glassnode Research](wpisy/2026-12-22_glassnode-research_0281a4.md))
