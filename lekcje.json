@@ -2,8 +2,23 @@
  "lekcje": [
   {
    "tekst": "Sprawdzaj, czy wszystkie używane typy i funkcje są zaimportowane lub zdefiniowane w pliku.",
-   "ile": 3,
-   "ostatnio": "2026-12-25"
+   "ile": 4,
+   "ostatnio": "2026-12-28"
+  },
+  {
+   "tekst": "Usuwaj nieużywane zmienne i parametry, które kompilator TypeScript zgłasza jako niewykorzystane.",
+   "ile": 2,
+   "ostatnio": "2026-12-28"
+  },
+  {
+   "tekst": "Pilnuj poprawności składniowej kodu TypeScript i konstrukcji JSX, unikając błędów zagnieżdżania.",
+   "ile": 2,
+   "ostatnio": "2026-12-28"
+  },
+  {
+   "tekst": "Sprawdzaj poprawność algorytmów obliczeniowych, aby wyniki odpowiadały założeniom testów.",
+   "ile": 2,
+   "ostatnio": "2026-12-28"
   },
   {
    "tekst": "Sprawdź, czy każdy wymagany fragment tekstu występuje w kodzie dokładnie tyle razy, ile nakazują testy.",
@@ -11,12 +26,22 @@
    "ostatnio": "2026-12-26"
   },
   {
-   "tekst": "Sprawdzaj, czy obiekt istnieje przed dostępem do jego właściwości, aby uniknąć błędu odwołania do undefined.",
+   "tekst": "Używaj identyfikatorów danych dostarczanych przez aplikację zamiast własnych stałych makro.",
    "ile": 1,
-   "ostatnio": "2026-12-25"
+   "ostatnio": "2026-12-28"
   },
   {
-   "tekst": "Usuwaj nieużywane zmienne i parametry, które kompilator TypeScript zgłasza jako niewykorzystane.",
+   "tekst": "Dodawaj nowe właściwości do definicji interfejsu lub typu przed ich użyciem w obiekcie.",
+   "ile": 1,
+   "ostatnio": "2026-12-28"
+  },
+  {
+   "tekst": "Sprawdzaj eksporty z modułów oraz unikaj wielokrotnego deklarowania tych samych nazw w pliku.",
+   "ile": 1,
+   "ostatnio": "2026-12-28"
+  },
+  {
+   "tekst": "Sprawdzaj, czy obiekt istnieje przed dostępem do jego właściwości, aby uniknąć błędu odwołania do undefined.",
    "ile": 1,
    "ostatnio": "2026-12-25"
   },
@@ -36,17 +61,7 @@
    "ostatnio": "2026-12-25"
   },
   {
-   "tekst": "Pilnuj poprawności składniowej kodu TypeScript i konstrukcji JSX, unikając błędów zagnieżdżania.",
-   "ile": 1,
-   "ostatnio": "2026-12-24"
-  },
-  {
    "tekst": "Zapewniaj zgodność typów danych przy przekazywaniu tablic do funkcji, stosując odpowiednie mapowanie.",
-   "ile": 1,
-   "ostatnio": "2026-12-24"
-  },
-  {
-   "tekst": "Sprawdzaj poprawność algorytmów obliczeniowych, aby wyniki odpowiadały założeniom testów.",
    "ile": 1,
    "ostatnio": "2026-12-24"
   },
