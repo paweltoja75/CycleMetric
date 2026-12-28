@@ -31,7 +31,11 @@ Generowane automatycznie.
 - Wdrożenie modułu 'Benner Cycle Overlay' oraz wizualizacji kanału 100-letniego log-channel dla głównych indeksów. ([2026-12-16](odcinki/2026-12-16_3dueKjG3bXo.md))
 - Dodanie modelu 18-letniego cyklu nieruchomościowego (Harrison/Patel) z podziałem na 7 faz makro oraz oznaczeniem aktualnego etapu (Winner's Curse). · gdzie: Analiza → Cykle → Mapa cykli: Mapa cykli · łączy z: Mapa cykli (Katalog cykli z filtrami i zgodnością długich cykli) · forma: rozbudowa istniejącej karty ([2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md))
 
+## Cykle → Cykle BTC → Cykle BTC
+- Wprowadzenie filtra reżimu utraconej dekady i porównania ze wskaźnikiem S&P 500 z lat 70. · gdzie: Analiza → Cykle → Cykle BTC → Cykle BTC · łączy z: Porównywarka cykli BTC · forma: rozbudowa istniejącej karty · rozszerza: Porównywarka cykli BTC ([2026-12-27](odcinki/2026-12-27_ZmyRiN7nago.md))
+
 ## Dane do pozyskania
+- Wskaźnik ryzyka płynności (Liquidity Risk Score) bazujący na składowych Rezerwy Federalnej w St. Louis. · po co: Pozwoli użytkownikom monitorować, czy otoczenie makroekonomiczne sprzyja ekspansji kapitału w ryzykowne aktywa. · źródło: FRED (Federal Reserve Economic Data) ([2026-12-27](odcinki/2026-12-27_ZmyRiN7nago.md))
 - Znormalizowane indeksy zwrotów świątecznych dla wszystkich aktywów alternatywnych · po co: Umożliwienie szerszego porównania zachowania altcoinów w oknach świątecznych · źródło: wewnętrzna baza danych ([2026-12-25](odcinki/2026-12-25_Y9GgouRfpk0.md))
 - Brak - aplikacja posiada dzienne szeregi cenowe BTC pozwalające na wyliczenie znormalizowanego ROI wokół 25 grudnia oraz okna 21 lis - 14 sty. · po co: Umożliwienie precyzyjnej analizy sezonowości świątecznej i dołków lat midterm. · źródło: dane historyczne BTC z CoinGecko/Yahoo ([2026-12-24](odcinki/2026-12-24_nV7tjtX9bRE.md))
 - Wskaźniki adopcji narzędzi AI i sentymentu detalu w relacji do cykli rynkowych krypto · po co: Lepsze monitorowanie nastrojów spekulacyjnych i luki technologicznej w różnych grupach wiekowych · źródło: Pew Research Center / GitHub / dane publiczne ([2026-12-24](odcinki/2026-12-24_d0b2sxvGz88.md))
@@ -73,6 +77,9 @@ Generowane automatycznie.
 - Wprowadzenie wskaźnika relatywnej siły sektora deweloperskiego (ITB/SPY lub akcji LEN) z zaznaczonymi historycznymi punktami zwrotnymi wyprzedzającymi recesje. · gdzie: Analiza → Makro → Rynki → BTC na tle rynków: Korelacje · łączy z: Korelacje (Korelacja BTC z Nasdaq, S&P, złotem, DXY) · forma: nowa seria na istniejącym wykresie ([2026-12-14](odcinki/2026-12-14_r1f74qZpqYc.md))
 - Dodać do wykresu korelacji i rentowności serię porównującą rentowność UST 5Y/10Y z stopą zwrotu z Bitcoina i złota, aby pokazać opłacalność kapitału wolnego od ryzyka. · gdzie: Analiza → Makro → Płynność → Stopy i spready · łączy z: Stopy i spready · forma: nowa seria na istniejącym wykresie ([2026-12-14](odcinki/2026-12-14_kq2iR-wKU7k.md))
 
+## Makro → Płynność
+- Dodanie wskaźnika skumulowanego ryzyka płynności Fed na tle okresów bocznych cen BTC. · gdzie: Analiza → Makro → Płynność · łączy z: Płynność netto Fed · forma: rozbudowa istniejącej karty · rozszerza: Płynność netto Fed ([2026-12-27](odcinki/2026-12-27_ZmyRiN7nago.md))
+
 ## Nastroje
 - Wprowadzić wskaźnik 'Szczyt Apatyczny vs Mania' oparty na Social Risk < 0,10 podczas lokalnych szczytów cenowych. · gdzie: Analiza → Ryzyko → Sentyment → Nastroje: Zainteresowanie publiczne · łączy z: Zainteresowanie publiczne · forma: przełącznik/opcja w karcie ([2026-12-19](odcinki/2026-12-19_Dv02OZrMesc.md))
 - Rozszerzenie wskaźnika nastroju ulicy o metryki zaangażowania Gen Z w mediach społecznościowych i wyszukiwaniach. · gdzie: Analiza → Ryzyko → Sentyment → Nastroje: Nastrój ulicy · łączy z: Nastrój ulicy · forma: rozbudowa istniejącej karty ([2026-12-17](odcinki/2026-12-17_ztH9dYneQUc.md))
@@ -89,6 +96,7 @@ Generowane automatycznie.
 - Wzbogacić analizę podaży stablecoinów o metrykę wolumenu transakcji mikropłatności M2M/AI na L2 (Base, Arbitrum, Solana) obok tradycyjnego wskaźnika SSR i podaży. · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: Podaż stablecoinów · łączy z: Podaż stablecoinów · forma: nowa seria na istniejącym wykresie ([2026-12-14](odcinki/2026-12-14_rL70pnGc0uA.md))
 
 ## Pomysły ogólne
+- [średni] Moduł wykrywania reżimu 'Utraconej Dekady' bazujący na odległości od szczytu sprzed 6 lat oraz wskaźnikach płynnościowych. · dane: FRED (Fed Balance Sheet, CPI, M2) + dane historyczne BTC ([2026-12-27](odcinki/2026-12-27_ZmyRiN7nago.md))
 - [sredni] Dodanie wskaźnika 'Sezonowość wokół Świąt (Christmas ROI Window)' pokazującego znormalizowaną ścieżkę zwrotu BTC w oknie od -60 dni do +180 dni względem 25 grudnia z filtrem na lata midterm. · dane: dane dzienne BTC/USD (Yahoo Finance / CoinGecko / Binance API) ([2026-12-24](odcinki/2026-12-24_nV7tjtX9bRE.md))
 - [średni] Moduł symulatora decyzji rynkowych (AI Coach) pozwalający użytkownikowi ćwiczyć scenariusze alokacji kapitału i zarządzania ryzykiem w trudnych warunkach bessy. · dane: ? ([2026-12-24](odcinki/2026-12-24_d0b2sxvGz88.md))
 - [sredni] Wskaźnik Asymetrii Spadek/Wzrost względem Nasdaq-100: wyliczenie współczynnika Downside Beta do Upside Beta Bitcoina w oknie kroczącym (np. 120 dni), sygnalizujący fazy, gdy rynek krypto wykazuje słabość relatywną. · dane: Yahoo Finance (dane dzienne BTC-USD i ^NDX) ([2026-12-23](odcinki/2026-12-23_qOTzi3n0A30.md))

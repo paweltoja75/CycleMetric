@@ -4,6 +4,9 @@ Lista kanałów: [kanaly.json](kanaly.json).
 
 Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odcinki/`, zbiór wskaźników w [WSKAZNIKI.md](WSKAZNIKI.md), surowe dane w `odcinki/*.json`.
 
+## 2026-12-27 · Benjamin Cowen · [Bitcoin: The Lost Decade](odcinki/2026-12-27_ZmyRiN7nago.md)
+- mieszany: Bitcoin znajduje się w 'utraconej dekadzie' z powodu niesprzyjających warunków makroekonomicznych i restrykcyjnej płynności, mimo występowania cyklicznych hoss i bess.
+
 ## 2026-12-25 · Benjamin Cowen · [Bitcoin: The Ghost of Christmas Past](odcinki/2026-12-25_Y9GgouRfpk0.md)
 - mieszany: W latach mid-term, do czasu Świąt Bożego Narodzenia, większość strat i kapitulacji Bitcoina ma już zazwyczaj charakter historycznie przeszły.
 

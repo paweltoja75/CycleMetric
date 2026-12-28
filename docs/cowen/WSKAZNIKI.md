@@ -4,8 +4,10 @@ Generowane automatycznie z odcinków.
 
 | Wskaźnik | Ile razy | Ostatnio | Ostatni odczyt | Definicja | Odcinki |
 |---|---|---|---|---|---|
+| Liquidity Risk Score | 2 | 2026-12-27 | Podwyższony poziom od 2022 roku (ciaśniejsza płynność) |  | [2026-12-27](odcinki/2026-12-27_ZmyRiN7nago.md), [2026-12-22](odcinki/2026-12-22_XxW1KzUENe4.md) |
 | Realized Price | 2 | 2026-12-21 | Powyżej ceny rynkowej (BTC spadł poniżej Realized Price) | Średnia cena zakupu wszystkich monet w sieci w oparciu o ostatni ruch UTXO | [2026-12-21](odcinki/2026-12-21_2PoKzD_fWJQ.md), [2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md) |
 | 200-Week Simple Moving Average (200W SMA) | 2 | 2026-12-20 | Kotwica fundamentalna | Średnia arytmetyczna cen zamknięcia Bitcoina z ostatnich 200 tygodni, traktowana jako długoterminowa linia bazowa i fundamentalne wsparcie sieci. | [2026-12-20](odcinki/2026-12-20_N9aNyK85_mA.md), [2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md) |
+| Year-to-Date ROI | 1 | 2026-12-27 | Zmienna w zależności od fazy cyklu przedhausingowego |  | [2026-12-27](odcinki/2026-12-27_ZmyRiN7nago.md) |
 | Christmas ROI Window | 1 | 2026-12-25 | Waha się w zależności od wybranego roku mid-term |  | [2026-12-25](odcinki/2026-12-25_Y9GgouRfpk0.md) |
 | Mid-term Year Drawdown | 1 | 2026-12-25 | Około 67% spadku od szczytu w obecnym cyklu |  | [2026-12-25](odcinki/2026-12-25_Y9GgouRfpk0.md) |
 | ROI Around Christmas Window | 1 | 2026-12-24 | BTC konsoliduje w rejonie ok. 49k USD, blisko poziomu odniesienia z 25 grudnia. | Wskaźnik ROI bazujący na cenie zamknięcia 25 grudnia (wartość 0% w dniu odniesienia), analizujący ścieżkę ceny od 60 dni przed do 180 dni po świętach. | [2026-12-24](odcinki/2026-12-24_nV7tjtX9bRE.md) |
@@ -14,7 +16,6 @@ Generowane automatycznie z odcinków.
 | SFP (Swing Failure Pattern) | 1 | 2026-12-23 | Wystąpiło na poziomie ok. 48 800 USD oraz 47 533 USD | Fałszywe wybicie lokalnego szczytu lub dołka, zebranie płynności (stop lossów) i natychmiastowe zamknięcie świecy (np. 12m lub 1H) z powrotem wewnątrz poprzedniego zakresu. | [2026-12-23](odcinki/2026-12-23_qOTzi3n0A30.md) |
 | Open Interest (Otwarte pozycje na kontraktach) | 1 | 2026-12-23 | 115,4 tys. BTC (po wtorkowym szczycie) | Łączna liczba lub wartość niezamkniętych kontraktów terminowych futures na danej giełdzie. | [2026-12-23](odcinki/2026-12-23_qOTzi3n0A30.md) |
 | naked Daily POC (nPOC) | 1 | 2026-12-23 | 48 745 USD oraz 45 483 USD | Poziom Point of Control (największego wolumenu obrotu) z poprzednich dni sesyjnych, który nie został jeszcze ponownie przetestowany przez cenę. | [2026-12-23](odcinki/2026-12-23_qOTzi3n0A30.md) |
-| Liquidity Risk Score | 1 | 2026-12-22 | ~0,78–0,80 (strefa Very Tight) | Zagregowany model 0–1 oparty na stopach procentowych, sile dolara (DXY), płynności banków centralnych, rentownościach obligacji i spreadach stresu finansowego. | [2026-12-22](odcinki/2026-12-22_XxW1KzUENe4.md) |
 | Terminal Price | 1 | 2026-12-22 | Powyżej ceny rynkowej (nie został przetestowany w cyklu 2025) | Wskaźnik on-chain: Transferred Price podzielony przez 21, bazujący na Coin Days Destroyed i podaży; historyczny sufit manii cyklu. | [2026-12-22](odcinki/2026-12-22_XxW1KzUENe4.md) |
 | Global Net Liquidity | 1 | 2026-12-22 | 24,8 bln USD (spadek z 30 bln USD w 2021 r.) | Globalna płynność netto w USD: zagregowane bilanse głównych banków centralnych (Fed po odliczeniu TGA i RRP, EBC, BoJ, PBoC, BoE). | [2026-12-22](odcinki/2026-12-22_XxW1KzUENe4.md) |
 | On-Chain Risk Metric | 1 | 2026-12-21 | 0,085 | Zagregowany wskaźnik ryzyka on-chain platformy ITC znormalizowany w skali od 0 do 1 | [2026-12-21](odcinki/2026-12-21_2PoKzD_fWJQ.md) |
@@ -75,6 +76,11 @@ Generowane automatycznie z odcinków.
 ## Wykresy
 - Bitcoin Realized Price (2×)
 - CME FedWatch Tool (2×)
+- Bitcoin Total Market Cap / Price Chart (1×)
+- S&P 500 Historical Chart (1×)
+- Year-to-Date ROI of Bitcoin (1×)
+- Liquidity Risk Score (St. Louis Fed) (1×)
+- Bitcoin vs Nvidia Valuation (1×)
 - Year-to-Date ROI (Christmas ROI Window) (1×)
 - Wykres cenowy BTC z analizą obsunięć (1×)
 - ROI Around Christmas (1×)

@@ -1,7 +1,117 @@
 {
-"updated": "2026-12-27T20:36:09Z",
+"updated": "2026-12-28T01:41:51Z",
 "kolejka": [],
 "episodes": [
+{
+"id": "ZmyRiN7nago",
+"title": "Bitcoin: The Lost Decade",
+"date": "2026-12-27",
+"pub": "2026-12-27T23:09:22+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=ZmyRiN7nago",
+"thumb": "https://i.ytimg.com/vi/ZmyRiN7nago/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-27_ZmyRiN7nago.md",
+"teza": "Bitcoin znajduje się w 'utraconej dekadzie' z powodu niesprzyjających warunków makroekonomicznych i restrykcyjnej płynności, mimo występowania cyklicznych hoss i bess.",
+"nastawienie": "mieszany",
+"horyzont": "cykl",
+"streszczenie": "W tym materiale Benjamin Cowen analizuje pojęcie „utraconej dekady” na rynku Bitcoina, wskazując, że BTC porusza się w boczno-wzrostowym trendzie od sześciu lat mimo lokalnych hoss i bess. Autor wyjaśnia, że rynki w takich okresach doświadczają zarówno rynków byka, jak i niedźwiedzia, jednak brak trwałego postępu wynika z niesprzyjających warunków makroekonomicznych. Wskazuje na kluczową rolę inflacji, stóp procentowych oraz restrykcyjnej płynności jako głównych czynników hamujących wyniki aktywa w porównaniu do tradycyjnych rynków. Podkreśla, że Bitcoin pozostaje wrażliwy na szerokie uwarunkowania makro, co odzwierciedla nadmierna płynność i otoczenie globalne. Ostatecznie autor zachęca do trzeźwego spojrzenia na cykle rynkowe bez popadania w skrajny pesymizm czy bezkrytyczny optymizm.",
+"punkty": [
+"Pojęcie „utraconej dekady” nie oznacza braku rynków byka, lecz brak trwałego postępu cenowego w horyzoncie 10 lat.",
+"Bitcoin pozostaje w trendzie boczno-wzrostowym (utraconej dekadzie) już od sześciu lat.",
+"Główną przyczyną gorszych wyników BTC są czynniki makroekonomiczne pozostające poza kontrolą kryptowaluty, takie jak inflacja i płynność.",
+"Wskaźnik ryzyka płynności od 2022 roku utrzymuje się na podwyższonym poziomie, hamując aktywa o charakterze spekulacyjnym.",
+"Tradycyjne rynki akcji również doświadczały wieloletnich okresów stagnacji (np. lata 70. oraz dekada po 2000 roku).",
+"Wzrosty stóp procentowych i restrykcyjna polityka monetarna silniej uderzają w aktywa o długiej duration, takie jak Bitcoin.",
+"Mimo trudnego otoczenia makro, wewnątrz utraconej dekady regularnie występują cykliczne hossy i bessy dające okazje do zysków."
+],
+"wskazniki": [
+{
+"n": "Liquidity Risk Score",
+"o": "Podwyższony poziom od 2022 roku (ciaśniejsza płynność)",
+"i": "Wskazuje na niesprzyjające warunki płynnościowe dla aktywów ryzykownych.",
+"nowy": false
+},
+{
+"n": "Year-to-Date ROI",
+"o": "Zmienna w zależności od fazy cyklu przedhausingowego",
+"i": "Pozwala odnaleźć analogie sezonowe między poszczególnymi cyklami.",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli Warunki płynnościowe ulegną poluzowaniu, a inflacja zostanie trwale opanowana → Bitcoin powróci do dynamicznych wzrostów i przełamie trend konsolidacji utraconej dekady",
+"Jeśli Restrykcyjna polityka monetarna i wysoka inflacja utrzymają się dłużej → Bitcoin kontynuować będzie trend boczny w ramach trwającej utraconej dekady"
+],
+"scen": [
+{
+"jesli": "Warunki płynnościowe ulegną poluzowaniu, a inflacja zostanie trwale opanowana",
+"to": "Bitcoin powróci do dynamicznych wzrostów i przełamie trend konsolidacji utraconej dekady",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "plynnosc_ryzyko",
+"op": "<",
+"prog": 0.4
+}
+]
+},
+{
+"jesli": "Restrykcyjna polityka monetarna i wysoka inflacja utrzymają się dłużej",
+"to": "Bitcoin kontynuować będzie trend boczny w ramach trwającej utraconej dekady",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "plynnosc_ryzyko",
+"op": ">",
+"prog": 0.6
+}
+]
+}
+],
+"sekcje": [
+{
+"sekcja": "Makro → Płynność",
+"co_wyjasnia": "Powiązanie wskaźnika ryzyka płynności z zachowaniem wyceny Bitcoina w warunkach utraconej dekady.",
+"sugestia": "Dodanie wskaźnika skumulowanego ryzyka płynności Fed na tle okresów bocznych cen BTC.",
+"gdzie": "Analiza → Makro → Płynność",
+"laczy_z": "Płynność netto Fed",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Płynność netto Fed"
+},
+{
+"sekcja": "Cykle → Cykle BTC → Cykle BTC",
+"co_wyjasnia": "Porównanie obecnego zachowania Bitcoina do historycznych wzorców wieloletniej konsolidacji.",
+"sugestia": "Wprowadzenie filtra reżimu utraconej dekady i porównania ze wskaźnikiem S&P 500 z lat 70.",
+"gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC",
+"laczy_z": "Porównywarka cykli BTC",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Porównywarka cykli BTC"
+}
+],
+"pomysly": [
+{
+"pomysl": "Moduł wykrywania reżimu 'Utraconej Dekady' bazujący na odległości od szczytu sprzed 6 lat oraz wskaźnikach płynnościowych.",
+"dane_darmowe": "FRED (Fed Balance Sheet, CPI, M2) + dane historyczne BTC",
+"priorytet": "średni",
+"gdzie": "Analiza → Cykle → Gdzie jesteśmy",
+"laczy_z": "Zegary cykli na żywych danych",
+"forma": "nowa karta obok wskazanej",
+"status": "nowe",
+"istnieje": ""
+}
+],
+"dane": [
+{
+"dane": "Wskaźnik ryzyka płynności (Liquidity Risk Score) bazujący na składowych Rezerwy Federalnej w St. Louis.",
+"po_co": "Pozwoli użytkownikom monitorować, czy otoczenie makroekonomiczne sprzyja ekspansji kapitału w ryzykowne aktywa.",
+"zrodlo_darmowe": "FRED (Federal Reserve Economic Data)",
+"gdzie": "Analiza → Makro → Płynność"
+}
+]
+},
 {
 "id": "Y9GgouRfpk0",
 "title": "Bitcoin: The Ghost of Christmas Past",
