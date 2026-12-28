@@ -236,7 +236,8 @@
   ],
   "zarzuty": [
    "Błąd w logice identyfikacji roku przedwyborczego: warunek `year % 4 === 3` klasyfikuje wyłącznie lata 2003, 2007, 2011, 2015, 2019, 2023 jako 'przedwyborcze', podczas gdy rzeczywiste amerykańskie wybory prezydenckie odbywają się w latach przedzielonych rzędem X2 (np. 2000, 2004, ..., 2024). Rok 2024 (wybory) ma remainder 0, rok 2023 to po prostu 'po wyborach poprzedniego cyklu' (mimo że przed wybo"
-  ]
+  ],
+  "przegladarka": "success"
  },
  {
   "issue": 325,
