@@ -1,6 +1,111 @@
 {
  "badania": [
   {
+   "id": "b-e59613ea37c9",
+   "date": "2026-12-28",
+   "pub": "2026-12-28T01:24:55Z",
+   "ch": "Badania",
+   "url": "https://www.youtube.com/watch?v=-3PlpRFHHnY",
+   "rodzaj": "zal",
+   "title": "Po świecy kapitulacyjnej cena dryfuje w dół",
+   "teza": "Po silnej świecy kapitulacyjnej Bitcoin zazwyczaj słabnie i dryfuje w dół przez 2–4 tygodnie.",
+   "zrodlo": {
+    "t": "Bitcoin: The Nature of Capitulations",
+    "ch": "Benjamin Cowen",
+    "url": "https://www.youtube.com/watch?v=-3PlpRFHHnY",
+    "teza": "Po świecy kapitulacyjnej o wysokim wolumenie Bitcoin zazwyczaj przez 2–4 tygodnie wykazuje dalszą słabość i dryfuje w dół, a obecna kapitulacja przy skrajnej apatii społecznej przypomina schemat z 2018 roku pod presją silnego dolara i jastrzębiego Fed."
+   },
+   "przyczyny": [
+    {
+     "n": "Lęk i unikanie ryzyka",
+     "m": "Po gwałtownej kapitulacji inwestorzy boją się kolejnych strat i wstrzymują kupno. Brak popytu przy trwającej presji podażowej sprawia, że cena dryfuje w dół przez kolejne tygodnie.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Information-based investigation into fear and fear regulation of Chinese and Vietnamese stock investors in the extremely volatile markets",
+       "rok": 2023,
+       "cyt": 1,
+       "url": "https://doi.org/10.31219/osf.io/54z9y",
+       "gdzie": "OSF Preprints (OSF Preprints)",
+       "preprint": true,
+       "dotyczy": "akcje",
+       "wynik": "Badanie potwierdza, że strach jest kluczową emocją wpływającą na zachowania inwestorów.",
+       "cytat": "Fear is one of the most common emotions influencing investors’ behaviors in the stock market.",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Brak gotówki na nowe zakupy",
+     "m": "Osoby ze stratami na BTC ograniczają wydatki i nie mają wolnych środków. Gotówka idzie na rachunki i codzienne potrzeby zamiast na ryzykowne aktywa, więc popyt na Bitcoin spada.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Input Subsidies, Cash Constraints, and Timing of Input Supply",
+       "rok": 2013,
+       "cyt": 60,
+       "url": "https://doi.org/10.1093/ajae/aat059",
+       "gdzie": "American Journal of Agricultural Economics",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Badanie wskazuje na istotny wpływ ograniczeń gotówkowych na czas podejmowania decyzji.",
+       "cytat": "Significant effects of timing and of cash constraints were found",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Sprzedaż na stratę przed rokiem",
+     "m": "Inwestorzy realizują straty, by obniżyć podatek od zysków kapitałowych przed końcem roku. Dodatkowa podaż z tych sprzedaży utrzymuje presję spadkową na cenę po kapitulacji.",
+     "stan": "brak",
+     "prace": []
+    },
+    {
+     "n": "Silny dolar zaciska globalną płynność",
+     "m": "Jastrzębska polityka Fed i silny dolar zmniejszają globalną płynność i podnoszą koszt ryzyka. Instytucje wycofują się z Bitcoina i innych ryzykownych aktywów, co pogłębia dryf cenowy.",
+     "stan": "brak",
+     "prace": []
+    }
+   ],
+   "kontrteza": {
+    "n": "Zbieg okoliczności w niewielkiej próbie",
+    "m": "Wzór oparty na dwóch poprzednich wydarzeniach może być przypadkiem. Wspólną przyczyną obu spadków była ogólna passaracja makroekonomiczna, a nie sama świeca kapitulacyjna.",
+    "stan": "za",
+    "prace": [
+     {
+      "t": "Spurious Regression",
+      "rok": 2009,
+      "cyt": 66,
+      "url": "https://doi.org/10.1155/2009/802975",
+      "gdzie": "Journal of Probability and Statistics",
+      "preprint": false,
+      "dotyczy": "inne",
+      "wynik": "Badanie pokazuje zjawisko pozornych regresji, które mogą tworzyć złudne wzorce tam, gdzie występuje tylko przypadek.",
+      "cytat": "The spurious regression phenomenon in least squares occurs for a wide range of data generating processes",
+      "strona": "za"
+     }
+    ]
+   },
+   "wniosek": "Przedstawione badania wspierają jedynie hipotezę losowości (pozycja 1) oraz wpływ strachu na inwestorów (pozycja 2), nie zaś mechanizmów płynnościowych ani podatkowych, ponieważ cytaty nie zawierają wymaganych informacji, a kontekst rynków (obligacje, Chiny/Wietnam, dotacje) nie odpowiada dynamice Bitcoina. Pozostałe pozycje (3-7) zostają odrzucone ze względu na brak relewantności tematu do kryptowalut lub naginanie sensu cytatów. Wniosek musi ograniczyć się do wskazanych dwóch obszarów.",
+   "ukryte": "Jednoczesny odpływ globalnej płynności i wyczerpanie gotówki potęguje awersję do ryzyka, uniemożliwiając szybkie odbicie cenowe po kapitulacji.",
+   "sekcje": [
+    {
+     "sekcja": "Analiza",
+     "sugestia": "Dodać serię zmian rezerw stablecoinów na giełdach w okresach podwyższonej zmienności, aby śledzić dostępną gotówkę inwestorów. · źródło: Dane on-chain",
+     "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+     "laczy_z": "Podaż stablecoinów",
+     "forma": "nowa seria na istniejącym wykresie",
+     "status": "rozszerza",
+     "istnieje": "Podaż stablecoinów"
+    }
+   ],
+   "modele": [
+    "nvidia/nemotron-3.5-super-vl:free",
+    "gemini-3.5-flash-lite",
+    "qwen/qwen3.8-27b"
+   ]
+  },
+  {
    "id": "b-28eba1120662",
    "date": "2026-12-27",
    "pub": "2026-12-27T01:26:30Z",
@@ -774,5 +879,5 @@
    ]
   }
  ],
- "updated": "2026-12-27T01:26:30Z"
+ "updated": "2026-12-28T01:24:55Z"
 }
