@@ -1,6 +1,6 @@
 import { getData } from '../../core/store';
 import { loadPair } from '../../core/pairData';
-import { assetTurn, claimsSignal, clockTrail, curveState, PHASES, sahmSeries, newHomeSalesSignal, type ClockPoint, type Phase } from '../../math/businessCycle';
+import { assetTurn, claimsSignal, clockTrail, curveState, PHASES, sahmSeries, newHomeSalesSignal, tdspSignal, type ClockPoint, type Phase } from '../../math/businessCycle';
 import { ratioSeries, valueAt, yoy, type Point } from '../../math/stats';
 import { leaderState } from '../../math/cycleMetrics';
 import { dist200w } from '../../math/signals2212';
@@ -83,6 +83,16 @@ export function ppiPressure(ppi: Point[], pce: Point[]): { ppi: number; pce: num
   return { ppi: la[1], pce: lb[1], gap: la[1] - lb[1], at: Math.min(la[0], lb[0]) };
 }
 
+function tdspRow(M: Record<string, { pts: Point[] } | undefined>): string {
+  const d = tdspSignal(M.TDSP?.pts ?? []);
+  if (!d) return '';
+  return row(
+    'Wskaźnik obsługi długu gosp. domowych',
+    `${fx(d.now, 1)}%`,
+    `r/r ${sgn(d.yoy, 2, ' pp')} · ${d.yoy != null && d.yoy > 0 ? 'Rosnące obciążenie długu gospodarstw domowych: mniej wolnych środków na ryzykowne aktywa.' : 'Obciążenie długu stabilne lub spada.'} Dane kwartalne FRED (${dateUtc(d.at)}).`
+  );
+}
+
 function housingRows(M: Record<string, { pts: Point[] } | undefined>): string {
   const h = housingSignal(M.HOUST?.pts ?? []);
   const hsn = newHomeSalesSignal(M.HSN1F?.pts ?? []);
@@ -160,6 +170,7 @@ export function mountBusinessClock(el: HTMLElement): void {
     ${(() => { const p = ppiPressure(M.PPIFIS?.pts ?? [], M.PCEPILFE?.pts ?? []); return p ? row('Presja cen: PPI a bazowa PCE', sgn(p.gap, 1, ' pp'), `PPI r/r ${sgn(p.ppi, 1, '%')}, bazowa PCE r/r ${sgn(p.pce, 1, '%')} (${dateUtc(p.at)}). PPI wyprzedza ceny w sklepach: ${p.gap > 1 ? 'producenci drożeją szybciej, inflacja może wrócić.' : p.gap < -1 ? 'producenci tanieją, inflacja powinna dalej słabnąć (McGlone: ujemne PPI = deflacja).' : 'bez dużej różnicy.'}`) : ''; })()}
     ${capexRow(M)}
     ${housingRows(M)}
+    ${tdspRow(M)}
     <details><summary class="sm">Skąd ten zegar</summary><p class="sm">To uproszczony „zegar inwestycyjny”: cztery fazy z kierunku wzrostu i inflacji. Wzrost liczymy z rynku pracy i produkcji przemysłowej, bo publikują się często (co tydzień i co miesiąc), a PKB jest kwartalny i późny. Podpis „najlepiej w tej fazie” pochodzi z „Investment Clock” Merrill Lynch (USA 1973–2004); podobnie reżimy opisuje 42 Macro. Reguła Sahm to metoda ekonomistki Claudii Sahm. To opis stanu, nie prognoza.</p></details></div>`;
     el.querySelector('[data-bc-m]')?.addEventListener('toggle', (e) => { matrixOpen = (e.currentTarget as HTMLDetailsElement).open; });
   });

@@ -3167,3 +3167,6 @@ Ustaw kwotę bazową DCA i dodaj pierwszy zakup w Kuli Śnieżnej.|Set the DCA b
 Utracona dekada (S&P 70.)|Lost Decade (S&P 70s)
 S&P 500 z lat 70.|S&P 500 from the 1970s
 Porównaj:|Compare:
+Wskaźnik obsługi długu gosp. domowych|Household Debt Service Ratio
+Rosnące obciążenie długu gospodarstw domowych: mniej wolnych środków na ryzykowne aktywa.|Rising household debt service burden: fewer free funds for risk assets.
+Obciążenie długu stabilne lub spada.|Debt service burden stable or falling.

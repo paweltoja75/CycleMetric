@@ -122,6 +122,7 @@ export const MACRO_SERIES: SeriesMeta[] = [
   // sugestie 19–23.12.2026 (#160, #164, #217, #228, #268): rezerwy banków, presja refinansowania firm, cena prądu
   { id: 'TOTRESNS', name: 'Rezerwy banków USA', unit: 'mld USD', freq: 'M', since: '2008-01-01' },
   { id: 'BOGZ1FL104140006Q', name: 'Dług krótkoterminowy firm', unit: '% długu', freq: 'Q', since: '1990-01-01' },
+  { id: 'TDSP', name: 'Wskaźnik obsługi długu gosp. domowych', unit: '%', freq: 'Q', since: '1980-01-01' },
   { id: 'A464RC1Q027SBEA', name: 'Zysk brutto firm', unit: 'mld USD rocznie', freq: 'Q', since: '1990-01-01' },
   { id: 'B471RC1Q027SBEA', name: 'Odsetki płacone przez firmy', unit: 'mld USD rocznie', freq: 'Q', since: '1990-01-01' },
   { id: 'DRBLACBS', name: 'Kredyty firm po terminie', unit: '%', freq: 'Q', since: '1990-01-01' },

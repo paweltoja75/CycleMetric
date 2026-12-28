@@ -155,6 +155,13 @@ export function clockTrail(unrate: Point[], icsa: Point[], cpi: Point[], months 
 
 export interface Turn { low: Point; daysSinceLow: number; offLow: number; fromHigh: number; turned: boolean }
 
+export function tdspSignal(pts: Point[]): { now: number; yoy: number | null; at: number } | null {
+  if (pts.length < 5) return null;
+  const last = pts[pts.length - 1];
+  const prev = pts[pts.length - 5];
+  return { now: last[1], yoy: prev ? last[1] - prev[1] : null, at: last[0] };
+}
+
 /**
  * Czy aktywo „odbiło od dna”: minimum z ostatnich 2 lat jest starsze niż 60 dni,
  * a cena jest ponad 15% nad nim (albo dołek leży na początku okna, czyli aktywo rośnie od 2 lat). Używane do kolejności dołków (złoto → akcje → BTC).
