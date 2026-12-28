@@ -55,5 +55,79 @@
    "src/features/layoutInfo.ts"
   ],
   "przegladarka": "success"
+ },
+ {
+  "issue": 325,
+  "punkt": "1",
+  "galaz": "automat/propozycja-52351395453",
+  "commit": "484471ba62",
+  "tytul": "Reżim Utraconej Dekady w zegarach cyklu",
+  "zmiany": "new",
+  "co_nowego": [
+   "Dodano wskaźnik reżimu Utraconej Dekady w karcie Gdzie jesteśmy, badający odległość od szczytu sprzed ok. 6 lat (nominalnie i realnie po CPI/M2) oraz dynamikę bilansu Fed."
+  ],
+  "zmienione": [
+   "src/features/cycles/whereView.ts +22 -0",
+   "src/i18n/dict.txt +5 -0",
+   "src/math/signals2612.ts +160 -0",
+   "tests/lostDecadeRegime.test.ts +101 -0"
+  ],
+  "plan": "Dodamy funkcję obliczającą wskaźnik reżimu Utraconej Dekady (stagnacji wieloletniej na podstawie realnego zwrotu 6-letniego po korekcie o CPI/M2 oraz dynamikę płynności Fed) w src/math/signals2612.ts oraz wiersz i podsumowanie reżimu w karcie 'Gdzie jesteśmy' w src/features/cycles/whereView.ts.",
+  "podobne": "Karta 'Gdzie jesteśmy' (src/features/cycles/whereView.ts) oraz wyliczanie CAGR/zwrotów 4-letnich w src/math/cycleMetrics.ts.",
+  "dane": "Dzienne zamknięcia BTC (closes z store.ts), CPI (CPIAUCSL z FRED), M2 (WM2NS/M2SL z FRED) oraz bilans Fed (WALCL).",
+  "ryzyka": "Wskaźnik nie może opierać się na stałych kwotach USD – musi używać miar względnych (stosunek ceny do sprzed 6 lat skorygowany o podaż pieniądza M2 i CPI).",
+  "pliki": [
+   "src/features/cycles/whereView.ts",
+   "src/math/signals2612.ts",
+   "src/math/cycleMetrics.ts",
+   "src/core/store.ts"
+  ]
+ },
+ {
+  "issue": 325,
+  "punkt": "3",
+  "galaz": "automat/propozycja-52351395453",
+  "commit": "f05c48289c",
+  "tytul": "Wskaźnik ryzyka płynności (LRS) bazujący na składowych FRED",
+  "zmiany": "new",
+  "co_nowego": [
+   "W karcie Analiza → Makro → Płynność dodano wskaźnik Liquidity Risk Score (LRS) 0–1 oparty na składowych Fed i M2.",
+   "Wykres płynności uzupełniono o nową serię i przełącznik LRS dla oceny warunków makroekonomicznych."
+  ],
+  "zmienione": [
+   "src/features/macro/liquidityView.ts +12 -1",
+   "src/i18n/dict.txt +2 -0",
+   "src/math/liquidity.ts +27 -0",
+   "tests/liquidityRiskScore.test.ts +23 -0"
+  ],
+  "plan": "1. Przeczytam sekcję Makro → Płynność w src/features/layout.ts i opis w src/features/layoutInfo.ts, by dobrać miejsce na nowy przełącznik na istniejącej karcie (nie nowy blok ani zakładka). 2. W src/math/liquidity.ts dopiszę funkcję Liquidity Risk Score 0–1 liczoną ze składowych FRED (bilans Fed, TGA, RRP, M2), z obsługą braku danych. 3. W src/features/macro/liquidityView.ts dodam przełącznik pokazujący wynik 0–1 i poziomy ryzyka pod wykresem płynności. 4. Zaktualizuję opis w layoutInfo.ts. 5. Dodam nowy test tests/liquidityRiskScore.test.ts z umownymi liczbami i uruchomię npm run mapa oraz npm test.",
+  "podobne": "Aplikacja ma już kartę „Płynność netto Fed” (Analiza → Makro → Płynność) w pliku src/features/macro/liquidityView.ts (mountLiquidity, liqRiskHistory) i obliczenia w src/math/liquidity.ts (netLiquidity, globalLiquidity, excessLiquidityRegime). Jest porównanie płynności a ceny BTC, ale nie osobny indeks ryzyka 0–1 ze składowych FRED.",
+  "dane": "FRED (api.stlouisfed.org / fred.stlouisfed.org). Serieny do potwierdzenia w MACRO_SERIES w src/core/macroData.ts: WALCL (bilans Fed, mln USD), WTREGEN (TGA, mld USD), RRP, M2 (mld USD). Wynik w indeksie 0–1. Jeśli jakiejś serii brak w pliku, dopiszę ją po sprawdzeniu prawdziwego symbolu i częstotliwości na FRED.",
+  "ryzyka": "Składowe mają różne jednostki i częstotliwości (dzienne i miesięczne), więc bezpośrednie dodawanie dałoby mylący wynik. Uniknę wymyślanych wag i poziomów ostrzeżeń, znormalizuję każdą serię osobno do percentyla 0–1 i pominię brakujące dane zamiast ich zgadywać.",
+  "pliki": [
+   "src/features/layout.ts",
+   "src/features/layoutInfo.ts",
+   "src/features/macro/liquidityView.ts",
+   "src/math/liquidity.ts",
+   "src/core/macroData.ts"
+  ]
+ },
+ {
+  "issue": 325,
+  "punkt": "6",
+  "bez_kodu": "Recenzja odrzuciła zmianę.",
+  "przyczyna": "src/math/signals2612.ts(9,7): error TS6133: 'YEAR' is declared but its value is never read.",
+  "plan": "W `src/features/cycles/cycleView.ts` i `src/math/signals2612.ts` dodamy obsługę normalizacji S&P 500 z lat 1973–1983 jako nakładki w porównywarce cykli oraz filtr reżimu.",
+  "podobne": "Porównywarka cykli BTC (`src/features/cycles/cycleView.ts`) oraz reżim utraconej dekady w `src/math/signals2612.ts`.",
+  "dane": "Dane S&P 500 z Yahoo Finance (`^GSPC`) przez `src/core/equityData.ts` oraz świece BTC i serie makro.",
+  "ryzyka": "Różne horyzonty czasowe i jednostki S&P 500 w latach 70. wymagają odpowiedniej normalizacji procentowej od szczytu.",
+  "pliki": [
+   "src/features/cycles/cycleView.ts",
+   "src/math/signals2612.ts",
+   "src/core/equityData.ts"
+  ],
+  "zarzuty": [
+   "Plik testowy tests/lostDecadeRegime-2.test.ts zawiera błąd importu (odwołuje się do nieistniejącego pliku '../src/math/signals2612' zamiast '../src/math/lostDecade'), co powoduje błąd kompilacji i uniemożliwia przejście testów."
+  ]
  }
 ]
