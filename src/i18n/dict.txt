@@ -3164,3 +3164,8 @@ powyżej #lat|over #years
 Bez transakcji|No transactions
 Po podatku Belki (#) przy sprzedaży dziś|After the Polish capital gains tax (#) if sold today
 Ustaw kwotę bazową DCA i dodaj pierwszy zakup w Kuli Śnieżnej.|Set the DCA base amount and add your first purchase in Snowball.
+Reżim Utraconej Dekady|Lost Decade Regime
+Wysokie ryzyko stagnacji wieloletniej: słaby realny zwrot od szczytu sprzed lat przy presji płynności Fed.|High risk of multi-year stagnation: weak real return from prior multi-year peak under Fed liquidity pressure.
+Umiarkowane spowolnienie: realny zwrot jest dodatni, ale dynamika cyklu ulega kompresji.|Moderate slowdown: real return is positive, but cycle momentum is compressing.
+Niskie ryzyko: stopa zwrotu i płynność wyraźnie przewyższają poziomy sprzed 6 lat.|Low risk: return and liquidity clearly exceed levels from 6 years ago.
+Za mało historii (wymagane min. 5 lat danych BTC).|Not enough history (at least 5 years of BTC data required).

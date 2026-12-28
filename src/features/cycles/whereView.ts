@@ -12,6 +12,7 @@ import { regimeNow } from '../risk/regimeNow';
 import { quantumNow } from '../risk/trendView';
 import { loadProtocol } from '../../core/protocolData';
 import { capMedian, capWeeks } from '../../math/signals2412';
+import { lostDecadeRegime } from '../../math/signals2612';
 import { SPLIT } from '../sentiment/crowdSignals';
 import { bar, countdown, dateStr, dateUtc, esc, fx, live, navAttr, sgn } from '../ui';
 
@@ -76,6 +77,27 @@ export function clocks(now = Date.now()): Clock[] {
   if (rg) {
     const o = rg.odds.find((x) => x.level === rg.level)!;
     out.push({ title: 'Reżim cyklu', tag: 'obliczone', value: `${rg.level} · ${fx(rg.now, 2)}`, frac: rg.now, color: REGIME_COLORS[rg.level], sub: `Z ryzyka ceny, luki do ceny realizowanej i kompresji zmienności. ${o.up365 == null ? 'Za mało historii na statystykę.' : `Po takim reżimie BTC był wyżej po roku w ${fx(o.up365, 0)}% tygodni, po 90 dniach w ${fx(o.up90, 0)}%.`}`, nav: { page: 'analiza', feat: 'riskchart' } });
+  }
+  const ld = lostDecadeRegime(closes, {
+    now,
+    price,
+    cpi: m?.CPIAUCSL?.pts ?? m?.CPI?.pts,
+    m2: m?.M2SL?.pts ?? m?.M2?.pts ?? m?.WM2NS?.pts,
+    fedAssets: m?.WALCL?.pts,
+  });
+  if (ld.peak6y && Number.isFinite(price)) {
+    const col = ld.score >= 60 ? 'var(--er)' : ld.score >= 35 ? 'var(--wa)' : 'var(--ok)';
+    const realStr = ld.realCpiReturnPct != null ? `, realnie ${sgn(ld.realCpiReturnPct, 1, '%')}` : '';
+    const fedStr = ld.fedAssets1yPct != null ? ` · Bilans Fed: ${sgn(ld.fedAssets1yPct, 1, '%')}/rok` : '';
+    out.push({
+      title: 'Reżim Utraconej Dekady',
+      tag: 'hipoteza',
+      value: `${ld.status} · ${fx(ld.score, 0)}%`,
+      frac: ld.score / 100,
+      color: col,
+      sub: `Szczyt ${dateUtc(ld.peak6y[0])}: nominalnie ${sgn(ld.nominalReturnPct ?? 0, 1, '%')}${realStr}${fedStr}. ${ld.summary}`,
+      nav: { page: 'analiza', an: 'macro', mc: 2 },
+    });
   }
   // sugestie #268.3, #268.6: tydzień z dużym wolumenem i długim dolnym knotem; pokazujemy go tylko świeżo po fakcie
   const cw = capWeeks(D.weekly, now, SPLIT), lw = cw[cw.length - 1];

@@ -6,6 +6,7 @@ import type { Point } from './stats';
 import type { ChristmasWindowSeries } from './christmasWindow';
 
 const DAY = 86_400_000;
+const YEAR = 365.25 * DAY;
 
 /** Mediana; przy parzystej liczbie wartości średnia z dwóch środkowych. */
 export function median(v: number[]): number | null {
@@ -148,4 +149,163 @@ export function treasuryLeverage(b: TreasuryBalance, btc: number, price: number)
   if (!(btc > 0) || !(price > 0) || !(b.debt + b.preferred > 0)) return null;
   const claims = b.debt + b.preferred, cost = b.interest + b.dividends;
   return { claims, ratio: (claims / (btc * price)) * 100, floor: claims / btc, runway: cost > 0 && b.cash >= 0 ? (b.cash / cost) * 12 : null };
+}
+
+export interface LostDecadeOptions {
+  now?: number;
+  price?: number;
+  cpi?: Point[];
+  m2?: Point[];
+  fedAssets?: Point[];
+}
+
+export interface LostDecadeResult {
+  /** Szczyt sprzed ok. 6 lat: [czas ms, cena] */
+  peak6y: Point | null;
+  /** Ile lat minęło od tamtego szczytu */
+  yearsAgo: number | null;
+  /** Bieżąca cena użyta do kalkulacji */
+  price: number;
+  /** Nominalna stopa zwrotu od szczytu (%) */
+  nominalReturnPct: number | null;
+  /** Stopa zwrotu skorygowana o inflację CPI (%) */
+  realCpiReturnPct: number | null;
+  /** Stopa zwrotu po uwzględnieniu wzrostu podaży M2 (%) */
+  realM2ReturnPct: number | null;
+  /** Roczna zmiana bilansu Fed (%) */
+  fedAssets1yPct: number | null;
+  /** Wynik ryzyka utraconej dekady w skali 0–100 */
+  score: number;
+  /** Kategoria reżimu: 'niskie' | 'umiarkowane' | 'wysokie' */
+  status: 'niskie' | 'umiarkowane' | 'wysokie';
+  /** Krótkie podsumowanie */
+  summary: string;
+}
+
+function valAtOrBefore(pts: Point[] | undefined, t: number): number | null {
+  if (!pts || !pts.length) return null;
+  let lo = 0, hi = pts.length - 1, best = -1;
+  while (lo <= hi) {
+    const m = (lo + hi) >> 1;
+    if (pts[m][0] <= t) {
+      best = m;
+      lo = m + 1;
+    } else {
+      hi = m - 1;
+    }
+  }
+  return best >= 0 ? pts[best][1] : null;
+}
+
+/**
+ * Moduł wykrywania reżimu 'Utraconej Dekady' (Cowen, 27.12.2026):
+ * bada odległość od szczytu cyklu sprzed ok. 5–7 lat (nominalnie i realnie po CPI/M2)
+ * oraz bieżącą dynamikę bilansu i płynności Fed (WALCL).
+ */
+export function lostDecadeRegime(closes: Point[], opts: LostDecadeOptions = {}): LostDecadeResult {
+  const nowT = opts.now ?? (closes.length ? closes[closes.length - 1][0] : Date.now());
+  const price = opts.price ?? (closes.length ? closes[closes.length - 1][1] : NaN);
+
+  // Szukamy szczytu cyklu sprzed ok. 4–8 lat (okno obejmujące poprzedni cykl ~6 lat temu)
+  const minT = nowT - 8 * YEAR;
+  const maxT = nowT - 4 * YEAR;
+  let peak: Point | null = null;
+  for (const p of closes) {
+    if (p[0] >= minT && p[0] <= maxT) {
+      if (!peak || p[1] > peak[1]) peak = p;
+    }
+  }
+
+  if (!peak || !(peak[1] > 0) || !Number.isFinite(price) || !(price > 0)) {
+    return {
+      peak6y: null,
+      yearsAgo: null,
+      price: Number.isFinite(price) ? price : 0,
+      nominalReturnPct: null,
+      realCpiReturnPct: null,
+      realM2ReturnPct: null,
+      fedAssets1yPct: null,
+      score: 0,
+      status: 'niskie',
+      summary: 'Za mało historii (wymagane min. 5 lat danych BTC).',
+    };
+  }
+
+  const yearsAgo = (nowT - peak[0]) / YEAR;
+  const nominalRatio = price / peak[1];
+  const nominalReturnPct = (nominalRatio - 1) * 100;
+
+  let realCpiReturnPct: number | null = null;
+  if (opts.cpi && opts.cpi.length) {
+    const cpiPeak = valAtOrBefore(opts.cpi, peak[0]);
+    const cpiNow = valAtOrBefore(opts.cpi, nowT);
+    if (cpiPeak != null && cpiNow != null && cpiPeak > 0 && cpiNow > 0) {
+      realCpiReturnPct = (nominalRatio / (cpiNow / cpiPeak) - 1) * 100;
+    }
+  }
+
+  let realM2ReturnPct: number | null = null;
+  if (opts.m2 && opts.m2.length) {
+    const m2Peak = valAtOrBefore(opts.m2, peak[0]);
+    const m2Now = valAtOrBefore(opts.m2, nowT);
+    if (m2Peak != null && m2Now != null && m2Peak > 0 && m2Now > 0) {
+      realM2ReturnPct = (nominalRatio / (m2Now / m2Peak) - 1) * 100;
+    }
+  }
+
+  let fedAssets1yPct: number | null = null;
+  if (opts.fedAssets && opts.fedAssets.length) {
+    const fedNow = valAtOrBefore(opts.fedAssets, nowT);
+    const fed1y = valAtOrBefore(opts.fedAssets, nowT - 365.25 * DAY);
+    if (fedNow != null && fed1y != null && fed1y > 0) {
+      fedAssets1yPct = (fedNow / fed1y - 1) * 100;
+    }
+  }
+
+  const nomScore = Math.max(0, Math.min(50, 50 * (1 - (nominalRatio - 0.8) / (3.0 - 0.8))));
+  let totalWeight = 50;
+  let rawScore = nomScore;
+
+  if (realCpiReturnPct != null) {
+    const cpiScore = Math.max(0, Math.min(25, 25 * (1 - (realCpiReturnPct - (-10)) / 60)));
+    totalWeight += 25;
+    rawScore += cpiScore;
+  }
+
+  if (realM2ReturnPct != null) {
+    const m2Score = Math.max(0, Math.min(15, 15 * (1 - (realM2ReturnPct - (-10)) / 40)));
+    totalWeight += 15;
+    rawScore += m2Score;
+  }
+
+  if (fedAssets1yPct != null) {
+    const fedScore = Math.max(0, Math.min(15, 15 * (1 - (fedAssets1yPct - (-5)) / 10)));
+    totalWeight += 15;
+    rawScore += fedScore;
+  }
+
+  const score = Math.round((rawScore / totalWeight) * 100);
+  const status: 'niskie' | 'umiarkowane' | 'wysokie' = score >= 60 ? 'wysokie' : score >= 35 ? 'umiarkowane' : 'niskie';
+
+  let summary = '';
+  if (score >= 60) {
+    summary = 'Wysokie ryzyko stagnacji wieloletniej: słaby realny zwrot od szczytu sprzed lat przy presji płynności Fed.';
+  } else if (score >= 35) {
+    summary = 'Umiarkowane spowolnienie: realny zwrot jest dodatni, ale dynamika cyklu ulega kompresji.';
+  } else {
+    summary = 'Niskie ryzyko: stopa zwrotu i płynność wyraźnie przewyższają poziomy sprzed 6 lat.';
+  }
+
+  return {
+    peak6y: peak,
+    yearsAgo,
+    price,
+    nominalReturnPct,
+    realCpiReturnPct,
+    realM2ReturnPct,
+    fedAssets1yPct,
+    score,
+    status,
+    summary,
+  };
 }
