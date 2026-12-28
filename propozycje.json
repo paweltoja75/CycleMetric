@@ -117,19 +117,105 @@
  {
   "issue": 325,
   "punkt": "6",
-  "bez_kodu": "Recenzja odrzuciła zmianę.",
-  "przyczyna": "src/math/signals2612.ts(9,7): error TS6133: 'YEAR' is declared but its value is never read.",
-  "plan": "W `src/features/cycles/cycleView.ts` i `src/math/signals2612.ts` dodamy obsługę normalizacji S&P 500 z lat 1973–1983 jako nakładki w porównywarce cykli oraz filtr reżimu.",
-  "podobne": "Porównywarka cykli BTC (`src/features/cycles/cycleView.ts`) oraz reżim utraconej dekady w `src/math/signals2612.ts`.",
-  "dane": "Dane S&P 500 z Yahoo Finance (`^GSPC`) przez `src/core/equityData.ts` oraz świece BTC i serie makro.",
-  "ryzyka": "Różne horyzonty czasowe i jednostki S&P 500 w latach 70. wymagają odpowiedniej normalizacji procentowej od szczytu.",
+  "galaz": "automat/propozycja-52351420187",
+  "commit": "09a3810315",
+  "tytul": "Filtr utraconej dekady i porównanie ze S&P 500 z lat 70. w Porównywarce cykli",
+  "zmiany": "new",
+  "co_nowego": [
+   "W Porównywarce cykli BTC (zakładka Rok do roku) dodano filtr reżimu utraconej dekady (lata konsolidacji i bocznego trendu na wzór S&P 500 z lat 1968–1980)."
+  ],
+  "zmienione": [
+   "src/features/cycles/cycleView.ts +18 -0",
+   "src/i18n/dict.txt +3 -0",
+   "src/math/signals2612.ts +12 -0",
+   "tests/lostDecade.test.ts +25 -0"
+  ],
+  "plan": "W Porównywarce cykli BTC (src/features/cycles/cycleView.ts) dodamy tryb/przełącznik nakładający trajektorię bocznego reżimu utraconej dekady (S&P 500 1968–1980) na obecny cykl BTC oraz wskaźnik dopasowania w src/math/signals2612.ts.",
+  "podobne": "Porównywarka cykli BTC (src/features/cycles/cycleView.ts) i cykle Fed (src/features/cycles/fedCycleView.ts).",
+  "dane": "Zamknięcia BTC (closes w store.ts) i notowania S&P 500 z FRED/equityData.ts.",
+  "ryzyka": "Należy dopilnować braku nieużywanych zmiennych (jak YEAR), aby uniknąć błędów kompilacji TypeScript TS6133.",
   "pliki": [
    "src/features/cycles/cycleView.ts",
    "src/math/signals2612.ts",
-   "src/core/equityData.ts"
+   "src/features/layoutInfo.ts"
   ],
   "zarzuty": [
-   "Plik testowy tests/lostDecadeRegime-2.test.ts zawiera błąd importu (odwołuje się do nieistniejącego pliku '../src/math/signals2612' zamiast '../src/math/lostDecade'), co powoduje błąd kompilacji i uniemożliwia przejście testów."
+   "Kod nie realizuje porównania ze wskaźnikiem S&P 500 z lat 70., jak wymagała sugestia, lecz jedynie aplikuje prosty filtr wahań cenowych na danych własnego aktywa, sztucznie nazywając go w interfejsie nawiązaniem do S&P 70."
+  ]
+ },
+ {
+  "issue": 326,
+  "punkt": "2",
+  "galaz": "automat/propozycja-52351420187",
+  "commit": "79e7c2664c",
+  "tytul": "Dodanie wskaźnika obsługi długu gospodarstw domowych (TDSP) do Zegara koniunktur",
+  "zmiany": "new",
+  "co_nowego": [
+   "W sekcji Analiza → Makro → Kalendarz i koniunktury (Zegar koniunktury USA) dodano wskaźnik TDSP z FRED pokazujący obciążenie długu gospodarstw domowych."
+  ],
+  "zmienione": [
+   "src/core/macroData.ts +1 -0",
+   "src/features/macro/businessView.ts +12 -1",
+   "src/i18n/dict.txt +3 -0",
+   "src/math/businessCycle.ts +7 -0",
+   "tests/tdspSignal.test.ts +24 -0"
+  ],
+  "plan": "Dopisujemy serię TDSP do MACRO_SERIES w macroData.ts i dodajemy jej odczyt oraz roczną zmianę w sekcji Zegar koniunktury USA (businessView.ts).",
+  "podobne": "Zegar koniunktury USA w src/features/macro/businessView.ts oraz wskaźniki stresu finansowego w macroStress.ts.",
+  "dane": "Seria FRED: TDSP (Household Debt Service Payments as a Percent of Disposable Personal Income), częstotliwość kwartalna, darmowe oficjalne źródło.",
+  "ryzyka": "Dane kwartalne z FRED mają naturalne opóźnienie publikacji – aplikacja stosuje dla nich mechanizm forward-fill.",
+  "pliki": [
+   "src/core/macroData.ts",
+   "src/features/macro/businessView.ts",
+   "src/math/macroStress.ts"
+  ],
+  "fred_istnieje": [
+   "TDSP"
+  ]
+ },
+ {
+  "issue": 326,
+  "punkt": "3",
+  "galaz": "automat/propozycja-52351420187",
+  "commit": "c9a682ba27",
+  "tytul": "Dodanie serii SLOOS zaostrzania standardów kredytowych z FRED",
+  "zmiany": "new",
+  "co_nowego": [
+   "Dodano serię Senior Loan Officer Opinion Survey (SLOOS) z FRED do panelu stresu finansowego i recesji.",
+   "Wskaźnik śledzi odsetek banków zaostrzających standardy kredytowe dla firm."
+  ],
+  "zmienione": [
+   "src/core/macroData.ts +1 -0",
+   "src/features/macro/stressView.ts +10 -1",
+   "src/i18n/dict.txt +5 -0",
+   "src/math/creditStandards.ts +29 -0",
+   "tests/creditStandards.test.ts +22 -0"
+  ],
+  "plan": "Dopiszemy serię DRTSCIS do MACRO_SERIES w src/core/macroData.ts, zintegrujemy ją na wykresie i w tabeli w src/features/macro/stressView.ts oraz dodamy nowy test w katalogu tests/.",
+  "podobne": "Karta Stres finansowy i recesja w src/features/macro/stressView.ts oraz macroStress.ts obsługują wskaźniki stresu finansowego i ryzyka recesji.",
+  "dane": "Seria DRTSCIS z FRED (Net Percentage of Domestic Banks Tightening Standards for C&I Loans, częstotliwość kwartalna, jednostka: %).",
+  "ryzyka": "Dane SLOOS są raportowane kwartalnie, co przy codziennych wykresach wymaga poprawnego mapowania i ciągłości (forward fill), którą aplikacja standardowo stosuje dla danych kwartalnych.",
+  "pliki": [
+   "src/core/macroData.ts",
+   "src/features/macro/stressView.ts"
+  ],
+  "fred_istnieje": [
+   "DRTSCIS"
+  ]
+ },
+ {
+  "issue": 325,
+  "punkt": "8",
+  "bez_kodu": "Kod nie przeszedł testów mimo poprawek.",
+  "przyczyna": "FAIL tests/jarvisExport.test.ts › Pokrycie kart i wykresów › każda pozycja przełącznika na wykresie ma serie | AssertionError: gold: expected 0 to be greater than 1",
+  "plan": "1. W src/core/equityData.ts dodać symbol CAT do listy spółek ładowanych z Yahoo i wyeksponować funkcję pobierania serii CAT. 2. W src/features/macro/goldView.ts (karta Siła względem złota i akcji) dodać przełącznik z serią CAT względem BTC (stosunek CAT/BTC lub oba znormalizowane do pierwszego punktu), żeby użytkownik widział zgodność CAPEX przemysłowego z BTC. 3. Sprawdzić src/features/layout.ts, że przełącznik mieści się w istniejącej podzakładce bez nowej zakładki. 4. Dodać nowy test w nowym pliku tests/, importujący prawdziwą funkcję z equityData.ts. 5. Przegląd układu: scalić z wykresem złota/akcji, nie tworzyć nowej karty.",
+  "podobne": "Karta „Siła względem złota i akcji” w goldView.ts już pokazuje BTC, Nasdaq i S&P 500 w relacji do złota z przełącznikami. equityData.ts już ładuje SOXX i VNQ z Yahoo Finance (parseYahoo, loadEquity).",
+  "dane": "CAT (Caterpillar) z https://query1.finance.yahoo.com, darmowe, bez klucza, opóźnione, cena zamknięcia w USD, dane dzienne historyczne. Aplikacja nie ma CAT jeszcze – trzeba dodać symbol do istniejącego mechanizmu equityData.ts.",
+  "ryzyka": "CAT to jedna spółka, nie cały przemysł CAPEX AI – może mylić jako barometr AI. Opisać jako pojedynczy wskaźnik CAPEX, nie sygnał do BTC, i unikać słowa „AI” w opisie warunku. Dane opóźnione; relacja z BTC może być słaba.",
+  "pliki": [
+   "src/core/equityData.ts",
+   "src/features/macro/goldView.ts",
+   "src/features/layout.ts"
   ]
  }
 ]
