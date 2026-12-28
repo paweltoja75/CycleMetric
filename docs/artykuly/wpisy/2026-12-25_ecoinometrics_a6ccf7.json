@@ -1,0 +1,135 @@
+{
+ "streszczenie": "Artykuł opisuje nagły wzrost Bitcoina do ok. 50 000 USD w Boże Narodzenie, mimo że w ciągu ostatnich 30 dni z ETF‑ów wypłynęło 57 000 BTC. Autor podkreśla, że dwa dni napływów przed świętami zrównoważyły wcześniejsze odpływy, co dało krótkotrwałe ożywienie, ale równocześnie wskazuje na kruchą równowagę. Porównuje wyniki BTC (‑44 % YTD) z innymi aktywami – złoto (‑16 % YTD), Nasdaq 100 (+11 % YTD) – i zwraca uwagę na dominujące czynniki makro: rosnące stopy procentowe i inflację, prognozując dalsze podwyżki w 2027 r. Wnioskiem jest ostrożny optymizm: krótkoterminowy „Christmas bump” może się utrzymać, jeśli napływy ETF będą kontynuowane, ale długoterminowo potrzebny jest spadek stóp i inflacji.",
+ "teza_glowna": "Świąteczny wzrost Bitcoina do 50 000 USD jest krótkotrwały i zależy od dalszych napływów z ETF‑ów oraz od perspektyw podwyżek stóp procentowych w 2027 r.",
+ "nastawienie": "mieszany",
+ "horyzont": "tygodnie",
+ "kluczowe_punkty": [
+  "Bitcoin osiągnął 50 000 USD w Boże Narodzenie, po wcześniejszym poziomie 46 000 USD.",
+  "W ciągu ostatnich 30 dni z ETF‑ów wypłynęło 57 000 BTC, ale dwa dni napływów przed świętami zrównoważyły wcześniejsze odpływy.",
+  "BTC jest down 44 % YTD, podczas gdy złoto spadło 16 % YTD, a Nasdaq 100 wzrósł 11 % YTD.",
+  "Inflacja PCE spadła z 3,9 % w październiku do 3,8 % w listopadzie, ale inflacja bazowa rośnie (z 3 % do 3,4 % w czterech miesiącach).",
+  "17 z 18 członków Fed prognozuje podwyżkę stóp o co najmniej 0,5 % do końca 2027 r.",
+  "Autor sugeruje, że dalszy spadek stóp byłby bardziej korzystny dla BTC niż dalszy wzrost AI‑napędzonych akcji."
+ ],
+ "liczby": [
+  {
+   "co": "cena BTC (Christmas morning)",
+   "wartosc": "50 000 USD (2026‑12‑25)"
+  },
+  {
+   "co": "cena BTC (poniedziałkowy poziom przed wzrostem)",
+   "wartosc": "46 000 USD (2026‑12‑22)"
+  },
+  {
+   "co": "netto wypływ BTC z ETF w 30 dni",
+   "wartosc": "‑57 000 BTC (2026‑12‑‑)"
+  },
+  {
+   "co": "zmiana ceny BTC YTD",
+   "wartosc": "‑44 % (2026‑01‑01 do 2026‑12‑25)"
+  },
+  {
+   "co": "zmiana ceny złota YTD",
+   "wartosc": "‑16 % (2026‑01‑01 do 2026‑12‑25)"
+  },
+  {
+   "co": "zmiana ceny Nasdaq‑100 YTD",
+   "wartosc": "+11 % (2026‑01‑01 do 2026‑12‑25)"
+  },
+  {
+   "co": "inflacja PCE listopad 2026",
+   "wartosc": "3,8 % (r/r)"
+  },
+  {
+   "co": "inflacja PCE październik 2026",
+   "wartosc": "3,9 % (r/r)"
+  },
+  {
+   "co": "inflacja bazowa cztery miesiące (okres)",
+   "wartosc": "3 % → 3,4 %"
+  },
+  {
+   "co": "liczba Fed‑owców prognozujących podwyżkę ≥0,5 %",
+   "wartosc": "17 z 18 (2026‑12‑)"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "Cena BTC",
+   "definicja": "Aktualna cena rynkowa w USD",
+   "odczyt_teraz": "50 000 USD",
+   "interpretacja": "Wskazuje na krótkoterminowy wzrost, ale wciąż poniżej średniej 200‑tygodniowej",
+   "nowy": false
+  },
+  {
+   "nazwa": "ETF Flow (netto) 30‑dni",
+   "definicja": "Różnica przyrostu i odpływu BTC z funduszy ETF",
+   "odczyt_teraz": "‑57 000 BTC",
+   "interpretacja": "Silny presja sprzedażowa, choć ostatnie dwa dni przyniosły napływy równoważące",
+   "nowy": false
+  },
+  {
+   "nazwa": "PCE Inflation",
+   "definicja": "Headline Personal Consumption Expenditures inflation r/r",
+   "odczyt_teraz": "3,8 % (listopad)",
+   "interpretacja": "Wciąż ponad podwójną stawkę docelową Fed, podtrzymuje wysokie stopy",
+   "nowy": false
+  },
+  {
+   "nazwa": "Core Inflation Trend",
+   "definicja": "Inflacja bazowa (bez żywności i energii) r/r",
+   "odczyt_teraz": "3 % → 3,4 % w czterech miesiącach",
+   "interpretacja": "Trend rosnący, sygnał dalszych podwyżek stóp",
+   "nowy": false
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "ETF inflows > 0 przez kolejne 5 dni",
+   "to": "BTC może utrzymać powyżej 50 k",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": ">",
+     "prog": 50000
+    }
+   ]
+  },
+  {
+   "jesli": "ETF net outflows > 20000 BTC w kolejnym tygodniu",
+   "to": "spadek ceny poniżej 45 k",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": "<",
+     "prog": 45000
+    }
+   ]
+  }
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "On-chain i ETF → Szczegóły on-chain",
+   "co_wyjasnia": "Prezentuje przepływy BTC z ETF‑ów, które autor opisuje jako kluczowy czynnik krótkoterminowego ruchu.",
+   "sugestia": "dodaj serię \"Świąteczne napływy ETF\" z wyróżnieniem dwóch dni przedświątecznych, umożliwiając szybkie porównanie z historycznymi oknami świątecznymi",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "istniejąca karta \"Przepływy ETF\"",
+   "forma": "nowa seria na istniejącym wykresie",
+   "status": "rozszerza",
+   "istnieje": "Przepływy ETF"
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-a6ccf7bbbf83",
+  "kind": "art",
+  "title": "Bitcoin's Christmas Bump",
+  "ch": "Ecoinometrics",
+  "date": "2026-12-25",
+  "pub": "2026-12-25T13:31:13Z",
+  "url": "https://ecoinometrics.substack.com/p/bitcoins-christmas-bump",
+  "file": "wpisy/2026-12-25_ecoinometrics_a6ccf7.md"
+ }
+}

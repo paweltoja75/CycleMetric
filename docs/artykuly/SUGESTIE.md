@@ -70,6 +70,7 @@ Generowane automatycznie (automat artykułów, Groq).
 - rozbuduj kartę "Realized price" o wykres miesięcznej liczby dni poniżej tego poziomu oraz historię bear marketów · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z‑Score, Koszt nabycia holderów · forma: nowa seria na istniejącym wykresie ([2020-01-05 · Benjamin Cowen: raporty](wpisy/2020-01-05_benjamin-cowen-raporty_1eadb3.md))
 
 ## On-chain i ETF → Szczegóły on-chain
+- dodaj serię "Świąteczne napływy ETF" z wyróżnieniem dwóch dni przedświątecznych, umożliwiając szybkie porównanie z historycznymi oknami świątecznymi · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: istniejąca karta "Przepływy ETF" · forma: nowa seria na istniejącym wykresie ([2026-12-25 · Ecoinometrics](wpisy/2026-12-25_ecoinometrics_a6ccf7.md))
 - Dodanie wykresu dziennych przepływów ETF (inflow/outflow) z możliwością filtrowania po funduszach · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Istniejący wskaźnik MVRV Z‑Score oraz przepływy ETF · forma: rozbudowa istniejącej karty | nowa seria na wykresie ([2026-12-21 · Przegląd newsów](wpisy/2026-12-21_przegl-d-news-w_news-2.md))
 
 ## Pomysły ogólne

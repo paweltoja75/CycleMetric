@@ -27,19 +27,21 @@
   "a-0b498998ce88",
   "a-849498f3ce09",
   "a-6082e8caab7b",
-  "a-91c7bc21fe9b"
+  "a-91c7bc21fe9b",
+  "a-a6ccf7bbbf83"
  ],
  "bledy": {},
  "dzis": [
-  1798401230.2313566
+  1798401230.2313566,
+  1798421042.4879582
  ],
  "proby": {
   "a-6082e8caab7b": 1798109084.7435627,
   "a-91c7bc21fe9b": 1798248274.0083191
  },
  "rss_bledy": {
-  "Ecoinometrics": "2026-12-27: HTTP Error 403: Forbidden",
-  "CoinDesk": "2026-12-27: HTTP Error 429: Too Many Requests"
+  "Lyn Alden": "2026-12-28: not well-formed (invalid token): line 1, column 119",
+  "CoinDesk": "2026-12-28: HTTP Error 429: Too Many Requests"
  },
  "przeglad_at": 1798401230.231355,
  "pauza_do": 1798199558.36615
