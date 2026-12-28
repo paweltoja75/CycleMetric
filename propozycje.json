@@ -207,18 +207,113 @@
   "przegladarka": "success"
  },
  {
+  "issue": 327,
+  "punkt": "2",
+  "galaz": "automat/propozycja-52377200842",
+  "commit": "61859db9d9",
+  "tytul": "Dodanie rocznej zmiany wydatków PCE w latach przedwyborczych",
+  "zmiany": "new",
+  "co_nowego": [
+   "Dodano analizę rocznej zmiany wydatków konsumpcyjnych (PCE) w latach przedwyborczych w Zegarze koniunktury USA."
+  ],
+  "zmienione": [
+   "src/core/macroData.ts +1 -0",
+   "src/features/macro/businessView.ts +2 -0",
+   "src/i18n/dict.txt +4 -0",
+   "src/math/pcePreElection.ts +16 -0",
+   "tests/pcePreElection.test.ts +32 -0"
+  ],
+  "plan": "W src/core/macroData.ts dodamy serię PCE, a w src/features/macro/businessView.ts umieścimy wskaźnik i podsumowanie rocznej dynamiki PCE w latach przedwyborczych. Użytkownik zobaczy dedykowaną podskładową w Zegarze koniunktury USA.",
+  "podobne": "Zegar koniunktury USA w src/features/macro/businessView.ts oraz wskaźniki makro z FRED.",
+  "dane": "Seria PCE z FRED (miesięczna, mld USD), cykl prezydencki z src/math/cycleStats.ts.",
+  "ryzyka": "Nominalny wzrost PCE występuje stale, dlatego należy badać roczną dynamikę (YoY) oraz filtrować lata przedwyborcze.",
+  "pliki": [
+   "src/core/macroData.ts",
+   "src/features/macro/businessView.ts"
+  ],
+  "fred_istnieje": [
+   "PCE"
+  ],
+  "zarzuty": [
+   "Błąd w logice identyfikacji roku przedwyborczego: warunek `year % 4 === 3` klasyfikuje wyłącznie lata 2003, 2007, 2011, 2015, 2019, 2023 jako 'przedwyborcze', podczas gdy rzeczywiste amerykańskie wybory prezydenckie odbywają się w latach przedzielonych rzędem X2 (np. 2000, 2004, ..., 2024). Rok 2024 (wybory) ma remainder 0, rok 2023 to po prostu 'po wyborach poprzedniego cyklu' (mimo że przed wybo"
+  ]
+ },
+ {
   "issue": 325,
   "punkt": "8",
-  "bez_kodu": "Kod nie przeszedł testów mimo poprawek.",
-  "przyczyna": "FAIL tests/jarvisExport.test.ts › Pokrycie kart i wykresów › każda pozycja przełącznika na wykresie ma serie | AssertionError: gold: expected 0 to be greater than 1",
-  "plan": "1. W src/core/equityData.ts dodać symbol CAT do listy spółek ładowanych z Yahoo i wyeksponować funkcję pobierania serii CAT. 2. W src/features/macro/goldView.ts (karta Siła względem złota i akcji) dodać przełącznik z serią CAT względem BTC (stosunek CAT/BTC lub oba znormalizowane do pierwszego punktu), żeby użytkownik widział zgodność CAPEX przemysłowego z BTC. 3. Sprawdzić src/features/layout.ts, że przełącznik mieści się w istniejącej podzakładce bez nowej zakładki. 4. Dodać nowy test w nowym pliku tests/, importujący prawdziwą funkcję z equityData.ts. 5. Przegląd układu: scalić z wykresem złota/akcji, nie tworzyć nowej karty.",
-  "podobne": "Karta „Siła względem złota i akcji” w goldView.ts już pokazuje BTC, Nasdaq i S&P 500 w relacji do złota z przełącznikami. equityData.ts już ładuje SOXX i VNQ z Yahoo Finance (parseYahoo, loadEquity).",
-  "dane": "CAT (Caterpillar) z https://query1.finance.yahoo.com, darmowe, bez klucza, opóźnione, cena zamknięcia w USD, dane dzienne historyczne. Aplikacja nie ma CAT jeszcze – trzeba dodać symbol do istniejącego mechanizmu equityData.ts.",
-  "ryzyka": "CAT to jedna spółka, nie cały przemysł CAPEX AI – może mylić jako barometr AI. Opisać jako pojedynczy wskaźnik CAPEX, nie sygnał do BTC, i unikać słowa „AI” w opisie warunku. Dane opóźnione; relacja z BTC może być słaba.",
+  "bez_kodu": "Wprowadzenie akcji pojedynczej spółki przemysłowej (Caterpillar) do karty Siła względem złota i akcji zaburza spójność modułu opartego na szerokich indeksach oraz wymaga decyzji Saz odnośnie śledzenia pojedynczych tickerów z NYSE.",
+  "przyczyna": "",
+  "plan": "Decyzja czy monitorować zamówienia infrastrukturalne AI przez oficjalne serie makro FRED (np. zamówienia dóbr kapitałowych) i istniejący moduł Big Tech CAPEX, czy rozbudować equityData o CAT z uwzględnieniem rejestracji serii w JARVIS (jarvisCards i jarvisSeries).",
+  "podobne": "Karta Siła względem złota i akcji (src/features/macro/goldView.ts), moduł wydatków inwestycyjnych Big Tech (src/core/bigTechCapex.ts) oraz analiza SOXX w Kolejności dołków (src/features/macro/businessView.ts).",
+  "dane": "Notowania akcji CAT wymagałyby nowego źródła w equityData.ts (Yahoo Finance / Stooq). Aplikacja posiada już agregat realnego CAPEX i długu spółek AI (bigTechCapex.ts) oraz serie zamówień dóbr trwałych w FRED.",
+  "ryzyka": "Akcje Caterpillar zależą od globalnego cyklu budowlanego i surowcowego, a nie tylko centrów danych AI. Wprowadzenie nowego trybu wykresu bez pełnej definicji serii w jarvisCards i jarvisSeries powoduje regresję w tests/jarvisExport.test.ts.",
   "pliki": [
-   "src/core/equityData.ts",
    "src/features/macro/goldView.ts",
-   "src/features/layout.ts"
+   "src/core/equityData.ts",
+   "src/core/bigTechCapex.ts",
+   "src/core/jarvisCards.ts",
+   "src/core/jarvisSeries.ts",
+   "src/features/macro/businessView.ts",
+   "src/math/signals2112.ts"
+  ]
+ },
+ {
+  "issue": 326,
+  "punkt": "4",
+  "bez_kodu": "Nie wiadomo, czy aplikacja ma darmowe dane o rezerwach stablecoinów na giełdach (a nie tylko ich ogólnej podaży); konieczne jest sprawdzenie źródeł i ewentualnie nowe endpointy, co nie jest małą zmianą w istniejącym pliku.",
+  "przyczyna": "",
+  "plan": "Przeczytać pliki z danymi on-chain i widok Szczegółów on-chain, sprawdzić czy istnieje seria rezerw stablecoinów na giełdach; jeśli tak – dodać ją jako nową linię do istniejącego wykresu podaży stablecoinów; jeśli nie – znaleźć darmowe źródło lub stwierdzić brak danych.",
+  "podobne": "Karta Podaż stablecoinów w Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain już pokazuje podaż stablecoinów, SSR i dominację względem BTC.",
+  "dane": "W pokazanych plikach nie ma pewnej serii rezerw stablecoinów na giełdach: chainExtra.ts ma parseStables (podaż), onchainData.ts ma ONCHAIN_SERIES z bitcoin-data.com, onchainExtra.ts ma dodatkowe serie BGeometrics – czego brakuje to rezerwy na giełdach i jednostka/okres ich dostępności.",
+  "ryzyka": "Mylić podaż z rezerwami na giełdach albo dodać serię z dużymi przerwami, co będzie mylić użytkownika; należy unikać zmyślanych wartości i pokazywać „brak danych”, gdy serii nie ma.",
+  "pliki": [
+   "src/core/onchainData.ts",
+   "src/core/chainExtra.ts",
+   "src/core/onchainExtra.ts",
+   "src/features/risk/onchainView.ts",
+   "src/features/risk/chainExtraView.ts"
+  ]
+ },
+ {
+  "issue": 326,
+  "punkt": "5",
+  "bez_kodu": "Recenzja odrzuciła zmianę.",
+  "przyczyna": "Recenzent odrzucił zmianę: Błąd w logice współdziałania przełączników: włączanie VIX wymusza wyłączenie Asymetrii NDX i odwrotnie. Sugestia głosiła 'dodać serię', implikując możliwość jednoczesnego wyświetlania (np. porównania BTC z akcjami, złotem i VIX na jednym wykresie). Wymuszające wyłączanie uniemożliwia analizę korelacji BTC z akcjami i złotem w kontekście wzrostu VIX, co jest głównym celem",
+  "plan": "W zakładce Analiza → Makro → Rynki → Powiązania i korelacje (przełącznik korelacji w correlationView.ts) dodamy opcję nałożenia serii VIX (VIXCLS z FRED) na prawej osi wykresu korelacji, wraz z etykietą i czytelnym formatowaniem punktów indeksu.",
+  "podobne": "Wykres korelacji kroczącej w src/features/macro/correlationView.ts (mountCorrelation) oraz wykorzystanie VIX w src/features/macro/linksNow.ts.",
+  "dane": "Seria VIXCLS z FRED (CBOE Volatility Index, jednostka: punkty indeksu, częstotliwość dzienna 'D', dane od 1990 r.), pobierana przez macroData.ts i zapisywana w stanie aplikacji macro.VIXCLS.pts.",
+  "ryzyka": "VIX ma skalę punktową (zwykle 10–80), podczas gdy korelacja mieści się w zakresie -1 do +1. VIX musi bezwzględnie trafić na osobną oś (axis 'R'), aby nie zniekształcić skali korelacji.",
+  "pliki": [
+   "src/features/macro/correlationView.ts",
+   "src/core/macroData.ts",
+   "src/math/stats.ts"
+  ],
+  "zarzuty": [
+   "Błąd w logice współdziałania przełączników: włączanie VIX wymusza wyłączenie Asymetrii NDX i odwrotnie. Sugestia głosiła 'dodać serię', implikując możliwość jednoczesnego wyświetlania (np. porównania BTC z akcjami, złotem i VIX na jednym wykresie). Wymuszające wyłączanie uniemożliwia analizę korelacji BTC z akcjami i złotem w kontekście wzrostu VIX, co jest głównym celem sugestii.",
+   "Zmiana formatu osi Y z lewej (`fmtL`) z `${v.toFixed(1)}x` na `v.toFixed(1)` zmienia istniejące zachowanie aplikacji dla trybu Asymetrii NDX (gdy VIX jest wyłączony), co jest niezamierzoną zmianą funkcji (regresją), a nie częścią sugerowanej modyfikacji."
+  ]
+ },
+ {
+  "issue": 327,
+  "punkt": "1",
+  "bez_kodu": "Recenzja odrzuciła zmianę.",
+  "przyczyna": "Recenzent odrzucił zmianę: Brak implementacji serii EPU (USEPUINDXD) w module src/math/macroStress – test odwołuje się do tej serii, a ona nie istnieje, co spowoduje błąd kompilacji lub niepowodzenie testu.; Funkcja `derived` nie jest eksportowana w macroStress (importowana w stressView.ts), co prowadzi do błędu przy budowie aplikacji.; Test używa sztywno zakodowanych oczekiwanych wartości (wartoś",
+  "plan": "1. W src/core/macroData.ts sprawdź MACRO_SERIES i dopisz serię EPU dla USA z prawdziwym symbolem FRED, jednostką i częstotliwością (skrypt zweryfikuje, czy seria istnieje; nie zgaduj symbolu). 2. W src/features/macro/stressView.ts dodaj EPU jako nową serię na istniejącym wykresie stresu, żeby użytkownik widział niepewność polityczną obok innych wskaźników. 3. Dodaj polski opis i etykietę do slownik (tekst UI). 4. Dodaj nowy test w tests/ dla obsługi serii EPU. Skrypt zaktualizuje layoutInfo.ts i mapę aplikacji.",
+  "podobne": "Aplikacja już ma kartę „Stres finansowy i recesja” (Analiza → Makro → Płynność → Stopy i stres) z plikiem src/features/macro/stressView.ts i logiką w src/math/macroStress.ts; przyjmuje serie FRED z src/core/macroData.ts (MACRO_SERIES).",
+  "dane": "Seria Indeksu Niepewności Politycznej (EPU) dla USA z FRED (api.stlouisfed.org / fred.stlouisfed.org) – symbol i częstotliwość do potwierdzenia w MACRO_SERIES, jednostka: indeks punktowy, dane historyczne od ok. 1985; w aplikacji jeszcze nie widziane w MACRO_SERIES.",
+  "ryzyka": "EPU może rosnąć z wielu powodów (nie tylko wybory), więc samo w sobie nie dowodzi słabszego popytu na BTC; należy opisać je jako kontekst, nie sygnał, i unikać powiązania przyczynowego bez danych. Brak symbolu FRED w kodzie = brak danych do wykresu.",
+  "pliki": [
+   "src/core/macroData.ts",
+   "src/features/macro/stressView.ts",
+   "src/math/macroStress.ts",
+   "src/features/layout.ts",
+   "src/features/layoutInfo.ts"
+  ],
+  "zarzuty": [
+   "Brak implementacji serii EPU (USEPUINDXD) w module src/math/macroStress – test odwołuje się do tej serii, a ona nie istnieje, co spowoduje błąd kompilacji lub niepowodzenie testu.",
+   "Funkcja `derived` nie jest eksportowana w macroStress (importowana w stressView.ts), co prowadzi do błędu przy budowie aplikacji.",
+   "Test używa sztywno zakodowanych oczekiwanych wartości (wartość 129 i score 1) bez uzasadnienia, co czyni go kruchym i podatnym na niepowodzenia przy zmianie logiki obliczeń.",
+   "Zmiana UI w stressView.ts wprowadza wyświetlanie wykresu (spark) bez sprawdzenia, czy `pts` zawiera co najmniej dwa punkty – może generować nieczytelny wykres lub błąd przy pustych danych."
   ]
  }
 ]
