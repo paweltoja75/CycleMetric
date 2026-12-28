@@ -3164,3 +3164,6 @@ powyżej #lat|over #years
 Bez transakcji|No transactions
 Po podatku Belki (#) przy sprzedaży dziś|After the Polish capital gains tax (#) if sold today
 Ustaw kwotę bazową DCA i dodaj pierwszy zakup w Kuli Śnieżnej.|Set the DCA base amount and add your first purchase in Snowball.
+Utracona dekada (S&P 70.)|Lost Decade (S&P 70s)
+S&P 500 z lat 70.|S&P 500 from the 1970s
+Porównaj:|Compare:

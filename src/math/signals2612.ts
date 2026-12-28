@@ -131,6 +131,18 @@ export function sincePeak(pts: Point[]): PeakPath | null {
   };
 }
 
+/** Czy rynek był w režimie „utraconej dekady” (boczny, bez wyraźnego trendu): zakres cen w okresie nie przekracza progu. */
+export function lostDecadeRegime(pts: Point[]): { lateral: boolean; rangePct: number } {
+  if (!pts.length) return { lateral: false, rangePct: 0 };
+  let min = pts[0][1], max = pts[0][1];
+  for (const [, v] of pts) {
+    if (v < min) min = v;
+    if (v > max) max = v;
+  }
+  const rangePct = min > 0 ? ((max - min) / min) * 100 : 0;
+  return { lateral: rangePct <= 50, rangePct };
+}
+
 /** Ile punktów PKB inwestycji przypada na punkt wzrostu (ICOR, średnie z `n` lat). Im więcej, tym mniej wydajny kapitał (#306.4). */
 export function icor(share: Point[], gdp: Point[], n = 5): { year: number; share: number; growth: number; icor: number | null } | null {
   const g = new Map(gdp.map(([t, v]) => [new Date(t).getUTCFullYear(), v]));

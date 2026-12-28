@@ -21,6 +21,7 @@ const ycol = (y: number) => YCOL[(((y - 2011) % YCOL.length) + YCOL.length) % YC
 /** Aktywo w trybie „Rok do roku” (sugestie #57, #61): BTC albo indeksy z FRED. */
 type YAsset = 'btc' | 'spx' | 'ndx' | 'dxy';
 let yAsset: YAsset = 'btc';
+let sp70 = false;
 // Dolar (sugestie #240.3, #236): cykl prezydencki DXY obok BTC i S&P 500. DXY z Yahoo od 1971 r., zapas: szeroki indeks z FRED.
 export const YASSETS: Array<[YAsset, string]> = [['btc', 'BTC'], ['spx', 'S&P 500'], ['ndx', 'Nasdaq'], ['dxy', 'Dolar']];
 let dxyTried = false;
@@ -78,6 +79,19 @@ function buildYears(): { lines: LineSeries[]; today: number; all: number[]; html
   const lines: LineSeries[] = ys
     .filter((y) => sel.includes(y.year))
     .map((y) => ({ name: String(y.year), color: ycol(y.year), axis: 'R' as const, pts: y.pts, width: y.year === cur ? 2.6 : 1.4, fmt: pctM }));
+  // S&P 500 z lat 70. jako porównanie (utracona dekada)
+  if (sp70) {
+    const sp = getData().macro?.SP500?.pts ?? [];
+    const start70 = Date.UTC(1970, 0, 1);
+    const end70 = Date.UTC(1979, 11, 31, 23, 59, 59);
+    const sp70s = sp.filter(([t]) => t >= start70 && t <= end70);
+    if (sp70s.length) {
+      const spYears = yearSeries(sp70s);
+      for (const y of spYears) {
+        lines.push({ name: `S&P ${y.year}`, color: '#94a3b8', axis: 'R', pts: y.pts, width: 1, dash: [4, 3], fmt: pctM });
+      }
+    }
+  }
   // średnia tylko z lat zamkniętych (bieżący rok porównujemy ze średnią, więc go nie wliczamy)
   const mode = avgMode();
   const avg = mode === 'off' ? null : yearAverage(ys.filter((y) => sel.includes(y.year) && y.complete));
@@ -250,6 +264,7 @@ export function mountCycles(el: HTMLElement): void {
         `<button class="chip" data-yr="all" style="min-height:34px">Wszystkie</button><button class="chip" data-yr="none" style="min-height:34px">Wyczyść</button>` +
         `<div class="pills" style="width:100%;padding:2px 0">${YASSETS.map(([k, l]) => `<button data-yas="${k}" class="${k === yAsset ? 'on' : ''}">${l}</button>`).join('')}</div>` +
         `<div class="pills" style="width:100%;padding:2px 0"><span class="sm" style="align-self:center;flex:none">Cykl prezydencki:</span>${PRESETS.map(([k, l]) => `<button data-ypre="${k}">${l}</button>`).join('')}</div>` +
+        `<div class="pills" style="width:100%;padding:2px 0"><span class="sm" style="align-self:center;flex:none">Porównaj:</span><button data-sp70="1" class="${sp70 ? 'on' : ''}">S&amp;P 500 z lat 70.</button></div>` +
         `<div class="pills" style="width:100%;padding:2px 0"><span class="sm" style="align-self:center;flex:none">Średnia:</span>${([['off', 'brak'], ['avg', 'linia'], ['band', 'linia + pas']] as const).map(([k, l]) => `<button data-cyavg="${k}" class="${avgMode() === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
       yBox.querySelectorAll<HTMLButtonElement>('[data-yas]').forEach((bt) => {
         bt.onclick = () => {
@@ -261,6 +276,9 @@ export function mountCycles(el: HTMLElement): void {
       yBox.querySelectorAll<HTMLButtonElement>('[data-ypre]').forEach((bt) => {
         // lata tego samego roku kadencji co wybrany + bieżący rok, żeby porównać go ze średnią
         bt.onclick = () => { const k = Number(bt.dataset.ypre); const cur = new Date().getUTCFullYear(); saveYears(y.all.filter((v) => presYear(v) === k || v === cur)); refresh(); };
+      });
+      yBox.querySelectorAll<HTMLButtonElement>('[data-sp70]').forEach((bt) => {
+        bt.onclick = () => { sp70 = !sp70; refresh(); };
       });
       yBox.querySelectorAll<HTMLButtonElement>('[data-cyavg]').forEach((bt) => {
         bt.onclick = () => { localStorage.setItem(AVG_KEY, bt.dataset.cyavg!); refresh(); };
