@@ -6,6 +6,11 @@
    "ostatnio": "2026-12-28"
   },
   {
+   "tekst": "Sprawdź, czy każdy wymagany fragment tekstu występuje w kodzie dokładnie tyle razy, ile nakazują testy.",
+   "ile": 4,
+   "ostatnio": "2026-12-28"
+  },
+  {
    "tekst": "Usuwaj nieużywane zmienne i parametry, które kompilator TypeScript zgłasza jako niewykorzystane.",
    "ile": 2,
    "ostatnio": "2026-12-28"
@@ -21,11 +26,6 @@
    "ostatnio": "2026-12-28"
   },
   {
-   "tekst": "Sprawdź, czy każdy wymagany fragment tekstu występuje w kodzie dokładnie tyle razy, ile nakazują testy.",
-   "ile": 2,
-   "ostatnio": "2026-12-26"
-  },
-  {
    "tekst": "Używaj identyfikatorów danych dostarczanych przez aplikację zamiast własnych stałych makro.",
    "ile": 1,
    "ostatnio": "2026-12-28"
@@ -37,6 +37,21 @@
   },
   {
    "tekst": "Sprawdzaj eksporty z modułów oraz unikaj wielokrotnego deklarowania tych samych nazw w pliku.",
+   "ile": 1,
+   "ostatnio": "2026-12-28"
+  },
+  {
+   "tekst": "Realizuj w pełni wymagane wskaźniki i porównania historyczne w kodzie, zamiast stosować uproszczone filtry.",
+   "ile": 1,
+   "ostatnio": "2026-12-28"
+  },
+  {
+   "tekst": "Uwzględniaj wszystkie wymagane identyfikatory serii w tablicach konfiguracyjnych wykresów.",
+   "ile": 1,
+   "ostatnio": "2026-12-28"
+  },
+  {
+   "tekst": "Zapewniaj poprawne pobieranie danych, aby tablice dla serii wykresów zawierały wymagane elementy.",
    "ile": 1,
    "ostatnio": "2026-12-28"
   },
