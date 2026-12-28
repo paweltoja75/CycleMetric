@@ -11,17 +11,27 @@
    "ostatnio": "2026-12-28"
   },
   {
+   "tekst": "Sprawdzaj poprawność algorytmów obliczeniowych, aby wyniki odpowiadały założeniom testów.",
+   "ile": 4,
+   "ostatnio": "2026-12-28"
+  },
+  {
+   "tekst": "Pilnuj poprawności składniowej kodu TypeScript i konstrukcji JSX, unikając błędów zagnieżdżania.",
+   "ile": 3,
+   "ostatnio": "2026-12-28"
+  },
+  {
+   "tekst": "Sprawdzaj eksporty z modułów oraz unikaj wielokrotnego deklarowania tych samych nazw w pliku.",
+   "ile": 3,
+   "ostatnio": "2026-12-28"
+  },
+  {
    "tekst": "Usuwaj nieużywane zmienne i parametry, które kompilator TypeScript zgłasza jako niewykorzystane.",
    "ile": 2,
    "ostatnio": "2026-12-28"
   },
   {
-   "tekst": "Pilnuj poprawności składniowej kodu TypeScript i konstrukcji JSX, unikając błędów zagnieżdżania.",
-   "ile": 2,
-   "ostatnio": "2026-12-28"
-  },
-  {
-   "tekst": "Sprawdzaj poprawność algorytmów obliczeniowych, aby wyniki odpowiadały założeniom testów.",
+   "tekst": "Weryfikuj warunki logiczne i flagi boolowskie w implementacji, aby spełniały oczekiwania testów.",
    "ile": 2,
    "ostatnio": "2026-12-28"
   },
@@ -32,11 +42,6 @@
   },
   {
    "tekst": "Dodawaj nowe właściwości do definicji interfejsu lub typu przed ich użyciem w obiekcie.",
-   "ile": 1,
-   "ostatnio": "2026-12-28"
-  },
-  {
-   "tekst": "Sprawdzaj eksporty z modułów oraz unikaj wielokrotnego deklarowania tych samych nazw w pliku.",
    "ile": 1,
    "ostatnio": "2026-12-28"
   },
@@ -52,6 +57,16 @@
   },
   {
    "tekst": "Zapewniaj poprawne pobieranie danych, aby tablice dla serii wykresów zawierały wymagane elementy.",
+   "ile": 1,
+   "ostatnio": "2026-12-28"
+  },
+  {
+   "tekst": "Implementuj pobieranie i parsowanie nowych danych w warstwie API przed ich użyciem w widokach aplikacji.",
+   "ile": 1,
+   "ostatnio": "2026-12-28"
+  },
+  {
+   "tekst": "Przypisuj serie danych o różnych jednostkach miary do osobnych osi w konfiguracji wykresów.",
    "ile": 1,
    "ostatnio": "2026-12-28"
   },
@@ -77,11 +92,6 @@
   },
   {
    "tekst": "Zapewniaj zgodność typów danych przy przekazywaniu tablic do funkcji, stosując odpowiednie mapowanie.",
-   "ile": 1,
-   "ostatnio": "2026-12-24"
-  },
-  {
-   "tekst": "Weryfikuj warunki logiczne i flagi boolowskie w implementacji, aby spełniały oczekiwania testów.",
    "ile": 1,
    "ostatnio": "2026-12-24"
   }
