@@ -1,5 +1,5 @@
 import { getData, subscribe } from '../../core/store';
-import { globalLiquidity, globalParts, netLiquidity, tgaBn } from '../../math/liquidity';
+import { globalLiquidity, globalParts, netLiquidity, tgaBn, liquidityRiskScore, liquidityRiskScoreSeries } from '../../math/liquidity';
 import { changeOver, pctOver, valueAt, yoy, type Point } from '../../math/stats';
 import { cagr } from '../../math/cycleMetrics';
 import { QT_PERIODS, pathFrom, qtCompare } from '../../math/signals2112';
@@ -54,6 +54,16 @@ function stableRow(): string {
   if (!l) return '';
   const c = pctOver(s, 91);
   return rowHtml('Stablecoiny (USDT, USDC i inne)', bnUsd(l[1]), `dolary już wpuszczone do krypto · 13 tyg. ${c == null ? '—' : sgn(c, 1, '%')}<br>Gdy rosną razem z płynnością Fed, to podwójne wsparcie dla BTC. Źródło: DefiLlama`, s);
+}
+
+function liquidityRiskScoreRow(): string {
+  const net = netLiquidity(pts('WALCL'), pts('WTREGEN'), pts('RRPONTSYD'));
+  const m2 = yoy(pts('M2SL'));
+  const score = liquidityRiskScore(net, m2);
+  if (score == null) return '';
+  const riskLabel = score > 0.7 ? 'wysokie (restrykcyjne)' : score < 0.3 ? 'niskie (sprzyja ekspansji)' : 'umiarkowane';
+  const hist = liquidityRiskScoreSeries(net, m2);
+  return rowHtml('Liquidity Risk Score (LRS)', fx(score, 2), `ocena otoczenia makro: ${riskLabel} · 0 = pełna ekspansja, 1 = silny ucisk`, hist);
 }
 
 function overlaySeries(): LineSeries | null {
@@ -215,6 +225,7 @@ function summaryHtml(): string {
   ${chinaRow()}
   ${ticRow()}
   ${stableRow()}
+  ${liquidityRiskScoreRow()}
   ${somaRow()}
   <p class="sm">Płynność netto = bilans Fed − TGA − reverse repo. To przybliżenie płynności w systemie USA. Związek z BTC jest luźny i z opóźnieniem, nie działa liniowo.</p></div>
   <div class="card"><div class="row"><h2>Składowe makro</h2><span class="chip">FRED</span></div>

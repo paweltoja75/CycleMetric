@@ -58,3 +58,30 @@ export function globalParts(net: Point[], ecb: Point[], eurusd: Point[], boj: Po
   if (e == null || f1 == null || j == null || f2 == null) return null;
   return { fed: n[1], ecb: (e / 1000) * f1, boj: j / (10 * f2) };
 }
+
+/**
+ * Wskaźnik ryzyka płynności (Liquidity Risk Score, 0–1) na podstawie zmiany płynności netto i M2.
+ * 0 = luźne otoczenie (ekspansja), 1 = restrykcyjne otoczenie (ucisk makro).
+ */
+export function liquidityRiskScore(net: Point[], m2: Point[]): number | null {
+  if (!net.length || !m2.length) return null;
+  const nLast = net[net.length - 1][1];
+  const nPrev = net.filter(([t]) => t <= net[net.length - 1][0] - 91 * 86400000).at(-1)?.[1] ?? net[0][1];
+  const mLast = m2[m2.length - 1][1];
+  const netChg = (nLast - nPrev) / Math.abs(nPrev || 1);
+  const scoreRaw = 0.5 - (netChg * 5 + (mLast - 5) / 20);
+  return Math.max(0, Math.min(1, scoreRaw));
+}
+
+export function liquidityRiskScoreSeries(net: Point[], m2: Point[]): Point[] {
+  const out: Point[] = [];
+  if (!net.length || !m2.length) return out;
+  for (const [t, nVal] of net) {
+    const prev = net.filter(([x]) => x <= t - 91 * 86400000).at(-1)?.[1] ?? net[0][1];
+    const mVal = valueAt(m2, t) ?? m2[0][1];
+    const netChg = (nVal - prev) / Math.abs(prev || 1);
+    const scoreRaw = 0.5 - (netChg * 5 + (mVal - 5) / 20);
+    out.push([t, Math.max(0, Math.min(1, scoreRaw))]);
+  }
+  return out;
+}

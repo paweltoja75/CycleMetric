@@ -3169,3 +3169,5 @@ Wysokie ryzyko stagnacji wieloletniej: słaby realny zwrot od szczytu sprzed lat
 Umiarkowane spowolnienie: realny zwrot jest dodatni, ale dynamika cyklu ulega kompresji.|Moderate slowdown: real return is positive, but cycle momentum is compressing.
 Niskie ryzyko: stopa zwrotu i płynność wyraźnie przewyższają poziomy sprzed 6 lat.|Low risk: return and liquidity clearly exceed levels from 6 years ago.
 Za mało historii (wymagane min. 5 lat danych BTC).|Not enough history (at least 5 years of BTC data required).
+Ryzyko płynności (LRS)|Liquidity Risk Score (LRS)
+Liquidity Risk Score (LRS)|Liquidity Risk Score (LRS)
