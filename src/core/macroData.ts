@@ -81,6 +81,7 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'SAHMREALTIME', name: 'Reguła Sahm', unit: 'pp', freq: 'M', since: '1970-01-01' },
   { id: 'T10Y3M', name: 'Krzywa 10Y–3M', unit: 'pp', freq: 'D', since: '2000-01-01' },
   { id: 'DRTSCILM', name: 'Banki zaostrzające kredyt (SLOOS)', unit: '%', freq: 'Q', since: '1990-01-01' },
+  { id: 'DRTSCIS', name: 'Standardy kredytowe banków (SLOOS)', unit: '%', freq: 'Q', since: '1990-01-01' },
   { id: 'UMCSENT', name: 'Nastroje konsumentów Michigan', unit: 'pkt', freq: 'M', since: '1978-01-01' },
   { id: 'USEPUINDXD', name: 'Niepewność polityki gospodarczej', unit: 'pkt', freq: 'D', since: '2005-01-01' },
   { id: 'T10YIE', name: 'Oczekiwana inflacja 10 lat', unit: '%', freq: 'D', since: '2005-01-01' },

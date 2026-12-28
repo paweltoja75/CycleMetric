@@ -3,6 +3,7 @@ import { lateCycle, stressRows } from '../../math/macroStress';
 import { stressHeat, viscosity } from '../../math/signals2212';
 import { refiPressure, reservesGdp, reservesZone } from '../../math/signals2412';
 import { icor, sincePeak } from '../../math/signals2612';
+import { analyzeCreditStandards } from '../../math/creditStandards';
 import type { Point } from '../../math/stats';
 import { dateStr, dateUtc, esc, fredWait, fx, live, sgn, spark } from '../ui';
 import { riskColor } from '../risk/riskChartView';
@@ -31,6 +32,14 @@ function viscHtml(get: (id: string) => Point[] | undefined): string {
   return `<details data-st-vi style="border-top:1px solid var(--d);padding:6px 0"${viscOpen ? ' open' : ''}><summary class="row" style="min-height:44px;cursor:pointer"><span>Lepkość rynku pieniężnego<br><span class="sm">${txt}</span></span><b style="color:${riskColor(v.score)}">${fx(v.score, 2)}</b></summary>
     ${v.parts.map((p) => `<div class="row sm" style="min-height:34px"><span>${esc(p.name)}</span><span>${sgn(p.value, 0, ' pb')} · <b style="color:${riskColor(p.score)}">${fx(p.score, 2)}</b></span></div>`).join('')}
     <p class="sm">Własny, jawny odpowiednik indeksu „viscosity” z Eurodollar University (ich wzór nie jest publiczny). Każdy składnik to średnia z 5 sesji na tle ostatnich 3 lat, 1 = najciaśniej. Skoki na koniec miesiąca i kwartału są normalne. pb = setna część punktu procentowego.</p></details>`;
+}
+
+/** Standardy kredytowe banków SLOOS (sugestia P0/P3). */
+function creditStandardsHtml(get: (id: string) => Point[] | undefined): string {
+  const cs = analyzeCreditStandards(get('DRTSCIS') ?? get('DRTSCILM'));
+  if (!cs || cs.value == null) return '';
+  const txt = cs.score! > 0.7 ? 'silne zacieśnianie standardów kredytowych w sektorze' : cs.score! > 0.4 ? 'umiarkowane zacieśnianie' : 'łagodne warunki kredytowe';
+  return `<div class="row" style="min-height:52px;gap:8px;border-top:1px solid var(--d)"><span style="flex:1">Standardy kredytowe banków (SLOOS)<br><span class="sm">${txt} · ${dateUtc(cs.at)}<br>Odsetek banków zaostrzających standardy kredytowe dla firm.</span></span><span style="text-align:right;white-space:nowrap"><b style="color:${riskColor(cs.score!)}">${fx(cs.value, 1)}%</b></span></div>`;
 }
 
 /** Rezerwy banków do PKB z progami 10% i 8% (sugestie #268.1, #268.4, #268.7). */
@@ -89,7 +98,7 @@ export function mountStress(el: HTMLElement): void {
     el.querySelector('[data-st-ld]')?.addEventListener('toggle', (e) => { lateOpen = (e.currentTarget as HTMLDetailsElement).open; });
     const get = (id: string): Point[] | undefined => D.macro?.[id]?.pts;
     const x = el.querySelector<HTMLElement>('[data-st-x]')!;
-    x.innerHTML = reservesHtml(get) + refiHtml(get) + asiaHtml(get) + viscHtml(get) + heatHtml(get);
+    x.innerHTML = reservesHtml(get) + refiHtml(get) + asiaHtml(get) + viscHtml(get) + heatHtml(get) + creditStandardsHtml(get);
     x.querySelector('[data-st-re]')?.addEventListener('toggle', (e) => { refiOpen = (e.currentTarget as HTMLDetailsElement).open; });
     x.querySelector('[data-st-as]')?.addEventListener('toggle', (e) => { asiaOpen = (e.currentTarget as HTMLDetailsElement).open; });
     x.querySelector('[data-st-h]')?.addEventListener('toggle', (e) => { heatOpen = (e.currentTarget as HTMLDetailsElement).open; });

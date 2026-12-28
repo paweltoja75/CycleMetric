@@ -3170,3 +3170,8 @@ Porównaj:|Compare:
 Wskaźnik obsługi długu gosp. domowych|Household Debt Service Ratio
 Rosnące obciążenie długu gospodarstw domowych: mniej wolnych środków na ryzykowne aktywa.|Rising household debt service burden: fewer free funds for risk assets.
 Obciążenie długu stabilne lub spada.|Debt service burden stable or falling.
+Standardy kredytowe banków (SLOOS)|Bank credit standards (SLOOS)
+silne zacieśnianie standardów kredytowych w sektorze|strong tightening of credit standards in the sector
+umiarkowane zacieśnianie|moderate tightening
+łagodne warunki kredytowe|lenient credit conditions
+Odsetek banków zaostrzających standardy kredytowe dla firm.|Percentage of banks tightening credit standards for businesses.
