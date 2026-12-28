@@ -3164,3 +3164,7 @@ powyżej #lat|over #years
 Bez transakcji|No transactions
 Po podatku Belki (#) przy sprzedaży dziś|After the Polish capital gains tax (#) if sold today
 Ustaw kwotę bazową DCA i dodaj pierwszy zakup w Kuli Śnieżnej.|Set the DCA base amount and add your first purchase in Snowball.
+Wydatki konsumpcyjne (PCE) r/r (rok przedwyborczy)|PCE YoY (Pre-election year)
+Ostatni rok przedwyborczy. Teza: konsumpcja konsumentów ma tendencję do wzrostu przed wyborami w USA.|Latest pre-election year. Thesis: consumer spending tends to grow before US elections.
+Wydatki konsumpcyjne (PCE) r/r (rok przedwyborczy / wyborczy)|PCE YoY (Pre-election / Election year)
+Ostatni odczyt w roku wyborczym lub przedwyborczym (${yr}). Teza: konsumpcja konsumentów ma tendencję do wzrostu przed i w trakcie wyborów w USA.|Latest reading in election or pre-election year (${yr}). Thesis: consumer spending tends to grow around US elections.

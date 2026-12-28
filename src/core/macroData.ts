@@ -55,6 +55,7 @@ export const MACRO_SERIES: SeriesMeta[] = [
   // sugestie 19.12.2026 (#187, #198): inflacja energii z BLS przez FRED (EIA wymaga klucza)
   { id: 'CPIENGSL', name: 'CPI energia', unit: 'indeks', freq: 'M', since: '2000-01-01' },
   { id: 'PCEPILFE', name: 'PCE bazowa', unit: 'indeks', freq: 'M', since: '2018-01-01' },
+  { id: 'PCE', name: 'Wydatki konsumpcyjne (PCE)', unit: 'mld USD', freq: 'M', since: '2010-01-01' },
   { id: 'PPIFIS', name: 'PPI (popyt finalny)', unit: 'indeks', freq: 'M', since: '2018-01-01' },
   { id: 'UNRATE', name: 'Stopa bezrobocia', unit: '%', freq: 'M', since: '2018-01-01' },
   { id: 'PAYEMS', name: 'Zatrudnienie poza rolnictwem', unit: 'tys.', freq: 'M', since: '2018-01-01' },
