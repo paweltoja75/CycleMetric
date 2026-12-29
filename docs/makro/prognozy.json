@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T14:47Z",
+ "updated": "2026-12-29T13:54Z",
  "source": "Forex Factory (eksport tygodniowy)",
  "items": {
   "eci-2026-10-30": {
@@ -108,7 +108,7 @@
    "u": "tys"
   },
   "claims-2026-12-31": {
-   "f": 189.0,
+   "f": 188.0,
    "p": 181.0,
    "u": "tys"
   }
