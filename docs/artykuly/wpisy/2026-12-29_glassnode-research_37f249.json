@@ -1,0 +1,127 @@
+{
+ "streszczenie": "Bitcoin testował górną granicę zakresu 41‑51 tys. USD, osiągając szczyt 50,7 tys. i cofając się do ok. 48 tys. Autor podkreśla, że perpy napędzały świąteczny rally, a kupujący na spot (Coinbase) stabilizują spadek. ETF‑y Bitcoin wykazały trzy dni netto inflowów o łącznej wartości 449 mln USD po wcześniejszych wyjściach 1,4 mld USD, co sugeruje powrót kapitału. Mimo to BTC pozostaje głęboko poniżej średniej 200‑tygodniowej i wciąż słabszy od akcji, a płynność makro‑ekonomiczna (M2 +6 % r/r, bilanse Fed+ECB –5 %) może sprzyjać odbiciu. Autor zaleca ostrożność, ale wskazuje na możliwość przełamania powyżej 51 tys. przy utrzymujących się napływach.",
+ "teza_glowna": "Bitcoin znajduje się w wąskim, post‑crash zakresie, a przełamanie powyżej 51 tys. USD przy stałych napływach ETF może zasygnalizować zmianę struktury rynku.",
+ "nastawienie": "neutralny",
+ "horyzont": "tygodnie",
+ "kluczowe_punkty": [
+  "Cena BTC testowała górną granicę zakresu 48,7‑51 tys. USD, szczytując 50,7 tys. i cofając się do ~48 tys.",
+  "Perpetual futures prowadziły świąteczny rally, a spot (Coinbase) absorbuje korektę.",
+  "ETF‑y Bitcoin odnotowały trzy dni netto inflowów 449 mln USD po wcześniejszych wyjściach 1,4 mld USD, co wskazuje na powrót kapitału.",
+  "BTC handluje poniżej 200‑tygodniowej średniej od ponad sześciu tygodni, będąc w historycznym discountie.",
+  "Akcje USA rosną, a Bitcoin pozostaje w tyle, co podkreśla różnicę w zachowaniu rynku."
+ ],
+ "liczby": [
+  {
+   "co": "szczyt ceny BTC",
+   "wartosc": "50,7 tys. USD (2026‑12‑25)"
+  },
+  {
+   "co": "obecna cena BTC",
+   "wartosc": "~48 tys. USD (2026‑12‑29)"
+  },
+  {
+   "co": "zakres cenowy",
+   "wartosc": "41‑51 tys. USD (2026‑12‑29)"
+  },
+  {
+   "co": "net inflow ETF 3 dni",
+   "wartosc": "449 mln USD (2026‑12‑21‑23)"
+  },
+  {
+   "co": "net outflow ETF 9 dni przedtem",
+   "wartosc": "1,4 mld USD (ok. 2026‑12‑12‑20)"
+  },
+  {
+   "co": "roczny outflow ETF 2026",
+   "wartosc": "8 mld USD (2026)"
+  },
+  {
+   "co": "udział IBIT w OI opcji BTC",
+   "wartosc": "≈50 % (2026‑12‑29)"
+  },
+  {
+   "co": "median implied vol 3‑miesięczna",
+   "wartosc": "44 % (spadek z ~55 % w 2023‑2024)"
+  },
+  {
+   "co": "M2 wzrost YoY",
+   "wartosc": "~6 % (2026)"
+  },
+  {
+   "co": "kontrakt Fed+ECB bilans kontrakcja",
+   "wartosc": "~5 % (2026)"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "Cumulative Volume Delta",
+   "definicja": "różnica skumulowanego wolumenu agresywnych zakupów i sprzedaży w kontraktach perpetual i spot",
+   "odczyt_teraz": "przewaga perps w okresie świątecznym, spadek po szczycie",
+   "interpretacja": "perps napędzały rally, a później spadek wskazuje na wyczerpanie momentum",
+   "nowy": false
+  },
+  {
+   "nazwa": "Resting order book depth",
+   "definicja": "wartość zleceń kupna i sprzedaży w order booku na poziomach cenowych",
+   "odczyt_teraz": "sprzedaż 50‑52 tys. > kupno 40‑42 tys.",
+   "interpretacja": "mniej asków nad ceną ułatwi przełamanie w górę niż w dół",
+   "nowy": false
+  },
+  {
+   "nazwa": "ETF net inflow 5‑session avg",
+   "definicja": "średni dzienny napływ netto ETF z ostatnich 5 sesji",
+   "odczyt_teraz": ">0 (po serii ujemnych)",
+   "interpretacja": "wskazuje na powrót zainteresowania instytucjonalnego",
+   "nowy": false
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "btc_cena > 51k",
+   "to": "potwierdzenie byczego przełamania zakresu i dalszego wzrostu",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": ">",
+     "prog": 51000
+    }
+   ]
+  },
+  {
+   "jesli": "btc_cena < 41k",
+   "to": "przebicie dolnej granicy, zwiększone ryzyko spadku",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": "<",
+     "prog": 41000
+    }
+   ]
+  }
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "On-chain i ETF → Szczegóły on-chain",
+   "co_wyjasnia": "Cumulative Volume Delta, przepływy ETF, głęboki order book",
+   "sugestia": "dodaj serię \"Cumulative Volume Delta\" oraz \"Resting order book depth\" (kupno 40‑42k, sprzedaż 50‑52k)",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "Przepływy ETF",
+   "forma": "nowa seria na istniejącym wykresie",
+   "status": "rozszerza",
+   "istnieje": "Przepływy ETF"
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-37f249bc0d1a",
+  "kind": "art",
+  "title": "Range High",
+  "ch": "Glassnode Research",
+  "date": "2026-12-29",
+  "pub": "2026-12-29T15:37:09Z",
+  "url": "https://research.glassnode.com/the-week-onchain-week-52-2026/",
+  "file": "wpisy/2026-12-29_glassnode-research_37f249.md"
+ }
+}

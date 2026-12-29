@@ -29,19 +29,21 @@
   "a-6082e8caab7b",
   "a-91c7bc21fe9b",
   "a-a6ccf7bbbf83",
-  "a-342d9df60985"
+  "a-342d9df60985",
+  "a-37f249bc0d1a"
  ],
  "bledy": {
-  "a-ed36fd447b08": "2026-12-29: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"max completion tokens reached before generating a valid docum"
+  "a-ed36fd447b08": "2026-12-29: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n"
  },
  "dzis": [
   1798498007.8586583,
-  1798529273.8748596
+  1798529273.8748596,
+  1798565184.2277703
  ],
  "proby": {
   "a-6082e8caab7b": 1798109084.7435627,
   "a-91c7bc21fe9b": 1798248274.0083191,
-  "a-ed36fd447b08": 1798529312.2230625
+  "a-ed36fd447b08": 1798565242.613053
  },
  "rss_bledy": {
   "Ecoinometrics": "2026-12-29: HTTP Error 403: Forbidden",
