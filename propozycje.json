@@ -279,42 +279,38 @@
   "issue": 326,
   "punkt": "5",
   "bez_kodu": "Recenzja odrzuciła zmianę.",
-  "przyczyna": "Recenzent odrzucił zmianę: Błąd w logice współdziałania przełączników: włączanie VIX wymusza wyłączenie Asymetrii NDX i odwrotnie. Sugestia głosiła 'dodać serię', implikując możliwość jednoczesnego wyświetlania (np. porównania BTC z akcjami, złotem i VIX na jednym wykresie). Wymuszające wyłączanie uniemożliwia analizę korelacji BTC z akcjami i złotem w kontekście wzrostu VIX, co jest głównym celem",
-  "plan": "W zakładce Analiza → Makro → Rynki → Powiązania i korelacje (przełącznik korelacji w correlationView.ts) dodamy opcję nałożenia serii VIX (VIXCLS z FRED) na prawej osi wykresu korelacji, wraz z etykietą i czytelnym formatowaniem punktów indeksu.",
-  "podobne": "Wykres korelacji kroczącej w src/features/macro/correlationView.ts (mountCorrelation) oraz wykorzystanie VIX w src/features/macro/linksNow.ts.",
-  "dane": "Seria VIXCLS z FRED (CBOE Volatility Index, jednostka: punkty indeksu, częstotliwość dzienna 'D', dane od 1990 r.), pobierana przez macroData.ts i zapisywana w stanie aplikacji macro.VIXCLS.pts.",
-  "ryzyka": "VIX ma skalę punktową (zwykle 10–80), podczas gdy korelacja mieści się w zakresie -1 do +1. VIX musi bezwzględnie trafić na osobną oś (axis 'R'), aby nie zniekształcić skali korelacji.",
+  "przyczyna": "Recenzent odrzucił zmianę: Błąd w logice: domyślna wartość `showVix` jest ustawiona na `false` w deklaracji zmiennej globalnej, a następnie używana w HTML jako klasa `'on'` tylko gdy jest true. Jednak w HTML button ma klasę `on` tylko gdy `showVix` jest true. W kodzie `lines()` sprawdza `if (showVix)`. Problem leży w innym miejscu: `‹button data-covix class=\"${showVix ? 'on' : ''}\"›`. To działa. N",
+  "plan": "W karcie Korelacje (src/features/macro/correlationView.ts) dodamy niezależny przełącznik nakładki VIX (oś R). Seria VIXCLS z FRED będzie nakładana na wykres korelacji kroczącej (-1..+1, oś L) bez wykluczania wyboru porównywanych aktywów ani innych trybów, takich jak asymetria.",
+  "podobne": "Karta Korelacje w src/features/macro/correlationView.ts (wykres korelacji kroczącej MultiChart), Sieć powiązań w src/features/macro/linksView.ts oraz panel stresu w src/features/macro/stressView.ts.",
+  "dane": "Seria VIXCLS z FRED (indeks zmienności VIX w punktach, częstotliwość dzienna, pobierana w macroData.ts) oraz serie cenowe BTC, S&P 500 i złota.",
+  "ryzyka": "VIX ma inną skalę (wartości od kilkunastu do kilkudziesięciu) niż współczynnik korelacji (-1 do 1), dlatego VIX musi trafić bezwzględnie na osobną oś R. Przełącznik VIX musi działać jako niezależna flaga/checkbox nakładki, a nie wykluczający się tryb z widokiem asymetrii.",
   "pliki": [
    "src/features/macro/correlationView.ts",
    "src/core/macroData.ts",
+   "src/features/layoutInfo.ts",
    "src/math/stats.ts"
   ],
   "zarzuty": [
-   "Błąd w logice współdziałania przełączników: włączanie VIX wymusza wyłączenie Asymetrii NDX i odwrotnie. Sugestia głosiła 'dodać serię', implikując możliwość jednoczesnego wyświetlania (np. porównania BTC z akcjami, złotem i VIX na jednym wykresie). Wymuszające wyłączanie uniemożliwia analizę korelacji BTC z akcjami i złotem w kontekście wzrostu VIX, co jest głównym celem sugestii.",
-   "Zmiana formatu osi Y z lewej (`fmtL`) z `${v.toFixed(1)}x` na `v.toFixed(1)` zmienia istniejące zachowanie aplikacji dla trybu Asymetrii NDX (gdy VIX jest wyłączony), co jest niezamierzoną zmianą funkcji (regresją), a nie częścią sugerowanej modyfikacji."
+   "Błąd w logice: domyślna wartość `showVix` jest ustawiona na `false` w deklaracji zmiennej globalnej, a następnie używana w HTML jako klasa `'on'` tylko gdy jest true. Jednak w HTML button ma klasę `on` tylko gdy `showVix` jest true. W kodzie `lines()` sprawdza `if (showVix)`. Problem leży w innym miejscu: `‹button data-covix class=\"${showVix ? 'on' : ''}\"›`. To działa. Natomiast kluczowy błąd: ser"
   ]
  },
  {
   "issue": 327,
   "punkt": "1",
   "bez_kodu": "Recenzja odrzuciła zmianę.",
-  "przyczyna": "Recenzent odrzucił zmianę: Brak implementacji serii EPU (USEPUINDXD) w module src/math/macroStress – test odwołuje się do tej serii, a ona nie istnieje, co spowoduje błąd kompilacji lub niepowodzenie testu.; Funkcja `derived` nie jest eksportowana w macroStress (importowana w stressView.ts), co prowadzi do błędu przy budowie aplikacji.; Test używa sztywno zakodowanych oczekiwanych wartości (wartoś",
-  "plan": "1. W src/core/macroData.ts sprawdź MACRO_SERIES i dopisz serię EPU dla USA z prawdziwym symbolem FRED, jednostką i częstotliwością (skrypt zweryfikuje, czy seria istnieje; nie zgaduj symbolu). 2. W src/features/macro/stressView.ts dodaj EPU jako nową serię na istniejącym wykresie stresu, żeby użytkownik widział niepewność polityczną obok innych wskaźników. 3. Dodaj polski opis i etykietę do slownik (tekst UI). 4. Dodaj nowy test w tests/ dla obsługi serii EPU. Skrypt zaktualizuje layoutInfo.ts i mapę aplikacji.",
-  "podobne": "Aplikacja już ma kartę „Stres finansowy i recesja” (Analiza → Makro → Płynność → Stopy i stres) z plikiem src/features/macro/stressView.ts i logiką w src/math/macroStress.ts; przyjmuje serie FRED z src/core/macroData.ts (MACRO_SERIES).",
-  "dane": "Seria Indeksu Niepewności Politycznej (EPU) dla USA z FRED (api.stlouisfed.org / fred.stlouisfed.org) – symbol i częstotliwość do potwierdzenia w MACRO_SERIES, jednostka: indeks punktowy, dane historyczne od ok. 1985; w aplikacji jeszcze nie widziane w MACRO_SERIES.",
-  "ryzyka": "EPU może rosnąć z wielu powodów (nie tylko wybory), więc samo w sobie nie dowodzi słabszego popytu na BTC; należy opisać je jako kontekst, nie sygnał, i unikać powiązania przyczynowego bez danych. Brak symbolu FRED w kodzie = brak danych do wykresu.",
+  "przyczyna": "Recenzent odrzucił zmianę: Brak podłączenia modułu do UI: nowy plik testowy i zmiana w `macroStress.ts` nie dodają serii EPU do wykresu ani widoku (stressView.ts), co oznacza, że użytkownik nie widzi żadnych zmian (kryterium: 'nic widocznego dla użytkownika').; Nieprawidłowe oznaczenie źródła danych: Kod bezpośrednio zwraca dane z `get('USEPUINDXD')` w funkcji `derived`, co sugeruje, że dane są ag",
+  "plan": "Dodanie serii USEPUINDXD do MACRO_SERIES w macroData.ts, uzupełnienie obliczeń i eksportu w macroStress.ts oraz wizualizacja w stressView.ts wraz z nowym testem.",
+  "podobne": "Panel stresu finansowego i recesji w src/features/macro/stressView.ts i src/math/macroStress.ts",
+  "dane": "Seria USEPUINDXD z FRED (Economic Policy Uncertainty Index), częstotliwość miesięczna",
+  "ryzyka": "Brak definicji serii w MACRO_SERIES lub brak eksportu funkcji derived w macroStress.ts, co powoduje błędy kompilacji.",
   "pliki": [
    "src/core/macroData.ts",
-   "src/features/macro/stressView.ts",
    "src/math/macroStress.ts",
-   "src/features/layout.ts",
-   "src/features/layoutInfo.ts"
+   "src/features/macro/stressView.ts"
   ],
   "zarzuty": [
-   "Brak implementacji serii EPU (USEPUINDXD) w module src/math/macroStress – test odwołuje się do tej serii, a ona nie istnieje, co spowoduje błąd kompilacji lub niepowodzenie testu.",
-   "Funkcja `derived` nie jest eksportowana w macroStress (importowana w stressView.ts), co prowadzi do błędu przy budowie aplikacji.",
-   "Test używa sztywno zakodowanych oczekiwanych wartości (wartość 129 i score 1) bez uzasadnienia, co czyni go kruchym i podatnym na niepowodzenia przy zmianie logiki obliczeń.",
-   "Zmiana UI w stressView.ts wprowadza wyświetlanie wykresu (spark) bez sprawdzenia, czy `pts` zawiera co najmniej dwa punkty – może generować nieczytelny wykres lub błąd przy pustych danych."
+   "Brak podłączenia modułu do UI: nowy plik testowy i zmiana w `macroStress.ts` nie dodają serii EPU do wykresu ani widoku (stressView.ts), co oznacza, że użytkownik nie widzi żadnych zmian (kryterium: 'nic widocznego dla użytkownika').",
+   "Nieprawidłowe oznaczenie źródła danych: Kod bezpośrednio zwraca dane z `get('USEPUINDXD')` w funkcji `derived`, co sugeruje, że dane są agregowane lokalnie lub są twarde zakodowane, podczas gdy w poprzedniej próbie oraz w świetle definicji EPU (Baker, Bloom, Davis) powinno być jasne, jak dane są pobierane. Jeśli `get` zwraca dane z zewnętrznego API, to jest to ok, ale komentarz 'Serie liczone z dw"
   ]
  }
 ]
