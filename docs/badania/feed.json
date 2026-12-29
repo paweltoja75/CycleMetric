@@ -1,6 +1,135 @@
 {
  "badania": [
   {
+   "id": "b-e7c92a7d71a6",
+   "date": "2026-12-29",
+   "pub": "2026-12-29T02:48:11Z",
+   "ch": "Badania",
+   "url": "https://www.youtube.com/watch?v=3dueKjG3bXo",
+   "rodzaj": "zal",
+   "title": "Dług i stymulacja wywołują kryzysy rynkowe",
+   "teza": "Większy dług publiczny i łatwa płynność powiązane są z głębszymi kryzysami rynkowymi co kilka dekad.",
+   "zrodlo": {
+    "t": "Preparing for the Next Major Collapse - ITC Conference 2026",
+    "ch": "Benjamin Cowen",
+    "url": "https://www.youtube.com/watch?v=3dueKjG3bXo",
+    "teza": "Rynki finansowe znajdują się w końcowej fazie fali 5. wieloletniego supercyklu, gdzie sztuczna stymulacja monetarna i eksplozja długu doprowadzą w okolicach lat 2026–2031 do historycznego kryzysu wielkości Wielkiego Kryzysu z 1929 roku lub hiperinflacji Republiki Weimarskiej."
+   },
+   "przyczyny": [
+    {
+     "n": "Euforia tłumu przed kryzysem rynkowym",
+     "m": "W fazie boomu ludzie czują się niezwyciężeni i ignorują ryzyko, biorą więcej kredytów i kupują aktywa. Gdy zaufanie pęknie, masowa wyprzedaż gwałtownie obniża cenę Bitcoina i akcji.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Heterogeneous expectations leading to bubbles and crashes in asset markets: Tipping point, herding behavior and group effect in an agent-based model",
+       "rok": 2015,
+       "cyt": 19,
+       "url": "https://doi.org/10.1186/s40852-015-0013-9",
+       "gdzie": "Journal of Open Innovation: Technology, Market, and Complexity",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Różnorodne oczekiwania i zachowania stadne wpływają na wahania cen oraz powstawanie baniek.",
+       "cytat": "It is shown that, when the agents have different expectations on the tipping point, the collapse of the price does not emerge automatically, and price fluctuations are often small and even some (seemingly) flat intervals appear.",
+       "strona": "za"
+      },
+      {
+       "t": "Herd behavior, bubbles and social interactions in financial markets",
+       "rok": 2013,
+       "cyt": 28,
+       "url": "https://doi.org/10.1515/snde-2013-0024",
+       "gdzie": "Studies in Nonlinear Dynamics and Econometrics",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Zachowania stadne pojawiają się naturalnie przy wystarczająco silnych interakcjach społecznych.",
+       "cytat": "It is found that herd behavior arises naturally when there are strong enough social interactions among individual investors.",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Wzrost długu konsumpcyjnego rodzin",
+     "m": "Łatwy kredyt zachęca gospodarstwa domowe do większych zakupów i zadłużania się. Gdy dochody spadają lub rosną stopy, sprzedają aktywa, by spłacić długi, co zmniejsza popyt na Bitcoina.",
+     "stan": "brak",
+     "prace": []
+    },
+    {
+     "n": "Sprzedaż aktywów przed końcem roku",
+     "m": "Inwestorzy realizują straty przed końcem roku podatkowego, by odliczyć je od podatku. To sezonowa podaż aktywów ryzykownych, która może pogłębić spadek ceny Bitcoina w czwartym kwartale.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Tax‐Loss Selling and the January Effect: Evidence from Municipal Bond Closed‐End Funds",
+       "rok": 2006,
+       "cyt": 161,
+       "url": "https://doi.org/10.1111/j.1540-6261.2006.01011.x",
+       "gdzie": "The Journal of Finance",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Efekt przełomu roku można w dużym stopniu wyjaśnić aktywnością wyprzedaży strat podatkowych.",
+       "cytat": "We provide evidence that this effect can be largely explained by tax‐loss selling activities at the previous year‐end.",
+       "strona": "za"
+      },
+      {
+       "t": "Return Seasonality in Stocks and Their Underlying Assets: Tax-Loss Selling Versus Information Explanations",
+       "rok": 1990,
+       "cyt": 75,
+       "url": "https://doi.org/10.1093/rfs/3.2.255",
+       "gdzie": "Review of Financial Studies",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Wyniki stóp zwrotu są spójne z hipotezą wyprzedaży strat podatkowych na koniec roku.",
+       "cytat": "These results are consistent with tax‐loss selling.",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Łatwa polityka pieniężna banków centralnych",
+     "m": "Banki centralne obniżają stopy i dodają płynności, co zachęca instytucje do kupowania ryzykownych aktywów na kredyt. Gdy płynność się kurczy, wymuszona redukcja długu i sprzedaż obniżają cenę Bitcoina.",
+     "stan": "brak",
+     "prace": []
+    }
+   ],
+   "kontrteza": {
+    "n": "Losowe zbiegi kryzysów rynkowych",
+    "m": "Pozorna zależność może wynikać z przypadku oraz wspólnych szoków, takich jak ceny energii czy zmiany technologiczne. Bitcoin spada, bo jest aktywem ryzykownym powiązanym z akcjami, a nie z powodu 100-letniego cyklu długu.",
+    "stan": "za",
+    "prace": [
+     {
+      "t": "Testing random walk hypothesis for Istanbul stock exchange",
+      "rok": 2019,
+      "cyt": 18,
+      "url": "https://doi.org/10.17261/pressacademia.2019.1063",
+      "gdzie": "Pressacademia",
+      "preprint": false,
+      "dotyczy": "akcje",
+      "wynik": "Badanie potwierdza hipotezę błądzenia losowego na giełdzie w ujęciu testu Dickeya-Fullera.",
+      "cytat": "Weak form market efficiency is justified according to Dickey Fuller test, but not for Runs test.",
+      "strona": "za"
+     }
+    ]
+   },
+   "wniosek": "Przedstawione badania nie potwierdzają tezy o związku dużego długu publicznego i łatwej płynności z głębokimi kryzysami co kilka dekad, lecz analizują specyficzne mechanizmy, takie jak sezonowość podatkowa, lokalne burbule czy efekty QE. Odrzucono pozycje nieodpowiadające podanym przyczynom lub opisujące mechanizmy odwrotne (np. delewarowanie, a nie wzrost długu). Prawdziwą przyczyną kryzysów nie są losowe zbiegi, lecz zidentyfikowane czynniki strukturalne i behawioralne.",
+   "ukryte": "Ekspansja długu publicznego i łatwa płynność stymulują nadmierną dźwignię w sektorze prywatnym, co prowadzi do narastania nierównowag ukrytych pod powierzchnią wzrostu gospodarstw domowych aż do momentu gwałtownego zaostrzenia warunków finansowych.",
+   "sekcje": [
+    {
+     "sekcja": "Analiza → Makro → Płynność",
+     "sugestia": "Dodaj wskaźnik odchylenia realnych stóp procentowych od szacowanej stopy neutralnej, aby śledzić restrykcyjność polityki banku centralnego. · źródło: FRED",
+     "gdzie": "Analiza → Makro → Płynność → Stopy i stres",
+     "laczy_z": "Stopy i spready",
+     "forma": "rozszerza istniejącą kartę",
+     "status": "rozszerza",
+     "istnieje": "Stopy i spready"
+    }
+   ],
+   "modele": [
+    "nvidia/nemotron-3.5-super-vl:free",
+    "gemini-3.5-flash-lite",
+    "qwen/qwen3.8-27b"
+   ]
+  },
+  {
    "id": "b-ba6cf56732be",
    "date": "2026-12-28",
    "pub": "2026-12-28T07:20:20Z",
@@ -1090,5 +1219,5 @@
    ]
   }
  ],
- "updated": "2026-12-28T07:20:20Z"
+ "updated": "2026-12-29T02:48:11Z"
 }
