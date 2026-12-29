@@ -1,0 +1,123 @@
+{
+ "streszczenie": "Bitcoin odnotował wzrost o 6 % w tygodniu, osiągając chwilowo ponad 50 k USD, co potwierdziło siłę kupujących zarówno na rynku spot, jak i w kontraktach terminowych. Momentum cenowe oraz przepływy kupujących w spot i futures przekroczyły swoje górne granice, lecz aktywność na łańcuchu pozostaje na najniższym poziomie od 2020 roku. Wydatki na opłaty i aktywność adresów spadły, a kapitał realizowany opuszcza sieć w rekordowym tempie. W rezultacie, choć cena rośnie, podstawa rynku nie została w pełni odnowiona, a krótkoterminowi posiadacze pozostają w przepaści zysków. Autor podkreśla, że przyciągający się kupujący i niska zmienność opcji wskazują na pewną pewność, ale brak wzrostu aktywności on‑chain i ciągłe wypływy kapitału sugerują, że ryzyko pozostaje wysokie.",
+ "teza_glowna": "Wzrost cen BTC jest napędzany głównie przez kupujących na rynku spot i futures, ale brak aktywności on‑chain i wypływy kapitału utrudniają pełne odnowienie bazy rynku.",
+ "nastawienie": "neutralny",
+ "horyzont": "tygodnie",
+ "kluczowe_punkty": [
+  "1. Cena BTC wzrosła o 6 % w tygodniu, osiągając ponad 50 k USD, co potwierdziło siłę kupujących w spot i futures.",
+  "2. Momentum cenowe oraz przepływy kupujących przekroczyły górne granice, ale aktywność na łańcuchu spadła do najniższego poziomu od 2020 roku.",
+  "3. Wydatki na opłaty i aktywność adresów spadły, a kapitał realizowany opuszcza sieć w rekordowym tempie.",
+  "4. Wypływy z ETF‑ów spadły, ale nadal pozostają negatywne, co wskazuje na brak pełnego odnowienia bazy inwestorów.",
+  "5. Opcje wykazują niską zmienność implikowaną, co sugeruje pewność uczestników rynku, ale jednocześnie brak wzrostu aktywności on‑chain.",
+  "6. Krótkoterminowi posiadacze pozostają w przepaści zysków, co zwiększa ryzyko wyprzedaży w przyszłości.",
+  "7. Autor podkreśla, że przyciągający się kupujący i niska zmienność opcji wskazują na pewną pewność, ale brak wzrostu aktywności on‑chain i wypływy kapitału sugerują, że ryzyko pozostaje wysokie."
+ ],
+ "liczby": [
+  {
+   "co": "Spot CVD",
+   "wartosc": "68.6 M USD (wzrost o 118.7 M USD w stosunku do -50.1 M USD 7 dni temu)",
+   "data": "2026‑12‑28"
+  },
+  {
+   "co": "Spot Volume",
+   "wartosc": "5.7 B USD (spadek o 5.9 % w stosunku do 6.1 B USD 7 dni temu)",
+   "data": "2026‑12‑28"
+  },
+  {
+   "co": "Futures Open Interest",
+   "wartosc": "539.0 k BTC (wzrost o 1.1 % w stosunku do 533.4 k BTC 7 dni temu)",
+   "data": "2026‑12‑28"
+  },
+  {
+   "co": "Long‑Side Funding Payment",
+   "wartosc": "1.3 M USD (wzrost o 5.9 % w stosunku do 1.2 M USD 7 dni temu)",
+   "data": "2026‑12‑28"
+  },
+  {
+   "co": "Perpetual CVD",
+   "wartosc": "151.6 M USD (wzrost o 243.9 M USD w stosunku do -92.3 M USD 7 dni temu)",
+   "data": "2026‑12‑28"
+  },
+  {
+   "co": "Options Open Interest",
+   "wartosc": "566.4 k BTC (spadek o 13.9 % w stosunku do 657.8 k BTC 7 dni temu)",
+   "data": "2026‑12‑28"
+  },
+  {
+   "co": "Volatility Spread",
+   "wartosc": "-33.7 % (spadek w stosunku do -25.6 % 7 dni temu)",
+   "data": "2026‑12‑28"
+  },
+  {
+   "co": "Options 25‑Delta Skew",
+   "wartosc": "14.9 % (spadek o 22.8 % w stosunku do 19.3 % 7 dni temu)",
+   "data": "2026‑12‑28"
+  },
+  {
+   "co": "US Spot ETF Netflow (Weekly)",
+   "wartosc": "-113.6 M USD (wzrost w stosunku do -867.8 M USD 7 dni temu)",
+   "data": "2026‑12‑28"
+  },
+  {
+   "co": "US Spot ETF Trade Volume (Weekly)",
+   "wartosc": "9.7 B USD (spadek o 9.8 % w stosunku do 10.8 B USD 7 dni temu)",
+   "data": "2026‑12‑28"
+  },
+  {
+   "co": "US Spot ETF MVRV",
+   "wartosc": "0.62 (wzrost o 18.3 % w stosunku do 0.52 7 dni temu)",
+   "data": "2026‑12‑28"
+  },
+  {
+   "co": "Total Fee Volume",
+   "wartosc": "109.4 k USD (spadek o 12.5 % w stosunku do 125.0 k USD 7 dni temu)",
+   "data": "2026‑12‑28"
+  },
+  {
+   "co": "Entity‑Adjusted Transfer Volume",
+   "wartosc": "4.7 B USD (spadek o 12.4 % w stosunku do 5.4 B USD 7 dni temu)",
+   "data": "2026‑12‑28"
+  },
+  {
+   "co": "Daily Active Address Count",
+   "wartosc": "580.6 k (spadek o 10.4 % w stosunku do 648.1 k 7 dni temu)",
+   "data": "2026‑12‑28"
+  },
+  {
+   "co": "Realized Cap Change (Monthly)",
+   "wartosc": "-6.6 % (spadek w stosunku do -6.3 % 7 dni temu)",
+   "data": "2026‑12‑28"
+  },
+  {
+   "co": "STH to LTH Supply Ratio",
+   "wartosc": "21.4 % (wzrost o 6.5 % w stosunku do 20.1 % 7 dni temu)",
+   "data": "2026‑12‑28"
+  },
+  {
+   "co": "Hot Capital Share",
+   "wartosc": "28.0 % (wzrost o 2.4 % w stosunku do 27.3 % 7 dni temu)",
+   "data": "2026‑12‑28"
+  },
+  {
+   "co": "Percent Supply in Profit",
+   "wartosc": "51.0 % (wzrost o 20.1 % w stosunku do 42.4 % 7 dni temu)",
+   "data": "2026‑12‑28"
+  },
+  {
+   "co": "Net Unrealized Profit to Loss Ratio",
+   "wartosc": "-18.9 % (wzrost w stosunku do -29.5 % 7 dni temu)",
+   "data": "2026‑12‑28"
+  }
+ ],
+ "_model": "openai/gpt-oss-20b",
+ "_wpis": {
+  "id": "a-ed36fd447b08",
+  "kind": "art",
+  "title": "BTC Market Pulse: Week 53",
+  "ch": "Glassnode Research",
+  "date": "2026-12-28",
+  "pub": "2026-12-28T16:48:02Z",
+  "url": "https://research.glassnode.com/btc-market-pulse-week-53-2026/",
+  "file": "wpisy/2026-12-28_glassnode-research_ed36fd.md"
+ }
+}
