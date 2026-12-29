@@ -7,6 +7,9 @@ Generowane automatycznie z odcinków.
 | Liquidity Risk Score | 2 | 2026-12-27 | Podwyższony poziom od 2022 roku (ciaśniejsza płynność) |  | [2026-12-27](odcinki/2026-12-27_ZmyRiN7nago.md), [2026-12-22](odcinki/2026-12-22_XxW1KzUENe4.md) |
 | Realized Price | 2 | 2026-12-21 | Powyżej ceny rynkowej (BTC spadł poniżej Realized Price) | Średnia cena zakupu wszystkich monet w sieci w oparciu o ostatni ruch UTXO | [2026-12-21](odcinki/2026-12-21_2PoKzD_fWJQ.md), [2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md) |
 | 200-Week Simple Moving Average (200W SMA) | 2 | 2026-12-20 | Kotwica fundamentalna | Średnia arytmetyczna cen zamknięcia Bitcoina z ostatnich 200 tygodni, traktowana jako długoterminowa linia bazowa i fundamentalne wsparcie sieci. | [2026-12-20](odcinki/2026-12-20_N9aNyK85_mA.md), [2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md) |
+| Social Risk Metric (ITC) | 1 | 2026-12-29 | 0,060 (strefa skrajnej apatii) | Złożony wskaźnik (0–1) oparty na rankingu aplikacji Coinbase w App Store, Google Trends dla Bitcoina, odsłonach Wikipedii, subskrypcjach i wyświetleniach kanałów krypto na YouTube oraz dynamice obserwujących na platformie X. | [2026-12-29](odcinki/2026-12-29_xf7Fei3Tql8.md) |
+| Liquidity Risk Score (ITC) | 1 | 2026-12-29 | 0,940 (skrajnie wysokie ryzyko płynności / zacieśnienie) | Metryka makroekonomiczna (0–1) oparta na bilansach banków centralnych, TGA, RRP, rentownościach obligacji i spreadach kredytowych, mierząca restrykcyjność warunków płynnościowych. | [2026-12-29](odcinki/2026-12-29_xf7Fei3Tql8.md) |
+| Advance-Decline Index Top 100 | 1 | 2026-12-29 | Systematyczny trend spadkowy od 2021 roku | Skumulowana różnica między liczbą kryptowalut zyskujących a tracących na wartości każdego dnia spośród 100 największych aktywów. | [2026-12-29](odcinki/2026-12-29_xf7Fei3Tql8.md) |
 | Year-to-Date ROI | 1 | 2026-12-27 | Zmienna w zależności od fazy cyklu przedhausingowego |  | [2026-12-27](odcinki/2026-12-27_ZmyRiN7nago.md) |
 | Christmas ROI Window | 1 | 2026-12-25 | Waha się w zależności od wybranego roku mid-term |  | [2026-12-25](odcinki/2026-12-25_Y9GgouRfpk0.md) |
 | Mid-term Year Drawdown | 1 | 2026-12-25 | Około 67% spadku od szczytu w obecnym cyklu |  | [2026-12-25](odcinki/2026-12-25_Y9GgouRfpk0.md) |
@@ -76,6 +79,11 @@ Generowane automatycznie z odcinków.
 ## Wykresy
 - Bitcoin Realized Price (2×)
 - CME FedWatch Tool (2×)
+- Historical Social Risk (BTC) (1×)
+- BTCUSD vs Federal Reserve Total Assets (WALCL) (1×)
+- Bitcoin Dominance (Excluding Stablecoins) (1×)
+- Advance-Decline Index (Top 100 Cryptos) (1×)
+- Liquidity Risk Score (1×)
 - Bitcoin Total Market Cap / Price Chart (1×)
 - S&P 500 Historical Chart (1×)
 - Year-to-Date ROI of Bitcoin (1×)

@@ -1,7 +1,156 @@
 {
-"updated": "2026-12-29T11:12:36Z",
+"updated": "2026-12-29T19:15:29Z",
 "kolejka": [],
 "episodes": [
+{
+"id": "xf7Fei3Tql8",
+"title": "Bitcoin Social Interest Hits Historic Lows",
+"date": "2026-12-29",
+"pub": "2026-12-29T17:32:44+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=xf7Fei3Tql8",
+"thumb": "https://i.ytimg.com/vi/xf7Fei3Tql8/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-29_xf7Fei3Tql8.md",
+"teza": "Zainteresowanie społeczne rynkiem krypto osiągnęło bezprecedensowe historyczne dno (wskaźnik 0,06), co odzwierciedla głęboką apatię detalu i brak świeżego kapitału, uniemożliwiając na tym etapie wywołanie trwałego, euforycznego rajdu parabolicznego bez wcześniejszego zwrotu w płynności makroekonomicznej.",
+"nastawienie": "neutralny",
+"horyzont": "miesiące / cykl",
+"streszczenie": "Benjamin Cowen omawia wskaźnik ryzyka społecznego (Social Risk Metric) dla Bitcoina i rynku kryptowalut, który spadł do rekordowo niskiego poziomu około 0,06, niespotykanego w całej historii zbieranych danych od 2016 roku. Wskaźnik ten agreguje m.in. ranking aplikacji Coinbase w App Store, trendy Google dla hasła 'Bitcoin', odsłony stron Wikipedii, przyrosty subskrypcji i wyświetleń na YouTube oraz dynamikę obserwujących na platformie X. Skrajnie niski odczyt oznacza kompletną apatię inwestorów detalicznych, wywołaną zmęczeniem wysypem bezwartościowych memecoinów, oszustwami, atakami hakerskimi oraz brakiem świeżego kapitału. Autor porównuje obecną strukturę rynkową do wydłużonej wersji konsolidacji z lat 2018–2020, wskazując, że szczyt bez pełnej euforii detalicznej (apathetic top) sprzyja fałszywym wybiciom (fakeouts) z powodu niskiej płynności. Dodatkowo dominacja Bitcoina rośnie, a wskaźnik Advance-Decline dla 100 największych kryptowalut systematycznie spada, co potwierdza postępujące wysysanie kapitału z altcoinów. Zdaniem Cowena, dopiero gdy ryzyko społeczne zacznie tworzyć wyższe dołki i wyższe szczyty, a globalna płynność (reżim makro/Fed) ulegnie trwałej poprawie, pojawi się paliwo do trwałego rajdu parabolicznego.",
+"punkty": [
+"Wskaźnik Social Risk osiągnął historyczne minimum wynoszące 0,06, co oznacza najniższy poziom zaangażowania publiczności w krypto od co najmniej 2016 roku.",
+"Model ITC agreguje pobierania aplikacji Coinbase, trendy Google, Wikipedię oraz statystyki z YouTube i portalu X.",
+"W przeciwieństwie do euforii z lat 2017 i 2021, obecny rynek charakteryzuje się tzw. szczytem apatycznym (apathetic top), gdzie brak napływu świeżego detalu.",
+"Brak masowego FOMO zmniejsza gwałtowność paniki na spadkach, ale sprzyja licznym fałszywym wybiciom (fakeouts) wynikającym z płytkiego rynku.",
+"Wielomiesięczna struktura notowań przypomina rozszerzoną wersję konsolidacji z lat 2018–2020 powiązaną ze stanem bilansu Rezerwy Federalnej.",
+"Dominacja Bitcoina nieprzerwanie rośnie, gdyż inwestorzy wycofują kapitał z krwawiących altcoinów, których podaż jest nieustannie rozwadniana nowymi projektami.",
+"Wskaźnik Advance-Decline dla top 100 kryptowalut konsekwentnie opada, co demaskuje słabość szerokiego rynku altcoinów pod pozorami stabilności Bitcoina.",
+"Ryzyko płynności makroekonomicznej (Liquidity Risk) utrzymuje się na skrajnym poziomie 0,94, potwierdzając restrykcyjny reżim monetarny.",
+"Paraboliczny rajd cenowy wymaga organicznego powrotu uwagi społecznej potwierdzonego wyższymi dołkami i szczytami na wskaźniku Social Risk."
+],
+"wskazniki": [
+{
+"n": "Social Risk Metric (ITC)",
+"o": "0,060 (strefa skrajnej apatii)",
+"i": "Historycznie najniższy poziom zaangażowania społecznego; detal jest całkowicie nieobecny na rynku.",
+"nowy": false
+},
+{
+"n": "Liquidity Risk Score (ITC)",
+"o": "0,940 (skrajnie wysokie ryzyko płynności / zacieśnienie)",
+"i": "Warunki monetarne pozostają bardzo ciasne, co uniemożliwia szeroki napływ kapitału spekulacyjnego do ryzykownych aktywów.",
+"nowy": false
+},
+{
+"n": "Advance-Decline Index Top 100",
+"o": "Systematyczny trend spadkowy od 2021 roku",
+"i": "Większość altcoinów trwale traci wartość, podczas gdy wzrost indeksu rynkowego jest maskowany przez wąską grupę liderów.",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli Wskaźnik Social Risk zacznie tworzyć serię wyższych dołków i wyższych szczytów (przebicie powyżej 0,15–0,20), a ryzyko płynnościowe spadnie → Rynek zyska fundamenty pod trwały, euforyczny rajd paraboliczny z powrotem masowego detalu",
+"Jeśli Ryzyko społeczne pozostanie w strefie < 0,10 przy utrzymującym się wysokim ryzyku płynności (> 0,90) → Lokalne próby wybić szczytów będą kończyć się fałszywymi wybiciami (fakeouts) i powrotem do bolesnej konsolidacji"
+],
+"scen": [
+{
+"jesli": "Wskaźnik Social Risk zacznie tworzyć serię wyższych dołków i wyższych szczytów (przebicie powyżej 0,15–0,20), a ryzyko płynnościowe spadnie",
+"to": "Rynek zyska fundamenty pod trwały, euforyczny rajd paraboliczny z powrotem masowego detalu",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "plynnosc_ryzyko",
+"op": "<",
+"prog": 0.5
+},
+{
+"m": "btc_cena",
+"op": ">",
+"prog": 100000.0
+}
+]
+},
+{
+"jesli": "Ryzyko społeczne pozostanie w strefie < 0,10 przy utrzymującym się wysokim ryzyku płynności (> 0,90)",
+"to": "Lokalne próby wybić szczytów będą kończyć się fałszywymi wybiciami (fakeouts) i powrotem do bolesnej konsolidacji",
+"kierunek": "neutralny",
+"mierniki": [
+{
+"m": "plynnosc_ryzyko",
+"op": ">",
+"prog": 0.85
+}
+]
+}
+],
+"sekcje": [
+{
+"sekcja": "Nastroje",
+"co_wyjasnia": "Cowen przedstawia dokładny mechanizm działania wskaźnika Social Risk (0–1) bazującego na 5 filarach (Coinbase App, Google Trends, Wikipedia, YouTube, X) i interpretuje skrajny odczyt 0,06 jako kapitulację przez apatię.",
+"sugestia": "Dodać do karty 'Zainteresowanie publiczne' lub 'Nastrój ulicy' sub-serię zagregowanego wskaźnika Social Risk (0-1) wraz z progiem skrajnej apatii poniżej 0,10 oraz kolorowaniem ceny BTC w zależności od poziomu zainteresowania.",
+"gdzie": "Analiza → Ryzyko → Sentyment → Nastroje: Zainteresowanie publiczne",
+"laczy_z": "Analiza → Ryzyko → Sentyment → Nastroje: Zainteresowanie publiczne",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Zainteresowanie publiczne"
+},
+{
+"sekcja": "Ryzyko",
+"co_wyjasnia": "Film omawia wskaźnik Advance-Decline Index dla top 100 kryptowalut jako dowód na wewnętrzną słabość rynku altcoinów i ucieczkę kapitału do Bitcoina.",
+"sugestia": "Wprowadzić w widoku altcoinów linię Advance-Decline Index (ADI) dla czołowych 100 monet na tle Total Crypto Market Cap.",
+"gdzie": "Analiza → Ryzyko → Altcoiny: Sezon altów",
+"laczy_z": "Analiza → Ryzyko → Altcoiny: Sezon altów",
+"forma": "nowa seria na istniejącym wykresie",
+"status": "nowe",
+"istnieje": ""
+},
+{
+"sekcja": "Makro",
+"co_wyjasnia": "Wskazanie na odczyt Liquidity Risk Score na poziomie 0,94 i bezpośrednie powiązanie go ze stagnacją nastrojów oraz brakiem kapitału spekulacyjnego.",
+"sugestia": "W karcie 'Płynność netto Fed' dodać nakładkę bilansu Fed (WALCL) bezpośrednio na znormalizowaną krzywą wyceny BTC w celu porównania obecnego cyklu z okresem 2018–2020.",
+"gdzie": "Analiza → Makro → Płynność: Płynność netto Fed",
+"laczy_z": "Analiza → Makro → Płynność: Płynność netto Fed",
+"forma": "przełącznik/opcja w karcie",
+"status": "rozszerza",
+"istnieje": "Płynność netto Fed"
+}
+],
+"pomysly": [
+{
+"pomysl": "Dodanie wskaźnika 'Kapitulacja z Apatii' (Apathy Capitulation Gauge) opartego na połączeniu braku wolumenu, minimalnego Social Risk (<0,10) i braku skrajnego strachu w Fear & Greed (np. F&G neutralne/lekki strach przy zerowym zainteresowaniu), sygnalizującego fazę apatycznego dna.",
+"dane_darmowe": "Google Trends API, Wikipedia Pageviews API, Fear & Greed API",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Ryzyko → Sentyment → Nastroje: Nastrój ulicy",
+"laczy_z": "Nastrój ulicy",
+"forma": "rozbudowa istniejącej karty",
+"status": "nowe",
+"istnieje": ""
+},
+{
+"pomysl": "Wdrożenie metryki Advance-Decline Index (ADI) dla Top 50 / Top 100 kryptowalut w celu monitorowania szerokości rynku (market breadth) i odróżniania organicznych hoss od rajdów napędzanych wyłącznie przez BTC.",
+"dane_darmowe": "CoinGecko API (darmowe dzienne zmiany cen top 100 monet)",
+"priorytet": "sredni",
+"gdzie": "Analiza → Ryzyko → Altcoiny: Sezon altów",
+"laczy_z": "Sezon altów",
+"forma": "nowa seria na istniejącym wykresie",
+"status": "nowe",
+"istnieje": ""
+}
+],
+"dane": [
+{
+"dane": "Statystyki pobrań/rankingu aplikacji Coinbase w Apple App Store i Google Play",
+"po_co": "Do precyzyjnego odtworzenia składowej wskaźnika Social Risk mierzącej napływ nowych użytkowników detalicznych",
+"zrodlo_darmowe": "Scraping rankingów SensorTower / AppAnnie (darmowe poziomy) lub Apple RSS feed",
+"gdzie": "Analiza → Ryzyko → Sentyment → Nastroje: Nastrój ulicy"
+},
+{
+"dane": "Dzienne dane o liczbie monet zyskujących i tracących z top 100 (Advance-Decline)",
+"po_co": "Do wyliczania wskaźnika Advance-Decline Index pokazującego kondycję szerokiego rynku altcoinów",
+"zrodlo_darmowe": "CoinGecko API / CoinMarketCap API",
+"gdzie": "Analiza → Ryzyko → Altcoiny: Sezon altów"
+}
+]
+},
 {
 "id": "ZmyRiN7nago",
 "title": "Bitcoin: The Lost Decade",

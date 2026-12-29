@@ -4,6 +4,10 @@ Lista kanałów: [kanaly.json](kanaly.json).
 
 Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odcinki/`, zbiór wskaźników w [WSKAZNIKI.md](WSKAZNIKI.md), surowe dane w `odcinki/*.json`.
 
+## 2026-12-29 · Benjamin Cowen · [Bitcoin Social Interest Hits Historic Lows](odcinki/2026-12-29_xf7Fei3Tql8.md)
+- neutralny: Zainteresowanie społeczne rynkiem krypto osiągnęło bezprecedensowe historyczne dno (wskaźnik 0,06), co odzwierciedla głęboką apatię detalu i brak świeżego kapitału, uniemożliwiając na tym etapie wywołanie trwałego, euforycznego rajdu parabolicznego bez wcześniejszego zwrotu w płynności makroekonomicznej.
+- 💡 Dodanie wskaźnika 'Kapitulacja z Apatii' (Apathy Capitulation Gauge) opartego na połączeniu braku wolumenu, minimalnego Social Risk (<0,10) i braku skrajnego strachu w Fear & Greed (np. F&G neutralne/lekki strach przy zerowym zainteresowaniu), sygnalizującego fazę apatycznego dna.
+
 ## 2026-12-27 · Benjamin Cowen · [Bitcoin: The Lost Decade](odcinki/2026-12-27_ZmyRiN7nago.md)
 - mieszany: Bitcoin znajduje się w 'utraconej dekadzie' z powodu niesprzyjających warunków makroekonomicznych i restrykcyjnej płynności, mimo występowania cyklicznych hoss i bess.
 

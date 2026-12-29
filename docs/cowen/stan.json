@@ -24,7 +24,8 @@
   "d0b2sxvGz88",
   "nV7tjtX9bRE",
   "Y9GgouRfpk0",
-  "ZmyRiN7nago"
+  "ZmyRiN7nago",
+  "xf7Fei3Tql8"
  ],
  "bledy": {
   "z_O4cqnNHv0": "2026-12-29: gemini-3.5-flash-lite: zła odpowiedź 'parts'"
@@ -35,8 +36,10 @@
   "kv-m8EFYvi8": 1797638090.185123,
   "aILbj3WupEo": 1797696437.3898017,
   "nV7tjtX9bRE": 1798156115.8707826,
-  "z_O4cqnNHv0": 1798542752.656883
+  "z_O4cqnNHv0": 1798571729.124026
  },
- "dzis": [],
+ "dzis": [
+  1798570294.657027
+ ],
  "filmy": {}
 }
