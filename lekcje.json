@@ -1,14 +1,19 @@
 {
  "lekcje": [
   {
-   "tekst": "Sprawdzaj, czy wszystkie używane typy i funkcje są zaimportowane lub zdefiniowane w pliku.",
-   "ile": 4,
-   "ostatnio": "2026-12-28"
+   "tekst": "Sprawdź, czy każdy wymagany fragment tekstu występuje w kodzie dokładnie tyle razy, ile nakazują testy.",
+   "ile": 7,
+   "ostatnio": "2026-12-29"
   },
   {
-   "tekst": "Sprawdź, czy każdy wymagany fragment tekstu występuje w kodzie dokładnie tyle razy, ile nakazują testy.",
+   "tekst": "Sprawdzaj, czy wszystkie używane typy i funkcje są zaimportowane lub zdefiniowane w pliku.",
+   "ile": 6,
+   "ostatnio": "2026-12-29"
+  },
+  {
+   "tekst": "Przypisuj serie danych o różnych jednostkach miary do osobnych osi w konfiguracji wykresów.",
    "ile": 4,
-   "ostatnio": "2026-12-28"
+   "ostatnio": "2026-12-29"
   },
   {
    "tekst": "Sprawdzaj poprawność algorytmów obliczeniowych, aby wyniki odpowiadały założeniom testów.",
@@ -34,6 +39,11 @@
    "tekst": "Weryfikuj warunki logiczne i flagi boolowskie w implementacji, aby spełniały oczekiwania testów.",
    "ile": 2,
    "ostatnio": "2026-12-28"
+  },
+  {
+   "tekst": "Podłączaj nowe moduły i obliczenia bezpośrednio do widoków UI, aby zmiany były widoczne dla użytkownika.",
+   "ile": 1,
+   "ostatnio": "2026-12-29"
   },
   {
    "tekst": "Używaj identyfikatorów danych dostarczanych przez aplikację zamiast własnych stałych makro.",
@@ -62,11 +72,6 @@
   },
   {
    "tekst": "Implementuj pobieranie i parsowanie nowych danych w warstwie API przed ich użyciem w widokach aplikacji.",
-   "ile": 1,
-   "ostatnio": "2026-12-28"
-  },
-  {
-   "tekst": "Przypisuj serie danych o różnych jednostkach miary do osobnych osi w konfiguracji wykresów.",
    "ile": 1,
    "ostatnio": "2026-12-28"
   },
