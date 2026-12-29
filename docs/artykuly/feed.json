@@ -1,6 +1,81 @@
 {
-"updated": "2026-12-28T22:48:02Z",
+"updated": "2026-12-29T07:29:07Z",
 "articles": [
+{
+"id": "a-342d9df60985",
+"kind": "art",
+"title": "Holiday Check-In: Quantum, Deep Value & Market Exhaustion",
+"date": "2026-12-29",
+"pub": "2026-12-29T01:42:22Z",
+"ch": "Checkonchain",
+"url": "https://newsletter.checkonchain.com/p/holiday-check-in-quantum-deep-value",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-29_checkonchain_342d9d.md",
+"teza": "Bitcoin będzie musiał przejść na zabezpieczenia post‑kwantowe, a w najbliższych latach rynek pozostanie w stanie wyczerpania i dalszych spadków.",
+"nastawienie": "neutralny",
+"horyzont": "lata",
+"streszczenie": "Autor podsumowuje świąteczne życzenia i zapowiada, że to prawdopodobnie ostatnia aktualizacja rynkowa w 2026 roku. Przedstawia dyskusję o rozwoju post‑kwantowym i AI oraz o migracji monet z kluczy podatnych na ataki kwantowe. Następnie daje szeroką analizę on‑chain, prognozując kierunek Bitcoina w latach 2026‑2027. Tezy wskazują na potrzebę zwiększenia bezpieczeństwa i przygotowania się na dalsze spadki cenowe. Wnioskiem jest, że rynek jest w fazie wyczerpania i wymaga monitorowania nowych zagrożeń technologicznych.",
+"punkty": [
+"Świąteczne życzenia i informacja, że to najprawdopodobniej ostatnia aktualizacja rynkowa w 2026 roku.",
+"Omówienie najnowszych dyskusji o rozwoju post‑kwantowym i AI w kontekście Bitcoina.",
+"Wskazanie na migrację monet z kluczy podatnych na ataki kwantowe jako istotny trend.",
+"Szeroka analiza on‑chain, w której autor prognozuje kierunek Bitcoina do 2027 roku.",
+"Zalecenie obserwacji nowych zagrożeń technologicznych i ich wpływu na cenę."
+],
+"liczby": [],
+"najwazniejsze": [],
+"wskazniki": [],
+"scenariusze": [],
+"scen": [],
+"zgodnosc": "Tezy artykułu o potrzebie post‑kwantowego zabezpieczenia i dalszych spadkach cenowych częściowo pokrywają się ze stanem rynkowym CycleMetric (BTC poniżej średniej 200‑tygodniowej, ekstremalny strach). Jednak CycleMetric nie uwzględnia jeszcze wskaźnika ryzyka kwantowego, co stanowi różnicę.",
+"sekcje": [
+{
+"sekcja": "On-chain",
+"co_wyjasnia": "Artykuł opisuje potrzebę monitorowania migracji z kluczy podatnych na ataki kwantowe oraz wpływ post‑kwantowych rozwiązań na rynek.",
+"sugestia": "dodaj serię \"Quantum Exposure Index\" – wskaźnik procentowego udziału adresów korzystających z post‑kwantowych algorytmów (np. Taproot, Schnorr) vs starszych typów.",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "Szczegóły on-chain",
+"forma": "nowa seria na istniejącym wykresie",
+"status": "rozszerza",
+"istnieje": "Szczegóły on-chain"
+},
+{
+"sekcja": "Dane dla automatu",
+"co_wyjasnia": "ocenić stopień migracji i potencjalny wpływ na ryzyko technologiczne",
+"sugestia": "Podawaj automatowi: procent adresów używających post‑kwantowych algorytmów (Taproot, Schnorr) (po co: ocenić stopień migracji i potencjalny wpływ na ryzyko technologiczne) · źródło: blockchain.com API",
+"gdzie": "scripts/artykuly/analyze.py → market_snapshot",
+"forma": "dane wejściowe automatu"
+},
+{
+"sekcja": "Dane dla automatu",
+"co_wyjasnia": "zrozumieć, jak opinie rynkowe wpływają na decyzje inwestorów w kontekście post‑kwantowym",
+"sugestia": "Podawaj automatowi: analiza sentymentu AI/ML w mediach dotycząca bezpieczeństwa kwantowego (po co: zrozumieć, jak opinie rynkowe wpływają na decyzje inwestorów w kontekście post‑kwantowym) · źródło: Twitter API, Reddit API",
+"gdzie": "scripts/artykuly/analyze.py → market_snapshot",
+"forma": "dane wejściowe automatu"
+}
+],
+"pomysly": [
+{
+"pomysl": "Wprowadź wskaźnik \"Quantum Migration Rate\" oparty na darmowych danych z blockchain explorer (liczba adresów z Taproot/Schnorr vs legacy).",
+"dane_darmowe": "blockchain.com, blockchair.com API",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "Quantum Exposure Index",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Szczegóły on-chain"
+},
+{
+"pomysl": "Dodaj serię \"AI Sentiment Index\" analizującą nastroje AI/ML w mediach i forach (Twitter, Reddit) dotyczące bezpieczeństwa post‑kwantowego Bitcoina.",
+"dane_darmowe": "Twitter API (public), Reddit API",
+"priorytet": "sredni",
+"gdzie": "Analiza → Ryzyko → Sentyment → Nastroje",
+"laczy_z": "Sentyment",
+"forma": "nowa seria na istniejącym wykresie",
+"status": "rozszerza",
+"istnieje": "Nastroje"
+}
+]
+},
 {
 "id": "a-news-2026-12-28",
 "kind": "digest",

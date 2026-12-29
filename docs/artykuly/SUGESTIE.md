@@ -36,6 +36,8 @@ Generowane automatycznie (automat artykułów, Groq).
 - Dodaj nową serię danych na istniejącym wykresie cyklu, pokazującą fazę cyklu ETH. · gdzie: Analiza → Cykle → Gdzie jesteśmy · łączy z: Zegar cyklu · forma: nowa seria na istniejącym wykresie ([2020-02-20 · Benjamin Cowen: raporty](wpisy/2020-02-20_benjamin-cowen-raporty_b1ed9b.md))
 
 ## Dane dla automatu
+- Podawaj automatowi: procent adresów używających post‑kwantowych algorytmów (Taproot, Schnorr) (po co: ocenić stopień migracji i potencjalny wpływ na ryzyko technologiczne) · źródło: blockchain.com API ([2026-12-29 · Checkonchain](wpisy/2026-12-29_checkonchain_342d9d.md))
+- Podawaj automatowi: analiza sentymentu AI/ML w mediach dotycząca bezpieczeństwa kwantowego (po co: zrozumieć, jak opinie rynkowe wpływają na decyzje inwestorów w kontekście post‑kwantowym) · źródło: Twitter API, Reddit API ([2026-12-29 · Checkonchain](wpisy/2026-12-29_checkonchain_342d9d.md))
 - Podawaj automatowi: Bitcoin 30‑dniowy net flow (po co: lepiej ocenić siłę wypływów i ich wpływ na cenę) · źródło: Glassnode – on‑chain flow data ([2026-12-23 · Glassnode Research](wpisy/2026-12-23_glassnode-research_6082e8.md))
 - Podawaj automatowi: social interest history (po co: lepiej ocenić wpływ zainteresowania na zachowanie rynku po kapitulacji) · źródło: Into the Cryptoverse – Social Metrics Historical Risk chart ([2026-12-23 · Benjamin Cowen: artykuły](wpisy/2026-12-23_benjamin-cowen-artyku-y_0b4989.md))
 - Podawaj automatowi: realized price STH (koszt krótkoterminowych holderów) (po co: porównanie aktualnej ceny z kosztami nabycia, aby ocenić potencjalny zwrot) · źródło: brak (dane płatne w niektórych serwisach) ([2026-12-21 · Checkonchain](wpisy/2026-12-21_checkonchain_4c8f51.md))
@@ -69,6 +71,7 @@ Generowane automatycznie (automat artykułów, Groq).
 - Dodaj panel porównujący zwrot z BTC vs zwrot z S&P 500 technologicznego oraz rentowność 1‑letnich obligacji · gdzie: Analiza → Makro → Rynki → BTC na tle rynków · łączy z: Korelacje · forma: rozbudowa istniejącej karty ([2026-12-16 · Ecoinometrics](wpisy/2026-12-16_ecoinometrics_4ac774.md))
 
 ## On-chain
+- dodaj serię "Quantum Exposure Index" – wskaźnik procentowego udziału adresów korzystających z post‑kwantowych algorytmów (np. Taproot, Schnorr) vs starszych typów. · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Szczegóły on-chain · forma: nowa seria na istniejącym wykresie ([2026-12-29 · Checkonchain](wpisy/2026-12-29_checkonchain_342d9d.md))
 - dodaj przełącznik "Status soft‑forków" umożliwiający podgląd postępu implementacji i daty planowanych aktywacji · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z-Score i cena; Koszt nabycia holderów · forma: przełącznik/opcja w karcie ([2026-12-21 · Checkonchain](wpisy/2026-12-21_checkonchain_4c8f51.md))
 
 ## On-chain i ETF
@@ -81,6 +84,8 @@ Generowane automatycznie (automat artykułów, Groq).
 - Dodanie wykresu dziennych przepływów ETF (inflow/outflow) z możliwością filtrowania po funduszach · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Istniejący wskaźnik MVRV Z‑Score oraz przepływy ETF · forma: rozbudowa istniejącej karty | nowa seria na wykresie ([2026-12-21 · Przegląd newsów](wpisy/2026-12-21_przegl-d-news-w_news-2.md))
 
 ## Pomysły ogólne
+- [wysoki] Wprowadź wskaźnik "Quantum Migration Rate" oparty na darmowych danych z blockchain explorer (liczba adresów z Taproot/Schnorr vs legacy). · dane: blockchain.com, blockchair.com API ([2026-12-29 · Checkonchain](wpisy/2026-12-29_checkonchain_342d9d.md))
+- [sredni] Dodaj serię "AI Sentiment Index" analizującą nastroje AI/ML w mediach i forach (Twitter, Reddit) dotyczące bezpieczeństwa post‑kwantowego Bitcoina. · dane: Twitter API (public), Reddit API ([2026-12-29 · Checkonchain](wpisy/2026-12-29_checkonchain_342d9d.md))
 - [wysoki] Dodaj serię wydarzeń geopolitycznych (np. ataki na Kubę) z RSS feed · dane: RSS feed ([2026-12-28 · Przegląd newsów](wpisy/2026-12-28_przegl-d-news-w_news-2.md))
 - [wysoki] Dodaj serię ETF net inflow/outflow daily z danych ETF · dane: Dane z API ETF ([2026-12-28 · Przegląd newsów](wpisy/2026-12-28_przegl-d-news-w_news-2.md))
 - [wysoki] Seria "Capitulation Week" z sygnałem wysokiego wolumenu i długim wickiem · dane: weekly volume spikes z danych giełdowych ([2026-12-23 · Benjamin Cowen: artykuły](wpisy/2026-12-23_benjamin-cowen-artyku-y_0b4989.md))
