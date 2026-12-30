@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-29T00:36:49Z",
+ "updated": "2026-12-30T00:53:16Z",
  "modele": [
-  "nvidia/nemotron-3.5-super-vl:free",
-  "qwen/qwen3.8-27b"
+  "gemini-3.6-flash",
+  "openai/gpt-oss-120b"
  ],
  "gotowe": true,
  "osoby": [
@@ -105,10 +105,10 @@
      "t": "Paliwo i prąd",
      "jak": "ciezej",
      "fakty": [
-      "Benzyna: 3,32 dolara za galon (3,8 litra), rok wcześniej 2,84 (grudzień 2026)",
+      "Benzyna: 3,32 dolara za galon (3,8 litra), rok wcześniej 2,81 (grudzień 2026)",
       "Prąd: 0,194 dolara za kilowatogodzinę, rok wcześniej 0,189 (listopad 2026)"
      ],
-     "tekst": "Na stacji płaci 3,32 dolara za galon benzyny, a rok temu 2,84. Prąd zdrożał tylko trochę."
+     "tekst": "Na stacji płaci 3,32 dolara za galon benzyny, a rok temu 2,81. Prąd zdrożał tylko trochę."
     }
    ],
    "wstep": "Panu Smithowi najbardziej ciążą dom i paliwo. Za to oszczędności znowu trochę zarabiają."
@@ -159,7 +159,7 @@
      "fakty": [
       "Ceny, po których sprzedają producenci: drożej o 5,7% niż rok wcześniej (listopad 2026)",
       "Prąd: 0,194 dolara za kilowatogodzinę, rok wcześniej 0,189 (listopad 2026)",
-      "Benzyna: 3,32 dolara za galon (3,8 litra), rok wcześniej 2,84 (grudzień 2026)"
+      "Benzyna: 3,32 dolara za galon (3,8 litra), rok wcześniej 2,81 (grudzień 2026)"
      ],
      "tekst": "Towar od producentów zdrożał o 5,7 procent, czyli bardziej niż ceny w sklepach. Do tego droższa jest benzyna do dostaw."
     },
@@ -322,13 +322,13 @@
  ],
  "bitcoin": {
   "fakty": [
-   "Bitcoin kosztuje 48 644 dolarów, to 61% poniżej szczytu",
-   "Przez 4 tygodnie cena spadła o 17,4%",
-   "Cena jest 2,2% poniżej średniej ceny, po której kupili wszyscy posiadacze",
-   "Wskaźnik strachu i chciwości: 13 na 100; blisko zera ludzie się boją, blisko stu są zachłanni",
+   "Bitcoin kosztuje 48 050 dolarów, to 61% poniżej szczytu",
+   "Przez 4 tygodnie cena spadła o 18,4%",
+   "Cena jest 3,2% poniżej średniej ceny, po której kupili wszyscy posiadacze",
+   "Wskaźnik strachu i chciwości: 12 na 100; blisko zera ludzie się boją, blisko stu są zachłanni",
    "Fundusze giełdowe (ETF) w ostatnich 20 dniach giełdowych oddały 53 100 bitcoinów",
-   "Pieniądz na świecie: ciasno, trudniej o niego (wskaźnik 0,79 w skali od 0 do 1)"
+   "Pieniądz na świecie: ciasno, trudniej o niego (wskaźnik 0,78 w skali od 0 do 1)"
   ],
-  "tekst": "Bitcoin kosztuje 48 644 dolarów, o 61 procent mniej niż na szczycie. Ludzie bardzo się boją: wskaźnik nastroju pokazuje 13. Przeciętny posiadacz jest teraz lekko pod kreską, a fundusze giełdowe w ostatnich tygodniach oddawały bitcoiny. O pieniądz na świecie jest trudniej."
+  "tekst": "Bitcoin kosztuje 48 050 dolarów, o 61 procent mniej niż na szczycie. Ludzie bardzo się boją: wskaźnik nastroju pokazuje 12. Przeciętny posiadacz jest teraz lekko pod kreską, a fundusze giełdowe w ostatnich tygodniach oddawały bitcoiny. O pieniądz na świecie jest trudniej."
  }
 }
