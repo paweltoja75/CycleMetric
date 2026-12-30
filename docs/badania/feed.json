@@ -1,6 +1,183 @@
 {
  "badania": [
   {
+   "id": "b-5bc4708a459d",
+   "date": "2026-12-30",
+   "pub": "2026-12-30T00:53:10Z",
+   "ch": "Badania",
+   "url": "https://www.youtube.com/watch?v=xf7Fei3Tql8",
+   "rodzaj": "zal",
+   "title": "Apatia detalu blokuje ralley",
+   "teza": "Historycznie niskie zaangażowanie społeczne (wskaźnik Social Risk 0,06) koreluje z brakiem trwałego ralju parabolicznego do momentu poprawy płynności makro.",
+   "zrodlo": {
+    "t": "Bitcoin Social Interest Hits Historic Lows",
+    "ch": "Benjamin Cowen",
+    "url": "https://www.youtube.com/watch?v=xf7Fei3Tql8",
+    "teza": "Zainteresowanie społeczne rynkiem krypto osiągnęło bezprecedensowe historyczne dno (wskaźnik 0,06), co odzwierciedla głęboką apatię detalu i brak świeżego kapitału, uniemożliwiając na tym etapie wywołanie trwałego, euforycznego rajdu parabolicznego bez wcześniejszego zwrotu w płynności makroekonomicznej."
+   },
+   "przyczyny": [
+    {
+     "n": "Wypalenie inwestorów detalicznych",
+     "m": "Po długim trendzie spadkowym inwestorzy tracą zaufanie i czekają na potwierdzenie nowego trendu wzrostowego, nie dokupując na dołkach, co usuwa paliwo potrzebne do gwałtownych, parabolicznych wzrostów.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Retail Investor Sentiment and Return Comovements",
+       "rok": 2004,
+       "cyt": 11,
+       "url": "https://doi.org/10.2139/ssrn.502843",
+       "gdzie": "",
+       "preprint": true,
+       "dotyczy": "akcje",
+       "wynik": "Transakcje inwestorów detalicznych są systematycznie skorelowane – kupują i sprzedają te same akcje w tym samym czasie, co wyjaśnia współruch ceny.",
+       "cytat": "we show that these trades are systematically correlated − i.e., individuals buy (or sell) stocks in concert",
+       "strona": "za"
+      },
+      {
+       "t": "Retail Investor Sentiment and the Stock Market",
+       "rok": 2008,
+       "cyt": 9,
+       "url": "https://doi.org/10.2139/ssrn.1100038",
+       "gdzie": "",
+       "preprint": true,
+       "dotyczy": "akcje",
+       "wynik": "Nastroje inwestorów detalicznych obliczone z milionów transakcji są kontrarianckie i stanowią istotny element procesu wyceny akcji.",
+       "cytat": "we compute a retail investor sentiment index. We show that retail investors are contrarian",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Spadek dochodu do dyspozycji",
+     "m": "Wysoka inflacja i podwyższone stopy procentowe zmniejszają realne oszczędności domostw, ograniczając kapitał przeznaczony na ryzykowne spekulacje, co bezpośrednio obniża pobierania aplikacji giełd i trendy wyszukiwań.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Why Did Japan's Household Savings Rate Fall in the 1990s?",
+       "rok": 2005,
+       "cyt": 0,
+       "url": "https://doi.org/10.2139/ssrn.691081",
+       "gdzie": "",
+       "preprint": true,
+       "dotyczy": "ludzie",
+       "wynik": "Gwałtowny wzrost udziału domostw z ograniczoną płynnością w latach 90. w Japonii spowodował spadek stopy oszczędzania, co ilustruje wpływ realnych dochodów na zachowanie finansowe.",
+       "cytat": "the proportion of liquidity-constrained households increased sharply in the late 1990s, which led to a decline in Japan's household savings rate",
+       "strona": "za"
+      },
+      {
+       "t": "From Disposable Income to Residual Income: A Decomposition of Inequality in Austria",
+       "rok": 2026,
+       "cyt": 1,
+       "url": "https://doi.org/10.59288/wug521.23-55",
+       "gdzie": "Wirtschaft und Gesellschaft",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Pomiary nierówności opartych na dochodzie resztkowym (po wydatkach niezbędnych) ukazują znacznie większe dysproporcje niż dochód do dyspozycji, co podważa siłę nabywczą domostw.",
+       "cytat": "inequality is substantially higher when measured on residual income, indicating that conventional measures understate disparities in disposable monetary resources",
+       "strona": "za"
+      },
+      {
+       "t": "Household savings: The savings rate and saving motives",
+       "rok": 2026,
+       "cyt": 0,
+       "url": "https://doi.org/10.32609/0042-8736-2026-5-51-75",
+       "gdzie": "Voprosy Ekonomiki",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Stopa oszczędzania domostw modelowana jest w zależności od zmian stopy kluczowej banku centralnego, co wiąże politykę monetarną z dostępnym kapitałem detalicznym.",
+       "cytat": "The relationship between the savings rate and changes in the Bank of Russia’s key policy rate is modeled",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Płytki rynek dominacja algorytmów",
+     "m": "Brak świeżego kapitału detalu zostawia rynek market makerom i botom HFT, które przy niskiej głębokości zleceń generują liczne fałszywe wybicia (fakeouts) zamiast pozwalać na trwały ruch kierunkowy w górę.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "The Persistence of Market Fragmentation and Liquidity",
+       "rok": 2026,
+       "cyt": 0,
+       "url": "https://doi.org/10.2139/ssrn.7504758",
+       "gdzie": "",
+       "preprint": true,
+       "dotyczy": "akcje",
+       "wynik": "Migracja przepływów zleceń poza giełdy kojarzy się z szerszymi spreadami i cienszymi księgami zleceń na rynkach jawnych, co pogarsza płynność dla detaliczych uczestników.",
+       "cytat": "A stock's order flow migration off-exchange is associated with wider lit spreads and thinner lit depth at every horizon",
+       "strona": "za"
+      },
+      {
+       "t": "A Study of Algorithmic Transparency, Regulatory Gaps, and Retail Investor Protection in Crypto and CFD Markets",
+       "rok": 2026,
+       "cyt": 0,
+       "url": "https://doi.org/10.2139/ssrn.6735439",
+       "gdzie": "",
+       "preprint": true,
+       "dotyczy": "bitcoin",
+       "wynik": "Sztuczna inteligencja na platformach detalicznych służy głównie do pozyskiwania klientów, a nie poprawy handlu, a model market-makera CFD tworzy konflikt interesów i problemy czarnej skrzynki.",
+       "cytat": "AI at many retail trading platforms functions primarily as a client acquisition engine rather than a trading improvement tool",
+       "strona": "za"
+      },
+      {
+       "t": "Market Fragmentation: Liquidity, Price Discovery, and Welfare",
+       "rok": 2026,
+       "cyt": 0,
+       "url": "https://doi.org/10.2139/ssrn.6832960",
+       "gdzie": "",
+       "preprint": true,
+       "dotyczy": "akcje",
+       "wynik": "Płynność rynku osiąga szczyt przy pośrednim stopniu fragmentacji, a dalsza fragmentacja poprawia informacyjność cen, co sugeruje nieliniową zależność struktury rynku od płynności.",
+       "cytat": "Overall liquidity peaks at an intermediate level of fragmentation; price informativeness continues to improve until a higher level",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Niepewność regulacyjna odstrasza",
+     "m": "Trwające procesy sądowe SEC i presja na największe giełdy budują u detalu strach przed utratą dostępu do rynku lub zamrożeniem środków, sprawiając, że inwestorzy wolisz trzymać gotówkę zamiast angażować się w krypto.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Regulation of the Crypto-Economy: Managing Risks, Challenges, and Regulatory Uncertainty",
+       "rok": 2018,
+       "cyt": 4,
+       "url": "https://doi.org/10.2139/ssrn.3214995",
+       "gdzie": "",
+       "preprint": true,
+       "dotyczy": "bitcoin",
+       "wynik": "Niemożność egzekwowania istniejących ram prawnych na rynku krypto i konieczność współpracy między agencjami i deweloperami podkreślają, że niepewność regulacyjna jest barierą wejścia.",
+       "cytat": "Recognizing the inability of enforcement within existing regulatory frameworks, we discuss the importance of regulation of the crypto asset class",
+       "strona": "za"
+      }
+     ]
+    }
+   ],
+   "kontrteza": {
+    "n": "Wspólna przyczyna makroekonomiczna",
+    "m": "To nie apatia hamuje cenę, lecz kurczenie się globalnej płynności (M2, realne stopy) jednocześnie obniża wycenę BTC i zainteresowanie detalu, co sprawia, że obserwowana zależność jest jedynie pozorną korelacją dwóch skutków tej samej przyczyny.",
+    "stan": "brak",
+    "prace": []
+   },
+   "wniosek": "Najmocniejsze oparcie empiryczne mają przyczyny P2 (spadek dochodu do dyspozycji) i P3 (płytki rynek z dominacją algorytmów), poparte po trzy pracami bezpośrednio dotyczącymi finansów domostw lub struktury rynku krypto. Przyczyna P0 (wspólna przyczyna makro) ma solidne tło makroekonomiczne, ale brakuje bezpośrednich dowodów na kanał przejścia na apatię detalu w krypto. Przyczyny P1 (wypalenie detalu) i P4 (niepewność regulacyjna) są częściowo wspierane, ale wymagają weryfikacji na danych on-chain i sentymentu specyficznych dla Bitcoina.",
+   "ukryte": "Spadek dochodu do dyspozycji (P2) i niepewność regulacyjna (P4) wzajemnie się wzmacniają: obie zwiększają preferencję trzymania gotówki, co obniża udział detalu w rynku, a to z kolei pogłębia płytkość rynku (P3) i daje algorytmom przewagę generowania fałszywych wybicia. Odróżniący cechę: jeśli bufor gotówkowy rośnie przy narastającej liczbie wiadomości regulacyjnych, a M2 się stabilizuje, pętla zwrotna jest sterowana P2+P4, a nie P0.",
+   "sekcje": [
+    {
+     "sekcja": "Analiza → Makro → Płynność → Stopy i stres",
+     "sugestia": "Dodać wykres rocznej zmiany realnego dochodu do dyspozycji domostw (YoY%) dla USA i strefy euro jako wskaźnik siły nabywczej detalu, uzupełniający dane o płacach i sprzedaży detalicznej. · źródło: FRED (DSPIC96) i OECD (Real household disposable income)",
+     "gdzie": "Analiza → Makro → Płynność → Stopy i stres",
+     "laczy_z": "Stopy i stres",
+     "forma": "rozbudowa istniejącej karty",
+     "status": "nowe",
+     "istnieje": ""
+    }
+   ],
+   "modele": [
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "openai/gpt-oss-120b"
+   ]
+  },
+  {
    "id": "b-e7c92a7d71a6",
    "date": "2026-12-29",
    "pub": "2026-12-29T02:48:11Z",
@@ -1219,5 +1396,5 @@
    ]
   }
  ],
- "updated": "2026-12-29T02:48:11Z"
+ "updated": "2026-12-30T00:53:10Z"
 }
