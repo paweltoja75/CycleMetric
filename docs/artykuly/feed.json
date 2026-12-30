@@ -1,6 +1,120 @@
 {
-"updated": "2026-12-30T06:54:30Z",
+"updated": "2026-12-30T17:11:22Z",
 "articles": [
+{
+"id": "a-news-2026-12-30",
+"kind": "digest",
+"title": "Przegląd newsów o Bitcoinie, 2026-12-30",
+"date": "2026-12-30",
+"pub": "2026-12-30T17:10:47Z",
+"ch": "Przegląd newsów",
+"url": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-30_przegl-d-news-w_news-2.md",
+"teza": "Bitcoin stoi pod presją regulacyjną i makroekonomiczną, ale wsparcie od dużych inwestorów i minerów może stabilizować cenę.",
+"nastawienie": "mieszany",
+"horyzont": "tygodnie",
+"streszczenie": "Bitcoin utrzymuje się w okolicach 48,600 USD, co jest zgodne z aktualnym poziomem 48,655 USD w CycleMetric. Zbliżające się protokoły Fed (minuty) mogą wywrócić rynek w kierunku spadków, zwłaszcza przy ewentualnym podwyższeniu stóp. Regulacyjne hamulce – zakaz zatwierdzania perpetualów CFTC oraz nowe wymogi clearingowe dla Coinbase – zwiększają niepewność. Jednocześnie duzi inwestorzy (Strategy, dodatkowe 2 500 BTC) oraz rosnąca aktywność solo minerów dostarczają wsparcia on‑chain. ETF‑y Bitcoin wykazują silne odpływy, co potęguje presję sprzedażową.",
+"punkty": [
+"Cena BTC stabilna w ok. 48,6k, blisko aktualnego poziomu CycleMetric.",
+"Fed minutes mogą wprowadzić hawkię i podnieść stopę Fed, co jest czynnikiem niedźwiedzim.",
+"CFTC i sąd federalny blokują zatwierdzanie perpetualów, ograniczając dostęp do dźwigni w USA.",
+"ETF‑y Bitcoin odnotowują silne odpływy (‑41 111 BTC w 30 dni).",
+"Strategia (Strategy) kupiła 2 500 BTC, choć BTC na akcję spadło o 5 % – sygnał dużego zainteresowania instytucjonalnego.",
+"Solo minerzy w 2026 r. nadal wygrywają bloki, co podtrzymuje podaż i bezpieczeństwo sieci."
+],
+"liczby": [
+"cena BTC (USD): 48,600 (2026‑12‑27)",
+"ETF BTC przepływ netto 30 dni: ‑41,111 BTC (2026‑12‑28)",
+"Strategia zakup BTC: 2,500 BTC (zakup w ciągu 4 tyg.)",
+"spadek BTC na akcję Strategy: ‑5 % (w ciągu 4 tyg.)"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "Przepływy ETF",
+"o": "‑41,111 BTC (30 dni)",
+"i": "Silny odpływ wskazuje na wycofywanie kapitału i presję niedźwiedzią",
+"nowy": false
+},
+{
+"n": "Duzi inwestorzy BTC",
+"o": "2,500 BTC (Strategy)",
+"i": "Wzrost dużych zakupów może stabilizować rynek pomimo odpływów ETF",
+"nowy": true
+},
+{
+"n": "Solo miner profitability",
+"o": "~150 USD/BTC (2026)",
+"i": "Pozytywna rentowność wspiera bezpieczeństwo sieci i podaż",
+"nowy": true
+}
+],
+"scenariusze": [
+"Jeśli ETF BTC przepływ netto > 0 → Wzrost zainteresowania instytucjonalnego i wsparcie ceny",
+"Jeśli stopa_fed > 5 → Zwiększona presja inflacyjna i spadek ceny BTC"
+],
+"scen": [
+{
+"jesli": "ETF BTC przepływ netto > 0",
+"to": "Wzrost zainteresowania instytucjonalnego i wsparcie ceny",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 50000.0
+}
+]
+},
+{
+"jesli": "stopa_fed > 5",
+"to": "Zwiększona presja inflacyjna i spadek ceny BTC",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "stopa_fed",
+"op": ">",
+"prog": 5.0
+}
+]
+}
+],
+"zgodnosc": "",
+"sekcje": [
+{
+"sekcja": "On-chain i ETF → Szczegóły on-chain",
+"co_wyjasnia": "Nowe serie 'Duzi inwestorzy BTC' i 'Solo miner profitability' ilustrują wpływ dużych nabywców i rentowności minerów na rynek",
+"sugestia": "Dodanie serii danych o dużych zakupach (>1000 BTC) oraz o rentowności solo minerów",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "Przepływy ETF, MVRV Z-Score",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Przepływy ETF"
+}
+],
+"pomysly": [
+{
+"pomysl": "Zintegrować darmowe dane z blockchain explorer (np. Blockchair) o adresach z Taproot/Schnorr vs legacy, by mierzyć wskaźnik Quantum Migration Rate",
+"dane_darmowe": "Blockchair API (publiczny)",
+"priorytet": "sredni",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "Hash Ribbons",
+"forma": "nowa seria na istniejącym wykresie",
+"status": "nowe",
+"istnieje": ""
+},
+{
+"pomysl": "Wykorzystać darmowe raporty CFTC (CFTC.gov) o przepływach ETF i pozycjach futures do uzupełnienia istniejącej karty 'Przepływy ETF' o bardziej szczegółowe podziały (spot vs futures)",
+"dane_darmowe": "CFTC public API",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "Przepływy ETF",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Przepływy ETF"
+}
+]
+},
 {
 "id": "a-37f249bc0d1a",
 "kind": "art",
@@ -3314,84 +3428,6 @@
 "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
 "laczy_z": "On-chain Composite Risk Model",
 "forma": "nowa seria na istniejącym wykresie"
-}
-]
-},
-{
-"id": "a-b1ed9b89ea1f",
-"kind": "art",
-"title": "Ethereum Letters (2020)",
-"date": "2020-02-20",
-"pub": "2020-02-20T12:00:00Z",
-"ch": "Benjamin Cowen: raporty",
-"url": "https://benjamincowen.com/reports/ethereum-letters-2020",
-"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2020-02-20_benjamin-cowen-raporty_b1ed9b.md",
-"teza": "Ethereum jest bardziej zmienne i mniej przewidywalne niż Bitcoin, co wymaga podejścia opartego na ryzyku i makroekonomii.",
-"nastawienie": "neutralny",
-"horyzont": "cykl",
-"streszczenie": "Artykuł \"Ethereum Letters\" opisuje, że Ethereum jest znacznie bardziej zmienne i mniej przewidywalne niż Bitcoin, co wymaga podejścia opartego na ryzyku i makroekonomii. Autor podkreśla, że nie można traktować ETH jako wyższej beta wersji BTC, lecz analizować go w kontekście względnej wydajności, zachowań spadków i wrażliwości na warunki rynkowe. Kluczowym elementem jest model niepewności, który prowadzi do probabilistycznych wniosków zamiast deterministycznych prognoz. Autor zauważa, że większa innowacyjność ETH prowadzi do większego rozproszenia wyników, zwłaszcza w okresach napięcia finansowego. Wnioskiem jest, że aktywa o większej opcjonalności technologicznej wykazują większą zależność od reżimu i wyższą dyspersję ryzyka.",
-"punkty": [
-"1. Ethereum ma krótszą historię i wyższą zmienność niż Bitcoin, co utrudnia porównania.",
-"2. Autor nie zakłada, że ETH zachowa się jak wyższa beta BTC, lecz analizuje go w kontekście względnej wydajności i spadków.",
-"3. Model niepewności prowadzi do probabilistycznych wniosków, a nie deterministycznych prognoz.",
-"4. Większa innowacyjność ETH powoduje większe rozproszenie wyników, szczególnie w okresach napięcia finansowego.",
-"5. Kluczowe jest uwzględnienie ryzyka i makroekonomii przy analizie aktywów o zmiennym charakterze."
-],
-"liczby": [],
-"najwazniejsze": [],
-"wskazniki": [],
-"scenariusze": [],
-"scen": [],
-"zgodnosc": "Teza o wysokiej zmienności i rozproszeniu wyników ETH jest zgodna z obserwacją, że ryzyko BTC jest wysokie w długim spadku, ale brak danych o ETH ogranicza pełne porównanie.",
-"sekcje": [
-{
-"sekcja": "Ryzyko → On-chain i ETF → Szczegóły on-chain",
-"co_wyjasnia": "Dodanie danych o Ethereum, takich jak zmienność, drawdown i relatywna wydajność vs BTC, pozwoli użytkownikom analizować ryzyko ETH w kontekście BTC.",
-"sugestia": "Rozbudować istniejącą kartę o nową serię danych dla Ethereum, z możliwością przełączania pomiędzy BTC i ETH.",
-"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
-"laczy_z": "Wskaźnik ryzyka on-chain",
-"forma": "rozbudowa istniejącej karty"
-},
-{
-"sekcja": "Kompas → Teraz → Szczegóły",
-"co_wyjasnia": "Wprowadzenie sekcji porównującej ETH/BTC oraz poziomy do obserwacji dla ETH.",
-"sugestia": "Dodaj nową opcję w istniejącej karcie, umożliwiającą wyświetlanie poziomów do obserwacji dla Ethereum.",
-"gdzie": "Analiza → Kompas → Teraz → Szczegóły",
-"laczy_z": "Poziomy do obserwacji",
-"forma": "przełącznik/opcja w karcie"
-},
-{
-"sekcja": "Cykle → Gdzie jesteśmy",
-"co_wyjasnia": "Rozszerzenie o analizę cyklu Ethereum, w tym porównanie z cyklem BTC i identyfikację fazy cyklu ETH.",
-"sugestia": "Dodaj nową serię danych na istniejącym wykresie cyklu, pokazującą fazę cyklu ETH.",
-"gdzie": "Analiza → Cykle → Gdzie jesteśmy",
-"laczy_z": "Zegar cyklu",
-"forma": "nowa seria na istniejącym wykresie"
-},
-{
-"sekcja": "Dane dla automatu",
-"co_wyjasnia": "Pozwala ocenić ryzyko i dyspersję wyników ETH w kontekście BTC",
-"sugestia": "Podawaj automatowi: Ethereum price history, volatility, drawdown, relative performance vs BTC (po co: Pozwala ocenić ryzyko i dyspersję wyników ETH w kontekście BTC) · źródło: CoinGecko API, CryptoCompare API",
-"gdzie": "scripts/artykuly/analyze.py → market_snapshot",
-"forma": "dane wejściowe automatu"
-}
-],
-"pomysly": [
-{
-"pomysl": "Dodanie wskaźnika zmienności Ethereum (np. 30‑dniowa SMA zmienności) oraz wskaźnika drawdownu w stosunku do BTC.",
-"dane_darmowe": "CoinGecko API, CryptoCompare API",
-"priorytet": "wysoki",
-"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
-"laczy_z": "Wskaźnik ryzyka on-chain",
-"forma": "rozbudowa istniejącej karty"
-},
-{
-"pomysl": "Wprowadzenie wskaźnika relatywnej wydajności ETH/BTC oraz poziomów do obserwacji w sekcji Kompas.",
-"dane_darmowe": "CoinGecko API, CoinMarketCap API",
-"priorytet": "średni",
-"gdzie": "Analiza → Kompas → Teraz → Szczegóły",
-"laczy_z": "Poziomy do obserwacji",
-"forma": "przełącznik/opcja w karcie"
 }
 ]
 }

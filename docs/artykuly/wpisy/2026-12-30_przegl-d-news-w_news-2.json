@@ -1,0 +1,131 @@
+{
+ "streszczenie": "Bitcoin utrzymuje się w okolicach 48,600 USD, co jest zgodne z aktualnym poziomem 48,655 USD w CycleMetric. Zbliżające się protokoły Fed (minuty) mogą wywrócić rynek w kierunku spadków, zwłaszcza przy ewentualnym podwyższeniu stóp. Regulacyjne hamulce – zakaz zatwierdzania perpetualów CFTC oraz nowe wymogi clearingowe dla Coinbase – zwiększają niepewność. Jednocześnie duzi inwestorzy (Strategy, dodatkowe 2 500 BTC) oraz rosnąca aktywność solo minerów dostarczają wsparcia on‑chain. ETF‑y Bitcoin wykazują silne odpływy, co potęguje presję sprzedażową.",
+ "teza_glowna": "Bitcoin stoi pod presją regulacyjną i makroekonomiczną, ale wsparcie od dużych inwestorów i minerów może stabilizować cenę.",
+ "nastawienie": "mieszany",
+ "horyzont": "tygodnie",
+ "kluczowe_punkty": [
+  "Cena BTC stabilna w ok. 48,6k, blisko aktualnego poziomu CycleMetric.",
+  "Fed minutes mogą wprowadzić hawkię i podnieść stopę Fed, co jest czynnikiem niedźwiedzim.",
+  "CFTC i sąd federalny blokują zatwierdzanie perpetualów, ograniczając dostęp do dźwigni w USA.",
+  "ETF‑y Bitcoin odnotowują silne odpływy (‑41 111 BTC w 30 dni).",
+  "Strategia (Strategy) kupiła 2 500 BTC, choć BTC na akcję spadło o 5 % – sygnał dużego zainteresowania instytucjonalnego.",
+  "Solo minerzy w 2026 r. nadal wygrywają bloki, co podtrzymuje podaż i bezpieczeństwo sieci."
+ ],
+ "liczby": [
+  {
+   "co": "cena BTC (USD)",
+   "wartosc": "48,600 (2026‑12‑27)"
+  },
+  {
+   "co": "ETF BTC przepływ netto 30 dni",
+   "wartosc": "‑41,111 BTC (2026‑12‑28)"
+  },
+  {
+   "co": "Strategia zakup BTC",
+   "wartosc": "2,500 BTC (zakup w ciągu 4 tyg.)"
+  },
+  {
+   "co": "spadek BTC na akcję Strategy",
+   "wartosc": "‑5 % (w ciągu 4 tyg.)"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "Przepływy ETF",
+   "definicja": "Netto napływy/odpływy BTC do funduszy ETF w określonym okresie",
+   "odczyt_teraz": "‑41,111 BTC (30 dni)",
+   "interpretacja": "Silny odpływ wskazuje na wycofywanie kapitału i presję niedźwiedzią",
+   "nowy": false
+  },
+  {
+   "nazwa": "Duzi inwestorzy BTC",
+   "definicja": "Suma BTC nabytych przez podmioty >1000 BTC w ciągu ostatnich 30 dni",
+   "odczyt_teraz": "2,500 BTC (Strategy)",
+   "interpretacja": "Wzrost dużych zakupów może stabilizować rynek pomimo odpływów ETF",
+   "nowy": true
+  },
+  {
+   "nazwa": "Solo miner profitability",
+   "definicja": "Średni przychód solo minerów po odliczeniu kosztów energii (USD/BTC)",
+   "odczyt_teraz": "~150 USD/BTC (2026)",
+   "interpretacja": "Pozytywna rentowność wspiera bezpieczeństwo sieci i podaż",
+   "nowy": true
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "ETF BTC przepływ netto > 0",
+   "to": "Wzrost zainteresowania instytucjonalnego i wsparcie ceny",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": "<",
+     "prog": 50000
+    }
+   ]
+  },
+  {
+   "jesli": "stopa_fed > 5",
+   "to": "Zwiększona presja inflacyjna i spadek ceny BTC",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "stopa_fed",
+     "op": ">",
+     "prog": 5
+    }
+   ]
+  }
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "On-chain i ETF → Szczegóły on-chain",
+   "co_wyjasnia": "Nowe serie 'Duzi inwestorzy BTC' i 'Solo miner profitability' ilustrują wpływ dużych nabywców i rentowności minerów na rynek",
+   "sugestia": "Dodanie serii danych o dużych zakupach (>1000 BTC) oraz o rentowności solo minerów",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "Przepływy ETF, MVRV Z-Score",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Przepływy ETF"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Zintegrować darmowe dane z blockchain explorer (np. Blockchair) o adresach z Taproot/Schnorr vs legacy, by mierzyć wskaźnik Quantum Migration Rate",
+   "dane_darmowe": "Blockchair API (publiczny)",
+   "priorytet": "sredni",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "Hash Ribbons",
+   "forma": "nowa seria na istniejącym wykresie",
+   "status": "nowe",
+   "istnieje": ""
+  },
+  {
+   "pomysl": "Wykorzystać darmowe raporty CFTC (CFTC.gov) o przepływach ETF i pozycjach futures do uzupełnienia istniejącej karty 'Przepływy ETF' o bardziej szczegółowe podziały (spot vs futures)",
+   "dane_darmowe": "CFTC public API",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+   "laczy_z": "Przepływy ETF",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Przepływy ETF"
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-news-2026-12-30",
+  "kind": "digest",
+  "title": "Przegląd newsów o Bitcoinie, 2026-12-30",
+  "ch": "Przegląd newsów",
+  "date": "2026-12-30",
+  "pub": "2026-12-30T17:10:47Z",
+  "url": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/",
+  "zrodla": [
+   "Bitcoin Magazine",
+   "Bitcoin.com News",
+   "Cointelegraph"
+  ],
+  "file": "wpisy/2026-12-30_przegl-d-news-w_news-2.md"
+ }
+}
