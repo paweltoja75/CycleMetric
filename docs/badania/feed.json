@@ -1,6 +1,168 @@
 {
  "badania": [
   {
+   "id": "b-c609255d173e",
+   "date": "2026-12-30",
+   "pub": "2026-12-30T06:54:48Z",
+   "ch": "Badania",
+   "url": "https://www.youtube.com/watch?v=z_O4cqnNHv0",
+   "rodzaj": "zal",
+   "title": "Dno cyklu 4-letniego zależy od Fed",
+   "teza": "Czas trwania fazy akumulacji poniżej ceny realizowanej zależy od momentu luźnienia polityki monetarnej przez Rezerwę Federalną.",
+   "zrodlo": {
+    "t": "Bitcoin: Dubious Speculation",
+    "ch": "Benjamin Cowen",
+    "url": "https://www.youtube.com/watch?v=z_O4cqnNHv0",
+    "teza": "Bitcoin znajduje się w fazie formowania dna cyklu 4-letniego poniżej ceny realizowanej, a proces ten może potrwać do Q1 kolejnego roku, dopóki Rezerwa Federalna nie zmieni polityki monetarnej."
+   },
+   "przyczyny": [
+    {
+     "n": "Psychologia strachu i nadziei",
+     "m": "Inwestorzy detaliczni w stratach czekają na sygnał bezpieczeństwa (pivot Fed) by kupić; bez niego panika sprzedaży przesiąka rynek, a odkupienie jest słabe, co utrudza wyjściu z doła.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Investigating Indian Retail Investor Behavior through the lens of Prospect Theory",
+       "rok": 2021,
+       "cyt": 9,
+       "url": "https://doi.org/10.47611/jsrhs.v10i4.2476",
+       "gdzie": "Journal of Student Research",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Analiza inwestorów detalicznych w Indiach pokazuje, że awersja do straty i sentyment natychmiastowo sterują zachowaniem, a punkty odniesienia się zmieniają.",
+       "cytat": "positive sentiment and negative sentiment have immediate-term positive and negative relationship respectively with investor behavior",
+       "strona": "za"
+      },
+      {
+       "t": "Twitter sentiment and stock market: a COVID-19 analysis",
+       "rok": 2023,
+       "cyt": 52,
+       "url": "https://doi.org/10.1108/jes-09-2022-0486",
+       "gdzie": "Journal of Economic Studies",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Sentyment z Twittera (VADER) ma krótkoterminowy wpływ na ceny (pozytywny) i długoterminowy (negatywny), co potwierdza rolę narracji.",
+       "cytat": "higher positivism is associated with a short-term increase in stock prices. On the other side, negativism relates inversely to stock prices with long-term impact",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Budżety domowe przy wysokich stopach",
+     "m": "Wysokie stopy kredytowe i inflacja zjadają dochód do dyspozycji; ludzie odkładają mniej na zakup BTC, a część likwiduje by spłacać długi, co tłucie popyt spot do momentu obniżki stóp.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Interest Rates, Housing finance and the Distribution of Income",
+       "rok": 1991,
+       "cyt": 1,
+       "url": "https://doi.org/10.1108/09588689110034855",
+       "gdzie": "Journal of Property Finance",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Wysokie zadłużenie hipoteczne podwaja wrażliwość wydatków konsumpcyjnych na podwyżki stóp w porównaniu do lat 80.",
+       "cytat": "the effect of a unit rise in interest rates is twice as large at the end of the 1980s as it was at the beginning",
+       "strona": "za"
+      },
+      {
+       "t": "Households' Interest-bearing assets",
+       "rok": 2012,
+       "cyt": 4,
+       "url": "https://openalex.org/W1568703200",
+       "gdzie": "RBA Bulletin (Print copy discontinued)",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Gdy aktywa odsetkowe domostw są niższe od długu, dochód do dyspozycji rośnie przy obniżkach stóp, co tłumaczy siłę kanału dochodowego.",
+       "cytat": "interest-bearing assets are lower in value than debt, so household disposable income increases as interest rates decline",
+       "strona": "za"
+      },
+      {
+       "t": "Doves for the Rich, Hawks for the Poor? Distributional Consequences of Systematic Monetary Policy",
+       "rok": 2021,
+       "cyt": 58,
+       "url": "https://doi.org/10.21034/iwp.50",
+       "gdzie": "",
+       "preprint": true,
+       "dotyczy": "ludzie",
+       "wynik": "Polityka monetarna zmienia rozkład dochodów i ryzyk, a wsparcie polityczne zależy od portfela i systemu podatkowego gospodarstw.",
+       "cytat": "systematic monetary stabilization policy affects the distribution of income, income risks, and the demand for funds and supply of assets",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Instytucje i drenaż płynności bankowej",
+     "m": "QT i wysokie stopy RRP odbierają bankom rezerwy; fundusze i market makerzy mają mniej kapitału na arbitraż i market making BTC, co zacina głębokość rynku i wolumeny do pivotu.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Government bond-backed repo markets: between resilience and vulnerability",
+       "rok": 2026,
+       "cyt": 0,
+       "url": "https://doi.org/10.17016/feds.2026.057",
+       "gdzie": "Finance and Economics Discussion Series",
+       "preprint": false,
+       "dotyczy": "inne",
+       "wynik": "Repo budują dźwignię i przesyłają stres przez dealerów i pośredników niebankowych, co zacina głębokość rynku przy QT.",
+       "cytat": "repos are key to the build-up of leverage and can propagate stress across funding, cash, and derivatives markets",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Niepewność polityczna w roku wyborczym",
+     "m": "Komitety inwestycyjne instytucji blokują nowe alokacje na ryzyko do rozstrzygnięcia wyborów i jasności polityki Fed; brak wielkich zamówień instytucjonalnych trzyma cenę w bocznej konsolidacji.",
+     "stan": "brak",
+     "prace": []
+    }
+   ],
+   "kontrteza": {
+    "n": "Wspólna przyczyna: globalny cykl płynności",
+    "m": "I dno Bitcoina, i pivot Fed są efektem tego samego globalnego cyklu płynności (np. eurodollarowy); Fed reaguje z opóźnieniem na siły rynkowe, które samoistnie kończyją spadki BTC, a nie odwrotnie.",
+    "stan": "za",
+    "prace": [
+     {
+      "t": "Treasury Bill Shortages and the Pricing of Short‐Term Assets",
+      "rok": 2024,
+      "cyt": 59,
+      "url": "https://doi.org/10.1111/jofi.13376",
+      "gdzie": "The Journal of Finance",
+      "preprint": false,
+      "dotyczy": "inne",
+      "wynik": "Model wykazuje, że regulacje kapitałowe ograniczają pośrednictwo banków, a niedobór bilonów trzaści spready krótkoterminowe, co wiąże płynność rynkową z bilansem Fed.",
+      "cytat": "scarcity of Treasury bills available to shadow banks is the main driver of short‐term spreads",
+      "strona": "za"
+     }
+    ]
+   },
+   "wniosek": "Zestaw badań silnie wspiera dominację mechanizmów płynnościowych i cyklu globalnego (poz. 2, 3, 11) oraz rolę budżetów gospodarstw domowych (poz. 8), lepiej uzasadniając te przyczyny niż pozostałe. Badania nad psychologią (poz. 5, 6) mają ograniczony zakres czasowy lub sektorowy, co osłabia ich uniwersalność dla faz akumulacji BTC. Pozycje 1, 4, 10, 12–14 zawierają niezgodności faktograficzne lub interpretacyjne z podanymi cytatami, w związku z czym zostały wykluczone z analizy.",
+   "ukryte": "P0 i P3 splatają się w bilansie dealerów: globalny niedobór dolarów (P0) zmusza Fed do swap lines, ale jednoczesne QT i RRP (P3) zatykają kanał transmisji tej płynności do rynku BTC przez ograniczenie bilansowe dealerów. Odróżni to od czystego scenariusza 'pivot = od razu ryzyko' watch: czy po pivocie RRP schodzi i repo GCF normalizuje się poniżej stopy FFR – jeśli nie, drenaż dealerów (P3) zablokuje प्रसarowanie płynności z P0.",
+   "sekcje": [
+    {
+     "sekcja": "Analiza → Makro → Płynność → Stopy i stres",
+     "sugestia": "Dodać serię zużycia funkcji RRP Fed (FRED: RRPONTSYD) oraz rentowność 4-tygodniowych bilonów (FRED: DTB4WK) jako nakładkę na wykres płynności netto, by śledzić niedobór zabezpieczeń i drenaż rezerw dealerów w czasie rzeczywistym. · źródło: FRED (Federal Reserve Economic Data)",
+     "gdzie": "Analiza → Makro → Płynność → Stopy i stres",
+     "laczy_z": "Płynność netto Fed",
+     "forma": "nowa seria na istniejącym wykresie",
+     "status": "nowe",
+     "istnieje": ""
+    },
+    {
+     "sekcja": "Analiza → Makro → Stres finansowy i recesja",
+     "sugestia": "Dodać indeks niepewności polityki ekonomicznej (FRED: USEPPUINDXM) i niepewności polityki monetarnej (FRED: MPUI) jako osobne serie na panelu stresu, by kwantyfikować P4 (blokowanie alokacji przez komitety inwestycyjne). · źródło: FRED (Baker/Bloom/Davis)",
+     "gdzie": "Analiza → Makro → Stres finansowy i recesja",
+     "laczy_z": "Stres finansowy i recesja",
+     "forma": "nowa seria na istniejącym wykresie",
+     "status": "nowe",
+     "istnieje": ""
+    }
+   ],
+   "modele": [
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "qwen/qwen3.8-27b"
+   ]
+  },
+  {
    "id": "b-5bc4708a459d",
    "date": "2026-12-30",
    "pub": "2026-12-30T00:53:10Z",
@@ -1396,5 +1558,5 @@
    ]
   }
  ],
- "updated": "2026-12-30T00:53:10Z"
+ "updated": "2026-12-30T06:54:48Z"
 }
