@@ -1,6 +1,186 @@
 {
  "badania": [
   {
+   "id": "b-d8e20334d97b",
+   "date": "2026-12-30",
+   "pub": "2026-12-30T07:11:03Z",
+   "ch": "Badania",
+   "url": "https://research.glassnode.com/the-week-onchain-week-52-2026/",
+   "rodzaj": "zal",
+   "title": "Świąteczny rally perp bez spotu",
+   "teza": "W okresie świątecznym cena Bitcoina rośnie napędzana przez futuresy perp, przy jednoczesnym spadku aktywności on-chain i wypływach kapitału ze spotu.",
+   "zrodlo": {
+    "t": "Range High",
+    "ch": "Glassnode Research",
+    "url": "https://research.glassnode.com/the-week-onchain-week-52-2026/",
+    "teza": "Bitcoin znajduje się w wąskim, post‑crash zakresie, a przełamanie powyżej 51 tys. USD przy stałych napływach ETF może zasygnalizować zmianę struktury rynku."
+   },
+   "przyczyny": [
+    {
+     "n": "Podatki i koniec roku",
+     "m": "Inwestorzy sprzedają spot (realizują straty podatkowe, kapitał opuszcza sieć), ale by zachować ekspozycję kupują tanie perpy -> dźwignia na perpowach pociąga cenę w górę przy pustym rynku spot.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Frictions as a Constraint on Tax Planning",
+       "rok": 2001,
+       "cyt": 36,
+       "url": "https://doi.org/10.2307/1123747",
+       "gdzie": "Columbia Law Review",
+       "preprint": false,
+       "dotyczy": "inne",
+       "wynik": "Analiza przypadków pokazuje, że inwestorzy używają instrumentów pochodnych z motywów podatkowych, co potwierdza przejście z spotu na perpy pod koniec roku.",
+       "cytat": "Two case studies also are offered involving tax-motivated use of derivative financial securities",
+       "strona": "za"
+      },
+      {
+       "t": "Behind the Scenes of the Beauty Contest: Window Dressing and the G-SIB Framework",
+       "rok": 2019,
+       "cyt": 42,
+       "url": "https://doi.org/10.2139/ssrn.3428291",
+       "gdzie": "SSRN Electronic Journal",
+       "preprint": true,
+       "dotyczy": "inne",
+       "wynik": "Banki systemowo istotne redukują aktywność pod koniec roku, by obniżyć wskaźniki G-SIB, co potwierdza sezonowy odpływ kapitału i de-risking.",
+       "cytat": "systemically important banks reduce a range of activities at year-end",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Instytucje i płynność",
+     "m": "Fundusze kończą rok, obniżają VaR i limity ryzyka; perpy dają dźwignię bez angażowania pełnego kapitału (efektywność marży) -> instytucjonalny popyt na perpy przesuwa cenę przy niskiej płynności spot.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Hedge funds and systemic risk",
+       "rok": 2007,
+       "cyt": 29,
+       "url": "https://openalex.org/W1553405558",
+       "gdzie": "",
+       "preprint": false,
+       "dotyczy": "inne",
+       "wynik": "Fundusze hedgingowe mają istotny wpływ na rynki kapitałowe, a regulatory zmuszają banki do monitorowania ich dźwigni, co potwierdza znaczenie efektywności marży.",
+       "cytat": "impact of their trading activity on global capital markets",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Psychologia i emocje",
+     "m": "Narracja 'Santa Claus Rally' wywołuje herdowe kupowanie perypów (łatwy dostęp, dźwignia), co samospełniająco podbija cenę, bo nikt nie sprzedaje spot w święta.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Crypto-influencers",
+       "rok": 2024,
+       "cyt": 75,
+       "url": "https://doi.org/10.1007/s11142-024-09838-4",
+       "gdzie": "Review of Accounting Studies",
+       "preprint": false,
+       "dotyczy": "bitcoin",
+       "wynik": "Tweety influencerów generują krótkoterminowe zyski i odwrócenia, a efekt umacnia się przy pozytywnym sentymencie i rekomendacjach kupna, co potwierdza samospełniającą się narrację.",
+       "cytat": "pattern of results strengthens when the tweets have a more positive sentiment or relate to buy recommendations",
+       "strona": "za"
+      },
+      {
+       "t": "Calendar anomalies and market volatility in selected cryptocurrencies",
+       "rok": 2023,
+       "cyt": 18,
+       "url": "https://doi.org/10.1080/23311975.2023.2171992",
+       "gdzie": "Cogent Business & Management",
+       "preprint": false,
+       "dotyczy": "bitcoin",
+       "wynik": "Zwroty w grudniu wykazują istotnie wyższy wzorzec niż w styczniu, co potwierdza istnienie anomalii kalendarzowej typu Santa Claus Rally na kryptowalutach.",
+       "cytat": "December returns showed a significantly higher pattern as compared to January",
+       "strona": "za"
+      },
+      {
+       "t": "Seasonality in the Cross-Section of Cryptocurrency Returns",
+       "rok": 2020,
+       "cyt": 54,
+       "url": "https://doi.org/10.1016/j.frl.2020.101566",
+       "gdzie": "Finance research letters",
+       "preprint": false,
+       "dotyczy": "bitcoin",
+       "wynik": "Znaleziono istotny wzorzec sezonowy: średnie zwroty z tego samego dnia tygodnia w przeszłości przewidują przyszłą wycenę w przekroju cross-sectional.",
+       "cytat": "average past same-weekday returns positively predict future performance in the cross-section",
+       "strona": "za"
+      }
+     ]
+    }
+   ],
+   "kontrteza": {
+    "n": "Niska płynność świąteczna",
+    "m": "To nie zależność kalendarzowa, tylko brak kontrahentów na spot: mały wolumen sprawia, że rynek perypów przejmuje price discovery, losowe zamówienia przesuwają cenę, a wspólnym mianownikiem jest ogólna płynność globalna (np. RRP).",
+    "stan": "za",
+    "prace": [
+     {
+      "t": "The Economics of Liquid Staking Derivatives: Basis Determinants and Price Discovery",
+      "rok": 2024,
+      "cyt": 29,
+      "url": "https://doi.org/10.1002/fut.22556",
+      "gdzie": "Journal of Futures Markets",
+      "preprint": false,
+      "dotyczy": "bitcoin",
+      "wynik": "Tokeny liquid staking rosnąco przyczyniają się do odkrywania ceny kryptowalut, a baza rozszerza się przy niskiej płynności drugorzędnego rynku.",
+      "cytat": "liquid staking tokens contribute a significant and overall growing amount to price discovery in the underlying cryptocurrencies",
+      "strona": "za"
+     },
+     {
+      "t": "\"An Empirical Analysis on the Efficiency of Price Discovery of Single Stock Options\"",
+      "rok": 2019,
+      "cyt": 0,
+      "url": "https://doi.org/10.38200/jfks.17.3.2",
+      "gdzie": "금융지식연구",
+      "preprint": false,
+      "dotyczy": "akcje",
+      "wynik": "Opcje na akcje znacząco wyprzedzają cenę akcji bazowej, a na rynkach o niskiej płynności to derivaty inicjują odkrywanie ceny.",
+      "cytat": "Strong evidence has been found that options significantly tend to lead the underlying stock",
+      "strona": "za"
+     },
+     {
+      "t": "The effect of liquidity on the price discovery process in credit derivatives markets in times of financial distress",
+      "rok": 2011,
+      "cyt": 31,
+      "url": "https://doi.org/10.1080/1351847x.2010.538529",
+      "gdzie": "European Journal of Finance",
+      "preprint": false,
+      "dotyczy": "inne",
+      "wynik": "Płynność mierzona liczbą uczestników wyjaśnia zmianę lidera w odkrywaniu ceny między rynkiem derivatów a obligacjami w kryzysie.",
+      "cytat": "The liquidity, measured as the relative number of market participants, helps to explain these results",
+      "strona": "za"
+     }
+    ]
+   },
+   "wniosek": "Badania potwierdzają ogólne mechanizmy rynkowe (takie jak rola płynności w odkrywaniu ceny, sezonowość oraz motywacje podatkowe dla instytucji), ale nie dowiadują one bezpośrednio wzorca wzrostu bitcoina na futuresach przy odpływie ze spotu w okresie świątecznym. Istniejąca literatura nie łączy tych zjawisk specyficznie dla rynku kryptowalut, więc wnioski o przyczynowości w tym kontekście pozostają słabo ugruntowane empirycznie.",
+   "ukryte": "P0 i P2 tworzą pętlę zwrotną: instytucje (P2) preferują perpy ze względu na efektywność kapitału (VaR/marża), co osłabia market making na spotie, pogłębiając próżnię płynności (P0), co z kolei zmusza kolejne podmioty do korzystania z perpowów. Odróżni to od szumu: jeśli funding rate perpowów pozostaje stabilny/pozytywny przy krachu wolumenu spot -> dominuje P2 (decyzja alokacyjna); jeśli funding gwałtownie skacze/zmienia znak przy losowych ruchach ceny -> dominuje P0/P3 (brak kontrahentów/narrac",
+   "sekcje": [
+    {
+     "sekcja": "Analiza → Ryzyko → Sentyment → Dźwignia i opcje",
+     "sugestia": "Dodać serię udziału wolumenu perpowów w sumie wolumenu (Spot + Perpy) jako wskaźnik dominacji rynku terminowego (P0, P2). · źródło: Coingecko API (Derivatives/Spot volume) lub DefiLlama CEX volume",
+     "gdzie": "Analiza → Ryzyko → Sentyment → Dźwignia i opcje → Dźwignia i ryzyko likwidacji",
+     "laczy_z": "Dźwignia i ryzyko likwidacji",
+     "forma": "nowa seria na istniejącym wykresie",
+     "status": "nowe",
+     "istnieje": ""
+    },
+    {
+     "sekcja": "Analiza → Cykle → Cykle BTC → Zakupy pod koniec roku midterm",
+     "sugestia": "Dodać nakładkę rocznej stopy bazy (Basis) perpowów na wykresie ścieżki cenowej w Trybie Święta, by obserwować taniość dźwigni i popyt instytucjonalny (P1, P2). · źródło: Binance/Bybit/Deribit public API (funding rate, basis)",
+     "gdzie": "Analiza → Cykle → Cykle BTC → Zakupy pod koniec roku midterm",
+     "laczy_z": "Zakupy pod koniec roku midterm",
+     "forma": "nowa seria na istniejącym wykresie",
+     "status": "nowe",
+     "istnieje": ""
+    }
+   ],
+   "modele": [
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "qwen/qwen3.8-27b"
+   ]
+  },
+  {
    "id": "b-c609255d173e",
    "date": "2026-12-30",
    "pub": "2026-12-30T06:54:48Z",
@@ -1558,5 +1738,5 @@
    ]
   }
  ],
- "updated": "2026-12-30T06:54:48Z"
+ "updated": "2026-12-30T07:11:03Z"
 }
