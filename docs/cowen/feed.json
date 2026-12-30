@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-29T19:15:33Z",
+"updated": "2026-12-30T00:52:36Z",
 "kolejka": [],
 "episodes": [
 {
@@ -148,6 +148,180 @@
 "po_co": "Do wyliczania wskaźnika Advance-Decline Index pokazującego kondycję szerokiego rynku altcoinów",
 "zrodlo_darmowe": "CoinGecko API / CoinMarketCap API",
 "gdzie": "Analiza → Ryzyko → Altcoiny: Sezon altów"
+}
+]
+},
+{
+"id": "z_O4cqnNHv0",
+"title": "Bitcoin: Dubious Speculation",
+"date": "2026-12-28",
+"pub": "2026-12-28T20:48:58+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=z_O4cqnNHv0",
+"thumb": "https://i.ytimg.com/vi/z_O4cqnNHv0/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-28_z_O4cqnNHv0.md",
+"teza": "Bitcoin znajduje się w fazie formowania dna cyklu 4-letniego poniżej ceny realizowanej, a proces ten może potrwać do Q1 kolejnego roku, dopóki Rezerwa Federalna nie zmieni polityki monetarnej.",
+"nastawienie": "mieszany",
+"horyzont": "kilka miesięcy (do Q1 2027)",
+"streszczenie": "Benjamin Cowen analizuje obecną strukturę rynkową Bitcoina i perspektywy formowania dna cyklu, odnosząc się do zachowania ceny poniżej Realized Price. Zauważa, że historyczne rynki niedźwiedzia (2014-2015, 2018-2019, 2022-2023) wiązały się ze spędzeniem od 5,5 do 10 miesięcy poniżej ceny realizowanej (średnio około 7 miesięcy), podczas gdy krach pandemiczny w 2020 roku trwał zaledwie tydzień. Cowen wskazuje, że obecny cykl przypomina fraktal z lat 2019–2020, lecz w rozszerzonej skali czasowej, a rynkowy zwrot będzie wymagał jednoznacznej odpowiedzi ze strony polityki monetarnej Rezerwy Federalnej. Analityk podkreśla strukturę spadkową schodzącą co 20 000 USD (dołki przy 80k, 60k i obecny w okolicach 40k), gdzie po każdym odbiciu następuje retest lub pogłębienie. Historyczne okno dna 4-letniego cyklu przypada na przedział od Q4 roku wyborczego (midterm) do Q1 roku przedwyborczego (listopad–luty). Wycena BTC/Gold zbliża się do dolnego ograniczenia wieloletniego zakresu (poziom 9-11), a wskaźniki on-chain risk zbliżają się do strefy skrajnej okazji (<0.10).",
+"punkty": [
+"Dna bessy Bitcoina nie formują się natychmiastowo; przebywanie poniżej Realized Price trwa zazwyczaj od 5,5 do 10 miesięcy (średnio 7 miesięcy).",
+"Odbicie z marca 2020 roku pod Realized Price trwało tylko tydzień z powodu natychmiastowego dodruku Fed; obecnie brak jest przesłanek do tak nagłej reakcji.",
+"Obecny cykl jest rozszerzoną (dłuższą) wersją minicyklu 2019-2020 pod względem czasu trwania wzrostów i spadków.",
+"Do trwałej hossy na aktywach ryzykownych niezbędna jest odpowiedź monetarna banku centralnego (wzrost bilansu Fed lub cięcia stóp).",
+"S&P 500 znajduje się daleko od swojej 200W SMA, co oznacza, że tradycyjne rynki nie doświadczyły jeszcze paniki wymuszającej interwencję Rezerwy Federalnej.",
+"Struktura obecnej bessy charakteryzuje się schodkowym ruchem w dół co 20 000 USD (dołki przy 80k, 60k i 40k z późniejszymi retestami).",
+"Zejście do 40k USD oznacza spadek o 67% od ATH, co mieści się w przewidywanym przedziale 66-74% dla łagodniejszych bess.",
+"Okno czasowe dla dołka 4-letniego cyklu statystycznie zamyka się między Q4 roku midterm a Q1 roku przedwyborczego (listopad-luty).",
+"Wskaźnik On-Chain Risk ITC na poziomie 0.103 znajduje się tuż nad granicą 0.10, która historycznie definiowała absolutne dołki cenowe.",
+"Stosunek BTC do złota (BTC/Gold) spada w stronę dolnego ograniczenia wieloletniej konsolidacji na poziomie 9-11 uncji za BTC."
+],
+"wskazniki": [
+{
+"n": "Bitcoin Realized Price",
+"o": "Powyżej obecnej ceny rynkowej (BTC handlowane z dyskontem)",
+"i": "Przebywanie poniżej oznacza zaawansowaną fazę bessy trwającą średnio 6-10 miesięcy",
+"nowy": false
+},
+{
+"n": "On-Chain Risk Metric (ITC)",
+"o": "0.103",
+"i": "Wartości poniżej 0.10 oznaczają historyczne terytorium generacyjnego dna",
+"nowy": false
+},
+{
+"n": "Liquidity Risk Score",
+"o": "0.899",
+"i": "Wskazuje na bardzo ciasne warunki płynnościowe, które historycznie dławiły zwroty z krypto",
+"nowy": false
+},
+{
+"n": "200W SMA na S&P 500",
+"o": "Znacznie poniżej bieżącej wyceny SPX",
+"i": "Brak retestu oznacza brak ostatecznej kapitulacji giełdy wymuszającej pivot Fed",
+"nowy": false
+},
+{
+"n": "BTC/Gold Ratio",
+"o": "13.5 uncji",
+"i": "Trwa przecena w kierunku dolnego wsparcia cyklu na poziomie ok. 9-10 uncji",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli Cena BTC powtórzy średni czas przebywania poniżej Realized Price (ok. 6-7 miesięcy) z dołkiem w Q4-Q1 → Trwałe wyjście w górę i rozpoczęcie nowej fali hossy nastąpi dopiero na wiosnę (kwiecień-czerwiec)",
+"Jeśli S&P 500 powtórzy schemat z przełomu 2018 roku i spadnie w kierunku swojej 200-tygodniowej średniej kroczącej → Bitcoin zaliczy kolejną falę wyprzedaży w kierunku strefy 30 000 - 35 000 USD (spadek o 70-74% od ATH)",
+"Jeśli Wskaźnik On-Chain Risk spadnie trwale poniżej progu 0.10 → Zostanie zrealizowany ostateczny warunek historycznego generacyjnego dna cyklu dla strategii DCA"
+],
+"scen": [
+{
+"jesli": "Cena BTC powtórzy średni czas przebywania poniżej Realized Price (ok. 6-7 miesięcy) z dołkiem w Q4-Q1",
+"to": "Trwałe wyjście w górę i rozpoczęcie nowej fali hossy nastąpi dopiero na wiosnę (kwiecień-czerwiec)",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 55000.0
+},
+{
+"m": "plynnosc_ryzyko",
+"op": ">",
+"prog": 0.7
+}
+]
+},
+{
+"jesli": "S&P 500 powtórzy schemat z przełomu 2018 roku i spadnie w kierunku swojej 200-tygodniowej średniej kroczącej",
+"to": "Bitcoin zaliczy kolejną falę wyprzedaży w kierunku strefy 30 000 - 35 000 USD (spadek o 70-74% od ATH)",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "sp500",
+"op": "<",
+"prog": 5000.0
+},
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 40000.0
+}
+]
+},
+{
+"jesli": "Wskaźnik On-Chain Risk spadnie trwale poniżej progu 0.10",
+"to": "Zostanie zrealizowany ostateczny warunek historycznego generacyjnego dna cyklu dla strategii DCA",
+"kierunek": "byczy",
+"mierniki": [
+{
+"m": "ryzyko_laczne",
+"op": "<",
+"prog": 0.15
+}
+]
+}
+],
+"sekcje": [
+{
+"sekcja": "Cykle",
+"co_wyjasnia": "Analiza czasu spędzonego poniżej Realized Price (5.5, 6, 10 miesięcy) oraz okno dołka cyklu (Q4-Q1).",
+"sugestia": "Dodać licznik dni/miesięcy spędzonych pod Realized Price w bieżącym cyklu w zestawieniu ze średnią historyczną (7 miesięcy) oraz zaznaczeniem okna dołka Q4-Q1.",
+"gdzie": "Analiza → Cykle → Gdzie jesteśmy: Gdzie jesteśmy",
+"laczy_z": "Gdzie jesteśmy",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Gdzie jesteśmy"
+},
+{
+"sekcja": "Makro",
+"co_wyjasnia": "Zależność zachowania BTC od bilansu Fed (WALCL) oraz odległości S&P 500 od 200W SMA.",
+"sugestia": "Dodać serię dystansu procentowego S&P 500 do 200W SMA jako wskaźnika presji na pivot Fed.",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Siła względem złota i akcji",
+"laczy_z": "Siła względem złota i akcji",
+"forma": "nowa seria na istniejącym wykresie",
+"status": "rozszerza",
+"istnieje": "Siła względem złota i akcji"
+},
+{
+"sekcja": "On-chain",
+"co_wyjasnia": "Znaczenie poziomu 0.10 dla On-Chain Risk Metric w procesie wyznaczania generacyjnego dołka.",
+"sugestia": "Dodać linię progową 0.10 na wykresie zagregowanego ryzyka on-chain z alertem wejścia w strefę akumulacji.",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF: Ryzyko on-chain",
+"laczy_z": "Ryzyko on-chain",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Ryzyko on-chain"
+}
+],
+"pomysly": [
+{
+"pomysl": "Dodanie wskaźnika 'Realized Price Duration Gauge' mierzącego bieżącą liczbę dni poniżej ceny realizowanej w porównaniu do mediany historycznych bess (2015: ~300 dni, 2018: ~165 dni, 2022: ~180 dni).",
+"dane_darmowe": "Dane on-chain kalkulowane z bloków BTC (cena realizowana) i cena rynkowa",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Kompas → Dno i szczyt: Obserwacja dna i szczytu",
+"laczy_z": "Obserwacja dna i szczytu",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Obserwacja dna i szczytu"
+},
+{
+"pomysl": "Wprowadzenie metryki '200W SMA Distance SPX' – monitorującej odchylenie indeksu S&P 500 od 200-tygodniowej średniej jako warunku koniecznego do wymuszenia luzowania polityki monetarnej (Fed policy response).",
+"dane_darmowe": "FRED lub Yahoo Finance (SPX, 200W SMA)",
+"priorytet": "sredni",
+"gdzie": "Analiza → Makro → Płynność → Stopy i stres: Stres finansowy i recesja",
+"laczy_z": "Stres finansowy i recesja",
+"forma": "nowa seria na istniejącym wykresie",
+"status": "rozszerza",
+"istnieje": "Stres finansowy i recesja"
+}
+],
+"dane": [
+{
+"dane": "Historyczna seria czasowa dni spędzonych poniżej Realized Price w podziale na cykle",
+"po_co": "Precyzyjne wyliczanie średniego czasu trwania akumulacji pod ceną realizowaną",
+"zrodlo_darmowe": "CoinMetrics / Glassnode darmowe API / blockchain.info",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: MVRV Z-Score i cena"
 }
 ]
 },

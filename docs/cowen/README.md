@@ -8,6 +8,10 @@ Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odci
 - neutralny: Zainteresowanie społeczne rynkiem krypto osiągnęło bezprecedensowe historyczne dno (wskaźnik 0,06), co odzwierciedla głęboką apatię detalu i brak świeżego kapitału, uniemożliwiając na tym etapie wywołanie trwałego, euforycznego rajdu parabolicznego bez wcześniejszego zwrotu w płynności makroekonomicznej.
 - 💡 Dodanie wskaźnika 'Kapitulacja z Apatii' (Apathy Capitulation Gauge) opartego na połączeniu braku wolumenu, minimalnego Social Risk (<0,10) i braku skrajnego strachu w Fear & Greed (np. F&G neutralne/lekki strach przy zerowym zainteresowaniu), sygnalizującego fazę apatycznego dna.
 
+## 2026-12-28 · Benjamin Cowen · [Bitcoin: Dubious Speculation](odcinki/2026-12-28_z_O4cqnNHv0.md)
+- mieszany: Bitcoin znajduje się w fazie formowania dna cyklu 4-letniego poniżej ceny realizowanej, a proces ten może potrwać do Q1 kolejnego roku, dopóki Rezerwa Federalna nie zmieni polityki monetarnej.
+- 💡 Dodanie wskaźnika 'Realized Price Duration Gauge' mierzącego bieżącą liczbę dni poniżej ceny realizowanej w porównaniu do mediany historycznych bess (2015: ~300 dni, 2018: ~165 dni, 2022: ~180 dni).
+
 ## 2026-12-27 · Benjamin Cowen · [Bitcoin: The Lost Decade](odcinki/2026-12-27_ZmyRiN7nago.md)
 - mieszany: Bitcoin znajduje się w 'utraconej dekadzie' z powodu niesprzyjających warunków makroekonomicznych i restrykcyjnej płynności, mimo występowania cyklicznych hoss i bess.
 

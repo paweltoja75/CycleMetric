@@ -4,12 +4,16 @@ Generowane automatycznie z odcinków.
 
 | Wskaźnik | Ile razy | Ostatnio | Ostatni odczyt | Definicja | Odcinki |
 |---|---|---|---|---|---|
-| Liquidity Risk Score | 2 | 2026-12-27 | Podwyższony poziom od 2022 roku (ciaśniejsza płynność) |  | [2026-12-27](odcinki/2026-12-27_ZmyRiN7nago.md), [2026-12-22](odcinki/2026-12-22_XxW1KzUENe4.md) |
+| Liquidity Risk Score | 3 | 2026-12-28 | 0.899 | Złożony indeks ryzyka płynnościowego makro (stopy Fed, bilans, 2Y Yield, DXY, spready kredytowe) w skali 0-1 | [2026-12-28](odcinki/2026-12-28_z_O4cqnNHv0.md), [2026-12-27](odcinki/2026-12-27_ZmyRiN7nago.md), [2026-12-22](odcinki/2026-12-22_XxW1KzUENe4.md) |
+| 200W SMA na S&P 500 | 2 | 2026-12-28 | Znacznie poniżej bieżącej wyceny SPX | 200-tygodniowa prosta średnia krocząca indeksu S&P 500 | [2026-12-28](odcinki/2026-12-28_z_O4cqnNHv0.md), [2026-12-21](odcinki/2026-12-21_2PoKzD_fWJQ.md) |
 | Realized Price | 2 | 2026-12-21 | Powyżej ceny rynkowej (BTC spadł poniżej Realized Price) | Średnia cena zakupu wszystkich monet w sieci w oparciu o ostatni ruch UTXO | [2026-12-21](odcinki/2026-12-21_2PoKzD_fWJQ.md), [2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md) |
 | 200-Week Simple Moving Average (200W SMA) | 2 | 2026-12-20 | Kotwica fundamentalna | Średnia arytmetyczna cen zamknięcia Bitcoina z ostatnich 200 tygodni, traktowana jako długoterminowa linia bazowa i fundamentalne wsparcie sieci. | [2026-12-20](odcinki/2026-12-20_N9aNyK85_mA.md), [2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md) |
 | Social Risk Metric (ITC) | 1 | 2026-12-29 | 0,060 (strefa skrajnej apatii) | Złożony wskaźnik (0–1) oparty na rankingu aplikacji Coinbase w App Store, Google Trends dla Bitcoina, odsłonach Wikipedii, subskrypcjach i wyświetleniach kanałów krypto na YouTube oraz dynamice obserwujących na platformie X. | [2026-12-29](odcinki/2026-12-29_xf7Fei3Tql8.md) |
 | Liquidity Risk Score (ITC) | 1 | 2026-12-29 | 0,940 (skrajnie wysokie ryzyko płynności / zacieśnienie) | Metryka makroekonomiczna (0–1) oparta na bilansach banków centralnych, TGA, RRP, rentownościach obligacji i spreadach kredytowych, mierząca restrykcyjność warunków płynnościowych. | [2026-12-29](odcinki/2026-12-29_xf7Fei3Tql8.md) |
 | Advance-Decline Index Top 100 | 1 | 2026-12-29 | Systematyczny trend spadkowy od 2021 roku | Skumulowana różnica między liczbą kryptowalut zyskujących a tracących na wartości każdego dnia spośród 100 największych aktywów. | [2026-12-29](odcinki/2026-12-29_xf7Fei3Tql8.md) |
+| Bitcoin Realized Price | 1 | 2026-12-28 | Powyżej obecnej ceny rynkowej (BTC handlowane z dyskontem) | Średnia cena zakupu wszystkich monet w obiegu liczona według ostatniego transferu on-chain podzielona przez podaż | [2026-12-28](odcinki/2026-12-28_z_O4cqnNHv0.md) |
+| On-Chain Risk Metric (ITC) | 1 | 2026-12-28 | 0.103 | Agregat 5 wskaźników on-chain (MVRV, NUPL, Puell Multiple, Cap/Thermocap) przeskalowany do zakresu 0-1 | [2026-12-28](odcinki/2026-12-28_z_O4cqnNHv0.md) |
+| BTC/Gold Ratio | 1 | 2026-12-28 | 13.5 uncji | Cena 1 BTC wyrażona w uncjach złota (BTCUSD / GOLD) | [2026-12-28](odcinki/2026-12-28_z_O4cqnNHv0.md) |
 | Year-to-Date ROI | 1 | 2026-12-27 | Zmienna w zależności od fazy cyklu przedhausingowego |  | [2026-12-27](odcinki/2026-12-27_ZmyRiN7nago.md) |
 | Christmas ROI Window | 1 | 2026-12-25 | Waha się w zależności od wybranego roku mid-term |  | [2026-12-25](odcinki/2026-12-25_Y9GgouRfpk0.md) |
 | Mid-term Year Drawdown | 1 | 2026-12-25 | Około 67% spadku od szczytu w obecnym cyklu |  | [2026-12-25](odcinki/2026-12-25_Y9GgouRfpk0.md) |
@@ -22,7 +26,6 @@ Generowane automatycznie z odcinków.
 | Terminal Price | 1 | 2026-12-22 | Powyżej ceny rynkowej (nie został przetestowany w cyklu 2025) | Wskaźnik on-chain: Transferred Price podzielony przez 21, bazujący na Coin Days Destroyed i podaży; historyczny sufit manii cyklu. | [2026-12-22](odcinki/2026-12-22_XxW1KzUENe4.md) |
 | Global Net Liquidity | 1 | 2026-12-22 | 24,8 bln USD (spadek z 30 bln USD w 2021 r.) | Globalna płynność netto w USD: zagregowane bilanse głównych banków centralnych (Fed po odliczeniu TGA i RRP, EBC, BoJ, PBoC, BoE). | [2026-12-22](odcinki/2026-12-22_XxW1KzUENe4.md) |
 | On-Chain Risk Metric | 1 | 2026-12-21 | 0,085 | Zagregowany wskaźnik ryzyka on-chain platformy ITC znormalizowany w skali od 0 do 1 | [2026-12-21](odcinki/2026-12-21_2PoKzD_fWJQ.md) |
-| 200W SMA na S&P 500 | 1 | 2026-12-21 | Poniżej obecnego kursu SPX | 200-tygodniowa prosta średnia krocząca dla indeksu S&P 500 | [2026-12-21](odcinki/2026-12-21_2PoKzD_fWJQ.md) |
 | DXY 106-107 Resistance Band | 1 | 2026-12-21 | 106.45 | Poziom oporu wynikający z przecięcia linii trendu bessy 2022-2023 oraz analogii znormalizowanego cyklu prezydenckiego 2018. | [2026-12-21](odcinki/2026-12-21_M8SuPxnk5Cw.md) |
 | 2Y Yield vs Fed Funds Spread | 1 | 2026-12-21 | Rentowność 2Y powyżej 5.0%, wyżej niż stopa Fedu | Różnica pomiędzy rentownością obligacji skarbowych 2Y a główną stopą procentową Fed Funds. | [2026-12-21](odcinki/2026-12-21_M8SuPxnk5Cw.md) |
 | CPI YoY (Uporczywość inflacji) | 1 | 2026-12-21 | 3.68% (wobec 2.18% pod koniec 2018 r.) | Roczna dynamika wskaźnika cen towarów i usług konsumpcyjnych. | [2026-12-21](odcinki/2026-12-21_M8SuPxnk5Cw.md) |
@@ -77,13 +80,20 @@ Generowane automatycznie z odcinków.
 | Loan-to-Value (LTV) w finansowaniu hybrydowym | 1 | 2026-12-13 | Maksymalnie 20% na Bitcoinie; ok. 50-60% na nieruchomościach | Stosunek wartości zaciągniętego długu do wartości zabezpieczenia. | [2026-12-13](odcinki/2026-12-13_kv-m8EFYvi8.md) |
 
 ## Wykresy
+- Liquidity Risk Score (2×)
 - Bitcoin Realized Price (2×)
 - CME FedWatch Tool (2×)
 - Historical Social Risk (BTC) (1×)
 - BTCUSD vs Federal Reserve Total Assets (WALCL) (1×)
 - Bitcoin Dominance (Excluding Stablecoins) (1×)
 - Advance-Decline Index (Top 100 Cryptos) (1×)
-- Liquidity Risk Score (1×)
+- BTC/USD D1/2D z poziomami dołków i Realized Price (1×)
+- Bitcoin Realized Price Historical Model (1×)
+- BTC/USD vs Fed Balance Sheet (WALCL) (1×)
+- S&P 500 vs 200W SMA (1×)
+- CME FedWatch Tool Probabilities (1×)
+- On-Chain Risk Dashboard (1×)
+- BTC/Gold Ratio (BTCUSD/GOLD) (1×)
 - Bitcoin Total Market Cap / Price Chart (1×)
 - S&P 500 Historical Chart (1×)
 - Year-to-Date ROI of Bitcoin (1×)

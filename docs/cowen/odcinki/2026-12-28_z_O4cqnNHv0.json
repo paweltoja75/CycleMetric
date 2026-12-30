@@ -1,0 +1,464 @@
+{
+ "streszczenie": "Benjamin Cowen analizuje obecną strukturę rynkową Bitcoina i perspektywy formowania dna cyklu, odnosząc się do zachowania ceny poniżej Realized Price. Zauważa, że historyczne rynki niedźwiedzia (2014-2015, 2018-2019, 2022-2023) wiązały się ze spędzeniem od 5,5 do 10 miesięcy poniżej ceny realizowanej (średnio około 7 miesięcy), podczas gdy krach pandemiczny w 2020 roku trwał zaledwie tydzień. Cowen wskazuje, że obecny cykl przypomina fraktal z lat 2019–2020, lecz w rozszerzonej skali czasowej, a rynkowy zwrot będzie wymagał jednoznacznej odpowiedzi ze strony polityki monetarnej Rezerwy Federalnej. Analityk podkreśla strukturę spadkową schodzącą co 20 000 USD (dołki przy 80k, 60k i obecny w okolicach 40k), gdzie po każdym odbiciu następuje retest lub pogłębienie. Historyczne okno dna 4-letniego cyklu przypada na przedział od Q4 roku wyborczego (midterm) do Q1 roku przedwyborczego (listopad–luty). Wycena BTC/Gold zbliża się do dolnego ograniczenia wieloletniego zakresu (poziom 9-11), a wskaźniki on-chain risk zbliżają się do strefy skrajnej okazji (<0.10).",
+ "teza_glowna": "Bitcoin znajduje się w fazie formowania dna cyklu 4-letniego poniżej ceny realizowanej, a proces ten może potrwać do Q1 kolejnego roku, dopóki Rezerwa Federalna nie zmieni polityki monetarnej.",
+ "nastawienie": "mieszany",
+ "horyzont": "kilka miesięcy (do Q1 2027)",
+ "os_czasu": [
+  {
+   "czas": "00:00",
+   "co_mowi": "Wstęp do analizy Bitcoina w ramach serii 'Dubious Speculation' oraz omówienie aktualnych promocji na IntoTheCryptoverse.",
+   "co_widac": "Wykres BTC/USD na TradingView, interwał 2D, cena na poziomie ok. 48 584 USD. Autor w lewym górnym rogu.",
+   "wniosek": "Wprowadzenie i zarysowanie tematu analizy BTC."
+  },
+  {
+   "czas": "00:30",
+   "co_mowi": "Bitcoin konsoliduje się w przedziale 48 000 - 49 000 USD po odbiciu od lokalnego dołka z początku grudnia o ok. 25%.",
+   "co_widac": "Wykres BTC/USD, autor zaznacza narzędziem Price Range odbicie od 38 500 USD do 48 500 USD (+25%).",
+   "wniosek": "Lokalne odbicie nastąpiło, ale struktura pozostaje w strefie budowania bazy."
+  },
+  {
+   "czas": "01:04",
+   "co_mowi": "Przejście do platformy IntoTheCryptoverse i wskaźnika Bitcoin Realized Price. Omówienie definicji ceny realizowanej jako średniej ceny ostatniego ruchu monet on-chain.",
+   "co_widac": "Platforma ITC, zakładka Charts/Macro/On-Chain, wykres Bitcoin Realized Price w skali logarytmicznej od 2011 do 2026.",
+   "wniosek": "Realized Price służy jako historyczna granica bessy i punkt odniesienia do wyznaczania dołków."
+  },
+  {
+   "czas": "01:50",
+   "co_mowi": "Analiza czasu spędzonego poniżej Realized Price w bessie 2014-2015. Trwało to od grudnia 2014 do października 2015, czyli około 9-10 miesięcy.",
+   "co_widac": "Wykres Realized Price w latach 2014-2016. Kursor na dołku z 2015 r. pod zieloną linią Realized Price.",
+   "wniosek": "W 2015 r. formowanie dna poniżej Realized Price zajęło około 10 miesięcy."
+  },
+  {
+   "czas": "02:50",
+   "co_mowi": "Zapisanie 10 miesięcy na głównym wykresie TradingView dla cyklu 2014-2015.",
+   "co_widac": "Wykres BTC/USD z naniesionym napisem '10 months' w rejonie dołka 2015 roku.",
+   "wniosek": "Ustalenie pierwszego punktu odniesienia historycznego czasu trwania dna pod ceną realizowaną."
+  },
+  {
+   "czas": "03:35",
+   "co_mowi": "Analiza cyklu 2018-2019: zejście poniżej ceny realizowanej w połowie listopada 2018 i powrót powyżej w kwietniu 2019, co trwało ok. 5,5 miesiąca.",
+   "co_widac": "Przełączenie między wykresem ITC Realized Price (listopad 2018 - kwiecień 2019) a TradingView, dopisanie '5.5 months'.",
+   "wniosek": "Cykl 2018 wymagał 5,5 miesiąca przebywania pod Realized Price do definitywnego wybicia."
+  },
+  {
+   "czas": "04:05",
+   "co_mowi": "Cykl 2022: zejście poniżej Realized Price w czerwcu 2022 i trwałe wyjście w styczniu 2023, co daje około 6 miesięcy.",
+   "co_widac": "Wykres Realized Price na ITC, zaznaczenie okresu czerwiec 2022 - styczeń 2023, dopisanie na TradingView '6 months'.",
+   "wniosek": "Średnia z poprzednich 3 cykli to ok. 7 miesięcy pod Realized Price."
+  },
+  {
+   "czas": "05:10",
+   "co_mowi": "Wyjątkiem był marzec 2020 (krach covidowy), gdzie cena spędziła pod Realized Price zaledwie około tygodnia.",
+   "co_widac": "Wykres ITC, przybliżenie na marzec-kwiecień 2020 r., krótki spadek poniżej zielonej linii Realized Price.",
+   "wniosek": "Szybkie V-kształtne odbicie z 2020 r. było anomalią wywołaną natychmiastową reakcją monetarną."
+  },
+  {
+   "czas": "05:40",
+   "co_mowi": "Porównanie obecnej struktury rynku do fraktala 2019-2020: wybicie poprzedniego szczytu, konsolidacja, a następnie głębokie cofnięcie. Wszystko dzieje się w większej skali czasowej.",
+   "co_widac": "Wykres BTC/USD, autor rysuje białe linie trendu i żółte formacje pokazujące podobieństwo ruchu z 2019-2020 do obecnego cyklu.",
+   "wniosek": "Ruch jest fraktalnym powtórzeniem 2019-2020, ale rozciągniętym w czasie (elongated/larger version)."
+  },
+  {
+   "czas": "06:25",
+   "co_mowi": "Zestawienie wykresu BTC z bilansem Rezerwy Federalnej (Total Assets - WALCL). Hossa w 2020 roku zaczęła się dopiero wtedy, gdy bilans Fed gwałtownie wzrósł.",
+   "co_widac": "Nałożenie fioletowej linii bilansu Fed (WALCL) na wykres BTC/USD. Zaznaczenie żółtymi strzałkami momentu eksplozji bilansu w marcu 2020 r.",
+   "wniosek": "Do trwałego wyjścia z marazmu i rozpoczęcia ekspansji kryptowalut konieczna jest zmiana polityki i dodrukowanie płynności."
+  },
+  {
+   "czas": "07:50",
+   "co_mowi": "Porównanie czasu trwania fali wzrostowej: w 2019 r. zajęła ona 29 tygodni, a w obecnym cyklu aż 150 tygodni. Faza spadkowa w 2019/20 trwała 36 tygodni, obecna trwa już ponad 60 tygodni.",
+   "co_widac": "Narzędzie Date Range na TradingView: 29 tygodni w 2019 r. vs 150 tygodni w 2023-2025; 36 tygodni spadku vs 60 tygodni obecnie.",
+   "wniosek": "Obecny cykl jest proporcjonalnie znacznie dłuższy od minicyklu 2019 r."
+  },
+  {
+   "czas": "10:15",
+   "co_mowi": "Analiza S&P 500 względem średniej 200-tygodniowej (200W SMA). W 2018 i 2022 S&P 500 dotknął 200W SMA, obecnie jest jeszcze daleko ponad nią, co oznacza brak paniki wymuszającej reakcję Fed.",
+   "co_widac": "Wykres S&P 500 (SPX) w skali tygodniowej z białą linią 200W SMA. Zaznaczenie dołków 2018 i 2022 r. dotykających średniej.",
+   "wniosek": "Dopóki giełda tradycyjna nie skapituluje do 200W SMA, Fed nie ma presji na obniżki stóp i QE."
+  },
+  {
+   "czas": "10:45",
+   "co_mowi": "Analiza struktury świec 2-tygodniowych na S&P 500 w 2018 r. (3 czerwone świece, 2 zielone z długimi knotami, a potem ostateczny zjazd) i porównanie do obecnego układu.",
+   "co_widac": "Wykres 2-tygodniowy S&P 500 z zaznaczonymi świecami z przełomu 2018 roku oraz analogicznym układem z ostatnich tygodni.",
+   "wniosek": "Rynki akcji mogą jeszcze przejść dodatkową falę przeceny przed trwałym dnem."
+  },
+  {
+   "czas": "11:45",
+   "co_mowi": "Charakterystyka dołków Bitcoina w tym cyklu: każdy kolejny kluczowy dołek pojawia się o 20 000 USD niżej – 80k, 60k, 40k. Po każdym z nich następuje odbicie, a potem ponowny test.",
+   "co_widac": "Wykres BTC/USD z zaznaczonymi poziomami 80 000, 60 000 oraz 40 000 USD i żółtymi strzałkami pokazującymi retesty.",
+   "wniosek": "Rynek respektuje schodkową strukturę spadkową co 20k USD z retestami wyznaczonych dołków."
+  },
+  {
+   "czas": "12:55",
+   "co_mowi": "Bessa zakładała spadek o 66-74%. Przy dołku w okolicy 40k spadek od ATH wynosi ok. 67%, co mieści się w historycznych ramach łagodniejszych bess.",
+   "co_widac": "Narzędzie Price Range mierzące spadek od szczytu: -67%. Zaznaczenie, że zejście do rejonu 30k dałoby spadek rzędu 74%.",
+   "wniosek": "Poziom 40k może być wystarczający dla dna, ale retest lub zejście w kierunku 30k pozostaje dopuszczalny."
+  },
+  {
+   "czas": "14:30",
+   "co_mowi": "Wnioski dotyczące okna czasowego dna: historycznie dołki 4-letniego cyklu formowały się między Q4 (dwa razy) a Q1 (jeden raz). Najbardziej prawdopodobne okno to Q4 do Q1.",
+   "co_widac": "Rysunek odręczny na wykresie: 'Q4 - Q1', '2' pod Q4, '1' pod Q1.",
+   "wniosek": "Dno 4-letniego cyklu przypada na okres od połowy listopada do połowy lutego (Q4-Q1)."
+  },
+  {
+   "czas": "16:30",
+   "co_mowi": "CME FedWatch Tool: rynek nie wycenia agresywnych cięć, a pierwsze istotne ruchy stóp mogą pojawić się dopiero wiosną (marzec-maj). To sugeruje dłuższy czas spędzony na dnie.",
+   "co_widac": "Strona CME FedWatch Tool z tabelą prawdopodobieństw stóp procentowych na poszczególnych posiedzeniach FOMC.",
+   "wniosek": "Oczekiwania na pivot Fed przesuwają się na wiosnę, co opóźnia ostateczny powrót hossy na BTC."
+  },
+  {
+   "czas": "18:00",
+   "co_mowi": "Prezentacja wskaźnika On-Chain Risk na platformie ITC. Wskaźnik spadł do 0.103. Spadek poniżej 0.10 historycznie oznaczał wejście w strefę absolutnego dna.",
+   "co_widac": "Platforma ITC, Historical Risk Dashboard, wykres On-Chain Metrics Risk na poziomie 0.103 z czerwoną linią schodzącą do strefy wyprzedania.",
+   "wniosek": "Wskaźniki on-chain potwierdzają zaawansowany proces budowy dna cyklicznego."
+  },
+  {
+   "czas": "20:05",
+   "co_mowi": "Wskaźnik Liquidity Risk Score pozostaje podwyższony (0.899). Historycznie tylko w latach 2018-2020 utrzymywał się tak wysoko przez tak długi czas.",
+   "co_widac": "Panel Liquidity Risk Score (skala zegarowa 0.899, czerwona strefa) oraz wykres historyczny z nałożeniem na S&P 500.",
+   "wniosek": "Warunki płynnościowe są wciąż restrykcyjne i blokują trwałą ekspansję rynku krypto."
+  },
+  {
+   "czas": "23:00",
+   "co_mowi": "Wskaźnik wyceny BTC względem złota (BTC/Gold). Spadek z poziomu 20 do okolic 13, z potencjałem retestu dołka zakresu w okolicach 9-11 uncji złota za 1 BTC.",
+   "co_widac": "Wykres BTC/XAU (BTCUSD/GOLD) na TradingView, zaznaczona żółta pozioma linia wsparcia w rejonie 9.0-10.0, aktualna wartość 13.50.",
+   "wniosek": "Wycena BTC do złota dąży do przetestowania historycznego wsparcia z dołka 2022 roku."
+  }
+ ],
+ "wykresy": [
+  {
+   "nazwa": "BTC/USD D1/2D z poziomami dołków i Realized Price",
+   "zrodlo": "TradingView",
+   "symbol": "BTCUSD",
+   "interwal": "2D",
+   "wskazniki": [
+    "Realized Price",
+    "Price Range"
+   ],
+   "co_pokazuje": "Strukturę schodkową dołków co 20k (80k, 60k, 40k) oraz czas spędzony pod Realized Price",
+   "czas": "00:45"
+  },
+  {
+   "nazwa": "Bitcoin Realized Price Historical Model",
+   "zrodlo": "ITC app",
+   "symbol": "BTC",
+   "interwal": "D1",
+   "wskazniki": [
+    "Realized Price",
+    "Terminal Price"
+   ],
+   "co_pokazuje": "Wycenę on-chain i okresy spędzone poniżej Realized Price w 2015, 2018, 2020 i 2022",
+   "czas": "01:10"
+  },
+  {
+   "nazwa": "BTC/USD vs Fed Balance Sheet (WALCL)",
+   "zrodlo": "TradingView",
+   "symbol": "BTCUSD / WALCL",
+   "interwal": "1W",
+   "wskazniki": [
+    "WALCL (Total Assets)"
+   ],
+   "co_pokazuje": "Korelację hossy Bitcoina z ekspansją bilansu Rezerwy Federalnej i zacieśnianiem ilościowym (QT)",
+   "czas": "06:25"
+  },
+  {
+   "nazwa": "S&P 500 vs 200W SMA",
+   "zrodlo": "TradingView",
+   "symbol": "SPX",
+   "interwal": "1W",
+   "wskazniki": [
+    "200W SMA"
+   ],
+   "co_pokazuje": "Odległość S&P 500 od 200-tygodniowej średniej kroczącej jako miary kapitulacji giełdy",
+   "czas": "10:20"
+  },
+  {
+   "nazwa": "CME FedWatch Tool Probabilities",
+   "zrodlo": "inne",
+   "symbol": "FEDFUNDS",
+   "interwal": "inne",
+   "wskazniki": [
+    "Oczekiwania stóp Fed"
+   ],
+   "co_pokazuje": "Rozkład prawdopodobieństw cięć stóp procentowych w kolejnych miesiącach",
+   "czas": "16:30"
+  },
+  {
+   "nazwa": "On-Chain Risk Dashboard",
+   "zrodlo": "ITC app",
+   "symbol": "BTC",
+   "interwal": "D1",
+   "wskazniki": [
+    "On-Chain Risk Metric (MVRV, NUPL, Puell)"
+   ],
+   "co_pokazuje": "Zbiorczy wskaźnik ryzyka on-chain zbliżający się do poziomu skrajnego dołka (<0.10)",
+   "czas": "18:01"
+  },
+  {
+   "nazwa": "Liquidity Risk Score",
+   "zrodlo": "ITC app",
+   "symbol": "MACRO",
+   "interwal": "M1",
+   "wskazniki": [
+    "Liquidity Risk Metric"
+   ],
+   "co_pokazuje": "Stres płynnościowy makro utrzymujący się na poziomie 0.899 (ciasna płynność)",
+   "czas": "20:08"
+  },
+  {
+   "nazwa": "BTC/Gold Ratio (BTCUSD/GOLD)",
+   "zrodlo": "TradingView",
+   "symbol": "BTCUSD/GOLD",
+   "interwal": "1W",
+   "wskazniki": [
+    "Poziome linie wsparcia"
+   ],
+   "co_pokazuje": "Spadek wyceny Bitcoina w uncjach złota z 20 do 13.5 z celem w rejonie 9-11",
+   "czas": "23:00"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "Bitcoin Realized Price",
+   "definicja": "Średnia cena zakupu wszystkich monet w obiegu liczona według ostatniego transferu on-chain podzielona przez podaż",
+   "odczyt_teraz": "Powyżej obecnej ceny rynkowej (BTC handlowane z dyskontem)",
+   "interpretacja": "Przebywanie poniżej oznacza zaawansowaną fazę bessy trwającą średnio 6-10 miesięcy",
+   "nowy": false
+  },
+  {
+   "nazwa": "On-Chain Risk Metric (ITC)",
+   "definicja": "Agregat 5 wskaźników on-chain (MVRV, NUPL, Puell Multiple, Cap/Thermocap) przeskalowany do zakresu 0-1",
+   "odczyt_teraz": "0.103",
+   "interpretacja": "Wartości poniżej 0.10 oznaczają historyczne terytorium generacyjnego dna",
+   "nowy": false
+  },
+  {
+   "nazwa": "Liquidity Risk Score",
+   "definicja": "Złożony indeks ryzyka płynnościowego makro (stopy Fed, bilans, 2Y Yield, DXY, spready kredytowe) w skali 0-1",
+   "odczyt_teraz": "0.899",
+   "interpretacja": "Wskazuje na bardzo ciasne warunki płynnościowe, które historycznie dławiły zwroty z krypto",
+   "nowy": false
+  },
+  {
+   "nazwa": "200W SMA na S&P 500",
+   "definicja": "200-tygodniowa prosta średnia krocząca indeksu S&P 500",
+   "odczyt_teraz": "Znacznie poniżej bieżącej wyceny SPX",
+   "interpretacja": "Brak retestu oznacza brak ostatecznej kapitulacji giełdy wymuszającej pivot Fed",
+   "nowy": false
+  },
+  {
+   "nazwa": "BTC/Gold Ratio",
+   "definicja": "Cena 1 BTC wyrażona w uncjach złota (BTCUSD / GOLD)",
+   "odczyt_teraz": "13.5 uncji",
+   "interpretacja": "Trwa przecena w kierunku dolnego wsparcia cyklu na poziomie ok. 9-10 uncji",
+   "nowy": false
+  }
+ ],
+ "poziomy_cenowe": [
+  {
+   "aktywo": "BTC",
+   "poziom": "80000",
+   "rola": "wsparcie/opór (pierwszy kluczowy dołek struktury schodkowej)"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "60000",
+   "rola": "wsparcie/opór (drugi kluczowy dołek po odbiciu do 80k)"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "40000",
+   "rola": "wsparcie (bieżący dołek i kluczowy poziom psychologiczny/techniczny)"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "48000-49000",
+   "rola": "opór (poziom bieżącej konsolidacji po odbiciu)"
+  },
+  {
+   "aktywo": "BTC",
+   "poziom": "30000-35000",
+   "rola": "cel (potencjalna strefa ostatecznej kapitulacji w przypadku spadku o 70-74%)"
+  }
+ ],
+ "daty_i_analogie": [
+  "Bessa 2014-2015: 10 miesięcy poniżej Realized Price (grudzień 2014 - październik 2015)",
+  "Bessa 2018-2019: 5,5 miesiąca poniżej Realized Price (listopad 2018 - kwiecień 2019)",
+  "Bessa 2022-2023: 6 miesięcy poniżej Realized Price (czerwiec 2022 - styczeń 2023)",
+  "Krach Covid 2020: 1 tydzień poniżej Realized Price (anomalia V-kształtna)",
+  "Fraktal 2019-2020: wydłużona fala wzrostowa (150 tyg. vs 29 tyg.) i dłuższa faza spadkowa",
+  "Okno dna cyklu 4-letniego: Q4 roku midterm do Q1 roku przedwyborczego (listopad - luty/marzec)"
+ ],
+ "makro": [
+  "Bilans Rezerwy Federalnej (WALCL): hossa wymagała odwrócenia QT i gwałtownego zastrzyku bilansowego w 2020 r.",
+  "Stopy procentowe: CME FedWatch nie wykazuje natychmiastowych obniżek, co oddala luzowanie na wiosnę",
+  "Płynność makro: Liquidity Risk Score na poziomie 0.899 świadczy o utrzymującym się reżimie restrykcyjnym",
+  "Rynek akcji: S&P 500 wciąż znajduje się wysoko ponad 200W SMA, nie wystąpiła jeszcze systemowa panika"
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "Cena BTC powtórzy średni czas przebywania poniżej Realized Price (ok. 6-7 miesięcy) z dołkiem w Q4-Q1",
+   "to": "Trwałe wyjście w górę i rozpoczęcie nowej fali hossy nastąpi dopiero na wiosnę (kwiecień-czerwiec)",
+   "prawdopodobienstwo": "wysokie",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": "<",
+     "prog": 55000
+    },
+    {
+     "m": "plynnosc_ryzyko",
+     "op": ">",
+     "prog": 0.7
+    }
+   ]
+  },
+  {
+   "jesli": "S&P 500 powtórzy schemat z przełomu 2018 roku i spadnie w kierunku swojej 200-tygodniowej średniej kroczącej",
+   "to": "Bitcoin zaliczy kolejną falę wyprzedaży w kierunku strefy 30 000 - 35 000 USD (spadek o 70-74% od ATH)",
+   "prawdopodobienstwo": "średnie",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "sp500",
+     "op": "<",
+     "prog": 5000
+    },
+    {
+     "m": "btc_cena",
+     "op": "<",
+     "prog": 40000
+    }
+   ]
+  },
+  {
+   "jesli": "Wskaźnik On-Chain Risk spadnie trwale poniżej progu 0.10",
+   "to": "Zostanie zrealizowany ostateczny warunek historycznego generacyjnego dna cyklu dla strategii DCA",
+   "prawdopodobienstwo": "wysokie",
+   "kierunek": "byczy",
+   "mierniki": [
+    {
+     "m": "ryzyko_laczne",
+     "op": "<",
+     "prog": 0.15
+    }
+   ]
+  }
+ ],
+ "cytaty": [
+  {
+   "czas": "04:52",
+   "tekst": "On average we're spending about 7 months below the realized price."
+  },
+  {
+   "czas": "08:24",
+   "tekst": "What we're seeing in this cycle is a larger version of the last one from the last business cycle."
+  },
+  {
+   "czas": "10:17",
+   "tekst": "It doesn't really warrant a policy response... look at where the S&P is with respect to the 200-week moving average."
+  },
+  {
+   "czas": "15:38",
+   "tekst": "I think that a four-year cycle low occurs between Q4 and Q1."
+  },
+  {
+   "czas": "22:28",
+   "tekst": "It's not about what you make, it's about what you keep."
+  }
+ ],
+ "co_nowego": [
+  "Zestawienie interwałów czasowych spędzonych pod Realized Price jako miary długości procesu akumulacji dna (10 mies. w 2015, 5.5 w 2019, 6 w 2022)",
+  "Koncepcja schodkowego spadku BTC w tym cyklu dokładnie co 20 000 USD (80k -> 60k -> 40k) z retestami każdego z nich",
+  "Porównanie świec 2-tygodniowych S&P 500 z końcówki 2018 roku do bieżącej struktury indeksu w 2026 r."
+ ],
+ "kluczowe_punkty": [
+  "Dna bessy Bitcoina nie formują się natychmiastowo; przebywanie poniżej Realized Price trwa zazwyczaj od 5,5 do 10 miesięcy (średnio 7 miesięcy).",
+  "Odbicie z marca 2020 roku pod Realized Price trwało tylko tydzień z powodu natychmiastowego dodruku Fed; obecnie brak jest przesłanek do tak nagłej reakcji.",
+  "Obecny cykl jest rozszerzoną (dłuższą) wersją minicyklu 2019-2020 pod względem czasu trwania wzrostów i spadków.",
+  "Do trwałej hossy na aktywach ryzykownych niezbędna jest odpowiedź monetarna banku centralnego (wzrost bilansu Fed lub cięcia stóp).",
+  "S&P 500 znajduje się daleko od swojej 200W SMA, co oznacza, że tradycyjne rynki nie doświadczyły jeszcze paniki wymuszającej interwencję Rezerwy Federalnej.",
+  "Struktura obecnej bessy charakteryzuje się schodkowym ruchem w dół co 20 000 USD (dołki przy 80k, 60k i 40k z późniejszymi retestami).",
+  "Zejście do 40k USD oznacza spadek o 67% od ATH, co mieści się w przewidywanym przedziale 66-74% dla łagodniejszych bess.",
+  "Okno czasowe dla dołka 4-letniego cyklu statystycznie zamyka się między Q4 roku midterm a Q1 roku przedwyborczego (listopad-luty).",
+  "Wskaźnik On-Chain Risk ITC na poziomie 0.103 znajduje się tuż nad granicą 0.10, która historycznie definiowała absolutne dołki cenowe.",
+  "Stosunek BTC do złota (BTC/Gold) spada w stronę dolnego ograniczenia wieloletniej konsolidacji na poziomie 9-11 uncji za BTC."
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Cykle",
+   "co_wyjasnia": "Analiza czasu spędzonego poniżej Realized Price (5.5, 6, 10 miesięcy) oraz okno dołka cyklu (Q4-Q1).",
+   "sugestia": "Dodać licznik dni/miesięcy spędzonych pod Realized Price w bieżącym cyklu w zestawieniu ze średnią historyczną (7 miesięcy) oraz zaznaczeniem okna dołka Q4-Q1.",
+   "gdzie": "Analiza → Cykle → Gdzie jesteśmy: Gdzie jesteśmy",
+   "laczy_z": "Gdzie jesteśmy",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Gdzie jesteśmy"
+  },
+  {
+   "sekcja": "Makro",
+   "co_wyjasnia": "Zależność zachowania BTC od bilansu Fed (WALCL) oraz odległości S&P 500 od 200W SMA.",
+   "sugestia": "Dodać serię dystansu procentowego S&P 500 do 200W SMA jako wskaźnika presji na pivot Fed.",
+   "gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Siła względem złota i akcji",
+   "laczy_z": "Siła względem złota i akcji",
+   "forma": "nowa seria na istniejącym wykresie",
+   "status": "rozszerza",
+   "istnieje": "Siła względem złota i akcji"
+  },
+  {
+   "sekcja": "On-chain",
+   "co_wyjasnia": "Znaczenie poziomu 0.10 dla On-Chain Risk Metric w procesie wyznaczania generacyjnego dołka.",
+   "sugestia": "Dodać linię progową 0.10 na wykresie zagregowanego ryzyka on-chain z alertem wejścia w strefę akumulacji.",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF: Ryzyko on-chain",
+   "laczy_z": "Ryzyko on-chain",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Ryzyko on-chain"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Dodanie wskaźnika 'Realized Price Duration Gauge' mierzącego bieżącą liczbę dni poniżej ceny realizowanej w porównaniu do mediany historycznych bess (2015: ~300 dni, 2018: ~165 dni, 2022: ~180 dni).",
+   "dane_darmowe": "Dane on-chain kalkulowane z bloków BTC (cena realizowana) i cena rynkowa",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Kompas → Dno i szczyt: Obserwacja dna i szczytu",
+   "laczy_z": "Obserwacja dna i szczytu",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Obserwacja dna i szczytu"
+  },
+  {
+   "pomysl": "Wprowadzenie metryki '200W SMA Distance SPX' – monitorującej odchylenie indeksu S&P 500 od 200-tygodniowej średniej jako warunku koniecznego do wymuszenia luzowania polityki monetarnej (Fed policy response).",
+   "dane_darmowe": "FRED lub Yahoo Finance (SPX, 200W SMA)",
+   "priorytet": "sredni",
+   "gdzie": "Analiza → Makro → Płynność → Stopy i stres: Stres finansowy i recesja",
+   "laczy_z": "Stres finansowy i recesja",
+   "forma": "nowa seria na istniejącym wykresie",
+   "status": "rozszerza",
+   "istnieje": "Stres finansowy i recesja"
+  }
+ ],
+ "potrzebne_dane": [
+  {
+   "dane": "Historyczna seria czasowa dni spędzonych poniżej Realized Price w podziale na cykle",
+   "po_co": "Precyzyjne wyliczanie średniego czasu trwania akumulacji pod ceną realizowaną",
+   "zrodlo_darmowe": "CoinMetrics / Glassnode darmowe API / blockchain.info",
+   "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain: MVRV Z-Score i cena"
+  }
+ ],
+ "transkrypcja": "[00:00] Hey everyone and thanks for jumping back into the cryptoverse. Today we're going to talk about Bitcoin.\n[00:09] Dubious speculation. If you guys like the content make sure you subscribe to the channel, give the video a thumbs up and also check out the sale on into the cryptoverse premium at intothecryptoverse.com.\n[00:28] You can use the coupon code holiday at checkout to get a discount on your first invoice. Link is in the description below.\n[00:30] Let's go ahead and jump in. So Bitcoin is currently trading around $48,000 to $49,000.\n[00:35] It's had a nice reaction here off of this low that we had back in early December.\n[00:39] You can see it's been up about 25% or so.\n[00:46] Now what's interesting is that when when when when lows form, they tend to occur over long periods of time, with the exception of the pandemic.\n[00:59] Now, one way in which we can better visualize that is to look at something called the realized price.\n[01:05] Right. Now, the realized price is just basically where a Bitcoin last transacted on on chain.\n[01:13] So, you can see it's the average price at which every Bitcoin last moved on chain.\n[01:21] It is a realized cap which values each coin at its price when it last moved, rather than at today's price.\n[01:25] And then divided by the circulating supply.\n[01:27] So, when we think about bottoms and lows that form and you go back and look at historical lows in the market, you have to ask yourself, do drops below the realized price tend to be over really quickly, or do they tend to drag out?\n[01:46] Now, we have different examples and they don't all tell us the same thing.\n[01:49] But there is a theme, all right?\n[01:51] Now, if you look at the 2014 bear market, you can see we went below the realized price in October.\n[01:57] We bounced above it, we went back below it again in November, we bounced above it again.\n[02:04] And then we more durably went below it starting in around December of 2014.\n[02:11] And with the exception of popping through it around the summer high in 2015, Bitcoin spent most of 2015 below the realized price, and did not really durably break through until the end of October of 2015.\n[02:30] So, if you were to take this from say December to October, you know, you're talking about 9 to 10 months where Bitcoin was below the realized price, right?\n[02:33] So, let's just call it 10 months, right?\n[02:35] We'll just call it 10 months to start with, and then we'll kind of compare.\n[02:40] Sorry, I don't let me do the text here.\n[02:44] So, we'll say, oh, this is not working on my, my, my text box is not working right now.\n[02:50] But anyways, 10 months and that was, here we go, 10 months.\n[03:00] See, if I was a good, if I was good at editing, I would go edit this stuff out, but I'm not, sorry world.\n[03:02] Okay, so 10 months, first time below the realized price.\n[03:10] And this was like, this was a durable drop below the realized price.\n[03:13] Because again, you could argue we dropped below it in October of 2014 and November.\n[03:17] We didn't really go below it until about mid-December or so.\n[03:20] And we didn't really get back above it until October.\n[03:26] Okay, so about, I mean, really it was closer arguably to 10 months, to nine months.\n[03:31] So maybe we should, um, just stick with 10 months rather than say nine to 10 months.\n[03:32] So let's say 10 months for the first one.\n[03:35] Now, if you look at the next time, right, like the next bear market, 2018, we drop below the realized price in mid-November, and we were not back above it until April, right?\n[03:49] So, in that case, there's about five and a half months.\n[03:55] Okay, so we'll go back over here and we'll, we'll, we'll say, all right, well, the next one was about five and a half months.\n[04:02] So 10 months, five and a half months.\n[04:12] And then we continue on and we look at 2022.\n[04:17] Now, in 2022, we got below it, but we did pop back up above it for a week or two in the summer.\n[04:22] But if you ignore that, which is hard to for a lot of people to ignore.\n[04:26] And imagine if Bitcoin were to pop above the realized price today and go back up to say like 55k to 60k or something like that, it wouldn't even necessarily mean that we couldn't go back below it.\n[04:30] I mean, you can see it happened in 2022.\n[04:34] But in 2022, we were below it in mid-June, and we didn't really durably get back above it until mid-January.\n[04:42] So, you're talking about six months, right?\n[04:48] So, six months.\n[04:55] So, you can see that if we just round five and a half up to six, then and you add this up, 22 divided by three, on average, right?\n[05:07] We're spinning about seven months below the realized price.\n[05:08] Now, that doesn't mean we have to spend seven months below it this time.\n[05:09] Normally, what Bitcoin does is not the average of prior moves.\n[05:17] But it tends to be a longer period of time, with one exception, right?\n[05:25] The one exception was the pandemic drop.\n[05:32] And in the pandemic drop, we were only below it from about mid-March to about a week later.\n[05:36] So, it was really, really quick.\n[05:39] Now, you might say, well, this is not like the pandemic drop in any way.\n[05:40] You're true, it's true in some in some senses that it's not really like the pandemic in the sense that this is happening near a four-year cycle low.\n[05:50] But as I've said, it's not like there are no similarities.\n[05:59] Right?\n[06:01] Like if you look at at the pattern in um in 2019 to 2020, what you'll notice is that it's actually really similar in terms of just the pattern, right?\n[06:06] Where you where you take out a prior high and then you kind of connect the dots here, kind of doing the same thing.\n[06:13] So, it's not like there's no similarity.\n[06:14] But I would argue that the thing to watch out for would be a policy response.\n[06:22] Because if you want to know why Bitcoin and the in the entire crypto market went from underperforming for about a year of of over like what, two and a half years almost, to then outperforming other markets, what happened was a policy response by the Federal Reserve.\n[06:27] And if you look at total, if you look at the balance sheet of the Fed, you can see what I'm talking about, right?\n[06:30] Bitcoin was underperforming while QT was going on, and even when QT ended, when it was going, when when the balance sheet was going up, Bitcoin still underperformed.\n[06:40] And it wasn't until this massive move in liquidity that the crypto market started to outperform.\n[06:47] Now, look at today.\n[06:49] It's kind of similar, right?\n[06:51] Like you have this period of underperformance, right, that lasted for years.\n[06:54] And you might say, well, Bitcoin was in a bull market.\n[06:57] Well, so what?\n[06:58] I mean, so was everything else basically.\n[07:03] And if you look back, Bitcoin has underperformed most a lot of things over the last four to five years.\n[07:05] Not not from measured from the 2022 low, but over the last say five years or so, it's underperformed many, many things.\n[07:11] Or at least on par with them.\n[07:12] Like it's the same valuation it was out against the S&P and gold five years ago, basically.\n[07:18] But the thing is, is like Bitcoin has been underperforming during this period where the balance sheet has been going up and going down.\n[07:23] But you can see how it's been going up.\n[07:27] You see how Bitcoin's been underperforming?\n[07:29] It did the same thing over here when the balance sheet started to go up.\n[07:31] And what changed, what changed was a policy response, where the balance sheet shot up, and then crypto started to outperform.\n[07:43] So, we can see where we are.\n[07:46] But what's happening now is just simply a larger version of what happened back then.\n[07:54] For instance, as measured from the low that formed when QT was taking place to the pathetic top, it took about back then, it took about 29 weeks approximately.\n[08:04] Not exactly because I'm not looking at the wick.\n[08:06] This one took a lot longer, right?\n[08:08] It took about 150 weeks.\n[08:14] So, if anything, this is a larger version.\n[08:16] Now, if you look at the drawdown period back then, you can see it lasted about 36 weeks.\n[08:20] And if you look at this one, it's already lasted over like around 60 weeks.\n[08:34] So, what we're seeing in this cycle, right, is a larger version of the last one, right, of the one from the last from the last business cycle.\n[08:37] And so, I think that is the is the point we can we can sort of hone in on is say, you know what, when you when you look in its totality, when you look at this move in its totality, this here is a larger version of what happened in 2019.\n[08:58] And it was that drop that then led to money printing and a massive policy response by the Fed.\n[09:12] So, that is where we are today, right?\n[09:15] And and and that's why when we think about the realized price and we say, all right, well, could we go could we just durably get back above the realized price just as quickly as we did during the pandemic?\n[09:21] I don't want to say it's going to have to take as long as 2015, but it could also take longer than it did during the pandemic.\n[09:28] Right, at least to durably get back above it.\n[09:30] Because every other thing in the bull market was longer, and then the bear market was longer when compared to 2019.\n[09:39] Now, when you compare it to say like four-year cycle lows, it's more or less lining up.\n[09:42] And in fact, Bitcoin is in the bottoming window of when Bitcoin normally bottoms.\n[09:47] Historically, Bitcoin is bottomed between, you know, between the last half of Q4 of the mid-term year, and the first half of Q1 of the pre-halving year.\n[10:00] That's when it historically bottoms.\n[10:08] So, what I would say is look to see what happens with the stock market.\n[10:14] Because the stock market is the key to understanding if there could be a policy response.\n[10:20] And one of the things I've said many times, you look at the S&P right now, it doesn't really warrant a policy response.\n[10:30] Look at where the S&P is with respect to the two-week moving average.\n[10:38] At the end of 2018, the S&P was at its two-week moving average.\n[10:43] Near the end of 2022, the S&P was at its two-week moving average.\n[10:48] We're now near the end of 2026.\n[10:50] The two-week moving average is still pretty far down.\n[10:56] Now, one of the patterns I've pointed out to you guys and I guess we're going to find out soon enough whether it's going to play out or not, is when you look at the S&P, you can see that in 2018, we had three two-week candles that were red, followed by two green candles with long wicks.\n[11:09] Then the next two-week candle sort of popped up initially and then dropped, and then we had another drop right away.\n[11:12] And then that's kind of how 2018 was over and that corresponded to the two-week moving average.\n[11:18] Now, if you look at 2026, it's the same thing as 2018 so far.\n[11:21] You have three red candles down, two green with long wicks.\n[11:25] We've popped up initially, but we don't know cuz the two-week candle's not over yet.\n[11:29] There's still time for that to be erased.\n[11:32] And if it is erased, then Bitcoin weakness could still persist very easily and we could remain below the realized price.\n[11:42] One of the things I want you to look at with Bitcoin is the other lows that have formed and the nature of their formation.\n[11:45] All right?\n[11:51] So, take a look at the low in the summer.\n[11:53] 60k.\n[12:00] Take a look at the low before that.\n[12:05] 80k.\n[12:08] Take a look at this current low.\n[12:12] 40k.\n[12:14] Right?\n[12:18] So, it's we're just going down 20 grand, right?\n[12:21] 80, 60, 40.\n[12:25] We're going down 20 grand each time.\n[12:30] Now, what happens though is that we form a low around a key level, right?\n[12:35] Around one of those nice 80k, 60k, 40k.\n[12:43] We then bounce off of it and then we come back down to it.\n[12:48] That's what's happened previously.\n[12:56] So, in November, you can simply rally off of it, and then in January, so two months later, we went right back down to it.\n[13:00] Now, in a parallel universe, maybe we would just would have wicked below this and then and then gone back up, but we're in this universe, and in this universe, we went down in line with the four-year cycle.\n[13:16] Now, look at the move to 60k.\n[13:21] Right?\n[13:23] You can see we went down to it, rallied on up, and then came back down.\n[13:28] That does not mean we have to go back down to 40k.\n[13:30] I've already said I expected this bear market to be about a 66 to 74% drop.\n[13:38] And it's been about 67%.\n[13:46] So, there's Bitcoin could still fall into the 30k range, and for me, nothing would be broken.\n[13:49] If anything, we would just be checking off other on-chain indicators that haven't triggered yet.\n[13:58] So, when when I look at this, I see a market that is going through a very similar pattern in the sense that we go to 80k, and then bounce.\n[14:14] We go to 60k, and then bounce, and then we go to 40k and then bounce.\n[14:19] But then, when you form a low, you tend to, you know, you tend to stall a little like the market doesn't always believe right away that the low is then, right?\n[14:26] Like look at 2022.\n[14:31] The low is then, we went up, but then we kind of came back down and then established a higher low and then we were off.\n[14:38] Look at 2018, same kind of thing, right?\n[14:41] We we we established a low, bounce and then came back down and then we're off.\n[14:52] The scarier version is the 2014 move, where it was the end of December, and then we finally got one more capitulation.\n[15:10] And then the summer high that we got, ended up just being where we were, basically when we got the new year.\n[15:35] So, what I'm looking for for Bitcoin, just to speculate dubiously, is I'm I'm looking for, you know, a four-year cycle low to occur around this.\n[15:42] I mean, so so what I would say is this, the second half of Q4, so Q4 to Q1 is when I would expect it to occur.\n[16:03] The reason is because that's when all prior four-year cycle lows have occurred.\n[16:11] They've all occurred either in Q4 or Q1.\n[16:17] We had two in Q4 and one in Q1.\n[16:21] So, just going based off that, I would suggest that's the most likely time.\n[16:29] Now, some people might say this is not statistically significant.\n[16:33] Those same people were also telling you why Bitcoin would be at 300k five years ago.\n[16:36] So, with markets, you can't solve it necessarily with just quote-unquote science, right?\n[16:40] You can't overfit something and then look down on everyone else.\n[16:47] The reality is, is that everyone was basically saying, not everyone, but a lot of people in Q4 of 2025 were telling me that Bitcoin would not top because everyone believes in the four-year cycle.\n[16:53] And then Bitcoin topped anyways.\n[17:09] So, I think that a four-year cycle low occurs between Q4 and Q1, right?\n[17:15] So Q4 of 2026 to Q1 of 2027.\n[17:18] And that's just based on what we've previously seen.\n[17:23] Now, the longest it's ever gone on for is about mid-January.\n[17:28] I don't know how long this is going to go on for, right?\n[17:33] I don't know.\n[17:34] Could it go on longer than that?\n[17:36] It's possible, but I wouldn't expect it to go.\n[17:41] I mean, I really would not even expect it to go in the second half of Q1.\n[17:44] I I think, you know, if you made me pick, I'd say sometime between late like the second half of Q4 and the first half of Q1.\n[17:51] So, that'd be about, I guess, mid-November to mid-February.\n[18:00] February to me feels kind of late, you know, like it feels kind of late, but anything's possible, right?\n[18:13] Anything's possible.\n[18:15] I think the main risk for crypto right now is just whether we get these rate hikes or not.\n[18:22] And and I think this is one of the reasons why I think Bitcoin will spend more time below the realized price than during the pandemic as I think that we've got to get through these rate hikes, whether they happen or not.\n[18:29] So, think about 2018, right?\n[18:32] Think about 2018 and how it played out.\n[18:38] So, in 2018, Bitcoin dropped, but then it it was still not doing much throughout all of February and all of March.\n[18:41] It was going up slightly, but the big move didn't occur until April.\n[18:48] Now, look at when rate hikes are projected, January and March.\n[18:50] So maybe Bitcoin's next move occurs sometime in the spring, just in a few months.\n[18:53] That gives us a few months below the realized price, you know, more or less, um and then we can consolidate and then we get a move up kind of starting in the April, May, June, July time frame.\n[19:07] That seems like a a scenario to consider.\n[19:14] And in the meantime, we're just over here trying to figure out, you know, is this the low, right?\n[19:26] Is 40k the low?\n[19:30] I think that's low enough.\n[19:35] Like if we were to look back in in in a couple years and see that that was the low, I think we would be like, yeah, well, I mean, that was in line with diminishing losses from one cycle to another.\n[19:38] That doesn't mean we can't go lower, and maybe we do go back down, or maybe we sweep the prior low, kind of like we did in the summer.\n[19:42] But the point is is the bottoming process normally occurs between Q4 and Q1.\n[19:51] And when you line this up with the on-chain risk, the on-chain risk is now 0.103, but historically every time it goes below 0.1, that's when the bottoming process begins.\n[20:10] So, I think people should stop focusing so much on trying to time exact bottoms and trying to time exact tops.\n[20:25] The people that will criticize the most, like the and this is my own experience, right?\n[20:26] The people that kind of sit on a pedestal and criticize others the most, were also the ones in Q4 of 2025 that were telling you why Bitcoin was going to go to 300k, right?\n[20:30] So, you can't listen to those people, right?\n[20:35] Like you just can't, no one knows where the tops and bottoms occur, right?\n[20:41] No one knows and we should stop pretending like we do.\n[20:48] But what we can say is that normally, in late Q4 to early Q1, around this time, Bitcoin's in the bottoming process.\n[20:56] We don't know exactly when the low will occurs, we can't possibly know that, but what we can focus on is like, where is the wind blowing?\n[21:11] Right?\n[21:15] And for the last little over a year, the wind has been blowing in the wrong direction for Bitcoin, right?\n[21:26] And what I'm saying is that the winds are in the process of changing, but it's not clear if they've changed yet, right?\n[21:30] A lot of times after a low is established, there there can be something like a scary that then then then kind of scares people out and, you know, in in 2015, it was a new low, in 2018 and 2022, it was not really a new low.\n[21:38] The other thing to look at is what Bitcoin normally does after the first rate hike of a rate hiking cycle.\n[21:49] And what's interesting is if you look at this one compared to the average of the last two rate hikes in the first rate hike of a rate hiking cycle, it kind of matches.\n[21:55] And if you compare it just simply to March 2022, it's also a very similar match.\n[22:04] So, I think a lot of what you're seeing the underperformance by Bitcoin is largely due to restrictive monetary policy that's lasted for years.\n[22:08] And you can val- you can verify that by looking at the liquidity risk and seeing that it's remained elevated.\n[22:15] And the only other time in history where Bitcoin had to go through an elevated period of of tight liquidity risk was in 2019, 2018, 2019, 20 early 2020.\n[22:20] And we saw underperformance then.\n[22:27] And then once this thing went back down to zero, liquidity risk metric, that's where Bitcoin started to outperform.\n[22:31] Now, you might say, what about this over here?\n[22:35] Bitcoin did not exist in 06, 07, 08.\n[22:39] It it only existed after this crash and it was born out of that crash.\n[22:42] So that that's the point is that you could still see underperformance by Bitcoin over the long haul if the liquidity risk score stays high.\n[22:49] But you could still have bull markets, right?\n[22:53] Like imagine you have another bull market in 2027, 2028 that's like the 2023, 2024 bear market, or sorry, bull market where markets go up, but then you look back, maybe in a few years, you're like, well, we didn't really make much progress and we're still at the same valuation we rate many, many years ago.\n[23:05] So, I think there's a a chance something like that could happen if the liquidity risk score doesn't reset.\n[23:14] And there's not really a clear sign that it's resetting right now.\n[23:25] If the stock market were to drop to the two-week moving average, then maybe.\n[23:28] But that's not really clear.\n[23:31] That's not really that clear at this moment.\n[23:37] So, that's more or less what I think is going on in the market.\n[23:44] I I think that Bitcoin, you know, it's below the realized price now.\n[23:51] My guess is it's going to spend some time below the realized price and then probably sometime in the spring start to to to move back up.\n[23:54] After spending, you know, some time below the realized price and after kind of establishing sort of the the bottom formation process.\n[24:19] So, those are my views.\n[24:26] Historically, you know, the DCA approach is the right approach for me.\n[24:34] According to the risk metrics, right?\n[24:40] As I've said, I just DCA Bitcoin below the 0.3 risk level.\n[24:45] This cycle, last cycle, I DCAed it below the 0.4 risk level.\n[24:51] Cycle before that was 0.5.\n[25:01] So, as the cycles have gone on, I've become a little bit more risk averse.\n[25:03] But the reason is because I want to hold on to what I have.\n[25:12] And I'm I'm sure people can appreciate that.\n[25:17] I mean, I think the last several years have proven that it's not always about what you make in the bull market, it's also about what you keep.\n[25:27] And, you know, Rob Wolf just did a talk about that at the ITC conference and he's absolutely right, right?\n[25:31] Like it's not about what you make, it's what about what it's about what you keep.\n[25:35] You can make a lot of money, but if you just go YOLO it away on on altcoins, doesn't really mean a thing.\n[25:52] And another reason is, you know, I've I've as I've gotten older, I just want to take on less risk and put less money into this really risky asset class.\n[25:57] But also recognize the potential upside that could theoretically exist, especially if this ever if this liquidity risk metric resets back down.\n[26:17] So, I'm watching that.\n[26:34] I would watch also the Bitcoin valuation against gold, because I'm still expecting this thing to reset as well back to the range lows.\n[27:03] And I know that that idea looked pretty pretty pretty pretty dumb a few months ago when the when the Bitcoin gold ratio here was around 20.\n[27:26] But now it's around 13 and it already went to like 11.\n[27:32] And the range lows are like, you know, around nine.\n[27:34] So, to me, this doesn't look that crazy anymore.\n[27:42] Even though once upon a time, it maybe looked pretty pretty uh too crazy uh to consider.\n[27:48] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up.\n[27:54] And again, check out the sale on into the cryptoverse premium at intothecryptoverse.com.\n[28:00] You can use the coupon code holiday at checkout and you can get a discount on your first invoice.\n[28:02] Thank you guys for tuning in.\n[28:04] Subscribe and I'll see you guys next time.\n[28:07] Bye.",
+ "_model": "gemini-3.7-flash",
+ "_model_transkrypcji": "gemini-3.5-flash-lite",
+ "_video": {
+  "id": "z_O4cqnNHv0",
+  "title": "Bitcoin: Dubious Speculation",
+  "published": "2026-12-28",
+  "published_at": "2026-12-28T20:48:58+00:00",
+  "url": "https://www.youtube.com/watch?v=z_O4cqnNHv0",
+  "short": false,
+  "ch": "Benjamin Cowen",
+  "chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+  "file": "odcinki/2026-12-28_z_O4cqnNHv0.md"
+ }
+}
