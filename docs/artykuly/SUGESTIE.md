@@ -116,6 +116,7 @@ Generowane automatycznie (automat artykułów, Groq).
 - [sredni] Dodanie opcji wyświetlania "Kompresji zmienności" – 30‑dniowa zmienność / 90‑dniowa zmienność, darmowe dane z Binance API · dane: Binance public API ([2020-01-05 · Benjamin Cowen: raporty](wpisy/2020-01-05_benjamin-cowen-raporty_1eadb3.md))
 
 ## Ryzyko
+- nowa seria danych "Short Liquidation Volume" w karcie Ryzyko → Ryzyko · gdzie: Analiza → Ryzyko → Ryzyko · łączy z: istniejąca karta Ryzyko (ryzyko cenowe) · forma: nowa karta obok wskazanej ([2026-12-31 · Przegląd newsów](wpisy/2026-12-31_przegl-d-news-w_news-2.md))
 - dodaj serię "Capitulation Index" wyliczaną jako stosunek realized price do market price, z progami ostrzegawczymi · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: MVRV Z-Score i koszt nabycia holderów · forma: nowa seria na istniejącym wykresie ([2026-12-18 · Checkonchain](wpisy/2026-12-18_checkonchain_07fc5f.md))
 - dodaj przełącznik "Reżim ryzyka" z opcjami: wysoki, średni, niski, oparty na połączeniu realized price, volatility compression i risk metric · gdzie: Analiza → Ryzyko → Ryzyko → Ryzyko w czasie · łączy z: Wskaźnik ryzyka, DCA ważone ryzykiem · forma: przełącznik w istniejącej karcie ([2020-01-05 · Benjamin Cowen: raporty](wpisy/2020-01-05_benjamin-cowen-raporty_1eadb3.md))
 
