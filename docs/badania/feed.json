@@ -1,6 +1,230 @@
 {
  "badania": [
   {
+   "id": "b-e50061055e9f",
+   "date": "2026-12-31",
+   "pub": "2026-12-31T18:44:58Z",
+   "ch": "Badania",
+   "url": "https://www.youtube.com/watch?v=5nAuqP-6smA",
+   "rodzaj": "zal",
+   "title": "Rajd ulgi po podwyżce stóp w bessie",
+   "teza": "Po podwyżkach stóp procentowych rynki w bessie często robią opóźniony, kilkutygodniowy rajd płynnościowy i fałszywe wybicie w górę, a dopiero potem schodzą w głęboką przecenę.",
+   "zrodlo": {
+    "t": "Reflections on 2026",
+    "ch": "Benjamin Cowen",
+    "url": "https://www.youtube.com/watch?v=5nAuqP-6smA",
+    "teza": "Mimo że struktura makrocyklu roku midterm (dołki w lutym, lecie i Q4) oraz prognozy dla DXY, S&P 500 i XLE sprawdziły się bezbłędnie, błędem było nieuwzględnienie możliwości fałszywego wybicia majowego szczytu we wrześniu przed właściwym załamaniem w Q4."
+   },
+   "przyczyny": [
+    {
+     "n": "Krótkie pozycje i pułapka byka",
+     "m": "W bessie tłum zarabia na spadkach, więc gdy podwyżka stóp przechodzi bez paniki, spekulanci na spadkach muszą szybko odkupywać swoje pozycje, a ludzie z gotówką, bojący się przegapić dno, dokupują na pozornym wybiciu. Ta fala zakupów pcha cenę 10-15% w górę bez zmiany fundamentów, a gdy świeża gotówka się kończy, cena zawraca i spada.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Impact Of Short Selling In Financial Markets",
+       "rok": 2017,
+       "cyt": 7,
+       "url": "https://doi.org/10.24297/jssr.v11i3.6470",
+       "gdzie": "JOURNAL OF SOCIAL SCIENCE RESEARCH",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Zakaz lub ograniczenie sprzedaży na skrócie obniża sprawność rynku i może pogłębiać spadki, bo eliminuje naturalnych kupujących (odkupujących) w panice.",
+       "cytat": "Many argued that such ban will affect the market efficiency and disturb the market from operating freely and fairly.",
+       "strona": "za"
+      },
+      {
+       "t": "Momentum Investment Strategies, Portfolio Performance, and Herding: A Study of Mutual Fund Behavior",
+       "rok": 1995,
+       "cyt": 2383,
+       "url": "https://openalex.org/W1513172979",
+       "gdzie": "American Economic Review",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Fundusze inwestycyjne masowo stosują strategię momentum (kupują wygrywające akcje) i rzadko sprzedają przegrywające, co wzmacnia trendy i tworzy tłoczną jednostronność.",
+       "cytat": "77 percent of the mutual funds were 'momentum investors,' buying stocks that were past winners; however, most did not systematically sell past losers.",
+       "strona": "za"
+      },
+      {
+       "t": "Neural Evidence of Regret and Its Implications for Investor Behavior",
+       "rok": 2016,
+       "cyt": 159,
+       "url": "https://doi.org/10.1093/rfs/hhw010",
+       "gdzie": "Review of Financial Studies",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Inwestorzy unikają ponownego kupowania akcji, które wzrosły po ich sprzedaży (żal), co pogłębia dyspozycyjny efekt sprzedaży zysków i trzymania strat.",
+       "cytat": "Subjects are unwilling to repurchase stocks that have recently increased in price, even though this is suboptimal in our experiment.",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Algorytmy funduszy sterowanych zmiennością",
+     "m": "Po podwyżce stóp zmienność zwykle spada, a fundusze sterowane zmiennością i strategie podążające za trendem mają w algorytmach wpisane dokupowanie, gdy rynek się uspokaja. Ich automatyczne zlecenia tworzą rajd, ale gdy ich pozycje są już pełne, nie zostaje kto kupować dalej i cena z powrotem spada.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Herding, Momentum, and Reversal in China's A-Share Market: An Agent-Based Network Model with Information Diffusion",
+       "rok": 2026,
+       "cyt": 0,
+       "url": "https://doi.org/10.48550/arxiv.2607.27063",
+       "gdzie": "arXiv",
+       "preprint": true,
+       "dotyczy": "akcje",
+       "wynik": "Silniejsze stado (herding) w modelu agentów generuje skupione przestrzennie transakcje, większe wahania cen i wyraźne przeziębienie rozkładu zwrotów (fat tails).",
+       "cytat": "The simulations show that stronger herding produces spatially clustered trading, larger price fluctuations, and more pronounced excess kurtosis in returns.",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Podwyżka jako sygnał końca zacieśniania",
+     "m": "Wielu inwestorów odbiera konkretną podwyżkę jako znak, że bank centralny niedługo zakończy podnoszenie stóp, więc zawczasu skupują aktywa ryzykowne i wyceniają przyszłe cięcia, co chwilowo poprawia płynność i ceny. Po kilku tygodniach dochodzą jednak opóźnione skutki podwyżek, czyli słabsza gospodarka i zyski firm, i rynek schodzi znacznie niżej.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Monetary policy uncertainty, monetary policy surprises and stock returns",
+       "rok": 2023,
+       "cyt": 23,
+       "url": "https://doi.org/10.1016/j.jeconbus.2022.106106",
+       "gdzie": "Journal of Economics and Business",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Niespodziewane podwyżki stóp (monetary policy surprises) obniżają ceny akcji, ale efekt jest słabszy, gdy niepewność polityki monetarnej jest niska – rynek wycenia koniec cyklu zacieśniania.",
+       "cytat": "a less pronounced relationship between surprises and returns when uncertainty is low.",
+       "strona": "za"
+      },
+      {
+       "t": "UK Stock Returns and the Impact of Domestic Monetary Policy Shocks",
+       "rok": 2007,
+       "cyt": 129,
+       "url": "https://doi.org/10.1111/j.1468-5957.2006.02001.x",
+       "gdzie": "Journal of Business Finance & Accounting",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Szoki stóp procentowych wywołują trwałą, negatywną odpowiedź oczekiwanych nadzwyczajnych zwrotów w wielu sektorach giełdowych.",
+       "cytat": "The variance decomposition results indicate that the monetary policy shock leads to a persistent negative response in terms of future excess returns for a number of sectors.",
+       "strona": "za"
+      },
+      {
+       "t": "Macroeconomic surprises and stock returns in South Africa",
+       "rok": 2013,
+       "cyt": 45,
+       "url": "https://doi.org/10.1108/sef-apr-2012-0049",
+       "gdzie": "Studies in Economics and Finance",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Tylko szok monetarny konsekwentnie i istotnie obniża zwroty akcji zarówno na poziomie agregowym, jak i sektorowym; inne szoki makro są nieistotne.",
+       "cytat": "monetary surprise is the only variable that consistently negatively affects the stock returns significantly, both at the aggregate and sectoral levels.",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Gospodarstwa sprzedają po odrobieniu strat",
+     "m": "Gdy rajd wraca do poziomu, po którym większość drobnych inwestorów kupiła, odzyskują oni nadzieję i wychodzą z inwestycji 'choćby na zero', żeby nie znosić dalej strat. Ta fala sprzedaży gospodarstw domowych zatrzymuje wzrosty tuż pod starym szczytem, wybicie okazuje się fałszywe, a bez nowego popytu cena spada głęboko w dół.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Does Prospect Theory Explain the Disposition Effect?",
+       "rok": 2011,
+       "cyt": 216,
+       "url": "https://doi.org/10.1080/15427560.2011.601976",
+       "gdzie": "Journal of Behavioral Finance",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Teoria perspektyw (prospect theory) nie wyjaśnia efektu dyspozycyjnego (sprzedaż zysków, trzymanie strat) dla rozsądnych parametrów – inwestorzy tacy nie kupowaliby akcji w ogóle.",
+       "cytat": "the disposition effect cannot, however, be explained by prospect theory. The reason is that those investors who sell winning stocks and hold losing assets would not have invested in stocks in the first place.",
+       "strona": "za"
+      },
+      {
+       "t": "The Prevalence of the Disposition Effect in Mutual Funds’ Trades",
+       "rok": 2012,
+       "cyt": 165,
+       "url": "https://doi.org/10.1017/s0022109012000348",
+       "gdzie": "Journal of Financial and Quantitative Analysis",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Fundusze inwestycyjne też wykazują efekt dyspozycyjny, zwłaszcza przy odpływach kapitału i zarządzaniu zespołowym – realizują zyski, by zgasić presję klientów.",
+       "cytat": "When funds experience outflows and are managed by teams of portfolio managers, they are more susceptible to selling disproportionately more winners than losers.",
+       "strona": "za"
+      },
+      {
+       "t": "The Display of Information and Household Investment Behavior",
+       "rok": 2017,
+       "cyt": 38,
+       "url": "https://doi.org/10.17016/feds.2017.043",
+       "gdzie": "Finance and Economics Discussion Series",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Zmiana sposobu wyświetlania wyników (tylko 12-miesięczne) zmniejszyła wrażliwość przepływów na krótkoterminowe zwroty i zwiększyła alokację w fundusze ryzyksownsze.",
+       "cytat": "this change caused reduction in fund flow sensitivity to past returns, decline in trade volume, and increased asset allocation toward riskier funds.",
+       "strona": "za"
+      }
+     ]
+    }
+   ],
+   "kontrteza": {
+    "n": "Zbieg okoliczności na kilku bessach",
+    "m": "Wzór opiera się na zaledwie kilku bessach (2015, 2018, 2019), a każda bessa z natury ma po kilka rajdów ulgi, więc łatwo potem dopasować któryś z nich do podwyżki stóp. Podwyżki odbywają się regularnie, więc jakiś rajd po podwyżce znajdzie się także wtedy, gdy później nic nie spada - to raczej iluzja statystyczna niż prawo rynku.",
+    "stan": "za",
+    "prace": [
+     {
+      "t": "Learning and Technical Market -Effects of In-Sample Data Selection-",
+      "rok": 2009,
+      "cyt": 3,
+      "url": "https://doi.org/10.20965/jaciii.2009.p0726",
+      "gdzie": "Journal of Advanced Computational Intelligence and Intelligent Informatics",
+      "preprint": false,
+      "dotyczy": "akcje",
+      "wynik": "Systemy uczące się na ograniczonych danych w próbie (in-sample) są silnie dopasowane do szczegółów tej próbki i gwałtownie tracą moc prognozy poza nią.",
+      "cytat": "Any technical system trained with limited in-sample data is more or less particular, thus likely becomes to be overfitted.",
+      "strona": "za"
+     },
+     {
+      "t": "Market anomalies in the Korean stock market",
+      "rok": 2020,
+      "cyt": 15,
+      "url": "https://doi.org/10.1108/jdqs-03-2020-0004",
+      "gdzie": "Journal of Derivatives and Quantitative Studies 선물연구",
+      "preprint": false,
+      "dotyczy": "akcje",
+      "wynik": "Większość anomalii rynkowych znika po podniesieniu progu statystycznego, co wskazuje na kopanie w danych (data mining) jako główną przyczynę obserwowanych zwrotów.",
+      "cytat": "The results suggest that data mining explains large portion of abnormal returns.",
+      "strona": "za"
+     }
+    ]
+   },
+   "wniosek": "Empiryczne dowody najpewniej potwierdzają przyczynę P3 (podwyżka jako sygnał końca zacieśniania), ponieważ badania szoków monetarnych wykazują trwałe, negatywne reakcje rynków. Dla przyczyny P2 (algorytmy funduszy sterowanych zmiennością) istnieją jedynie ograniczone i częściowo nieadekwatne wyniki – jedynie symulacje herdingowe (pozycja 9) wspierają tę hipotezę, podczas gdy pozycje 7 i 8 nie potwierdzają jej wprost. Dlatego wnioskowanie o „najmocniejszym empirycznym oparciu” obu przyczyn jest przesadzone.",
+   "ukryte": "P2 i P3 wzajemnie się wzmacniają: spadnąca zmienność po podwyżce (P3) uruchamia algorytmy target-vol (P2), a one z kolei maskują pogorszenie fundamentów, co odsuwa moment, w którym gospodarz (P4) zorientuje się, że wybicie było fałszywe. Rozróżnienie: jeśli rajd kończy się przy wzroście wolumenu i spadku open interest na perpowach – dominuje P1/P4; jeśli przy ciszy, niskim wolumenie i rosnącym podażą stablecoinów – dominuje P2/P3.",
+   "sekcje": [
+    {
+     "sekcja": "Analiza → Cykle → Gdzie jesteśmy",
+     "sugestia": "Dodać tryb 'Post-FOMC Window' w narzędziu 'Dziś przypomina…': automatyczne nakładanie ścieżki ceny BTC w 90 dni po każdym posiedzeniu FOMC z podwyżką stóp (od 2015 r.), z podziałem na rejimy: wysoka/niska niepewność polityki (MPUI), bull/bear steepener krzywej, poziom RRP. · źródło: FRED: MPUI, FOMC dates, DFF; dane BTC z CoinGecko/CCData",
+     "gdzie": "Analiza → Cykle → Gdzie jesteśmy → Dziś przypomina…",
+     "laczy_z": "Dziś przypomina…",
+     "forma": "przełącznik w karcie",
+     "status": "nowe",
+     "istnieje": ""
+    },
+    {
+     "sekcja": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+     "sugestia": "Nowa seria 'Breakeven Pressure Index': udział podaży BTC (UTXO lub kohorty Glassnode) znajdującej się w paśmie ±5% wokół ceny nabycia (realized price / STH cost basis). Wskazuje, ile podaży czeka na wyjście 'na zero' (P4). · źródło: Glassnode API (darmowy tier: realized price, STH/LTH cost basis) lub Blockchain.com charts",
+     "gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain → Koszt nabycia holderów",
+     "laczy_z": "Koszt nabycia holderów",
+     "forma": "nowa seria na istniejącym wykresie",
+     "status": "nowe",
+     "istnieje": ""
+    }
+   ],
+   "modele": [
+    "~z-ai/glm-latest:free",
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "openai/gpt-oss-120b"
+   ]
+  },
+  {
    "id": "b-d8e20334d97b",
    "date": "2026-12-30",
    "pub": "2026-12-30T07:11:03Z",
@@ -1738,5 +1962,5 @@
    ]
   }
  ],
- "updated": "2026-12-30T07:11:03Z"
+ "updated": "2026-12-31T18:44:58Z"
 }
