@@ -4,6 +4,9 @@ Lista kanałów: [kanaly.json](kanaly.json).
 
 Notatki robi Gemini, który ogląda film (obraz i dźwięk). Szczegóły w `odcinki/`, zbiór wskaźników w [WSKAZNIKI.md](WSKAZNIKI.md), surowe dane w `odcinki/*.json`.
 
+## 2026-12-31 · Benjamin Cowen · [Reflections on 2026](odcinki/2026-12-31_5nAuqP-6smA.md)
+- mieszany: Mimo że struktura makrocyklu roku midterm (dołki w lutym, lecie i Q4) oraz prognozy dla DXY, S&P 500 i XLE sprawdziły się bezbłędnie, błędem było nieuwzględnienie możliwości fałszywego wybicia majowego szczytu we wrześniu przed właściwym załamaniem w Q4.
+
 ## 2026-12-29 · Benjamin Cowen · [Bitcoin Social Interest Hits Historic Lows](odcinki/2026-12-29_xf7Fei3Tql8.md)
 - neutralny: Zainteresowanie społeczne rynkiem krypto osiągnęło bezprecedensowe historyczne dno (wskaźnik 0,06), co odzwierciedla głęboką apatię detalu i brak świeżego kapitału, uniemożliwiając na tym etapie wywołanie trwałego, euforycznego rajdu parabolicznego bez wcześniejszego zwrotu w płynności makroekonomicznej.
 - 💡 Dodanie wskaźnika 'Kapitulacja z Apatii' (Apathy Capitulation Gauge) opartego na połączeniu braku wolumenu, minimalnego Social Risk (<0,10) i braku skrajnego strachu w Fear & Greed (np. F&G neutralne/lekki strach przy zerowym zainteresowaniu), sygnalizującego fazę apatycznego dna.

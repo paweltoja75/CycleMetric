@@ -1,7 +1,157 @@
 {
-"updated": "2026-12-31T10:38:46Z",
+"updated": "2026-12-31T18:44:41Z",
 "kolejka": [],
 "episodes": [
+{
+"id": "5nAuqP-6smA",
+"title": "Reflections on 2026",
+"date": "2026-12-31",
+"pub": "2026-12-31T18:11:12+00:00",
+"ch": "Benjamin Cowen",
+"chId": "UCRvqjQPSeaWn-uEx-w0XOIg",
+"url": "https://www.youtube.com/watch?v=5nAuqP-6smA",
+"thumb": "https://i.ytimg.com/vi/5nAuqP-6smA/hqdefault.jpg",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/cowen/odcinki/2026-12-31_5nAuqP-6smA.md",
+"teza": "Mimo że struktura makrocyklu roku midterm (dołki w lutym, lecie i Q4) oraz prognozy dla DXY, S&P 500 i XLE sprawdziły się bezbłędnie, błędem było nieuwzględnienie możliwości fałszywego wybicia majowego szczytu we wrześniu przed właściwym załamaniem w Q4.",
+"nastawienie": "mieszany",
+"horyzont": "kilka miesięcy do 2027 roku / perspektywa 4-letniego cyklu",
+"streszczenie": "Benjamin Cowen podsumowuje mijający rok 2026, analizując trafne prognozy oraz błędy analityczne, z których wyciągnął lekcje na przyszłość. Największym sukcesem było prawidłowe zidentyfikowanie struktury roku midterm: dołka w lutym, dołka w lecie (~57k USD) oraz osłabienia w Q4, a także trafne prognozy umocnienia dolara (DXY do 106–107), korekt S&P 500 w Q1 i Q4 oraz słabości BTC względem sektora energii (XLE). Największym błędem i źródłem publicznej krytyki było założenie sekwencji niższych szczytów na wzór 2018 roku, podczas gdy we wrześniu doszło do fałszywego wybicia (fakeout) powyżej majowych maksimów (powyżej 83k USD). Cowen podkreśla, że przeoczył analogię zachowania BTC po podwyżkach stóp we wrześniu lat midterm (lub analogię do 2019/2015), gdzie po decyzji Fed rynek często notuje 10–15% wzrostu przed ostatecznym załamaniem. Kluczowym wnioskiem jest konieczność zachowania elastyczności, unikania nadmiernego determinizmu oraz pamiętanie, że rynki niedźwiedzia ośmieszają zarówno byki, jak i niedźwiedzie poprzez zwodnicze rajdy.",
+"punkty": [
+"Rynki niedźwiedzia charakteryzują się dynamicznymi, wielotygodniowymi rajdami ulgi, które systematycznie wprowadzają w błąd zarówno byki (pułapka hossy), jak i niedźwiedzie (zwątpienie w tezę spadkową).",
+"Błędem metodologicznym było nadmierne usztywnienie (over-determinism) i ślepe faworyzowanie analogii do 2018 roku zamiast dopuszczenia wyższego szczytu/fakeoutu na wzór 2015 lub 2019 roku.",
+"Po podwyżkach stóp procentowych we wrześniu rynki często reagują opóźnionym, 10–15% rajdem płynnościowym, zanim ostatecznie wejdą w głęboką przecenę.",
+"Spadek poniżej kluczowego poziomu 83k USD unieważnił wybicie i zgodnie z zasadą fałszywego wybicia zepchnął cenę na dolne ograniczenie zakresu.",
+"Słabość Bitcoina w 2026 roku była skorelowana z potężnym odpływem kapitału do sektora energii (BTC/XLE -60%) oraz tradycyjnych kruszców.",
+"Cykl prezydencki i sezonowość lat midterm po raz kolejny idealnie przewidziały zachowanie S&P 500 (korekty w Q1 i Q4).",
+"Indeks dolara (DXY) osiągnął prognozowany docelowy opór na poziomie 106–107, wyznaczając szczyt restrykcyjności monetarnej.",
+"Zdolność do publicznego przyznania się do pomyłki i chłodnej analizy własnych błędów poznawczych stanowi kluczowy element przetrwania inwestora na rynku."
+],
+"wskazniki": [
+{
+"n": "50W SMA (50-week Simple Moving Average)",
+"o": "BTC znajduje się wyraźnie poniżej 50W SMA; S&P 500 testuje lub retestuje średnią w ramach korekty Q4.",
+"i": "Wybicie ponad 50W SMA bez wolumenu i kontynuacji w roku midterm stanowiło fałszywy sygnał hossy (bull trap / fakeout).",
+"nowy": false
+},
+{
+"n": "Asset ROI Post-Rate Hike Overlay",
+"o": "W 2026 r. wystąpił rajd o 10-15%, po czym nastąpił spadek o ponad 20% od lokalnego szczytu.",
+"i": "Rynki nie załamują się w dniu zacieśnienia; płynność reaguje z opóźnieniem kilkunastu do kilkudziesięciu dni.",
+"nowy": true
+},
+{
+"n": "Wskaźnik BTC/GOLD Ratio",
+"o": "13.89 uncji (po odbiciu z 11.00).",
+"i": "Długoterminowy trend spadkowy wskazujący na odpływ kapitału z aktywów o wysokiej becie do twardego zabezpieczenia kapitału.",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli BTC przełamie w dół poziom 83 000 USD po wcześniejszym naruszeniu majowego szczytu → następuje potwierdzenie fałszywego wybicia (confirmed fakeout), prowadzące do powrotu do dolnego ograniczenia zakresu (range lows) w Q4",
+"Jeśli Dolar (DXY) osiąga strefę 106–107 pkt na kluczowym oporze wieloletnim → presja spadkowa na aktywa ryzykowne i BTC osiąga swoje apogeum w ramach okna dołka późnego Q4/wczesnego Q1",
+"Jeśli Wskaźnik BTC/GOLD powtórzy pełną kapitulację dołków cyklu → para przetestuje długoterminowe wsparcie poniżej 11 uncji w 2027 roku"
+],
+"scen": [
+{
+"jesli": "BTC przełamie w dół poziom 83 000 USD po wcześniejszym naruszeniu majowego szczytu",
+"to": "następuje potwierdzenie fałszywego wybicia (confirmed fakeout), prowadzące do powrotu do dolnego ograniczenia zakresu (range lows) w Q4",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 83000.0
+}
+]
+},
+{
+"jesli": "Dolar (DXY) osiąga strefę 106–107 pkt na kluczowym oporze wieloletnim",
+"to": "presja spadkowa na aktywa ryzykowne i BTC osiąga swoje apogeum w ramach okna dołka późnego Q4/wczesnego Q1",
+"kierunek": "neutralny",
+"mierniki": [
+{
+"m": "dolar",
+"op": ">",
+"prog": 106.0
+}
+]
+},
+{
+"jesli": "Wskaźnik BTC/GOLD powtórzy pełną kapitulację dołków cyklu",
+"to": "para przetestuje długoterminowe wsparcie poniżej 11 uncji w 2027 roku",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 45000.0
+}
+]
+}
+],
+"sekcje": [
+{
+"sekcja": "Cykle",
+"co_wyjasnia": "Wzorce fałszywych wybić (fakeouts) w późnej fazie roku midterm na tle 2015, 2018, 2019 i 2022 roku oraz zachowanie po wrześniowych decyzjach Fed.",
+"sugestia": "Dodać do Porównywarki cykli BTC przełącznik 'Reakcja na wrzesień Fed' nakładający znormalizowaną ścieżkę ceny BTC w dniach po wrześniowym posiedzeniu FOMC w latach zacieśniania ilościowego/stóp.",
+"gdzie": "Analiza → Cykle → Cykle BTC → Cykle BTC: Porównywarka cykli BTC",
+"laczy_z": "Porównywarka cykli BTC",
+"forma": "przełącznik/opcja w karcie",
+"status": "rozszerza",
+"istnieje": "Porównywarka cykli BTC"
+},
+{
+"sekcja": "Makro",
+"co_wyjasnia": "Wpływ rotacji do sektora surowcowego i energii na drenaż płynności z Bitcoina.",
+"sugestia": "Dodać relację BTC/XLE (Bitcoin do Energy Select Sector SPDR) jako wskaźnik rotacji surowcowej obok istniejących par z ropą i miedzią.",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Surowce i energia",
+"laczy_z": "Surowce i energia",
+"forma": "nowa seria na istniejącym wykresie",
+"status": "rozszerza",
+"istnieje": "Surowce i energia"
+},
+{
+"sekcja": "BRIEF",
+"co_wyjasnia": "Zarządzanie błędami poznawczymi (over-determinism) i weryfikacja tez makro po publicznych fałszywych wybiciach.",
+"sugestia": "Wprowadzić w Dzienniku tez pole 'Elastyczność scenariusza' (możliwe alternatywne ścieżki fakeoutu przed realizacją tezy głównej).",
+"gdzie": "Raporty → Notatki → Notatki: BRIEF",
+"laczy_z": "BRIEF",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "BRIEF"
+}
+],
+"pomysly": [
+{
+"pomysl": "Dodanie wskaźnika 'Post-FOMC Tightening Path' pokazującego historyczne zachowanie BTC przez 90 dni po podwyżkach lub decyzjach Fed w latach wyborczych/midterm.",
+"dane_darmowe": "FRED (stopy Fed, terminy posiedzeń FOMC) + dane cenowe BTC",
+"priorytet": "sredni",
+"gdzie": "Analiza → Makro → Płynność → Stopy i stres: Stopy i spready",
+"laczy_z": "Stopy i spready",
+"forma": "przełącznik/opcja w karcie",
+"status": "rozszerza",
+"istnieje": "Stopy i spready"
+},
+{
+"pomysl": "Rozszerzenie wykresu siły względem surowców o wskaźnik BTC/XLE z progami odchylenia standardowego (miernik ucieczki kapitału do starej ekonomii).",
+"dane_darmowe": "Yahoo Finance API (symbol XLE) + BTCUSD",
+"priorytet": "sredni",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Surowce i energia",
+"laczy_z": "Surowce i energia",
+"forma": "nowa seria na istniejącym wykresie",
+"status": "rozszerza",
+"istnieje": "Surowce i energia"
+}
+],
+"dane": [
+{
+"dane": "Notowania ETF Energy Select Sector SPDR (XLE)",
+"po_co": "Do kalkulacji wskaźnika siły relatywnej BTC/XLE i monitorowania rotacji kapitałowej z technologii/krypto do tradycyjnej energetyki.",
+"zrodlo_darmowe": "Yahoo Finance / Stooq",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków: Surowce i energia"
+}
+]
+},
 {
 "id": "xf7Fei3Tql8",
 "title": "Bitcoin Social Interest Hits Historic Lows",

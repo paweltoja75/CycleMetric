@@ -8,6 +8,9 @@ Generowane automatycznie z odcinków.
 | 200W SMA na S&P 500 | 2 | 2026-12-28 | Znacznie poniżej bieżącej wyceny SPX | 200-tygodniowa prosta średnia krocząca indeksu S&P 500 | [2026-12-28](odcinki/2026-12-28_z_O4cqnNHv0.md), [2026-12-21](odcinki/2026-12-21_2PoKzD_fWJQ.md) |
 | Realized Price | 2 | 2026-12-21 | Powyżej ceny rynkowej (BTC spadł poniżej Realized Price) | Średnia cena zakupu wszystkich monet w sieci w oparciu o ostatni ruch UTXO | [2026-12-21](odcinki/2026-12-21_2PoKzD_fWJQ.md), [2026-12-15](odcinki/2026-12-15_kPUa6jnTyts.md) |
 | 200-Week Simple Moving Average (200W SMA) | 2 | 2026-12-20 | Kotwica fundamentalna | Średnia arytmetyczna cen zamknięcia Bitcoina z ostatnich 200 tygodni, traktowana jako długoterminowa linia bazowa i fundamentalne wsparcie sieci. | [2026-12-20](odcinki/2026-12-20_N9aNyK85_mA.md), [2026-12-19](odcinki/2026-12-19_aILbj3WupEo.md) |
+| 50W SMA (50-week Simple Moving Average) | 1 | 2026-12-31 | BTC znajduje się wyraźnie poniżej 50W SMA; S&P 500 testuje lub retestuje średnią w ramach korekty Q4. | Średnia arytmetyczna cen zamknięcia z ostatnich 50 tygodni na wykresie Bitcoina oraz S&P 500. | [2026-12-31](odcinki/2026-12-31_5nAuqP-6smA.md) |
+| Asset ROI Post-Rate Hike Overlay | 1 | 2026-12-31 | W 2026 r. wystąpił rajd o 10-15%, po czym nastąpił spadek o ponad 20% od lokalnego szczytu. | Ścieżka stopy zwrotu aktywa (ROI) znormalizowana do dnia podwyżki stóp procentowych przez Fed w danym miesiącu (np. wrzesień). | [2026-12-31](odcinki/2026-12-31_5nAuqP-6smA.md) |
+| Wskaźnik BTC/GOLD Ratio | 1 | 2026-12-31 | 13.89 uncji (po odbiciu z 11.00). | Iloraz ceny 1 BTC wyrażonej w uncjach złota. | [2026-12-31](odcinki/2026-12-31_5nAuqP-6smA.md) |
 | Social Risk Metric (ITC) | 1 | 2026-12-29 | 0,060 (strefa skrajnej apatii) | Złożony wskaźnik (0–1) oparty na rankingu aplikacji Coinbase w App Store, Google Trends dla Bitcoina, odsłonach Wikipedii, subskrypcjach i wyświetleniach kanałów krypto na YouTube oraz dynamice obserwujących na platformie X. | [2026-12-29](odcinki/2026-12-29_xf7Fei3Tql8.md) |
 | Liquidity Risk Score (ITC) | 1 | 2026-12-29 | 0,940 (skrajnie wysokie ryzyko płynności / zacieśnienie) | Metryka makroekonomiczna (0–1) oparta na bilansach banków centralnych, TGA, RRP, rentownościach obligacji i spreadach kredytowych, mierząca restrykcyjność warunków płynnościowych. | [2026-12-29](odcinki/2026-12-29_xf7Fei3Tql8.md) |
 | Advance-Decline Index Top 100 | 1 | 2026-12-29 | Systematyczny trend spadkowy od 2021 roku | Skumulowana różnica między liczbą kryptowalut zyskujących a tracących na wartości każdego dnia spośród 100 największych aktywów. | [2026-12-29](odcinki/2026-12-29_xf7Fei3Tql8.md) |
@@ -83,6 +86,13 @@ Generowane automatycznie z odcinków.
 - Liquidity Risk Score (2×)
 - Bitcoin Realized Price (2×)
 - CME FedWatch Tool (2×)
+- BTC/USD - struktura cyklu midterm (1×)
+- Ścieżka aktywów po wrześniowej podwyżce stóp Fed w latach zacieśniania (1×)
+- Sektor energii vs Bitcoin (BTC/XLE oraz XLE) (1×)
+- Wskaźnik siły względnej BTC/GOLD (1×)
+- Wskaźnik siły względnej BTC/SILVER (1×)
+- S&P 500 w cyklach midterm (1×)
+- Indeks Dolara Amerykańskiego (DXY) (1×)
 - Historical Social Risk (BTC) (1×)
 - BTCUSD vs Federal Reserve Total Assets (WALCL) (1×)
 - Bitcoin Dominance (Excluding Stablecoins) (1×)
