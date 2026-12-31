@@ -1,0 +1,101 @@
+{
+ "streszczenie": "Benjamin Cowen twierdzi, że Bitcoin jest wyrazem nadmiaru płynności globalnej – gdy płynność jest luźna, BTC rośnie, a przy zaciśniętych warunkach podaż pieniądza, ryzyko płynności >0,75 i spadek globalnego netto płynności, Bitcoin notuje słabe wyniki. Autor podkreśla, że od 2022 roku wskaźnik ryzyka płynności jest wysoki, a globalna płynność spadła z ok. 30 trln USD do 24,8 trln USD, co według niego tłumaczy długotrwałe podperformance. Przypomina, że w poprzednich cyklach po szczytach 2013 i 2017 cena nie spadała poniżej poprzedniego maksimum, natomiast po szczytach 2021 i 2025 tak się stało (18 06 2022 i 05 02 2026). Wskazuje, że trwały wyprzedający wzrost wymaga powrotu ryzyka płynności do niskich poziomów, co może nastąpić dopiero po kryzysie na rynku akcji.",
+ "teza_glowna": "Bitcoin przynosi trwałe outperformance tylko wtedy, gdy globalna płynność jest luźna, a ryzyko płynności spada do niskich poziomów.",
+ "nastawienie": "mieszany",
+ "horyzont": "miesiące / lata (5‑10 lat)",
+ "kluczowe_punkty": [
+  "Bitcoin jest wyrazem nadmiaru płynności – luźne warunki sprzyjają silnym wzrostom, a zaciśnięte hamują wyniki.",
+  "Wskaźnik ryzyka płynności (0‑1) był poniżej 0,75 do 2022, od tego czasu przekracza 0,8, co autor wiąże z podperformance BTC.",
+  "Globalny netto płynność spadła z ok. 30 trln USD (2021‑2022) do 24,8 trln USD (2026).",
+  "Po szczytach 2021 i 2025 cena BTC spadła poniżej poprzedniego maksimum (18 06 2022 i 05 02 2026), co nie miało miejsca po szczytach 2013 i 2017.",
+  "Terminalna cena (przelicznik 21× średniej ceny wydanych monet) nie została przekroczona w cyklu 2023‑2025, w przeciwieństwie do lat 2017 i 2021.",
+  "Autor prognozuje, że trwałe przewyższanie rynku akcji nastąpi dopiero po spadku ryzyka płynności do poziomu bliskiego zeru, prawdopodobnie po kryzysie akcji."
+ ],
+ "liczby": [
+  {
+   "co": "szczyt BTC 2025",
+   "wartosc": "67 617 USD (2025)"
+  },
+  {
+   "co": "cena 30 06 2026",
+   "wartosc": "58 573 USD (30‑06‑2026)"
+  },
+  {
+   "co": "pierwszy spadek poniżej szczytu 2021",
+   "wartosc": "18 06 2022"
+  },
+  {
+   "co": "pierwszy spadek poniżej szczytu 2025",
+   "wartosc": "05 02 2026"
+  },
+  {
+   "co": "globalna netto płynność 2021‑2022",
+   "wartosc": "30 trln USD"
+  },
+  {
+   "co": "globalna netto płynność 2026",
+   "wartosc": "24,8 trln USD (2026)"
+  },
+  {
+   "co": "wzrost BTC 2022‑2025",
+   "wartosc": "7,9‑krotność od dna listopada 2022 do szczytu październik 2025"
+  },
+  {
+   "co": "ryzyko płynności (threshold)",
+   "wartosc": ">0,75 (tight) / >0,8 (very tight)"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "Liquidity Risk Score",
+   "definicja": "Wskaźnik 0‑1 uwzględniający stopy, rentowności, siłę dolara, bilanse banków centralnych i stres finansowy",
+   "odczyt_teraz": "0,8 (wysoki)",
+   "interpretacja": "Ściśnięte warunki płynnościowe, co według Cowena tłumaczy podperformance BTC",
+   "nowy": false
+  },
+  {
+   "nazwa": "Global Net Liquidity",
+   "definicja": "Suma bilansów głównych banków centralnych w USD minus Fed RRP i Treasury General Account",
+   "odczyt_teraz": "24,8 trln USD (2026)",
+   "interpretacja": "Spadek w porównaniu do 30 trln USD (2021‑2022) wskazuje na kurczenie się płynności globalnej",
+   "nowy": true
+  },
+  {
+   "nazwa": "Terminal Price Multiplier",
+   "definicja": "Średnia cena, po której wydawane były monety (Transferred Price) pomnożona przez 21",
+   "odczyt_teraz": "Nieprzekroczona w cyklu 2023‑2025",
+   "interpretacja": "Brak euforycznej fazy bull market, brak rotacji do altcoinów",
+   "nowy": true
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "plynnosc_ryzyko > 0.8 i global_net_liquidity < 26 trln USD",
+   "to": "BTC będzie pod presją spadkową",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "plynnosc_ryzyko",
+     "op": ">",
+     "prog": "0.8"
+    },
+    {
+     "m": "global_net_liquidity",
+     "op": "<",
+     "prog": "26"
+    }
+   ]
+  }
+ ],
+ "_model": "openai/gpt-oss-120b",
+ "_wpis": {
+  "id": "a-34c979453be2",
+  "kind": "art",
+  "title": "Bitcoin & global liquidity: why bitcoin has underperformed",
+  "ch": "Benjamin Cowen: artykuły",
+  "date": "2026-12-31",
+  "pub": "2026-12-31T00:00:00Z",
+  "url": "https://benjamincowen.com/bitcoin/global-liquidity",
+  "file": "wpisy/2026-12-31_benjamin-cowen-artyku-y_34c979.md"
+ }
+}

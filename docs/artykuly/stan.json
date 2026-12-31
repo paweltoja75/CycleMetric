@@ -31,23 +31,26 @@
   "a-a6ccf7bbbf83",
   "a-342d9df60985",
   "a-37f249bc0d1a",
-  "a-ed36fd447b08"
+  "a-ed36fd447b08",
+  "a-34c979453be2"
  ],
  "bledy": {
-  "a-34c979453be2": "2026-12-31: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n"
+  "a-14e7a04628ae": "2026-12-31: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n"
  },
  "dzis": [
-  1798737808.0880942
+  1798737808.0880942,
+  1798760737.2767842
  ],
  "proby": {
   "a-91c7bc21fe9b": 1798248274.0083191,
   "a-ed36fd447b08": 1798565242.613053,
-  "a-34c979453be2": 1798737866.694459
+  "a-34c979453be2": 1798737866.694459,
+  "a-14e7a04628ae": 1798760795.6111584
  },
  "rss_bledy": {
   "Ecoinometrics": "2026-12-31: HTTP Error 403: Forbidden",
   "CoinDesk": "2026-12-31: HTTP Error 429: Too Many Requests"
  },
  "przeglad_at": 1798737808.088093,
- "pauza_do": 1798741526.5375803
+ "pauza_do": 1798764450.928035
 }
