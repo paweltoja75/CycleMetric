@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-30T00:53:16Z",
+ "updated": "2026-12-31T02:33:07Z",
  "modele": [
-  "gemini-3.6-flash",
-  "openai/gpt-oss-120b"
+  "gemini-3.8-flash",
+  "qwen/qwen3.8-27b"
  ],
  "gotowe": true,
  "osoby": [
@@ -322,13 +322,13 @@
  ],
  "bitcoin": {
   "fakty": [
-   "Bitcoin kosztuje 48 050 dolarów, to 61% poniżej szczytu",
-   "Przez 4 tygodnie cena spadła o 18,4%",
-   "Cena jest 3,2% poniżej średniej ceny, po której kupili wszyscy posiadacze",
-   "Wskaźnik strachu i chciwości: 12 na 100; blisko zera ludzie się boją, blisko stu są zachłanni",
-   "Fundusze giełdowe (ETF) w ostatnich 20 dniach giełdowych oddały 53 100 bitcoinów",
+   "Bitcoin kosztuje 48 655 dolarów, to 61% poniżej szczytu",
+   "Przez 4 tygodnie cena spadła o 17,3%",
+   "Cena jest 1,7% poniżej średniej ceny, po której kupili wszyscy posiadacze",
+   "Wskaźnik strachu i chciwości: 10 na 100; blisko zera ludzie się boją, blisko stu są zachłanni",
+   "Fundusze giełdowe (ETF) w ostatnich 20 dniach giełdowych oddały 41 100 bitcoinów",
    "Pieniądz na świecie: ciasno, trudniej o niego (wskaźnik 0,78 w skali od 0 do 1)"
   ],
-  "tekst": "Bitcoin kosztuje 48 050 dolarów, o 61 procent mniej niż na szczycie. Ludzie bardzo się boją: wskaźnik nastroju pokazuje 12. Przeciętny posiadacz jest teraz lekko pod kreską, a fundusze giełdowe w ostatnich tygodniach oddawały bitcoiny. O pieniądz na świecie jest trudniej."
+  "tekst": "Bitcoin kosztuje 48 655 dolarów, o 61 procent mniej niż na szczycie. Ludzie bardzo się boją: wskaźnik nastroju pokazuje 10. Przeciętny posiadacz jest teraz lekko pod kreską, a fundusze giełdowe w ostatnich tygodniach oddawały bitcoiny. O pieniądz na świecie jest trudniej."
  }
 }
