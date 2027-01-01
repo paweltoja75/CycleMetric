@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-31T02:33:07Z",
+ "updated": "2027-01-01T00:22:16Z",
  "modele": [
-  "gemini-3.8-flash",
-  "qwen/qwen3.8-27b"
+  "gemini-3.7-flash",
+  "openai/gpt-oss-120b"
  ],
  "gotowe": true,
  "osoby": [
@@ -43,10 +43,10 @@
      "t": "Pewność pracy",
      "jak": "lzej",
      "fakty": [
-      "Osoby, które co tydzień pierwszy raz proszą o zasiłek po zwolnieniu: 184 tys., rok wcześniej 222 tys.; ta liczba zwykle rośnie wcześniej niż bezrobocie",
+      "Osoby, które co tydzień pierwszy raz proszą o zasiłek po zwolnieniu: 186 tys., rok wcześniej 219 tys.; ta liczba zwykle rośnie wcześniej niż bezrobocie",
       "Ze 100 pracowników w miesiącu sami odchodzą z pracy średnio 2,1, rok wcześniej 1,9; im więcej, tym pewniej czują się ludzie (październik 2026)"
      ],
-     "tekst": "Pan Smith może spać spokojniej niż rok temu. Po zasiłek zgłasza się co tydzień 184 tysiące nowych osób zamiast 222 tysięcy, a więcej ludzi samo zmienia pracę."
+     "tekst": "Pan Smith może spać spokojniej niż rok temu. Po zasiłek zgłasza się co tydzień 186 tysięcy nowych osób zamiast 219 tysięcy, a więcej ludzi samo zmienia pracę."
     },
     {
      "id": "dom",
@@ -54,10 +54,10 @@
      "jak": "ciezej",
      "fakty": [
       "Oprocentowanie nowego kredytu na dom na 30 lat: 7,2%, rok wcześniej 6,2% (grudzień 2026)",
-      "Rata nowego kredytu na 300 000 dolarów: 2 040 dolarów miesięcznie, rok wcześniej 1 830",
+      "Rata nowego kredytu na 300 000 dolarów: 2 050 dolarów miesięcznie, rok wcześniej 1 830",
       "Czynsz najmu: drożej o 3% niż rok wcześniej (listopad 2026)"
      ],
-     "tekst": "Jeśli dziś chce kupić dom, kredyt jest droższy niż rok temu. Przy pożyczce na 300 000 dolarów rata wynosi 2 040 dolarów miesięcznie, a rok temu było to 1 830. Czynsz też wzrósł."
+     "tekst": "Jeśli dziś chce kupić dom, kredyt jest droższy niż rok temu. Przy pożyczce na 300 000 dolarów rata wynosi 2 050 dolarów miesięcznie, a rok temu było to 1 830. Czynsz też wzrósł."
     },
     {
      "id": "kredyt",
@@ -94,11 +94,11 @@
      "t": "Oszczędności",
      "jak": "lzej",
      "fakty": [
-      "Bezpieczne oszczędzanie (3-miesięczne bony skarbowe) daje rocznie: 4,5%, rok wcześniej 3,7% (grudzień 2026)",
+      "Bezpieczne oszczędzanie (3-miesięczne bony skarbowe) daje rocznie: 4,5%, rok wcześniej 3,6% (grudzień 2026)",
       "Wszystkie ceny razem: drożej o 3,7% niż rok wcześniej (listopad 2026)",
       "Z każdych 100 dolarów dochodu odkłada się średnio 4,2, rok wcześniej 4,9 (listopad 2026)"
      ],
-     "tekst": "Pan Smith idzie po mleko i płaci więcej, bo ceny razem są wyższe o 3,7 procent niż rok temu. Bezpieczne bony skarbowe dają 4,5 procent rocznie. Z każdego 100 dolarów dochodu odkłada się mniej niż przed rokiem."
+     "tekst": "Pan Smith idzie po mleko i płaci więcej, bo ceny razem są wyższe o 3,7 procent niż rok temu. Bezpieczne bony skarbowe dają 4,5 procent rocznie. Z każdych 100 dolarów dochodu odkłada się mniej niż przed rokiem."
     },
     {
      "id": "rachunki",
@@ -322,13 +322,13 @@
  ],
  "bitcoin": {
   "fakty": [
-   "Bitcoin kosztuje 48 655 dolarów, to 61% poniżej szczytu",
-   "Przez 4 tygodnie cena spadła o 17,3%",
-   "Cena jest 1,7% poniżej średniej ceny, po której kupili wszyscy posiadacze",
-   "Wskaźnik strachu i chciwości: 10 na 100; blisko zera ludzie się boją, blisko stu są zachłanni",
-   "Fundusze giełdowe (ETF) w ostatnich 20 dniach giełdowych oddały 41 100 bitcoinów",
-   "Pieniądz na świecie: ciasno, trudniej o niego (wskaźnik 0,78 w skali od 0 do 1)"
+   "Bitcoin kosztuje 49 244 dolarów, to 60% poniżej szczytu",
+   "Przez 4 tygodnie cena spadła o 2,4%",
+   "Cena jest 0,4% poniżej średniej ceny, po której kupili wszyscy posiadacze",
+   "Wskaźnik strachu i chciwości: 19 na 100; blisko zera ludzie się boją, blisko stu są zachłanni",
+   "Fundusze giełdowe (ETF) w ostatnich 20 dniach giełdowych oddały 32 300 bitcoinów",
+   "Pieniądz na świecie: ciasno, trudniej o niego (wskaźnik 0,80 w skali od 0 do 1)"
   ],
-  "tekst": "Bitcoin kosztuje 48 655 dolarów, o 61 procent mniej niż na szczycie. Ludzie bardzo się boją: wskaźnik nastroju pokazuje 10. Przeciętny posiadacz jest teraz lekko pod kreską, a fundusze giełdowe w ostatnich tygodniach oddawały bitcoiny. O pieniądz na świecie jest trudniej."
+  "tekst": "Bitcoin kosztuje 49 244 dolary, o 60 procent mniej niż na szczycie. Ludzie bardzo się boją: wskaźnik nastroju pokazuje 19. Przeciętny posiadacz jest teraz lekko pod kreską, a fundusze giełdowe w ostatnich tygodniach oddawały bitcoiny. O pieniądz na świecie jest trudniej."
  }
 }
