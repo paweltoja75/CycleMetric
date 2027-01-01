@@ -1,0 +1,300 @@
+[00:00] Hey everyone and thanks for jumping back in to the Macroverse.
+[00:05] Today we're going to talk about the most recent labor market report.
+[00:08] And many of the mixed signals that we got, we're going to try to decipher what's actually going on and why the market is having a hard time understanding what the Fed is going to do next.
+[00:19] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and check out the sale on ITC Premium at intothecryptoverse.com, where you can get access to these charts, as many as well as many of the dashboards that we're going to show if you would like to follow along.
+[00:43] I don't really talk about the macro as much, but we check in with it about once a month or so.
+[00:46] And then as a reminder, as always, we do have the ITC conference coming up here in just a few months.
+[00:47] And ticket prices will be going up on September 1st, so make sure you guys get your ticket if you would like to attend.
+[00:57] Let's go ahead and jump in.
+[00:58] So, we're going to start with the total nonfarm payroll.
+[01:04] Because expectations were completely missed.
+[01:10] I believe we were expecting like 80,000.
+[01:12] We actually came in at negative 23,000.
+[01:16] Now, historically, when this starts going down over a longer period of time, it can indicate a contraction.
+[01:29] Now, sometimes you'll have down months, for instance, like, you know, July to August of 1997, and it's not necessarily a contraction, right?
+[01:36] So that's why we said it needs to be a durable drop where nonfarm payroll continues to drop.
+[01:43] If you go zoom in over here, you can see that it's been generally trending up with some down months.
+[01:49] And so what I would encourage us to do is to first of all, we can go look at the month over month change.
+[01:55] And what you'll notice is that there, you know, back in 2021, 2022, 2023 and 2024, there were really no negative month-over-month changes.
+[02:07] It wasn't until 2025 where we first got one.
+[02:11] And then you can see later in 2025, we started to get a few more.
+[02:15] And and it's just been picking up, right?
+[02:18] So clearly, there is some weakening there, clearly.
+[02:24] Because 2021, no negative months in terms of total nonfarm payroll.
+[02:29] Now we're getting them.
+[02:30] Now, if you look at it quarter over quarter, it kind of cleans up some of that.
+[02:35] And so when you're looking, if you're looking month over month, any given month can can be negative just because of some random event.
+[02:42] Quarter over quarter, now you're comparing, you know, to several months before, you're going to have fewer sort of false flags.
+[02:51] And in this case, you can see it didn't go negative until about late 2025.
+[02:56] Now, where it gets really interesting is when you look at the year over year change.
+[03:00] When you look at the year over year change of total nonfarm payroll, historically, when it goes negative, it's been a recession.
+[03:13] It has not gone negative, right?
+[03:14] So if you're like, well, why are we not in a recession if it's negative?
+[03:17] It's not negative.
+[03:19] It was negative for the month, not for the year.
+[03:23] Now, if you zoom in, it was pretty close to going negative earlier this year, back in February, but you can see that it bounced up a little bit.
+[03:34] Now, if you look at a percentage change, just to kind of put this in terms to where we can really understand it, back in 2022, the employment level was growing total nonfarm growing 5% a year.
+[03:47] So even though things felt bad and some people said it was a recession because we had two consecutive quarters of negative GDP, that wasn't really supported by what's actually going on in the labor market.
+[03:57] And furthermore, one of those quarters of negative GDP was eventually revised upwards, I believe.
+[04:04] So it ended up not even being two negative quarters of GDP in a row.
+[04:09] When you look at the labor market, you can see we're adding we were adding 5% to total nonfarm payroll basically every month, 4 to 5%.
+[04:17] But you can see that that has changed.
+[04:19] Look how we go through 2023, it weakened, you get into 2024, it then was at 1%, less than 1%.
+[04:26] Now we're basically at .2%.
+[04:30] So effectively, there's basically no net job creation going on right now.
+[04:37] Very there's a little bit, but it's very very small.
+[04:41] And so what that means is that there's not a lot of margin for error.
+[04:47] If the Fed were to misstep at any point in the coming months, coming year or two, it could easily turn this negative easily.
+[05:00] Now, again, a negative nonfarm payroll print does not automatically mean the stock market has to drop 50%.
+[05:08] Just because the stock market drop 50% in 2008 and 2001 doesn't mean that every recession has been like that.
+[05:16] There's been plenty of recessions where you just had 20% drops, 30% drops, which can always happen.
+[05:22] And if you're an investor here and you're constantly worried about that, you shouldn't be.
+[05:28] is is is essentially what I'm trying to say, right?
+[05:31] Any good investor that stays investing for a long period of time will experience those drawdowns.
+[05:39] You just will.
+[05:40] Like I've accepted it a long time ago.
+[05:43] For for years and years and years, I've just DCA'd low expense ratio index funds as far as the stock market goes.
+[05:48] I don't know what's going to happen, but when I buy them, I'm not buying them for tomorrow.
+[05:51] I'm buying them for 20 years from now.
+[05:54] Okay?
+[05:55] So that's kind of how I think about it.
+[05:57] In the short term, things can always be scary, but that's why they call it climbing the wall of worry.
+[06:03] This is not negative yet, but again, there's not a lot of margin for error.
+[06:11] So then you would expect that we had a negative non-farm payroll print.
+[06:20] Therefore, it would stand to reason that the unemployment rate would have gone up, right?
+[06:26] Would make sense.
+[06:27] But no, the unemployment rate continued to drop.
+[06:31] And now it's actually dropped from 4.5% last November all the way down to 4.1%.
+[06:39] So it's gone down .4% basically over the last seven, eight, nine months or so.
+[06:45] How can that be?
+[06:46] How can you have fewer draw fewer jobs, but yet the unemployment rate is going down.
+[06:56] You would expect that to not really make a lot of sense.
+[07:00] But one of the main reasons, not the only reason, but one of the main reasons that the unemployment rate went down despite the fact that we lost jobs is if you look at the labor force participation rate, you'll notice that that's also been falling off a cliff.
+[07:18] So it is true that you don't have as many jobs.
+[07:26] Like there's also not as many people looking for a job.
+[07:29] If you're unemployed and you're not looking for a job, you don't count as in the unemployed statistic.
+[07:37] What the unemployed statistic is looking at is how many people are out of a job, but want a job.
+[07:44] If you don't want a job, it's not going to count you.
+[07:47] So the labor force participation rate since November has dropped from 62.5% down to 61.4%.
+[07:58] So more than a full percentage drop in the labor force participation rate, which kind of helps explain why the unemployment rate has been trending down despite there being some weakness in the labor market.
+[08:16] Now, the weakness in the labor market is not coming from layoffs.
+[08:21] Now, you've probably seen some headlines about some pretty big layoffs, but there's always layoffs in every economy.
+[08:27] Even when things are going incredibly incredibly well, there are still layoffs.
+[08:33] There's always layoffs because there's always businesses that are that are going bankrupt.
+[08:39] There's always businesses that are restructuring.
+[08:42] There's also just people that get laid off for whatever reason.
+[08:44] There's always layoffs, no matter what.
+[08:47] And what you'll notice is that while layoffs have been trending up, we're basically just at pre-pandemic levels, right?
+[08:52] Like this would not suggest recessionary territory right now.
+[08:58] You can see what happens in a recession, it really goes up.
+[09:00] We haven't had that, right?
+[09:02] We've just gotten back to the pre-pandemic levels.
+[09:04] Now, if you don't trust this, you can also go look at something like initial claims.
+[09:09] When you look at initial claims, initial claims a few weeks ago just printed the lowest level in in a long time, like 189,000.
+[09:17] The last time it was that low was probably 50 years ago.
+[09:23] So, a lot of companies aren't really laying people off right now.
+[09:29] They're just not.
+[09:30] Maybe because they saw what happened in the pandemic where it was hard to find the right people and they just don't want to do that.
+[09:34] But we have not entered into that feedback loop of layoffs leading to less demand, which lead to then more layoffs.
+[09:44] We are we are not in that right now.
+[09:46] So, layoffs are low, initial claims are low.
+[09:50] So, then what is it?
+[09:51] What do we mean when we say there's some weakness in the labor market?
+[09:55] Well, we already covered one of them, total non-farm payroll was negative and it's not that far away from going negative year-over-year.
+[10:01] If you look at job openings, that one has mostly been trending down, but recently it showed a little bit of resilience.
+[10:09] This last month it trended down.
+[10:12] If you look at the total temporary cell uh, what was it?
+[10:25] I think it was the the help services.
+[10:27] Total temporary help services.
+[10:29] That one had been trending down for a long time.
+[10:32] It started trending back up recently.
+[10:35] So there's some pockets of weakness and pockets of strength.
+[10:37] Now, some industries feel like they're like in the the deepest bear market that you can imagine, right?
+[10:43] Like think about the altcoin market.
+[10:45] I mean like, you know, the altcoin market has, you know, I mean every single day there's bankruptcies, basically.
+[10:51] I mean I see a new post on Twitter, and it's Twitter to me every day, basically.
+[10:54] There's a new company going under.
+[10:57] So there are probably you could argue in some industries that are already feeling what a recession would feel like.
+[11:04] Remember crypto's further up the risk curve.
+[11:06] It's going to get hit first before other things get hit.
+[11:10] But then other industries don't really feel that bad.
+[11:13] Now, what's also interesting is like the AI.
+[11:16] I mean, yes, AI if you look at uh semis recently that there there was a a correction, but so what, right?
+[11:21] They're still up a lot.
+[11:23] Sometimes the biggest disconnect is regionally.
+[11:28] And we actually have a lot of new charts that I I'll show you some of them.
+[11:32] But regionally, if you're in the United States, you might feel like you're in a recession if you're in parts of the United States and then other parts you feel like things are great.
+[11:44] Now, look at what I'm talking about.
+[11:46] If we look at a map of the number a map of the states, the United States, where the unemployment rate has gone up over the last six months, it's just kind of hit or miss.
+[11:57] Like some states has gone up, some states have actually went down.
+[12:02] To give you an idea of what a recession would look like, scroll this back to 2008.
+[12:08] It's the whole country.
+[12:10] The market will always look for a reason to go up, right?
+[12:12] Or it'll it'll just go up, I should say.
+[12:15] It's not looking for a reason to go up.
+[12:16] The market will go up as long as there's like a pocket of optimism somewhere.
+[12:23] It will climb the wall of worry because it'll say, well, you know what?
+[12:27] Yes, I know that maybe this region of the United States is doing poorly, but over there, they're doing great.
+[12:33] And so we're going to keep climbing the wall of worry.
+[12:35] Where the recessions happen is when there's no silver lining to anything.
+[12:41] Right now, there's still been the silver lining, right?
+[12:44] There's still places that are doing okay.
+[12:47] And if you play this, right, if you just go to look at 2021, 22, there's pockets, but there's always the spot, right, there's always a few spots where it's okay.
+[12:54] There hasn't been a period in the last several years where it was the entire country.
+[13:00] Not like what you saw back in 2008 and 2001, where it's literally the entire country.
+[13:09] So we have to consider that.
+[13:10] Now, if we if we count these up as a function of time and look at the number of states where the unemployment rate is rising and we look at just over over say the last six months, you can see that it's, you know, it's reached some high levels, but there's always been a small pocket.
+[13:28] You can see it never went up to basically being the entire country.
+[13:33] I guess you could argue that in 1990 it wasn't the entire country.
+[13:37] But also, guess what?
+[13:38] In 1990, we had a 20% correction in stocks.
+[13:40] And, you know, we already had a 20% correction in stocks, right?
+[13:43] Back over here, with the whole tariff stuff, we had a 20% drop.
+[13:49] That 20% drop quantitatively is not necessarily any different than the 20% drop we had in 1990.
+[13:58] And by the way, that actually did correspond to a a recession.
+[14:02] But you can see that it has not been the whole country.
+[14:10] And so the market continues to climb the wall of worry.
+[14:16] Now, thinking about the unemployment rate, some of you are not from the United States, and you probably get somewhat tired of me only ever talking about the United States.
+[14:30] We have started to add some other regions as well.
+[14:32] Uh for instance, we can look at the unemployment rate for various countries, right?
+[14:40] So, if you want to look at various countries, you can look at the United States, you can then look at say like Japan, uh Canada, New Zealand.
+[14:41] I'm going to New Zealand uh next month.
+[14:43] So, you can see the New Zealand unemployment rate has been trending up.
+[14:47] South Africa, way up there, Switzerland, a lot lower, the UAE, you got China, Brazil, and so on and so forth.
+[14:55] Mexico, the Netherlands, what's really interesting is we can average these out, but I don't want to average them in a way that weights them all the same.
+[15:10] I want to weight them by their GDP.
+[15:14] So, if we average out a lot of these different countries, we might ignore a couple of them just because we don't have the data series going back far enough.
+[15:18] You can read the description here if you want to pause the video and read it.
+[15:21] If you average them out and weight it by GDP, you get a chart that looks like this, where the unemployment rate has been slowly trending up, but it's kind of stalled out recently and it's been going back down.
+[15:32] That's why there's been this discussion about are we going to get a rate hike or not?
+[15:36] On one hand, the unemployment rate's been going down, but on the other hand, inflation had gone back up some, right?
+[15:45] Like inflation had ticked back up, recently it's pulled back some.
+[15:50] There's still this geopolitical conflict stuff going on.
+[15:54] Hard to know what's going to happen.
+[15:55] If you look at a global inflation rate map, we don't have it for all the countries yet, but you can see we have it for some.
+[15:58] You know, it's still relatively low in a lot of the different um countries compared to where it was back in say like 2022 when it got pretty bad.
+[16:11] You can see that things have cooled off, but inflation's still not home as they say.
+[16:17] Like it's still not necessarily back at that 2% target.
+[16:21] If you go back and look at some of the other labor market statistics, um you could go look at things like um the unemployment duration and see that that has been trending up, right?
+[16:32] So things are kind of getting worse, but it's very slow and no one really knows like when it's going to tip the iceberg and actually really start to matter.
+[16:44] If you look at the unemployment I want to look at reason or let's actually look at the youth unemployment rate.
+[16:51] If you look at the youth unemployment rate for the United States, you can see that that has been in an uptrend, but that's actually a lot higher.
+[16:59] It's at 9%.
+[17:03] It's a lot different than what it is for people that are a little bit older.
+[17:08] We could also look at the unemployment we started we looked at the unemployment duration already, right?
+[17:14] Like that's been training up, but I wanted to I think it's under the other category.
+[17:19] It's the reason for unemployment.
+[17:21] Um let me just search it up here in the search box, reason unemployment level by reason for unemployment.
+[17:28] You can see that if you're if you're just looking at uh job losers, it's kind of stalled out here.
+[17:36] If you look at job losers on temporary layoff, that would actually pick back up a little bit.
+[17:42] Um you can see permanent job losers, let's just select all them, and then let's look to see which ones are are highest.
+[17:47] So you can see all the way up here, job losers is is highest.
+[17:51] But you can also go through it and see that some of them are from being on temporary layoffs, some of them are not temporary layoff.
+[17:59] 793,000 were just from people leaving their job.
+[18:04] Okay.
+[18:05] So, in a lot of these categories, it's actually stalled out recently and has not continued that uptrend.
+[18:11] But when you think about the unemployment rate going down, the reason the market is somewhat confused is because nonfarm payroll was negative.
+[18:19] Therefore, now the market's not so convinced of a rate hike in September.
+[18:29] There's only about a 43.9% chance as it stands right now that you're going to get a rate hike in September.
+[18:32] You might I mean, according to the market, perhaps October or December.
+[18:35] But it has it's sort of tilted away from September.
+[18:39] Obviously, there's still another labor market report to go.
+[18:41] There's another inflation report to go.
+[18:43] So a lot can change between now and then.
+[18:46] There's actually probably two there might be two inflation reports to go depending on the timing of it.
+[18:51] Um so this though, I was thinking about and we cover the fed a lot, right?
+[18:59] And we'll talk about, you know, interest rates and and we'll talk about what the Fed's doing.
+[19:05] But if you look here at the United States, obviously the Fed has stalled out.
+[19:12] But go through some of the other ones.
+[19:13] Look at Brazil looks a little bit different, right?
+[19:17] They lowered rates, and then they raised rates again.
+[19:19] Look at the euro area.
+[19:21] They've already started raising rates, right?
+[19:23] You can see that actually went back up a little.
+[19:25] Singapore, you can see that easing cycle has sort of stalled.
+[19:27] Look at South Africa.
+[19:29] Again, they raised rates.
+[19:31] Australia, rates have been going back up.
+[19:33] The UAE stalled out, not a rate hike yet.
+[19:37] South Korea, rates have already been going back up.
+[19:39] Canada hasn't started yet.
+[19:41] India hasn't started.
+[19:42] Japan, they they missed the rate hiking cycle that a lot of other countries went through in 2022 and 2023, and now they're kind of raising rates pretty late on.
+[19:53] Mexico has been going down actually.
+[19:55] New Zealand, it looks like New Zealand is starting to head back up.
+[19:57] And then you got the UK stalled out, uh and then of course, China.
+[20:04] Now, what I thought though was what if we do the same thing?
+[20:06] What if we calculate interest rates GDP weighted?
+[20:10] Now, when you do that, it looks like this.
+[20:14] You can see that weighted interest rates stalled out at around 4.6%.
+[20:16] They then fell down to about 3.4, but they've been slowly trying to go back up.
+[00:21:24] So the easing cycle has stalled.
+[00:21:28] And it's arguably one of the reasons why crypto has continued to struggle throughout this midterm year, if you need a narrative, but you don't need one.
+[00:21:40] But if you needed one, it's right there for you.
+[00:21:46] So it's a it's a really interesting dilemma right now where the Fed doesn't really want to make a mistake because we already saw total non-farm payroll year-over-year change is really close to going negative.
+[00:22:51] They don't want to hike into an economy that's slowing down.
+[00:22:56] The problem is we don't know if the economy is actually slowing down or not.
+[00:23:01] I would argue that it's not necessarily at this moment.
+[00:23:05] And one of the arguments for that is if you look at interest rates in the United States, and if you kind of buy my argument about the neutral rate and the two-year yield, but if you look at interest rates that are currently at 3.75%, if you were to overlay the two-year yield onto that chart, what you'll notice here, let me pin this to the scale.
+[00:23:27] What you'll notice is that the two-year yield is now above the Fed funds rate.
+[00:23:32] And a lot of times the Fed funds rate will chase the two-year yield.
+[00:23:37] So if this is not to come back down quickly, then the Fed might eventually have to chase this.
+[00:23:43] There is precedent for it, right?
+[00:23:46] Like we saw this happen in the 90s.
+[00:23:49] If you go look at the 90s, you can see that the Fed funds rate was going up, it went down, um, but then as a two-year went back up, we did get a rate hike.
+[00:23:59] And then and then we um, the two-year yield collapsed in 98, went all the way back up, the Fed chased it for several months, and then we finally got the in the business cycle.
+[00:24:14] But it took years to play out, right?
+[00:24:19] It took years.
+[00:24:23] So, you know, and if you look, by the way, if you look at interest rates and the if you look at um interest rates in the United States and subtract out interest rates in Japan, what you'll see is that when this metric drops quickly, it often will end with a recession, which are these green lines.
+[00:25:21] We just haven't had it yet.
+[00:25:22] Who knows when it's going to be?
+[00:25:26] My guess, as I've said, within the next couple of years, but doesn't necessarily have to mean right now.
+[00:25:34] In fact, we have a dashboard to track it.
+[00:25:40] We have a on the website, if you want to sign up, links in the description below, we have a macro recession risk dashboard.
+[00:25:52] And if you look at the summary risk, it shows you that the risk of a recession over the last four years or so has been relatively low, four to five years.
+[00:26:07] Like it's only gotten to like .16 risk.
+[00:26:10] So it hasn't really elevated to the point of calling for a recession.
+[00:26:17] And again, it's some it's often a fool's errand to call for it.
+[00:26:24] Yeah, I mean we'll get one at some point.
+[00:26:29] But a lot of money more money is made more money is lost betting on crashes than the actual crashes themselves.
+[00:26:45] So, yes, at the end of the business cycle, it will likely all come uh to sort of a sort of a climax, an ending of the business cycle, but it it's clearly not there yet.
+[00:27:02] And until you start to see initial claims head up, I've said before, as long as initial claims are below 300k, we're just not in a recession and it's kind of foolish to say that you're in one when initial claims are that low, when the unemployment rate's turning down, you're not in one, right?
+[00:27:57] But when that changes, then we'll talk about it.
+[00:28:02] So, we have this macro recession risk dashboard.
+[00:28:05] We also have a liquidity risk dashboard to take into account a lot of different things, um like policy rates, yield, dollar strength, central bank liquidity and funding stress proxies.
+[00:28:20] You can see that things have been relatively tight for a while, but they can stay that way, right?
+[00:28:30] And this is one of the reasons why the blue chips of the industry have been have been doing much better than the than the riskier plays.
+[00:28:43] It's because people kind of sense that there's this uncertainty and and AI has been keeping the stock market going for a while and it probably can continue, um, but people want to bet on companies that they think will survive.
+[00:29:10] And when you're in a business cycle environment like the one we're in, you people bet on the blue chips, right?
+[00:29:45] They bet on the blue chips a lot sooner than they'll bet on on riskier stuff.
+[00:29:57] So, that's an important lesson that I think a lot of people learned this past cycle.
+[00:30:01] It's one of the reasons why we've been tracking Bitcoin dominance for the entire cycle.
+[00:30:10] And by the way, I know some people say, well, you know, Ben's not talking about Bitcoin dominance because it's gone down.
+[00:30:17] But guys, first of all, I never said it was going to go up forever.
+[00:30:22] But second of all, if you exclude stable coins, it's still going up, right?
+[00:30:31] Just because if you include stable coins, it's dropped.
+[00:30:36] But look, if you exclude stables, Bitcoin dominance is still going up.
+[00:30:42] In fact, it's almost near where it was back late last year.
+[00:30:46] The only reason it's dropped is because stablecoin dominance went up.
+[00:30:52] So there's a lot of interesting things going on in the market right now, right?
+[00:31:02] For the S&P, my guess is that the strength will likely continue for a little bit longer, but I would look for a correction to start by late September at the latest in line with prior midterm years.
+[00:31:37] 2014, 2018, 2022, a majority of those years had corrections that started in September and then they continued on into October.
+[00:31:49] One of those midterm years it started in August, but I got to believe that it's going to it's going to play out in the same way in the same way that it it usually does.
+[00:32:02] And when you look at the Fed, the next Fed meeting is September 16th.
+[00:32:11] So, you know, maybe they don't raise rates and the bond market revolts, or maybe they do raise rates and people get nervous that the easing cycle is over.
+[00:32:41] I don't know what the narrative is going to be, but oftentimes around mid-September, you'll start to see a correction over in the stock market.
+[00:33:04] So we still might have, you know, several weeks before we see that um play out.
+[00:33:17] But those are my views.
+[00:33:19] And again, we've got all these different charts on the website, all these macro charts that you can look at and and track and and see what's going on in in in a lot of ways we've expanded it.
+[00:33:36] If you want to check it out and see what's going on in uh sort of your region of the world, you can try and do that.
+[00:33:47] But again, if you guys like the content, subscribe, give the video a thumbs up, check out the sale on the platform.
+[00:33:57] You can find that too the link in the description below into the cryptoverse.com.
+[00:34:04] And finally, if you want to come do this in person, come listen to uh some people speak about these charts.
+[00:34:25] I'll be speaking at the ITC Conference in November.
+[00:34:31] Make sure you get your ticket.
+[00:34:36] Prices are going up on September 1st.
+[00:34:40] Uh the conference will take place in late November.
+[00:34:46] I think you guys should tune in.
+[00:34:48] Subscribe.
+[00:34:50] I'll see you guys next time.
+[00:34:51] Bye.

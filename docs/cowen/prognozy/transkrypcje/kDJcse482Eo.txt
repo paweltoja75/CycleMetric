@@ -1,0 +1,327 @@
+[00:00] Hey everyone and thanks for jumping back into the Macroverse.
+[00:05] Today we're going to talk about the most recent labor market report.
+[00:10] And we're going to go through what that looks like.
+[00:14] We'll also talk a little bit about yields and a few other things.
+[00:17] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and also check out the upcoming ITC conference, Investing Through the Cycles conference.
+[00:25] Link is in the description below, and we're now less than two months away.
+[00:30] So make sure you guys get your ticket.
+[00:34] The unemployment rate came in slightly higher than before.
+[00:38] It's somewhat benign in one sense, because last month, I believe it came in at 4.14%, which rounded to 4.1.
+[00:49] And then this month, it came in at 4.18%, which rounded to 4.2.
+[00:56] So the unemployment rate has started to move up a little.
+[01:03] But, you know, we're still in the early innings to know if it if it really matters or not.
+[01:07] Now, what's interesting is if you look at the unemployment level by reason for unemployment, the people who have lost jobs, that actually went down.
+[01:21] So that actually dropped from 3.25 million to 3.2 million.
+[01:27] And if you look at even job losers on temporary layoff, that basically was flat.
+[01:31] If you look at permanent job losers, that went down.
+[01:36] If you look at job levers, that went down a lot.
+[01:40] So then why did the unemployment rate go up?
+[01:44] Well, there's a few reasons.
+[01:45] One reason is because people are just simply trying to find a job or having a hard time.
+[01:50] If you look at re-entrance to the labor force, that went up.
+[01:53] And then if you look at new entrance to the labor force, that also went up from 702,000 up to about 818,000.
+[02:08] Which if you ignore the December move, the current number is as high as it's been in over a year.
+[02:14] Okay.
+[02:14] So what's occurring right now is that hiring is down, but layoffs are also down.
+[02:22] If you look at hires, hires are really low still, right?
+[02:29] Like they haven't really recovered back up.
+[02:35] And so as long as hiring is down, it's actually making it more difficult for people who don't have a job to find one.
+[02:46] And that's also sort of baked into the job openings as well.
+[02:51] Like job openings has been relatively soft for a while.
+[02:56] So people are having a harder time finding a job, not necessarily keeping a job, at least right now.
+[03:04] If you look at layoffs and discharges, that also went down.
+[03:07] So what's happening is that more people are choosing to participate in the labor force.
+[03:14] If you look at the labor force participation rate, this is this was actually one of the main reasons that the unemployment rate was going down for the last year.
+[03:22] Is because if you look at the labor force participation rate, that had also been trending down pretty quickly.
+[03:32] You know, because back in September of 2025, or October of 2025, the labor force participation rate was 62.5%.
+[03:41] But that dropped a full percentage point right down to 61.4.
+[03:47] And now it went back up to 61.8.
+[03:52] So a large reason for the increase in the unemployment rate is because of the labor force participation rate actually expanding.
+[03:59] And if you look at the unemployment rate, and I think we can sort of look at it and look at it as a function of age, if you look at it for say 16 to 19 year olds, that had a fairly large increase the last couple of months.
+[04:20] So again, 16 to 19 year olds are generally going to be new entrants into the labor force, right?
+[04:26] That's gone up from 12.1% to 14.5.
+[04:31] Now you might say, well, the S&P, the Nasdaq, all that stuff is basically at all-time highs.
+[04:36] Again, markets generally go to all-time highs.
+[04:41] Occasionally you have corrections, but markets generally go to all-time highs.
+[04:47] And also 16 to 19 year olds are not the ones keeping the index up in the first place.
+[04:54] Now, if you look at 20 to 24 year olds, these would represent, you know, even potential college graduates.
+[05:06] That had fallen a lot from September 2025, and it was still a fairly low recently.
+[05:14] But it's started, you know, moving back up, right?
+[05:20] Like now it's back up to 8%.
+[05:25] And so what you're seeing right now, if you're watching this video and you're, you know, younger, right?
+[05:32] Let's say you're in college or you're just out of college, and what I'm saying doesn't really make sense because it's hard for you to find a job.
+[05:43] So when people talk about there not being a difficult labor market, it is for you, right?
+[05:52] So we shouldn't we shouldn't gaslight people that are in their early 20s and be like, well, you know, just go find a job because we have a great economy.
+[06:03] It it it actually is a lot harder.
+[06:07] The unemployment rate for people between the age of 20 to 24 is around 8%, okay, which is, you know, it's starting to get up there.
+[06:21] Um, and I think that's important for us to recognize that the economy is is sort of split into different parts.
+[06:33] Now, when you go look at it for 25 to 54 year olds, that's where it hasn't really moved.
+[06:44] It's been at 3.6% for the last several prints, and it's down since February of 2026.
+[06:55] And you could argue that this cohort is some of the people more responsible for keeping the S&P at those all-time highs.
+[07:11] Okay.
+[07:12] Now, that covers that side of it.
+[07:18] Now, we also had the total nonfarm payroll, which came in weaker than expected.
+[07:27] All right.
+[07:27] Total nonfarm came in at just 29,000.
+[07:33] But consensus was well above that.
+[07:38] Right.
+[07:38] It was well above that.
+[07:41] And if you look at, I believe we have it here on the uh the calendar, you can see that it came in at 29,000.
+[07:49] Previous was 133,000, which I believe was revised down already.
+[07:56] And then consensus was actually 90,000.
+[08:04] So while the unemployment rate went up a little, and it was mainly due to people entering the labor force and more participation rather than people getting laid off.
+[08:24] If you look at non-farm payroll, hiring and whatnot, you can see that it it came in relatively weak.
+[08:35] And so if you look at that on this chart and look at a quarter over quarter basis, you know, it's only at 152,000.
+[08:52] Now, year over year, it is at 496,000.
+[08:59] Recessions tend to occur when this goes below zero.
+[09:07] So every gray shaded region on the chart represents a recession in the United States, and they all correspond to the year-over-year change in non-farm payroll going negative.
+[09:27] And you can see it came really close to being negative at in early late 2025 and early 2026, but then it rebounded slightly.
+[09:51] And and so this is something if it were to deteriorate again with rising rates like it did in 2022-2023, well, there's not as much excess now, right?
+[10:13] There used to be a lot more excess.
+[10:17] Now, there's not there's not really a lot of wiggle room in in this metric.
+[10:29] So, this is is something to continue to watch because on one hand, the the the payroll report isn't really that bad.
+[10:55] By a lot of measures, but for younger people, it kind of is.
+[11:03] And it is hard to find a job, if you don't already have one.
+[11:08] It's the people that already have a job are having they're not having a hard time holding on to it.
+[11:21] Uh, it it it's been fairly easy to hold on to it.
+[11:26] I'm not saying that it's been easy for everyone.
+[11:30] I know there are people that have been laid off.
+[11:34] But, layoffs are part of a normal economy.
+[11:39] If you If you look at layoffs and discharges, we already showed this chart earlier, we're we're at levels below where we were before the pandemic, right?
+[12:00] Like if you have a moving average of this, a seven-month moving average, it's currently at 1.74.
+[12:12] But before the pandemic, you know, it was trending above that.
+[12:18] So, layoffs are normal in all economies.
+[12:28] It's just that when you have recessions, it tends to really start to go up.
+[12:35] And that is what you don't want to see, okay?
+[12:43] Now, what's really interesting is how the labor market result has affected yields, and what yields are doing to the bond market, right?
+[13:06] To to credit spreads as well.
+[13:10] If you look at at um yields, what you'll see is that the long end of the yield curve, right?
+[13:30] So if you look at at the 10-year yield, the 20-year, the 30-year, that's up on the day, which is kind of interesting because now you have to somewhat soft reports, okay?
+[14:02] You have the soft PCE report that we had just a few days ago, and now you have a somewhat soft labor market report.
+[14:18] But yields are still up on the day.
+[14:26] So clearly, there's something the market is still worried about, because if you have a weaker labor market, it would make sense to see yields go down, because then yields are not as worried about inflation, they're more worried about growth.
+[15:00] But what's happening is that inflation is still a problem.
+[15:08] In fact, Tokyo just reported their headline CPI, not not the full country of Japan, we'll get that later, but just Tokyo, and it came in well above what was expected.
+[15:37] I think they were expecting 2.4 and it came in at 2.7, which is fairly substantial to be off by by 30 basis points, right?
+[16:00] So the question is, is that a sign of what's going to happen in other countries, right?
+[16:11] In other large cities?
+[16:13] Are we starting to see inflation go back up?
+[16:19] And when you when you think about the quote unquote soft PCE report, you have to remember that they did revise how it was calculated as well.
+[16:38] Now, I'm not saying it didn't come in soft anyways, but there were some revisions there that we have to at least consider.
+[16:53] Now, one of the things that has happened because of rising yields is that credit spreads have started to widen.
+[17:15] Okay?
+[17:15] Now, credit spreads, we have three different ones we track here.
+[17:21] Um, we have US high yield, US investment grade, and CCC.
+[17:47] So, we'll start with CCC, that one looks the worst.
+[17:53] It's kind of the lower ones.
+[17:56] And you can see it's been moving up relatively rapidly.
+[18:04] Okay?
+[18:04] Now, it's currently at around 12%.
+[18:09] Now, in and of itself, 12% is not necessarily that bad.
+[18:20] Okay, it's not.
+[18:22] We've We've been at 12% before at times, and the market has shrugged it off.
+[18:32] You will notice though that during a lot of the major drops in the stock market, right?
+[18:50] It tends to correspond to a rise in credit spreads.
+[19:00] Okay?
+[19:02] This time, that has not happened yet.
+[19:08] The stock market is at all-time highs.
+[19:15] And so what we have to figure out is I don't think the stock market is going to stay where it is for very long.
+[19:30] It's either going to break the highs very soon and and continue much, much higher, or it's going to break down like it did in in the last three midterm years.
+[19:50] And I don't have the answer for you, but what I will say is this, the reason why I think something has to give.
+[20:13] The Russell, the small caps, right, if you look at the Russell 2000, the Russell has been dropping a lot.
+[20:30] Okay?
+[20:30] The Russell's down, you know, it dropped about 10% or so, and it's up today, which makes sense because there's a little bit of a reprieve in yields.
+[20:47] It's the yields aren't up, you know, a lot today, probably because of the soft labor market print, but they're still up.
+[20:58] The Russell's dropped about 10%.
+[21:04] While the S&P is essentially at all-time highs.
+[21:13] So, one of two things probably have to happen.
+[21:20] Either the Russell mean reverts back up, which pushes the S&P higher, or the S&P follows the Russell.
+[21:40] And there are instances where both outcomes happen, right?
+[21:49] Like I I've gone through so many different times in history to see like what is the most likely outcome.
+[21:59] And what I, you know, what I had looked at previously, and the reason why I'd thought, you know, a a Q4 drop is a risk is because in 2018 and and other times, right?
+[22:23] So if you look at at 2018, you can see that the Russell uh was dropping, right?
+[22:33] The Russell topped in in August and was dropping quite a lot, but we also know that in 2018, the S&P was still basically at all-time highs even on October 3rd.
+[22:54] It was like a slightly lower high, but still basically at all-time highs.
+[23:02] But the Russell, by then, was already down 4 to 5%.
+[23:10] While the S&P was at all-time highs.
+[23:14] So, either the S&P will catch down to the Russell, or the Russell will catch up to the S&P.
+[23:29] So, it depends on on why yields go down, okay?
+[23:46] If if they do.
+[23:47] If yields eventually go down because of some benign outcome where it's not really a concern about growth, then you would expect the Russell to catch back up to the S&P because the Russell is more dependent on rates than the S&P is.
+[24:19] Right, or at least, I shouldn't say that.
+[24:23] The Russell is more dependent on rates than the mag 7 in the S&P is.
+[24:32] The mag 7 are essentially holding the index up.
+[24:39] You could also look at just the equal weight S&P if you prefer that, because that one has also been dropping.
+[24:57] The the equal weight is is a little bit more rate sensitive than the whole thing because the megacaps that have billions and billions stored away aren't going to be that affected by rates immediately when rates start to drop.
+[25:38] Okay?
+[25:39] They're just not.
+[25:41] I'm sure some of you watching while you can look on the screen and see that the 10-year yield is at, you know, 5.2%.
+[15:52] It probably for some people, it doesn't really affect them that much, right?
+[15:57] Like they can ignore that in the short term.
+[16:03] So the equal weight S&P is has dropped as well.
+[16:11] Right?
+[16:11] And then the Dow Jones has continued to drop.
+[16:19] So it's interesting because in some ways, some markets are correcting.
+[16:34] But the mag 7 are not really allowing the the S&P and the Nasdaq to do the same.
+[17:08] So now we're sort of at a critical moment where we figure out what are yields going to do?
+[17:34] We had a soft PCE print, if you want to call it that, and a somewhat soft labor market print.
+[17:52] The unemployment rate is not really that soft, but the the non-farm payroll is.
+[18:03] So we have that, but yet yields are still not going down.
+[18:18] Even today, there was news out of Europe that they're going to be releasing uh oil, I believe, from some of their reserves to try to get the price of oil down.
+[18:41] But if you look at Brent, it isn't down that much, right?
+[18:59] So then the the question is is like what needs to happen.
+[19:07] Bessent announced just a day or two ago that they were going to buy back 6 billion um in their bond buyback program.
+[19:30] The last time they did something like this they did 4 billion I believe back in like mid-September, and the market completely shrugged it off and did not care, right?
+[19:50] Like it it just didn't care.
+[19:56] So there's this issue where yields are going up, but and credit spreads are widening.
+[20:21] If you look at credit spreads, this is CCC and lower, here we have investment grade, still relatively low, right?
+[20:46] Like it's it's it's relatively low, these are not that concerning.
+[20:53] It's more like the rate of change, if it were to continue, could become concerning.
+[21:12] Because, you know, all these major spikes that correspond to these drops in the S&P, they they start at first by going up and the market doesn't generally care at first.
+[21:33] But if it keeps going up, then the market starts to care.
+[21:49] Okay, and that's where you can see these major spikes tend to correspond to drops in the S&P.
+[22:04] And then you can look at high yield and that has had a a pretty substantial move up as well, right?
+[22:20] Like it's almost back to where it was in in March of 2025 or sorry March of 2026.
+[22:42] And if it continues to move up at this rate, it will be there relatively soon.
+[22:54] Now credit spreads can widen for a number of reasons, right?
+[23:01] Yields going up can make credit spreads widen, like the long end going up as quickly as it can or as as it is.
+[23:17] Also, if there's weakness in the labor market, that could make credit spreads widen.
+[23:25] There's a lot of different reasons why credit spreads could widen, but I would say right now this is a a risk to watch.
+[23:55] Not necessarily not necessarily the canary in the coal mine, right?
+[24:02] Like this is this is just simply a risk to watch that does does this continue to to go higher.
+[24:20] And if it does, then at some point, you know, I would expect the S&P to respond to it.
+[24:34] It wouldn't have to be a major drop.
+[24:39] I mean, in February-March, it was literally just like a 5 to 7% drop or something.
+[24:51] Um, but this would be something to sort of watch.
+[25:01] And if you look at the the move index, right, so the bond market option volatility um estimate index, you can see that that is, you know, has has spiked considerably here.
+[25:31] And if you were to overlay the S&P, it's kind of interesting because there's been a major divergence, because a lot of times when this thing is spiking, you know, the uh the S&P is dropping.
+[26:01] But I guess this time's different, right?
+[26:09] You know, it's been spiking, S&P hasn't dropped.
+[26:14] Now, that's sort of what we've seen the last couple of years.
+[26:21] If you go back before that, there's times where this thing has spiked and the S&P didn't care.
+[26:33] Um, there's plenty of times where it did.
+[26:40] You know, you can see a lot of these spikes correspond to drops in the S&P.
+[26:48] Um, I'm wondering if we can find one where it spiked and there wasn't really a drop.
+[27:03] A lot of these seem to be around drops.
+[27:20] So, we'll see.
+[27:23] I mean, it it it's kind of an interesting setup and, you know, clearly I I had been more on the camp of a of a drop of some type of correction by stocks in Q4.
+[28:13] And and sort of noting that if you were to look at at say something like the QQQ, which just put in a new all-time high on October 2nd.
+[28:44] Um, I distinctly remember in 2018, that being the same thing, right, where the QQQ put in a new high on October 1st, and and then it still went down, right?
+[29:21] You can see that the the August high was around 187.52 and then this high was 187.53.
+[29:43] So, I can't I don't really know unfortunately, like what way this is going to break because the the metrics that I would normally sort of rely on, like credit spreads and and the long end sort of running higher, those haven't really affected the market in the way that it normally does.
+[30:51] And so it the problem is on one hand, it would make sense to have that correction in stocks, but on the other, if if the only argument is that, you know, is just you wait, then it leads to having a unfalsifiable thesis, right?
+[31:52] Because you can just keep saying, well, you know, just you wait, eventually the market will go down, and and and then you'll see.
+[32:13] And and maybe that's right, right?
+[32:19] Maybe that's right, but until we actually start going down on the on the major indices, it's hard, right?
+[32:51] To to sort of to to sort of dig my feet into that.
+[33:04] If the market starts moving down, right, like if the QQQ is just like sweeping a prior high before heading down for a little bit or getting close to a prior high, then we should see that next week.
+[33:43] Right?
+[33:44] Because I mean, it it's we're at a critical moment.
+[33:53] Either either the Russell is going to catch back up, or the QQQ and the S&P are going to catch back down.
+[34:16] And if if you look, there's there's different examples through history.
+[34:40] You can see back in 2024, the Russell was dropping well before the S&P started to drop.
+[35:05] You could argue that the Russell was halfway through its correction before the S&P started to drop.
+[35:26] But there are times in history where the Russell does drop and the S&P doesn't always necessarily go down.
+[36:03] I think you have to I mean not to go back a little ways, but I know it I know it has happened.
+[36:20] Like I have I have found where it has happened.
+[36:31] And a lot of times they just go down together, right?
+[36:44] They go down together and then they go up together.
+[36:50] Um, but when they do sometimes diverge, it's usually that the Russell is is dropping because rates are going up and the larger caps are just able to just shrug it off in the short term because it just doesn't really affect them immediately.
+[38:15] So, there's probably a few other charts that that we could look at.
+[38:52] Um, if you were to look at at job quits, job quits tend to go up when the economy is so they tend to drop when the economy is struggling.
+[39:27] That's actually been relatively flat for a while.
+[39:35] So, and if you think about it, the reason it goes down during recessions is because people are less likely to leave their job if they can't find a new one.
+[39:53] And you can see that it went down over here a lot.
+[40:01] But the point is that this was just getting rid of excess, right?
+[40:27] If it were to go down again drastically, that would likely correspond to a recession.
+[40:53] Now, speaking of recessions, I obviously have been, you know, on the side of of not calling for it.
+[41:14] And the reason is because it's really, really difficult to call and there's a lot of fake outs where you think there is a recession and then the market's convinced there's a recession and there's not.
+[41:40] And we have a recession risk dashboard that includes employment, national income and product, production and business, and interest rates and credit spreads.
+[42:15] Um, and if if you look at sort of the macro recession summary risk, it's been relatively low, right?
+[43:03] Since the pandemic.
+[43:08] Okay?
+[43:10] One of the metrics tends to shoot up first.
+[43:24] And we designed it this way because a lot of them, unfortunately, they almost require lower asset prices to even start to trigger.
+[44:03] Because you're not going to have large layoffs until after you have lower asset prices.
+[44:26] That doesn't mean the this can't help people determine that there is a recession, but it's not going to tell them ahead of time, right?
+[45:11] It might tell them after you're already a few months into the recession, that who knows how long it could last.
+[45:26] Maybe it only lasts a few months, or maybe it lasts one or two years, no one ever knows.
+[45:34] But the gauge that has a few false positives because we've allowed it to react quicker is the interest rate risk, right?
+[46:13] And the interest rate risk is starting to move back up.
+[46:27] Now again, there are times where you have sort of false moves, right?
+[46:42] You can see we had some in in the lead up to 2000.
+[47:04] There's also a false one in 1996.
+[47:20] You're going to have some false moves, but it's coded to basically say, hey, at least have it on your radar, right?
+[47:38] Have it on your radar because this is something to to watch.
+[47:58] Now, I've obviously been of the opinion that while you can have corrections in the market, the market will still likely hold on to the highs eventually, because we're going into these pretty major IPOs, the Anthropic IPO and the Open AI IPO.
+[49:00] But that doesn't mean you can't have drops in the market.
+[49:15] In fact, when we had the SpaceX IPO in um in the summer, the S&P actually did have a correction before the SpaceX IPO, right?
+[50:00] Like I mean, it had like a a 5% drop sort of going into that.
+[50:11] So, the reason for that arguably is just because people are are sort of taking money out or not putting as much money in so they can save up for the IPO.
+[50:41] Okay?
+[50:42] And with SpaceX, I remember going through this with you guys, um quite a bit actually, we we actually did at least one or two videos on SpaceX and basically saying, look, what normally happens is it rallies at launch and then it gets a big sell-off and then it tries to recover from there.
+[51:30] Okay?
+[51:31] So SpaceX long-term probably will do fine.
+[52:00] Okay?
+[52:00] And I hope it does because I I do own some.
+[52:15] I did buy some uh back in in sort of the uh the the the the late summer, basically around the the unlocks, because I thought, you know, I've seen that story so many times before where on the day of the unlocks, that's where the market bottoms because that's sort of like max fear for a while.
+[53:07] Now, it could go back down if, you know, if the stock market starts to show weakness, I'm not saying it can't, but um this this launched on June 12th, and ahead of that launch, the S&P topped on June 2nd, right?
+[53:57] So it topped about 10 days earlier.
+[54:02] I believe the Anthropic IPO is scheduled for November, but they keep changing it, right?
+[55:00] I mean, it it was October, and then they changed it to November.
+[55:07] I don't know when it's going to be, uh, but it is and I don't think the Open AI IPO is until next year.
+[55:28] Um, sometime in in 2027.
+[55:38] So, that's where we are.
+[55:42] Um, and I would, you know, I I think yields are are still the big thing to watch here, especially with the inflation report coming out in in just a couple of weeks.
+[56:11] I would remind people that the best course of action in my opinion, not financial advice, is to have a strategy, an investment strategy, and not overly rely on these macro things, because what often happens is they don't matter for the longest time.
+[57:24] The market doesn't care about them until it's all the market cares about.
+[57:43] You know, and we've seen that happen many, many times before, where the market will just completely shrug something off for months, if not years at times.
+[58:08] And then one day the market wakes up and it's like, oh, I all of a sudden care about this.
+[58:24] So, I wouldn't use the macro to to figure out, you know, exactly how you're going to invest.
+[59:04] I would try to come up with a different strategy and and take the macro into account as to what, you know, what you might expect to see happen.
+[60:11] You know, I I think the macro last cycle helped us to identify in the cryptocurrency world why you wouldn't see a a rotation from from Bitcoin to altcoins, like a durable rotation.
+[61:01] I think the macro helped with that and monetary policy helped with that.
+[61:16] But you can still have bull markets with difficult with tighter monetary policy as we saw in 2019 and as we saw in 2023 through 2025.
+[62:00] So it's not impossible uh for those things to happen.
+[62:10] It's just something to sort of keep in mind.
+[62:22] But that basically covers it.
+[62:38] I I believe.
+[62:42] Um, I don't really think there is, you know, there was anything else uh that I I really wanted to cover.
+[63:05] Before I go, I will just quickly look through um some of the different things.
+[64:02] You know, I I think one argument too that I don't know if it's going to become a thing or not, but with inflation, if they really don't want to raise rates, uh, might they consider restarting quantitative tightening?
+[65:12] Because that was started many years ago and to help combat inflation.
+[65:30] And Kevin Warsh is a big proponent of reducing the balance sheet.
+[66:13] He's always been, like ever since I've heard of him, he's always been a big proponent of reducing the balance sheet.
+[66:25] And so, one of the things they could do to help offset the need for much higher rates would be to just simply start quantitative tightening back up.
+[67:06] I know that would not be a popular thing, but it probably wouldn't make the headlines the same way rate increases were have been.
+[67:36] And you can see that, you know, last cycle, last business cycle, they when they ended quantitative tightening, you can see that we sort of bounced off these lows and then what happened is we don't know what would have happened to the, you know, to the crypto industry to stocks, right away, but we had a massive crisis and they just printed a ton of money.
+[68:54] And the balance sheet of the Fed skyrocket essentially overnight, right?
+[69:17] I mean it went from, you know, 3.7 trillion in 2019 to about 9 trillion in 2022.
+[70:22] So, we're kind of at that point after QT is ended, but with inflation starting to come back in some ways, I would have to imagine it at least becomes a discussion, a like a topic of discussion, right?
+[71:43] Like if you're going to if you're going to go through QT during other periods of inflation, why wouldn't you now?
+[72:44] And I think if they did, that might take some of the uh the burden off having to raise rates as much.
+[73:16] Right now, the market is not expecting a rate hike in October, right?
+[74:00] There's a almost an 80% chance that the Fed holds constant.
+[74:17] The Bank of Japan though, almost assuredly will be raising rates in October.
+[75:06] And the reason is because if you look at if you look at um the two-year yield in Japan, you can see how it has absolutely skyrocketed.
+[77:15] And if you were to overlay interest rates in Japan and in Japan, um and we're going to set those to the same scale, you can see just how far behind the Bank of Japan is, right?
+[78:33] They they need to be raising rates yesterday, and they have been raising rates, but they really need to raise rates here to try to combat inflation, because inflation, if you look at the Tokyo report that just came out, it's coming back in Japan.
+[81:41] And arguably the Bank of Japan is, you know, it's currently at like 1.25%.
+[82:48] They're arguably, you know, two to three 25 basis point rate hikes away from having a chance to cool inflation.
+[83:47] So I would watch for the Bank of Japan to raise rates not only in October, but also in in December.
+[85:02] Whereas the Fed, it seems like they're going to hold off in October.
+[86:11] In 2018, they actually did the same thing.
+[86:18] They they raised rates in October, uh, or sorry, they raised rates in September, and then they didn't do anything in October, and then they raised rates again in December.
+[87:01] So perhaps there is some rhyming going on.
+[88:03] Uh, but in 2018, the Bank of Japan wasn't raising rates at all.
+[88:31] So, there are some differences this time uh compared to compared to 2018.
+[89:33] So, we're going to go ahead and wrap it up there.
+[89:43] If you guys like the content, make sure you subscribe, give the video a thumbs up.
+[90:05] Uh, we also do if you guys want access to the platform that we've been using here, uh this platform here, you can check out into the cryptoverse.com.
+[90:35] We have that sale going on.
+[90:40] Links in the description below, and hopefully I will see you guys at the upcoming Investing Through the Cycles Conference in Miami.
+[90:53] Main conference date is November 21st.
+[90:59] We'll have a few talks on November 20th.
+[91:02] Thank you guys for tuning in.
+[91:06] I'll see you next time.
+[91:11] Bye.

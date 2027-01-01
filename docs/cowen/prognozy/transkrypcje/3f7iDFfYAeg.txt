@@ -1,0 +1,147 @@
+[00:00] Hey everyone and thanks for jumping back into the crypto verse.
+[00:04] Today we're going to talk about Bitcoin and we're going to be doing a bit of whale watching.
+[00:12] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and check out the sale on Into the Cryptoverse Premium at intothecryptoverse.com.
+[00:27] You can access this dashboard that you see on the screen.
+[00:29] And as a reminder, check out the upcoming ITC conference.
+[00:33] Ticket prices are going to be going up on September 1st.
+[00:37] Let's go ahead and jump in.
+[00:38] So on the into the cryptoverse website, we have recently launched the whale watching dashboard.
+[00:48] And we're actually looking at sort of four different areas of what whales are doing.
+[00:54] And so those four different areas are whale transactions, exchange activity.
+[01:06] So for whale transactions, it's the equal weight average of the selected whale transaction input scores available on each day.
+[01:13] And we'll talk about that in a minute.
+[01:15] We have exchange activity, the equal weight average of the selected exchange deposit, withdrawal, and float imbalance, exchange inflow composition and whale holder positioning.
+[01:34] Now, we have to think about this risk metric a little bit differently than a risk metric.
+[01:43] Whale activity going up doesn't necessarily mean it's bad.
+[01:49] So if, for instance, we were looking at whale transactions and it were very, very high right now, that wouldn't necessarily be a bad thing.
+[02:04] Sometimes there's a lot of whale activity at lows, but there's also a lot of whale activity at highs.
+[02:18] So arguably, a dashboard like this doesn't it might not do the best job of telling you like if it's a if if it's a major low or if it's a major high, but what it could do is when there is a lot of volatility, whether it is going up or going down in terms of the price of Bitcoin, whether it's going up or going down, if the whale activity were to pick up significantly, then it would imply there's a decent chance that you are in fact approaching either a local top or a local bottom.
+[03:03] Again, it's not going to tell you which way it's going to go before it gets there, but when you are there, if you're wondering, all right, could this be a local top?
+[03:31] Could this be a local bottom?
+[03:34] I think looking at some of the whale activity might in fact be insightful.
+[03:48] And so this all of this stuff is made up of a lot of different things.
+[04:03] So we have these tables collapsed here.
+[04:08] Some of them are low just because there's not really any any crazy transactions going on relative to what we've seen in the past.
+[04:22] Um, but you have all these different places.
+[04:36] And this is where we're basically capturing the data that's making up the whale activity score.
+[04:55] So we're looking at like transaction count at certain you know, certain levels like 1 million in in transaction value, 100,000, etc.
+[05:22] Uh, we're looking at inflow size to exchanges and outflow size.
+[05:32] We're looking at um exchange inflow share from 1000 plus Bitcoin holders.
+[05:54] We're also looking at things like the address count holding between 100 to 1000 Bitcoin and many, many other things, right?
+[06:08] Like you can see all of these things on this chart.
+[06:14] Now, if you if if we look at each individual one, right, if you were to look at an exchange activity, for instance, let's go in here.
+[06:40] It's pretty noisy.
+[06:44] And it makes sense because, you know, Bitcoin, when it spikes or when it it goes to a low, there's going to be a lot of noise.
+[06:56] What we could do is we could we could, you know, take a moving average of it and that would clean it up a little bit, right?
+[07:07] It would at least allow you to kind of see what's going on.
+[07:15] But this is an example of like just because it spikes doesn't mean it's a bad thing.
+[07:30] For instance, it spiked in December 2018 when the low occurred.
+[07:44] It also spiked going into 2020.
+[07:53] Again, with the pandemic low.
+[07:58] So this metric, the exchange activity score, you can also see it spiked a lot in January, February 2015 around the market cycle bottom.
+[08:24] So just because it spikes isn't necessarily a bad thing.
+[08:35] Some of the whale activity that we're tracking is more indicative of sort of showing bottoms, while others might be a little bit more indicative of showing a top.
+[08:58] If we were to look at whale transactions, again, it's pretty benign right now, right?
+[09:21] Like there's not a whole lot going on.
+[09:25] You can see this one tends to spike near tops as well, right?
+[09:37] So this one's is sort of topping in like December 2017.
+[09:47] In this case, like early 2021 or mid 2019, when we had the apathetic top.
+[10:04] It also spiked over here in October of 2025 and also near the local top in January of 2025 as well.
+[10:29] So this one, the whale transaction activity score is actually better for identifying tops, look at 2013, then bottoms.
+[10:56] But the exchange activity seems to be a little bit maybe better at finding lows rather than highs.
+[11:37] So what we've done is we've tried to sort of in a clever way put this together into a single whale activity score.
+[12:12] And the idea is that it's spiking at both tops and bottoms.
+[12:35] Okay?
+[12:38] So again, is it going to tell you ahead of time whether you're going to go down or you're going to go up?
+[12:50] Like is it going to tell you if the price of Bitcoin is going to go down or it's going to go up?
+[12:58] No, we have other charts that we try to rely more for that.
+[13:06] But what it can do is when you're at a top or when you're at a bottom, you did you do tend to see this metric spike.
+[13:30] For instance, the end of 2017, the you know, beginning early stages of 2021, but also spiking at the end of 2018, also spiking at the end of 2022, spiking at the end of 2013.
+[14:15] So the idea is that when you have a very volatile move in Bitcoin, whether it's to the upside or the downside, once this metric starts to reach pretty high activity levels, it is oftentimes, again, not a guarantee, and markets can change.
+[14:48] No, the past is not necessarily a predictor of the future, but you would expect this metric to spike.
+[15:10] And it's clearly not spiking right now, right?
+[15:19] Like there's just simply not a lot of whale activity as it stands right now.
+[15:37] But that could certainly change in a few months.
+[15:46] We also, of course, have the exchange inflow composition and whale holder positioning.
+[16:01] Now, what's interesting is if you if you scroll down and look at some of the charts, you have this is the it's showing you whale transaction count for 100k plus, a million plus, and 10 million plus.
+[16:29] You can see what I'm talking about.
+[16:32] Like if you're just looking at transactions with 100 with 100,000 plus in in volume, there's just not a lot going on right now, right?
+[16:58] Like I mean, it's it's August of 2026 and there's just not a lot of interest.
+[17:16] That doesn't mean it's going to always be like that.
+[17:21] There was also not a lot of interest in 2018.
+[17:28] In fact, we're basically at the same level now that we were at in August 2018.
+[17:39] The only difference is there wasn't this massive spike that preceded it, like in 2018.
+[17:48] If you look at it for a million, guess what?
+[18:02] It it it's really low compared to where it's been basically for the last several years.
+[18:16] It's been at these levels a couple of times, but it's been a while.
+[18:25] And and in those cases, it did go a little bit lower before it started to pick back up.
+[18:34] And then you have 10 million, which we've tracked or also started tracking.
+[18:43] Um, and that that's also sort of dropping right now as well.
+[18:54] So if we look at exchange flow to a lot of different exchanges, this is a really interesting chart because it this is so this is Bitcoin deposits from the 10 largest inflow transactions relative to the total inflow.
+[19:33] Okay, so again, deposits from the top 10 largest inflow transactions for that time period relative to the total inflow.
+[20:00] For a long time, this metric was actually going down.
+[20:20] And then after 2017, it essentially has stabilized, right?
+[20:39] Like it hasn't done a lot.
+[20:47] Now, this is actually interesting because there's other things that have also kind of dropped since then as well.
+[21:00] You've seen a lot of like alt Bitcoin pairs generally trend down since 2017.
+[21:13] If you look at things like the advanced decline index to the top 100 cryptocurrencies, that's generally been trending down.
+[21:28] So if if you're not familiar with what I'm talking about, there's this advanced decline index of the top 100 cryptocurrencies chart.
+[21:43] Like look at where it was in 2017, and it's basically just been down since then.
+[21:56] So it's not like this what the chart is showing is is that surprising.
+[22:15] But it is interesting.
+[22:17] By the way, for some of you, you might remember these whale watching videos from 2022.
+[22:30] One of the websites that I would talk about back then was this chart or this website.
+[22:39] It was uh bit info charts and you know, you can look at a lot of the different um addresses on here.
+[23:01] I mean, a lot of these are just owned by exchanges, but you know, you could scroll down and and look at they have like first in, last in, first out, last out, so you can kind of see the last time uh Bitcoin was going into these addresses or out of these addresses and you know, I would probably recommend not looking, worrying too much about the top several because they're just mainly going to be exchanges.
+[23:51] It's not like you're going to get any great insight um from that.
+[24:02] But you know, if you scroll down, like you'll find a lot of different addresses and you'll see that, you know, some of them have been have been relatively active recently, uh and then some of them have not, right?
+[24:28] I mean, and I don't, you know, I don't have any insight exactly on what each of these ones are except for what they're already labeled as.
+[24:43] I mean, some of them you can see like they are, you know, sort of belonging to various exchanges.
+[25:01] But again, there are some that are not, they're sort of we don't really know exactly who owns it and you can see when they were last active or if they just haven't been active in a long time.
+[25:35] Um, I mean here's a random wallet, right?
+[25:47] This one, uh it looks like they've been active relatively recently, right?
+[25:57] Is recently as today, right?
+[26:17] Uh so again, like you know, it's kind of an interesting thing.
+[26:22] There's also tons of addresses that just have like, you know, 10,000 Bitcoin in them, right?
+[26:38] You can see 10,000 each.
+[26:44] Um, and then there's addresses that haven't transacted transacted in a while.
+[27:00] Right?
+[27:01] Like if you look at whoever wallet 90 is, they have 9,800 Bitcoin in here, um, and you know, I mean I guess I guess they did have one in April of this year.
+[27:26] So that's not too long ago.
+[27:29] That was uh as last in, but I mean there's some there's some on here that that you know, if you keep if you scroll for a little bit, you'll find that it it's been a while since they've, you know, since they've done any any uh transactions, maybe they just kind of fell off for a little bit.
+[28:13] They don't they're not looking at it as much anymore.
+[28:19] Um, but yeah, I mean it's kind of an interesting website to go through.
+[28:28] Now, and I don't remember if there's any um like I mean look at look at this random one right here, right?
+[28:53] Over the last 30 days, you can see that it it's been adding.
+[29:05] So if you click on it, um, I guess we do have to do security verification, right?
+[29:17] But if you click on it, um, you can you know, you can see the balance.
+[29:54] Like they they added a little bit in uh July.
+[30:03] You can see that, right?
+[30:17] A modest 5,900 Bitcoin in July of 2026.
+[30:30] So anyways, going back to the whale watching dashboard, you can scroll down.
+[31:07] This one here basically just shows you uh, you know, various Bitcoin supplies by address balance.
+[31:27] And so you can, you know, you can isolate whichever one you want and and in this case, the Bitcoin supply held by addresses with 1 and 10,000 Bitcoin, that's actually been dropping um, you know, for basically since 2021.
+[32:10] That's been dropping.
+[32:12] Between 100 and 1,000, that's actually been trending up.
+[32:38] Between 10,000 and 100,000, been trending down.
+[32:44] Between 100,000 and a million, it's basically remained relatively flat.
+[32:55] So it's it's interesting in the sense that you can see that there's more addresses that are having between say 100 and 1,000 Bitcoin and fewer for like 1,000 to 10,000.
+[33:43] So like if you look at between 1000 and 10,000, that's gone from like 30% down to like almost 20.
+[34:10] But 100 to 1,000 has gone up from 20, you know, up to like 25 26.
+[34:25] So there's just like there's this redistribution of of Bitcoin essentially.
+[35:19] And then here's a really similar chart.
+[35:26] Uh it just shows Bitcoin address um Bitcoin address count by balance.
+[35:46] So this is the supply by address balance, this is the address count by balance and you can see that it's been, you know, generally trending down for a lot of those larger ones.
+[36:09] We also have live whale positioning, which you can see um, you can look at at some of the different positions that you have on here and and the position size bucket.
+[37:16] We've got different distributions like you know, the small whale, the large whale, uh the title whale, the Leviathan, um, which ones are winning, which ones are losing, which wallets are bullish, which ones lean bearish um and and the list goes on and on.
+[39:35] So we got a lot on the website now uh as far as whale watching goes.
+[40:10] If you're interested, make sure you guys check it out.
+[40:15] Links in the description below.
+[40:18] Hopefully this will be another dashboard that can be used to try to help identify not if the next move is going to be to the upside or the downside, but when the move occurs, it can maybe help figure out around the time that it actually might come to an end, and that's normally whenever you see big spikes, large spikes in whale activity.
+[42:15] So, hopefully you enjoyed this edition of whale watching.
+[42:27] It's been about four years since we did one of these videos, but I thought it would be interesting to do, especially since we're getting into crunch time, getting closer to the end of the midterm year.
+[42:53] Let's see what happens with the whale wallet activity and if we start to see it really change over the coming months.
+[43:24] If you guys like the content, make sure you subscribe, give the video a thumbs up, to get access, go to into the cryptoverse.com.
+[44:03] Make sure you also get your ticket to the ITC conference before September 1st, ticket prices are going up on September 1st, and the conference is not until November 20th through the 22nd.
+[44:31] Thank you guys for tuning in, subscribe, and I'll see you next time.
+[44:38] Bye.

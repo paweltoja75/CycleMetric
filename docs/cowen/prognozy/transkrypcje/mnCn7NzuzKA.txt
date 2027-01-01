@@ -1,0 +1,357 @@
+[00:00] Hey everyone, and thanks for jumping back into the Cryptoverse.
+[00:05] Today we're going to talk about Bitcoin, dubious speculation.
+[00:09] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and also check out the sale on Into the Cryptoverse Premium at IntotheCryptoverse.com.
+[00:27] And hopefully, you've already gotten your ticket for the ITC conference, but if you have not, I would encourage you to do so before September 1st.
+[00:30] Prices will go up then.
+[00:30] Uh, you can find a link to that in the description below.
+[00:31] Now, in this video, we're going to sort of take in what's happened and and talk about it in the context of history.
+[00:39] Now, one of the things that I've said probably about every week in the second half of the midterm year is that the correct approach, in my opinion, is to DCA Bitcoin in the second half of the midterm year.
+[00:53] And I put out a video a couple of months ago around the low called Bitcoin Dynamic DCA, How I Navigate Crypto.
+[01:03] I would encourage you to go watch that video.
+[01:07] But in that video, I talk about how I, this cycle, am planning on buying Bitcoin under 0.3 risk starting in the second half of the midterm year.
+[01:21] And if you go check in with that risk metric, you can see we actually did go below 0.3 risk in the second half of the midterm year in early July, late June, early July.
+[01:31] So fortunately, that strategy of DCAing worked, but admittedly, right, admittedly, I would not have fully deployed everything I would theoretically want to for a full-on bull market that would hopefully last a number of years.
+[01:58] So I want to talk about that and I I sort of just want to talk about the way I'm thinking of it and then strategies and kind of like looking at the past to see if what's happening now is confirmation that the low was in or if there's still a reason to to think otherwise.
+[02:37] So let's go ahead and jump in.
+[02:39] Um so far, Bitcoin has spent very limited time below 0.3 risk, which is kind of my ideal zone.
+[02:51] If you're not familiar with how I've operated the last several cycles, and all this stuff is, you know, published been published before on YouTube and you can go find it.
+[03:13] But in the 2018, 2019, 2020 cycle, I DCA'd Bitcoin below 0.5 risk.
+[03:22] And then last cycle, I chose to buy it below 0.4 risk.
+[03:28] And then I said this cycle, my plan is to buy it below 0.3 risk.
+[03:36] Now, you don't have to copy me, right?
+[03:41] You could buy it at whatever levels you want to.
+[03:44] I'm just being open and communicating the levels that I am interested in purchasing Bitcoin.
+[03:52] And for me, for this cycle, it's below 0.3 risk starting in the second half of the midterm year.
+[04:02] So far, this is all we got, right?
+[04:09] I mean, basically starting on July 1st, we only had like three four, about four, maybe five, five days below 0.3 risk, 5 days.
+[04:36] So then the question is, is, you know, what's going to happen from here?
+[04:42] And and is what we're seeing indicative of a low?
+[04:54] Have we seen it before?
+[04:57] And and it is somewhat confusing, admittedly.
+[05:01] There are indicators that would support, that would be more in support of the low being in, and then others that would still leave it somewhat up in the air.
+[05:13] Now, the argument to make for a low being in despite the on-chain indicators not all fully having reset is that we topped on apathy rather than euphoria.
+[05:32] So then the question becomes, do we have to fully reset, right?
+[05:40] If we didn't go all the way to the highs, do we have to go all the way to the lows?
+[05:46] It's a reasonable question to ask.
+[05:51] At this point, we only have one example where Bitcoin topped on apathy, and that was 2019.
+[06:07] So we're going to look a little bit at 2019 in this video.
+[06:14] So, every time I make a video for the last several years, comparing, you know, the the type of cycle that we were in back to the 2019 move, there's always been a lot of pushback, right?
+[06:33] It was because, why are you comparing 2019 to, you know, to 2023?
+[06:40] Why are you comparing it with 2024?
+[06:44] Why are you comparing it with 2025?
+[06:47] Why do you compare it?
+[06:50] And and so before we get into the video, I have to at least spend a couple of minutes making the case for why we should compare it.
+[07:08] Okay, for why?
+[07:11] And there's there's multiple reasons, okay?
+[07:18] Number one is Bitcoin, when it topped, there was not a euphoric rally.
+[07:33] There was not a euphoric rally, meaning there was no rotation after the euphoric rally into altcoins.
+[07:44] One way to visualize there not being a euphoric rally is look at the MVRV Z score in 2019 and in 2024, 2025.
+[08:08] You see how it didn't really go all the way up to where it would normally go?
+[08:14] Another example is the terminal price.
+[08:19] If you look at the terminal price, for instance, what you'll notice is that Bitcoin did not reach the terminal price during this last bull market.
+[08:35] It also did not reach it in 2019.
+[08:44] Okay?
+[08:46] So you you can see what I'm talking about.
+[08:49] But on all the other bull markets, it did reach the terminal price.
+[08:52] It just didn't reach it in 2019 and also it did not reach it in 2025.
+[09:03] The other comparison to make for 2025 compared to 2019 is that quantitative tightening ended in 2025, 2 months after Bitcoin topped.
+[09:35] So Bitcoin topped in October, QT ended in December.
+[09:44] In 2019, Bitcoin topped in June, QT ended in August.
+[09:59] So about 2 months.
+[10:02] I think back in 2019, it was closer to like five or six weeks, but again, two calendar months apart is when that happened.
+[10:14] And when Bitcoin did top in 2019, like 2025, there was no rotation into into higher risk assets.
+[10:35] And also, another comparison to make is that in 2019, the Fed cut three separate times.
+[10:55] And in 2025, the Fed cut three separate times.
+[11:15] So, there's plenty of comparisons that we can make to say, look, there is some reason to make the comparison.
+[11:37] And when you zoom out on the weekly, and you zoom out on the weekly, what you'll notice is that this like what you see here in uh 2018, 2019, and then the bounce up, and then interest rates coming down after a major rate hiking cycle, that back there is just a smaller version of of this cycle, right?
+[12:12] I mean, you can see QT and all that stuff's doing basically the same thing.
+[12:21] Bitcoin is, you know, has this nice sell-off right after an apathetic top.
+[12:30] It's more or less following the script, right?
+[12:35] It's more or less following the same script.
+[12:40] It's just a larger version of it.
+[12:45] So that's a reason to make the comparison to 2019.
+[12:56] But there's other comparisons to make as well, right?
+[13:02] This is a midterm year, so it makes sense to also compare it to prior midterm years.
+[13:13] And in prior midterm years, did we have similar rallies like this one?
+[13:22] And that's something that I I have to ask myself.
+[13:27] In 2022, was there a rally that was, you know, upwards of a 20% rally that happened in a week before the low was in?
+[13:53] Uh, did that happen, right?
+[13:58] And it's hard to remember that kind of stuff all these years later, so we can go take a look, all right?
+[14:14] So, what we're going to do is we're going to start with the midterm year comparison and then we're going to look at the 2019 comparison.
+[14:26] Before I go too much further, you know, I even said this and and if you guys watch these videos, you'll probably remember me saying it.
+[14:38] Back in May, I remember telling you guys and and you know going into June, I remember saying, look, I've received a lot of hate in the in the May rally, as as in the January rally, and if we go down, what I'm going to say is that that's the that's the time to start accumulating, right?
+[15:19] That's the accumulation window.
+[15:23] Doesn't mean you can't go lower in Q4, and then I sort of snidely remarked, but knowing myself, I'm going to continue to beat that drum that it just well might, because unfortunately, I can't help myself, right?
+[15:58] I I feel like it's like I'm I'm fixated on on these things and I I can't help but but let you guys know, right?
+[16:32] And and to say like you can go buy Bitcoin, uh, and hope that it doesn't drop in Q4, but that doesn't mean I will just conveniently ignore what I've seen happen every single midterm year, okay?
+[17:09] I can't I can't just pretend like it hasn't happened because it would make me feel better and and for people to like me.
+[17:21] I I will continue to at least communicate it and if it doesn't play out, life will go on, right?
+[17:42] Life will go on and and you know, I'll cross that bridge when I get to it.
+[17:51] And I would probably pick up more Bitcoin at the time, regardless of of whether it actually plays out or not.
+[18:04] So, let's go through and and try to figure out, you know, has this kind of stuff happened before?
+[18:15] I think the the first place to start would be 2018 because in 2018, the market structure has been remarkably similar.
+[18:31] And what's really different about this move compared to 2018 is that in 2018, we never really had a major rally above the 200-day moving average, like it has happened in prior bear markets.
+[19:07] But in 2018, by the time we passed through the 200-day moving average, the bear market was over, right?
+[19:22] Like that was that was it.
+[19:25] And and so the question is, is is this here, right?
+[19:42] Is that the same as this?
+[19:48] And then now, this move right here is akin to the move we had in the pre-halving year.
+[20:07] I I think it's worth some consideration, right?
+[20:13] Like I can't sit here with a straight face and say that you can at least consider it, um, which again sort of affirms why the DCA approach is is the best approach.
+[20:39] That way, if it is it, you're at least not just sitting on the sidelines for the entirety of the next bull market.
+[20:53] Um, but with that said, with that said, I I want to talk a little bit about, before we get to that, I want to talk a little bit about uh the the 2018 move.
+[21:20] Okay, so in 2018, if you ignore the moving averages, right?
+[21:40] If we just ignore the moving averages and say, let's not worry so much about them and let's just look at the chart and where the lows occurred and where the lower highs occurred.
+[22:04] So, in 2018, you'll see that we kept finding support around 6,000, around 6,000, just like this time it's been it's been around 60,000, very similar, okay?
+[22:36] Now, what what happened in 2018 is we had a lot of rallies, but we had three key rallies that I won't that I want us to focus on here.
+[23:09] The first bounce bounced back up to 116,000.
+[23:18] But the reason why that bounce was so large and we didn't get a bounce like this like that this time is that 11th sorry, 11,600.
+[23:55] We didn't get that because we didn't have a euphoric top, right?
+[24:00] We didn't rally all the way up to 200k to then allow for, you know, 11.6k or, you know, $116,000 Bitcoin be a dead cat bounce.
+[24:19] Okay, it was more of an apathetic top.
+[24:23] But what you can look at is these three lower highs.
+[24:43] You had one in the '90s and if we zoom in, you can see what I'm talking about, right?
+[25:01] We had one there at basically 10k, okay?
+[25:15] You had one at 8,500 and then you had one at 7,400.
+[25:40] So what you'll notice is that throughout the bear market, after this first bounce, right?
+[26:01] But just looking at the nature of the next three, you had a top that occurred in the upper 9,000s, a top that occurred in the mid 8,000s, and a top that occurred in the mid 7,000s.
+[26:59] And I remember that very vividly because what I was doing back then was I was buying Bitcoin.
+[27:14] I was actually in 2018 in the back half of 2018, that was when I was defending my uh my thesis, my I was writing my dissertation and defending my dissertation.
+[27:35] I defended my dissertation in September of 2018 and then I started my postdoc, you know, shortly thereafter.
+[27:54] Um, but I I despite all that, I still was watching the markets and what I did was I I bought Bitcoin and like an idiot, I bought a lot of altcoins.
+[28:20] And because I was I was so convinced, right?
+[28:28] I mean, every single rally just drew me back in, right?
+[28:34] I mean, I I fortunately, I was able to to avoid sort of the first half of the midterm year, but the second half, these rallies were just they were so convincing to me and I was like, yeah, like like 6K is probably the bottom and and I hope it is, and if it's not, then so be it.
+[29:21] And so I, you know, I bought Bitcoin, I bought a lot of altcoins and I remember thinking, you know, a year or two later, like while the Fed did bell bail me out with the altcoins that I bought, I remember thinking like I probably just been better off sticking with Bitcoin because if you if you look at Bitcoin dominance, um, from the levels, you know, when I was buying altcoins, Bitcoin dominance was at around, you know, around, I mean, it's basically around the same level it's at now.
+[30:26] It was around like 60% and then a couple of years later, you know, Bitcoin dominance was way higher, right?
+[30:35] I mean, it was way higher and I remember thinking back then like I probably should have just stuck with Bitcoin.
+[30:46] Now I did get lucky with some of the altcoins.
+[30:52] They did do, you know, some of them did well, but some of them did well after dropping another 70 or 80% and then they did well.
+[31:07] Uh, and then the Fed bailed me out.
+[31:13] So, I I, you know, I I'd like to think we're a product of our product of our experiences.
+[31:24] And now, listen, I mean, there's always the chance that this bear market is like 2018, but without instead of breaking down at the end, maybe you break up.
+[31:49] Okay, that's always a possibility.
+[31:54] But the thing to kind of consider here, or at least one of the things to consider is that you had these three rallies upper 9,000s, mid 8,000s, mid 7,000s.
+[32:27] And then if you go look at at this bear market, you can see there's also three similar rallies, right?
+[32:50] One that went all the way up to near 100k, right?
+[32:55] Upper 90s, the next one that took us to like the lower to mid 80s, and then the one that we're currently in, which is in the mid 70s.
+[33:14] And so, if I were not looking at the 200-day moving average, if I were not looking at the bear market resistance span, I would simply look at something like this and say, well, as much as I know everyone wants the low to be in, there's always a chance that it's not.
+[33:43] Right?
+[33:49] There's always a chance that it's not.
+[33:53] Because to say that it couldn't go lower would be to basically be living through 2018 and saying the same thing.
+[34:11] And and and we know that it did go lower a few months later.
+[34:17] And if it feels like we're too far out in the year for that to play out, one of the things to consider is that in 2018, the rally that took us up to the mid 7,000s, that didn't even top until early September.
+[34:53] Right?
+[34:56] I mean, we're not even in September yet and that did not top until early September.
+[35:10] And then we came back down to 6,000, we went sideways, and then we finally dropped to the market cycle bottom by the end of the year.
+[35:30] So that's what I mean when I say there's there's mixed signals, because on one hand, I can look at the 200-day moving average and say, well, look, I mean, you know, normally when we blast through the 200-day moving average, like in 2019 and in 2023, the bear market was behind us.
+[36:26] But it's also true that when we did that in those years, those were pre-halving years, that that happened, not midterm years.
+[36:49] And so then the question becomes, well, have we ever rallied through the 200-day moving average and the bear market continue?
+[37:12] And actually, I got into uh I was in a Twitter space a few months ago and there were these guys talking about, well, if Bitcoin goes above the 200-day moving average, at that point, it never goes below it again in bear markets.
+[37:37] And back then, I pointed out, I was like, look, there's always a chance that we go above the 200-day and we go right back below it, and there is some precedent for it, right?
+[37:59] It happened in 2014, and it also happened in 2019.
+[38:12] And I know you're saying, well, why the hell are you being up 2019?
+[38:18] We covered that at the very beginning of the video.
+[38:22] So, if you skipped ahead, go watch the reason why to compare it to 2019, and then we're going to look at 2019 as well, okay?
+[38:39] So, in 2014, honestly, this is not going to be my favorite comparison because when the rally above the 200-day moving average occurred, it occurred a little earlier in the year and we did not extend above it as much as we're extending above it now.
+[39:13] So I'm not a huge fan of this comparison.
+[39:21] Back then, we got above the 200-day in May and and we got back above it in July, and then we were still above it a little bit above it in in mid August.
+[39:50] But frankly, this doesn't really look like the current rally to me.
+[40:02] I mean, it only barely got above the 200-day moving average.
+[40:07] Now, what's interesting is it is objectively true that in 2014, we were above the 200-day moving average in mid-August.
+[40:22] And it's also true that then Bitcoin still dropped down to below by October.
+[40:34] Okay, so we do know that, but it doesn't look like the same thing to me because in that case, Bitcoin had been trending down for a while, whereas we're still in the you know sort of the uh the up move.
+[41:15] Like we don't know how high this is going to go before it retraces some.
+[41:25] We don't know.
+[41:27] I mean, maybe we're there now, maybe it happens tomorrow, uh with the Jackson Hole speech by you know by Kevin Warsh, maybe it happens in a week, I I don't know.
+[41:51] None of us know.
+[41:53] We're just kind of sitting here wondering how high this is going to go before, you know, before it it takes a breather.
+[42:15] Um, so I I wouldn't put a lot of faith here in the 2014 comparison because it doesn't really seem like the best comparison to me, um, because it happened much earlier in the midterm year, that the the the rally to the 200-day to above it.
+[43:08] And it's already we're already almost in September, so it doesn't feel like the the most reasonable comparison.
+[43:16] And so the only other example that you have where you got above the 200-day moving average in such a short period of time happens to be October of 2019.
+[43:58] And there there's a couple of interesting things surrounding it.
+[44:06] And I I just want to show you this move.
+[44:11] Okay, I want to show you this move because we haven't had a move like this in this bear market yet.
+[44:27] We haven't.
+[44:31] Um, in that move, and I'll show you why we're looking at that move from a news standpoint as well rather than just a price standpoint.
+[45:10] So, in that move, if we just look at the first green candle here, Bitcoin rallied 40% in two days.
+[46:01] And it still somehow managed to go to a new low 31 days later.
+[46:17] And then it set the floor 54 days later before the rally that led us out of that bear market.
+[46:39] And then of course, the pandemic hit and it reset everything.
+[46:48] But let's suppose the pandemic didn't happen, perhaps that would have been it and we would have been well on our way to new highs already.
+[47:04] Like we can't know, but it took about 54 days from the high and you'll see that Bitcoin rallied well above the 200-day moving average, okay?
+[47:38] In fact, it rallied about 18% above the 200-day.
+[47:53] And then it retraced back down.
+[47:59] You see that?
+[48:02] Now, what's similar between October of 2019, I know the the comments are going to be absolutely brutal, you know, they're going to drag my name through the mud on Twitter for even talking about this, but why should today be any different?
+[49:01] What's interesting about October of 2019 and August of 2026, well, what's interesting is that this is this was an apathetic top, okay?
+[50:11] It was an apathetic top, no rotation to altcoins.
+[50:18] QT had just ended, and it's it was the first rally above the 200-day moving average.
+[51:17] Now, if you're having a hard time sort of buying into this idea, the thing to consider is if the uptrend can take longer than the 2019 uptrend, why can't the downtrend take a little bit longer than the 2019 downtrend?
+[52:16] And so, if you think about it through that lens, this is the first rally above the 200-day moving average after falling below it, after an apathetic top.
+[53:07] And again, Bitcoin rallied about 17 to 18% above the 200-day moving average.
+[53:23] Let's go see where we are now.
+[53:27] And then we're going to get into your favorite part of this video, which will be the news that accompanied both rallies.
+[53:57] Currently about 10% above it.
+[54:02] Now, obviously one of the big pieces one of the big news stories that happened was Treasury Secretary Bessent and and their willingness to try to control the long end of the yield curve, okay?
+[55:18] So, that's obviously one thing.
+[55:23] But another thing that happened is that look at this article on CNBC.
+[56:19] Bitcoin surges 12% in two days as Trump, crypto execs lead last ditch effort for Clarity Act.
+[56:39] So, President Trump just came out and they were talking up crypto, right?
+[56:56] Obviously, because the midterms are coming up, right?
+[57:04] I mean, let's not be let's let's be real.
+[57:08] Uh, but that was the news story that's accompanying a lot of this, is that there's this pro crypto, you know, sort of stance that's taking place.
+[57:38] And that is what's being attributed to a lot of this rally.
+[57:44] Now, also, you could attribute other things as well.
+[57:51] You could attribute the the recent drop by the dollar, you could attribute, you know, what what um they're trying to do with the long end of the yield curve.
+[58:11] I mean, even now the long end doesn't really seem to be responding that much to it.
+[58:19] I mean, the 10-year yield still at 4.7%.
+[58:24] The 30-year yield didn't even drop that much.
+[58:32] I mean, maybe it will, but it hasn't done that yet.
+[58:38] And so, then the question becomes, well, what what could we say?
+[58:53] Is there a similar article in October of 2019?
+[59:04] Well, it's a great question and I'm glad you asked it because in October of 2019, I remember it distinctly.
+[59:22] The 40% rally from the low that occurred over just a few days occurred on this headline.
+[01:00:19] Bitcoin, and this is a CNBC article, same, you know, same website.
+[01:00:30] Bitcoin had a wild weekend, briefly topping $10,000, um, after the Chinese president, uh, said that they should seize the opportunity offered by blockchain.
+[01:03:00] China's Central Bank, the People's Bank of China, had been working on its own digital currency.
+[01:03:13] So basically, in 2019, you had China talking up Bitcoin, and then Bitcoin rallied like 40%.
+[01:04:12] And look at the date, right?
+[01:04:16] Look at the date.
+[01:04:17] This was October 28th, 2019.
+[01:04:24] And if you look here, October 28th, that's shortly after we had this massive rally, right?
+[01:05:01] And so that was the the main news story that was attributed to it.
+[01:05:14] And when Bitcoin had that rally, it it basically rallied, you see where it broke down from right here, Bitcoin rallied and it kind of swept above that high.
+[01:05:32] So then the question is is like if we're going to repeat that, that's something to be mindful of, especially given that it's the midterm year, because you can see that we just sort of broke down here and now we've just sort of swept above that high.
+[01:06:05] Okay?
+[01:06:07] So that is the consideration to make in terms of the 2019 move.
+[01:06:51] Now, if you were to take that 2019 move and say, how long from that high did it take for the low to occur?
+[01:07:35] Excluding the pandemic, right?
+[01:07:39] We're not here to speculate on pandemic stuff.
+[01:07:49] It took 53 days.
+[01:07:53] Now, I can't tell you when this local top's going to occur.
+[01:08:02] I can't.
+[01:08:04] But let's just suppose it's today.
+[01:08:08] Probably not, right?
+[01:08:12] I mean, I have no idea.
+[01:08:15] Uh, I can assure you, I'm the last person to ask.
+[01:08:21] Um, but 53 days from August 21st would coincidentally be mid-October.
+[01:09:59] So, it's just, um, it's just to try to keep people seeing both sides of the story here.
+[01:10:41] Okay?
+[01:10:44] Uh, and you know, maybe you would say it's like it's a form of coping.
+[01:10:53] But I mean, I'm not Look, guys, I don't honestly care so much.
+[01:11:05] I mean, I I've I've bought a little bit of Bitcoin, not enough, right?
+[01:11:15] I mean, arguably not enough for what I would want for the next bull market.
+[01:11:21] I'm not going to like lie to you.
+[01:11:25] Uh, I I like to buy some more before the next bull market, but, you know, this is this is the sort of the the the thing to to consider is that like what if what if this is a a sort of a a similar type of of move here, where you're I mean spread out, I guess, over a longer period of time, right?
+[01:12:05] But what if it's a sort of a similar type of move and you just simply get one final sell off into Q4, the midterm year, bear market for your cycle completes.
+[01:12:47] And the low that ended up occurring in um, you know, in November, December of 2019 just ends up being maybe the final low over here.
+[01:13:06] Again, is it a stretch?
+[01:13:10] Yeah.
+[01:13:12] But if you watched the whole video, I think you could at least see how I made that comparison.
+[01:13:28] Now, again, if you're just looking at the midterm years, breaking above the 200-day moving average in the way that we're breaking above it now, historically is a really bullish thing.
+[01:14:02] So, I'm not here to tell you that it it can't be a bullish thing.
+[01:14:15] What I'm here to say is that despite the type of move that we've seen, if you were to ignore the moving averages and just look at the type of move we had in 2019, and the lower high structure in 2018 where we went into the 9,000s and then the 8,000s and then the 7,000s, and then this time it's been the 90,000s, the 80,000s, and now the 70,000s, right?
+[01:16:35] To see it like that sort of changes the perspective of it.
+[01:17:09] I mean, you can look at the chart and be like, all right, well, maybe the low's in.
+[01:17:15] But there is at least some evidence to consider, hey, it's not like this is so clear cut, right?
+[01:17:47] It's not like it's such a clear cut thing.
+[01:17:54] Again, this is all an academic exercise.
+[01:17:59] It's much simpler just buy Bitcoin every week and and go live your life rather than concern yourself with this too much.
+[01:18:22] But I keep making the videos, you guys keep tuning in, so I will I will be here, right?
+[01:18:59] I'll still be here to provide this opinion, whether people like it or not.
+[01:20:07] But that's something to see.
+[01:20:10] And I mean, sometimes, look, you have to go up to go up.
+[01:20:16] Sometimes you got to go up to go down, as silly as that sounds.
+[01:20:25] And then the other the other question is is, well, did this happen last cycle at all?
+[01:20:39] Right?
+[01:20:41] I mean, was there a time ignoring the moving averages, because again, if you include the moving averages, the answer is no, right?
+[01:21:40] The answer is no.
+[01:21:42] When when we were breaking out like this, the low was in.
+[01:21:51] Ignoring the moving averages, was there ever a time where Bitcoin rallied this amount in such a short period of time and the low was not in?
+[01:22:42] And again, this rally from this green candle here, we just rallied 20% over four days.
+[01:23:44] Did that happen in 2022 before the low was in?
+[01:23:55] Let's go take a look.
+[01:24:25] You can see right here in early September, we had a sizable rally.
+[01:25:22] How big was it?
+[01:25:29] From the low to the high, 23% over six days.
+[01:26:06] So, it has happened.
+[01:26:09] I bet most of you don't even remember that rally from 2022.
+[01:27:00] Honestly, I don't really remember that rally from 2022 and I was making videos every day.
+[01:27:32] But I still can't tell you exactly what I was feeling during that rally.
+[01:27:54] I remember saying that I think we were going to go lower in Q4, and I remember people making videos mocking me for it.
+[01:30:17] Uh, and we had this huge rally and and then it came right back down.
+[01:31:02] And what's interesting is if you take the start of that rally to the actual low, that was 76 day or was it 75?
+[01:31:54] 75 days, right?
+[01:32:02] So, that'd be a bit further out.
+[01:32:06] But for the first capitulation low, it was just two months, 63 days, right?
+[01:32:51] About about 63 days from the start of that rally to essentially the low of the bear market.
+[01:34:04] We just swept the low a couple of weeks later.
+[01:34:08] 63 days.
+[01:34:21] Now, 63 days from the start of this rally puts you in mid-October.
+[01:35:10] Right, mid-October.
+[01:35:19] Now, if you were to take a bar pattern onto this chart and just kind of like overlay it like that, and say, all right, well, we saw this big pop by Bitcoin, let's just try to match it up exactly.
+[01:38:15] See, there's a big pop, and you you sort of bring it to the current cycle, here, you can see that the type of rally that it was, right?
+[01:39:13] Like it was just this massive rally up and then it came right back down.
+[01:39:51] What I what I think happens when you get those types of rallies is you got you have a lot of people that are off you have a lot of people that are that are looking at it, saying, all right, things seem bearish, probably going to get a low in Q4, right?
+[01:41:26] Everyone was right if you anyone who in anyone in 2018 who thought we were going to get low in Q4, they were right.
+[01:42:04] Anyone in 2020 2022 who thought we were going to get low in Q4, they were right.
+[01:42:47] I don't talk about shorting the market.
+[01:43:08] I don't ever short the market.
+[01:43:10] I just don't.
+[01:43:24] I mean, think about it.
+[01:43:29] How many people on the wealthiest people in the world, they're they're not people that they're not short sellers.
+[01:43:53] They're people that are are bullish on their businesses, right?
+[01:44:17] They're not out there shorting businesses.
+[01:44:22] Those aren't the people that are getting the wealthiest.
+[01:44:25] I think it's insane to short this stuff.
+[01:44:48] And this is why I don't talk about it.
+[01:44:59] But imagine you have a lot of people thinking that, sometimes, in order to go down, you have to go up, because the market will go up, it'll liquidate all the shorts, get people to FOMO in, and then it goes down.
+[01:46:17] So, the counterpoint is that in order to go up, you also have to go up.
+[01:46:42] It's just hard to know, you know, how does it reconcile after going up?
+[01:47:06] Do you go up to go down, or are you starting to go up and then you leave people kind of waiting forever that are thinking it it has to go to a new low?
+[01:48:33] But it's just to show you that even in 2022, you know, just a a month or two before the final drop, we had a similar type of rally where we rallied over 20% in just a few days.
+[01:49:58] And and then we gave it all back very quickly.
+[01:50:18] So, the thing is is, you know, as much as I'd like to just sit here, uh, for the next several months and and try to find every reason and and whatnot to to be concerned, you guys see the reasons, right?
+[01:52:19] I mean, you see the reasons and if by the end of the year, it it nothing like that happens, life goes on and I will I will flip bullish and I won't care, right?
+[01:53:01] I mean, I've already got a little bit of Bitcoin from when we went below it in July, when we went below 0.3 risk in July, in early July.
+[01:54:19] And, you know, I I probably would just simply be forced to add more if we don't get that that drop in Q4, because I I don't really feel like I I have what I would want for the next bull market.
+[01:55:01] I have some that kind of helps control the emotions in the rally, but I can't it's like it's it it it reminds me of, you know, these other rallies where in the moment, it just feels like there's no way you could ever go lower, you know?
+[01:57:07] Like in 2018, you know, it just it feels like there's just no way you can go lower.
+[01:57:48] And then somehow you fast forward to Q4 of every midterm year and somehow it always ended up happening.
+[01:58:39] Who knows how it happened, but it always ended up happening, um, and and in in a lot of these cases before you got the final drop, you had to go up first.
+[02:00:26] You had to go up, you had to liquidate people, and then you went down.
+[02:01:21] So that would be the concern, I think, to to sort of express about definitively saying that the low has to be in.
+[02:03:02] And, you know, there's obviously the on-chain indicators and there's like the MVRV Z score and, you know, the terminal the the balance price and the realized price, there's all these things that haven't fully reset.
+[02:03:52] Obviously, you could maybe try to make the case that they don't have to reset because we didn't have a euphoria phase.
+[02:04:47] The counterpoint is that in 2019, 2020, they still fully reset.
+[02:05:35] Yes, it was due to the pandemic, but that's the only example we have, right?
+[02:05:49] That's the only example we have and who's to say they wouldn't have reset without the pandemic?
+[02:06:01] Who's to say something else wouldn't have happened that would have caused a a similar outcome?
+[02:07:07] So, that is, you know, the the the dubious speculation I have for your day.
+[02:07:44] I, you know, I hope that these videos this year have been useful.
+[02:08:08] I know right now it it might feel like, you know, I I know there's certainly a lot of hate directed directed my way and I'm I'm kind of used to that, honestly, at this point.
+[02:11:37] Uh, but just know that we have seen these rallies in the past, and there are times where it wasn't over yet.
+[02:15:28] When looking at moving averages, it was.
+[02:15:37] Okay, like when looking at uh things like the 200 day moving average, it was.
+[02:17:09] Um, but in 2019, which we've made the case for a a comparison, you know, you can see that we we had this big spike up only to come right back down.
+[02:19:35] So, I think what I would be looking for in order to like try to pivot one way or the other is at some point, you know, Bitcoin will retrace something, right?
+[02:22:42] And you can see that when it retraced in 2019, it was unable to hold the 200 day as support.
+[02:23:14] It tried to hold it for a couple of weeks, but it was unable to.
+[02:23:42] In 2023, in 2023, we did hold the 200 day as support.
+[02:25:29] You see that?
+[02:25:31] We can we clearly held it as support.
+[02:26:09] Um, so that's that's arguably what I would be sort of looking at here is whenever you do get the retrace, are we able to stay above the 200-day moving average over the next couple of weeks?
+[02:27:09] In one week, anything can happen, right?
+[02:27:26] I mean, we saw that in 2019, we saw it in 2022, Bitcoin rallying up 20% basically in a single in three or four days, we've seen that before.
+[02:30:17] What's important is what happens over the next say two weeks.
+[02:31:00] And if Bitcoin is still holding above the 200-day moving average in say a couple more weeks, then I would argue at that point the odds really start to go up that that the low would be in.
+[02:32:00] But at this point, it's just too early to know.
+[02:32:07] Like it's too early to know for sure, given the context of what we've seen previously.
+[02:32:41] But those are my thoughts.
+[02:33:04] If you guys like the content, make sure you subscribe, give the video a thumbs up.
+[02:34:02] Again, check out the sale on Into the Cryptoverse Premium, and if you want to go to the conference, uh again, check it out.
+[02:36:12] Ticket prices are going to go up on September 1st and the conference will be November 20th through the 22nd.
+[02:37:12] Thank you guys for tuning in, subscribe.
+[02:37:16] I'll see you guys next time.
+[02:37:19] Bye.

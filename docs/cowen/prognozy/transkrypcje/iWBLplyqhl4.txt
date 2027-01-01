@@ -1,0 +1,295 @@
+[00:00] Hey everyone, and thanks for jumping back into the cryptoverse. Today, we're going to talk about Bitcoin.
+[00:05] And I'm going to reflect some on on what has happened and and perhaps how that affects things moving forward.
+[00:15] One of the things to always do when you do get something wrong is to go look to see what other people are talking about.
+[00:30] Um, because after all, it is a market.
+[00:32] And it is the different opinions that make up that market.
+[00:36] And as I've said before, we all represent the market.
+[00:40] And we're all going to get things wrong at times, as I was as again, as I've said before, I I was wrong about Bitcoin not being able to get past the May high, which it which it has, right?
+[01:03] Like it it has gone above it.
+[01:05] And one of the cool things about um, you know, we're we're doing this conference in November, although, you know, right now, obviously, I know that's not probably the thing on everyone's mind.
+[01:17] Uh, but we do have a couple of new speakers, um, in line with the idea of making sure we hear all sorts of different opinions of people, especially people who have been more so on the right side of of where things are.
+[01:37] Uh, we have Michael Saylor coming to the conference.
+[01:43] So that's pretty big news.
+[01:45] And we also have Grant Cardone coming to the conference, which is also really big news.
+[01:52] So, thanks to both of them for agreeing to speak at the conference.
+[01:58] Let's go ahead and jump in.
+[02:00] So, Bitcoin's currently trading at $86,000.
+[02:06] So, what's interesting about this is I was trying to like put the pieces of the puzzle together, right?
+[02:26] And the pieces of the puzzle were as such.
+[02:30] I thought that going into the end of the year, right?
+[02:34] Like starting a couple of months ago, that we would likely see energy prices go up.
+[02:44] So, I thought energy would go up.
+[02:48] From there, I thought that because energy prices were going up, I thought that yields would go up because the Fed would be initially unwilling to hike rates.
+[03:10] So, from there, I thought yields would likely go up.
+[03:22] Now, because of that, because energy going up would lead to yields going up, I thought the dollar, or sorry, I thought the Fed would then raise rates to combat higher yields.
+[03:47] So, the Fed would then raise rates starting in September.
+[03:59] And then, I thought because the Fed would raise rates, the dollar would then go up.
+[04:22] Which is fascinating to me.
+[04:28] I got all these things right.
+[04:30] But none of those things really matter for a lot of people that watch this.
+[04:36] I mean, obviously, I'm I've been bullish on energy and I know some people own own the energy market as well.
+[04:47] But a lot of this stuff I was using to understand what Bitcoin would do.
+[04:59] And I said, "All right, well, if energy goes up, and if yield which will cause yields to go up, which would make the Fed raise rates, which would cause the dollar to go up, therefore, Bitcoin would go down." Right?
+[05:27] That didn't happen.
+[05:32] Now, if you look at energy prices, right?
+[05:39] If we go look at XLE, for example, that's what I I mainly track here.
+[05:49] Um, energy has has actually had a really good move over the last few months.
+[05:58] And yields went up, right?
+[06:03] If you look at at say like the 10-year yield, we talked a lot about the 10-year yield running to about 5%, which it now has.
+[06:17] The 30-year yield going and setting new highs, which it has, that force the Fed to raise rates, if you look at at interest rates.
+[06:33] Um, so I think we're I need to figure out how to add that on here.
+[06:40] But if you look at interest rates, then um we saw that interest rates went up.
+[06:56] And then, when the Fed raised rates, the dollar, of course, started to show strength once again.
+[07:11] Now, what's interesting about the dollar chart is I was thinking, "All right, we're going to have we have a low, we've got a higher low, we're going to have another higher low." And upon that higher low, Bitcoin should start to show weakness.
+[07:54] So, if you overlay Bitcoin, this is where I got it wrong, right?
+[08:04] Like this is this is where I got it wrong.
+[08:09] I was looking at at this thinking, "All right, the last time the dollar sort of put in that double bottom pattern, it corresponded to Bitcoin's local top." This time, we got that double the double bottom pattern again, but instead of Bitcoin dropping like I thought it was going to do, instead, Bitcoin went up with the dollar, right?
+[09:00] So, you see there's like a divergence there.
+[09:06] The dollar went up in May and then Bitcoin went down after the double bottom.
+[09:17] This time, the dollar went up like like it did back then, but then Bitcoin followed.
+[09:37] So, something changed, right?
+[09:44] Like something clearly changed.
+[09:50] Now, if you ignore all that stuff, which is reasonable, right?
+[10:02] I mean, I I don't really think you have to have a narrative to justify anything.
+[10:13] If you ignore all that stuff and you just look at the Bitcoin chart, Bitcoin formed a low in February, when it normally does, right?
+[10:39] Like when it normally does, February of the mid-term year, you can see that it's kind of done that time and time again.
+[10:52] It also did it all over here in uh 2014 as well.
+[11:03] So, February, let me change this to a weekly chart.
+[11:21] So, you have your February lows.
+[11:27] And then, following the February low, you have your summer low, right?
+[11:39] Your summer 2018, summer 2022, and then summer of 2026.
+[11:58] So, all of that lines up.
+[12:05] And it was because of that I said, "Well, look, normally what happens in the second half of mid-term years is Bitcoin rallies.
+[12:28] Uh and then it comes back down.
+[12:35] And then once we get into the fourth quarter, we get a drop that no one ever anticipates.
+[12:47] And and then we'll be on our way." Right?
+[12:55] And normally, you would expect about a 40% rally, right?
+[13:06] If you look at 2018, it was a 40% rally off the lows like 45%.
+[13:17] 2022, it was about 40%.
+[13:24] And so, I said, "All right, well, you know, maybe we could go up 40% from the lows." I said this back in July, thinking that we could have that.
+[13:41] But then it didn't happen in July.
+[13:49] Right?
+[13:51] So, I was thinking, "All right, if we're going to follow 2018, you'll have that counter-trend move in July.
+[14:14] And then you'll come back down." What what what happened is we got a barely anything.
+[14:32] And then it didn't break up until August.
+[14:39] So, that's kind of where I started to get offkilter a little bit because that's where things really started to diverge some.
+[15:00] Um because Bitcoin from the low has now rallied all the way up 50%, which is a bigger move up after a summer low than we saw in the last two mid-term years.
+[15:35] So, something clearly changed.
+[15:42] Furthermore, not only is it different in that sense, but also Bitcoin set a higher high, right?
+[16:04] So, in from the summer rally of 2018, it was a lower high.
+[16:15] And the summer rally from 2022, it was a lower high.
+[16:29] So, for me now, like I'm looking at this and thinking like, "All right, well, something clearly changed in in you know in in the markets because the dollar went up, Bitcoin went up with it." Now, in some ways, perhaps Bitcoin is a little bit more correlated to traditional markets now because of the ETFs.
+[17:21] And traditional markets and mid-term years often can stay bullish uh even into late September.
+[17:35] In fact, we actually saw that happen the last two mid-term years.
+[17:47] Right?
+[17:48] The last two mid-term years.
+[17:51] If you look at September of 20 Sorry, not last one.
+[18:03] The last one was in It was the drop started in August.
+[18:09] If you look at September of 2018, um the stock market found a high on September 21st.
+[18:29] And then it had a 20% drop.
+[18:36] And then in 2014, the stock market found a high on September 19th.
+[18:59] before a 10% drop.
+[19:07] Right?
+[19:09] So, you have examples in the past where the stock market started that drop.
+[19:40] But that doesn't mean it has to.
+[19:45] Uh, there are mid-term years where the stock market does not top out in late September.
+[19:57] I believe 2010 uh is an example where the stock market found or sorry, where was it?
+[20:10] 2010, the stock market found um a low in early July.
+[20:30] And then went up into the end of the year, rather than getting that correction.
+[20:47] So, it it's not like there has to be a correction because it's happened in three of the last mid-term years.
+[20:59] If you go back to four mid-term years ago in 2010, there wasn't a correction.
+[21:14] Now, that was also coming off the back of the financial crisis, where the market had already dropped like over 50%.
+[21:30] But it does go to show you that you don't always get one.
+[21:36] So, because of this move, right?
+[21:51] Like I I have to be a little bit more open-minded now, uh to you know, to where Bitcoin goes from here.
+[22:06] The last time, arguably, the last time I was this wrong about something, right?
+[22:25] I get I get things wrong all the time.
+[22:29] Who are we kidding, right?
+[22:31] But the last time I was this wrong about something was in 2023.
+[22:45] So, in 2023, I I said that I I thought that Bitcoin would not exceed $35,000 for the rest of the year.
+[23:07] I thought that 35k would would basically be as high as it would go.
+[23:18] And um we clearly broke through that.
+[23:25] And and that was like the last time where I really, you know, uh felt the wrath, right?
+[23:45] Felt the felt the internet's wrath, was probably like late 2023, around October.
+[24:02] So about three years ago, almost exactly three years ago is is where that happened.
+[24:19] And perhaps the same thing is happening now, right?
+[24:33] Where, you know, and by the way, in October of 2023, when Bitcoin broke through, I did the same thing that I did today, like I made a video, I said I was wrong, and I just moved on with my life, and I I tried to regroup and and and reassess.
+[25:01] As it stands right now, you know, Bitcoin has broken through.
+[25:12] And unless that changes, then I have to respect like the new structure of the market.
+[25:27] I I cannot, you know, unwind this in my mind.
+[25:35] The only thing that would change something is if this were completely retraced, which at the current time, I don't really feel like I have any type of authority to suggest that something like that would happen because I didn't predict the breakout in the first place, right?
+[26:10] A lot of times it it it's convenient for people who were wrong about something to then try to figure out like, well, why uh you know, why does it have to like why does it have to then come back or or do something that they initially thought?
+[26:50] And so, I don't really feel like I have the authority at this point, right?
+[27:00] Like the credibility to to suggest that and so I I think it would be more prudent to listen to other people's views about what's happening right now um rather than mine, because I didn't predict this move in the first place.
+[27:46] So, if I didn't predict it in the first place, then I'm scrambling to figure out what's happening, whereas there's other people uh that are not scrambling to figure out what's happening.
+[28:13] Perhaps they were able to foresee this uh better than me.
+[28:28] In which case, it's better to to figure out what they're thinking and what they're saying than to, you know, listen to someone who was wrong.
+[28:57] And that doesn't mean that like my opinion is never valid in the future.
+[29:05] I'm not I'm not suggesting that.
+[29:08] Um, I I do think, you know, at times I can have good runs, but what it means is that when you find yourself on the wrong side of the market, uh there's there's usually something you're missing, right?
+[29:36] And and I'm, you know, still trying to figure out what that is, right?
+[29:48] So that's what I would argue.
+[29:56] You know, and I I've I've gone through and I I've looked at at what is Bitcoin done uh during past rate hikes?
+[30:20] Because my thinking was this, and and I think this is where I really really went wrong, okay?
+[30:38] I thought that when the Fed was forced to raise rates, that Bitcoin would reprice lower, because I thought that Bitcoin would not like the rate hike, right?
+[31:07] I I thought it would react negatively to that rate hike, and the dollar going up.
+[31:26] But that is actually not rooted in the data.
+[31:43] And that is where I went wrong.
+[31:49] Because if you look at what Bitcoin did after the other rate hikes that we had, the first so, if you look at like the rate hiking cycles, if we go look at um interest rates, the Fed funds rate.
+[32:20] What you'll notice is that there's since Bitcoin's been around, there's been a couple of rate hiking cycles, right?
+[32:38] One started in December of 2015, and then another one started in March of 2022.
+[33:04] And when we had the first rate hike of a rate hiking cycle, Bitcoin did not go down.
+[33:38] Immediately.
+[33:43] And in one case, the bottom was already in.
+[33:53] If you look at Bitcoin's ROI after the first rate hike of a rate hiking cycle, this is December 2015.
+[34:43] This is March of 2022.
+[34:55] So, those were when we had the first rate hike of a rate hiking cycle, and I was thinking, "All right, well, a rate hike in the short term is probably bearish, but over a longer period of time would be bullish, because a rate hike just means the economy's fine.
+[36:00] So, that's what I thought would happen.
+[36:03] I thought Bitcoin would reprice and but it would actually be okay and it would just spook people in the short term.
+[36:13] So, from there, I was looking at, all right, well, what did what did Bitcoin do after the first rate hike in a rate hiking cycle?
+[36:31] And you have the December 2015 line, Bitcoin went a little bit lower, but the bottom was already in, right?
+[37:04] Like Bitcoin continued higher after that.
+[37:11] You can even extend it out.
+[37:16] And then if you look at the other rate hiking cycle, March 2022, Bitcoin actually went up initially.
+[38:15] So, if I had been a little bit more rigorous in my thought process around this rate hike, perhaps I would not have come to the conclusion that Bitcoin would have to then reprice.
+[37:41] Okay?
+[37:57] So, from there, if you look at the current one, the current first rate hike of this rate hiking cycle, which is arguably is it even the first rate hike or is it just kind of a continuation from the past one?
+[38:43] Bitcoin has also gone up.
+[38:59] But that doesn't mean it has to follow either of these other paths.
+[39:15] What I'm showing you is that in one of these paths, the low was in.
+[39:34] Already.
+[39:37] And in the other one, it obviously wasn't.
+[39:46] But, you know, it it took about three more months for Bitcoin to to or not I mean it didn't take three more months, but you can see that Bitcoin sort of fell off.
+[40:17] But that was going into the uh into the summer low, right?
+[40:27] Which Bitcoin already had that, right?
+[40:32] Bitcoin already had that big drop into the summer low.
+[40:42] So, looking at this, you can take the average of the last two.
+[41:03] You can see that Bitcoin is clearly outperforming the average of the last two and had I looked at March of 2022, uh without you know, without the the the the drop into the summer, I could have looked at that and known that there was a good chance that Bitcoin could in fact break out, especially if you couple that with the golden cross that Bitcoin had.
+[42:15] Right?
+[42:16] I mean it was kind of like the perfect storm for it to happen.
+[42:25] You had the golden cross, we said after the golden cross, Bitcoin normally dumps, and then it rallies again, and then we wait to see if it's a higher high or a lower high, and in this case, it was a higher high.
+[43:08] So, you're coupling that with a rate hike and it's doing almost the same thing it did after one of the other rate hikes that we had.
+[44:02] And again, in one of these cycles, while we did go lower, the bottom was already in, right?
+[44:37] Because in in the 2015 cycle, Bitcoin did go back down um into about day 90, but it was only about 30% down from where the rate hike occurred, which would still not, I mean, you know, if you're just kind of averaging that out, like that's still not necessarily a new low in the market.
+[45:17] And then I thought, well, I don't really like comparing it to the first rate hike in the cycle because, you know, is this really the first rate hike?
+[46:05] Maybe it is.
+[46:12] I mean, by the technical by the technical definition, it is because we shouldn't assume that rates have to always go back down to zero before we start counting it to be the first rate hike in a cycle.
+[46:50] Right?
+[46:51] I mean, there's plenty of times throughout history where they raise rates, it comes back down, but then they just raise rates again and they don't go all the way back down to zero.
+[47:20] If that makes sense.
+[47:35] So, I was like, well, have there been any rate hikes in September of a mid-term year?
+[48:16] And what happened then?
+[48:20] So, then I went and looked at that.
+[48:38] And I was like, okay, we've got an example here, September 2018, the Fed raised rates.
+[49:47] Bitcoin didn't drop.
+[49:51] I mean it did a later, but it by then then it was putting in lower highs.
+[50:09] They this is a higher high.
+[50:15] It didn't immediately drop after a rate hike in September of 2018.
+[50:41] And in September of 2022, it also did not immediately drop.
+[50:57] In fact, in September of 2022, after the first after that not the first rate hike, but after the rate hike in September 2022, Bitcoin went up.
+[51:56] Just like it has in September of 2026.
+[52:13] September of 2026 has gone up more.
+[52:32] Even if Bitcoin experienced downside in say like month two or something, because if you look at at history after rate hikes, um in the mid-term year or after the first rate hiking cycle, Bitcoin tends to do pretty well for like the first month or so after that.
+[53:49] You can see that what happened in 2022 is we had the FTX collapse, and Bitcoin then went down about 15% from where the rate hike occurred.
+[55:05] Well, 15% from where the rate hike occurred, I don't even know exactly.
+[55:54] I mean it's somewhere over here, right?
+[56:08] Would not even be a new low, right?
+[56:19] Like that wouldn't even be a new low.
+[56:22] So, because of all that, right?
+[57:04] Like I I have to reassess, right?
+[57:26] Like I have to like look to see where we are now.
+[57:51] And at this point in the short term, I don't think you defer to me.
+[58:24] I I think you defer to to those that were calling for this and go see what they have to say.
+[59:08] If Bitcoin were to show weakness in like a month or two, then you come back and you look at at some of these charts to try to get an idea of okay, like if if we do go back down, you know, how much further could we go?
+[01:01:21] Could it be a higher low?
+[01:01:24] And certainly with a higher high, I have to be open-minded to the next drop, whenever it occurs, being a higher low.
+[01:03:00] The other thing that I I sort of was looking at with the dollar and and kind of like trying to like figure out like what happened, I saw this pattern.
+[01:22:20] And and this pattern sort of reminds me of of USDT dominance.
+[01:22:36] I'm sure everyone else um has, you know, is is familiar with USDT dominance.
+[01:22:58] But the dollar had a big drop, consolidated, and then had another drop down.
+[01:23:44] And what's interesting is that the dollar is sort of like testing these prior highs and it's actually gone below these prior highs like, you know, where it sort of built out this base.
+[01:24:25] It built out this massive base and then it it sort of broke through those prior highs and it formed a double bottom.
+[01:25:29] And now the dollar is actually heading back up.
+[01:25:56] But what's interesting is if you look at that pattern, right?
+[02:08:00] Like if you look at this pattern right here, it it's actually not that different from USDT dominance.
+[02:16:34] So if you look at at USDT dominance, it's kind of like the same pattern in a way, um where you have sorry, you have like your initial drop by USDT dominance, and then you get another drop to kind of connect these dots.
+[02:30:57] And then let's suppose there is a brief correction in October.
+[02:32:51] Maybe USDT dominance goes back up, but that doesn't mean it has to immediately continue up, like perhaps it comes right back down.
+[02:35:10] So, the things to sort of look out for later this year.
+[02:36:26] And and again, in the short term, in terms of how high could Bitcoin go, I would encourage you to defer to other people who are on the right side of the move rather than to me, because I don't know.
+[02:39:56] I don't know.
+[02:40:02] You know, I only the only time I bought Bitcoin, uh that I thought it was a good idea this year was back in July and below 0.3 risk, and that's what I did, but it only lasted for 5 days.
+[02:42:33] So, you know, I got some, but not a ton.
+[02:44:03] Um, because I thought we would spend more time below the 0.3 risk level.
+[02:45:18] So, from here, in the short term, I would defer to others who have a better handle on, you know, the current move that we're in.
+[02:51:30] If we do see weakness later in the year, I would not automatically assume that it has to be a lower low, it could resolve to a higher low, like a macro higher low.
+[03:03:00] Um, I'm just seeing, you know, I think one of the things with Bitcoin too is that the final weakness historically in mid-term years has occurred after the midterms, in fact, right?
+[03:05:07] So, looking at um, you know, the midterms in 2022 and in 2018 and in uh 2014, right?
+[03:22:46] Like the the the final weakness occurred after the midterms rather than before.
+[03:23:44] So, if you're looking for a macro higher low to print, then perhaps after the midterms is when it potentially could be kind of in line with what it's done previously.
+[03:29:43] So, we'll see what happens.
+[03:31:01] Obviously, there's still the questions about things like, you know, the realized price.
+[03:31:54] Will Bitcoin go below the realized price?
+[03:32:04] Uh and and that sort of stuff.
+[03:32:44] I have to be a student of the market and and just say, you know, unless you get a retrace here quickly, then I have to defer to the market that's showing me a higher high, right?
+[03:52:19] So you have the lower lows, higher high.
+[03:57:33] I I can't I can't be as deterministic as I as I was.
+[04:02:18] Um so we'll see how this how this plays out.
+[04:07:37] And again, like I I I think that my my mistake that I made was sort of putting the pieces of the puzzle together and being like, okay, well, all of this will lead to a rate hike, which will then be bearish for Bitcoin.
+[04:22:42] But none of the data suggests that a rate hike has ever been immediately bearish for Bitcoin.
+[04:25:38] In September of the last two mid-term years, Bitcoin did fine for a month or two after the rate hike.
+[04:27:08] In the first rate hike of a cycle, Bitcoin was okay at first, in and at least one of those cases, and the other case that it wasn't okay at first, the low was already in.
+[04:36:26] So, I think my mistake was assuming that a rate hike would cause Bitcoin to immediately reprice when I shouldn't have assumed that, right?
+[04:47:04] I shouldn't have assumed that and historically if there is weakness after rate hikes, it's not for a couple of months, right?
+[05:05:39] A month or two before that were to to happen.
+[05:07:22] So, I think in the short term, defer to those that the got this move right.
+[05:13:00] We'll see how high it goes.
+[05:16:32] If there is weakness that kind of comes up in, you know, later in Q4, then I would be a little bit more open-minded as to where that low, you know, has to be, right?
+[05:25:31] Like not not assuming that it has to be a a lower low.
+[05:27:00] And I mean if it is, it is, but not making that assumption right now, uh, but being more open-minded to, you know, a different potential outcome.
+[05:37:37] And by the way, there is, you know, I've talked a little bit about some of the other markets that have showed some of these patterns before, and, you know, one was gold, right?
+[07:48:47] Where and this was where I also went sort of a right because I was looking at this gold pattern as well and saying, all right, well, when gold had sort of this top and you had sort of a low and then a slightly lower low, I was kind of assuming that Bitcoin would kind of follow suit and that we would come back down into the four-year cycle low, and that this would be a lower high.
+[08:09:47] And what's interesting back then though, is that silver did put in a new high.
+[08:14:48] Silver did put in a new high, but when it came back down later, it did not put in a new low.
+[08:24:19] Right?
+[08:25:46] So, I mean eventually it did, but that was because of of other things that were affecting the metals markets.
+[08:28:49] The the stock market was turning back up by then.
+[08:30:10] Like risk assets were doing fine.
+[08:31:06] But if you look at silver, you can see that it set a higher high, but it didn't go take out the prior low.
+[08:44:03] So, that's why I think people should be open-minded that if you do get, if you do get any weakness, you know, later on in Q4, I would be a little bit more open-minded about like where that would would sort of land.
+[08:55:00] Um again, at the end of the day, I mean historically the right thing to do with Bitcoin is to just DCA it throughout the second half of the mid-term year, and and then just hope for the best, right?
+[09:12:00] And, you know, I did the same thing in 2018 and 2022, and I DCA'd, felt like a genius, and then I got wrecked in 2018.
+[09:16:00] Same thing in 2022, got wrecked.
+[09:27:00] 20 and and by the way, in 2022, my mistake was just assuming it it was going to go a little bit lower.
+[09:42:00] Um, and then in 2026, I started to DCA below 0.3 risk, and it lasted all of 5 days.
+[10:11:00] Because after it started to move up, I was like, I'm not going to chase it, it's probably just going to come back down.
+[10:14:00] And then just just never did.
+[10:16:00] Um, so we'll see what happens.
+[10:19:00] I mean, as it stands right now, it the the the burden of proof has shifted to the bears rather than the bulls.
+[10:33:00] The bulls have kind of proven a higher high, and now it's the bears who have to prove anything if, you know, if there is going to be weakness at all uh in in the fourth quarter.
+[11:04:00] So, we'll see, you know, and and by the way, if weakness were to show up, I I think it would have to correspond to a correction in stocks.
+[11:15:00] Because if you don't get a correction at all in the stock market, I I think it's unlikely that Bitcoin would go that much lower, because it was always a correction in the stock market that caused Bitcoin to get that final sell-off.
+[11:36:00] And now, if Bitcoin if the S&P were to just have a 10% drop, I don't think that would be sufficient to take Bitcoin to a new low.
+[11:51:00] I I think you'd have to have a a much larger drop for the S&P uh to take Bitcoin further down.
+[12:05:00] So, we'll see what, you know, we'll see what the S&P does.
+[12:08:00] I mean, as as it stands right now, um, you know, the Nasdaq, if you look at the Nasdaq, it is back up to a new high, which is kind of in line with prior mid-term years.
+[12:35:00] I mean there's a lot of times in September uh or so of of the mid-term year, the Nasdaq is trading at new highs, right?
+[12:49:00] In in September, so that's not like that unheard of, right?
+[13:03:00] For uh, you know, for that to happen.
+[13:07:00] But those are my thoughts.
+[13:10:00] I'm just trying to sort of regroup here and acknowledge where I went wrong.
+[13:21:00] And where I went wrong, like my thesis was that rising energy prices would cause the long end to go up, which would cause initially the Fed to not raise rates because they would think, oh, it's okay, then they would raise rates in September, then the dollar would go up, and then Bitcoin would reprice down because of the rate hike.
+[14:15:00] But the rate hike causing Bitcoin to immediately go down arguably was not rooted in the data, and I think that was my mistake, and I hope that in the future I can learn from that mistake so as to not make that same mistake again.
+[15:15:00] And now, I will just more so defer to the market structure of Bitcoin rather than get so deterministic about it, because as it stands now, this is a a higher high.
+[16:06:00] And I have to I have to respect that.
+[16:09:00] So, that's the the content for today.
+[16:11:00] If you guys like the content, subscribe, give the video a thumbs up.
+[16:15:00] And if you want to come listen uh to other opinions as well, uh we are having the first ITC conference in Miami, uh the main conference day is November 21st, and we have a lot of great speakers.
+[16:21:00] We've got Michael Sailor coming, Grant Cardone, um, Sim, we've got Mark Yusko, Alessio, James, Michael McGloin, Guy, Rob, Gareth, David, uh Jason, Leah, Tom, FA, Randy, Evan, uh Dana, Matt Crosby, and Mauricio.
+[17:09:00] So, we've already got a pretty good lineup of speakers.
+[17:16:00] So, I hope to see you guys there.
+[17:21:00] And and hopefully, you know, by having other people in the room as well, you can listen to other opinions and then help form your own opinion as to where the markets are going to go.
+[17:36:00] But that'll wrap it up.
+[17:38:00] Thank you guys for tuning in.
+[17:40:00] I will see you next time.
+[17:43:00] Bye.

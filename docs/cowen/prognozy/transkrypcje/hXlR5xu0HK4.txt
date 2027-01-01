@@ -1,0 +1,45 @@
+[00:00] Hey everyone, and thanks for dropping back into The Cryptoverse.
+[00:04] Today, we're going to talk about the Bitcoin MVRV Z-Score.
+[00:09] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and also check out the sale on Into The Cryptoverse Premium at intothecryptoverse.com.
+[00:20] In this video, we're going to be discussing the MVRV Z-Score.
+[00:25] And the MVRV Z-Score is simply calculated by taking the market cap of Bitcoin minus the realized cap, and then dividing that by the standard deviation of the market cap.
+[00:38] One of the things I like about this indicator is that, I mean, it's not always the best at like telling you exactly where the top is going to be.
+[00:46] If you look at the past several cycles, like in 2013, you can see it went all the way up to like nearly 10, around 10 that the MVRV Z-Score.
+[01:03] And then in 2021, it actually topped out at around like 7 or so.
+[01:10] And then last cycle, it barely went up, right?
+[01:13] It topped out at around like 3, which as we've said, is kind of similar to the 2019 style top, right?
+[01:21] That apathetic top.
+[01:22] But what I like about the MVRV Z-Score is that when it resets, which it does approximately every 4 years, it is you know, it tends to be a fairly attractive accumulation zone.
+[01:31] So after the bull market that Bitcoin had in 2011, the MVRV Z-Score reset and it went below zero.
+[01:40] Okay?
+[01:40] You can see it went below zero, and while it was below zero, that's where you know, the market reset.
+[01:47] Now, look at it in 2015.
+[01:50] You can see in 2015, the MVRV Z-Score went went below zero in October and then it went a little bit below that again in January.
+[02:00] It stayed below it for a good part of 2015.
+[02:06] And then it went up and then you look back and you're like, all right, well, went it went below zero, that was a fairly attractive time to accumulate Bitcoin.
+[02:16] And then in 2018, you can see it it fell below zero, and that ended up being a fairly attractive spot to accumulate Bitcoin.
+[02:30] It also went below zero in 2020 during the pandemic.
+[02:36] And then again, in 2022, the MVRV Z-Score went below zero in the summer, right?
+[02:45] So it was in the summertime, and then it basically stayed mostly below zero until essentially 2023.
+[02:54] And then finally, where does that leave us today?
+[02:56] Well, to give you an idea of where it is today and where it was previously, it topped out, you know, between 3 and 4.
+[03:07] Right now, it's at around 0.35.
+[03:13] So it's actually getting relatively close to that zero mark, and just remember, below zero has historically been a fairly attractive time to accumulate Bitcoin.
+[03:22] The other thing I'll I'll remind people of as well is with with Bitcoin and the on-chain indicators, it is highly unlikely, unless you get a repeat of the pandemic, which is not really base case here, but it's highly unlikely that you would go to these levels and then only stay there for a day.
+[03:49] Okay?
+[03:50] If you look in 2022, Bitcoin stayed below the MVRV Z-Score for the most part between June and 6 months later, January.
+[03:56] Now, it did pop above it for a few weeks here and there, but for the most part, it was down there for a while.
+[04:02] That was in 2022.
+[04:08] In 2018, we were below the we were below zero, essentially from November of 2018 until April of 2019.
+[04:22] So you're talking about like 5 months approximately.
+[04:29] And then in the cycle before that, we were basically below it from late 2014 until late 2015, about a year.
+[04:36] So what it shows is that you know, a lot of times the investments, the best investments that you make are the quiet investments, like the the the the things that you're buying when people just don't care about it and it it's just ignored.
+[05:07] And that's why I say accumulating Bitcoin in the second half of mid-term years often works out.
+[05:13] Now, again, you know, if you started accumulating at the very beginning of the second half of mid-term years previously, then you know, kind of hit or miss on whether the MVRV Z-Score had fully reset, but a couple of years later, none of that mattered anyways.
+[05:32] So I I think this is just one of those indicators.
+[05:35] It's just another one to have in your toolkit and to keep an eye on it and and say, you know what, this thing historically resets and and from those reset levels it then begins a a new bull market, which again could very well line up with that four-year cycle.
+[05:58] We're going to wrap it up there.
+[05:59] We're going to keep this video short and sweet.
+[06:01] If you guys like the content, make sure you subscribe, give the video a thumbs up, and also check out the sale on ITC Premium at intothecryptoverse.com.
+[06:17] I'll see you guys next time.
+[06:19] Bye.

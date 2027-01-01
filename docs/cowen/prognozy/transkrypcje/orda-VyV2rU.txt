@@ -1,0 +1,224 @@
+[00:00] Hey everyone and thanks for jumping back into the crypto verse.
+[00:05] Today, we're going to talk about Bitcoin, the upside down.
+[00:10] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up and also check out the sale on into the crypto verse premium at intothecryptoverse.com.
+[00:21] And as a reminder, we are hosting the first Investing Through the Cycles Conference on November 21st.
+[00:28] And as I mentioned yesterday, two of the speakers that just confirmed they're coming are both Michael Sailor and Greg Cardone.
+[00:36] So I'm honored to have them at the conference and to have voices that hopefully, you know, sort of encompass a well-rounded view of the markets and from two people that have frankly a lot more experience in markets than I do.
+[00:53] So I want to talk a little bit about Bitcoin and you know, what what I've sort of talked about the last few days is is like this weird feeling of like, you know, like I I came up with a thesis and and it felt like it was being validated every single day with yields going or with energy prices going up.
+[01:17] And and therefore, yields going up.
+[01:21] And one of the interesting things is if you look at at the price of oil, right, the price of oil is sort of stair-stepping higher right now.
+[01:27] So I'm not getting into politics, frankly.
+[01:34] Like I don't I don't like to.
+[01:36] But, obviously, geopolitical conflicts affect energy prices, right?
+[01:46] And there's not the only thing that affect energy prices, but it's one of the things.
+[01:52] And with a rising with rising energy prices, um and Trump President Trump saying that they're really not looking to get this resolved until after the midterms, then I feel like I have to be in the camp that energy prices are simply going to continue to go higher.
+[02:26] Now, the reason why that isn't theoretically, right?
+[02:30] I mean, because I I've I've been wrong, right?
+[02:33] But theoretically, the reason why that's an issue for for risk assets is because um rising energy prices will cause the long end of the oil curve to go up.
+[02:55] And now you can see that the 10-year yield is now at 5.1%.
+[03:00] So, what's what's happening right now is the Fed is not raising rates fast enough to deal with what's going on with the long end.
+[03:22] Now, that might sound kind of weird because you're like, well, they just raised rates 25 basis points, isn't that enough?
+[03:31] Unfortunately, the answer as it stands right now is no.
+[03:40] And let me explain why.
+[03:43] Okay, I want to explain why.
+[03:46] If you go we have this workbench on the website, right?
+[03:52] And what you can do is, you know, you can obviously add add a lot of different metrics and and we'll add the the interest rates by the Fed and we'll also add on here uh yields, treasury yields and we'll sort of change this one to be um the two-year.
+[04:22] Now, if you look at I I like how I can just make videos about Bitcoin and then end up not talking about Bitcoin hardly at all.
+[04:32] Uh but you guys will hopefully understand why when you when you look at at it like this, and let's assume for a moment that the two-year yield is roughly equivalent to the neutral rate, okay?
+[05:07] So, if the neutral rate is this abstract concept for when the Fed funds rate is above the neutral rate, the economy slows down.
+[05:35] And if the Fed funds rate is below the neutral rate, then the economy starts to heat back up.
+[05:51] Now, the Fed follows the two-year yield.
+[06:05] If you're an economist, you might argue that it's more of a reflexive relationship and perhaps the Fed is not following the two-year yield, but the two-year yield is just pricing in Fed expectations before they happen before they happen and they were going to do it anyways.
+[06:33] But, if you look at the chart, generally speaking, the Fed follows the two-year yield, right?
+[06:51] That's what generally happens.
+[06:57] What's been different this time is that they've been very slow to respond, right?
+[07:11] Really slow.
+[07:14] And it's not entirely different, right?
+[07:17] They have been slow in the past.
+[07:22] Like if you look at at 2021, you can see that the two-year yield was really starting to go up in like late September or sorry, late 2021.
+[07:44] But the Fed didn't start following it until about six months later.
+[07:53] And you could argue that they're kind of the same thing started happening again, but the reason it's different is because once they started the rate hiking cycle, they generally were following the two-year yield.
+[08:24] And when Powell was chair of the Federal Reserve, they actually got the Fed funds rate above the two-year yield for a number of years, right?
+[08:48] I mean from like 2023, from from mostly like late 20 or early 2023 until um until January 2026.
+[09:27] For the most part, the Fed funds rate was above the two-year yield.
+[09:35] So when you think about like why did Bitcoin not have a parabolic rally last cycle?
+[09:44] Why was there no altcoin season?
+[09:50] Why was there no speculative rotation?
+[09:56] It was because monetary policy was restrictive.
+[10:04] And in order to have those rotations that you want, you need looser monetary policy.
+[10:20] But then starting in March of 2026, the two-year yield started to go back up, but the Fed didn't follow.
+[10:48] And other Central banks did, by the way.
+[10:53] The the, you know, Bank of um the Central Bank of New Zealand where I just was, they raised rates before the Fed.
+[11:15] The Bank of in Australia raised rates, the ECB raised rates, uh the Bank of Japan, they've been raising rates.
+[11:34] The Fed kind of were were were late to the party in in the rate hiking cycle.
+[11:51] And so they waited from March until September, about six months, before they were willing to raise rates.
+[12:12] Now, the problem is that as it stands right now, the Fed funds rate is is only 4%.
+[12:38] Now, that might sound high, but if the neutral rate is equivalent to the two-year yield, and the two-year yield is now at 4.9%, when I made the video yesterday, this was at like 4.7.
+[13:08] Now it's at 4.9.
+[13:12] The two-year yield went up 20 basis points basically overnight.
+[13:28] Think about how long that would take to get a rate hike by the Fed.
+[13:36] I mean, I can't imagine they're going to do this.
+[13:42] But at some point, if they truly wanted to get inflation under control, do you consider a 50 basis point rate hike?
+[14:15] I don't think they're going to do that.
+[14:18] I think they're just going to slowly raise rates, because, you know, it doesn't raising rates into a supply shock could cause labor market issues, right?
+[14:52] Like you could end up making a bigger problem if you raise rates too quickly.
+[15:04] But what the market is telling you is that inflation is the far larger concern right now.
+[15:37] And that the Fed funds rate is arguably a full percentage point below where it should be to get inflation back down to target.
+[16:03] So, if it's a full percentage point below where it needs to be, how long is it going to take for for them to get inflation under control?
+[16:32] How long?
+[16:37] Right?
+[16:39] I don't know how long, but it doesn't seem like they're going to get it under control anytime soon, if they're letting yields get away from them.
+[17:15] So, the reason why this is why I'm called the video the upside down is because the macro thesis has been right, right?
+[18:03] Energy prices up, the long end is going up because the Fed's not raising rates fast enough, which is by the way, it's causing the dollar to go up.
+[18:38] And the dollar is printing higher lows and it already has been doing higher highs.
+[18:59] So, if the dollar is going to continue to rally here, which I think it will, then do risk assets care?
+[19:28] Now, the reason why the video is called the upside down is because the stock market does seem to care, right?
+[20:00] I mean, the stock market is down, you know, has been actually the S&P topped back in mid August.
+[20:19] Right?
+[20:20] I mean, it has not put in a a new all-time high.
+[20:27] And I'm not saying it can't, but what it shows you is that rising energy prices and and and rising yields and a rising dollar have really stalled out the S&P.
+[20:57] You see?
+[20:58] It it's completely stalled out.
+[21:04] And until yields get under control, why can't this continue?
+[21:13] Now, remember, when you think about what the S&P did in prior mid-term years, the S&P topped in 2014 and 2018 around now.
+[21:49] Right?
+[21:50] Like it was around September.
+[21:56] So, if you look at if we we should probably look at it on the daily just to get the actual day, but in 2018 the S&P the drop started on um well the the first the top was on September 21st.
+[22:42] But then there was a slightly lower high on October 3rd.
+[22:51] And in 2014, the the high before the drop was um September 19th.
+[23:21] So it's now September 23rd.
+[23:25] So, like we're right in that window where the S&P normally starts to correct in the midterm year.
+[23:44] Now, the narrative is there.
+[23:47] I'm not saying that it has to go down.
+[23:51] Normally, you would need some type of a of a catalyst to really get it going.
+[23:59] And to me, hiking into a supply shock would be the catalyst that would take the S&P down.
+[24:43] But, as it stands right now, I mean the S&P is only barely down, right?
+[24:50] Like this is not this is only a this we're down one and a half percent from the high.
+[24:59] This is nothing, right?
+[25:03] This is nothing.
+[25:05] So, the reason it's the upside down is because commodities like gold and silver, we talked about that they were sniffing out this strength in yields and the strength in the dollar.
+[25:47] And because they were sniffing it out, they were going to struggle into mid September to mid October.
+[26:07] And look, it's now mid we're in that we're in that window of mid September to mid October and gold is struggling.
+[26:24] And I I don't think that gold necessarily has to go to a new low.
+[26:35] I could I could see gold finding a low higher than the prior low.
+[26:48] It could go lower, like I I don't really have a strong opinion on it.
+[26:56] If if you made me guess, I would say probably a higher low.
+[27:06] But even if it's a lower low, I I think that the bull market could still come back for gold.
+[27:18] So, gold seems to be responding to these macro movements and the S&P, while it's not really dropping that much, it has at least stalled out for the last couple of months or so.
+[28:13] So, what's interesting is that with all of that in mind, you would assume, maybe you wouldn't, maybe you were on the right side of it, but I would have assumed that Bitcoin would not have broken out.
+[29:21] And I was wrong, right?
+[29:24] Like I I clearly missed the mark there.
+[29:32] And if you're the if if you're just sort of deferring to say like golden crosses and whatnot, like this looks like a textbook golden cross into the bear market.
+[30:37] Right?
+[30:38] Like that's what it looks like.
+[30:40] You have, you know, you have your golden cross in 2023 and in 2019, and when it happens, you get a dump right after it and then the market rallies, right?
+[31:02] Dump and then rally.
+[31:04] Same thing here, dump and then rally.
+[31:07] Same thing again, Golden cross, dump and then rally.
+[31:21] And it corresponds to the weekly close above the 50-week moving average.
+[31:36] So, you know, it's hard to look at you couldn't blame anyone, right?
+[32:00] And this is why I had to say I was wrong because if you look at this, when this has happened historically, we've been back in business, right?
+[33:14] So, that's why it it just feels like the upside down to me.
+[33:23] Things just aren't making sense.
+[33:30] But, guess what?
+[33:32] Markets don't have to make sense.
+[33:35] And that's what makes markets so complicated.
+[33:43] And it's the reason why we all get things wrong, because whatever you think makes sense or whatever I think makes sense will eventually not be reflected on the chart.
+[34:11] And then you have to scramble to figure out like what's going on and like what you missed.
+[34:25] So, for me, I have to defer to the market.
+[34:39] What I'm looking at now is the weekly close.
+[35:58] Because as it stands right now, even though Bitcoin is pulled back, this is still above that level from from May.
+[34:11] We're still above it.
+[34:14] And regardless of whether we close back down below it, the fact that it is a higher high in my opinion should change, you know, some of the expectations if there is a pullback into Q4 and like what that pullback would look like.
+[34:39] So, what I'm thinking is where does Bitcoin close this week?
+[35:10] Because it look it looks like there's follow through here.
+[35:19] But I also don't want to, you know, claim that it's going to do something before it actually happens.
+[35:45] Okay?
+[35:46] It looks like there's an element of follow through on this move above the range high.
+[36:06] But I don't know where the week's going to close.
+[36:13] If yields continue to go up for the rest of the week and if if if oil starts to move up and if the dollar continues to move up, then is it possible that it it reaches a point where Bitcoin starts to care a little bit.
+[36:47] Now, throughout Bitcoin's history and bear markets, we have never had um a false breakout to this extent, right?
+[37:25] Are there times where you set a slightly higher high?
+[37:37] Yeah.
+[37:41] But those are in bull markets where you've had sort of false breaks.
+[37:54] This is in a bear market, right?
+[38:00] I don't think we've ever had a time where Bitcoin set a slightly higher high and then went on to put in a new low.
+[38:29] With the exception of 2015.
+[38:43] And the reason why I don't bring 2015 up that frequently is because technically on some exchanges, uh it was not a lower low, right?
+[39:03] It was it was basically a a double bottom.
+[39:15] And in this case, it was, you know, if you look at this weekly close here, you can see we got above it and then we came back down.
+[39:35] And the other reason why I don't put a lot of faith into it is because Bitcoin was still below the 50-week moving average.
+[39:56] Whereas this time, Bitcoin is above the 50-week moving average.
+[40:24] So, I feel like it makes sense to to acknowledge that and be like, well, it's not really exactly 2015, but, you know, to sort of see what could that look like.
+[40:53] And so from here, I don't like I I I don't really know like what to what else to say.
+[41:34] Because in in in the short term, I feel like my credibility has been uh damaged a lot because, you know, obviously like I had this view that we wouldn't take out the May high and we did, right?
+[42:15] So, I I feel like my credibility on on what Bitcoin is doing in the short term isn't that great, right?
+[43:03] Like if we're being honest.
+[43:08] And I I I feel like I shouldn't like you shouldn't listen to as much to me on this as maybe the people that that got that that got that right.
+[43:30] Right?
+[43:36] Um so then I'm not like I'm not sure really where this like leaves it.
+[43:53] Like I I look at the chart and I'm like, well, we're above the 50 week, we had the golden cross, we had the dump, we're now rallying and it seems like things are you know, are breaking out.
+[44:31] But does it follow through?
+[45:15] Like through the end of the week?
+[45:19] Like do you see the continuation of it or does it come right back down?
+[45:29] And you know, I mentioned this yesterday with the silver trade from 2012 kind of offers us some insight into it.
+[45:51] But the reason why this one also isn't the best example is because on the breakout trade it was rejected at the 50-week moving average.
+[47:20] Like we were above the 50-week, but then the weekly close was still below it.
+[47:33] And if you look at this, I'm sure you can imagine that at one point in time it would have had a massive green candle here where it looked like there was a breakout.
+[48:19] And therefore, anyone who was trading this breakout would have gotten wrecked because they traded the breakout.
+[49:03] And then the market went back down to the lows.
+[49:28] For a third time.
+[49:33] You see that?
+[49:43] So, that is is an example of a of a breakout trade where breakout traders sort of pile in on the breakout.
+[50:18] And then the weekly close was right back down to to below those prior highs.
+[51:19] So, in this case, I don't really know what to think, right?
+[52:03] On one hand, we've got the market telling us a lot of market participants are saying, look, that's the low.
+[53:14] And there's a better chance that they're right at this point than I was willing to admit a couple of weeks ago.
+[53:49] I mean, a couple of weeks ago, I said the odds of the low being in were only 35%.
+[54:15] And that was a 65% chance that the low was in the future.
+[54:33] But with us trading above the May high, like the odds have tilted in their favor and away from the views that I was expressing.
+[60:09] So, then I don't like, you know, I'm like, where do I go from here?
+[60:20] Because the macro trade seems to be panning out.
+[60:55] yields up, energy up, dollar up.
+[61:01] The S&P is, you know, it's not really dropping, but it also hasn't really gone anywhere in a few weeks, few months, kind of suggesting that these macro forces are having some effect.
+[61:52] And you look at things like gold and silver, they're struggling like we thought they would in a mid September to mid October.
+[62:24] So, it it all like that all makes sense to me.
+[63:00] Like I can like I can rest easy at night thinking like, okay, this makes sense.
+[64:12] But then you show me the Bitcoin chart and I'm like, what?
+[64:24] You know?
+[64:25] Like it just feels like the upside down.
+[64:45] Right?
+[64:48] Like it feels like something is is different.
+[65:10] And I, you know, I don't want to, you know, to try to rationalize in my mind too much like what I, you know, like what's going on and like why was I wrong and and all that stuff.
+[66:13] I just have to defer to the market and I will say, if you know, close the more closes you get up here, the more validation it gives the bulls that the low is in.
+[68:08] Every weekly close higher gives you more and more validation.
+[69:07] If we give it back, then it sets up the typical Q4 low.
+[71:22] But in that case, it doesn't have to be a lower low, right?
+[71:54] Like it could just be a macro higher low for all we know.
+[73:08] So, I don't really know, um what's going to happen.
+[73:37] Um not that I ever do, if we're being honest.
+[73:46] But, what I will say is that it like something feels off to me with, you know, with with all this all with the markets and the macro stuff and it it feels like everything makes sense with the exception of of of Bitcoin.
+[76:18] And yeah, like it's probably just the fact that I got it wrong and I'm I'm trying to like rationalize it.
+[77:24] Um and and certainly like I don't want people, you know, I've always said that the DCA strategy is the best approach.
+[78:26] If you're a breakout trader, this is just something to be aware of.
+[78:37] If you're a DCA, it doesn't matter if it goes back down, right?
+[79:03] Like you just DCA either way and you hope for the best.
+[80:11] Um if you're a breakout trader, that would be the danger of being a breakout trader is that sometimes things like that can happen.
+[81:16] So I would just say look, if you are a breakout trader, watch for that, right?
+[81:22] Because if if we close back below um 83k, then that would be like a a almost a perfect setup to then get the get the drop into Q4 anyways, not necessarily to a lower low, but just to get it anyways, just when, you know, it looks like it it can't happen.
+[83:35] So, those are my thoughts.
+[84:10] Um, again, I feel like we're living in the upside down for Bitcoin because it's not making sense to me.
+[84:57] But this is not the first time it's not made sense, and there have been times in the past where it didn't make sense, and it continued to not make sense for a really, really, really long period of time.
+[86:31] Okay?
+[86:32] So, uh, just keep that in mind.
+[87:03] Markets don't have to make sense.
+[87:09] They don't have to, you know, the dollar could theoretically go up to 104, and I don't know, like if it would have had necessarily any impact on Bitcoin.
+[88:02] I would have assumed it would, but I also would have assumed that the dollar going back to 101 would have had an effect, and it hasn't.
+[88:42] In fact, Bitcoin went up despite it.
+[89:01] So, I just wanted to provide some of those views and to say, these are really tough markets.
+[90:05] volatility is is incredibly high right now.
+[90:30] And um and there's certainly some macro forces at play that are are causing some risk assets to falter, especially in in the stock market, even though Bitcoin's held up surprisingly well.
+[91:57] But if you guys like the content, make sure you subscribe, give the video a thumbs up.
+[92:13] And again, check out the sale on ITC premium at intothecryptoverse.com.
+[93:18] I'll see you guys next time.
+[93:29] Bye.

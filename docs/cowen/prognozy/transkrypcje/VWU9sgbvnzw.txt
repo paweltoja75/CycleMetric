@@ -1,0 +1,449 @@
+[00:00] Hey everyone and thanks for jumping back into the crypto verse.
+[00:05] Today, we're going to talk about Bitcoin.
+[00:08] Dubious speculation.
+[00:11] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and also check out the upcoming ITC Conference that will be taking place in just about 3 weeks or so.
+[00:23] We did just release the agenda for the conference, so if you want to take a look at that, just head on over to the, to the website and you can read what it is, right?
+[00:34] Just scroll down, and you'll see that we have released the agenda, right?
+[00:36] We have, um, you know, sort of the arrival time, uh, we'll do the welcome and introduction.
+[00:43] We have a few different speakers on Friday night.
+[00:49] Um, and, and then of course, the main conference day is, is Saturday.
+[00:52] And I will be doing sort of an initial talk called investing through the cycles.
+[00:56] And then we'll have a real, you know, a full agenda, you know, really throughout the entire day.
+[01:02] And then after the conference, we'll then have the after party for, uh, everyone who's there at the, uh, at the conference.
+[01:08] So, if you guys want to get your tickets, make sure you get them.
+[01:12] Uh, we're going to raise, uh, ticket prices on November 2nd.
+[01:17] I'll give you guys an extra day to get them at the current prices.
+[01:21] I know we're kind of releasing the agenda late.
+[01:21] But, let's go ahead and jump in.
+[01:22] So, so Bitcoin is at around $77, $78,000.
+[01:27] And one of the things that we talked about last week, two things really, right?
+[01:34] And what we said was when you get the second weekly close below 83k, right?
+[01:42] Below 83, which was, you know, sort of from the, from the May high, you have your first close and then your second close.
+[01:48] And then normally, when you get that, it's going to convince certainly a lot of people that this was in fact a fake out and we should find ourselves at the bull market support band really soon and you can see that Bitcoin has already made it there.
+[01:56] One of the reasons why we speculated dubiously, of course, was that last week, Total 2 was already at the bull market support band.
+[02:09] Total 3 was at the bull market support band.
+[02:11] Total was not, but that's because it includes Bitcoin.
+[02:16] And then if you look at other indices, like the S&P 500, that was already at the bull market support band last week.
+[02:20] The NASDAQ was already at the bull market support band last week.
+[02:23] MicroStrategy was at the bull market support band last week.
+[02:26] And so it made sense to assume that Bitcoin would get there and in fact it has.
+[02:32] Now, because this is called, you know, more of the, the Halloween, right?
+[02:39] Scary, uh, stuff, I do want to remind people that, you know, not to be complacent.
+[02:44] I know there's a lot of views out there, rightfully so, uh, that would call a pullback here and say, that's all you're going to get.
+[02:55] And they could be right, right?
+[02:58] They could be right.
+[02:59] Perhaps that is, is ultimately what happens.
+[03:00] In my experience, though, when you have a high and you take out that high to the upside and then you give it back on multiple candle closes, historically there's a, there's precedent for that just simply being a fake out and then you go to the range lows, right?
+[03:18] That's what we've seen happen before.
+[03:22] Uh, we saw it happen in 2015, right?
+[03:25] If you look at at 2015, we had a very similar setup in fact, where you had a high and then you sort of tested the high, right?
+[03:33] You had one weekly close below the, below it and then your second and then the next week we went to the bull market support band, right?
+[03:41] The week after that, we stayed at the bull market support band and the week after that marked the capitulation low where Bitcoin dropped like 40% in a single week.
+[03:52] I remember it because it was brutal.
+[03:54] And back then, we didn't know this thing was ever coming back, right?
+[03:59] Like we did, uh, in, in later cycles where we were more confident that it would.
+[04:02] Back then, it really didn't seem like it would, uh, you know, with that, with that drop, especially so late in the cycle, because by that point, by that point with the new low, you know, the bear market back then, if you just take it to the January low was about 59 weeks.
+[04:20] But that actually extended it to about 90 weeks, right?
+[04:22] With that, with that capitulation.
+[04:25] So that's one example.
+[04:25] And then if you look at 2019, 2020, especially if you ignore the Wicks, you can see we also took out a prior high, got below it and then had that massive capitulation back down.
+[04:36] So it's not like we haven't had periods where there are fake outs.
+[04:39] Even in 2022, we had a high, got above it, spend a little bit of time below above it, got back below it, barely, consolidated, yes, had a spike back up, but ultimately we, we, we fell down.
+[05:04] So we've had fake outs before.
+[05:05] And that's what makes it scary, right?
+[05:09] Is because normally when you have a fake out, it doesn't resolve in the same way.
+[05:10] In the right, in the way that a lot of people want it to, to the upside.
+[05:16] And one of the things that I, I think is, is, is difficult is from a TA perspective, like some of the longer standing technical analysis that a lot of people who, you know, might have good track records that rely on certain things.
+[05:32] You know, I, I think that it's, it's when you rely on those technical indicators for these types of things, um, it didn't really allow for a pullback this low.
+[05:40] And, and now they're scrambling, kind of in the same way that I was scrambling to explain things when we had the break to the upside, right?
+[05:59] I mean, markets, markets are designed to, to really make the most amount of people look like complete and total, you know, just look clueless, basically.
+[06:09] Make everyone look clueless.
+[06:12] So I feel like I was scrambling on the breakout.
+[06:17] And now you have those guys scrambling on the breakdown.
+[06:21] And I think the scary part of the analysis that is convenient to ignore when you're looking at just pure technical analysis, right?
+[06:30] When you look at MACD, right?
+[06:33] The moving average convergence divergence, when you look at the RSI, when you look at those things, you can say, all right, well, this is what normally happens after that happens.
+[06:45] But here's the thing.
+[06:47] This breakout is not the same as the 20, as in my opinion, it's not the same as the 2019 breakout and it's not the same as the 2023 breakout.
+[07:07] And the reason is because it's following an apathetic top.
+[07:11] An apathetic top, like 20, like 2019 into 2020, they are more known for having false breakouts, right?
+[07:33] They're more known for false breakouts because, and the reason, if you think about it, it makes absolute sense, right?
+[07:44] The reason is when you have a euphoric top, the sellers are, are, are very much there, right?
+[07:56] And you get these massive capitulations at the outside.
+[08:04] And so what happens is you tend to just put in lower highs because you have these massive capitulations that, you know, people get spooked, they sell, they panic sell and they move on with their life.
+[08:21] With an apathetic top, a lot of the people don't ever sell, right?
+[08:31] Because no one was ever really convinced the top was in for the most for a lot of people.
+[08:42] Right?
+[08:44] In 2017, when every in 2021, whenever indicator is firing off, hey, this is the top, a lot more people believe it's the top.
+[08:57] But when you have an apathetic top, a lot of people just simply don't believe.
+[09:07] And so when they don't believe that, then it leads to a different type of bear market that is more prone to fake outs than bear markets that had euphoric tops.
+[09:22] So, the scary stuff is, you know, the, the, the not scary stuff obviously is the normal TA.
+[09:37] The scary stuff, which is what brings us to the topic of the video, are the things we've been talking about here for, for the last several months that, of course, have made, you know, a lot of people sort of dunk on me.
+[10:04] Uh, and, and not necessarily unrightfully so, but there are some charts that deserve our consideration.
+[10:14] And one of those charts is what has Bitcoin done after a mid-term a, a, a September rate hike in a mid-term year.
+[10:23] There are two prior examples of a rate hike in a mid-term year.
+[10:30] And in both examples, Bitcoin basically stayed level with where the rate hike occurred until about 40 until about now.
+[10:48] Until about now.
+[10:53] And in fact, if you look at the average return of Bitcoin after a rate hike in September of a mid-term year, we're basically right at it.
+[11:06] We're basically right where we normally are at this point.
+[11:15] And what's scary is that normally, around this point, Bitcoin then drops into the into the four-year cycle low.
+[11:29] Okay?
+[11:32] You can also look at it, the ROI of Bitcoin after the first rate hike of a rate hiking cycle.
+[11:43] We had the first rate hike of a rate hiking cycle happened two times since Bitcoin's been around.
+[11:51] First time was December 2015, in that case the low was already in.
+[11:58] In the second case, March 2022, in that case the low was not already in.
+[12:05] But you can see that in both of those prior cases, Bitcoin did at one point following the rate hike trade 20% below or in both below below in both cases.
+[12:22] Now, in one of those cases, it traded 60% lower.
+[12:29] But in both cases, it did trade at least 20% lower than where the rate hike occurred, and we're currently barely above the price where that rate hike occurred, right?
+[12:47] So, a 20% drop from where we currently are would put Bitcoin back at the range lows, which is why I'm saying the range lows are a theoretical possibility here, easily.
+[13:21] And we could go, it is possible to go below the lows.
+[13:27] You know, and I've, I've said this before, what have we said all year long?
+[13:38] A February low, a summer low, and a Q4 low.
+[13:46] We've said it all year.
+[13:51] And we had a big rally?
+[13:56] Yeah.
+[13:57] Did it go higher than I thought?
+[14:02] Absolutely.
+[14:05] Absolutely, right?
+[14:08] I and I've, I've owned that.
+[14:11] I've said, look, it's gone higher than I thought.
+[14:15] And it's important to admit when we're wrong about those things, right?
+[14:21] Like I, I have no shame in admitting it.
+[14:24] I know I'm going to be wrong.
+[14:26] You know I'm going to be wrong.
+[14:27] Let's all be on the same page.
+[14:30] So when I'm wrong, might as well say I'm wrong.
+[14:36] But that doesn't mean you still can't have a Q4 low.
+[14:41] I mean, look at, look at the South Korean market.
+[14:45] This is scary, right?
+[14:50] You had a, a, a Q1 low like Bitcoin.
+[14:55] You then you had a massive rally above a prior high to a new all-time high.
+[15:01] And guess what?
+[15:06] We still got a summer low, and then now it's trying to find the Q4 low.
+[15:15] So, there's proof right there that you can have all three lows.
+[15:30] Look at HSI, look at the Chinese markets.
+[15:35] Same thing, right?
+[15:38] You have your Q1 low, your summer low, and now it's falling into the Q4 low.
+[15:52] Look at, look at gold.
+[15:57] Same thing, right?
+[16:00] Your Q1 low, your summer low, going into the Q4 low.
+[16:16] So, what's interesting is that you're seeing that pattern across the markets, even in the Nasdaq.
+[16:32] Even in the Nasdaq, look at the Nasdaq.
+[16:38] And the Nasdaq, you have your Q1 low, your summer low, and now we're going into the Q4 low.
+[16:55] Right?
+[16:56] So, the pattern is present across the markets.
+[17:09] You can see it across the markets.
+[17:15] And I think what we have talked about all year long is playing out in the sense that it looks like we're getting the correction in equities.
+[17:34] I said expect a 10 to 20% drop.
+[17:41] The Nasdaq has already dropped over 10%.
+[17:50] Now, the S&P 500 has not, okay?
+[18:01] It's only dropped about 4%.
+[18:05] But who's to say it won't eventually drop 10?
+[18:10] I mean, you know, we still have two more months in the year, and who's to say it can't just simply continue, uh, a little bit longer, right?
+[18:30] I, I think it very well could, especially with the uncertainty of the midterms coming up relatively soon.
+[18:41] So, this stuff to me seems relevant.
+[18:50] Now, another scary chart is look at what Bitcoin did 30 days before the SpaceX IPO.
+[19:07] It started to bleed and then it bottomed shortly after.
+[19:15] Now we're going into the Anthropic IPO, and 30 days before, approximately, we don't know exactly when the IPO is going to be, but we we know it's probably going to be between November 16th and November 20th.
+[19:35] You can see that Bitcoin is bleeding out going into the Anthropic IPO.
+[19:42] Fundamentally, that makes sense because there's going to be people that are going to sell stuff so they have liquidity to go buy the IPO.
+[19:57] Now, you might say, well, that's stupid, why would you sell Bitcoin to go buy an IPO that you think is massively overvalued?
+[20:13] But the reality is is over the last several years, AI stocks had been beat had been had been completely beating Bitcoin's average returns, right?
+[20:39] I mean, they've been annihilating.
+[20:41] They've been eating Bitcoin's lunch, essentially.
+[20:49] So, yes, it might sound silly to you that people would go do that, and it seems a little silly to me as well.
+[21:11] But the reality is that if you look at the valuation of Bitcoin, just say against the Nasdaq, not even necessarily like a specific AI stock, but just against the Nasdaq, Bitcoin's at the same valuation against the Nasdaq that it was at 5 years ago, and also 9 years ago.
+[21:51] So, we can we can pretend in crypto that, you know, we're the best and that no other asset class comes close, but Bitcoin's at the same valuation now that it was at literally if you had bought the top 9 years ago.
+[22:20] And that might be cherry picking because we were only there for a very, very brief period of time, but it's the same valuation it was out in, you know, 2024 and 2023, and 2022, and 2021, and 2020.
+[23:08] Right?
+[23:10] So, it's not as crazy as it sounds that people might do it, especially considering what Bitcoin's returns have in fact been.
+[23:25] So, these are some spooky charts, right?
+[23:45] Because what they show, what they what they all tend to agree on is that Bitcoin is kind of in that window where it goes down into that four-year cycle low, right?
+[24:14] Like we're kind of in that window now, and from an ROI perspective, from the low, we're very much in that window, right?
+[25:07] I mean, you could even argue we we've we've extended through the window, but again, last last time it was a little bit longer than the time before as well.
+[25:31] Uh, so it's not like it's that it's not like it's that crazy.
+[25:38] When you look at it as measured from the peak, what you'll notice is this cycle still hasn't lasted as long as the one in 2014, and you can see that back then Bitcoin just sold off into into the cycle low.
+[26:01] So, to me, it all still seems to line up.
+[26:15] I, I think there's a lot of confluence in this stuff.
+[26:24] I think that mid-term years are hard for everyone, and the name of the game is to survive.
+[26:38] That's the name of the game.
+[26:42] And it's difficult because you have a market that is essentially faking people out in both directions to the downside and the upside.
+[27:06] It's making everyone look like morons, right?
+[27:14] Because I don't, I don't really think there's many people that um, have predicted every single move.
+[27:32] I mean, my, my guess earlier was we have a February low, a summer low and a Q4 low.
+[27:54] We've said it all year.
+[28:01] And we had a big rally?
+[28:08] Yeah.
+[28:11] Did it go higher than I thought?
+[28:16] Absolutely.
+[28:19] Absolutely, right?
+[28:22] I, and I've, I've owned that.
+[28:24] I've said, look, it's gone higher than I thought.
+[28:29] And it's important to admit when we're wrong about those things, right?
+[28:35] Like I, I have no shame in admitting it.
+[28:39] I know I'm going to be wrong.
+[28:40] You know I'm going to be wrong.
+[28:42] Let's all be on the same page.
+[28:45] So, when I'm wrong, might as well say I'm wrong.
+[28:50] But that doesn't mean you still can't have a Q4 low.
+[29:01] I mean, look at, look at the South Korean market.
+[29:10] This is scary, right?
+[29:16] You had a, a, a Q1 low like Bitcoin.
+[29:21] Then you had a massive rally above a prior high to a new all-time high.
+[29:32] And guess what?
+[29:36] We still got a summer low and then now it's trying to find the Q4 low.
+[29:56] So, there's proof right there that you can have all three lows.
+[30:08] Look at HSI, look at the Chinese markets.
+[30:17] Same thing, right?
+[30:23] You have your Q1 low, your summer low, and now it's falling into the Q4 low.
+[30:41] Look at, look at gold.
+[30:46] Same thing, right?
+[30:52] Your Q1 low, your summer low, going into the Q4 low.
+[31:14] So, what's interesting is that you're seeing that pattern across the markets.
+[31:37] Even in the Nasdaq.
+[31:43] Even in the Nasdaq, look at the Nasdaq.
+[31:51] And the Nasdaq, you have your Q1 low, your summer low, and now we're going into the Q4 low.
+[32:18] Right?
+[32:20] So, the pattern is present across the markets.
+[32:39] You can see it across the markets.
+[32:46] And I think what we have talked about all year long is playing out in the sense that it looks like we're getting the correction in equities.
+[33:14] I said expect a 10 to 20% drop.
+[33:28] The Nasdaq has already dropped over 10%.
+[33:38] Now, the S&P 500 has not, okay?
+[33:57] It's only dropped about 4%.
+[34:03] But who's to say it won't eventually drop 10?
+[34:11] I mean, you know, we still have two more months in the year, and who's to say it can't just simply continue, uh, a little bit longer, right?
+[34:36] I, I think it very well could, especially with the uncertainty of the midterms coming up relatively soon.
+[34:57] So, this stuff to me seems relevant.
+[35:05] Now, another scary chart is look at what Bitcoin did 30 days before the SpaceX IPO.
+[35:28] It started to bleed and then it bottomed shortly after.
+[35:40] Now we're going into the Anthropic IPO, and 30 days before, approximately, we don't know exactly when the IPO is going to be, but we we know it's probably going to be between November 16th and November 20th.
+[36:06] You can see that Bitcoin is bleeding out going into the Anthropic IPO.
+[36:18] Fundamentally, that makes sense because there's going to be people that are going to sell stuff so they have liquidity to go buy the IPO.
+[36:34] Now, you might say, well, that's stupid, why would you sell Bitcoin to go buy an IPO that you think is massively overvalued?
+[36:49] But the reality is is over the last several years, AI stocks had been beat had been had been completely beating Bitcoin's average returns, right?
+[37:25] I mean, they've been annihilating.
+[37:32] They've been eating Bitcoin's lunch, essentially.
+[37:41] So, yes, it might sound silly to you that people would go do that, and it seems a little silly to me as well.
+[38:15] But the reality is that if you look at the valuation of Bitcoin, just say against the Nasdaq, not even necessarily like a specific AI stock, but just against the Nasdaq, Bitcoin's at the same valuation against the Nasdaq that it was at 5 years ago, and also 9 years ago.
+[38:52] So, we can we can pretend in crypto that, you know, we're the best and that no other asset class comes close, but Bitcoin's at the same valuation now that it was at literally if you had bought the top 9 years ago.
+[39:23] And that might be cherry picking because we were only there for a very, very brief period of time, but it's the same valuation it was out in, you know, 2024 and 2023, and 2022, and 2021, and 2020.
+[40:24] Right?
+[40:34] So, it's not as crazy as it sounds that people might do it, especially considering what Bitcoin's returns have in fact been.
+[40:53] So, these are some spooky charts, right?
+[41:14] Because what they show, what they what they all tend to agree on is that Bitcoin is kind of in that window where it goes down into that four-year cycle low, right?
+[41:51] Like we're kind of in that window now, and from an ROI perspective, from the low, we're very much in that window, right?
+[42:36] I mean, you could even argue we we've we've extended through the window, but again, last last time it was a little bit longer than the time before as well.
+[43:08] Uh, so it's not like it's that it's not like it's that crazy.
+[43:24] When you look at it as measured from the peak, what you'll notice is this cycle still hasn't lasted as long as the one in 2014, and you can see that back then Bitcoin just sold off into into the cycle low.
+[44:10] So, to me, it all still seems to line up.
+[44:26] I, I think there's a lot of confluence in this stuff.
+[44:37] I think that mid-term years are hard for everyone, and the name of the game is to survive.
+[44:50] That's the name of the game.
+[44:54] And it's difficult because you have a market that is essentially faking people out in both directions to the downside and the upside.
+[45:19] It's making everyone look like morons, right?
+[45:26] Because I don't, I don't really think there's many people that, um, have predicted every single move.
+[45:41] I mean, my, my guess earlier was we have a February low, a summer low and a Q4 low.
+[46:00] Is it true that I underestimated the Q3 rally, the extent of it?
+[46:17] It is, right?
+[46:19] But from a macro perspective, I mean if we end up with a Q1 low, a summer low and a Q4 low, it's basically would have played out like every other mid-term year.
+[46:51] It's no different than every other mid-term year.
+[46:58] It's just that because you put in a higher high, a lot of people gave up on it.
+[47:09] What if it happens all the same?
+[47:19] What if despite the higher high, the four-year cycle low happens anyways?
+[47:40] And this is something we've talked about for a while.
+[47:49] So, I would lean into this idea as long as, you know, as long as the data supports it.
+[48:19] And to me, it still supports it, right?
+[48:29] The burden of proof is back on the bulls again.
+[48:38] I mean, they they had sort of this brief period where they had a breakout, but that's all been given back now.
+[48:58] And the scary, one of the scariest charts to me is the Bitcoin gold valuation because I know a lot of people don't like gold, but the reality is is that Bitcoin swept the highs and we've seen this oscillator stuff happen a lot.
+[49:40] It already went down here back in 2022.
+[49:50] If we can sweep the highs, why can't we sweep the lows?
+[50:00] Guess what?
+[50:06] It already happened on silver, on Bitcoin silver pair.
+[50:11] Bitcoin already swept the lows against silver.
+[50:23] If they can do it against silver, why can't it do it against gold?
+[50:35] And the range lows are around 10.
+[50:41] So what that means is with Bitcoin at or sorry, with gold at 3800, a 10x for that for that ratio would put Bitcoin at around 40k.
+[51:11] Now, if gold were to rally back to say $6,000, then a 10x, uh, you know, or the ratio of 10 would put Bitcoin at at 60k.
+[51:30] So it kind of depends on what gold does, right?
+[51:38] As to what that ratio would in fact be.
+[51:44] But I will tell you guys this, and you know, I don't I don't spend a lot of time dwelling on it.
+[51:57] I'm sure you guys have noticed I do not want to be overly deterministic, especially given the summer rally.
+[52:16] But I'm not going to pretend like this chart doesn't exist.
+[52:25] You know, I know a lot of people would would, you know, a lot of people anytime I mention it, they're like, oh, well, Ben said this.
+[52:38] You know, how dare he say this?
+[52:43] Like he doesn't know what he's talking about.
+[52:47] But here's a chart that has always been very helpful in navigating the bear markets.
+[53:05] And every single bear market, Bitcoin has gone below the realized price before the bear market was over.
+[53:23] Every single one.
+[53:30] And you could say 2019 wouldn't have happened without the pandemic, but we don't know.
+[53:42] We don't know what would have happened without the pandemic.
+[53:48] What if this time the same thing happens, and then we'll just be staying saying, oh, well, it wouldn't have happened if oil prices didn't surge due to the war in Iran.
+[54:02] Okay, fine.
+[54:05] Who knows what would have happened without it?
+[54:12] But that's the thing, is that no matter the reason, Bitcoin always eventually fell below the realized price, right?
+[55:04] No matter the reason what it was, even in the 2020 2019 bear market going into 2020, from an apathetic top, we still eventually went below the realized price.
+[55:58] So it seems like that's probably what's going to happen at some point.
+[56:06] I just don't know if it's going to happen this year.
+[56:09] You know, is it possible that that Bitcoin goes back down to the range low?
+[56:19] Is it possible to do something like this?
+[56:29] Bottoms here and then goes back up again and then sometime in 2027 goes below the realized price, or maybe 2028?
+[56:39] Yeah.
+[56:45] Absolutely, right?
+[56:49] Absolutely that could occur.
+[56:56] But, I mean, it's hard to pretend like it doesn't exist.
+[57:04] You know, like it's hard to be like, all right, let's just ignore it.
+[57:13] And then what's scarier is you have the balance price, which is where all prior bear markets have terminated.
+[57:33] And we're not at the bounce price.
+[57:38] And what's interesting is the balance price is 38,000.
+[57:51] Right?
+[57:52] So the balance price is 38k, and so what's interesting about that is that gold is 3800 and the the Bitcoin gold ratio swing low would be about 10.
+[58:12] So that's the scary thing, right?
+[58:20] Like that's the scary valuation, is that what if Bitcoin drops to the range low against gold where the ratio is 10, and if gold's at 3800, then that would put Bitcoin right around that 40k mark.
+[58:45] That is why I'm releasing this video on Halloween because it's really scary.
+[58:54] It's really spooky.
+[58:59] I don't know if it's going to happen this year or not, but I can say this, if you look at 2018, where we found support at 6k and you look at 2022, or sorry, 2019 where we found support at 6k, one was after a euphoric top, one was after an apathetic top, and both times we found support at around $6,000.
+[59:58] And in both cases, when support at 6k was lost, within, went to between 3 and $4,000 in 2018, and we went to between 3 and $4,000 in 2019.
+[01:00:52] So the argument is, what if 2026 is like either the 2018 bear market or the 2019 2020 bear market, where they both eventually resolve between 30 and 40k?
+[01:02:11] That's the scary thing.
+[01:02:14] Now, the reason why I can't get too deterministic about it happening this year, I think it'd be convenient if it did, but I'm looking at the silver chart, you know, from 2011, and I recognize that in this case you had sort of, imagine you have imagine this is the Bitcoin chart, you had your February low, you had your summer low, and you had your Q4 low.
+[01:03:09] And in every time and and guess what, after one of those lows, you had a fake out that took out the prior high.
+[01:03:36] And we dropped to the bull market support band and then back to the range low.
+[01:04:36] And then it went back up again, and then eventually it finally broke through.
+[01:05:07] But it took a long time to break through.
+[01:05:13] In fact, from the initial low in order to actually break below it, it took about 80 weeks.
+[01:07:07] Now, if you look at Bitcoin, 80 weeks from the February low is a long time, right?
+[01:07:22] I mean, that's nowhere that's nowhere soon.
+[01:07:27] That's all the way out in like August of 2027.
+[01:07:34] And that's a long time from now.
+[01:07:54] So, if it repeats the silver chart, then you're looking at something like this, where Bitcoin goes back down to the range lows and then it rallies back up, and then it goes back down and then people finally give up and then you go down here, and then you sort of build out your base like silver did back in the day.
+[01:09:07] This would, I mean, if if something like this happens, it'd have to be due to recession in my opinion.
+[01:10:00] Um, and then you slowly work your way back up.
+[01:10:48] And then 20 the 2030 bear market hits because it's a mid-term year, and then you come back down, and then you eventually go back up.
+[01:12:00] And then you look at this many years later, you're like, oh, that really sucked.
+[01:12:38] I hope that doesn't happen.
+[01:12:47] I mean, honestly, I'd prefer just do something like this and then we're back on our way.
+[01:13:01] That's what I'd prefer.
+[01:13:10] But I don't always get what I want.
+[01:13:21] In fact, frequently I don't get what I want.
+[01:13:42] And I always tell myself, trade the market you have, not the market you want, right?
+[01:14:26] Trade the market you have, not the market you want.
+[01:14:48] I say it over and over and over to myself, because I can forget.
+[01:15:02] I mean, I I I forget about the fact that, hey, my views are not representative necessarily of what's going to happen in the market, and uh, a lot of times what I think, I would say like, there is a decent chance what I say, uh, in the last few years, a lot of what I have said has come true, but like a lot of times it has come true on on longer timeframes than I thought it would.
+[01:17:15] Like Ethereum going home took longer than I thought.
+[01:17:35] Bitcoin dominance going to 60% took longer than I initially thought.
+[01:17:47] Doesn't mean it didn't happen, but it's still it took longer than I initially thought it would.
+[01:18:03] It was still generally trending in the same the right direction, but it just made people believe it was never actually going to happen and I I wonder if the same thing's going to happen now with Bitcoin and things like the realized price and the balance price and and that sort of stuff.
+[01:19:15] Uh, you know, yes, they could happen this year.
+[01:19:45] If it does, it would make things a hell of a lot easier.
+[02:00:27] But the market, you know, certainly is not interested in what makes things easier.
+[02:00:53] Instead, it normally does what is is far more difficult.
+[02:11:05] Um, the other thing I want you guys to think of as it relates to Silver and I I've just said this because it is a it's a really scary way to look at the market.
+[02:14:14] Um, and it's fitting for the video.
+[02:14:43] Here's the thing.
+[02:15:23] Bitcoin and silver started at the same level practically.
+[02:15:58] Bitcoin started at around 15k, silver started around 17, right?
+[02:17:01] And you could argue that Bitcoin would have started at 17 had it not been for the FTX collapse.
+[02:18:23] So they both both started between 15 and 17, I mean $15 for silver, uh, or $17 for silver, $15,000 for Bitcoin.
+[02:22:23] But then they both rallied all the way up to, you know, for Bitcoin 126, for silver it was around 120, if you look at the the wick to the upside.
+[02:32:00] And then now silver is all the way down at 49.
+[02:37:37] And I'm wondering is silver showing us where Bitcoin is eventually going?
+[02:45:00] Right?
+[02:46:12] Is Silver showing us where Bitcoin eventually goes?
+[02:47:19] They both had a very similar rally.
+[02:50:39] They're both built on, you know, the basement trade.
+[02:51:39] They're not silver is more of a risk off asset, Bitcoin is more of a risk on asset.
+[02:57:12] But regardless, they had a similar rally and they topped out at around the same level, 120 for both.
+[03:07:07] And silver is now at 49.
+[03:13:02] And normally what we see happen with metals is they bottom out often times earlier than Bitcoin.
+[03:22:25] Like if you look at silver in 2022, silver bottomed in August.
+[03:24:25] Bitcoin didn't bottom until two months later.
+[03:29:43] In 2018, Silver, um, you know, if you zoom in, I don't even know, I mean, I look, I don't I don't really know exactly when it bottomed.
+[03:38:37] Silver bottomed in November, Bitcoin bottomed a month later.
+[03:41:00] So, what if what if silver is showing us what Bitcoin is going to do?
+[03:48:38] It's just doing it, it's going down there first.
+[03:49:10] And look, I know it sounds crazy, but if you look at the Nasdaq and you overlay silver onto the chart, look at the look what happened in the financial crisis.
+[08:04:00] Silver bottomed and was already trending back up while the stock market in general was still at the lows by March of 2009.
+[08:16:00] Silver bottomed in October of 2008.
+[08:19:00] Like look at the S&P.
+[08:21:00] Silver in in during the financial crisis, silver bottomed in, yeah, like in October 2008, the S&P didn't bottom until March 2009.
+[08:31:00] So, oftentimes during crisis, like a crisis, like what we're potentially in right now, uh, with oil prices, you know, skyrocketing this, you know, mid-term year uncertainty.
+[08:44:00] I mean, it might not feel like a crisis yet, but I'll tell you this, I mean the Nasdaq, if if this were crisis, this is what it would look like initially.
+[08:50:00] And this is what I've been saying for weeks, like it's hard to know for sure if my prediction of a Q4 correction in equities pans out, but this is what it would look like, and now it has dropped 10%.
+[09:04:00] So, I mean I said 10 to 20% and the Nasdaq is already down 10%.
+[09:12:00] So, I feel like it has panned out and I feel like it can continue this trajectory here in the very, very short term.
+[09:31:00] So, what if silver, what if metals are telling us like what Bitcoin is going to do?
+[09:47:00] It's just that Bitcoin likely bottoms out after metals.
+[09:52:00] And then they both go up, hopefully in 2027.
+[10:04:00] But that's what we've seen happen many in in the last two mid-term years is where metals bottom out before Bitcoin, and then they start going up and then Bitcoin goes up after metals do.
+[10:14:00] And then Bitcoin can out-perform metals for a while.
+[10:20:00] But this we've seen this happen before.
+[10:32:00] It's spooky.
+[10:35:00] There's a lot of, again, a lot of the traditional technical indicators have been bullish.
+[10:52:00] And that's why, you know, it's hard to it's hard to bring you this message.
+[10:58:00] Like I I, you know, would I prefer to just be like, hey guys, we're just, you know, it's going to the moon and all that.
+[11:06:00] Yes, it'd be easier.
+[11:15:00] But if at the end of the day, like if at the end of the day, I still think there's a risk to this stuff of like, hey, what if it plays out like the last time we had a rate hike?
+[11:42:00] What if it plays out like the last time we had this major AI or this major IPO earlier this year?
+[12:12:00] What if the market structure just plays out like it has in prior mid-term years, where you have a Q1 low, a summer low, and a Q4 low?
+[12:47:00] What if, what if, what if?
+[13:06:00] I can't turn a blind eye to it.
+[13:31:00] So, yes, people can call me names, they can say whatever they want to say.
+[13:38:00] But at the end of the day, at the end of the day, I respect the market, right?
+[14:00:00] And I I will respect what it is telling me.
+[14:15:00] And yes, there are going to be times where I'm wrong, but I have said all year long that what would cause the final drop for Bitcoin would be a drop in equities.
+[15:10:00] And that's what we're getting right now.
+[15:26:00] And I've also said for basically the entire year that what would cause the drop in equities was a rise in energy prices that caused the long end to go up.
+[16:11:00] Now that the long end is going down, Bitcoin is dropping.
+[16:21:00] But guess what?
+[16:24:00] The last two major lows that occurred this year also occurred while the long end was dropping.
+[16:32:00] The the February the the sort of the March low by Bitcoin occurred while the 10-year yield was going down.
+[17:08:00] The summer low occurred while the 10-year yield was going down.
+[17:36:00] What if the Q4 low occurs while the 10-year is going down?
+[17:53:00] This has been a difficult year.
+[18:08:00] Um, hopefully, you know, you hopefully these videos have been helpful.
+[18:23:00] Um, and hopefully people can kind of look at this and understand like why it's been hard to let go of the of the bearish view.
+[18:42:00] Right?
+[18:48:00] As much as I'd like to.
+[19:00:00] Like I don't want to sit around, you know, for a year talking about all the bearish stuff while Bitcoin's in a bull market.
+[19:15:00] I can promise you that.
+[19:22:00] I think we're close, right?
+[19:26:00] But I mean, I think we got to form the Q4 low and I, you know, we'll see we'll see where that ends up being.
+[19:39:00] Uh, and is there a chance it's a higher low?
+[19:48:00] Yeah, right?
+[19:54:00] It could be.
+[20:00:00] Worst-case scenario is the bounce price in my opinion.
+[20:14:00] That's the tail risk, right?
+[20:17:00] The tail risk for Bitcoin is that it goes to the bounce price.
+[20:30:00] Um, and that's always been the case, right?
+[20:39:00] I mean, that that's where every prior bear market has eventually terminated.
+[20:56:00] And so, you know, if we get around that level, then I I don't think it would make sense at all to be bearish.
+[21:13:00] Like I don't think you would look at any indicator and be like, oh, we're still bearish.
+[21:19:00] No, at that point, it makes sense in my mind to to flip more bullish, but we're not there, right?
+[21:30:00] You know, we're not there and, um, we're not even at the realized price.
+[21:40:00] And by the way, in 2018, we didn't go below the realized price in 2018.
+[21:55:00] Um, into guess which month?
+[22:02:00] November.
+[22:04:00] Right?
+[22:06:00] We didn't go below the realized price until November in 2018.
+[22:15:00] So who's to say it won't happen?
+[22:20:00] I mean, who's to say it just simply won't happen in November?
+[22:26:00] We'll see.
+[22:28:00] It's scary, but it's Halloween, right?
+[22:36:00] It's Halloween and I'm here to to, you know, to say look, this is scary, but it's possible.
+[22:42:00] If you guys like the content, subscribe, give the video a thumbs up.
+[22:50:00] We have ITC Premium, check that out, link in the description below.
+[22:57:00] But more importantly, if you want to be a part of, um, the conference, go ahead and get your ticket.
+[23:07:00] As I said, we have the agenda out.
+[23:13:00] We've got a lot of great speakers coming.
+[23:22:00] You can just pause the video here and look at at the agenda if you don't want to go over to the website.
+[23:36:00] We've got a lot of great talks.
+[23:42:00] These talks are subject to change.
+[23:48:00] Don't look at this and assume that this has to be the final, uh, version of it.
+[23:55:00] There is a good chance we'll have to move some things around, uh, or maybe a talk or two will change.
+[24:02:00] But this is the plan as of now, okay?
+[24:10:00] This is the plan as of now.
+[24:16:00] Thank you guys for being here.
+[24:20:00] Subscribe and I'll see you next time.
+[24:26:00] Bye.

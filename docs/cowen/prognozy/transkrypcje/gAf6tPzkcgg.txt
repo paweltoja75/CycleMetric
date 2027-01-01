@@ -1,0 +1,154 @@
+[00:00] Hey everyone and thanks for jumping back into the cryptoverse.
+[00:05] Today, we're going to talk about Bitcoin, and we're going to be discussing the social risk.
+[00:10] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and also check out the sale on Into the Cryptoverse Premium at Intothecryptoverse.com, where you can get access to this social risk metric.
+[00:25] Let's go ahead and jump in.
+[00:26] So, the social risk for the cryptoverse continues to drop.
+[00:32] And, you know, you could argue that the entire industry is sort of having one of these maturing moments, where as a whole, the industry is realizing, hey, it can't just simply survive on hype and and sort of speculation forever.
+[00:54] You actually have to have products that that deliver something, that that people actually need.
+[01:02] And, you know, this past cycle, when I talked about as many times throughout the past cycle, we had so many meme coin scams, and and, you know, rug pulls, and whatnot, and for the most part, the industry, you know, in a lot of ways, we lost our way.
+[01:31] And now, we're sort of experiencing what we started to experience sort of after that 2019 top.
+[01:42] What's interesting, though, is, you know, after this 2019 top, social risk was quite low, we came back down, but what ended up happening was we had a crisis that justified looser monetary policy, which led to a lot of money printing, which brought everyone right back.
+[02:20] The problem that crypto has right now is that we keep not having a reason for looser monetary policy.
+[02:32] Stock market keeps going to new all-time highs, and the AI trade has continued.
+[02:38] And so, because of that, rate hikes have actually started to get priced back in.
+[02:51] Not only because of that, but also because of geopolitical conflict causing inflation expectations to or inflation to head back up.
+[03:09] But what we're experiencing now, we got a very small glimpse of in 2019.
+[03:19] Now you might say, well, how does this really compare?
+[03:22] Like how how can we say it's the same?
+[03:31] And as I've said previously, I know there's a lot of people that will pretend like this 2025 top and the 2019 top are nothing alike because in this time it was out of the end of a four-year cycle, even though many of them wouldn't even agreed that there was a four-year cycle, but it's out of the end of one, and and also because it was at a new all-time high.
+[04:08] But if you can suspend disbelief for yet a moment, we can find plenty of similarities.
+[04:22] And and some of those similarities include the fact that in 2019, just like in 2025, the Federal Reserve cut interest rates three times.
+[04:41] Okay?
+[04:42] From back then, it was from 2 and 1/2% to 1.75.
+[04:52] This time, it was 4 and 1/2 to 3.75.
+[05:01] So, this is the same thing, three rate cuts, 75 basis points happened in 2019, happened in 2025.
+[05:22] The other similarity, the balance sheet of the Fed, back then, Bitcoin topped in June, quantitative tightening ended in August, two months later.
+[05:54] In 2025, Bitcoin topped in October, quantitative tightening ended in December.
+[06:06] Okay?
+[06:07] So, from a monetary policy perspective, you'd be hard-pressed to find another period that looked as much as this one.
+[06:22] What I've said, though, is that the downturn, right, just happens to correspond to the mid the normal mid-term year downturn.
+[06:48] And it's fascinating how it how it plays out like that.
+[06:55] So, when you think about it, not through the lens of like what we normally get at the end of a four-year cycle top where it's a euphoric rally, where retail is here like in 2021 and in 2017, we instead had more of a 2019 style top, where social interest never really came back.
+[07:44] Now, in this case, social interest is made up of a lot of different metrics, Google Trend searches or Google trends for Bitcoin, the ranking of the Coinbase app, subscribers to YouTube channels, views to those crypto YouTube channels, and then followers to analysis, exchanges and layer ones on Twitter, and Wikipedia page views.
+[08:24] And when you look at all of them, here's the Coinbase, app rankings, risk, here's Google trends, you have Wikipedia page views, YouTube subs, YouTube views, Twitter analyst, Twitter exchanges, Twitter layer ones.
+[08:58] You got all that stuff.
+[09:03] And what we can do is we can just simply combine them into a single risk metric that looks like this.
+[09:22] And so the point of this is when social interest is low and trending down, Bitcoin dominance tends to trend up.
+[09:47] Now don't lose sight of just what happened recently with Bitcoin dominance, because yes, it has taken a hit, but guess what, it also took a hit after the 2019 top as well, right?
+[10:14] It it it struggled for a while, and then the next euphoric rally, dominance went back up to the highs.
+[10:29] So, when you zoom out, though, you'll see that as social interest has remained low since 2021, right?
+[10:57] If you look at the social social interest, you can see it's been trending down since 2021, and if you look at Bitcoin dominance, it's been trending up, generally speaking, since 2021.
+[11:29] Now, recently it looks like it's stalled out a little bit, but as I've said previously, if you actually look at um you know at Bitcoin dominance excluding stable coins, so, here it is, here's normal Bitcoin dominance including if you exclude them, you can see dominance continues to head higher.
+[12:12] So, a lot of similarities, and it's the reason why, you know, this sort of comparison really helps us to understand like why retail is absent.
+[12:35] I think there's multiple reasons for why retail is absent if you need a narrative.
+[12:45] Number one, people got tired of all the meme coin scams.
+[12:51] They got tired of all the speculation and altcoins that never actually delivered anything.
+[13:00] From a monetary policy perspective, you had high interest rates and you had quantitative tightening, and and people were worried more so about paying bills and and going to the grocery store and affording groceries and they were simply about buying the next rug pull in the cryptoverse.
+[13:39] So, in some sense, like there's been this like identity problem with the crypto space.
+[13:51] To some degree, I think presidents launching meme coins sort of expose the industry for what it had become, that wasn't what it always was in my opinion, but it's what it became.
+[14:16] It's what it became where people stopped pretending to build anything, right?
+[14:26] They weren't even trying.
+[14:30] You know, for a while, people tried, and then people pretended, and then people stopped pretending to build anything at all, and they were just like, oh, go buy this meme coin.
+[14:48] So, there's an identity problem and we're going through a a prolonged downturn in social interest.
+[15:10] The bear market still is around the same length so far, right?
+[15:16] But a prolonged downturn in social interest and we've seen it before, this is just a larger version of what we saw during the last business cycle.
+[15:53] And it just happens to be that this four-year cycle top occurred when just before quantitative tightening ended.
+[16:11] Now, if you actually try to understand any of the things that go into this metric, one of those would be like subscribers to various YouTube channels.
+[16:32] I want you to get an idea, like this is why altcoins continue to bleed out.
+[16:42] Look at subscribers to YouTube channels.
+[16:47] There're actually a lot of them are trending negative right now.
+[16:58] Right, they're actually negative.
+[17:07] So, if you zoom in over here, you can see there's a lot of channels actually losing subscribers.
+[17:21] The same channels, by the way, that were netting, on average, you know, over a week period, netting 40 to 50 to 60,000 new subscribers in a week on average, a lot of these channels are losing subscribers now.
+[18:05] And so, I hope people can sort of appreciate why we have spent so much time covering Bitcoin dominance and social interest and all that stuff over the last several years.
+[18:31] I know it wasn't the cool thing to do and everyone wanted me to shill a lot of random crap, but when you look back and you're like, you know what, there really wasn't a case for that in this past cycle.
+[19:22] It it made sense to just stick with Bitcoin in the past crypto market cycle.
+[19:35] It made sense, right?
+[19:38] Retail never came back, and normally durable moves in altcoins occur after a year of generally trending higher social interest.
+[20:13] So, on average, these channels, 70-day moving average, are losing about 4 to 500 subscribers a week.
+[20:31] That's a lot, you know?
+[20:39] And it's it just shows you that a lot of people have, you know, they've matured, they're like, you know what, maybe they're interested in crypto, but not until it gets its act together.
+[21:14] Now, if you look at at a let's let's change this to like a 30-day moving average and see what it looks like.
+[21:28] 30 days, it's still barely positive, but it's also trended negative uh for a lot of different channels throughout that time.
+[21:55] And then, if you look at YouTube views, just so you know, back in 2021, these channels were averaging three to four million views a week, um or the seven-day moving average, right?
+[22:42] So, I guess, no, I guess three to four three to four million views a day, but it was but but it's sort of get an average um we we sort of average it out over those days because it if if you take away the average, it's very noisy, right?
+[23:25] So, if you look at it like this, you can see that, okay, there are some channels that are getting say even some days where it was over four to five million, but other days it was like one or two million, right?
+[23:59] So, it averages out to be about 3 to 4 million views per day, and then the seven-day moving average is is just gives you that average.
+[24:19] Now, if you look at it compared to today, right, you can see very clearly why there there there's just not a bid.
+[24:59] There's just not a bid, because just no one cares.
+[25:06] And that's just the reality of it.
+[25:10] And, unfortunately, in order for people to care, I could you know, I could suggest that it has just to do with with the the the narratives and whatnot.
+[25:39] But, to some degree, one of the ways you get people to care again is you go back to much looser monetary policy, but there's no promise of that right now.
+[25:56] In fact, we're more worried about rate hikes than rate cuts at this point.
+[26:10] So, you know, crypto is the furthest thing up the risk curve uh compared to a lot of these other markets.
+[26:24] It just is.
+[26:27] And so when you have prolonged periods of higher interest rates and quantitative tightening, the frothier stuff is going to show weakness first, right?
+[27:01] That's why altcoins showed weakness first.
+[27:09] And then Bitcoin is still further up the risk curve than a lot of other things, and that's why it's starting it's been showing weakness for the last eight or nine months.
+[27:31] My guess is in the back half of this year, especially kind of late Q3, early Q4, you'll see the stock market show weakness.
+[27:54] And that might get the Fed to pivot on some of their views.
+[28:05] But until that happens, the entire industry is stuck because as long as the AI trade keeps working, there's no reason to cut rates.
+[28:44] There's no reason for any of that stuff.
+[28:48] And as long as that happens, crypto continues to bleed out.
+[28:57] And and people leave because they recognize that hey, for this stuff to do well, we need a lot looser monetary policy and we're just simply not getting that right now.
+[29:21] So, those are my views.
+[30:00] This is the social risk.
+[30:04] If you want to get access to it, you can you can check it out.
+[30:10] I do believe that eventually retail interest, interest in crypto will return.
+[30:26] But it's going to take a while.
+[30:31] You know, it's going to take a while and and I hope the industry is is in a better place once we get to that point where people can come and and actually not be led astray by a lot of influencers blowing smoke.
+[31:19] You know, and and and getting paid to shill random garbage.
+[31:26] I know it's it's, you know, I know a lot of them sort of defended and and and and say all sorts of stuff, but the reality is is like a lot of this stuff, a lot of this stuff just goes to zero.
+[32:02] And and, you know, if you get paid to promote something and you don't disclose it especially, that's a problem as well.
+[32:21] So, I'd like to see the industry mature.
+[32:26] I'd like to see, you know, maybe more people start channels uh and and try to have a bit more integrity so that when people do come into the space, they're not immediately led astray by whoever happens to come across their YouTube feed.
+[33:04] So, I hope, you know, I hope that this is is can be the future of the cryptoverse.
+[33:23] Um, but again, this past cycle was was a complete, you know, I I I feel like we just focused on all the wrong things.
+[33:43] We focused on strategic Bitcoin reserves, when they really probably should have been focusing on the oil reserve at the time.
+[33:57] Uh, we focused on ETFs, which are I mean, I'm not against the ETFs.
+[34:11] I recognize they serve a first purpose, but they are antithetical to Bitcoin.
+[34:20] And we focused on meme coins.
+[34:26] And so, you know, what did you expect?
+[34:31] Right?
+[34:32] If you're going to focus on all the wrong things, there's no business getting a a euphoric top, because we didn't focus on building and making the tech better.
+[35:10] What the industry focused on was products that just would bring more money in.
+[35:28] You see the difference?
+[35:32] When you focus on the right things, the money will come.
+[35:54] You know?
+[35:56] That's true.
+[35:59] I I really believe that.
+[36:03] If you focus on what matters, the money will come.
+[36:20] You don't have to have all these different products.
+[36:31] I mean, I I don't think those products are necessarily bad, but you don't have to have a thousand different products for the money to come if you build something that's worth buying.
+[37:10] But if you only focus on the things the tools to get more money in and not the actual technology of the industry, then that's what causes money to to to be malinvested, this misallocation of capital and it and it doesn't lead to anything good.
+[38:20] And I've seen some people say that, you know, a lot of this stuff in the altcoin market, even though it went to zero, it was good because then people eventually find Bitcoin.
+[38:39] That couldn't be further from the truth.
+[38:43] What happens to a lot of people is they come in, they they get shilled crap in the space and then they leave thinking that Bitcoin is just like all the other stuff.
+[39:07] So, a lot of that stuff is not good for the industry and we probably should stop pretending like it is, okay?
+[39:41] It it's just not.
+[39:44] Like printing meme coins and and and putting like a cute mascot and saying that like this is a good investment is just not it's not a good thing.
+[40:24] And for a long time, I think people sort of believed that all right, they could just buy this stuff and eventually it would come back.
+[40:48] The problem now is that a lot of the altcoins in 2021 are are that put in new that put in lows in 2022 are now below those lows in 2026.
+[41:31] That's the problem.
+[41:35] And there wasn't really a major class of new altcoins that are that are masking that weakness, right?
+[41:59] If you look at at the altcoin market in general like total 3, in prior um in in sort of the prior cycles, you could argue that you had all these fresh altcoins that sort of masked the weakness of the old ones.
+[45:10] But now we didn't really have as many new ones because there wasn't at least not that had a large market cap.
+[45:30] There were a lot of micro cap meme coins, yes, but they never really durably attracted a lot of money.
+[45:49] Um, so I I think the altcoin market right now is sort of in this phase, right?
+[46:11] Where it went up it went up like it did in 2019, and then it's just been fading, right?
+[47:06] It's just been fading for a while like it did in the back half of 2019 going into early 2020.
+[47:20] That's where we are right now in my opinion.
+[47:26] That's where the altcoin market is and and you know, it's sort of in this again, this post-apthetic top digestion phase where people are like, oh, there's no alt season what gives, and then it's kind of slowly bleeds out as people give up.
+[48:07] And coincidentally, the four-year cycle just happens to remain intact once again.
+[48:21] So, you know, keeping on the social risk, I guess if you guys want access to it, check it out Intothecryptoverse.com, we still have that sale going on, make sure you guys check that out uh if you're interested.
+[49:15] And um and also we are going to be announcing the conference really, really soon, probably within the next few days.
+[49:33] So, if you want access or if you want to get updates about the conference, go to Benjamincoman.com and then you can navigate to the conference tab and put in your email and we'll send out that email as soon as we have that information.
+[50:11] But yeah, it's an interesting time in the markets.
+[50:20] Retail has been leaving for years or dozens of us left at this point.
+[50:41] Hopefully, we can come back.
+[50:45] I I think there's a good chance we'll see social interest bottom out.
+[50:56] Hopefully later this year.
+[51:04] Um I think there's a good a good case to be made that it could bottom out later this year.
+[51:24] And and we'll see what was what happens, what sort of lies ahead on on the other side of that.
+[51:41] But if you guys like the content, make sure you subscribe, give the video a thumbs up, and I'll see you guys next time.
+[52:03] Bye.
