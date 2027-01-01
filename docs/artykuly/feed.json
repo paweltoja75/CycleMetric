@@ -1,6 +1,78 @@
 {
-"updated": "2027-01-01T07:21:47Z",
+"updated": "2027-01-01T17:38:49Z",
 "articles": [
+{
+"id": "a-news-2027-01-01",
+"kind": "digest",
+"title": "Przegląd newsów o Bitcoinie, 2027-01-01",
+"date": "2027-01-01",
+"pub": "2027-01-01T17:37:15Z",
+"ch": "Przegląd newsów",
+"url": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2027-01-01_przegl-d-news-w_news-2.md",
+"teza": "Rosnące odpływy z ETF i spadek trudności wydobycia wskazują na osłabienie popytu i presję na cenę BTC.",
+"nastawienie": "niedzwiedzi",
+"horyzont": "tygodnie",
+"streszczenie": "W ostatniej dobie Bitcoin odczuł silny nacisk ze strony rynku: US spot ETF odnotowały pierwsze roczne odpływy netto w wysokości 7,3 mld USD, a jednocześnie w ostatnim tygodniu 2026 przyciągnęły 155,9 mln USD, co wskazuje na zmienność przepływów. Trudność wydobycia spadła po raz pierwszy od roku, co może ograniczyć rentowność górników i wpłynąć na hashrate. Prognozy na 2026 okazały się nietrafne – podwyżki stóp i niepewność polityczna podważyły optymistyczne scenariusze. Cena BTC spadła o ponad 43 % w ciągu roku, a wskaźnik Fear & Greed utrzymuje się na poziomie 19 (Extreme Fear). Kombinacja tych czynników sugeruje dalszy spadkowy trend w krótkim terminie.",
+"punkty": [
+"ETF‑y wykazują pierwsze roczne odpływy netto 7,3 mld USD, co podnosi ryzyko płynności.",
+"Mimo krótkoterminowego napływu 155,9 mln USD w ostatnim tygodniu, ogólny trend jest negatywny.",
+"Spadek trudności wydobycia po raz pierwszy od roku może zmniejszyć motywację górników i wpłynąć na hashrate.",
+"Prognozy 2026 okazały się nietrafne – podwyżki stóp i polityczne niepokoje osłabiają sentyment.",
+"Cena BTC spadła o ponad 43 % w 2026 r., a F&G wynosi 19 (Extreme Fear)."
+],
+"liczby": [
+"net outflows z ETF (USD): 7.3 mld (2026)",
+"przepływ do ETF w ostatnim tygodniu 2026 (USD): 155.9 mln (tydzień końcowy 2026)",
+"spadek ceny BTC %: -43 % (2026)"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "ETF net flow (30 dni)",
+"o": "-32245 BTC (netto)",
+"i": "Ujemny odczyt wskazuje na wycofywanie kapitału i zwiększone ryzyko spadku ceny",
+"nowy": false
+},
+{
+"n": "Mining difficulty trend",
+"o": "- (pierwszy spadek od roku)",
+"i": "Spadek trudności może oznaczać presję na górników i potencjalny spadek hashrate, co jest negatywne dla ceny",
+"nowy": true
+}
+],
+"scenariusze": [
+"Jeśli net outflows z ETF > 5 mld USD i btc_ryzyko > 0.6 → Cena BTC może spaść poniżej 45 000 USD"
+],
+"scen": [
+{
+"jesli": "net outflows z ETF > 5 mld USD i btc_ryzyko > 0.6",
+"to": "Cena BTC może spaść poniżej 45 000 USD",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "btc_ryzyko",
+"op": ">",
+"prog": 0.6
+}
+]
+}
+],
+"zgodnosc": "",
+"sekcje": [
+{
+"sekcja": "On-chain i ETF → Szczegóły on-chain",
+"co_wyjasnia": "Nowy wskaźnik Mining difficulty trend oraz roczna suma netto przepływów ETF (annual) uzupełnia istniejące dane o kontekst makro i płynności",
+"sugestia": "dodaj serię Mining difficulty trend (roczna zmiana %) oraz dodatkową serię ETF net flow (annual)",
+"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+"laczy_z": "Przepływy ETF, Hash Ribbons",
+"forma": "nowa seria na istniejącym wykresie",
+"status": "rozszerza",
+"istnieje": "Przepływy ETF"
+}
+],
+"pomysly": []
+},
 {
 "id": "a-news-2026-12-31",
 "kind": "digest",
@@ -3266,117 +3338,6 @@
 "zgodnosc": "",
 "sekcje": [],
 "pomysly": []
-},
-{
-"id": "a-6456ef4e24a3",
-"kind": "art",
-"title": "Macro Risk Memo (May 2026)",
-"date": "2026-05-18",
-"pub": "2026-05-18T12:00:00Z",
-"ch": "Benjamin Cowen: raporty",
-"url": "https://benjamincowen.com/reports/macro-risk-memo-may-2026",
-"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-05-18_benjamin-cowen-raporty_6456ef.md",
-"teza": "Gospodarka USA wykazuje późnokcyklową rezyliencję, ale rosnąca inflacja może doprowadzić do pułapki, w której Fed będzie zmuszony wybierać między rynkiem pracy a stabilnością cen.",
-"nastawienie": "neutralny",
-"horyzont": "1-2 lata",
-"streszczenie": "Raport Benjamina Cowena z 18 maja 2026 r. ocenia obecną sytuację makroekonomiczną jako późnokcyklową rezyliencję przy jednoczesnym powrocie presji inflacyjnej. Autor podkreśla, że rynek pracy pozostaje względnie stabilny, a wskaźniki zatrudnienia nie wykazują gwałtownego pogorszenia, co hamuje natychmiastowy recesyjny zwrot. Jednocześnie rosną ceny ropy i producentów, co może wywołać podażowo‑napędzaną inflację, utrudniającą Fedowi jednoczesne wsparcie rynku pracy i cen. Cowen prognozuje, że pełny koniec cyklu może nastąpić dopiero za 1‑2 lata, a w krótkim terminie zaleca defensywną pozycję z taktycznym wykorzystaniem słabości rynku. Wskazuje na potrzebę monitorowania początkowych roszczeń o zasiłek, wskaźników otwarć miejsc pracy oraz dynamiki inflacji, aby ocenić, czy gospodarka przejdzie w fazę samonapędzającej się recesji.",
-"punkty": [
-"Rynek pracy pozostaje stosunkowo odporny – początkowe roszczenia o zasiłek wynoszą 211 tys., a wskaźniki zatrudnienia nie wykazują gwałtownego spadku.",
-"Inflacja zaczyna ponownie rosnąć, napędzana głównie przez ceny energii i producentów, co zwiększa ryzyko późnokcyklowej stagnacji.",
-"Polityka Fed pozostaje restrykcyjna, a jednoczesne utrzymanie wysokich stóp procentowych i rosnącej inflacji może stworzyć tzw. \"late‑cycle trap\".",
-"Ceny aktywów pozostają wysokie – S&P 500 ≈ 7 378, złoto ≈ 4 542 USD, Bitcoin ≈ 76 433 USD.",
-"Autor prognozuje, że pełny koniec cyklu może nastąpić dopiero za 1‑2 lata, zalecając defensywną pozycję z taktycznym wykorzystaniem słabości rynku."
-],
-"liczby": [
-"S&P 500: 7,378 (May 18, 2026)",
-"Gold: $4,542 (May 18, 2026)",
-"Bitcoin: $76,433 (May 18, 2026)",
-"Initial claims: 211k (May 2026)"
-],
-"najwazniejsze": [],
-"wskazniki": [
-{
-"n": "btc_cena",
-"o": "76,433",
-"i": "Wysoka cena wskazuje na utrzymującą się wycenę aktywów, co wspiera defensywną postawę, ale jednocześnie podkreśla ryzyko korekty przy dalszej inflacji",
-"nowy": false
-}
-],
-"scenariusze": [
-"Jeśli inflacja CPI roczna > 3% i initial_claims > 250k → spadek ceny BTC i zwiększone ryzyko recesji",
-"Jeśli inflacja CPI roczna < 2% i initial_claims stabilne < 200k → utrzymanie wysokiej ceny BTC i dalsza rezyliencja rynku"
-],
-"scen": [
-{
-"jesli": "inflacja CPI roczna > 3% i initial_claims > 250k",
-"to": "spadek ceny BTC i zwiększone ryzyko recesji",
-"kierunek": "niedzwiedzi",
-"mierniki": [
-{
-"m": "cpi_rr",
-"op": ">",
-"prog": 3.0
-}
-]
-},
-{
-"jesli": "inflacja CPI roczna < 2% i initial_claims stabilne < 200k",
-"to": "utrzymanie wysokiej ceny BTC i dalsza rezyliencja rynku",
-"kierunek": "byczy",
-"mierniki": [
-{
-"m": "cpi_rr",
-"op": "<",
-"prog": 2.0
-}
-]
-}
-],
-"zgodnosc": "",
-"sekcje": [
-{
-"sekcja": "Makro → Płynność",
-"co_wyjasnia": "Artykuł opisuje restrykcyjną płynność i rosnącą inflację, co uzupełnia kartę \"Płynność netto Fed\"",
-"sugestia": "Dodaj wskaźnik \"Inflacja energii (EIA)\" jako dodatkową serię w wykresie płynności",
-"gdzie": "Analiza → Makro → Płynność",
-"laczy_z": "Płynność netto Fed",
-"forma": "nowa seria na istniejącym wykresie"
-},
-{
-"sekcja": "Ryzyko → Ryzyko",
-"co_wyjasnia": "Autor podkreśla ryzyko późnokcyklowej pułapki Fed, co można odzwierciedlić w wskaźniku ryzyka łącznego",
-"sugestia": "Wprowadź dodatkowy parametr \"Late‑Cycle Risk\" oparty na kombinacji CPI i initial claims",
-"gdzie": "Analiza → Ryzyko → Ryzyko",
-"laczy_z": "Wskaźnik ryzyka",
-"forma": "rozbudowa istniejącej karty"
-},
-{
-"sekcja": "Cykle → Gdzie jesteśmy",
-"co_wyjasnia": "Prognoza 1‑2 lata do końca cyklu pasuje do sekcji \"Zegar cyklu\"",
-"sugestia": "Uzupełnij opis aktualnego etapu o wskaźnik \"Late‑Cycle Fragility\" wyliczany z danych inflacji i rynku pracy",
-"gdzie": "Analiza → Cykle → Gdzie jesteśmy",
-"laczy_z": "Zegar cyklu",
-"forma": "przełącznik/opcja w karcie"
-}
-],
-"pomysly": [
-{
-"pomysl": "Dodanie wykresu początkowych roszczeń o zasiłek (initial claims) jako wskaźnika wczesnego ostrzegania recesji",
-"dane_darmowe": "US Department of Labor (FRED)",
-"priorytet": "wysoki",
-"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
-"laczy_z": "Wykres ryzyka",
-"forma": "nowa seria na istniejącym wykresie"
-},
-{
-"pomysl": "Wprowadzenie wskaźnika \"Inflacja energii\" (EIA) jako komponentu oceny późnokcyklowej inflacji",
-"dane_darmowe": "U.S. Energy Information Administration (EIA)",
-"priorytet": "sredni",
-"gdzie": "Analiza → Makro → Płynność",
-"laczy_z": "Płynność netto Fed",
-"forma": "nowa seria na istniejącym wykresie"
-}
-]
 }
 ]
 }

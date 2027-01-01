@@ -37,25 +37,26 @@
   "a-d1a1124f71cb"
  ],
  "bledy": {
-  "a-0a5d7475629a": "2027-01-01: HTTP 413 openai/gpt-oss-20b: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-20b` in organization `org_01ma5ybmawe7htt925vcp7s1vw` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Requested 9433, please reduce your message size and try again. Need more to"
+  "a-0a5d7475629a": "2027-01-01: HTTP 400 openai/gpt-oss-20b: {\"error\":{\"message\":\"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\",\"type\":\"invalid_request_error\",\"code\":\"json_validate_failed\",\"failed_generation\":\"\"}}\n"
  },
  "dzis": [
-  1798737808.0880942,
   1798760737.2767842,
   1798787978.390972,
-  1798788036.6451619
+  1798788036.6451619,
+  1798825035.9214911
  ],
  "proby": {
   "a-91c7bc21fe9b": 1798248274.0083191,
   "a-ed36fd447b08": 1798565242.613053,
   "a-34c979453be2": 1798737866.694459,
   "a-14e7a04628ae": 1798760795.6111584,
-  "a-0a5d7475629a": 1798788072.0008461
+  "a-0a5d7475629a": 1798825094.4840689
  },
  "rss_bledy": {
   "Lyn Alden": "2027-01-01: not well-formed (invalid token): line 1, column 119",
+  "Ecoinometrics": "2027-01-01: HTTP Error 403: Forbidden",
   "CoinDesk": "2027-01-01: HTTP Error 429: Too Many Requests"
  },
- "przeglad_at": 1798737808.088093,
+ "przeglad_at": 1798825035.9214897,
  "pauza_do": 1798764450.928035
 }
