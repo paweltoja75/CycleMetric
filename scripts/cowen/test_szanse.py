@@ -149,6 +149,16 @@ class Oczyszczanie(unittest.TestCase):
         self.assertFalse(self.o(t, cytat="Ethereum is going to ten thousand dollars")[0]["cytat_ok"])
         self.assertIsNone(self.o(cytat="cokolwiek bez transkrypcji")[0]["cytat_ok"])
 
+    def test_wymyslony_prog_wypada(self):
+        t = "[00:01] Bitcoin could still fall into the 70 to 85k range or so, my guess is weakness persists. " * 20
+        R = {"btc": seria(lambda d: 100_000)}
+        f = lambda typ, prog: prognozy.oczysc({"prognozy": [pr(typ, prog, cytat="Bitcoin could still fall into the 70 to 85k range")]}, self.V, t, R)["prognozy"][0]["sprawdz"]
+        self.assertIsNotNone(f("dotknie_nizej", 85_000))
+        self.assertIsNotNone(f("dotknie_nizej", 70_000))
+        self.assertIsNone(f("dotknie_nizej", 60_000))       # takiej liczby nie powiedział
+        self.assertIsNotNone(f("koniec_nizej", 100_500))    # sam kierunek: cena z dnia filmu
+        self.assertEqual(prognozy.liczby("106 to 107, 57K, $48,000, 30 thousand") & {106, 57000, 48000, 30000}, {106, 57000, 48000, 30000})
+
     def test_goscie(self):
         self.assertTrue(prognozy.gosc("Mike McGlone: The Great Reversion - ITC Conference 2026"))
         self.assertFalse(prognozy.gosc("Benjamin Cowen: Investing Through the Cycles Keynote - ITC Conference 2026"))

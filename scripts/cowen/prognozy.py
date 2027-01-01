@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """Jedna dodatkowa warstwa z odcinków Benjamina Cowena: prognozy, ich szansa i to, po co nagrał odcinek.
 
-Gemini ogląda film jeszcze raz, ale pyta tylko o tę jedną rzecz, więc reszty notatek nie ruszamy.
-Kolejność: najpierw odcinki, które mają już notatkę (docs/cowen/odcinki), potem starsze z docs/cowen/prognozy/lista.json.
-Wynik liczy szanse.py. Do sprawdzania trafień nie używamy modelu, tylko cen.
+Dwa kroki, bo darmowy Gemini ma dla dobrych modeli tylko 20 zapytań na dobę, a dla „lite” dużo więcej:
+1. spisz(): model „lite” jeszcze raz słucha starszego odcinka i zapisuje go słowo w słowo. To umie dobrze.
+   Nowe odcinki mają już transkrypcję z notatek (docs/cowen/odcinki), więc ten krok pomijają.
+2. wyciagnij(): dobry model czyta kilka transkrypcji w jednym zapytaniu i wybiera prognozy. „Lite” tu nie wystarcza:
+   w próbie 1.01.2027 wymyślał progi cenowe.
+Cytat i próg sprawdza potem skrypt, a trafienia ceny (szanse.py). Model niczego nie ocenia.
 
-  python scripts/cowen/prognozy.py            # kilka zaległych odcinków i przeliczenie wyniku
-  python scripts/cowen/prognozy.py --ile 6    # więcej naraz
-  python scripts/cowen/prognozy.py --video ID # jeden odcinek (także ponownie)
+  python scripts/cowen/prognozy.py                      # kilka zaległych i przeliczenie wyniku
+  python scripts/cowen/prognozy.py --ile 12 --spisz 250 # więcej naraz
 """
 import argparse, base64, json, os, re, sys, time
 from pathlib import Path
@@ -16,20 +18,19 @@ sys.path.insert(0, str(Path(__file__).parent))
 import analyze, szanse  # noqa: E402
 
 BAZA = szanse.OUT / "prognozy"
+TEKSTY = BAZA / "transkrypcje"
 LISTA, STAN = BAZA / "lista.json", BAZA / "stan.json"
-DZIENNIE = int(os.environ.get("PROGNOZY_DZIENNIE", "20"))
+DZIENNIE = int(os.environ.get("PROGNOZY_DZIENNIE", "40"))
 COWEN = "Benjamin Cowen"
+PACZKA = 4  # odcinków w jednym zapytaniu
 
-PROMPT = """Oglądasz film Benjamina Cowena. Interesuje nas TYLKO jedno: co przewiduje i jak bardzo jest tego pewny.
-Tytuł: {tytul}
-Data publikacji: {dzien}. Wszystko oceniaj tak, jakby był ten dzień. NIE używaj wiedzy o tym, co stało się później.
-Obraz dołączony do filmu to jego miniatura.
+PROMPT = """Czytasz transkrypcje odcinków Benjamina Cowena. Interesuje nas TYLKO jedno: co przewiduje i jak bardzo jest tego pewny.
+Każdy odcinek oceniaj osobno i tak, jakby był dzień jego publikacji. NIE używaj wiedzy o tym, co stało się później, także z innych odcinków niżej.
+Obrazy to miniatury odcinków, w tej samej kolejności.
 
-STAN RYNKU W DNIU PUBLIKACJI (zamieniaj nim słowa typu „nowy dołek” albo „50-week” na liczby):
-{poziomy}
-
-Zwróć WYŁĄCZNIE JSON (opisy po polsku, prostymi słowami, cytaty dosłownie po angielsku):
+Zwróć WYŁĄCZNIE JSON {"odcinki": [ ... ]}, po jednym obiekcie na odcinek (opisy po polsku, prostymi słowami, cytaty dosłownie po angielsku):
 {
+ "id": "id odcinka",
  "mowi_cowen": true,
  "typ": "glowna_teza | aktualizacja | spekulacja | druga_strona | rozliczenie | edukacja",
  "typ_dlaczego": "1 krótkie zdanie: co w tytule, miniaturze lub słowach na to wskazuje",
@@ -82,13 +83,17 @@ WZORCE
 
 AKTYWA do "sprawdz"
 {aktywa}
+
+{odcinki}
 """
 
 
-def prompt(v, poziomy):
+def prompt(paczka, R):
     spis = lambda m: "\n".join(f"- {k}: {n}" for k, n in m.items())
-    return (PROMPT.replace("{tytul}", v["title"]).replace("{dzien}", v["published"]).replace("{poziomy}", poziomy).replace("{scenariusze}", spis(szanse.SCENARIUSZE))
-            .replace("{wzorce}", spis(szanse.WZORCE)).replace("{aktywa}", "\n".join(f"- {k}: {x[0]} ({x[1] or 'iloraz'})" for k, x in szanse.AKTYWA.items())))
+    odc = "\n\n".join(f"=== ODCINEK {v['id']} ===\nTytuł: {v['title']}\nData publikacji: {v['published']}\nSTAN RYNKU W TYM DNIU (zamieniaj nim słowa typu „nowy dołek” na liczby):\n"
+                       f"{szanse.poziomy(R, szanse.data(v['published']))}\nTRANSKRYPCJA:\n{tekst[:60000]}" for v, tekst in paczka)
+    return (PROMPT.replace("{scenariusze}", spis(szanse.SCENARIUSZE)).replace("{wzorce}", spis(szanse.WZORCE))
+            .replace("{aktywa}", "\n".join(f"- {k}: {x[0]} ({x[1] or 'iloraz'})" for k, x in szanse.AKTYWA.items())).replace("{odcinki}", odc))
 
 
 def slowa(t):
@@ -103,6 +108,21 @@ def w_transkrypcji(cytat, tekst):
     trojki = lambda x: {tuple(x[i:i + 3]) for i in range(len(x) - 2)}
     a = trojki(q)
     return bool(a) and len(a & trojki(t)) / len(a) >= 0.5
+
+
+def liczby(tekst):
+    """Wszystkie liczby z tekstu: „40k”, „40,000”, „40 thousand”, „106.5”. Zakres „30 to 40k” daje też 30 000."""
+    out = set()
+    for a, b in re.findall(r"(\d[\d,]*(?:\.\d+)?)\s*(k\b|thousand|grand|m\b|million|trillion)?", tekst.lower()):
+        x = float(a.replace(",", ""))
+        out |= {x, x * 1000} if not b else {x * (1e6 if b[0] == "m" else 1000)}
+    return out
+
+
+def prog_z_odcinka(prog, teraz, koniec, tekst, stan):
+    """Próg musi paść w odcinku, być znanym poziomem ze stanu rynku albo (sam kierunek) ceną z dnia filmu. Inaczej model go wymyślił."""
+    blisko = lambda x, tol: abs(x - prog) <= tol * max(abs(prog), 1e-9)
+    return (koniec and blisko(teraz, 0.02)) or any(blisko(x, 0.011) for x in liczby(tekst) | liczby(stan))
 
 
 def liczba(x, lo, hi):
@@ -144,7 +164,10 @@ def oczysc(d, v, tekst="", R=None):
         else:
             gora, koniec, neg = szanse.strona(c["typ"])
             juz = prog <= teraz if gora else prog >= teraz  # próg już przekroczony: nie ma czego przewidywać
-            if (not koniec and juz) or (szanse.AKTYWA[c["a"]][2] and not 0.15 < prog / teraz < 8):
+            stan = szanse.poziomy(R, pub) if tekst else ""
+            if tekst and not prog_z_odcinka(prog, teraz, koniec, tekst, stan):
+                c = None
+            elif (not koniec and juz) or (szanse.AKTYWA[c["a"]][2] and not 0.15 < prog / teraz < 8):
                 c = None
         out["prognozy"].append({
             "co": t(p["co"], 200), "scenariusz": p.get("scenariusz") if p.get("scenariusz") in szanse.SCENARIUSZE else "inne", "strona": "nie" if p.get("strona") == "nie" else "tak",
@@ -173,16 +196,24 @@ def wczytaj(f, brak):
 
 
 def kolejka():
-    """Zaległe odcinki: [(film, transkrypcja)]. Najpierw te z notatką (nowe odcinki), potem starsze, od najnowszego."""
+    """(gotowe do czytania [(film, transkrypcja, nowy)], do spisania [film]). Najpierw odcinki z notatką, potem starsze od najnowszego."""
     mam = {f.stem for f in szanse.WARSTWA.glob("*.json")}
-    z_notatka = []
+    gotowe, widziane = [], set(mam)
     for f in sorted(analyze.EP_DIR.glob("*.json"), reverse=True):
         d = wczytaj(f, {})
         v = d.get("_video") or {}
-        if v.get("ch", COWEN) == COWEN and v.get("id") and v["id"] not in mam and not gosc(v["title"]):
-            z_notatka.append((v, d.get("transkrypcja") or ""))
-    maja = {v["id"] for v, _ in z_notatka} | mam
-    return z_notatka + [(v, "") for v in sorted(wczytaj(LISTA, []), key=lambda v: v["published"], reverse=True) if v["id"] not in maja]
+        if v.get("ch", COWEN) == COWEN and v.get("id") and v["id"] not in widziane and not gosc(v["title"]) and len(d.get("transkrypcja") or "") > 1000:
+            gotowe.append((v, d["transkrypcja"], True)); widziane.add(v["id"])
+    spisac = []
+    for v in sorted(wczytaj(LISTA, []), key=lambda v: v["published"], reverse=True):
+        if v["id"] in widziane:
+            continue
+        f = TEKSTY / f"{v['id']}.txt"
+        if f.exists():
+            gotowe.append((v, f.read_text(), False))
+        else:
+            spisac.append(v)
+    return gotowe, spisac
 
 
 def gosc(tytul):
@@ -198,62 +229,84 @@ def miniatura(vid):
         return None
 
 
-def zrob(v, tekst, R, key, models):
-    m = miniatura(v["id"])
-    d = analyze.gemini(f"https://www.youtube.com/watch?v={v['id']}", key, models, prompt(v, szanse.poziomy(R, szanse.data(v["published"]))), dodatki=[m] if m else None, niska=True)
-    out = oczysc(d, v, tekst, R)
+def spisz(v, key, models):
+    """Starszy odcinek słowo w słowo. Odrzuca transkrypcję, w której model się zapętlił."""
+    t = analyze.gemini(f"https://www.youtube.com/watch?v={v['id']}", key, models, analyze.TRANSCRIPT_PROMPT, as_json=False, niska=True)["text"]
+    w = slowa(t)
+    piatki = [tuple(w[i:i + 5]) for i in range(len(w) - 4)]
+    if len(set(piatki)) < 0.6 * len(piatki):
+        raise RuntimeError("zapętlona transkrypcja")
+    TEKSTY.mkdir(parents=True, exist_ok=True)
+    (TEKSTY / f"{v['id']}.txt").write_text(t + "\n")
+
+
+def wyciagnij(paczka, R, key, models):
+    """Prognozy z kilku odcinków jednym zapytaniem. Zwraca id odcinków, których model nie oddał."""
+    d = analyze.gemini(None, key, models, prompt(paczka, R), dodatki=[m for v, _ in paczka if (m := miniatura(v["id"]))])
+    odp = {x.get("id"): x for x in d.get("odcinki") or [] if isinstance(x, dict)}
     szanse.WARSTWA.mkdir(parents=True, exist_ok=True)
-    (szanse.WARSTWA / f"{v['id']}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
-    print("OK", v["published"], v["id"], v["title"], f"· {out['typ']} · prognoz {len(out['prognozy'])}, mierzalnych {sum(bool(p['sprawdz']) for p in out['prognozy'])}", flush=True)
+    brak = []
+    for v, tekst in paczka:
+        if v["id"] not in odp:
+            brak.append(v["id"])
+            continue
+        out = oczysc({**odp[v["id"]], "_model": d["_model"]}, v, tekst, R)
+        (szanse.WARSTWA / f"{v['id']}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+        print("OK", v["published"], v["id"], v["title"], f"· {out['typ']} · prognoz {len(out['prognozy'])}, mierzalnych {sum(bool(p['sprawdz']) for p in out['prognozy'])} · {d['_model']}", flush=True)
+    return brak
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ile", type=int, default=2)
-    ap.add_argument("--video")
+    ap.add_argument("--ile", type=int, default=8, help="z ilu odcinków wyciągnąć prognozy")
+    ap.add_argument("--spisz", type=int, default=15, help="ile starszych odcinków spisać")
     a = ap.parse_args()
-    st = {"bledy": {}, "dzis": [], "pauza_do": 0, **wczytaj(STAN, {})}
-    teraz = time.time()
-    st["dzis"] = [t for t in st["dzis"] if teraz - t < 86400]
+    st = {"bledy": {}, "dzis": [], **wczytaj(STAN, {})}
+    st["dzis"] = [t for t in st["dzis"] if time.time() - t < 86400]
+    zle = lambda vid: st["bledy"].get(vid, 0) >= 3
     BAZA.mkdir(parents=True, exist_ok=True)
-    zal = [x for x in kolejka() if st["bledy"].get(x[0]["id"], 0) < 3]
-    if a.video:
-        f = szanse.WARSTWA / f"{a.video}.json"
-        stary = wczytaj(f, {}).get("_video")
-        f.unlink(missing_ok=True)
-        zal = [x for x in kolejka() if x[0]["id"] == a.video] or ([(stary, "")] if stary else [])
-    ile = min(a.ile, max(0, DZIENNIE - len(st["dzis"]))) if not a.video else 1
-    if teraz < st["pauza_do"] and not a.video:
-        print("Przerwa po limicie Google"); ile = 0
-    zrobione, stary = 0, wczytaj(szanse.OUT / "prognozy.json", {})
+    key = os.environ.get("GEMINI_API_KEY")
+    gotowe, spisac = kolejka()
+    spisac = [v for v in spisac if not zle(v["id"])][:a.spisz]
     dzis = szanse.dt.datetime.now(szanse.dt.timezone.utc).date()
-    if not (zal and ile) and stary.get("dzien") == dzis.isoformat():
-        return  # nic nowego i wynik z dziś już jest
+    stary = wczytaj(szanse.OUT / "prognozy.json", {}).get("dzien") == dzis.isoformat()
+    if stary and not gotowe and not spisac:
+        return  # nic nowego, a wynik z dziś już jest
+    models = analyze.pick_models(key) if key else []
+    dobre, lite = [m for m in models if "lite" not in m and "pro" not in m], [m for m in models if "lite" in m]
     R = szanse.rynek(dzis)
     if "btc" not in R or "sp500" not in R:
         sys.exit("Brak cen BTC albo S&P 500: zostaje poprzedni wynik")
-    key = os.environ.get("GEMINI_API_KEY")
-    if zal and ile and key:
-        models = analyze.pick_models(key)
-        print(f"Zaległe: {len(zal)}, teraz: {min(ile, len(zal))}. Modele: {models}", flush=True)
-        for v, tekst in zal[:ile]:
-            try:
-                # Zaległe idą na dalsze modele: limit najlepszego zostaje dla nowych odcinków (każdy model ma osobny).
-                zrob(v, tekst, R, key, models if tekst else models[1:] or models)
-                zrobione += 1
-                st["dzis"].append(time.time())
-                st["bledy"].pop(v["id"], None)
+
+    # Najpierw czytanie: limit dobrych modeli jest mały i nowe odcinki mają pierwszeństwo.
+    gotowe = [x for x in gotowe if not zle(x[0]["id"])][:max(0, min(a.ile, DZIENNIE - len(st["dzis"])))]
+    zrobione = 0
+    for nowy in (True, False):
+        xs = [(v, t) for v, t, n in gotowe if n == nowy]
+        for i in range(0, len(xs), PACZKA):
+            p = xs[i:i + PACZKA]
+            try:  # starsze zaczynają od drugiego modelu, żeby limit najlepszego został dla nowych odcinków
+                brak = wyciagnij(p, R, key, dobre if nowy else dobre[1:] + dobre[:1])
+                zrobione += len(p) - len(brak)
+                st["dzis"] += [time.time()] * len(p)
             except Exception as e:
-                print("BŁĄD", v["id"], str(e)[:400], file=sys.stderr)
-                if "HTTP 429" in str(e):
-                    st["pauza_do"] = time.time() + 3 * 3600
-                    break
-                if "HTTP 503" in str(e) or "HTTP 500" in str(e):
-                    break  # Google przeciążony: reszta poczeka do następnego przebiegu
-                else:
-                    st["bledy"][v["id"]] = st["bledy"].get(v["id"], 0) + 1
+                print("BŁĄD czytania", str(e)[:300], file=sys.stderr)
+                if "HTTP" in str(e) or "brak odpowiedzi" in str(e):
+                    break  # limit albo przeciążenie: następny przebieg
+                brak = [v["id"] for v, _ in p]
+            for vid in brak:
+                st["bledy"][vid] = st["bledy"].get(vid, 0) + 1
+    for v in spisac if lite else []:
+        try:
+            spisz(v, key, lite)
+            print("SPISANE", v["published"], v["id"], v["title"], flush=True)
+        except Exception as e:
+            print("BŁĄD spisywania", v["id"], str(e)[:300], file=sys.stderr)
+            if "HTTP 429" in str(e) or "HTTP 503" in str(e):
+                break
+            st["bledy"][v["id"]] = st["bledy"].get(v["id"], 0) + 1
     STAN.write_text(json.dumps(st, ensure_ascii=False, indent=1))
-    if zrobione or stary.get("dzien") != dzis.isoformat():
+    if zrobione or not stary:
         szanse.zbuduj(dzis, R)
 
 

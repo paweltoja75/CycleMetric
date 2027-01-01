@@ -214,7 +214,7 @@ def gemini(video_url, key, models, prompt=None, as_json=True, kanal="Benjamin Co
         cfg["responseMimeType"] = "application/json"
     if niska:  # mniejszy obraz: ok. 3 razy mniej tokenów, a dźwięk bez zmian
         cfg["mediaResolution"] = "MEDIA_RESOLUTION_LOW"
-    body = {"contents": [{"parts": [{"file_data": {"file_uri": video_url}}, *(dodatki or []), {"text": prompt}]}],
+    body = {"contents": [{"parts": [*([{"file_data": {"file_uri": video_url}}] if video_url else []), *(dodatki or []), {"text": prompt}]}],
             "generationConfig": cfg}
     last = None
     for model in models:
@@ -230,6 +230,8 @@ def gemini(video_url, key, models, prompt=None, as_json=True, kanal="Benjamin Co
                         raise ValueError("za krótka transkrypcja")
                     return {"text": text.strip(), "_model": model}
                 data = json.loads(text)
+                if isinstance(data, list):  # czasem model zawija wynik w listę
+                    data = data[0]
                 data["_model"] = model
                 return data
             except urllib.error.HTTPError as e:
