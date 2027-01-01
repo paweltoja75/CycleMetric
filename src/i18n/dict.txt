@@ -3185,3 +3185,10 @@ inne|other
 wybory|elections
 midterm|midterm
 poszczególne podwyżki|individual hikes
+Kapitulacja z Apatii|Apathy Capitulation
+AKTYWNA|ACTIVE
+nieaktywna|inactive
+Sygnatura dna apatycznego: zerowe zainteresowanie ulicy przy braku skrajnej paniki|Apathetic bottom signature: zero street interest without extreme panic
+Zainteresowanie w strefie apatii (<0,10), ale sentyment poza neutralno-umiarkowaną strefą strachu|Interest in apathy zone (<0.10), but sentiment outside neutral-moderate fear zone
+Wskaźnik zainteresowania powyżej strefy apatii (≥0,10)|Interest indicator above apathy zone (≥0.10)
+Brak danych do wyznaczenia apatii (wymagane Social Risk i Fear & Greed)|Missing data to determine apathy (requires Social Risk and Fear & Greed)

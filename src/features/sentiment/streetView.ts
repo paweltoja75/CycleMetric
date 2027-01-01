@@ -2,6 +2,7 @@ import { getData } from '../../core/store';
 import { cachedInterest, interestScore, loadInterest } from '../../core/interestData';
 import { cachedStreet, CHANNELS, loadStreet, pushHistory, streetHistory, type StreetRaw } from '../../core/streetData';
 import { freshViews, percentile, recentVsBase, streetMood, titleTone, type StreetMood } from '../../math/street';
+import { detectApathyCapitulation } from '../../math/socialRisk';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { DAY, dateUtc, esc, fx, live, sgn, usd } from '../ui';
 
@@ -43,6 +44,9 @@ export function mountStreet(el: HTMLElement): void {
     const toneAll = tones.length ? tones.reduce((a, b) => a + b, 0) / tones.length : null;
     const mood = streetMood(attention, toneAll);
     const risk = getData().risk;
+    const fngVal = getData().ext?.fng?.value ?? null;
+    const socRiskVal = attention != null ? attention / 100 : null;
+    const apathyGauge = detectApathyCapitulation(socRiskVal, fngVal);
     const gap = risk != null && attention != null && risk >= 0.6 && attention <= 40
       ? '<p class="sm" style="color:var(--wa)">Cena wysoko w cyklu, a ulica śpi: wzrost napędzają raczej instytucje i wieloryby niż zwykli ludzie.</p>'
       : risk != null && attention != null && risk <= 0.3 && attention >= 70
@@ -54,6 +58,7 @@ export function mountStreet(el: HTMLElement): void {
     box.innerHTML = (mood
       ? `<div class="row" style="min-height:52px"><span class="sm">Werdykt</span><b style="font-size:22px;color:${MOOD[mood][1]}">${MOOD[mood][0]}</b></div><p class="sm">${MOOD[mood][2]}</p>${gap}`
       : '<p class="sm">Pobieram dane…</p>')
+      + row('Kapitulacja z Apatii', apathyGauge.active ? `<span style="color:var(--ok)">AKTYWNA (${apathyGauge.score}/100)</span>` : (socRiskVal == null || fngVal == null ? '—' : 'nieaktywna'), apathyGauge.reason)
       + row('Wikipedia: wyszukiwania', ws ? `${ws.score}/100` : '—', ws ? `percentyl od 2015 · ${sgn(ws.vsYear, 0, '%')} vs rok` : 'brak danych')
       + row('YouTube: oglądalność nowych odcinków', fv ? fmtK(fv.total) : '—', fv ? (fvP != null ? `percentyl ${fvP}/100 z ${hist.length} dni${old(raw?.ytAt)}` : `suma median z ${fv.channels} kanałów · porównanie po 7 dniach zapisu (${hist.length}/7)${old(raw?.ytAt)}`) : hist.length ? `YouTube chwilowo nie odpowiada. Ostatni odczyt ${dateUtc(hist[hist.length - 1][0])}: ${fmtK(hist[hist.length - 1][1])}` : 'YouTube chwilowo nie odpowiada, spróbuję później')
       + row('Tytuły filmów (7 dni)', tt ? (tt.fear + tt.greed ? `${tt.fear} strach · ${tt.greed} chciwość` : 'neutralne') : '—', tt ? `${tt.n} filmów${old(raw?.ytAt)}` : 'brak filmów z ostatnich 7 dni')

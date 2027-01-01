@@ -64,6 +64,58 @@ export function socialLabel(v: number | null): string {
   return 'euforia uwagi: blisko szczytów zainteresowania';
 }
 
+export interface ApathyCapitulationResult {
+  active: boolean;
+  score: number;
+  reason: string;
+}
+
+/**
+ * Sygnał 'Kapitulacja z Apatii' (Apathy Capitulation Gauge):
+ * Połączenie braku zainteresowania (Social Risk / attention < 0,10) oraz braku skrajnego strachu
+ * w Fear & Greed (F&G neutralne / umiarkowany strach 20–55), sygnalizujące fazę apatycznego dna.
+ */
+export function detectApathyCapitulation(
+  socialRiskVal: number | null,
+  fngVal: number | null
+): ApathyCapitulationResult {
+  if (socialRiskVal == null || fngVal == null) {
+    return {
+      active: false,
+      score: 0,
+      reason: 'Brak danych do wyznaczenia apatii (wymagane Social Risk i Fear & Greed)',
+    };
+  }
+
+  const isApathetic = socialRiskVal < APATHY;
+  const isModerateFng = fngVal >= 20 && fngVal <= 55;
+
+  if (isApathetic && isModerateFng) {
+    const socialFactor = Math.max(0, (APATHY - socialRiskVal) / APATHY);
+    const fngDist = Math.abs(fngVal - 37.5) / 17.5;
+    const score = Math.round(50 + 50 * socialFactor * (1 - 0.5 * fngDist));
+    return {
+      active: true,
+      score: Math.min(100, Math.max(50, score)),
+      reason: 'Sygnatura dna apatycznego: zerowe zainteresowanie ulicy przy braku skrajnej paniki',
+    };
+  }
+
+  if (isApathetic) {
+    return {
+      active: false,
+      score: Math.round(Math.max(0, (APATHY - socialRiskVal) / APATHY) * 40),
+      reason: 'Zainteresowanie w strefie apatii (<0,10), ale sentyment poza neutralno-umiarkowaną strefą strachu',
+    };
+  }
+
+  return {
+    active: false,
+    score: 0,
+    reason: 'Wskaźnik zainteresowania powyżej strefy apatii (≥0,10)',
+  };
+}
+
 /** Miesiące od ostatniego wyjścia ze strefy apatii (do sprawdzania, jak długo trwa apatia). */
 export function apathyRun(s: Point[]): number {
   let n = 0;
