@@ -312,5 +312,79 @@
    "Brak podłączenia modułu do UI: nowy plik testowy i zmiana w `macroStress.ts` nie dodają serii EPU do wykresu ani widoku (stressView.ts), co oznacza, że użytkownik nie widzi żadnych zmian (kryterium: 'nic widocznego dla użytkownika').",
    "Nieprawidłowe oznaczenie źródła danych: Kod bezpośrednio zwraca dane z `get('USEPUINDXD')` w funkcji `derived`, co sugeruje, że dane są agregowane lokalnie lub są twarde zakodowane, podczas gdy w poprzedniej próbie oraz w świetle definicji EPU (Baker, Bloom, Davis) powinno być jasne, jak dane są pobierane. Jeśli `get` zwraca dane z zewnętrznego API, to jest to ok, ale komentarz 'Serie liczone z dw"
   ]
+ },
+ {
+  "issue": 329,
+  "punkt": "1",
+  "galaz": "automat/propozycja-53160609024",
+  "commit": "1c6fd610ea",
+  "tytul": "Ścieżka BTC po zacieśnieniu Fed (90 dni) w stopach",
+  "zmiany": "new",
+  "co_nowego": [
+   "W karcie Stopy i spready dodano przełącznik trybu 'Ścieżka po zacieśnieniu (90 d)' z porównaniem reakcji BTC na podwyżki stóp Fed.",
+   "Wykres prezentuje znormalizowane trajektorie 0–90 dni z podziałem na lata midterm i wyborcze oraz medianę zwrotu."
+  ],
+  "zmienione": [
+   "src/features/macro/ratesView.ts +144 -12",
+   "src/i18n/dict.txt +21 -0",
+   "src/math/fedCycles.ts +140 -0",
+   "tests/fedTighteningPath.test.ts +128 -0"
+  ],
+  "plan": "W karcie Analiza → Makro → Płynność → Stopy i spready dodamy przełącznik/tryb 'Ścieżka po zacieśnieniu Fed (90 dni)'. Użytkownik zobaczy wykres znormalizowanych trajektorii BTC (dzień 0–90) po podwyżkach stóp Fed (z serii DFEDTARU) z podziałem na lata midterm i wyborcze oraz medianę reakcji.",
+  "podobne": "Karta Porównywarka cykli (src/features/cycles/fedCycleView.ts, src/math/fedCycles.ts) posiada trajektorie całych cykli Fed, a Stopy i spready (src/features/macro/ratesView.ts) pokazują relację stóp Fed do zwrotów BTC.",
+  "dane": "Seria FRED DFEDTARU (docelowa stopa procentowa Fed, %, dzienna/posiedzenia), dzienne zamknięcia BTC z getData().closes (USD) oraz identyfikacja fazy cyklu prezydenckiego z src/math/cycleStats.ts (presidentialPosition / isMidtermYear). Wszystkie dane są dostępne bez dodatkowych kluczy.",
+  "ryzyka": "W historii Bitcoina podwyżki stóp Fed w latach wyborczych/midterm wystąpiły w ograniczonej liczbie (głównie 2018 i 2022 rok), co daje małą próbę statystyczną (małe N). Należy pokazać poszczególne ścieżki i skalę podwyżki (+25/+50/+75 pb), zamiast udawać uniwersalną regułę ekonometryczną.",
+  "pliki": [
+   "src/features/macro/ratesView.ts",
+   "src/math/fedCycles.ts",
+   "src/math/cycleStats.ts",
+   "src/core/macroData.ts",
+   "src/core/store.ts",
+   "src/ui/chart/multiChart.ts"
+  ]
+ },
+ {
+  "issue": 329,
+  "punkt": "3",
+  "galaz": "automat/propozycja-53160609024",
+  "commit": "deb9925c9a",
+  "tytul": "Wskaźnik Kapitulacja z Apatii w Nastrojach ulicy",
+  "zmiany": "new",
+  "co_nowego": [
+   "Dodano wskaźnik 'Kapitulacja z Apatii' w karcie Nastrój ulicy, sygnalizujący fazę apatycznego dna przy połączeniu znikomej uwagi ulicy i braku skrajnej paniki w Fear & Greed."
+  ],
+  "zmienione": [
+   "src/features/sentiment/streetView.ts +5 -0",
+   "src/i18n/dict.txt +7 -0",
+   "src/math/socialRisk.ts +52 -0",
+   "tests/apathyCapitulation.test.ts +33 -0"
+  ],
+  "plan": "W src/math/socialRisk.ts lub src/math/street.ts dodamy algorytm oceny fazy apatycznego dna (Social Risk ‹ 0.10, niski wolumen obrotu oraz umiarkowany/brak skrajnego strachu F&G). W src/features/sentiment/streetView.ts dodamy wskaźnik/panel informujący o stanie kapitulacji z apatii.",
+  "podobne": "Karta Nastrój ulicy w src/features/sentiment/streetView.ts oraz obliczenia Social Risk i apatii w src/math/socialRisk.ts.",
+  "dane": "Social Risk z src/math/socialRisk.ts, dane Fear & Greed z AppData.ext?.fng oraz informacje o wolumenie z src/core/aggVolume.ts lub świec daily.",
+  "ryzyka": "Należy uważać, aby ocena niskiego wolumenu i apatii bazowała na miarach relatywnych (percentylach), a nie stałych kwotach USD.",
+  "pliki": [
+   "src/features/sentiment/streetView.ts",
+   "src/math/socialRisk.ts",
+   "src/math/street.ts",
+   "src/features/sentiment/socialView.ts"
+  ]
+ },
+ {
+  "issue": 329,
+  "punkt": "2",
+  "bez_kodu": "Kod nie przeszedł testów mimo poprawek.",
+  "przyczyna": "FAIL tests/jarvisExport.test.ts › Pokrycie kart i wykresów › każda pozycja przełącznika na wykresie ma serie | AssertionError: commodities: expected [ 'au-fair', 'btc-au', 'cu-au', …(1) ] to deeply equal [ Array(5) ]",
+  "plan": "W karcie Analiza → Makro → Rynki → Surowce i energia dodamy do wykresu serię relacji BTC/XLE (dane XLE pobierane przez istniejący moduł equityData z Yahoo Finance) wraz z pasmami ±1σ/±2σ od średniej kroczącej, pokazującymi poziomy skrajnego wykupienia lub wyprzedania względem starej ekonomii.",
+  "podobne": "Karta „Surowce i energia” (src/features/macro/commoditiesView.ts, src/math/commodities.ts) z relacjami surowcowymi oraz pobieranie ETF-ów z Yahoo/Stooq w src/core/equityData.ts (np. SOXX, VNQ).",
+  "dane": "Notowania XLE (Energy Select Sector SPDR) z Yahoo Finance (query1.finance.yahoo.com) w USD, historia dzienna od 1998 r. oraz dzienne zamknięcia BTC (getData().closes). Wszystkie źródła mieszczą się na dozwolonej liście domen.",
+  "ryzyka": "XLE jest notowane w dni robocze na giełdzie w USA, a BTC przez 7 dni w tygodniu – należy wyrównać szeregi czasowe (forward-fill dni wolnych). Z powodu wieloletniego trendu BTC stosunek musi być analizowany w skali logarytmicznej lub w oknie kroczącym odchyleń, aby wskaźnik działał uniwersalnie w każdym cyklu.",
+  "pliki": [
+   "src/features/macro/commoditiesView.ts",
+   "src/math/commodities.ts",
+   "src/core/equityData.ts",
+   "src/core/store.ts",
+   "src/math/stats.ts"
+  ]
  }
 ]
