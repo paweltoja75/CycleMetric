@@ -207,12 +207,12 @@ def analysis_prompt(kanal, bez_transkrypcji=False):
     return base.replace("{kanal}", kanal).replace("{mierniki}", metrics_text()).replace("{mapa}", app_map_text()).replace("{znane}", znane.known_text())
 
 
-def gemini(video_url, key, models, prompt=None, as_json=True, kanal="Benjamin Cowen"):
+def gemini(video_url, key, models, prompt=None, as_json=True, kanal="Benjamin Cowen", dodatki=None):
     prompt = prompt or analysis_prompt(kanal)
     cfg = {"temperature": 0.2 if as_json else 0.0, "maxOutputTokens": 65536}
     if as_json:
         cfg["responseMimeType"] = "application/json"
-    body = {"contents": [{"parts": [{"file_data": {"file_uri": video_url}}, {"text": prompt}]}],
+    body = {"contents": [{"parts": [{"file_data": {"file_uri": video_url}}, *(dodatki or []), {"text": prompt}]}],
             "generationConfig": cfg}
     last = None
     for model in models:
