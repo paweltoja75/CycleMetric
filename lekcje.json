@@ -2,8 +2,8 @@
  "lekcje": [
   {
    "tekst": "Sprawdź, czy każdy wymagany fragment tekstu występuje w kodzie dokładnie tyle razy, ile nakazują testy.",
-   "ile": 7,
-   "ostatnio": "2026-12-29"
+   "ile": 8,
+   "ostatnio": "2027-01-01"
   },
   {
    "tekst": "Sprawdzaj, czy wszystkie używane typy i funkcje są zaimportowane lub zdefiniowane w pliku.",
@@ -31,6 +31,11 @@
    "ostatnio": "2026-12-28"
   },
   {
+   "tekst": "Uwzględniaj wszystkie wymagane identyfikatory serii w tablicach konfiguracyjnych wykresów.",
+   "ile": 2,
+   "ostatnio": "2027-01-01"
+  },
+  {
    "tekst": "Usuwaj nieużywane zmienne i parametry, które kompilator TypeScript zgłasza jako niewykorzystane.",
    "ile": 2,
    "ostatnio": "2026-12-28"
@@ -39,6 +44,16 @@
    "tekst": "Weryfikuj warunki logiczne i flagi boolowskie w implementacji, aby spełniały oczekiwania testów.",
    "ile": 2,
    "ostatnio": "2026-12-28"
+  },
+  {
+   "tekst": "Zwracaj etykiety 'overbought' i 'oversold' przy skrajnych odchyleniach w calcRatioBands zamiast 'high' i 'low'.",
+   "ile": 1,
+   "ostatnio": "2027-01-01"
+  },
+  {
+   "tekst": "Twórz brakujące pliki modułów w ścieżce src/features/start/ z wymaganymi eksportami.",
+   "ile": 1,
+   "ostatnio": "2027-01-01"
   },
   {
    "tekst": "Podłączaj nowe moduły i obliczenia bezpośrednio do widoków UI, aby zmiany były widoczne dla użytkownika.",
@@ -57,11 +72,6 @@
   },
   {
    "tekst": "Realizuj w pełni wymagane wskaźniki i porównania historyczne w kodzie, zamiast stosować uproszczone filtry.",
-   "ile": 1,
-   "ostatnio": "2026-12-28"
-  },
-  {
-   "tekst": "Uwzględniaj wszystkie wymagane identyfikatory serii w tablicach konfiguracyjnych wykresów.",
    "ile": 1,
    "ostatnio": "2026-12-28"
   },
