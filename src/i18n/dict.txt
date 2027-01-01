@@ -3164,3 +3164,24 @@ powyżej #lat|over #years
 Bez transakcji|No transactions
 Po podatku Belki (#) przy sprzedaży dziś|After the Polish capital gains tax (#) if sold today
 Ustaw kwotę bazową DCA i dodaj pierwszy zakup w Kuli Śnieżnej.|Set the DCA base amount and add your first purchase in Snowball.
+Krzywa stóp|Rate curve
+Ścieżka po zacieśnieniu (90 d)|Tightening path (90d)
+Ścieżka po zacieśnieniu Fed (90 dni)|Post-FOMC tightening path (90 days)
+Ścieżka po zacieśnieniu Fed (90 d)|Post-FOMC tightening path (90d)
+Midterm i wybory|Midterm & elections
+Wszystkie podwyżki|All hikes
+Tylko midterm|Midterm only
+Lata wyborcze|Election years
+Mediana|Median
+Dzień +|Day +
+Brak danych podwyżek stóp Fed w wybranym filtrze.|No Fed rate hike data in selected filter.
+w latach wyborczych i midterm zacieśnienie Fed zwykle ciążyło BTC w horyzoncie 90 dni|in election and midterm years Fed tightening typically weighed on BTC over 90 days
+w latach wyborczych i midterm BTC radził sobie stabilnie po decyzjach Fed|in election and midterm years BTC remained stable after Fed decisions
+zysk po 90 d:|gain after 90d:
+błękit|blue
+fiolet|purple
+szary|gray
+inne|other
+wybory|elections
+midterm|midterm
+poszczególne podwyżki|individual hikes

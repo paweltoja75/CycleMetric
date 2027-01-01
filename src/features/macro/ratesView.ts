@@ -1,7 +1,7 @@
 import { getData } from '../../core/store';
 import { changeOver, pctOver, type Point } from '../../math/stats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
-import { rateExpectations } from '../../math/fedCycles';
+import { rateExpectations, postFomcPaths, medianTrajectory, summarizePaths } from '../../math/fedCycles';
 import { disinflationRegime, fedVsNeutral, percentileLast } from '../../math/macroStress';
 import { cachedSofr, loadSofr } from '../../core/sofrFutures';
 import { aiDebtIndex, sofrShape } from '../../math/signals2212';
@@ -189,17 +189,35 @@ function aiDebtHtml(M: Record<string, { pts: Point[] } | undefined>, el: HTMLEle
   <p class="sm">Prognoza JPMorgan z 13.11.2026: w 2027 r. rekordowe ok. 2,1 bln USD nowych obligacji firm o dobrym ratingu, w tym ok. 450 mld USD na AI. To prognoza banku, wpisana na stałe.</p></details>`;
 }
 
+function fomcTighteningRow(M: Record<string, { pts: Point[] } | undefined>, closes: Point[]): string {
+  const fed = M.DFEDTARU?.pts;
+  if (!fed?.length || !closes.length) return '';
+  const paths = postFomcPaths(fed, closes);
+  const polPaths = paths.filter((p) => p.cycleType === 'midterm' || p.cycleType === 'election');
+  const target = polPaths.length ? polPaths : paths;
+  const s = summarizePaths(target);
+  if (!s.count || s.medianRet90 == null) return '';
+  const win = s.winRate90 != null ? ` · zysk po 90 d: ${Math.round(s.winRate90)}%` : '';
+  const txt = s.medianRet90 < 0
+    ? 'w latach wyborczych i midterm zacieśnienie Fed zwykle ciążyło BTC w horyzoncie 90 dni'
+    : 'w latach wyborczych i midterm BTC radził sobie stabilnie po decyzjach Fed';
+  return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Ścieżka po zacieśnieniu Fed (90 d)<br><span class="sm">mediana w latach wyborczych i midterm (${target.length} podwyżek): 30 d ${s.medianRet30 == null ? '—' : sgn(s.medianRet30, 1, '%')} · 90 d ${sgn(s.medianRet90, 1, '%')}${win}. ${txt}.</span></span><b class="${s.medianRet90 < 0 ? 'er' : 'ok'}">${sgn(s.medianRet90, 1, '%')}</b></div>`;
+}
+
 export function mountRates(el: HTMLElement): void {
   el.innerHTML = `<div class="card"><div class="row"><h2>Stopy procentowe</h2><span class="chip">FRED</span></div><div data-r-tiles></div>
   <details><summary class="row" style="min-height:44px;cursor:pointer"><span>Czego rynek oczekuje od Fed<br><span class="sm" data-r-exs>3, 6, 12 i 24 mies.</span></span><span class="chip">bony</span></summary><div data-r-exp></div>
   <p class="sm">Rentowność bonu na 3, 6, 12 i 24 miesiące to mniej więcej średnia stopa, jakiej rynek oczekuje do tego terminu. Porównuję ją z dzisiejszą efektywną stopą Fed (EFFR). Zakładam, że stopa zmienia się równomiernie, więc stopa na końcu terminu ≈ EFFR + 2 × różnica. Liczba ruchów to ta zmiana w krokach po 0,25 pp (minus = obniżki). To przybliżenie z darmowych danych FRED, nie CME FedWatch (ono jest płatne), i nie uwzględnia premii terminowej.</p></details>
   <details><summary class="sm">Jak czytać</summary><p class="sm">Rentowność 2-letnich obligacji to dobre przybliżenie, gdzie rynek widzi stopę Fed za rok. Gdy 2Y jest wyraźnie nad stopą Fed, rynek wycenia podwyżki. Fed historycznie podąża za 2Y. Wysoka i rosnąca 10Y dyskontuje przyszłe zyski wszystkich aktywów, co zwykle szkodzi BTC i akcjom wzrostowym. Szczyt jastrzębiego tonu Fed często zbiegał się z dołkiem BTC.</p></details></div>
-  <div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Fed, 2Y i 10Y</h2><span class="chip">pinch-zoom</span></div><div class="pills" style="padding:6px 12px 0" data-r-extra></div><div data-r-ch1 style="padding:0 4px"></div><div class="sm" data-r-ro1 style="padding:4px 12px"></div>
-  <p class="sm" style="padding:0 12px">Dodatkowe serie: <b>2Y − Fed</b>: ujemne = rynek wycenia obniżki; zwrot w dół po szczycie 2Y wyprzedzał pierwsze cięcie. <b>realna 10Y</b> (rentowność obligacji chronionych przed inflacją, TIPS) to prawdziwy koszt pieniądza: złoto i BTC zwykle rosną, gdy spada. <b>Premia terminowa</b> (model Kim–Wright, Fed) to dopłata za ryzyko trzymania długu przez 10 lat: rośnie, gdy rynek boi się deficytów i inflacji. <b>Inflacja oczekiwana</b> = 10Y − realna 10Y. <b>USDC w Aave</b> to stawka za pożyczanie dolarów pod krypto: gdy rośnie wysoko nad bon 3M, rynek bierze dźwignię. <b>Presja długu AI</b> (lewa oś, 0–100) pokazuje, ile nowego długu i inwestycji w sprzęt musi wchłonąć rynek.</p></div>
+  <div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2 data-r-ch1-title>Fed, 2Y i 10Y</h2><span class="chip">pinch-zoom</span></div><div class="pills" style="padding:6px 12px 0" data-r-mode></div><div class="pills" style="padding:4px 12px 0" data-r-extra></div><div class="pills" style="padding:4px 12px 0;display:none" data-r-fomc-filter></div><div data-r-ch1 style="padding:0 4px"></div><div class="sm" data-r-ro1 style="padding:4px 12px"></div>
+  <p class="sm" style="padding:0 12px" data-r-desc>Dodatkowe serie: <b>2Y − Fed</b>: ujemne = rynek wycenia obniżki; zwrot w dół po szczycie 2Y wyprzedzał pierwsze cięcie. <b>realna 10Y</b> (rentowność obligacji chronionych przed inflacją, TIPS) to prawdziwy koszt pieniądza: złoto i BTC zwykle rosną, gdy spada. <b>Premia terminowa</b> (model Kim–Wright, Fed) to dopłata za ryzyko trzymania długu przez 10 lat: rośnie, gdy rynek boi się deficytów i inflacji. <b>Inflacja oczekiwana</b> = 10Y − realna 10Y. <b>USDC w Aave</b> to stawka za pożyczanie dolarów pod krypto: gdy rośnie wysoko nad bon 3M, rynek bierze dźwignię. <b>Presja długu AI</b> (lewa oś, 0–100) pokazuje, ile nowego długu i inwestycji w sprzęt musi wchłonąć rynek.</p></div>
   <div class="card"><div class="row"><h2>Stres kredytowy</h2><span class="chip">spready</span></div><div data-r-cr></div>
   <p class="sm">Różnica oprocentowania obligacji śmieciowych i rządowych. Rosnący spread = rynek boi się bankructw, ryzyko ucieka. Najpierw zwykle rośnie CCC (najsłabsze firmy).</p></div>
   <div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Spready HY i CCC</h2><span class="chip">pinch-zoom</span></div><div data-r-ch2 style="padding:0 4px"></div><div class="sm" data-r-ro2 style="padding:4px 12px"></div></div>`;
   const view: [number, number] = [Date.now() - 5 * 365 * DAY, Date.now() + 20 * DAY];
+  let chartMode: 'rates' | 'fomc' = 'rates';
+  let prevChartMode: 'rates' | 'fomc' = 'rates';
+  let fomcFilter: 'election_midterm' | 'all' | 'midterm' | 'election' = 'election_midterm';
   const c1 = new MultiChart(el.querySelector<HTMLElement>('[data-r-ch1]')!, [], { height: 220, xMode: 'time', fixedL: [0, 100], fmtL: (v) => fx(v, 0), fmtR: (v) => fx(v, 1) + '%', readout: el.querySelector<HTMLElement>('[data-r-ro1]'), view });
   const c2 = new MultiChart(el.querySelector<HTMLElement>('[data-r-ch2]')!, [], { height: 200, xMode: 'time', fmtR: (v) => fx(v, 1), readout: el.querySelector<HTMLElement>('[data-r-ro2]'), view });
   const tile = (name: string, v: number | null, ch: number | null, suf: string, d = 2, sp?: Array<[number, number]>): string =>
@@ -223,7 +241,7 @@ export function mountRates(el: HTMLElement): void {
       tile('Rentowność 10Y', last(y10), y10 ? changeOver(y10, 91) : null, '%', 2, y10) +
       tile('Realna 10Y (TIPS)', last(M.DFII10?.pts), M.DFII10?.pts ? changeOver(M.DFII10.pts, 91) : null, '%', 2, M.DFII10?.pts) +
       tile('Premia terminowa 10Y', last(M.THREEFYTP10?.pts), M.THREEFYTP10?.pts ? changeOver(M.THREEFYTP10.pts, 91) : null, ' pp', 2, M.THREEFYTP10?.pts) +
-      `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>2Y minus Fed<br><span class="sm">${gapText(gap)}</span></span><b>${gap == null ? '—' : sgn(gap, 2, ' pp')}</b></div>` + peakHtml(M) + dxyHtml(el) + neutralHtml(M) + riskFreeHtml(M, getData().closes) + opportunityHtml(M, getData().closes) + stableHtml(M, el) + aiDebtHtml(M, el) + disinflationHtml() + btcLine(M) +
+      `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>2Y minus Fed<br><span class="sm">${gapText(gap)}</span></span><b>${gap == null ? '—' : sgn(gap, 2, ' pp')}</b></div>` + peakHtml(M) + fomcTighteningRow(M, getData().closes) + dxyHtml(el) + neutralHtml(M) + riskFreeHtml(M, getData().closes) + opportunityHtml(M, getData().closes) + stableHtml(M, el) + aiDebtHtml(M, el) + disinflationHtml() + btcLine(M) +
       `<p class="sm" style="margin-top:6px">Wynik płynności liczbowo (0–1, Liquidity Risk Score): <a href="#" ${navAttr({ page: 'analiza', feat: 'compass' })}>Kompas → Ryzyko płynności</a>. Wpływ zwrotów Fed na BTC: <a href="#" ${navAttr({ page: 'analiza', feat: 'cycles' })}>Porównywarka → Od cyklu Fed</a>.</p>`;
     el.querySelector('[data-r-ai]')?.addEventListener('toggle', (e) => { aiOpen = (e.currentTarget as HTMLDetailsElement).open; });
     const effr = last(M.DFF?.pts) ?? (last(fed) != null && last(M.DFEDTARL?.pts) != null ? ((last(fed) as number) + (last(M.DFEDTARL?.pts) as number)) / 2 : null);
@@ -241,19 +259,133 @@ export function mountRates(el: HTMLElement): void {
       ex.map((e) => `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>Za ${esc(e.label)}<br><span class="sm">bon ${fx(e.yield, 2)}% · ${sgn(e.diff, 2, ' pp')} vs EFFR</span></span><span style="text-align:right"><b>≈ ${fx(effr + 2 * e.diff, 2)}%</b><br><span class="sm">${mv(e.moves)}</span></span></div>`).join('') + sofrHtml(el);
     el.querySelector<HTMLElement>('[data-r-cr]')!.innerHTML =
       tile('Spread HY', last(hy), hy ? changeOver(hy, 91) : null, ' pp', 2, hy) + tile('Spread CCC i niżej', last(ccc), ccc ? changeOver(ccc, 91) : null, ' pp', 2, ccc) + creditCycleHtml(hy, ccc);
-    const l1: LineSeries[] = [
-      { name: 'Fed', color: '#f2f5fa', pts: fed ?? [], axis: 'R', width: 2, fmt: (v) => fx(v, 2) + '%' },
-      { name: '2Y', color: '#f59e0b', pts: y2 ?? [], axis: 'R', fmt: (v) => fx(v, 2) + '%' },
-      { name: '10Y', color: '#38bdf8', pts: y10 ?? [], axis: 'R', fmt: (v) => fx(v, 2) + '%' },
-      ...EXTRA.filter(([k]) => extra.has(k)).map(([k, n, c]): LineSeries => ({ name: n, color: c, pts: extraPts(k, M), axis: k === 'ai' ? 'L' : 'R', dash: [4, 3], fmt: (v) => k === 'ai' ? fx(v, 0) + '/100' : fx(v, 2) + (k === 'tp' || k === 'gap' ? ' pp' : '%') })),
+    const modeBtns = [
+      { id: 'rates', label: 'Krzywa stóp' },
+      { id: 'fomc', label: 'Ścieżka po zacieśnieniu (90 d)' },
     ];
-    el.querySelector<HTMLElement>('[data-r-extra]')!.innerHTML = EXTRA.map(([k, n]) => `<button data-rx="${k}" class="${extra.has(k) ? 'on' : ''}">${n}</button>`).join('');
-    el.querySelectorAll<HTMLElement>('[data-rx]').forEach((b) => (b.onclick = () => { const k = b.dataset.rx!; if (extra.has(k)) extra.delete(k); else extra.add(k); draw(); }));
+    el.querySelector<HTMLElement>('[data-r-mode]')!.innerHTML = modeBtns
+      .map((b) => `<button data-rm="${b.id}" class="${chartMode === b.id ? 'on' : ''}">${b.label}</button>`)
+      .join('');
+    el.querySelectorAll<HTMLElement>('[data-rm]').forEach((b) => {
+      b.onclick = () => {
+        const next = b.dataset.rm as 'rates' | 'fomc';
+        if (next !== chartMode) {
+          chartMode = next;
+          draw();
+        }
+      };
+    });
+
+    if (chartMode === 'rates') {
+      el.querySelector<HTMLElement>('[data-r-ch1-title]')!.textContent = 'Fed, 2Y i 10Y';
+      el.querySelector<HTMLElement>('[data-r-extra]')!.style.display = '';
+      el.querySelector<HTMLElement>('[data-r-fomc-filter]')!.style.display = 'none';
+      el.querySelector<HTMLElement>('[data-r-desc]')!.innerHTML =
+        'Dodatkowe serie: <b>2Y − Fed</b>: ujemne = rynek wycenia obniżki; zwrot w dół po szczycie 2Y wyprzedzał pierwsze cięcie. <b>realna 10Y</b> (rentowność obligacji chronionych przed inflacją, TIPS) to prawdziwy koszt pieniądza: złoto i BTC zwykle rosną, gdy spada. <b>Premia terminowa</b> (model Kim–Wright, Fed) to dopłata za ryzyko trzymania długu przez 10 lat: rośnie, gdy rynek boi się deficytów i inflacji. <b>Inflacja oczekiwana</b> = 10Y − realna 10Y. <b>USDC w Aave</b> to stawka za pożyczanie dolarów pod krypto: gdy rośnie wysoko nad bon 3M, rynek bierze dźwignię. <b>Presja długu AI</b> (lewa oś, 0–100) pokazuje, ile nowego długu i inwestycji w sprzęt musi wchłonąć rynek.';
+      if (prevChartMode !== 'rates') {
+        c1.setOptions({
+          xMode: 'time',
+          fixedL: [0, 100],
+          fmtL: (v) => fx(v, 0),
+          fmtR: (v) => fx(v, 1) + '%',
+          hlinesR: [],
+          xLabel: undefined,
+          xReadout: undefined,
+          view,
+        });
+        prevChartMode = 'rates';
+        c1.setView(view[0], view[1]);
+      }
+      const l1: LineSeries[] = [
+        { name: 'Fed', color: '#f2f5fa', pts: fed ?? [], axis: 'R', width: 2, fmt: (v) => fx(v, 2) + '%' },
+        { name: '2Y', color: '#f59e0b', pts: y2 ?? [], axis: 'R', fmt: (v) => fx(v, 2) + '%' },
+        { name: '10Y', color: '#38bdf8', pts: y10 ?? [], axis: 'R', fmt: (v) => fx(v, 2) + '%' },
+        ...EXTRA.filter(([k]) => extra.has(k)).map(([k, n, c]): LineSeries => ({ name: n, color: c, pts: extraPts(k, M), axis: k === 'ai' ? 'L' : 'R', dash: [4, 3], fmt: (v) => k === 'ai' ? fx(v, 0) + '/100' : fx(v, 2) + (k === 'tp' || k === 'gap' ? ' pp' : '%') })),
+      ];
+      el.querySelector<HTMLElement>('[data-r-extra]')!.innerHTML = EXTRA.map(([k, n]) => `<button data-rx="${k}" class="${extra.has(k) ? 'on' : ''}">${n}</button>`).join('');
+      el.querySelectorAll<HTMLElement>('[data-rx]').forEach((b) => (b.onclick = () => { const k = b.dataset.rx!; if (extra.has(k)) extra.delete(k); else extra.add(k); draw(); }));
+      c1.setSeries(l1.filter((l) => l.pts.length));
+    } else {
+      el.querySelector<HTMLElement>('[data-r-ch1-title]')!.textContent = 'Ścieżka po zacieśnieniu Fed (90 dni)';
+      el.querySelector<HTMLElement>('[data-r-extra]')!.style.display = 'none';
+      el.querySelector<HTMLElement>('[data-r-fomc-filter]')!.style.display = '';
+      const fomcFilters: Array<{ id: typeof fomcFilter; label: string }> = [
+        { id: 'election_midterm', label: 'Midterm i wybory' },
+        { id: 'all', label: 'Wszystkie podwyżki' },
+        { id: 'midterm', label: 'Tylko midterm' },
+        { id: 'election', label: 'Lata wyborcze' },
+      ];
+      el.querySelector<HTMLElement>('[data-r-fomc-filter]')!.innerHTML = fomcFilters
+        .map((f) => `<button data-rf="${f.id}" class="${fomcFilter === f.id ? 'on' : ''}">${f.label}</button>`)
+        .join('');
+      el.querySelectorAll<HTMLElement>('[data-rf]').forEach((b) => {
+        b.onclick = () => {
+          const next = b.dataset.rf as typeof fomcFilter;
+          if (next !== fomcFilter) {
+            fomcFilter = next;
+            draw();
+          }
+        };
+      });
+
+      if (prevChartMode !== 'fomc') {
+        c1.setOptions({
+          xMode: 'number',
+          fixedL: undefined,
+          fmtL: undefined,
+          fmtR: (v) => sgn(v, 1, '%'),
+          hlinesR: [{ y: 0, color: 'rgba(148,163,184,.6)' }],
+          xLabel: (x) => '+' + Math.round(x) + ' d',
+          xReadout: (x) => `Dzień +${Math.round(x)}`,
+          view: [0, 90],
+        });
+        prevChartMode = 'fomc';
+        c1.setView(0, 90);
+      }
+
+      const allPaths = postFomcPaths(fed ?? [], getData().closes);
+      const activePaths = fomcFilter === 'all'
+        ? allPaths
+        : fomcFilter === 'midterm'
+          ? allPaths.filter((p) => p.cycleType === 'midterm')
+          : fomcFilter === 'election'
+            ? allPaths.filter((p) => p.cycleType === 'election')
+            : allPaths.filter((p) => p.cycleType === 'midterm' || p.cycleType === 'election');
+
+      const sum = summarizePaths(activePaths);
+      const winTxt = sum.winRate90 != null ? ` · zysk po 90 d: <b>${Math.round(sum.winRate90)}%</b>` : '';
+      el.querySelector<HTMLElement>('[data-r-desc]')!.innerHTML = activePaths.length
+        ? `Ścieżka BTC przez 90 dni od podwyżki stóp Fed (DFEDTARU). Liczba decyzji: <b>${activePaths.length}</b>. Mediana: 30 d <b>${sum.medianRet30 == null ? '—' : sgn(sum.medianRet30, 1, '%')}</b> · 60 d <b>${sum.medianRet60 == null ? '—' : sgn(sum.medianRet60, 1, '%')}</b> · 90 d <b>${sum.medianRet90 == null ? '—' : sgn(sum.medianRet90, 1, '%')}</b>${winTxt}. <b style="color:#facc15">— Mediana</b>, poszczególne podwyżki (<span style="color:#38bdf8">błękit</span> = midterm, <span style="color:#c084fc">fiolet</span> = wybory, <span style="color:#64748b">szary</span> = inne).`
+        : 'Brak danych podwyżek stóp Fed w wybranym filtrze.';
+
+      const pathSeries: LineSeries[] = activePaths.map((p) => {
+        const d = new Date(p.t);
+        const ym = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+        const col = p.cycleType === 'midterm' ? '#38bdf8' : p.cycleType === 'election' ? '#c084fc' : '#64748b';
+        return {
+          name: `${ym} (+${Math.round(p.diff * 100)} pb)`,
+          color: col,
+          pts: p.pts,
+          axis: 'R',
+          width: 1.2,
+          fmt: (v) => sgn(v, 1, '%'),
+        };
+      });
+      const medPts = medianTrajectory(activePaths, 90);
+      const medSeries: LineSeries = {
+        name: 'Mediana',
+        color: '#facc15',
+        pts: medPts,
+        axis: 'R',
+        width: 2.8,
+        fmt: (v) => sgn(v, 1, '%'),
+      };
+      c1.setSeries([...pathSeries, ...(medPts.length ? [medSeries] : [])]);
+    }
     const l2: LineSeries[] = [
       { name: 'HY', color: '#a78bfa', pts: hy ?? [], axis: 'R', fmt: (v) => fx(v, 2) },
       { name: 'CCC', color: '#ef4444', pts: ccc ?? [], axis: 'R', fmt: (v) => fx(v, 2) },
     ];
-    c1.setSeries(l1.filter((l) => l.pts.length));
     c2.setSeries(l2.filter((l) => l.pts.length));
   };
   live(el, draw);

@@ -69,3 +69,143 @@ export function rateExpectations(mid: number, ys: Array<{ label: string; months:
       return { label: y.label, months: y.months, yield: y.v, diff, moves: Math.round(((2 * diff) / 0.25) * 2) / 2 };
     });
 }
+
+export type FedCycleType = 'midterm' | 'election' | 'other';
+
+export function cycleTypeOfYear(year: number): FedCycleType {
+  const rem = ((year % 4) + 4) % 4;
+  if (rem === 2) return 'midterm';
+  if (rem === 0) return 'election';
+  return 'other';
+}
+
+export interface TighteningPath {
+  t: number;
+  year: number;
+  from: number;
+  to: number;
+  diff: number;
+  cycleType: FedCycleType;
+  pts: Point[];
+  ret30: number | null;
+  ret60: number | null;
+  ret90: number | null;
+}
+
+export function postFomcPaths(fedRate: Point[], closes: Point[], maxDays = 90, minHike = 0.05): TighteningPath[] {
+  if (!fedRate.length || !closes.length) return [];
+  const sortedRate = [...fedRate].sort((a, b) => a[0] - b[0]);
+  const DAY = 86_400_000;
+  const out: TighteningPath[] = [];
+  let lastHikeT = -Infinity;
+
+  for (let i = 1; i < sortedRate.length; i++) {
+    const diff = sortedRate[i][1] - sortedRate[i - 1][1];
+    if (diff < minHike) continue;
+    const t = sortedRate[i][0];
+    if (t - lastHikeT < 7 * DAY) continue;
+    lastHikeT = t;
+
+    let i0 = closes.findIndex((p) => Math.abs(p[0] - t) <= DAY / 2);
+    if (i0 < 0) {
+      let bestDist = Infinity;
+      for (let k = 0; k < closes.length; k++) {
+        const dist = Math.abs(closes[k][0] - t);
+        if (dist < bestDist) {
+          bestDist = dist;
+          i0 = k;
+        }
+      }
+      if (bestDist > 2 * DAY) continue;
+    }
+
+    const base = closes[i0][1];
+    if (!base || base <= 0) continue;
+
+    const pts: Point[] = [];
+    for (let k = i0; k < closes.length; k++) {
+      const d = Math.round((closes[k][0] - closes[i0][0]) / DAY);
+      if (d < 0) continue;
+      if (d > maxDays) break;
+      if (pts.length && pts[pts.length - 1][0] === d) continue;
+      pts.push([d, ((closes[k][1] / base) - 1) * 100]);
+    }
+    if (!pts.length) continue;
+
+    const retAt = (targetD: number): number | null => {
+      const exact = pts.find(([day]) => day === targetD);
+      if (exact) return exact[1];
+      const last = pts[pts.length - 1];
+      if (last && last[0] >= targetD) {
+        let best = pts[0];
+        let minD = Infinity;
+        for (const pt of pts) {
+          const dist = Math.abs(pt[0] - targetD);
+          if (dist < minD) { minD = dist; best = pt; }
+        }
+        return minD <= 2 ? best[1] : null;
+      }
+      return null;
+    };
+
+    const year = new Date(t).getUTCFullYear();
+    out.push({
+      t,
+      year,
+      from: sortedRate[i - 1][1],
+      to: sortedRate[i][1],
+      diff,
+      cycleType: cycleTypeOfYear(year),
+      pts,
+      ret30: retAt(30),
+      ret60: retAt(60),
+      ret90: retAt(90),
+    });
+  }
+  return out;
+}
+
+export function medianTrajectory(paths: TighteningPath[], maxDays = 90): Point[] {
+  if (!paths.length) return [];
+  const out: Point[] = [];
+  for (let d = 0; d <= maxDays; d++) {
+    const vals: number[] = [];
+    for (const p of paths) {
+      const pt = p.pts.find(([day]) => day === d);
+      if (pt) vals.push(pt[1]);
+    }
+    if (!vals.length) continue;
+    vals.sort((a, b) => a - b);
+    const mid = Math.floor(vals.length / 2);
+    const median = vals.length % 2 === 1 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2;
+    out.push([d, median]);
+  }
+  return out;
+}
+
+export interface TighteningSummary {
+  count: number;
+  medianRet30: number | null;
+  medianRet60: number | null;
+  medianRet90: number | null;
+  winRate90: number | null;
+}
+
+export function summarizePaths(paths: TighteningPath[]): TighteningSummary {
+  const r30 = paths.map((p) => p.ret30).filter((v): v is number => v != null).sort((a, b) => a - b);
+  const r60 = paths.map((p) => p.ret60).filter((v): v is number => v != null).sort((a, b) => a - b);
+  const r90 = paths.map((p) => p.ret90).filter((v): v is number => v != null).sort((a, b) => a - b);
+  const med = (arr: number[]): number | null => {
+    if (!arr.length) return null;
+    const mid = Math.floor(arr.length / 2);
+    return arr.length % 2 === 1 ? arr[mid] : (arr[mid - 1] + arr[mid]) / 2;
+  };
+  const pos90 = r90.filter((v) => v > 0).length;
+  return {
+    count: paths.length,
+    medianRet30: med(r30),
+    medianRet60: med(r60),
+    medianRet90: med(r90),
+    winRate90: r90.length ? (pos90 / r90.length) * 100 : null,
+  };
+}
