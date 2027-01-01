@@ -1,0 +1,49 @@
+{
+ "_video": {
+  "id": "XxW1KzUENe4",
+  "title": "Bitcoin: An Expression of Excess Liquidity",
+  "published": "2026-12-22"
+ },
+ "_model": "gemini-3.7-flash",
+ "mowi_cowen": true,
+ "typ": "glowna_teza",
+ "typ_dlaczego": "Omawia swoją kluczową tezę makro, że Bitcoin jest odzwierciedleniem nadpłynności i bez spadku ryzyka płynności nie pobije trwale innych aktywów.",
+ "pewnosc": 80.0,
+ "nastroj": {
+  "tygodnie": -15.0,
+  "cykl": -40.0
+ },
+ "prognozy": [
+  {
+   "co": "W przypadku wystąpienia kryzysu na rynku akcji kurs Bitcoina prawdopodobnie również spadnie",
+   "scenariusz": "inne",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "The caveat is that if you have a crisis in the stock market, Bitcoin's also likely going to go down.",
+   "cytat_ok": true,
+   "czas": "10:28",
+   "od": "2026-12-22",
+   "do": "2027-03-22",
+   "okno_z": "domysl",
+   "warunek": "wystąpienie kryzysu na rynku akcji",
+   "sprawdz": null
+  }
+ ],
+ "wzorce": [],
+ "analogie": [
+  {
+   "rok": 2019,
+   "waga": 85.0
+  },
+  {
+   "rok": 2018,
+   "waga": 65.0
+  }
+ ],
+ "zmieni_zdanie": [
+  "Wskaźnik ryzyka płynności musiałby spaść z powrotem do zera, aby Bitcoin mógł trwale dominować nad innymi aktywami"
+ ],
+ "rozliczenia": []
+}

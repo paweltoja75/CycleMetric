@@ -1,0 +1,102 @@
+{
+ "_video": {
+  "id": "wts_fE_rfDU",
+  "title": "Bitcoin Dynamic DCA",
+  "published": "2026-12-07"
+ },
+ "_model": "gemini-3.5-flash-lite",
+ "mowi_cowen": true,
+ "typ": "spekulacja",
+ "typ_dlaczego": "Tytuł i treść odcinka są poświęcone strategii dynamicznego DCA opartej na risk levels w cyklach Bitcoina.",
+ "pewnosc": 90.0,
+ "nastroj": {
+  "tygodnie": -50.0,
+  "cykl": 20.0
+ },
+ "prognozy": [
+  {
+   "co": "Bitcoin risk levels might go lower in the future",
+   "scenariusz": "btc_nizszy_dolek",
+   "strona": "tak",
+   "stosunek": "rozwaza",
+   "slowo": "mozliwe",
+   "p_podane": null,
+   "cytat": "Last cycle, you know, we obviously went lower. That doesn't mean that, you know, it has to go that low, perhaps it's trending higher as well.",
+   "cytat_ok": null,
+   "czas": "09:40",
+   "od": "2026-12-07",
+   "do": "2027-12-07",
+   "okno_z": "domysl",
+   "warunek": "",
+   "sprawdz": {
+    "a": "btc",
+    "typ": "dotknie_nizej",
+    "prog": 40864.0
+   }
+  },
+  {
+   "co": "We don't know if we're going to top at point six risk, point seven, or if we're going to have the euphoric rally all the way to the top",
+   "scenariusz": "btc_nowy_szczyt",
+   "strona": "tak",
+   "stosunek": "rozwaza",
+   "slowo": "mozliwe",
+   "p_podane": null,
+   "cytat": "We don't know ahead of time. But that's why having a plan makes a lot of sense.",
+   "cytat_ok": null,
+   "czas": "09:16",
+   "od": "2026-12-07",
+   "do": "2027-12-07",
+   "okno_z": "domysl",
+   "warunek": "",
+   "sprawdz": null
+  },
+  {
+   "co": "Having a plan and sticking to it helps navigating risk levels better than obsessing over where is the bottom",
+   "scenariusz": "inne",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "pewne",
+   "p_podane": null,
+   "cytat": "Having a plan and sticking to it helps navigating it a lot better than obsessing over where the bottom is every single day.",
+   "cytat_ok": null,
+   "czas": "15:16",
+   "od": "2026-12-07",
+   "do": "2027-12-07",
+   "okno_z": "domysl",
+   "warunek": "",
+   "sprawdz": null
+  }
+ ],
+ "wzorce": [
+  {
+   "klucz": "falszywe_wybicie",
+   "lata_tak": [
+    2019,
+    2025
+   ],
+   "lata_nie": [],
+   "cytat": "That's why at the end of 2025, I said look guys, the time for us to have euphoric rally has come and gone."
+  }
+ ],
+ "analogie": [
+  {
+   "rok": 2019,
+   "waga": 80.0
+  },
+  {
+   "rok": 2025,
+   "waga": 90.0
+  }
+ ],
+ "zmieni_zdanie": [
+  "Jeżeli sztuczna inteligencja lub inna innowacja zacznie stwarzać ryzyko, którego teraz nie dostrzega."
+ ],
+ "rozliczenia": [
+  {
+   "co": "W 2021 roku sprzedał 87% Bitcoina przy wzrostach w okolicach 58 tys. USD, mimo że inni krzyczeli o 100k i 300k, co w krótkim terminie było trudne, ale ostatecznie sprawdziło się przy późniejszym spadk",
+   "wynik": "trafione",
+   "lekcja": "Miał plan oparty na risk levels, który pomógł przetrwać krótkoterminowe wątpliwości.",
+   "cytat": "I had sold 87% of my Bitcoin by the time like at around kind of in those higher peaks, going up to around 58k."
+  }
+ ]
+}

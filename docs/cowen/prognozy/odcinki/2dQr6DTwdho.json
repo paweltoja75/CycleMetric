@@ -1,0 +1,79 @@
+{
+ "_video": {
+  "id": "2dQr6DTwdho",
+  "title": "Bitcoin Capitulation Volume Crescendo",
+  "published": "2026-12-05"
+ },
+ "_model": "gemini-3.5-flash-lite",
+ "mowi_cowen": true,
+ "typ": "glowna_teza",
+ "typ_dlaczego": "Film omawia kapitulację Bitcoina i powody, dla których dołek może okazać się cyklicznym.",
+ "pewnosc": 80.0,
+ "nastroj": {
+  "tygodnie": -40.0,
+  "cykl": 20.0
+ },
+ "prognozy": [
+  {
+   "co": "Bitcoin może spaść w rejon 30-40 tys. USD",
+   "scenariusz": "btc_nizszy_dolek",
+   "strona": "tak",
+   "stosunek": "rozwaza",
+   "slowo": "mozliwe",
+   "p_podane": null,
+   "cytat": "I wouldn't be shocked at all to see it go into the 30 to 40k range.",
+   "cytat_ok": null,
+   "czas": "09:37",
+   "od": "2026-12-05",
+   "do": "2027-03-05",
+   "okno_z": "domysl",
+   "warunek": "",
+   "sprawdz": {
+    "a": "btc",
+    "typ": "dotknie_nizej",
+    "prog": 40000.0
+   }
+  },
+  {
+   "co": "Obecny dołek Bitcoina okaże się czteroletnim cyklicznym dołkiem",
+   "scenariusz": "btc_cykl4",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "I think that the low we are going into will likely be a four year cycle low.",
+   "cytat_ok": null,
+   "czas": "08:26",
+   "od": "2026-12-05",
+   "do": "2027-12-05",
+   "okno_z": "domysl",
+   "warunek": "",
+   "sprawdz": null
+  }
+ ],
+ "wzorce": [
+  {
+   "klucz": "midterm_dno_q4q1",
+   "lata_tak": [
+    2018,
+    2022
+   ],
+   "lata_nie": [],
+   "cytat": "there was a capitulation low on high volume... in both cases in Q4 of the midterm year"
+  }
+ ],
+ "analogie": [
+  {
+   "rok": 2018,
+   "waga": 90.0
+  },
+  {
+   "rok": 2022,
+   "waga": 80.0
+  }
+ ],
+ "zmieni_zdanie": [
+  "gdyby wskaźnik aktywności wielorybów nie wzrosł do poziomu 0.9"
+ ],
+ "rozliczenia": []
+}

@@ -1,0 +1,58 @@
+{
+ "_video": {
+  "id": "Dv02OZrMesc",
+  "title": "Bitcoin Market Cycles",
+  "published": "2026-12-19"
+ },
+ "_model": "gemini-3.5-flash-lite",
+ "mowi_cowen": true,
+ "typ": "glowna_teza",
+ "typ_dlaczego": "Omówienie powtarzalności cykli rynkowych Bitcoina.",
+ "pewnosc": 80.0,
+ "nastroj": {
+  "tygodnie": -50.0,
+  "cykl": -40.0
+ },
+ "prognozy": [
+  {
+   "co": "Bitcoin w cyklu od szczytu do szczytu zachowuje się podobnie do poprzednich cykli",
+   "scenariusz": "btc_cykl4",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "market cycles have carried some repetitive behavior and it's this repetitive behavior that we have sort of relied on for this year",
+   "cytat_ok": true,
+   "czas": "00:19",
+   "od": "2026-12-19",
+   "do": "2027-12-19",
+   "okno_z": "domysl",
+   "warunek": "",
+   "sprawdz": null
+  }
+ ],
+ "wzorce": [
+  {
+   "klucz": "midterm_q4_slabosc",
+   "lata_tak": [
+    2014,
+    2018,
+    2022
+   ],
+   "lata_nie": [],
+   "cytat": "the year to date ROI gives an interesting view of bitcoin's cycles... bear markets usually occurring in the mid-term years"
+  }
+ ],
+ "analogie": [
+  {
+   "rok": 2018,
+   "waga": 80.0
+  },
+  {
+   "rok": 2022,
+   "waga": 80.0
+  }
+ ],
+ "zmieni_zdanie": [],
+ "rozliczenia": []
+}
