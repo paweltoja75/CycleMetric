@@ -57,6 +57,7 @@ import { liqInput, watchInput } from '../features/compass/compassView';
 import { analogLine } from '../features/cycles/analogView';
 import { CYCLES } from '../features/cycles/longCycles';
 import { clocks } from '../features/cycles/whereView';
+import { cachedOdds } from './cowenOdds';
 import { expertScenarioRows } from '../features/brief/briefView';
 import { linksLine } from '../features/macro/linksNow';
 import { pubDates, upcoming } from '../features/macro/events';
@@ -225,6 +226,7 @@ export const ITEMS: ItemDef[] = [
   i('memo', 'Memo dnia', '', 'Dłuższe podsumowanie rynku, bez kwot.', (n) => { const m = memoLines(); return m ? { v: cut(plain(`${m.head}. ${m.rows.map(([k, v]) => `${k}: ${v}`).join(' ')}${m.diff.length ? ` Od wczoraj: ${m.diff.join(' ')}` : ''}`), 6000), at: priceT(n) } : null; }),
   i('monthly_report', 'Ostatni pełny miesiąc', '', 'Rynek w poprzednim miesiącu, bez Twoich zakupów.', (n) => { const r = monthRange(1, n), b = change(C(), r), k = change(ar()?.series, r), g = change(goldP(), r), s = change(M('SP500'), r); return b.pct == null ? null : { v: `${r.label}: ${list([`BTC ${sgn(b.pct, 1, '%')}`, k.b == null ? null : `ryzyko na koniec ${fx(k.b, 2)}`, g.pct == null ? null : `złoto ${sgn(g.pct, 1, '%')}`, s.pct == null ? null : `S&P 500 ${sgn(s.pct, 1, '%')}`])}`, at: lastT(C()) }; }),
   i('expert_scenarios', 'Scenariusze ekspertów', '', 'Które scenariusze są najbliżej spełnienia według naszych danych.', (n) => { const o = expertScenarioRows(n).out; return o.share == null ? null : { v: `${o.label}, bycze ${Math.round(o.share * 100)}%`, at: lastT(C()) ?? n }; }),
+  i('cowen_odds', 'Szanse według Cowena', '', 'Przypuszczenia z jego odcinków, sprawdzane potem z ceną.', (n) => { const o = cachedOdds(); return o ? { v: cut(list(o.scenariusze.slice(0, 8).map((s) => `${s.n} ${Math.round(s.p * 100)}%`)), 1200), at: Math.min(n, Date.parse(o.dzien)) } : null; }),
   i('lab_markers', 'Markery w Chart Lab', '', 'Daty zaznaczone na wykresie. Numer odpowiada serii o tym samym id.', (n) => { const m = getMarkers().filter((x) => x.on); return m.length ? { v: cut(list(m.map((x, k) => `${k + 1}. ${date(x.t)}${markerLabel(x)}`)), 2500), at: n } : null; }),
   i('alert_lines', 'Poziome linie i alerty ceny', '', 'Poziomy narysowane na BTC w Chart Lab. Przy nich działa alert ceny.', (n) => { const l = labLines(); return l.length ? { v: list(l.map(usd)), at: n } : null; }),
   i('alert_rules', 'Progi alertów', '', 'Kiedy aplikacja ostrzega.', (n) => ({ v: 'zmiana strefy ryzyka co 0,2; ryzyko on-chain poniżej 0,10; napięcie dźwigni powyżej 70; cena przy poziomej linii z Chart Lab', at: n })),

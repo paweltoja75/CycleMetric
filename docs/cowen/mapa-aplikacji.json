@@ -394,7 +394,7 @@
         {
           "id": "scenarios",
           "nazwa": "Scenariusze",
-          "co_pokazuje": "Scenariusze ekspertów z warunkami liczonymi na danych aplikacji (bliskość spełnienia, zbliża się / oddala, kierunek rynku) oraz Twoje scenariusze z prawdopodobieństwami."
+          "co_pokazuje": "Szanse scenariuszy według Cowena: procent z jego odcinków (nowsze ważą więcej), prognozy z datą sprawdzane z ceną, jego trafność i powtarzalne wzorce. Do tego scenariusze ekspertów z warunkami liczonymi na danych aplikacji (bliskość spełnienia, zbliża się / oddala, kierunek rynku) oraz Twoje scenariusze z prawdopodobieństwami."
         }
       ]
     },

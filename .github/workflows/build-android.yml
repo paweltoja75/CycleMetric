@@ -44,7 +44,7 @@ jobs:
         run: npm ci
 
       - name: Testy kolejki filmów (Python)
-        run: python3 scripts/cowen/test_filmy.py
+        run: python3 scripts/cowen/test_filmy.py && python3 scripts/cowen/test_szanse.py
 
       - name: Testy jednostkowe (Vitest)
         run: npm test

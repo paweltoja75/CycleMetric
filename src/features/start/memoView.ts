@@ -21,6 +21,7 @@ import { bestNowLine } from '../compass/signalRank';
 import { analogLine } from '../cycles/analogView';
 import { aggregate30dAgo, aggregateNowValue } from './aggregateView';
 import { pulseTrend, pulseZone } from '../../math/marketAggregate';
+import { oddsLine } from '../../core/cowenOdds';
 import { consensusSentence, expertConsensus } from '../../math/expertTheses';
 import { allExperts, expertScenarioRows } from '../brief/briefView';
 
@@ -149,7 +150,7 @@ export function memoLines(): { head: string; cls: string; rows: Array<[string, s
       return ` Stres makro ${fx(st.total, 2)}${top ? ` (najwyżej: ${top.d.name.split(' (')[0].toLowerCase()})` : ''}.`;
     })() + stableSentence(D.macro?.DGS3MO?.pts.at(-1)?.[1], cachedStableYield().USDC?.at(-1)?.[1]), { page: 'analiza', feat: 'curve' }],
     ['Nastroje', `${cur.fng == null ? 'F&G —' : `Fear & Greed ${cur.fng}`}${is ? `, zainteresowanie (Wikipedia) ${is.score}/100` : ''}.`, { page: 'analiza', an: 'risk', rk: 1 }],
-    ['Eksperci', consensusSentence(expertConsensus(allExperts())) + (() => { const o = expertScenarioRows().out; return o.share == null ? '' : ` Scenariusze: ${o.label.toLowerCase()} (bycze ${Math.round(o.share * 100)}%).`; })(), { page: 'raporty', feat: 'scenarios' }],
+    ['Eksperci', consensusSentence(expertConsensus(allExperts())) + (() => { const o = expertScenarioRows().out; return o.share == null ? '' : ` Scenariusze: ${o.label.toLowerCase()} (bycze ${Math.round(o.share * 100)}%).`; })() + (() => { const c = oddsLine(); return c ? ` ${c}` : ''; })(), { page: 'raporty', feat: 'scenarios' }],
     ...((): Array<[string, string, Record<string, unknown>]> => { const l = policyLine(); return l ? [['Polityka Fed', l, { page: 'start', find: 'w:macro' }]] : []; })(),
     ...((): Array<[string, string, Record<string, unknown>]> => { const l = linksLine(); return l ? [['Powiązania', l, { page: 'analiza', feat: 'correlation' }]] : []; })(),
     ['Makro 7 dni', ev.length ? ev.map((e) => `${e.short} ${new Date(e.t).toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric' })}`).join(', ') + '.' : 'Brak ważnych publikacji w tym tygodniu.', { page: 'analiza', an: 'macro', mc: 1 }],

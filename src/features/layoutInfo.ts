@@ -63,7 +63,7 @@ export const INFO: Record<string, [nazwa: string, coPokazuje: string]> = {
   mapa: ['Mapa cykli', 'Katalog cykli (Kitchin, Juglar, Kondratiew, Benner…) z filtrami i zgodnością długich cykli.'],
   brief: ['BRIEF', 'Tezy ekspertów z filmów i artykułów (temperatura opinii z 30 dni, śledzenie i skuteczność) oraz własny dziennik tez i migawek z oceną po czasie.'],
   monthly: ['Raport miesięczny', 'Podsumowanie miesiąca do udostępnienia.'],
-  scenarios: ['Scenariusze', 'Scenariusze ekspertów z warunkami liczonymi na danych aplikacji (bliskość spełnienia, zbliża się / oddala, kierunek rynku) oraz Twoje scenariusze z prawdopodobieństwami.'],
+  scenarios: ['Scenariusze', 'Szanse scenariuszy według Cowena: procent z jego odcinków (nowsze ważą więcej), prognozy z datą sprawdzane z ceną, jego trafność i powtarzalne wzorce. Do tego scenariusze ekspertów z warunkami liczonymi na danych aplikacji (bliskość spełnienia, zbliża się / oddala, kierunek rynku) oraz Twoje scenariusze z prawdopodobieństwami.'],
   bot: ['Bot CycleMetric (podgląd)', 'Tylko do oglądania: wykres BTC z kropkami decyzji bota (kupno, dopłata, sprzedaż z zyskiem lub stratą, czekanie), wartość i wpłaty, turniej strategii, historia od 2019, kontrole zasad. Bot żyje w osobnym repo, korzysta z danych aplikacji i niczego w niej nie zmienia ani nie sugeruje. Tu nie trafiają sugestie z odcinków. Prosty filtr trendu liczony w aplikacji jako punkt odniesienia.'],
   replaygame: ['Decyzja w ciemno', 'Gra: decyzja na ukrytym fragmencie historii.'],
   replay: ['Market Replay', 'Odtwarzanie historii rynku.'],

@@ -176,7 +176,7 @@ export const CARDS: Record<string, CardDef> = {
   // Raporty
   brief: { skip: 'Własne notatki i tezy. Są prywatne.' },
   monthly: { items: ['monthly_report'] },
-  scenarios: { items: ['expert_scenarios'] },
+  scenarios: { items: ['cowen_odds', 'expert_scenarios'], charts: [{ n: '2', engine: 'svg', name: 'Nastrój Cowena: tygodnie i cały cykl', time: true, series: ['cowen_mood_weeks', 'cowen_mood_cycle'] }] },
   replaygame: { skip: 'Gra treningowa. Podpowiedź zepsułaby zabawę.' },
   replay: { skip: 'Trening na starych świecach. Dane to historia ceny BTC, którą JARVIS ma w serii btc_price.' },
   bot: { items: ['bot'], charts: [multi('bot-ch', 'Decyzje bota na wykresie BTC', ['bot_decisions', 'btc_price'])] },
