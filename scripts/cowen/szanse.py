@@ -509,7 +509,7 @@ def markdown(w):
         "## Rozliczone", "", "| Co | Powiedział | Szansa ze słów | Rynek | Wynik |", "|---|---|---|---|---|",
         *[wiersz(p["co"], p["pub"], pct(p["slowa"]), pct(p["rynek"]), ("✓ " if p["wynik"] else "✗ ") + p["kiedy"]) for p in w["rozliczone"]], "",
         "## Jak trafia", "", f"Rozliczone prognozy: {o['n']} (bez powtórzeń). Trafione {pct(o['trafione'])}, ze słów wychodziło {pct(o['mowil'])}.",
-        f"Błąd (Brier, mniej = lepiej): słowa {b['slowa']}, po kalibracji {b['kal']}, sam rynek {b['rynek']}, razem {b['razem']}. Waga Cowena: {pct(o['waga'])}.", "",
+        f"Błąd (Brier, mniej = lepiej): słowa {b['slowa'] or '–'}, po kalibracji {b['kal'] or '–'}, sam rynek {b['rynek'] or '–'}, razem {b['razem'] or '–'}. Waga Cowena: {pct(o['waga'])}.", "",
         "## Powtarzalne wydarzenia", "", "| Wzorzec | Zadziałał | Nie zadziałał | Szansa |", "|---|---|---|---|",
         *[wiersz(x["n"], ", ".join(map(str, x["tak"])) or "–", ", ".join(map(str, x["nie"])) or "–", pct(x["p"])) for x in w["wzorce"]], ""])
 

@@ -52,16 +52,16 @@ function oddsTab(o: Odds): string {
   return `${moodBar('Najbliższe tygodnie', o.nastroj.tygodnie, o.nastroj.bylo.tygodnie)}${moodBar('Cały cykl', o.nastroj.cykl, o.nastroj.bylo.cykl)}${moodChart(o)}
     <div style="margin-top:10px">${o.scenariusze.map((s) => {
     const d = s.bylo == null ? null : Math.round((s.p - s.bylo) * 100);
-    return `<details class="rw" style="${line}"><summary><div class="row" style="gap:8px"><span style="flex:1">${esc(s.n)}</span>${spark(s.linia.filter((x) => x[1] != null).map((x) => [t(x[0]), x[1]!]), 200, 'var(--p)')}<b style="font-size:18px">${pc(s.p)}</b></div>
-        ${bar(s.p)}<div class="sm">${d == null ? 'nowy temat' : Math.abs(d) < 3 ? 'bez zmian od 30 dni' : d > 0 ? `↑ ${d} pkt od 30 dni` : `↓ ${-d} pkt od 30 dni`} · ${esc(s.odc)} odc. z 90 dni</div></summary>
+    return `<details class="rw"><summary><div style="flex:1;min-width:0"><div class="row" style="gap:8px"><span style="flex:1">${esc(s.n)}</span>${spark(s.linia.filter((x) => x[1] != null).map((x) => [t(x[0]), x[1]!]), 200, 'var(--p)')}<b style="font-size:18px">${pc(s.p)}</b></div>
+        ${bar(s.p)}<div class="sm">${d == null ? 'nowy temat' : Math.abs(d) < 3 ? 'bez zmian od 30 dni' : d > 0 ? `↑ ${d} pkt od 30 dni` : `↓ ${-d} pkt od 30 dni`} · ${esc(s.odc)} odc. z 90 dni</div></div></summary>
         <p class="sm">Ostatnio mówił, że raczej <b>${s.strona === 'tak' ? 'tak' : 'nie'}</b>. Wypowiedzi na „tak”: ${esc(s.tak)}, na „nie”: ${esc(s.nie)}.</p>${quote(s, s.ost)}</details>`;
   }).join('') || '<p class="sm">Brak świeżych wypowiedzi.</p>'}</div>`;
 }
 
 function forecastRow(f: OddsForecast): string {
   const done = f.wynik != null;
-  return `<details class="rw" style="${line}"><summary><div class="row" style="gap:8px"><span style="flex:1">${esc(f.co)}</span><b class="${done ? (f.wynik ? 'ok' : 'er') : ''}" style="font-size:${done ? 14 : 18}px">${done ? (f.wynik ? '✓ tak' : '✗ nie') : pc(f.p)}</b></div>
-    <div class="sm">${done ? `${esc(day(f.kiedy!))} · dawał ${pc(f.slowa)}, rynek ${pc(f.rynek)}` : `do ${esc(day(f.do))} · Cowen ${pc(f.cowen)}, rynek ${pc(f.rynek)}${f.strona2 ? ' · druga strona medalu' : ''}`}</div></summary>
+  return `<details class="rw"><summary><div style="flex:1;min-width:0"><div class="row" style="gap:8px"><span style="flex:1">${esc(f.co)}</span><b class="${done ? (f.wynik ? 'ok' : 'er') : ''}" style="font-size:${done ? 14 : 18}px">${done ? (f.wynik ? '✓ tak' : '✗ nie') : pc(f.p)}</b></div>
+    <div class="sm">${done ? `${esc(day(f.kiedy!))} · dawał ${pc(f.slowa)}, rynek ${pc(f.rynek)}` : `do ${esc(day(f.do))} · Cowen ${pc(f.cowen)}, rynek ${pc(f.rynek)}${f.strona2 ? ' · druga strona medalu' : ''}`}</div></div></summary>
     <p class="sm">${f.liczba ? 'Szansę podał sam.' : 'Szansa policzona z jego słów.'}${(f.razy ?? 1) > 1 ? ` Powtórzył to w ${esc(f.razy)} odcinkach.` : ''}</p>${quote(f, f.pub)}</details>`;
 }
 
