@@ -341,7 +341,8 @@
    "src/core/macroData.ts",
    "src/core/store.ts",
    "src/ui/chart/multiChart.ts"
-  ]
+  ],
+  "przegladarka": "success"
  },
  {
   "issue": 329,
@@ -368,7 +369,8 @@
    "src/math/socialRisk.ts",
    "src/math/street.ts",
    "src/features/sentiment/socialView.ts"
-  ]
+  ],
+  "przegladarka": "success"
  },
  {
   "issue": 329,
