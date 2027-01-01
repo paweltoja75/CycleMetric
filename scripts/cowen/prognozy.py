@@ -238,7 +238,8 @@ def main():
         print(f"Zaległe: {len(zal)}, teraz: {min(ile, len(zal))}. Modele: {models}", flush=True)
         for v, tekst in zal[:ile]:
             try:
-                zrob(v, tekst, R, key, models)
+                # Zaległe idą na dalsze modele: limit najlepszego zostaje dla nowych odcinków (każdy model ma osobny).
+                zrob(v, tekst, R, key, models if tekst else models[1:] or models)
                 zrobione += 1
                 st["dzis"].append(time.time())
                 st["bledy"].pop(v["id"], None)
