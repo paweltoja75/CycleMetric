@@ -1,0 +1,71 @@
+{
+ "_video": {
+  "id": "oGzMA9J2Qr0",
+  "title": "Bitcoin: The Bottoming Process",
+  "published": "2026-12-17"
+ },
+ "_model": "claude (ręcznie z transkrypcji)",
+ "mowi_cowen": true,
+ "typ": "glowna_teza",
+ "typ_dlaczego": "Mówi, że nie zna dna, ale pokazuje, że wskaźniki dołka już się spełniają.",
+ "pewnosc": 60.0,
+ "nastroj": {
+  "tygodnie": -10.0,
+  "cykl": 40.0
+ },
+ "prognozy": [
+  {
+   "co": "Do połowy 2027 BTC będzie wyżej niż w grudniu 2026, więc sprzedaż teraz okaże się błędem",
+   "scenariusz": "btc_odbicie",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "I would guess that, by mid-2027, it will look kind of silly",
+   "cytat_ok": true,
+   "czas": "04:13",
+   "od": "2026-12-17",
+   "do": "2027-06-30",
+   "okno_z": "podal",
+   "warunek": "",
+   "sprawdz": {
+    "a": "btc",
+    "typ": "koniec_wyzej",
+    "prog": 46408.9484918898
+   }
+  },
+  {
+   "co": "Dno cyklu tworzy się właśnie teraz",
+   "scenariusz": "btc_dno_okno",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "it seems likely that the bottoming process has begun",
+   "cytat_ok": true,
+   "czas": "07:11",
+   "od": "2026-12-17",
+   "do": "2027-03-31",
+   "okno_z": "wynika",
+   "warunek": "",
+   "sprawdz": null
+  }
+ ],
+ "wzorce": [],
+ "analogie": [
+  {
+   "rok": 2018,
+   "waga": 50.0
+  },
+  {
+   "rok": 2022,
+   "waga": 50.0
+  },
+  {
+   "rok": 2014,
+   "waga": 40.0
+  }
+ ],
+ "zmieni_zdanie": [],
+ "rozliczenia": []
+}
