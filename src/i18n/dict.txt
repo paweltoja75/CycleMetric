@@ -3220,7 +3220,7 @@ druga strona medalu|other side of the coin
 rozliczenie prognoz|review of past calls
 nauka|education
 BTC zejdzie jeszcze poniżej dołka tej bessy|BTC will fall below this bear market's low
-Dno cyklu BTC wypada między IV kwartałem roku midterm a początkiem następnego roku|The BTC cycle low falls between Q#of the midterm year and early next year
+Dno cyklu BTC wypada między IV kwartałem roku midterm a początkiem następnego roku|The BTC cycle low falls between Q4 of the midterm year and early next year
 BTC mocno odbije w najbliższych tygodniach lub miesiącach|BTC will rebound strongly in the coming weeks or months
 BTC wróci na stałe nad średnią #tygodni|BTC will return above the #week average for good
 BTC pobije rekord wszech czasów w ciągu roku|BTC will set a new all-time high within a year
@@ -3234,8 +3234,8 @@ Złoto pójdzie wyżej|Gold will go higher
 Fed podniesie stopy|The Fed will raise rates
 Fed obniży stopy|The Fed will cut rates
 Rynek pracy się załamie albo przyjdzie recesja|The labour market will break or a recession will come
-Rok midterm: BTC słabnie w IV kwartale|Midterm year: BTC weakens in Q#
-Rok midterm: dno cyklu BTC między IV a I kwartałem|Midterm year: BTC cycle low between Q#and Q#
+Rok midterm: BTC słabnie w IV kwartale|Midterm year: BTC weakens in Q4
+Rok midterm: dno cyklu BTC między IV a I kwartałem|Midterm year: BTC cycle low between Q4 and Q1
 Rok midterm: dołek BTC w lutym|Midterm year: BTC low in February
 Rok midterm: dołek BTC latem|Midterm year: BTC low in summer
 Rok midterm: letnie odbicie BTC|Midterm year: BTC summer rebound
