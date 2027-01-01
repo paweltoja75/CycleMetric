@@ -1,6 +1,193 @@
 {
  "badania": [
   {
+   "id": "b-dc8becbdcdd3",
+   "date": "2027-01-01",
+   "pub": "2027-01-01T07:34:39Z",
+   "ch": "Badania",
+   "url": "https://benjamincowen.com/bitcoin/bottoming-process",
+   "rodzaj": "zal",
+   "title": "Wielomiesięczne formowanie dna cyklu",
+   "teza": "Faza akumulacji (bottomowanie) na dole czterolecia cyklicznego trwa zazwyczaj kilka miesięcy, z wyjątkiem gwałtownych szoków egzogennych.",
+   "zrodlo": {
+    "t": "Bitcoin bottoming process: what follows a cycle low",
+    "ch": "Benjamin Cowen: artykuły",
+    "url": "https://benjamincowen.com/bitcoin/bottoming-process",
+    "teza": "Bottomowanie Bitcoina trwa miesiące, a aktualny etap (koniec 2026) wskazuje na dalszy spadek do ok. 30 000 USD przed rozpoczęciem odbicia."
+   },
+   "przyczyny": [
+    {
+     "n": "Zmęczenie inwestorów i kapitulacja etapami",
+     "m": "Spadki cen wywołują serię rozczarowań; inwestorzy detaliczni sprzedają partiami w momentach fałszywych odbicia (nadzieja), co rozciąga podaż w czasie, aż wyczerpie się grupa sprzedających w panice i cena ustabilizuje się.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Addressing the Psychology of Financial Markets",
+       "rok": 2009,
+       "cyt": 81,
+       "url": "https://doi.org/10.5018/economics-ejournal.ja.2009-40",
+       "gdzie": "Economics",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Kryzys 2008 był kulminacją niestabilnego procesu ewolucji rynkowej, gdzie emocje odłączone od lęku prowadzą do bańek i gwałtownej utraty zaufania.",
+       "cytat": "When anxiety breaks through, a catastrophic loss of confidence is inevitable",
+       "strona": "za"
+      },
+      {
+       "t": "Investor Perception and Market Volatility during the Bear Trend of 2025",
+       "rok": 2025,
+       "cyt": 3,
+       "url": "https://doi.org/10.36948/ijfmr.2025.v07i02.41506",
+       "gdzie": "International Journal For Multidisciplinary Research",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "W długim trencie 2025 nastroje detalistów i błędy behawioralne (aversja do straty, nadreakcja, stado) napędzały zmienność i paniczne wyprzedaże.",
+       "cytat": "behavioral biases including loss aversion, overreaction, and herding mentality",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Opóźniony प्रसar płynności po zwrocie Fed",
+     "m": "Decyzja Feda o luźnieniu polityki trafia do systemu bankowego i rynków repo z opóźnieniem kwartalnym; płynność globalna (M2, rachunki TGA, RRPs) rośnie stopniowo, co dopiero po miesiącach tworzy realny popyt instytucjonalny na aktywa ryzyka.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Money, Liquidity, and Monetary Policy",
+       "rok": 2009,
+       "cyt": 699,
+       "url": "https://doi.org/10.1257/aer.99.2.600",
+       "gdzie": "American Economic Review",
+       "preprint": false,
+       "dotyczy": "inne",
+       "wynik": "Kurczenie bilansów broker-dealerów precedeło spadki realnego PKB, co wskazuje na ich rolę jako wiodącej zmiennej płynności.",
+       "cytat": "Contractions of broker-dealer balance sheets have tended to precede declines in real economic growth",
+       "strona": "za"
+      }
+     ]
+    },
+    {
+     "n": "Cykliczne realizacje strat podatkowych i rebalans",
+     "m": "Pod koniec roku inwestorzy masowo realizują straty (tax-loss harvesting), pogłębiając dno; w styczniu nowe limity podatkowe i roczne rebalansowanie portfeli funduszy wracają kapitał na rynek, co rozciąga akumulację na przełom lat.",
+     "stan": "spor",
+     "prace": [
+      {
+       "t": "Tax‐Loss Selling and the January Effect: Evidence from Municipal Bond Closed‐End Funds",
+       "rok": 2006,
+       "cyt": 162,
+       "url": "https://doi.org/10.1111/j.1540-6261.2006.01011.x",
+       "gdzie": "The Journal of Finance",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Znaleziono bezpośrednie dowody, że efekt stycznia w funduszach obligacyjnych wyjaśnia się głównie sprzedażą na koniec roku w celach podatkowych.",
+       "cytat": "direct evidence supporting the tax-loss selling hypothesis as an explanation of the January effect",
+       "strona": "za"
+      },
+      {
+       "t": "The Turn-of-the-Year in Canada",
+       "rok": 1984,
+       "cyt": 245,
+       "url": "https://doi.org/10.1111/j.1540-6261.1984.tb03867.x",
+       "gdzie": "The Journal of Finance",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Dane z Kanady (przed i po wprowadzeniu podatku od zysków kapitałowych) nie popierają hipotezy sprzedaży podatkowej jako wyłącznego wyjaśnienia.",
+       "cytat": "these data do not support the tax-loss-selling-pressure hypothesis as the entire explanation",
+       "strona": "przeciw"
+      }
+     ]
+    },
+    {
+     "n": "Rozwiązywanie dźwigni na rynkach terminowych",
+     "m": "W besie fundusze hedgingowe i spekulanci trzymają krótkie pozycje na perp/futures; ich systematyczne zamykanie (short covering) i normalizacja funding rate trwa miesiącami, bo otwarte pozycje (OI) muszą spaść do poziomu równowagi przed trwałym wybijciem spotu.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "Market Liquidity and Funding Liquidity",
+       "rok": 2008,
+       "cyt": 6300,
+       "url": "https://doi.org/10.1093/rfs/hhn098",
+       "gdzie": "Review of Financial Studies",
+       "preprint": false,
+       "dotyczy": "inne",
+       "wynik": "Płynność rynkowa i finansowania się wzajemnie wzmocnią, a marże są destabilizujące, co prowadzi do spiral płynnościowych i zamykania pozycji.",
+       "cytat": "margins are destabilizing and market liquidity and funding liquidity are mutually reinforcing, leading to liquidity spirals",
+       "strona": "za"
+      },
+      {
+       "t": "Dax index futures: Mispricing and arbitrage in German markets",
+       "rok": 1995,
+       "cyt": 73,
+       "url": "https://doi.org/10.1002/fut.3990150706",
+       "gdzie": "Journal of Futures Markets",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Atrybutorzy handlują głównie terminami najbliższymi dostawie, co potwierdza rolę terminowego rynku w rozwijaniu dźwigni i arbitrażu spot-futures.",
+       "cytat": "arbitrageurs trade mainly in futures nearest to deliver",
+       "strona": "za"
+      }
+     ]
+    }
+   ],
+   "kontrteza": {
+    "n": "Mała próba i wspólna przyczyna makro",
+    "m": "Historia Bitcoina to zaledwie 3-4 pełne cykle; obserwowane 'wielomiesięczne dna' mogą być przypadkowym zbiegiem okoliczności, gdzie rzeczywistą przyczyną długości jest opóźnienie reakcji makroekonomicznej (pivot Fed), a nie struktura rynku krypto.",
+    "stan": "za",
+    "prace": [
+     {
+      "t": "The financial market effects of unwinding the Federal Reserve’s balance sheet",
+      "rok": 2022,
+      "cyt": 40,
+      "url": "https://doi.org/10.1016/j.jedc.2022.104582",
+      "gdzie": "Journal of Economic Dynamics and Control",
+      "preprint": false,
+      "dotyczy": "inne",
+      "wynik": "Normalizacja bilansu Feda wpływa na warunki finansowe z opóźnieniem i przez kanały płynnościowe, a nie tylko ogłoszenia.",
+      "cytat": "effects of normalization manifested upon implementation and surfaced, in part, through larger liquidity effects",
+      "strona": "za"
+     },
+     {
+      "t": "Turnover Liquidity and the Transmission of Monetary Policy",
+      "rok": 2020,
+      "cyt": 69,
+      "url": "https://doi.org/10.1257/aer.20170045",
+      "gdzie": "American Economic Review",
+      "preprint": false,
+      "dotyczy": "inne",
+      "wynik": "Znaleziono nowy mechanizm przesyłania polityki pieniężnej przez płynność obrotową, co potwierdza opóźniony wpływ na aktywa.",
+      "cytat": "novel liquidity-based transmission mechanism through which monetary policy influences asset markets",
+      "strona": "za"
+     }
+    ]
+   },
+   "wniosek": "Badania potwierdzają mechanizmy płynnościowe i podatkowe oraz strukturę dźwigni w krypto, ale nie weryfikatorcą postulowanych konkretnych faz (np. 'czteroletni cykl' czy 'trent 2025'). Wniosek o największej pewności dotyczy jedynie technicznych aspektów odbijania się rynku od płynności i podatków, bez dowodu na ich cykliczność w skali makro.",
+   "ukryte": "Sprzedaż podatkowa pod koniec roku (P3) obniża cenę spot, co wywołuje marże na perpach i likwidacje shortów (P4), pogłębiając dno; styczniowe przyplywy (P3) spotykają już zredukowaną otwartą pozycję (P4) i poprawiającą się płynność makro (P2), co przyspiesza odbicie. Odróżni to synchronizacja pików wolumenu spot (sprzedaż podatkowa) z pikami ujemnego funding rate i wolumenu likwidacji w grudniu.",
+   "sekcje": [
+    {
+     "sekcja": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
+     "sugestia": "Dodać przełącznik 'Okno podskładniowe (27 XII–5 I)' podświetlający netto przepływy ETF i zmianę podaży stablecoinów w tym oknie, by izolować efekt P3 od trendu. · źródło: Dane ETF (CoinGecko/Blockchain) + Podaż stablecoinów (DefiLlama/Glassnode free)",
+     "gdzie": "Karta 'Przepływy ETF' i 'Podaż stablecoinów'",
+     "laczy_z": "Przepływy ETF",
+     "forma": "przełącznik w karcie",
+     "status": "rozszerza",
+     "istnieje": "Przepływy ETF"
+    },
+    {
+     "sekcja": "Analiza → Ryzyko → Sentyment → Dźwignia i opcje",
+     "sugestia": "Dodać serię 'CEX Funding Rate Premium (vs DEX avg)' w bazowych punktach, jako miernikgradientu dźwigni i presji shortów na giełdach scentralizowanych (według pracy 10 CEX prowadzi DEX). · źródło: Coinalyze (darmowy widok funding rates) lub Binance API + agregator DEX",
+     "gdzie": "Karta 'Dźwignia i ryzyko likwidacji'",
+     "laczy_z": "Dźwignia i ryzyko likwidacji",
+     "forma": "nowa seria na istniejącym wykresie",
+     "status": "nowe",
+     "istnieje": ""
+    }
+   ],
+   "modele": [
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "qwen/qwen3.8-27b"
+   ]
+  },
+  {
    "id": "b-cc3c719f69b1",
    "date": "2027-01-01",
    "pub": "2027-01-01T07:22:00Z",
@@ -2113,5 +2300,5 @@
    ]
   }
  ],
- "updated": "2027-01-01T07:22:00Z"
+ "updated": "2027-01-01T07:34:39Z"
 }
