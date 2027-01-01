@@ -28,15 +28,11 @@
    "do": "2027-12-31",
    "okno_z": "podal",
    "warunek": "",
-   "sprawdz": {
-    "a": "btc",
-    "typ": "dotknie_wyzej",
-    "prog": 60000.0
-   }
+   "sprawdz": null
   },
   {
    "co": "BTC nie osiągnie poziomu 300 tys. USD przed latami 30. XXI wieku",
-   "scenariusz": "btc_nowy_szczyt",
+   "scenariusz": "inne",
    "strona": "nie",
    "stosunek": "wierzy",
    "slowo": "prawdopodobne",
@@ -61,8 +57,7 @@
    "lata_tak": [
     2014,
     2018,
-    2022,
-    2026
+    2022
    ],
    "lata_nie": [],
    "cytat": "You're going to get the bear market regardless, in the mid-term year: 2014, 2018, 2022, 2026"

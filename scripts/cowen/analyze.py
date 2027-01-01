@@ -207,11 +207,13 @@ def analysis_prompt(kanal, bez_transkrypcji=False):
     return base.replace("{kanal}", kanal).replace("{mierniki}", metrics_text()).replace("{mapa}", app_map_text()).replace("{znane}", znane.known_text())
 
 
-def gemini(video_url, key, models, prompt=None, as_json=True, kanal="Benjamin Cowen", dodatki=None):
+def gemini(video_url, key, models, prompt=None, as_json=True, kanal="Benjamin Cowen", dodatki=None, niska=False):
     prompt = prompt or analysis_prompt(kanal)
     cfg = {"temperature": 0.2 if as_json else 0.0, "maxOutputTokens": 65536}
     if as_json:
         cfg["responseMimeType"] = "application/json"
+    if niska:  # mniejszy obraz: ok. 3 razy mniej tokenów, a dźwięk bez zmian
+        cfg["mediaResolution"] = "MEDIA_RESOLUTION_LOW"
     body = {"contents": [{"parts": [{"file_data": {"file_uri": video_url}}, *(dodatki or []), {"text": prompt}]}],
             "generationConfig": cfg}
     last = None
@@ -233,7 +235,9 @@ def gemini(video_url, key, models, prompt=None, as_json=True, kanal="Benjamin Co
             except urllib.error.HTTPError as e:
                 why = e.read()
                 last = f"{model}: HTTP {e.code} {why[:300]!r}"
-                print("  próba", attempt + 1, last[:200], file=sys.stderr)
+                print("  próba", attempt + 1, last[:200], *sorted(set(re.findall(r'"quota(?:Id|Value)": "([^"]+)"', why.decode("utf-8", "ignore")))), file=sys.stderr)
+                if e.code == 429 and b"PerDay" in why:
+                    break  # dobowy limit tego modelu: czekanie nic nie da, próbujemy następny
                 if e.code in (429, 500, 503):
                     time.sleep(30 * (attempt + 1)); continue
                 if e.code == 400 and b"token count" in why.lower() and "mediaResolution" not in cfg:

@@ -59,6 +59,7 @@ ZASADY
   Uwaga: „Dubious Speculation” to nazwa jego stałej serii. Sam tytuł nie znaczy, że treść jest mało prawdopodobna. Decydują słowa w filmie.
 - "pewnosc" 0-100: jak pewnie mówi w całym odcinku. "nastroj" od -100 (bessa) do 100 (hossa) dla BTC, a gdy film nie mówi o BTC, daj null.
 - "prognozy": 0-8 najważniejszych zdań o PRZYSZŁOŚCI. Nie wpisuj opisu przeszłości, rad ani rzeczy już spełnionych w dniu filmu. Lepiej mniej, a pewnie.
+- "scenariusz": tylko gdy prognoza naprawdę odpowiada na to pytanie, razem z jego czasem („300 tys. dopiero po 2030” nie mówi nic o rekordzie w ciągu roku). W innym razie inne.
 - "strona": czy prognoza odpowiada na pytanie scenariusza „tak”, czy „nie”. Przykład: „dołek już był” to btc_nizszy_dolek i „nie”.
 - "stosunek": wierzy = to jego zdanie; rozwaza = możliwość bez przekonania; druga_strona = argument przeciw jego zdaniu; cytuje = zdanie innych.
 - "slowo" to szansa, że zdanie z pola "co" się spełni, według jego słów. likely/probably/I think = prawdopodobne; very likely/almost always = bardzo_prawdopodobne;
@@ -67,7 +68,8 @@ ZASADY
 - "od"/"do": okno, w którym ma się to stać. podal = nazwał czas; wynika = wynika z tego, co mówi (np. cykl midterm); domysl = nie wiadomo, wpisz 90 dni.
 - "warunek": wypełnij tylko, gdy prognoza zależy od czegoś („if…”), i wtedy napisz od czego.
 - "sprawdz": jak sprawdzić prognozę liczbą. Rodzaje: dotknie_nizej, dotknie_wyzej (choć raz w oknie), nie_zejdzie_nizej, nie_wyjdzie_wyzej (ani razu w oknie),
-  koniec_nizej, koniec_wyzej (ostatniego dnia okna). Próg bierz z jego słów, a „nowy dołek/szczyt” ze stanu rynku. Gdy nie da się uczciwie podać progu, wpisz null.
+  koniec_nizej, koniec_wyzej (ostatniego dnia okna). Próg bierz z jego słów, a „nowy dołek/szczyt” ze stanu rynku.
+  Gdy podaje sam kierunek („pójdzie wyżej”, „będzie słabszy od złota”), użyj koniec_wyzej albo koniec_nizej z poziomem z dnia filmu. NIGDY nie wymyślaj progu, którego nie powiedział. Gdy się nie da, wpisz null.
   "sprawdz" musi znaczyć dokładnie to samo co "co". Nie wpisuj progu, który w dniu filmu jest już spełniony.
 - "wzorce": tylko gdy wymienia konkretne lata, w których coś się powtórzyło lub nie.
 - "analogie": do których lat porównuje obecny rok, waga 0-100.
@@ -149,7 +151,7 @@ def oczysc(d, v, tekst="", R=None):
             "stosunek": p["stosunek"], "slowo": p["slowo"], "p_podane": liczba(p.get("p_podane"), 1, 99), "cytat": t(p["cytat"]), "cytat_ok": w_transkrypcji(p["cytat"], tekst), "czas": t(p.get("czas"), 8),
             "od": od.isoformat(), "do": do.isoformat(), "okno_z": okno, "warunek": t(p.get("warunek")), "sprawdz": c and {"a": c["a"], "typ": c["typ"], "prog": prog}})
     for w in lst("wzorce"):
-        a, b = lata(w.get("lata_tak"), pub.year), lata(w.get("lata_nie"), pub.year)
+        a, b = lata(w.get("lata_tak"), pub.year - 1), lata(w.get("lata_nie"), pub.year - 1)  # bieżący rok jeszcze trwa
         if w.get("klucz") in szanse.WZORCE and a + b:
             out["wzorce"].append({"klucz": w["klucz"], "lata_tak": a, "lata_nie": [r for r in b if r not in a], "cytat": t(w.get("cytat"))})
     for x in lst("analogie")[:6]:
@@ -198,7 +200,7 @@ def miniatura(vid):
 
 def zrob(v, tekst, R, key, models):
     m = miniatura(v["id"])
-    d = analyze.gemini(f"https://www.youtube.com/watch?v={v['id']}", key, models, prompt(v, szanse.poziomy(R, szanse.data(v["published"]))), dodatki=[m] if m else None)
+    d = analyze.gemini(f"https://www.youtube.com/watch?v={v['id']}", key, models, prompt(v, szanse.poziomy(R, szanse.data(v["published"]))), dodatki=[m] if m else None, niska=True)
     out = oczysc(d, v, tekst, R)
     szanse.WARSTWA.mkdir(parents=True, exist_ok=True)
     (szanse.WARSTWA / f"{v['id']}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
@@ -245,7 +247,9 @@ def main():
                 if "HTTP 429" in str(e):
                     st["pauza_do"] = time.time() + 3 * 3600
                     break
-                if "HTTP 503" not in str(e) and "HTTP 500" not in str(e):
+                if "HTTP 503" in str(e) or "HTTP 500" in str(e):
+                    break  # Google przeciążony: reszta poczeka do następnego przebiegu
+                else:
                     st["bledy"][v["id"]] = st["bledy"].get(v["id"], 0) + 1
     STAN.write_text(json.dumps(st, ensure_ascii=False, indent=1))
     if zrobione or stary.get("dzien") != dzis.isoformat():
