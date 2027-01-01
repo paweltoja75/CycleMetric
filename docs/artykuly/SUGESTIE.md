@@ -36,6 +36,7 @@ Generowane automatycznie (automat artykułów, Groq).
 - Dodaj nową serię danych na istniejącym wykresie cyklu, pokazującą fazę cyklu ETH. · gdzie: Analiza → Cykle → Gdzie jesteśmy · łączy z: Zegar cyklu · forma: nowa seria na istniejącym wykresie ([2020-02-20 · Benjamin Cowen: raporty](wpisy/2020-02-20_benjamin-cowen-raporty_b1ed9b.md))
 
 ## Dane dla automatu
+- Podawaj automatowi: S&P 500 200‑week MA (po co: Pozwala ocenić, czy S&P 500 zbliża się do kluczowego poziomu) · źródło: Yahoo Finance API ([2026-12-31 · Benjamin Cowen: artykuły](wpisy/2026-12-31_benjamin-cowen-artyku-y_d1a112.md))
 - Podawaj automatowi: procent adresów używających post‑kwantowych algorytmów (Taproot, Schnorr) (po co: ocenić stopień migracji i potencjalny wpływ na ryzyko technologiczne) · źródło: blockchain.com API ([2026-12-29 · Checkonchain](wpisy/2026-12-29_checkonchain_342d9d.md))
 - Podawaj automatowi: analiza sentymentu AI/ML w mediach dotycząca bezpieczeństwa kwantowego (po co: zrozumieć, jak opinie rynkowe wpływają na decyzje inwestorów w kontekście post‑kwantowym) · źródło: Twitter API, Reddit API ([2026-12-29 · Checkonchain](wpisy/2026-12-29_checkonchain_342d9d.md))
 - Podawaj automatowi: Bitcoin 30‑dniowy net flow (po co: lepiej ocenić siłę wypływów i ich wpływ na cenę) · źródło: Glassnode – on‑chain flow data ([2026-12-23 · Glassnode Research](wpisy/2026-12-23_glassnode-research_6082e8.md))
@@ -68,6 +69,7 @@ Generowane automatycznie (automat artykułów, Groq).
 - dodaj serię DXY (darmowe dane z FRED) do istniejącego wykresu DXY w tej karcie · gdzie: Analiza → Makro → Płynność → Stopy i stres → karta "DXY" · łączy z: wskaźnik DXY w sekcji Ryzyko → Sentyment → Dźwignia i opcje · forma: nowa seria na istniejącym wykresie ([2026-02-15 · Benjamin Cowen: raporty](wpisy/2026-02-15_benjamin-cowen-raporty_fe5a12.md))
 
 ## Makro → Rynki → BTC na tle rynków
+- dodaj serię S&P 500 200‑tygodniowej średniej jako wskaźnik porównawczy · gdzie: Makro → Rynki → BTC na tle rynków → Wskaźniki porównawcze · łączy z: Wskaźniki porównawcze · forma: rozbudowa istniejącej karty ([2026-12-31 · Benjamin Cowen: artykuły](wpisy/2026-12-31_benjamin-cowen-artyku-y_d1a112.md))
 - Dodaj panel porównujący zwrot z BTC vs zwrot z S&P 500 technologicznego oraz rentowność 1‑letnich obligacji · gdzie: Analiza → Makro → Rynki → BTC na tle rynków · łączy z: Korelacje · forma: rozbudowa istniejącej karty ([2026-12-16 · Ecoinometrics](wpisy/2026-12-16_ecoinometrics_4ac774.md))
 
 ## On-chain
@@ -86,6 +88,8 @@ Generowane automatycznie (automat artykułów, Groq).
 - Dodanie wykresu dziennych przepływów ETF (inflow/outflow) z możliwością filtrowania po funduszach · gdzie: Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain · łączy z: Istniejący wskaźnik MVRV Z‑Score oraz przepływy ETF · forma: rozbudowa istniejącej karty | nowa seria na wykresie ([2026-12-21 · Przegląd newsów](wpisy/2026-12-21_przegl-d-news-w_news-2.md))
 
 ## Pomysły ogólne
+- [wysoki] Dodaj wskaźnik "Capitulation Volume Spike" oparty na tygodniowych wzrostach wolumenu, aby sygnalizować potencjalne kapitulacje · dane: dane wolumenu z blockchain explorer (np. Glassnode) ([2026-12-31 · Benjamin Cowen: artykuły](wpisy/2026-12-31_benjamin-cowen-artyku-y_d1a112.md))
+- [średni] Dodaj wskaźnik "S&P 200‑week MA proximity" pokazujący odległość S&P 500 od średniej 200‑tygodniowej, aby prognozować spadki BTC · dane: Yahoo Finance API (S&P 500) ([2026-12-31 · Benjamin Cowen: artykuły](wpisy/2026-12-31_benjamin-cowen-artyku-y_d1a112.md))
 - [sredni] Zintegrować darmowe dane z blockchain explorer (np. Blockchair) o adresach z Taproot/Schnorr vs legacy, by mierzyć wskaźnik Quantum Migration Rate · dane: Blockchair API (publiczny) ([2026-12-30 · Przegląd newsów](wpisy/2026-12-30_przegl-d-news-w_news-2.md))
 - [wysoki] Wykorzystać darmowe raporty CFTC (CFTC.gov) o przepływach ETF i pozycjach futures do uzupełnienia istniejącej karty 'Przepływy ETF' o bardziej szczegółowe podziały (spot vs futures) · dane: CFTC public API ([2026-12-30 · Przegląd newsów](wpisy/2026-12-30_przegl-d-news-w_news-2.md))
 - [wysoki] Wprowadź wskaźnik "Quantum Migration Rate" oparty na darmowych danych z blockchain explorer (liczba adresów z Taproot/Schnorr vs legacy). · dane: blockchain.com, blockchair.com API ([2026-12-29 · Checkonchain](wpisy/2026-12-29_checkonchain_342d9d.md))

@@ -1,0 +1,110 @@
+{
+ "streszczenie": "W każdym roku przed halvingiem Bitcoin osiąga lokalny szczyt w czerwcu lub lipcu, a potem spada, zwykle do zakresu 30‑40 k USD. Autor podkreśla, że kluczowym sygnałem jest gwałtowny wzrost wolumenu, który poprzedza proces kapitulacji. W 2026 r. cena w lipcu wyniosła około 45 k USD, a przewidywany spadek do 30‑40 k jest uzależniony od ruchów indeksu S&P 500 oraz decyzji Fed. Autor wskazuje, że jeśli S&P 500 zbliży się do średniej 200‑tygodniowej, BTC prawdopodobnie spadnie do 30‑40 k, a w przeciwnym razie może już być w dolnej części cyklu. W krótkim okresie nie spodziewa się dużego wzrostu, a potencjalny spadek może nastąpić już przed wiosną 2027.",
+ "teza_glowna": "Każdy rok przed halvingiem Bitcoin osiąga lokalny szczyt w czerwcu/lipcu, po czym spada, a w 2027 r. spodziewany jest podobny wzorzec.",
+ "nastawienie": "neutralny",
+ "horyzont": "miesiące",
+ "kluczowe_punkty": [
+  "1. W każdym roku przed halvingiem Bitcoin osiąga lokalny szczyt w czerwcu lub lipcu, a potem spada.",
+  "2. Gwałtowny wzrost wolumenu jest sygnałem kapitulacji, a nie musi to być najniższa cena.",
+  "3. Spadek do 30‑40 k USD jest prawdopodobny, jeśli S&P 500 zbliży się do średniej 200‑tygodniowej.",
+  "4. Decyzje Fed (podwyżki stóp) mogą być zarówno oporem, jak i wsparciem dla BTC.",
+  "5. W roku przed halvingiem Q1 zwykle jest pozytywne, Q2 negatywne, a Q3 negatywne.",
+  "6. Bitcoin kończy każdy rok przed halvingiem wyżej niż na początku.",
+  "7. W 2026 r. cena w lipcu wyniosła ~45 k USD, a spadek o 67 % od szczytu jest już widoczny."
+ ],
+ "liczby": [
+  {
+   "co": "cena BTC w lipcu 2026",
+   "wartosc": "$45,000 (21.12.2026)"
+  },
+  {
+   "co": "spadek od szczytu",
+   "wartosc": "67%"
+  },
+  {
+   "co": "cena BTC w 2026",
+   "wartosc": "$49,274 (31.12.2026)"
+  }
+ ],
+ "wskazniki": [
+  {
+   "nazwa": "On‑chain risk",
+   "definicja": "miara ryzyka na podstawie aktywności on‑chain",
+   "odczyt_teraz": "0.8",
+   "interpretacja": "wysoki ryzyko wskazuje na możliwość kapitulacji",
+   "nowy": false
+  }
+ ],
+ "warunki_scenariusze": [
+  {
+   "jesli": "S&P 500 zbliży się do średniej 200‑tygodniowej",
+   "to": "BTC prawdopodobnie spadnie do 30‑40 k USD",
+   "kierunek": "niedzwiedzi",
+   "mierniki": [
+    {
+     "m": "btc_cena",
+     "op": "<",
+     "prog": "40000"
+    },
+    {
+     "m": "sp500",
+     "op": "<",
+     "prog": "200"
+    }
+   ]
+  }
+ ],
+ "sekcje_aplikacji": [
+  {
+   "sekcja": "Makro → Rynki → BTC na tle rynków",
+   "co_wyjasnia": "Wskaźnik S&P 500 200‑tygodniowej średniej, który autor uważa za kluczowy sygnał spadku BTC",
+   "sugestia": "dodaj serię S&P 500 200‑tygodniowej średniej jako wskaźnik porównawczy",
+   "gdzie": "Makro → Rynki → BTC na tle rynków → Wskaźniki porównawcze",
+   "laczy_z": "Wskaźniki porównawcze",
+   "forma": "rozbudowa istniejącej karty",
+   "status": "rozszerza",
+   "istnieje": "Wskaźniki porównawcze"
+  }
+ ],
+ "pomysly_dla_cyclemetric": [
+  {
+   "pomysl": "Dodaj wskaźnik \"Capitulation Volume Spike\" oparty na tygodniowych wzrostach wolumenu, aby sygnalizować potencjalne kapitulacje",
+   "dane_darmowe": "dane wolumenu z blockchain explorer (np. Glassnode)",
+   "priorytet": "wysoki",
+   "gdzie": "Analiza → Ryzyko → On‑chain i ETF → Szczegóły on‑chain",
+   "laczy_z": "Ryzyko on‑chain",
+   "forma": "nowa seria na wykresie",
+   "status": "nowe",
+   "istnieje": ""
+  },
+  {
+   "pomysl": "Dodaj wskaźnik \"S&P 200‑week MA proximity\" pokazujący odległość S&P 500 od średniej 200‑tygodniowej, aby prognozować spadki BTC",
+   "dane_darmowe": "Yahoo Finance API (S&P 500)",
+   "priorytet": "średni",
+   "gdzie": "Analiza → Makro → Rynki → BTC na tle rynków",
+   "laczy_z": "Wskaźniki porównawcze",
+   "forma": "nowa seria na wykresie",
+   "status": "nowe",
+   "istnieje": ""
+  }
+ ],
+ "zgodnosc_z_aplikacja": "Artykuł sugeruje, że BTC może spaść do 30‑40 k USD, jeśli S&P 500 zbliży się do średniej 200‑tygodniowej. Obecny stan rynkowy (BTC 49 k, 200‑MA 69 k) nie wskazuje jeszcze na taki spadek, więc teza nie jest w pełni zgodna z aktualnym stanem CycleMetric.",
+ "potrzebne_dane": [
+  {
+   "dane": "S&P 500 200‑week MA",
+   "po_co": "Pozwala ocenić, czy S&P 500 zbliża się do kluczowego poziomu",
+   "zrodlo_darmowe": "Yahoo Finance API"
+  }
+ ],
+ "_model": "openai/gpt-oss-20b",
+ "_wpis": {
+  "id": "a-d1a1124f71cb",
+  "kind": "art",
+  "title": "Bitcoin pre-halving year: a summer top in all four so far",
+  "ch": "Benjamin Cowen: artykuły",
+  "date": "2026-12-31",
+  "pub": "2026-12-31T00:00:00Z",
+  "url": "https://benjamincowen.com/bitcoin/pre-halving-year",
+  "file": "wpisy/2026-12-31_benjamin-cowen-artyku-y_d1a112.md"
+ }
+}

@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-31T23:47:30Z",
+"updated": "2027-01-01T07:21:47Z",
 "articles": [
 {
 "id": "a-news-2026-12-31",
@@ -96,6 +96,59 @@
 "pomysly": []
 },
 {
+"id": "a-14e7a04628ae",
+"kind": "art",
+"title": "Bitcoin bottoming process: what follows a cycle low",
+"date": "2026-12-31",
+"pub": "2026-12-31T00:00:00Z",
+"ch": "Benjamin Cowen: artykuły",
+"url": "https://benjamincowen.com/bitcoin/bottoming-process",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-31_benjamin-cowen-artyku-y_14e7a0.md",
+"teza": "Bottomowanie Bitcoina trwa miesiące, a aktualny etap (koniec 2026) wskazuje na dalszy spadek do ok. 30 000 USD przed rozpoczęciem odbicia.",
+"nastawienie": "mieszany",
+"horyzont": "miesiące",
+"streszczenie": "Autor opisuje proces bottomowania Bitcoina jako trwający zazwyczaj kilka miesięcy, z wyjątkiem pandemii. Po utworzeniu dna cena zwykle odbija się, chwilowo się stabilizuje i powoli wraca w kierunku dna, zanim rynek uzna je za zakończone. W ostatnim cyklu dolny poziom wyniósł ok. 40 000 USD, a w grudniu 2026 r. cena oscylowała w przedziale 48‑49 000 USD (+25 %). Autor wskazuje, że ryzyko on‑chain spadło poniżej 0,1 (0,103) i że dalsze spadki do ok. 30 000 USD są możliwe, ale nie łamią jego tezy. Prognozuje, że najniższy punkt pojawi się między połową czwartego kwartału 2026 a pierwszą połową pierwszego kwartału 2027. Zauważa także wpływ polityki Fed oraz relacji BTC do złota (docelowo ~9 oz).",
+"punkty": [
+"Proces bottomowania trwa zazwyczaj kilka miesięcy, z wyjątkiem pandemii, kiedy spadek trwał tydzień.",
+"Po ostatnim dnie w ok. 40 000 USD cena w grudniu 2026 r. wynosiła 48‑49 000 USD, czyli +25 % od dna.",
+"On‑chain risk spadło do 0,103; historycznie bottomowanie zaczyna się poniżej 0,1.",
+"Autor przewiduje możliwy spadek do 30 000 USD (67 % od szczytu) przed odbiciem.",
+"Kolejne podwyżki stóp Fed (styczeń i marzec 2027) są kluczowym ryzykiem.",
+"Relacja BTC do złota ma wrócić do ok. 9 oz, obecnie wynosi ~13 oz.",
+"Czas przebywania poniżej realized price w poprzednich cyklach wynosił od 5,5 do 10 miesięcy."
+],
+"liczby": [
+"price_range: 48,000-49,000 USD (28 Dec 2026)",
+"low_recent: 40,000 USD (early Dec 2026)",
+"potential_low: 30,000 USD (possible)",
+"price_on_16_Sep_2026: 76,149 USD (16 Sep 2026)",
+"on_chain_risk_video: 0.103 (28 Dec 2026)",
+"liquidity_risk_score: 0.8 (2027-01-01)",
+"gold_ratio_current: 13 oz per BTC (video Dec 2026)",
+"gold_ratio_target: 9 oz per BTC (author expectation)",
+"realized_price_duration_2014_15: 10 months",
+"realized_price_duration_2018_19: 5.5 months",
+"realized_price_duration_2022_23: 6 months",
+"expected_drop_percent: 66-74% (author), actual ~67%",
+"fed_hike_16_Sep_2026: 16 Sep 2026",
+"projected_fed_hikes: Jan 2027, Mar 2027"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "On-chain Risk",
+"o": "0.103",
+"i": "Jeszcze nie spadło poniżej progu 0,1 – proces bottomowania dopiero się nasila",
+"nowy": false
+}
+],
+"scenariusze": [],
+"scen": [],
+"zgodnosc": "",
+"sekcje": [],
+"pomysly": []
+},
+{
 "id": "a-34c979453be2",
 "kind": "art",
 "title": "Bitcoin & global liquidity: why bitcoin has underperformed",
@@ -167,6 +220,107 @@
 "zgodnosc": "",
 "sekcje": [],
 "pomysly": []
+},
+{
+"id": "a-d1a1124f71cb",
+"kind": "art",
+"title": "Bitcoin pre-halving year: a summer top in all four so far",
+"date": "2026-12-31",
+"pub": "2026-12-31T00:00:00Z",
+"ch": "Benjamin Cowen: artykuły",
+"url": "https://benjamincowen.com/bitcoin/pre-halving-year",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-31_benjamin-cowen-artyku-y_d1a112.md",
+"teza": "Każdy rok przed halvingiem Bitcoin osiąga lokalny szczyt w czerwcu/lipcu, po czym spada, a w 2027 r. spodziewany jest podobny wzorzec.",
+"nastawienie": "neutralny",
+"horyzont": "miesiące",
+"streszczenie": "W każdym roku przed halvingiem Bitcoin osiąga lokalny szczyt w czerwcu lub lipcu, a potem spada, zwykle do zakresu 30‑40 k USD. Autor podkreśla, że kluczowym sygnałem jest gwałtowny wzrost wolumenu, który poprzedza proces kapitulacji. W 2026 r. cena w lipcu wyniosła około 45 k USD, a przewidywany spadek do 30‑40 k jest uzależniony od ruchów indeksu S&P 500 oraz decyzji Fed. Autor wskazuje, że jeśli S&P 500 zbliży się do średniej 200‑tygodniowej, BTC prawdopodobnie spadnie do 30‑40 k, a w przeciwnym razie może już być w dolnej części cyklu. W krótkim okresie nie spodziewa się dużego wzrostu, a potencjalny spadek może nastąpić już przed wiosną 2027.",
+"punkty": [
+"1. W każdym roku przed halvingiem Bitcoin osiąga lokalny szczyt w czerwcu lub lipcu, a potem spada.",
+"2. Gwałtowny wzrost wolumenu jest sygnałem kapitulacji, a nie musi to być najniższa cena.",
+"3. Spadek do 30‑40 k USD jest prawdopodobny, jeśli S&P 500 zbliży się do średniej 200‑tygodniowej.",
+"4. Decyzje Fed (podwyżki stóp) mogą być zarówno oporem, jak i wsparciem dla BTC.",
+"5. W roku przed halvingiem Q1 zwykle jest pozytywne, Q2 negatywne, a Q3 negatywne.",
+"6. Bitcoin kończy każdy rok przed halvingiem wyżej niż na początku.",
+"7. W 2026 r. cena w lipcu wyniosła ~45 k USD, a spadek o 67 % od szczytu jest już widoczny."
+],
+"liczby": [
+"cena BTC w lipcu 2026: $45,000 (21.12.2026)",
+"spadek od szczytu: 67%",
+"cena BTC w 2026: $49,274 (31.12.2026)"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "On‑chain risk",
+"o": "0.8",
+"i": "wysoki ryzyko wskazuje na możliwość kapitulacji",
+"nowy": false
+}
+],
+"scenariusze": [
+"Jeśli S&P 500 zbliży się do średniej 200‑tygodniowej → BTC prawdopodobnie spadnie do 30‑40 k USD"
+],
+"scen": [
+{
+"jesli": "S&P 500 zbliży się do średniej 200‑tygodniowej",
+"to": "BTC prawdopodobnie spadnie do 30‑40 k USD",
+"kierunek": "niedzwiedzi",
+"mierniki": [
+{
+"m": "btc_cena",
+"op": "<",
+"prog": 40000.0
+},
+{
+"m": "sp500",
+"op": "<",
+"prog": 200.0
+}
+]
+}
+],
+"zgodnosc": "Artykuł sugeruje, że BTC może spaść do 30‑40 k USD, jeśli S&P 500 zbliży się do średniej 200‑tygodniowej. Obecny stan rynkowy (BTC 49 k, 200‑MA 69 k) nie wskazuje jeszcze na taki spadek, więc teza nie jest w pełni zgodna z aktualnym stanem CycleMetric.",
+"sekcje": [
+{
+"sekcja": "Makro → Rynki → BTC na tle rynków",
+"co_wyjasnia": "Wskaźnik S&P 500 200‑tygodniowej średniej, który autor uważa za kluczowy sygnał spadku BTC",
+"sugestia": "dodaj serię S&P 500 200‑tygodniowej średniej jako wskaźnik porównawczy",
+"gdzie": "Makro → Rynki → BTC na tle rynków → Wskaźniki porównawcze",
+"laczy_z": "Wskaźniki porównawcze",
+"forma": "rozbudowa istniejącej karty",
+"status": "rozszerza",
+"istnieje": "Wskaźniki porównawcze"
+},
+{
+"sekcja": "Dane dla automatu",
+"co_wyjasnia": "Pozwala ocenić, czy S&P 500 zbliża się do kluczowego poziomu",
+"sugestia": "Podawaj automatowi: S&P 500 200‑week MA (po co: Pozwala ocenić, czy S&P 500 zbliża się do kluczowego poziomu) · źródło: Yahoo Finance API",
+"gdzie": "scripts/artykuly/analyze.py → market_snapshot",
+"forma": "dane wejściowe automatu"
+}
+],
+"pomysly": [
+{
+"pomysl": "Dodaj wskaźnik \"Capitulation Volume Spike\" oparty na tygodniowych wzrostach wolumenu, aby sygnalizować potencjalne kapitulacje",
+"dane_darmowe": "dane wolumenu z blockchain explorer (np. Glassnode)",
+"priorytet": "wysoki",
+"gdzie": "Analiza → Ryzyko → On‑chain i ETF → Szczegóły on‑chain",
+"laczy_z": "Ryzyko on‑chain",
+"forma": "nowa seria na wykresie",
+"status": "nowe",
+"istnieje": ""
+},
+{
+"pomysl": "Dodaj wskaźnik \"S&P 200‑week MA proximity\" pokazujący odległość S&P 500 od średniej 200‑tygodniowej, aby prognozować spadki BTC",
+"dane_darmowe": "Yahoo Finance API (S&P 500)",
+"priorytet": "średni",
+"gdzie": "Analiza → Makro → Rynki → BTC na tle rynków",
+"laczy_z": "Wskaźniki porównawcze",
+"forma": "nowa seria na wykresie",
+"status": "nowe",
+"istnieje": ""
+}
+]
 },
 {
 "id": "a-news-2026-12-30",
@@ -3223,126 +3377,6 @@
 "forma": "nowa seria na istniejącym wykresie"
 }
 ]
-},
-{
-"id": "a-b6df0e2d9ea7",
-"kind": "art",
-"title": "Crypto Risk Memo (Q2 2026)",
-"date": "2026-04-15",
-"pub": "2026-04-15T12:00:00Z",
-"ch": "Benjamin Cowen: raporty",
-"url": "https://benjamincowen.com/reports/crypto-risk-memo-q2-2026",
-"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-04-15_benjamin-cowen-raporty_b6df0e.md",
-"teza": "Rynek kryptowalut jest w fazie późnego cyklu z ograniczoną płynnością i słabą participacją, co zwiększa ryzyko dalszego spadku cen.",
-"nastawienie": "niedzwiedzi",
-"horyzont": "miesiące",
-"streszczenie": "Bitcoin i rynek kryptowalut znajdują się w fazie późnego cyklu, charakteryzującej się ograniczoną płynnością, słabą participacją oraz rosnącą dominacją BTC. Pomimo częściowego resetu wskaźników on‑chain, rynek nie osiągnął poziomów typowych dla trwałych dno cyklu, co zwiększa ryzyko dalszego spadku. Autor zaleca zachowanie kapitału z selektywnym, taktycznym inwestowaniem, a nie agresywną ekspozycję. Wniosek: rynek jest w stanie „time‑based capitulation”, gdzie nadmiar zostaje rozładowany przez długą konsolidację i sporadyczne rally, a nie gwałtowną likwidację.",
-"punkty": [
-"Bitcoin spadł z ~126 k do ~60 k, co stanowi ponad 50 % spadku, a następnie odbił się do średnich 70 k.",
-"Wskaźniki on‑chain i zachowania użytkowników wykazały częściowy reset, ale nie osiągnęły poziomów typowych dla trwałych dno cyklu.",
-"Płynność globalna jest ograniczona, a prognozy podwyżek stóp procentowych opóźnione, co utrudnia rozwój rynku.",
-"Dominacja BTC (po korekcie dla stablecoinów) rośnie, a wskaźnik szerokości rynku (advance‑decline) spada, co wskazuje na słabą participację.",
-"Autor podkreśla, że rynek może doświadczać krótkotrwałych rally, ale nie będzie to trwałe, a dalszy spadek jest możliwy.",
-"Zalecenie: zachować kapitał i inwestować selektywnie, unikając agresywnego ekspozycji.",
-"Wniosek: rynek jest w stanie „time‑based capitulation”, gdzie nadmiar zostaje rozładowany przez długą konsolidację i sporadyczne rally, a nie gwałtowną likwidację."
-],
-"liczby": [],
-"najwazniejsze": [],
-"wskazniki": [],
-"scenariusze": [],
-"scen": [],
-"zgodnosc": "",
-"sekcje": [],
-"pomysly": []
-},
-{
-"id": "a-49a148c33be4",
-"kind": "art",
-"title": "How Risk Cascades Through Markets (March 2026)",
-"date": "2026-03-15",
-"pub": "2026-03-15T12:00:00Z",
-"ch": "Benjamin Cowen: raporty",
-"url": "https://benjamincowen.com/reports/how-risk-cascades-through-markets-march-2026",
-"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-03-15_benjamin-cowen-raporty_49a148.md",
-"teza": "Ryzyko w rynkach finansowych rośnie w wyniku stopniowego wycofywania się spekulacji, co prowadzi do osłabienia akcji, wzrostu siły dolara i potencjalnego pogorszenia warunków pracy.",
-"nastawienie": "niedzwiedzi",
-"horyzont": "cykl",
-"streszczenie": "Autor opisuje, że w późnym etapie cyklu gospodarczego obserwuje się stopniowe wycofywanie się spekulacji, początkowo w najbardziej ryzykownych aktywach, a następnie w tradycyjnych rynkach. W kryptowalutach widoczny jest spadek aktywności detalicznej i osłabienie altcoinów, co prowadzi do konsolidacji kapitału w Bitcoinie. Kolejnym krokiem jest osłabienie akcji w stosunku do złota oraz wzrost siły dolara i cen ropy, co dodatkowo sprężuje warunki finansowe. Autor podkreśla, że choć ryzyko rośnie, rynek pracy jeszcze nie osiągnął punktu, w którym nastąpiłby gwałtowny wzrost bezrobocia. W rezultacie zaleca zachowanie ostrożności i selektywne inwestowanie, unikając nadmiernego ryzyka.",
-"punkty": [
-"1. W późnym cyklu gospodarczym obserwuje się sprężenie warunków finansowych i zwiększoną wrażliwość na ryzyko.",
-"2. Spekulacja w kryptowalutach zaczyna się wycofywać, najpierw w altcoinach, a potem w Bitcoinie, co prowadzi do konsolidacji kapitału.",
-"3. Akcje osłabiają się w stosunku do złota, a dolar staje się silniejszy, co dodatkowo spręża warunki finansowe.",
-"4. Wzrost cen ropy i siła dolara mogą pogorszyć warunki finansowe, choć rynek pracy jeszcze nie przechodzi w fazę recesji.",
-"5. Autor zaleca zachowanie ostrożności i selektywne inwestowanie, unikając nadmiernego ryzyka."
-],
-"liczby": [
-"S&P 500: ≈ 6,632 (15.03.2026)",
-"Gold: ≈ $5,018 (15.03.2026)",
-"Bitcoin: ≈ $71,214 (15.03.2026)"
-],
-"najwazniejsze": [],
-"wskazniki": [
-{
-"n": "ITC Liquidity Risk Model",
-"o": "brak",
-"i": "Wysoka wartość wskazuje na sprężone warunki finansowe, co obniża atrakcyjność aktywów ryzykownych.",
-"nowy": false
-},
-{
-"n": "ITC Business Cycles Model",
-"o": "brak",
-"i": "Wysoka wartość oznacza silne poziomy akcji, niskie bezrobocie i wysokie presje stóp, co sugeruje silny cykl.",
-"nowy": false
-},
-{
-"n": "ITC Social Risk Metric",
-"o": "brak",
-"i": "Spadek wskazuje na wycofywanie się spekulacji detalicznej.",
-"nowy": false
-},
-{
-"n": "Bitcoin Dominance",
-"o": "brak",
-"i": "Wzrost dominacji sugeruje konsolidację kapitału w Bitcoinie.",
-"nowy": false
-},
-{
-"n": "S&P 500 Relative to Gold",
-"o": "brak",
-"i": "Spadek wskazuje na osłabienie akcji w stosunku do aktywów bezpiecznych.",
-"nowy": false
-}
-],
-"scenariusze": [
-"Jeśli Finansowe warunki pozostają sprężone i bezrobocie rośnie → Ryzyko wzrośnie, a cena BTC może spaść",
-"Jeśli Wzrost siły dolara i cen ropy utrzymuje się dłużej niż 6 miesięcy → Ryzyko finansowe wzrośnie, a rynek akcji osłabnie"
-],
-"scen": [
-{
-"jesli": "Finansowe warunki pozostają sprężone i bezrobocie rośnie",
-"to": "Ryzyko wzrośnie, a cena BTC może spaść",
-"kierunek": "niedzwiedzi",
-"mierniki": []
-},
-{
-"jesli": "Wzrost siły dolara i cen ropy utrzymuje się dłużej niż 6 miesięcy",
-"to": "Ryzyko finansowe wzrośnie, a rynek akcji osłabnie",
-"kierunek": "niedzwiedzi",
-"mierniki": []
-}
-],
-"zgodnosc": "",
-"sekcje": [
-{
-"sekcja": "Ryzyko → On-chain i ETF → Szczegóły on-chain",
-"co_wyjasnia": "ITC Social Risk Metric i Bitcoin Dominance",
-"sugestia": "Dodaj serię wskaźnika ITC Social Risk Metric oraz aktualizację Bitcoin Dominance",
-"gdzie": "Analiza → Ryzyko → On-chain i ETF → Szczegóły on-chain",
-"laczy_z": "Wskaźnik ryzyka w sekcji Ryzyko → Ryzyko",
-"forma": "rozbudowa istniejącej karty"
-}
-],
-"pomysly": []
 }
 ]
 }
