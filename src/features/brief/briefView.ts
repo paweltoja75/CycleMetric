@@ -9,6 +9,7 @@ import { closeness, condText, outlook, scenarioState, stateLabel } from '../../m
 import { metricValues } from './scenarioValues';
 import { MOOD_LABEL, MOODS, consensusSentence, expertConsensus, expertTheses, reviewMonths, whoTag, type ExpertThesis } from '../../math/expertTheses';
 import { buildAimsPrompt } from '../../math/aims';
+import { mountOdds } from './oddsView';
 
 /**
  * Raporty → Notatki (BRIEF) i Scenariusze.
@@ -350,7 +351,7 @@ export function mountScenarios(el: HTMLElement): void {
     const sets = loadSets();
     const cur = sets[0]?.items ?? EMPTY;
     const sum = cur.reduce((a, x) => a + x.prob, 0);
-    el.innerHTML = expertScenariosHtml() + `<div class="card"><div class="row"><h2>Moje scenariusze</h2><span class="chip">${sets.length ? 'ostatnio ' + new Date(sets[0].t).toLocaleDateString('pl-PL') : 'nowe'}</span></div>
+    el.innerHTML = '<div data-oddshost></div>' + expertScenariosHtml() + `<div class="card"><div class="row"><h2>Moje scenariusze</h2><span class="chip">${sets.length ? 'ostatnio ' + new Date(sets[0].t).toLocaleDateString('pl-PL') : 'nowe'}</span></div>
       <p class="sm">Zamiast jednej prognozy zapisz 2–4 scenariusze z prawdopodobieństwami i warunkiem, który je potwierdzi. Aktualizuj raz w miesiącu i patrz, jak zmieniało się Twoje zdanie.</p>
       ${cur.map((s, i) => `<div style="border-top:1px solid var(--d);padding:8px 0"><input class="fld" data-sn="${i}" value="${esc(s.name)}" style="margin:0 0 6px">
         <div class="row" style="gap:8px"><input type="range" min="0" max="100" step="5" value="${s.prob}" data-sp2="${i}" style="flex:1"><b data-spv="${i}" style="width:46px;text-align:right">${s.prob}%</b></div>
@@ -358,6 +359,7 @@ export function mountScenarios(el: HTMLElement): void {
       <div class="row" style="gap:8px;margin-top:8px"><button class="chip" data-sadd style="min-height:40px" ${cur.length >= 4 ? 'disabled' : ''}>+ scenariusz</button><span class="sm" data-ssum>suma ${sum}%</span></div>
       <button class="sbtn" data-ssave style="margin-top:8px">Zapisz na ${new Date().toLocaleDateString('pl-PL', { month: 'long', year: 'numeric' })}</button></div>
       ${sets.length > 1 || (sets.length === 1) ? `<div class="card"><h2>Historia</h2>${sets.map((st) => `<div style="border-top:1px solid var(--d);padding:8px 0"><div class="row sm"><span>${new Date(st.t).toLocaleDateString('pl-PL')}</span><span>BTC ${st.price ? usd(st.price) : '—'}</span></div>${st.items.map((x) => `<div class="row"><span>${esc(x.name)}</span><b>${x.prob}%</b></div>`).join('')}</div>`).join('')}</div>` : ''}`;
+    mountOdds(el.querySelector<HTMLElement>('[data-oddshost]')!);
     const read = (): Scenario[] => [...el.querySelectorAll<HTMLInputElement>('[data-sn]')].map((inp, i) => ({
       name: inp.value.trim() || `Scenariusz ${i + 1}`,
       prob: Number(el.querySelector<HTMLInputElement>(`[data-sp2="${i}"]`)!.value),

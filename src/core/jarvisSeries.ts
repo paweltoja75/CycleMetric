@@ -44,6 +44,7 @@ import { cachedBigTech } from './bigTechCapex';
 import { BOT_TYPES, cachedBot, dayT } from './botData';
 import { cachedCbbi, cachedExBal, cachedHashrate, cachedStables, cachedWooCvdd } from './chainExtra';
 import { cachedBasis } from './cmeBasis';
+import { moodSeries } from './cowenOdds';
 import { cachedDvol, cachedOptions } from './deribit';
 import { cachedEquity } from './equityData';
 import { globalSeries } from './globalHistory';
@@ -364,6 +365,8 @@ export const SERIES: SeriesDef[] = [
   d('compass_boat', 'Ślad Kompasu: łódka', '0-1', 'Ryzyko łączne na koniec miesiąca. Nisko = tanio.', () => trailPoints().map((p) => [p.t, p.sum])),
   // --- raporty ---
   d('bot_decisions', 'Decyzje bota na wykresie', '', 'Wartość to numer rodzaju decyzji z migawki. Bez kwot.', () => (cachedBot()?.decisions ?? []).map((x) => [dayT(x.data), BOT_TYPES.findIndex((t) => t.typ === x.typ) + 1] as Point).filter((x) => x[1] > 0)),
+  d('cowen_mood_weeks', 'Nastrój Cowena: tygodnie', '-100 do 100', '-100 = bessa, 100 = hossa. Z jego odcinków, nowsze ważą więcej.', () => moodSeries('tygodnie')),
+  d('cowen_mood_cycle', 'Nastrój Cowena: cały cykl', '-100 do 100', '-100 = bessa, 100 = hossa. Z jego odcinków, nowsze ważą więcej.', () => moodSeries('cykl')),
 ];
 
 function trail(): ReturnType<typeof clockTrail> { return clockTrail(M('UNRATE'), M('ICSA'), M('CPIAUCSL'), 60, Date.now(), M('INDPRO')); }

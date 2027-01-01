@@ -3164,3 +3164,85 @@ powyżej #lat|over #years
 Bez transakcji|No transactions
 Po podatku Belki (#) przy sprzedaży dziś|After the Polish capital gains tax (#) if sold today
 Ustaw kwotę bazową DCA i dodaj pierwszy zakup w Kuli Śnieżnej.|Set the DCA base amount and add your first purchase in Snowball.
+Szanse według Cowena|Cowen's odds
+Szanse|Odds
+Prognozy|Forecasts
+Trafność|Track record
+Wzorce|Patterns
+#odc.|#ep.
+Automat jeszcze nie policzył szans. Pojawią się same.|The odds have not been calculated yet. They will appear on their own.
+Najbliższe tygodnie|Coming weeks
+Cały cykl|Whole cycle
+mocno bessa|strongly bearish
+raczej bessa|leaning bearish
+pół na pół|half and half
+raczej hossa|leaning bullish
+mocno hossa|strongly bullish
+bessa|bear
+hossa|bull
+bez zmian od 30 dni|no change in 30 days
+od 30 dni bliżej hossy|more bullish than 30 days ago
+od 30 dni bliżej bessy|more bearish than 30 days ago
+━ tygodnie ┅ cały cykl|━ weeks ┅ whole cycle
+Brak świeżych wypowiedzi.|No recent statements.
+Czekają na wynik|Waiting for the outcome
+„Rynek” to jak często podobny ruch zdarzał się w ostatnich #latach. Procent po prawej łączy oba głosy.|“Market” is how often a similar move happened in the last #years. The percentage on the right combines both.
+Brak prognoz z datą i progiem.|No forecasts with a date and a level.
+Rozliczone|Settled
+Jeszcze żadna nie dobiegła końca.|None has finished yet.
+Szansę podał sam.|He gave the odds himself.
+Szansa policzona z jego słów.|Odds worked out from his words.
+Na razie Cowen i sam rynek przewidują podobnie dobrze.|So far Cowen and the market alone predict about equally well.
+Czy mocne słowa znaczą więcej|Do strong words mean more
+Czy „Speculation” w tytule coś zmienia|Does “Speculation” in the title matter
+Na czym zna się najlepiej|What he knows best
+Jak sam się ocenia|How he rates himself
+Grupa|Group
+Dawał|He gave
+Spełniło się|Came true
+✓ trafione|✓ right
+≈ częściowo|≈ partly
+✗ chybione|✗ wrong
+… czeka|… waiting
+✓ tak|✓ yes
+✗ nie|✗ no
+pozostałe odcinki|other episodes
+„Speculation” w tytule|“Speculation” in the title
+Lata, które Cowen sam podaje jako przykłady. Procent jest ostrożny: #razy na #to #%, a nie #%, bo cykli było mało.|Years Cowen himself gives as examples. The percentage is cautious: #out of #means #%, not #%, because there have been few cycles.
+Jeszcze żaden wzorzec nie ma dwóch lat.|No pattern has two years yet.
+Do którego roku porównuje dziś|Which year he compares today with
+Co zmieniłoby jego zdanie|What would change his mind
+Wszystko w jednym pliku ›|Everything in one file ›
+główna teza|main thesis
+aktualizacja|update
+luźna spekulacja|loose speculation
+druga strona medalu|other side of the coin
+rozliczenie prognoz|review of past calls
+nauka|education
+BTC zejdzie jeszcze poniżej dołka tej bessy|BTC will fall below this bear market's low
+Dno cyklu BTC wypada między IV kwartałem roku midterm a początkiem następnego roku|The BTC cycle low falls between Q4 of the midterm year and early next year
+BTC mocno odbije w najbliższych tygodniach lub miesiącach|BTC will rebound strongly in the coming weeks or months
+BTC wróci na stałe nad średnią #tygodni|BTC will return above the #week average for good
+BTC pobije rekord wszech czasów w ciągu roku|BTC will set a new all-time high within a year
+Czteroletni cykl BTC nadal działa|The four-year BTC cycle still works
+BTC będzie słabszy od złota|BTC will be weaker than gold
+Altcoiny będą słabsze od BTC|Altcoins will be weaker than BTC
+S&P #spadnie o co najmniej #%|The S&P #will fall by at least #%
+S&P #pójdzie na nowe szczyty|The S&P #will reach new highs
+Dolar (DXY) pójdzie wyżej|The dollar (DXY) will go higher
+Złoto pójdzie wyżej|Gold will go higher
+Fed podniesie stopy|The Fed will raise rates
+Fed obniży stopy|The Fed will cut rates
+Rynek pracy się załamie albo przyjdzie recesja|The labour market will break or a recession will come
+Rok midterm: BTC słabnie w IV kwartale|Midterm year: BTC weakens in Q4
+Rok midterm: dno cyklu BTC między IV a I kwartałem|Midterm year: BTC cycle low between Q4 and Q1
+Rok midterm: dołek BTC w lutym|Midterm year: BTC low in February
+Rok midterm: dołek BTC latem|Midterm year: BTC low in summer
+Rok midterm: letnie odbicie BTC|Midterm year: BTC summer rebound
+Rok midterm: korekta akcji|Midterm year: stock correction
+Rok przedwyborczy: BTC rośnie|Pre-election year: BTC rises
+Po pierwszej podwyżce stóp BTC spada o co najmniej #%|After the first rate hike BTC falls by at least #%
+Wybicie szczytu w bessie okazuje się fałszywe|A breakout above the high in a bear market turns out false
+Odbicie w bessie zatrzymuje średnia #tygodni|The #week average stops bear market rallies
+Bessa kończy się pod ceną realizowaną|The bear market ends below the realized price
+Po kapitulacji BTC jeszcze kilka tygodni osuwa się w dół|After capitulation BTC drifts lower for a few more weeks

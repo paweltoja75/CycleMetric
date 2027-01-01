@@ -1,0 +1,51 @@
+{
+ "_video": {
+  "id": "Dv02OZrMesc",
+  "title": "Bitcoin Market Cycles",
+  "published": "2026-12-19"
+ },
+ "_model": "claude (ręcznie z transkrypcji)",
+ "mowi_cowen": true,
+ "typ": "edukacja",
+ "typ_dlaczego": "Porównuje obecny cykl z poprzednimi na kilka sposobów, bez konkretnej prognozy ceny.",
+ "pewnosc": 70.0,
+ "nastroj": {
+  "tygodnie": 0.0,
+  "cykl": 20.0
+ },
+ "prognozy": [
+  {
+   "co": "Czteroletni cykl BTC nadal działa, a 2027 będzie rokiem budowania bazy",
+   "scenariusz": "btc_cykl4",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "bardzo_prawdopodobne",
+   "p_podane": null,
+   "cytat": "they base out in the pre-having year in preparation for the next having",
+   "cytat_ok": true,
+   "czas": "09:08",
+   "od": "2026-12-19",
+   "do": "2027-12-31",
+   "okno_z": "podal",
+   "warunek": "",
+   "sprawdz": null
+  }
+ ],
+ "wzorce": [],
+ "analogie": [
+  {
+   "rok": 2019,
+   "waga": 90.0
+  },
+  {
+   "rok": 2018,
+   "waga": 40.0
+  },
+  {
+   "rok": 2022,
+   "waga": 30.0
+  }
+ ],
+ "zmieni_zdanie": [],
+ "rozliczenia": []
+}

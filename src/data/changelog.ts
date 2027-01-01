@@ -20,6 +20,19 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.68.24',
+    changes: ['new'],
+    date: '1.01.2027',
+    title: 'Szanse scenariuszy według Cowena',
+    items: [
+      'Raporty → Notatki → Scenariusze: nowa karta „Szanse według Cowena”. Każdy scenariusz ma procent, który rośnie albo spada z kolejnymi odcinkami. Nowsze ważą więcej.',
+      'Prognozy: to, co ma się wydarzyć do konkretnej daty, sprawdzane potem z ceną. Obok szansy ze słów Cowena jest szansa z samego rynku i wynik łączny.',
+      'Trafność: ile z jego prognoz się spełniło, czy mocne słowa znaczą więcej i jak sam się ocenia. Im częściej ma rację, tym większą wagę dostaje.',
+      'Wzorce: co powtarzało się w poprzednich cyklach i w których latach nie zadziałało.',
+      'Przy odcinkach w Wiadomościach widać, po co powstał film: główna teza, luźna spekulacja czy celowo druga strona medalu.',
+    ],
+  },
+  {
     version: '1.67.24',
     changes: ['new'],
     date: '27.12.2026',

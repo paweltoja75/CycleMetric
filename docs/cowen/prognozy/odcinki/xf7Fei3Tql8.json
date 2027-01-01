@@ -1,0 +1,74 @@
+{
+ "_video": {
+  "id": "xf7Fei3Tql8",
+  "title": "Bitcoin Social Interest Hits Historic Lows",
+  "published": "2026-12-29"
+ },
+ "_model": "gemini-3.8-flash",
+ "mowi_cowen": true,
+ "typ": "glowna_teza",
+ "typ_dlaczego": "Analizuje historycznie niski poziom wskaźnika zainteresowania społecznego krypto i jego wpływ na dalszy rynek.",
+ "pewnosc": 80.0,
+ "nastroj": {
+  "tygodnie": -30.0,
+  "cykl": -15.0
+ },
+ "prognozy": [
+  {
+   "co": "BTC nie wejdzie w paraboliczny rajd, dopóki wskaźnik zainteresowania społecznego nie zacznie tworzyć wyższych dołków i szczytów",
+   "scenariusz": "btc_nowy_szczyt",
+   "strona": "nie",
+   "stosunek": "wierzy",
+   "slowo": "raczej_tak",
+   "p_podane": null,
+   "cytat": "until you start to see social interest trending up... it makes less sense to call for a parabolic Bitcoin rally",
+   "cytat_ok": true,
+   "czas": "16:54",
+   "od": "2026-12-29",
+   "do": "2027-03-29",
+   "okno_z": "domysl",
+   "warunek": "",
+   "sprawdz": {
+    "a": "btc",
+    "typ": "nie_wyjdzie_wyzej",
+    "prog": 126198.0
+   }
+  },
+  {
+   "co": "Altcoiny będą dalej tracić wartość i krwawić w stosunku do Bitcoina przy braku nowego kapitału",
+   "scenariusz": "alty_slabsze",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "there's less and less money interested in those altcoins... And so altcoins bleed, and social interest continues to drop.",
+   "cytat_ok": true,
+   "czas": "15:31",
+   "od": "2026-12-29",
+   "do": "2027-03-29",
+   "okno_z": "domysl",
+   "warunek": "",
+   "sprawdz": null
+  }
+ ],
+ "wzorce": [
+  {
+   "klucz": "falszywe_wybicie",
+   "lata_tak": [
+    2019
+   ],
+   "lata_nie": [],
+   "cytat": "when social interest is low, it is more prone to lead to fake outs above prior highs, like we got in September"
+  }
+ ],
+ "analogie": [
+  {
+   "rok": 2018,
+   "waga": 75.0
+  }
+ ],
+ "zmieni_zdanie": [
+  "Wzrost wskaźnika zainteresowania społecznego (wyższe dołki i wyższe szczyty)"
+ ],
+ "rozliczenia": []
+}

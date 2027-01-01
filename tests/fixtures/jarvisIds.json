@@ -95,6 +95,7 @@
   "memo",
   "monthly_report",
   "expert_scenarios",
+  "cowen_odds",
   "lab_markers",
   "alert_lines",
   "alert_rules",
@@ -417,6 +418,8 @@
   "wave_benner",
   "compass_tide",
   "compass_boat",
-  "bot_decisions"
+  "bot_decisions",
+  "cowen_mood_weeks",
+  "cowen_mood_cycle"
  ]
 }

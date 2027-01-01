@@ -8,6 +8,8 @@ import { AUTOMAT_URL, automatInfo, cachedStan, cachedWybor, dostawcyText, issueL
 import { COWEN_ID, MAX_CREATORS, MAX_PER_DAY, analyzingNow, isAnalyzing, onRunChange, onRunStatus, retryInfo, runStatus, learnedCap, phoneBudget, creatorMode, creators, geminiKey, unlockAuthor, resolveChannel, videoMeta, setCreatorMode, setCreators, setGeminiKey } from '../../core/creators';
 import { analyzeNow, analyzePending, interruptedRun, relinkCached, retryOverloaded, AUTO_EDIT_URL, autoChannelIssue, isAuto } from '../../core/cowenFeed';
 import { addLinks, filmIssue, linkOf, parseVideoLinks, patchLink, removeLink, type LinkMeta } from '../../core/videoLinks';
+import { cachedOdds, loadOdds } from '../../core/cowenOdds';
+import { KIND } from '../brief/oddsView';
 import { cachedArticles, cachedSources, loadArticles, loadSources, sourceIssue, SRC_EDIT_URL } from '../../core/articleFeed';
 import { cachedResearch, loadResearch } from '../../core/researchFeed';
 import { researchHtml } from './researchView';
@@ -80,6 +82,12 @@ export function linkInfo(e: Episode): string {
   return l?.next && l.next > Date.now() ? `Czeka w kolejce. Następna próba ok. ${at(l.next)}, gdy aplikacja będzie otwarta.` : 'Czeka w kolejce. Telefon analizuje filmy po kolei, gdy aplikacja jest otwarta.';
 }
 
+/** Po co Cowen nagrał odcinek (główna teza, druga strona medalu, spekulacja…), z automatu szans. */
+function kindLine(id: string): string {
+  const k = cachedOdds()?.typy[id];
+  return k ? `<p class="sm"><span class="chip">${esc(KIND[k.typ] ?? k.typ)}</span> ${esc(k.dlaczego)}</p>` : '';
+}
+
 export function episodeCard(e: Episode): string {
   const thumb = `<a class="cw-th" href="${esc(e.url)}" target="_blank" rel="noopener" aria-label="Obejrzyj na YouTube: ${esc(e.title)}"><img src="${esc(e.thumb)}" alt="" loading="lazy"><span class="cw-play">▶</span></a>`;
   const head = `<div class="cw-h"><b>${esc(e.title)}</b><span class="sm">${e.ch && e.ch !== 'Benjamin Cowen' ? esc(e.ch) + ' · ' : ''}${e.bezDaty ? '' : esc(e.date)}${e.dodano ? `${e.bezDaty ? '' : ' · '}<span>🔗 z linku</span>` : ''}${e.nastawienie ? ' · ' + esc(MOOD[e.nastawienie] ?? e.nastawienie) : ''}</span></div>`;
@@ -97,7 +105,7 @@ export function episodeCard(e: Episode): string {
   const ind = (e.wskazniki ?? []).map((w) => `<li><b>${esc(w.n)}</b>${w.nowy ? ' 🆕' : ''}${w.o ? ` · teraz: ${esc(w.o)}` : ''}${w.i ? `<br><span class="sm">${esc(w.i)}</span>` : ''}</li>`).join('');
   const sec = (e.sekcje ?? []).map((s) => `<li><b>${esc(s.sekcja ?? '')}</b>: ${esc(s.co_wyjasnia ?? '')}${s.sugestia ? `<br><span class="sm">Sugestia: ${esc(s.sugestia)}</span>` : ''}</li>`).join('');
   return `<article class="card cw">${thumb}${head}
-${e.teza ? `<p><b>Teza:</b> ${esc(e.teza)}</p>` : ''}
+${kindLine(e.id)}${e.teza ? `<p><b>Teza:</b> ${esc(e.teza)}</p>` : ''}
 <details><summary>Podsumowanie</summary><p>${esc(e.streszczenie ?? '')}</p>${list(e.punkty)}</details>
 <details><summary>Analiza: wskaźniki i scenariusze</summary>${ind ? `<ul class="cw-ul">${ind}</ul>` : '<p class="sm">Brak wskaźników.</p>'}${list(e.scenariusze)}${e.oc?.length ? `<p class="sm" style="margin-top:6px"><b>Oś czasu (co widać i co mówi)</b></p>${list(e.oc)}` : ''}</details>
 ${sec ? `<details><summary>Co to znaczy dla CycleMetric</summary><ul class="cw-ul">${sec}</ul></details>` : ''}
@@ -466,7 +474,7 @@ export function mountCowenButton(): void {
   brief.before(b);
   b.onclick = open;
   const badge = (eps: Episode[]) => setBadge(unseenCount(eps) + unseenCount(arts) + unseenCount(res));
-  const tick = () => Promise.allSettled([loadArticles().then((a) => { arts = a.items; }), loadResearch().then((r) => { res = r.items; })])
+  const tick = () => Promise.allSettled([loadOdds(), loadArticles().then((a) => { arts = a.items; }), loadResearch().then((r) => { res = r.items; })])
     .then(() => { if (creatorMode()) { loadStan().catch(() => { /* offline */ }); loadWybor().then(applyWybor).catch(() => { /* offline */ }); } return loadCowen(); })
     .then((x) => { badge(x.episodes); return analyzePending(); })
     .then((done) => { const n = done ? cachedCowen() : null; if (n) badge(n.episodes); })

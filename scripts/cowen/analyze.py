@@ -207,12 +207,14 @@ def analysis_prompt(kanal, bez_transkrypcji=False):
     return base.replace("{kanal}", kanal).replace("{mierniki}", metrics_text()).replace("{mapa}", app_map_text()).replace("{znane}", znane.known_text())
 
 
-def gemini(video_url, key, models, prompt=None, as_json=True, kanal="Benjamin Cowen"):
+def gemini(video_url, key, models, prompt=None, as_json=True, kanal="Benjamin Cowen", dodatki=None, niska=False):
     prompt = prompt or analysis_prompt(kanal)
     cfg = {"temperature": 0.2 if as_json else 0.0, "maxOutputTokens": 65536}
     if as_json:
         cfg["responseMimeType"] = "application/json"
-    body = {"contents": [{"parts": [{"file_data": {"file_uri": video_url}}, {"text": prompt}]}],
+    if niska:  # mniejszy obraz: ok. 3 razy mniej tokenów, a dźwięk bez zmian
+        cfg["mediaResolution"] = "MEDIA_RESOLUTION_LOW"
+    body = {"contents": [{"parts": [*([{"file_data": {"file_uri": video_url}}] if video_url else []), *(dodatki or []), {"text": prompt}]}],
             "generationConfig": cfg}
     last = None
     for model in models:
@@ -228,12 +230,16 @@ def gemini(video_url, key, models, prompt=None, as_json=True, kanal="Benjamin Co
                         raise ValueError("za krótka transkrypcja")
                     return {"text": text.strip(), "_model": model}
                 data = json.loads(text)
+                if isinstance(data, list):  # czasem model zawija wynik w listę
+                    data = data[0]
                 data["_model"] = model
                 return data
             except urllib.error.HTTPError as e:
                 why = e.read()
                 last = f"{model}: HTTP {e.code} {why[:300]!r}"
-                print("  próba", attempt + 1, last[:200], file=sys.stderr)
+                print("  próba", attempt + 1, last[:200], *sorted(set(re.findall(r'"quota(?:Id|Value)": "([^"]+)"', why.decode("utf-8", "ignore")))), file=sys.stderr)
+                if e.code == 429 and b"PerDay" in why:
+                    break  # dobowy limit tego modelu: czekanie nic nie da, próbujemy następny
                 if e.code in (429, 500, 503):
                     time.sleep(30 * (attempt + 1)); continue
                 if e.code == 400 and b"token count" in why.lower() and "mediaResolution" not in cfg:

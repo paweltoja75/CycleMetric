@@ -1,0 +1,98 @@
+{
+ "_video": {
+  "id": "M8SuPxnk5Cw",
+  "title": "DXY Faces Resistance",
+  "published": "2026-12-21"
+ },
+ "_model": "claude (ręcznie z transkrypcji)",
+ "mowi_cowen": true,
+ "typ": "aktualizacja",
+ "typ_dlaczego": "Dolar doszedł do poziomu 106–107, o którym mówił cały rok, więc pokazuje, co dalej.",
+ "pewnosc": 65.0,
+ "nastroj": {
+  "tygodnie": null,
+  "cykl": null
+ },
+ "prognozy": [
+  {
+   "co": "Dolar (DXY) cofnie się na krótko od poziomu 106–107",
+   "scenariusz": "dolar_wyzej",
+   "strona": "nie",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "the dollar in the short term will likely experience a rejection around these levels",
+   "cytat_ok": true,
+   "czas": "07:08",
+   "od": "2026-12-21",
+   "do": "2027-02-28",
+   "okno_z": "wynika",
+   "warunek": "",
+   "sprawdz": {
+    "a": "dxy",
+    "typ": "koniec_nizej",
+    "prog": 106.24405413636858
+   }
+  },
+  {
+   "co": "W 2027 dolar spróbuje jeszcze raz i przebije opór 107",
+   "scenariusz": "dolar_wyzej",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "it will try again to break through in the pre-election year. That's my guess",
+   "cytat_ok": true,
+   "czas": "07:38",
+   "od": "2027-01-01",
+   "do": "2027-12-31",
+   "okno_z": "podal",
+   "warunek": "",
+   "sprawdz": {
+    "a": "dxy",
+    "typ": "dotknie_wyzej",
+    "prog": 107.5
+   }
+  },
+  {
+   "co": "Dolar nie spadnie szybko poniżej 100",
+   "scenariusz": "dolar_wyzej",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "the dollar is unlikely to to immediately just like capitulate back below 100",
+   "cytat_ok": true,
+   "czas": "08:00",
+   "od": "2026-12-21",
+   "do": "2027-03-31",
+   "okno_z": "wynika",
+   "warunek": "",
+   "sprawdz": {
+    "a": "dxy",
+    "typ": "nie_zejdzie_nizej",
+    "prog": 100.0
+   }
+  }
+ ],
+ "wzorce": [],
+ "analogie": [
+  {
+   "rok": 2018,
+   "waga": 80.0
+  },
+  {
+   "rok": 2014,
+   "waga": 30.0
+  }
+ ],
+ "zmieni_zdanie": [],
+ "rozliczenia": [
+  {
+   "co": "Dolar dojdzie do 106–107 pod koniec 2026",
+   "wynik": "trafione",
+   "lekcja": "",
+   "cytat": ""
+  }
+ ]
+}

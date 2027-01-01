@@ -12,6 +12,9 @@ on:
       video:
         description: "Opcjonalnie: ID jednego filmu (np. oGzMA9J2Qr0)"
         required: false
+      prognozy:
+        description: "Opcjonalnie: tylko prognozy Cowena, ile zaległych odcinków (np. 10)"
+        required: false
 
 permissions:
   contents: write
@@ -23,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     # Na poziomie zadania, żeby pominięte przebiegi (inne zgłoszenia) nie wypychały czekającego.
-    concurrency: cowen-watcher
+    concurrency: ${{ github.event.inputs.prognozy && 'cowen-prognozy' || 'cowen-watcher' }}
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
@@ -36,6 +39,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Obejrzyj nowe odcinki i filmy z kolejki
+        if: ${{ !github.event.inputs.prognozy }}
         env:
           VIDEO: ${{ github.event.inputs.video }}
         run: |
@@ -46,7 +50,17 @@ jobs:
           fi
       - name: Zapisz notatki w repo
         run: scripts/cowen/zapisz.sh
+      # Dodatkowa warstwa: co Cowen przewiduje i z jaką szansą (nowe odcinki, potem zaległe). Błąd nie zatrzymuje notatek.
+      - name: Prognozy Cowena i ich sprawdzenie z rynkiem
+        continue-on-error: true
+        env:
+          ILE: ${{ github.event.inputs.prognozy || '8' }}
+          SPISZ: ${{ github.event.inputs.prognozy && '120' || '15' }}
+        run: python scripts/cowen/prognozy.py --ile "$ILE" --spisz "$SPISZ"
+      - name: Zapisz prognozy w repo
+        run: scripts/cowen/zapisz.sh
       - name: Ponawiaj filmy z kolejki, gdy Google jest przeciążony
+        if: ${{ !github.event.inputs.prognozy }}
         run: python scripts/cowen/analyze.py --ponawiaj 45
       - name: Zapisz notatki w repo
         run: scripts/cowen/zapisz.sh
