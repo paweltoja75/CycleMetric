@@ -1,0 +1,142 @@
+[00:00] Hey everyone, and thanks for dropping back into the Cryptoverse.
+[00:05] Today, I'd like to talk about how I navigate the markets.
+[00:11] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up.
+[00:17] And also, use the coupon code Black Friday at checkout to get 50% off your first invoice.
+[00:23] That promotion will run through November 4th.
+[00:27] Let's go ahead and jump in.
+[00:28] Now, a lot of you have been with me for a long time, right?
+[00:32] We've been doing videos here since 2019.
+[00:37] Some years have been better than others in terms of like, you know, whether my predictions actually came to fruition or not.
+[00:44] This year, things have mostly materialized, right?
+[00:49] Bitcoin had a low in February, a low in the summer, and now we're sort of into our capitulation Q4.
+[00:58] The stock market, we talked about a low a correction at the beginning of the year, and then a correction at the end of the year.
+[01:03] And likely, we said that the correction at the end of the year would likely start in like late Q3, early Q4.
+[01:10] So, a lot of that stuff has kind of come to pass.
+[01:15] And I want to go through the website and show you guys like a lot of different corners of the website that I don't necessarily talk about that much on the public channel, right?
+[01:28] If you're an ITC member through the website, I do generally three videos a week, right?
+[01:34] We have a video on Tuesday, an AMA on Thursday, and then a video on Sunday.
+[01:40] Right?
+[01:40] And and sometimes it changes a little bit, especially if I'm out of town.
+[01:45] But that's more or less what it is.
+[01:49] And so I wanted to go through a lot of the different indicators that have helped me this year and also can be helpful right now in the current market conditions.
+[02:04] So, first of all, we have a dashboard that shows like different risk levels for different assets.
+[02:12] But if you look at the crypto tab right here, you'll see that there's a lot of different indicators like the total market cap risk, the transaction fee risk, the on-chain risk, the corridor risk, risk on, you know, subscribers to various channels like social risk, that sort of stuff.
+[02:44] We also have a macro calendar as well, that kind of alerts us to what's going on.
+[02:54] But there's a lot of different things on the website that I don't always go to on the public website.
+[03:02] And I just want people to be aware that these are the things that have helped me this year try my best to stay on the right side of the market.
+[03:13] Even though the rallying Q3 went a little bit higher than I thought, for the most part, I think that these indicators have helped me.
+[03:25] I don't have a crystal ball, right?
+[03:28] Like I don't know for sure what the markets are going to do, but I look at a lot of these indicators and try to figure out what is the most likely outcome, right?
+[03:49] And so if you go look at the top here, first of all, we have charts.
+[03:57] And this is where I spend a lot of my time with you guys is just looking at the chart tab, going through a lot of the different charts, like looking at total cryptocurrency market cap and trend line, looking at some of the different risk levels, logarithmic regression stuff.
+[04:23] For instance, we published this metric model earlier in the year, the asymmetric quantile regression fan.
+[04:31] And I even said back then that come Q4, we should have a dislocation event that takes us into the golden pocket, and that's exactly where we are right now.
+[04:47] So a lot of these indicators, you know, are are useful, they're not going to be perfect, but they're useful.
+[05:03] And you might recognize a lot of these charts, like the running ROI, how the bear market lows tend to occur at a very specific level, but maybe we should be comparing more to like the 2019 era because we topped on apathy rather than euphoria.
+[05:22] We have the ROI after the cycle bottom.
+[05:28] We have the ROI after the cycle peak, ROI after the halving.
+[05:37] All this stuff that when you like, when you put it all together, it helps to create a cohesive view of the markets, right?
+[05:54] And you can even average out certain series, right?
+[06:01] Like if you want, you could even look at at what the average of the last several peak to peak moves have done and then compare the current one to that and just kind of see that, hey, while it feels pretty bad right now, this is what Bitcoin normally does.
+[06:33] You know, like it it normally is kind of weak around this time.
+[06:40] Midterm years, Q4 isn't usually that great of a time for the industry.
+[06:51] And then as you get out later into the cycle, things can can often change, but arguably what's been happening is not that outlandish of a of a thing to happen to Bitcoin in a midterm year.
+[07:18] We even have some really interesting indicators like what does Bitcoin do after the first rate hike of a rate hiking cycle?
+[07:35] And and even comparing how Bitcoin behaves with that and saying that we're actually tracking the average, what does Bitcoin do after a rate hike in September of a midterm year on average?
+[07:54] And you can see that it's actually generally tracking the average of what Bitcoin normally does after a rate hike in September of a midterm year.
+[08:14] We even have what does Bitcoin normally do going into government shutdowns?
+[08:24] And we might have a government shutdown in December, we don't know yet.
+[08:29] Uh, but here's the average and this is what we're currently doing.
+[08:34] So there's a lot of different indicators that I think can be quite useful.
+[08:44] We also have, uh, you know, year to date ROI.
+[08:52] And what's interesting is I clearly focus on Bitcoin as it relates to the crypto industry, right?
+[09:07] And you can average out prior midterm years, you can overlay like one standard deviation onto that, looking at 2022, 2018 and 2014.
+[09:30] But while I show this for Bitcoin, you can do this exact same exercise for like a lot of different cryptocurrencies.
+[09:47] I don't know why you'd want to, but you could.
+[09:55] You can also do it for a lot of different stocks and various indices.
+[10:04] So the things that you see me do on the YouTube channel, a lot of those things, a lot of those exercises could be applied to a lot of assets that you might be interested in that I just simply don't talk about.
+[10:25] But just because I don't talk about it doesn't mean that it's not on the website in some capacity.
+[10:33] Like we have a lot of stocks on the website, right?
+[10:39] A lot.
+[10:41] A lot of commodities, a lot of stuff in the forex markets, like looking at at currencies and whatnot, a lot of metals, a lot of different funds you can look at.
+[11:06] So these exercises you can actually look through, for instance, with Ethereum, right?
+[11:21] Look at look at what Ethereum normally does after the first rate hike of a rate hiking cycle.
+[11:39] Just change this to ETH.
+[11:44] And what you'll notice is that the in the the last comparison to a bear market, 2015 was a bull market, but if you compare ETH to the last time I had a rate hike in in a bear market, it's actually tracking it very, very well.
+[12:12] So I hope that people understand that like just because I don't talk about everything doesn't mean we don't have the tools that you might want to try to better understand what's going on in other markets that I don't always talk about.
+[12:35] Now, we have a whole section on, um, on like on-chain stuff, right?
+[12:51] Looking at things like the HODL waves or HODL waves, however you want to say it, where you can look to see what long-term holders are doing at any given time.
+[13:07] You can look to see what short-term holders are doing at any given time and seeing, all right, is this a more euphoric rally or is it not?
+[13:22] Is it like what we've seen before or is it different?
+[13:30] We've got some more typical TA type stuff, like the RSI, things like the Advance Decline Index, which I think is really cool because I don't think a lot of places have this.
+[14:00] The Advance Decline Index of the top 100 cryptocurrencies.
+[14:07] Right?
+[14:07] It shows you, you know, why I haven't been very optimistic about the altcoin market for years.
+[14:16] I don't control the markets, right?
+[14:19] But if the macros suggest that altcoins are going to bleed, then you shouldn't get mad at me when altcoins then bleed, right?
+[14:32] I mean, just telling you what the macros suggests is the most likely outcome under various different market regimes.
+[14:52] We even have, you know, these cool indicators that show you the number of coins and say like the top 100 that are above their 100-day moving average, or above their 200-day moving average.
+[15:19] Notice how the the coins above the 200-day moving average, these have roughly corresponded to the highs in the market, right?
+[15:37] As you can pretty clearly see.
+[15:43] So there's a lot of tools on this website, and I don't really do it justice in trying to figure it all out.
+[16:03] But we've added something recently that I think can be very quite helpful.
+[16:09] So if you have access to the website, and you are looking at a chart, you're like, what is this, right?
+[16:21] Like what is, you know, what is the best day to DCA chart talking about?
+[16:32] You know, what does that even mean?
+[16:35] Like what does this chart mean?
+[16:38] If you click on this little button here, you can say, how do I read this chart?
+[16:54] This is implementing AI into the website.
+[17:02] And it'll look through the documentation, right?
+[17:09] And it'll tell you how to understand it, right?
+[17:21] Like what does it mean?
+[17:23] And then you can ask it, right?
+[17:27] You can ask it like about the different charts, and you can go and it'll even recommend other things that you can look at, like the DCA simulator tool, which is something that we talk about sometimes, but the idea is you can say, all right, well, if I want to try different things, if I want to DCA in a certain amount, what does that look like over what period of time?
+[18:04] Like what are strategies that would be better than other strategies?
+[18:13] Do I want to then DCA?
+[18:17] Do I want a lump sum?
+[18:19] Do I want a dynamic DCA?
+[18:22] Right?
+[18:23] These are tools on the website.
+[18:28] One of the things that's kept me cautious a lot this year is this whale watching dashboard, the whale activity score.
+[18:50] Now, the whale activity score, right, if we if you go look at at sort of the whole thing, there's just whale watching dashboard.
+[18:59] The whale activity score right now was 0.3, right?
+[19:07] It's 0.3 when you take into account everything.
+[19:12] Now, when you click on it, and you look to see where that currently is, like it it's going up, but it's also gone up many times this year, right?
+[19:35] You can see it's gone up many, many times.
+[19:40] But what's interesting is that at a lot of the major lows that Bitcoin has had this year, or sorry, at actual cycle lows, the whale activity score was spiking quite a lot, right?
+[20:11] In 2018, it spiked all the way up to a whale activity score of of 0.9.
+[20:25] In 2022, you can see it spiked up to an activity score of 0.9.
+[20:39] If you look at 2014, you can see that it was spiking up to a whale activity score of like 0.8 to 0.9.
+[21:01] But then when you look at it throughout this bear market, it's never actually done that.
+[21:13] So one of the reasons why I've maintained this bearish view on Q4 is because despite what you see about people talking about whales accumulating, they haven't actually been accumulating in the way that they accumulated at other bear market bottoms.
+[21:42] They just haven't.
+[21:44] That doesn't mean that's what I want it to be, that's just what it is.
+[21:52] Now, one one thing that people have said is, well, what about the ETF flows?
+[21:59] You're not you're not considering the ETFs.
+[22:04] But we also have that.
+[22:09] We even have a page where you can look at the ETF flows and see that it's basically just non-stop red for weeks now.
+[22:24] I mean, every day you got several hundred million dollars coming out of the ETFs.
+[22:36] So we have that.
+[22:42] Now, when you combine all of these different things, a lot of them, you can have a price risk, an on-chain risk, and social risk.
+[22:58] The on-chain risk is currently 0.15.
+[23:04] Now, I've said before, right, like historically, this thing resets below 0.1, it hasn't gone there yet.
+[23:17] So for all of Q all of 2026, it's been hard to be like, you know, to say the low is in for sure, when I simply see that the on-chain risk hasn't really necessarily reset in the way that it historically has.
+[23:45] Okay.
+[23:48] Social risk is another reason why I've been bullish on Bitcoin dominance for so many years.
+[23:59] As people lose interest in crypto, a lot of the cryptocurrencies then bleed out to the safer one.
+[24:11] And the safer one is Bitcoin out of all of them, especially in especially in bear markets, maybe stablecoins, but even those can sometimes have issues.
+[24:32] But social interest is a way to show in 2025 why there was not to be an alt season, why there was no rotation, and to talk about that ahead of time to say, look guys, I know people want there to be this rotation, but who's buying?
+[25:01] Right?
+[25:01] No one's here.
+[25:04] This is another interesting metric, and it's getting pretty bleak right now.
+[25:12] But it's been bleak in the past, and we came back from it eventually.
+[25:24] But it's another great indicator to use.
+[25:34] So you have the indicator risk dashboard where you can look at at even right now what's going on with Bitcoin, and you can see that we're actually capitulating on apathy, just like we capitulated on apathy in 2018, right?
+[26:01] No one cared in 2022, a lot of people cared.
+[26:09] But in 2026, no one really cares.
+[26:17] So the market changes, and what we're experiencing right now, in my opinion, is you're experiencing Bitcoin going through a a larger business cycle, but multiple four-year cycles can take place within the business cycle.
+[27:03] Think about it like this.
+[27:06] One of my favorite indicators by far that I don't give nearly enough airtime, but it is global net liquidity.
+[27:26] You can see that global net liquidity as measured here is down about $5 trillion since 2021.
+[27:54] That's one of the main reasons why Bitcoin has underperformed.
+[28:00] Bitcoin in a lot of ways is an expression of excess liquidity, but liquidity has dried up by this measure.

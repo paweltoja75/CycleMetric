@@ -1,0 +1,73 @@
+[00:00] Hey everyone and thanks for jumping back into the crypto verse.
+[00:05] Today, we're going to talk about Bitcoin, and we're going to be discussing the resetting of the on-chain indicators.
+[00:14] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and also check out the sale on into the Cryptoverse Premium at intothecryptoverse.com.
+[00:30] As I mentioned already, you can still use the coupon code BlackFriday at checkout through the weekend, uh to get 50% off your first invoice.
+[00:39] We ended it.
+[00:40] We got a lot of support requests about it, so we're just going to extend it a little bit longer, uh just to make sure everyone can get it that that wants it.
+[00:41] The on-chain risk, like every prior bear market, has now gone below 0.1.
+[00:49] So the on-chain indicators are resetting.
+[00:52] Many of them have already reset, some of them are in the process of resetting, and there's maybe like one or two holdouts that haven't fully reset.
+[01:03] But I want to go through what this looks like.
+[01:04] First of all, you have the MVRV Z-score risk, which is now essentially reset, right?
+[01:14] Like could it go a little lower?
+[01:15] Yeah.
+[01:16] But I don't think you can look at this and and sort of nitpick it too much.
+[01:21] The MVRV Z-score risk is 0.034, so it's really low.
+[01:26] It is true that prior lows on it went to zero with the exception of 2020, or sorry, with the exception of 2022, but it is getting really close, right?
+[01:37] It is getting really close.
+[01:38] The puell multiple risk is still a lot higher, but you will notice that in 2022 it did not even go below 0.1.
+[01:50] So it was a little bit different that back then.
+[01:52] And also if you look at 2019, which we've compared this a lot to as well, it only bottomed between 0.1 and 0.2 and it's also dropping relatively quickly.
+[02:02] If you look at the MVRV risk, that dropped below 0.1.
+[02:07] If you look at the minor cap to thermal cap ratio, you can see that that on-chain risk level has fully reset down to zero.
+[02:18] If you look at transaction fees risk, that has fully reset to zero, but that also reset to zero a year ago, right?
+[02:26] There's no one really cares, right?
+[02:27] I love Bitcoin.
+[02:29] If you look at the mark- market cap to thermal cap risk, that has fully reset.
+[02:36] The terminal price risk is now below 0.1, right?
+[02:41] So it's getting pretty low.
+[02:43] Um, not quite at zero, but I don't know, I mean I would guess it's going to bottom probably between 0 and 0.1.
+[02:50] Um, where I mean I don't think it it doesn't necessarily have to go all the way to zero for it to fully reset.
+[02:56] That's what I'm trying to say.
+[02:57] You could also look at the R Hodel or R Hodl ratio risk.
+[03:00] We don't include that one, but you can see it's currently at around 0.24.
+[03:05] So it's not yet at the lows, but, you know, it could very well get there really soon.
+[03:11] And then there's supply and profit risk that has collapsed to zero.
+[03:16] So if you combine all of them, you get an on-chain risk score of 0.081.
+[03:22] So we're getting really low and arguably like this is the bottoming process and we just simply don't know exactly how low we have to go before the low is actually in.
+[03:34] Um, now some of the on-chain indicators that are holding out, uh, are things like the balanced price.
+[03:41] You already probably are aware that we did reset below the realized price.
+[03:44] So Bitcoin is below the realized price just like it always does.
+[03:51] The more bearish one is the balanced price.
+[03:55] I would not be as deterministic about this one, but you can see it's below 40k.
+[04:02] So this would be the one like put it this way, if we go anywhere close to the balanced price then the on-chain risk would likely be near zero, okay?
+[04:15] So we're in the window.
+[04:17] My guess is that the low will occur in December of 2026.
+[04:22] I have speculated before that it might extend into 2027, but given the capitulation that we're seeing right now, I think my base case would just have to be December of 2026.
+[04:34] I don't think it needs to extend into the pre-having year like it did in 2015.
+[04:40] It could, so like be aware of that outcome, but I I would not say it's the base case.
+[04:44] I think the base case for me is probably just going to be that the the low occurs sometime in the month of December of 2026.
+[04:52] So the on-chain risk again right now is at 0.082.
+[04:59] Last cycle, the on-chain risk bottomed at around 0.065 or so.
+[05:07] And then the cycle before that, it bottomed at around 0.01.
+[05:12] Cycle before that, it bottomed at around 0.02, and then cycle before that, it bottomed at around 0.01.
+[05:22] So we got 0.01, 0.02, 0.01.
+[05:26] Last cycle, it was a little bit higher at at 0.06, currently we're at 0.08.
+[05:35] So we're within the we're we're within the window of the on-chain indicators resetting.
+[05:41] I think we'll probably look back at this in a year or two and be like, yeah, this is when they reset.
+[05:47] It it just is it's it's hard to know exactly how low it will go before it's reset.
+[05:51] The other the other thing to remember too is that when it resets, we typically spend some time below 0.1, right?
+[05:58] Like if you look at 2018, we were below 0.1 from uh November of 2018, late November, until February of 2019.
+[06:08] So, you know, a couple of months or so.
+[06:12] In 2015, we were below 0.1 risk from January of 2015, and we did pop above it like a a couple times, but we were still below 0.1 risk all the way out until October of the pre-having year.
+[06:25] So we're likely going to spend some time at or below 0.1 risk.
+[06:33] I I don't I think it's unlikely that we, you know, that we spend no time here.
+[06:37] Like I I would expect it at least a little bit of time.
+[06:42] Um, so keep that in mind.
+[06:44] Uh, and and just remember that the strategy for Bitcoin normally that works is the DCA strategy rather than trying to like perfectly time the bottom.
+[06:53] So those are my views.
+[06:54] Hopefully these views are helpful.
+[06:56] Subscribe if you're not subscribed, give the video a thumbs up and you can still use that Black Friday code at checkout to get 50% off your first invoice.
+[07:05] We're just probably extending it through the weekend just to make sure that everyone uh has the chance to do so.
+[07:11] Um, so we're wrapping up there.
+[07:12] Thank you guys for being here, see you next time, bye.
