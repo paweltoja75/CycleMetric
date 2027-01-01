@@ -1,6 +1,157 @@
 {
  "badania": [
   {
+   "id": "b-cc3c719f69b1",
+   "date": "2027-01-01",
+   "pub": "2027-01-01T07:22:00Z",
+   "ch": "Badania",
+   "url": "https://benjamincowen.com/bitcoin/pre-halving-year",
+   "rodzaj": "zal",
+   "title": "Szczyt BTC w czerwcu/lipcu przed halvingiem",
+   "teza": "W każdym roku przed halvingiem Bitcoin robi lokalny szczyt w czerwcu lub lipcu, a potem spada przez drugą połowę roku.",
+   "zrodlo": {
+    "t": "Bitcoin pre-halving year: a summer top in all four so far",
+    "ch": "Benjamin Cowen: artykuły",
+    "url": "https://benjamincowen.com/bitcoin/pre-halving-year",
+    "teza": "Każdy rok przed halvingiem Bitcoin osiąga lokalny szczyt w czerwcu/lipcu, po czym spada, a w 2027 r. spodziewany jest podobny wzorzec."
+   },
+   "przyczyny": [
+    {
+     "n": "Wypalenie FOMO po wiosennej hossie",
+     "m": "Po zimowym dołku cena rośnie kilka miesięcy, media coraz głośniej krzyczą o hossie, więc późną wiosną na rynek wchodzą ostatni, emocjonalni kupujący. Gdy nowi chętni się kończą, duzi gracze sprzedają swoje zyski właśnie tym FOMO-kupującym → nowy popyt zamiera → cena robi szczyt i schodzi.",
+     "stan": "spor",
+     "prace": [
+      {
+       "t": "Fear of Missing Out (FOMO) and Crypto Asset Investment Behavior",
+       "rok": 2026,
+       "cyt": 3,
+       "url": "https://doi.org/10.37093/ijsi.1764251",
+       "gdzie": "International Journal of Social Inquiry",
+       "preprint": false,
+       "dotyczy": "bitcoin",
+       "wynik": "FOMO u inwestorów detalicznych krypto w Turcji jest dodatnio skorelowane z pewnością siebie i chciwością, co napędza decyzje inwestycyjne.",
+       "cytat": "Self-Confidence and Greed are positively associated with FOMO, which is positively associated with Investment Behavior",
+       "strona": "za"
+      },
+      {
+       "t": "Beyond Rationality: The Influence of Fear of Missing Out and Behavioral Biases on Investment Decision-Making",
+       "rok": 2026,
+       "cyt": 0,
+       "url": "https://doi.org/10.55606/jurima.v6i2.7804",
+       "gdzie": "Jurnal Riset Manajemen dan Akuntansi",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Na giełdzie indonezyjskiej FOMO nie miało istotnego wpływu na decyzje inwestycyjne, w przeciwieństwie do kotwienia i nadpewności.",
+       "cytat": "Fear of Missing Out (FoMO) and herding bias do not have a significant effect",
+       "strona": "przeciw"
+      }
+     ]
+    },
+    {
+     "n": "Rynek wyprzedza halving o rok",
+     "m": "Data halvingu jest wszystkim znana z góry, więc ludzie nie czekają na sam event, tylko skupują wcześniej, w pierwszej połowie roku przed halvingiem. W czerwcu i lipcu halving jest wciąż daleko, nowy powód do kupowania nie istnieje, a pozycje są już pełne → pierwsze zrzutki pociągają lawinę sprzedaży → cena spada do jesieni.",
+     "stan": "brak",
+     "prace": []
+    },
+    {
+     "n": "Czerwcowe podatki osuszają gotówkę",
+     "m": "W połowie czerwca w USA wpada termin zaliczki na podatek, więc inwestorzy muszą mieć gotówkę dla fiskusa i sprzedają część akcji oraz krypto. Ta fala sprzedaży uderza w rynek dokładnie latem → podaż rośnie, a popyt jest już zmęczony → letni szczyt zamienia się w spadki.",
+     "stan": "spor",
+     "prace": [
+      {
+       "t": "Late Payments, Liquidity Constraints and the Mismatch Between Due Dates and Paydays",
+       "rok": 2022,
+       "cyt": 13,
+       "url": "https://doi.org/10.1029/2021wr030303",
+       "gdzie": "Water Resources Research",
+       "preprint": false,
+       "dotyczy": "ludzie",
+       "wynik": "Niezgodność terminów płatności z dniami wypłaty zasiłków drastycznie zwiększa opóźnienia, co potwierdza znaczenie płynności terminy.",
+       "cytat": "a small random liquidity shock leads to a substantial increase in late payments of more than 10 percentage points",
+       "strona": "za"
+      },
+      {
+       "t": "Tax expense surprises and future returns",
+       "rok": 2007,
+       "cyt": 2,
+       "url": "https://openalex.org/W1546884972",
+       "gdzie": "RePEc: Research Papers in Economics",
+       "preprint": true,
+       "dotyczy": "akcje",
+       "wynik": "Wyższe koszty podatkowe w sprawozdaniach sygnalizują dobre wyniki (wyższy dochód), a nie przymus sprzedaży aktywów.",
+       "cytat": "higher tax expense signals good news as it is positively related to pre and after-tax income",
+       "strona": "przeciw"
+      }
+     ]
+    },
+    {
+     "n": "Urlopy ścieńczają płynność rynku",
+     "m": "Latem traderzy i duże firmy siedzą na urlopach, więc na giełdach zostaje mniej ofert kupna i sprzedaży, a wolumen jest cieńszy. Przy tak cienkim rynku nawet średnia sprzedaż zysków mocniej pcha cenę w dół → wybicia w górę gasną w czerwcu i lipcu → drobna słabość zamienia się w trend spadkowy.",
+     "stan": "za",
+     "prace": [
+      {
+       "t": "A Century of Stock Market Liquidity and Trading Costs",
+       "rok": 2026,
+       "cyt": 303,
+       "url": "https://doi.org/10.1111/fima.70074",
+       "gdzie": "Financial Management",
+       "preprint": false,
+       "dotyczy": "akcje",
+       "wynik": "Płynność (spready, koszty transakcyjne) jest cykliczna i przewiduje zwroty rynku akcji rok do przodu.",
+       "cytat": "transaction cost measures (spreads and turnover), which serve as a proxy for liquidity, predict stock returns 1 year or more ahead",
+       "strona": "za"
+      }
+     ]
+    }
+   ],
+   "kontrteza": {
+    "n": "Mała próba i zwykła sezonowość",
+    "m": "Wzorzec opiera się na zaledwie trzech cyklach (2015, 2019, 2023), więc szczyty w czerwcu i lipcu mogą być zwykłym zbiegiem okoliczności. A jeśli nie, ich wspólną przyczyną może być klasyczna letnia słabość rynków ('sell in May'): po mocnej pierwszej połowie roku prawie każdy rynek robi przerwę, a zbieg z kalendarzem halvingu może być przypadkowy.",
+    "stan": "przeciw",
+    "prace": [
+     {
+      "t": "Stock Market Efficiency Withstands another Challenge: Solving the \"Sell in May/Buy after Halloween\" Puzzle",
+      "rok": 2004,
+      "cyt": 94,
+      "url": "https://openalex.org/W2140363296",
+      "gdzie": "RePEc: Research Papers in Economics",
+      "preprint": true,
+      "dotyczy": "akcje",
+      "wynik": "Efekt Halloween w USA zniknął po uwzględnieniu dwóch wartości odstających (kryzys 1987, LTCM 1998) i nie jest eksploatowalny.",
+      "cytat": "After inserting a dummy variable to account for the impact of the two identified outliers, the Halloween effect becomes statistically insignificant",
+      "strona": "przeciw"
+     }
+    ]
+   },
+   "wniosek": "Badania potwierdzają istnienie efektu Halloween w rynku akcji oraz wpływ FOMO na zachowanie inwestorów, ale nie dowodzą mechanizmu 'wyprzedzania halvingu' ani związku podatku z lipcowym spadkiem kursu Bitcoina. Przedstawione cytaty dotyczą rynku akcji, polityki monetarnej lub ogólnej płynności, a nie specyficznych cykli kryptowalut.",
+   "ukryte": "P1 (wypalenie FOMO) i P4 (urlopowa płynność) tworzą pułapkę: wiosenny nalot detalu napina rynek, a letnia nieobecność instytucji usuwa kupujących „ostatniej instancji”. To odróżnia ten schemat od zwykłego „sell in May” (P0), bo wymaga wcześniejszego nabicia pozycji przez FOMO. Odróżni to analiza głębokości rynku (order book depth) w maju/czerwcu lat przed halvingiem vs innych lat – jeśli głębokość drastycznie spada tylko w latach przed halvingiem, winna jest interakcja P1+P4.",
+   "sekcje": [
+    {
+     "sekcja": "Analiza → Cykle → Cykle BTC → Kontekst sezonowy",
+     "sugestia": "Dodać panel 'Płynność i wolumen lato' ze średnim wolumenem, zmiennością i_proxy spreadu 2% (CoinGecko Trust Score / Binance API) w miesiącach VI-VIII vs reszta roku dla każdego cyklu przedhalvingowego. · źródło: CoinGecko API (Trust Score, Volume), Binance Public API (Order Book Depth snapshot)",
+     "gdzie": "Analiza → Cykle → Cykle BTC → Kontekst sezonowy",
+     "laczy_z": "Kontekst sezonowy",
+     "forma": "rozszerzenie istniejącej karty",
+     "status": "rozszerza",
+     "istnieje": "Kontekst sezonowy"
+    },
+    {
+     "sekcja": "Analiza → Makro → Kalendarz i koniunktura → Kalendarz makro",
+     "sugestia": "Dodać marker 'US Estimated Tax Deadline' (15 IV, 15 VI, 15 IX, 15 I) jako wydarzenia powtarzalne rocznie, by testować ucieczkę gotówki w czerwcu (P3). · źródło: IRS.gov (statyczne daty terminowe)",
+     "gdzie": "Analiza → Makro → Kalendarz i koniunktura → Kalendarz makro",
+     "laczy_z": "Kalendarz makro",
+     "forma": "nowa seria na istniejącym wykresie",
+     "status": "rozszerza",
+     "istnieje": "Kalendarz makro"
+    }
+   ],
+   "modele": [
+    "~z-ai/glm-latest:free",
+    "nvidia/nemotron-3-ultra-550b-a55b:free",
+    "qwen/qwen3.8-27b"
+   ]
+  },
+  {
    "id": "b-e50061055e9f",
    "date": "2026-12-31",
    "pub": "2026-12-31T18:44:58Z",
@@ -1962,5 +2113,5 @@
    ]
   }
  ],
- "updated": "2026-12-31T18:44:58Z"
+ "updated": "2027-01-01T07:22:00Z"
 }
