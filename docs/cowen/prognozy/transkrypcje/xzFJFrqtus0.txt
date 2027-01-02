@@ -1,0 +1,1007 @@
+[00:00] Hey everyone, and thanks for jumping back into the cryptoiverse. Here we are with the first episode of NFA Live in 2026, January 8th. We're going to talk about Bitcoin and some different asset classes. How are you guys doing? Guy, how's it going? How's your 2020?
+[00:22] Yeah. Happy New Year. Happy New Year to you. It seems like you have a case of of of of the sickness.
+[00:30] The bear market blues, as they call it.
+[00:34] Well, I'm Yes, I'm feeling better than you, I imagine.
+[00:39] That's good to hear. Good to hear. Rob, how about you?
+[00:43] Same thing. I think that maybe you were working too hard. Maybe those Bitcoin dominance videos need to be scaled back a little bit. Maybe you can get healthy.
+[00:51] Making Maybe you can get healthy like our market needs to get healthy. That'd be great.
+[00:57] Yeah. Well, I guess in in midterm years, maybe we should all focus more on our health while the market just kind of does whatever it's going to do.
+[01:05] That way we're That way we're around for the next for the next bowl run.
+[01:09] All right. And on that note,
+[01:13] Benjamin, um,
+[01:16] So, by the way, if you guys have any questions, feel free to ask them in the comments. We might answer them at the end, or if I see a particular good one, maybe I'll I'll ask it throughout the stream.
+[01:27] Um,
+[01:27] so speaking of the bear market blues, I think there is a lot of people in crypto that have a classic case of the bear market blues. So, I'd I'd want to ask, you know, are there any good things happening right now in crypto that might be able to provide a cure? Guy, you got anything here? Like, what's going on in the crypto space that might help provide a cure for this sickness?
+[01:48] Sure, sure. Well, there's a lot happening. And but I guess the weird thing is that there's never been such a divergence between actual adoption of crypto, actual use of and use of crypto, and growth of the industry.
+[02:08] There's never been such a divergence between that and price, um, which I think is, you know, a big contributor to why to this massive case of bear market blues that so many of us have.
+[02:16] Because, you know, if you just put talk of of of of cycles, talk of liquidity, talk of, you know, all these other factors to one side,
+[02:26] just looking from the outside looking in on the face of it, crypto should be doing really well because, as we've said before, we have a pro crypto administration in the US, um, which has been a bit of a double-edged sword. But nevertheless, that is
+[02:41] I I don't think many people would argue that that's not objectively better than the than the previous administration, certainly.
+[02:49] Um,
+[02:49] and crypto is becoming more and more mainstream. It is embedding itself, or being embedded into the wider financial system, being plumbed in, if you like, to the wider financial system.
+[03:01] And
+[03:02] we're not there yet by any stretch of the imagination. But the goal of, you know, mass adoption, which has been such a a buzz phrase in in previous cycles, in previous years,
+[03:17] that is no longer um
+[03:19] unrealistic. You know, we are moving towards that. And there's a whole other discussion that we could have around whether that's actually a good thing for crypto or not. Um, and I think there are I think you can argue quite strongly in both directions of that. But again, leaving that aside,
+[03:33] crypto is the the space is growing. The industry is growing. It's maturing. It's the conditions for it to grow and mature are better than they've ever been, you know, especially in the US.
+[03:45] Um, we're getting regulation elsewhere as well. But of course, again, that is serving as something as a of a double edge sword and you only need to look at Europe, um, with Mica as as an example of that.
+[03:57] So,
+[03:58] in a way we're sort of we're getting what we hoped for in many previous cycles. We're moving closer towards mass adoption. Crypto's finally, if you like, going mainstream,
+[04:09] but it's going mainstream in the form of stable coins,
+[04:15] in the form of
+[04:16] uh,
+[04:18] ETFs. And you I mean, you've now got banks filing for ETFs. Banks filing for spot crypto ETFs. I think it's Morgan Stanley's just filed
+[04:25] um, for a spot ETF. I think it's a Bitcoin one.
+[04:28] Um,
+[04:29] meanwhile, all all the talk of tokenized RWAs is just hotting up. Obviously, this is something that BlackRock and many other big institutions want to see, you know, they want to see
+[04:38] assets going on chain. They want that they are dabbling in in crypto more and more. And
+[04:44] so
+[04:45] the institutional phase
+[04:47] of crypto, if you like, is now beginning in earnest. And I think it's important to to understand that that those last words, in earnest. It hasn't fully
+[05:01] begun yet. It is still beginning,
+[05:04] um,
+[05:05] and, you know, big institutions across the world are starting to to to dip their toes into the water,
+[05:08] but we're still a very long way from what that is going to look like in, you know, probably just a year, two, three years time.
+[05:16] So,
+[05:17] there's that. And as I say, there there are ways that you can argue both ways on on how good
+[05:27] uh, all of what I've just talked about there is for for the crypto market itself and for
+[05:33] for what crypto
+[05:35] is and what it originally stood for, you know, back when Satoshi published the the Bitcoin white paper all those years ago.
+[05:37] So, we've got that. We've also got product market fit, again for things like stable coins,
+[05:43] um, for perp dexes, for prediction markets,
+[05:46] and yet,
+[05:47] um, we see we see price diverging from all this good news. Um, I should also mention clarity, the clarity Act,
+[05:55] um, is is up for discussion soon. The SEC's innovation exemption, I think is expected towards the end of this month.
+[06:01] So, there is there is tons of good stuff happening. But for
+[06:05] reasons we may get into or may might, you know, might be obvious to some people, that is not being reflected in price charts, and that is why everyone is so is so bear market blue.
+[06:20] Well, I mean, that seems like a fairly comprehensive assessment of everything going on in crypto.
+[06:25] I don't know, Rob, do you have anything else to add? Is there anything that guy missed as to as to any of the good stuff going on? Anything else?
+[06:33] No, I mean guy always always gives great analysis. It's very comprehensive every single time, and he's right.
+[06:37] I'll just say that, you know, as far as like, we can talk about adoption like like guy talked about and how great it is,
+[06:43] and all this this fantastic stuff, but at the end of the day, it really comes down to number go up. And there's some people, depends on who you're talking to. If you're talking to a libertarian and and they're saying, well, Bitcoin's still the same thing and I'm going to go for with it, I'm very happy with the direction that's going.
+[06:58] Let me talk about some other people who are just in it for a number go up,
+[07:02] which, you know, they're in it for the tech. They're not in it for the tech. They're here to make a profit.
+[07:05] And for those people, like, I don't care if you talk to your blue in the face about adoption. They're just they're like, what's the price? And that's pretty much it. But
+[07:14] I just when these things happen, and we know the bear markets, it's here. I mean, like you just said, guy, I mean, you get nothing but fantastic news, nothing but fantastic outcomes and a mass adoption or adoption. And uh,
+[07:27] price still goes down. So it's I I say we're, you know, it's a pretty bearish market right now and and I don't think anybody really cares about adoption per se. Look at like you're an example, look at look at Zcash.
+[07:37] I mean it was doing pretty great, there was, you know, things were appreciating, things were talking about, this is the time for
+[07:44] uh, privacy and that's what Zcash allows you to do. Well sound 17 18%, and the reason is because like three or four hours ago, I only there was an announcement that uh their core developer team stepped down.
+[07:55] So, people don't they're like, well, there's great adoption, but this thing happened, now it's down and of course now the project is, you're going to find very few people like, oh, it's awesome.
+[08:05] I think the people that made the money were the were the VC's.
+[08:08] But uh, I'll just say this, that if people are blue and they feel bad, uh this is pretty much what the market was designed for.
+[08:18] You're supposed to feel bad and you're supposed to turn away and you're supposed to not invest because that's how it really works.
+[08:23] And if you take a look at like
+[08:24] actually hold on, I'll show you.
+[08:28] If you take a look at like we're the 1%
+[08:31] versus the the the lower 50% in the United States, there's a reason why there's the top 1% have so much wealth,
+[08:37] it's because they gained all of their their appreciation, their valuation from
+[08:44] these types of assets, equities, mutual funds, private businesses, real estate, pensions, durables.
+[08:50] And there's a reason why there's so many there's so many people in the lower 50%. It's because if it was easy, everybody would do it.
+[08:57] And uh, if that's you right now thinking to yourself, I'll never be able to do it, you're probably right.
+[09:02] I hate to tell it to you,
+[09:04] but you're
+[09:05] there's very few people that make it and hopefully you're one of the few that can actually pull it through.
+[09:08] That's it.
+[09:10] kind of reminds me of the thing we, you know, in the terms of the news and stuff, like the um
+[09:16] where like in bull markets, no one cares about bad news and then bear markets no one cares about good news. It's not that the stuff doesn't matter, it's just that like
+[09:27] it doesn't necessarily affect short-term price action, right? Exactly.
+[09:31] So I think that's the hard part. I
+[09:33] so I think a lot of people learned a lot of things this past cycle. I mean look, there's obviously the argument that some people have that the cycle will continue. Uh, but
+[09:44] regardless of of where you stand on that, what what would you guys say um are the biggest lessons that you feel like were learned this cycle? Just not not necessarily by use specifically, although it could be, but just like as an industry, you know, what what lessons do you think we can take away
+[10:04] um
+[10:05] from from this from the cycle we just went through. Rob, I'll start with you on that.
+[10:08] Um,
+[10:09] well,
+[10:11] there's one last
+[10:11] there's one more thing I want to piggyback on because I just realized how unbelievably bearish I sounded right there. telling people they weren't going to make it and trampling on their dreams. I apologize.
+[10:23] Uh, you probably will make it. Just remember
+[10:25] there's there's a story about a gentleman by the name of Ronald Reed.
+[10:29] He's from Vermont, and he worked as a uh gas station attendant and he worked as a uh janitor
+[10:40] in a local high school.
+[10:40] And he just accumulated stocks since he was like in his early 20s. passed away in like late 70s or early 80s,
+[10:47] and he amassed $8 million, and he never had a very massive uh salary. So just remember that I mean, if Ronald Reed can do it, anybody can do it. It just takes time, and that's pretty much it.
+[10:57] But to get back to your question about what did I learn, I learned that
+[11:02] that and it just reaffirmed it is that um
+[11:06] Bitcoin whales and Bitcoin OGs, and I think that guy talked about as far as like, you know, the uh cypherpunks of the day, they're going to sell, they're going to they're going to get rid of some of their Bitcoin.
+[11:16] So, if you if you think like they'll never sell and they'll take profits, it doesn't usually work like that. They're going to sell and that's pretty much it.
+[11:23] And I don't know if they went to ETFs or not,
+[11:24] but you can just see that even on ETF world, we had I think the seventh largest inflow for Bitcoin ETFs on the 5th of January,
+[11:30] and the 6th and 7th everything pretty much got wiped away. So this is still a speculative market
+[11:40] moving forward.
+[11:41] And uh I think the better the other part would be uh
+[11:46] super cycle talk never dies. You're always going to keep hearing that unfortunately, and maybe it maybe it comes to fruition.
+[11:57] And then uh the last thing would be
+[11:59] uh profits. I I know like we talk about what's happening
+[12:05] in in the markets and uh I think what would be better is to
+[12:10] sometimes talk a little bit more about taking profits along the way so people don't get into these
+[12:12] types of positions.
+[12:15] I think that would be like uh the big stuff right there.
+[12:16] Yeah, I mean,
+[12:16] so I do I do think like, I mean, I think I watched your show quite a bit and I think you were always saying you're taking profits on dude
+[12:26] throughout the, you know, throughout the year. Um,
+[12:27] but yeah, I mean I guess there's no we we should probably say it more just if people are aware. Uh,
+[12:33] guy, what what about you? Any
+[12:36] any big lessons you feel like the crypto industry has learned this cycle?
+[12:42] I think, well, in so certainly in terms of the lesson that I've learned this cycle, is that when
+[12:49] when something is a consensus view, when some when pretty much everyone
+[13:01] expects things to turn out in a certain way,
+[13:07] then that's probably when it pays to be a contrarian. That's probably when it pays to go, do you know what? I don't think
+[13:16] that's going to happen.
+[13:16] Purely because if nothing else, everyone thinks it's going to happen. So we
+[13:20] you know,
+[13:22] a lot of us thought and, you know, I I do acknowledge that there were there have been dissenting voices and, you know, um uh people have, you know, some people have made right calls and stuff. But I think there was a general sense that we were due
+[13:31] another
+[13:31] uh, you know, a similar sort of um set of circumstances to what we saw in 2017 and 2021, I that we would get, you know, a big run-up in Bitcoin,
+[13:44] which would then be followed by a drop in Bitcoin dominance and and, you know, this fabled alt season,
+[13:49] and we'd have another
+[13:50] huge speculative pump kind of across the industry.
+[13:56] And price number would go up and everyone would be happy and every, you know, most people would round trip their gains, but they would actually, you know, they would make some gains.
+[14:05] That seemed to me to be very much the consensus view because that is how it has panned out in previous cycles. No one has a crystal ball, but we all have,
+[14:16] you know, we all have access to uh to the history books, so to speak.
+[14:20] So, you know, play there were play it wasn't a it wasn't a an idiotic thesis to make,
+[14:28] but it just didn't turn out that way. And that I think was very much the consensus view and it it it didn't turn out to be correct.
+[14:33] And look, you know,
+[14:35] closing the stable door after the horse has bolted in what have you, but
+[14:39] um I think if there's if there's one lesson I'm going to try and take from this
+[14:43] uh and and go forward, it's like when everyone expects something to happen, maybe that's when it pays to be the, you know, not maybe not the lone voice, but one of the people who goes,
+[14:54] actually, I think I think it's going to be different.
+[14:56] Um, so
+[14:57] I'm going to try I think there's something to be said for being more contrarian.
+[15:02] Um,
+[15:03] and something else I've learned. And actually, Rob, what you were saying about um about the the the chap who was a uh um
+[15:10] gas station attendant and a janitor
+[15:15] and managed to sort of build and compound himself a a a a fortune over the years.
+[15:19] That put me in mind of of something that's really kind of hit home to me this cycle.
+[15:24] And that is, and this is kind of related to crypto, but it's it's how badly
+[15:30] um
+[15:31] the generation below
+[15:34] me, as in I'm a millennial just, that how badly um Gen Z has been screwed over and is probably going to keep being screwed over.
+[15:43] Because
+[15:45] I don't think, you know, as much as as much as I get what you're saying, Rob, about you know this the importance of investing and putting something away and being patient and letting the miracle of compounding do its work. I I completely agree with all that.
+[15:59] I also think like sadly and and it's kind of apt that Warren Buffett um finally retired a few days ago because
+[16:09] you know, the greatest investor of all time, a guy who was by, you know, but like we do not live in a Warren Buffett world anymore.
+[16:16] We do not live in that sort of world where people are able to start buying stocks in their early 20s and, you know, come there sort of, you know, come retirement, they're
+[16:27] they're rich as anything and and, you know, can afford to retire and and and have a nice life.
+[16:33] That's that's changed so much and I think this is I think this feeds into crypto because
+[16:38] you're now I think we're now seeing a lot of Gen Z are feeling so
+[16:44] disenfranchised and so
+[16:47] locked out of, you know, this previous system, this previous way of accumulating wealth, you know, they have very little in the in the way of disposable income because most of it goes on rent.
+[16:56] They have
+[16:57] uh, you know, they have very little um, they have very little time because a lot of them are working, you know, all these different jobs to pay. They they're dealing with a completely different world and that it and I think that helps explain
+[17:10] why we saw this, you know, this sort of collective idiotic going on with meme coins and the rise of pump.fun and and what have you.
+[17:19] You know, I just think like the ladder feels like it's been it's been pulled up and we've got a whole generation of people, young people,
+[17:26] who are really
+[17:27] really pissed off and and and and don't have the opportunities that we did. And
+[17:34] like that is going to, you know, that that's terrible for them. But that is going to manifest itself in
+[17:41] really
+[17:42] seismic ways further down the line. I'm not quite sure how,
+[17:45] but um that's something that's, you know, maybe not a lesson that I've learned, but something that has really hit home to me this cycle is how disenfranchised so many people are and how the game is so different now. It's I don't think
+[17:58] I don't think it's possible
+[18:00] to be a Warren Buffett unless you're one of these people who's, you know, who who who who goes straight out of
+[18:07] University and into into a job that pays you half a million a year.
+[18:11] Most people just don't have the sort of opportunities that used to exist, that used to exist for, I think, the majority of people, certainly the middle class.
+[18:21] Yeah, and this way say one thing is I think that's why everybody piggybacked onto the meme coins like he talked about.
+[18:27] It was a get rich crypto type of thing. And now you're seeing it over in prediction markets.
+[18:32] You'll see Koji, you'll see Paul me mark, you'll see everything pop up.
+[18:36] And most people are like, this is where I get rich because I can't get rich doing anything else, because everything is just inflating away. And that's where I I think
+[18:47] it just takes
+[18:48] they're going to get screwed over, it's true,
+[18:50] but you got to start somewhere, and uh
+[18:54] I I think there's no better place to start. If you believe that the government will keep printing money, and it'll keep debasing the the the value of the currency that we have,
+[19:00] you should probably be in Bitcoin.
+[19:05] That's financial advice. I'll say it.
+[19:10] And by financial advice, he means not financial advice.
+[19:14] Yeah, exactly, Vincent. Exactly.
+[19:17] No financial financial advice.
+[19:21] Uh,
+[19:22] next question I have is kind of interesting. I was looking at
+[19:27] you know how we like look at the valuation of altcoins against Bitcoin,
+[19:33] um,
+[19:35] and all that good stuff. What's really interesting, I want to share my screen here, um,
+[19:39] Let me
+[19:39] do that really quick.
+[19:42] I think you got to take mine out.
+[19:43] Uh, hold on.
+[19:46] Okay.
+[19:47] Okay.
+[19:48] So,
+[19:50] if you see my screen here, um,
+[19:51] these are altcoins. So,
+[19:53] this is total three
+[19:57] against the USD pair.
+[19:59] Now, if you look at altcoins
+[20:01] against Bitcoin,
+[20:04] they
+[20:04] have done very poorly, right? Like they're they're well below
+[20:09] their 2022 lows, right? And they've been below them for a while.
+[20:13] What's really interesting
+[20:16] is that
+[20:17] when you look at
+[20:19] alt against say metals
+[20:23] like silver,
+[20:25] they've also recently dropped below their December 2022 lows, right? So,
+[20:30] what's interesting to me is is just how long, I mean,
+[20:33] I mean, it I mean it makes complete sense because we're definitely in the environment where where metals
+[20:41] generally do well and and, you know, with with altcoins bleeding,
+[20:47] this has been ongoing for the entire cycle as we've seen retail interest essentially evaporate.
+[20:51] So, my my question for you guys,
+[21:03] do you think the rotation into metals has been surprising?
+[21:10] And as it relates to altcoins and I mean just their very lackluster performance,
+[21:13] do you think people are just tired of
+[21:17] future speculation as to what altcoins might become? Because I mean at this point a lot of altcoins, I mean the altcoin market in general has been around for more than a decade now. Um,
+[21:26] and
+[21:27] I do I do wonder
+[21:30] you know, at what point do people start to say, all right, it's great that you're making these promises, but we actually need to see something in the real world happen for us to actually care about this up.
+[21:40] Do you feel like we've reached that point, or are we just kind of in the zone where
+[21:47] it feels like we've reached that point, but the minute they turn the money printers back on,
+[21:52] you know,
+[21:55] potentially in a year or two, like things will just come back like they always did. I'm
+[21:58] curious what you guys think about that. Guy, I'll start with you.
+[22:04] Um, in terms of the rotation into metals, I don't think that's surprising given the context. Like, you know, I'm not going to I'm not going to claim that I was uh that I was calling for a a rally in precious metals ages ago because I wasn't.
+[22:15] But
+[22:17] if you uh if you look at the if you look at the kind of global context and the macro backdrop, it does make sense. Um,
+[22:24] gold I think, you know, people have seen uh the likes of um China especially
+[22:36] and India as well.
+[22:38] You know, their central banks hoarding gold. Um, and that's obviously that's obviously feeds into a larger narrative around de-dollarization and
+[22:45] you know, increased kind of regional polarization in the world.
+[22:52] So,
+[22:55] gold's rally makes sense from that from that perspective. And also like, look, you know, it it it's
+[23:01] it it it's
+[23:02] human humans have been hoarding gold for millennia. So, it doesn't surprise me in that sense. Silver also doesn't, um,
+[23:09] because uh, you know, not only did we see that the gold silver ratio um was was really starting to point towards a rotation into silver, um,
+[23:24] a few months ago. But again, like silver, I think has a very clear not only is a beta play on gold, but also people understand that
+[23:38] you need silver to go into your into your smartphone or into your
+[23:44] chip, you know, your AI chip or your EV or whatever.
+[23:51] Um, you know, people understand that there's there's a lot of industrial demand for it and obviously, you know, the case for copper there is is, you know, pretty clear cut as well.
+[24:00] So,
+[24:04] the rotation into metals, I think makes sense. And I think it's probably
+[24:08] uh, you know, again, we're sort of we're getting what we're sort of we're getting what we hoped for in
+[24:14] many previous cycles. We're moving closer towards mass adoption. Crypto's finally, if you like, going mainstream,
+[24:25] but it's going mainstream in the form of stable coins,
+[24:30] in the form
+[24:32] of
+[24:35] uh,
+[24:37] ETFs. And you I mean, you've now got banks filing for ETFs. Banks filing for spot crypto ETFs. I think it's Morgan Stanley's just filed
+[24:43] um, for a spot ETF. I think it's a Bitcoin one.
+[24:48] Um,
+[24:49] meanwhile, all all the talk of tokenized RWAs is just hotting up. Obviously, this is something that BlackRock and many other big institutions want to see, you know, they want to see
+[24:58] assets going on chain. They want that they are dabbling in in crypto more and more. And
+[25:04] so
+[25:06] the institutional phase
+[25:10] of crypto, if you like, is now beginning in earnest. And I think it's important to to understand that that those last words, in earnest. It hasn't fully
+[25:19] begun yet. It is still beginning,
+[25:21] um,
+[25:22] and, you know, big institutions across the world are starting to to to dip their toes into the water,
+[25:29] but we're still a very long way from what that is going to look like in, you know, probably just a year, two, three years time.
+[25:38] So,
+[25:39] there's that. And as I say, there there are ways that you can argue both ways on on how good
+[25:47] uh, all of what I've just talked about there is for for the crypto market itself and for
+[25:53] for what crypto
+[25:56] is and what it originally stood for, you know, back when Satoshi published the the Bitcoin white paper all those years ago.
+[25:58] So, we've got that. We've also got product market fit, again for things like stable coins,
+[26:05] um, for perp dexes, for prediction markets,
+[26:09] and yet,
+[26:12] um, we see we see price diverging from all this good news. Um, I should also mention clarity, the clarity Act,
+[26:22] um, is is up for discussion soon. The SEC's innovation exemption, I think is expected towards the end of this month.
+[26:30] So, there is there is tons of good stuff happening. But for
+[26:35] reasons we may get into or might, you know, might be obvious to some people, that is not being reflected in price charts, and that is why everyone is so is so bear market blue.
+[26:50] Well, I mean, that seems like a fairly comprehensive assessment of everything going on in crypto.
+[26:57] I don't know, Rob, do you have anything else to add? Is there anything that guy missed as to as to any of the good stuff going on? Anything else?
+[27:06] No, I mean guy always always gives great analysis. It's very comprehensive every single time, and he's right.
+[27:12] I'll just say that, you know, as far as like, we can talk about adoption like like guy talked about and how great it is,
+[27:20] and all this this fantastic stuff, but at the end of the day, it really comes down to number go up. And there's some people, depends on who you're talking to. If you're talking to a libertarian and and they're saying, well, Bitcoin's still the same thing and I'm going to go for with it, I'm very happy with the direction that's going.
+[27:35] Let me talk about some other people who are just in it for a number go up,
+[27:38] which, you know, they're in it for the tech. They're not in it for the tech. They're here to make a profit.
+[27:44] And for those people, like, I don't care if you talk to your blue in the face about adoption. They're just they're like, what's the price? And that's pretty much it. But
+[27:54] I just when these things happen, and we know the bear markets, it's here. I mean, like you just said, guy, I mean, you get nothing but fantastic news, nothing but fantastic outcomes and a mass adoption or adoption. And uh,
+[28:07] price still goes down. So it's I I say we're, you know, it's a pretty bearish market right now and and I don't think anybody really cares about adoption per se. Look at like you're an example, look at look at Zcash.
+[28:22] I mean it was doing pretty great, there was, you know, things were appreciating, things were talking about, this is the time for
+[28:30] uh, privacy and that's what Zcash allows you to do. Well sound 17 18%, and the reason is because like three or four hours ago, I only there was an announcement that uh their core developer team stepped down.
+[28:44] So, people don't they're like, well, there's great adoption, but this thing happened, now it's down and of course now the project is, you're going to find very few people like, oh, it's awesome.
+[28:55] I think the people that made the money were the were the VC's.
+[28:59] But uh, I'll just say this, that if people are blue and they feel bad, uh this is pretty much what the market was designed for.
+[29:09] You're supposed to feel bad and you're supposed to turn away and you're supposed to not invest because that's how it really works.
+[29:16] And if you take a look at like
+[29:18] actually hold on, I'll show you.
+[29:21] If you take a look at like where the 1%
+[29:26] versus the the the lower 50% in the United States, there's a reason why there's the top 1% have so much wealth,
+[29:36] it's because they gained all of their their appreciation, their valuation from
+[29:46] these types of assets, equities, mutual funds, private businesses, real estate, pensions, durables.
+[29:50] And there's a reason why there's so many there's so many people in the lower 50%. It's because if it was easy, everybody would do it.
+[29:57] And uh, if that's you right now thinking to yourself, I'll never be able to do it, you're probably right.
+[30:03] I hate to tell it to you,
+[30:04] but you're
+[30:05] there's very few people to make it and hopefully you're one of the few that can actually pull it through.
+[30:08] That's it.
+[30:10] kind of reminds me of the thing we, you know, in the terms of the news and stuff, like the um
+[30:17] where like in bull markets, no one cares about bad news and then bear markets no one cares about good news. It's not that the stuff doesn't matter, it's just that like
+[30:28] it doesn't necessarily affect short-term
+[30:31] price action, right? Sure.
+[30:33] Exactly.
+[30:34] So, I think that's the hard part. I
+[30:35] so I think a lot of people learned a lot of things this past cycle. I mean look, there's obviously the argument that some people have that the cycle will continue.
+[30:44] Uh, but
+[30:46] regardless of of where you stand on that, what what would you guys say
+[30:52] um,
+[30:53] are the biggest lessons that you feel like
+[30:56] were learned this cycle? Just not not necessarily by use specifically, although it could be, but just like as an industry, you know, what what lessons do you think we can take away
+[31:07] um
+[31:07] from from this from the cycle we just went through. Rob, I'll start with you on that.
+[31:09] Um,
+[31:10] well,
+[31:11] there's one last
+[31:13] there's one more thing I want to piggyback on because I just realized how unbelievably bearish I sounded right there. telling people they weren't going to make it and trampling on their dreams. I apologize.
+[31:23] Uh, you probably will make it. Just remember
+[31:26] there's there's a story about a gentleman by the name of Ronald Reed.
+[31:30] He's from Vermont, and he worked as a uh gas station attendant and he worked as a uh janitor
+[31:40] in a local high school.
+[31:40] And he just accumulated stocks since he was like in his early 20s. passed away in like late 70s or early 80s,
+[31:47] and he amassed $8 million, and he never had a very massive uh salary. So just remember that I mean, if Ronald Reed can do it, anybody can do it. It just takes time, and that's pretty much it.
+[31:57] But it's to get back to your question about what did I learn, I learned that
+[32:02] that and it just reaffirmed it is that
+[32:06] um,
+[32:07] Bitcoin whales and Bitcoin OGs, and I think that guy talked about as far as like, you know, the uh cypherpunks of the day, they're going to sell, they're going to they're going to get rid of some of their Bitcoin.
+[32:16] So, if you if you think like they'll never sell and they'll take profits, it doesn't usually work like that. They're going to sell and that's pretty much it.
+[32:23] And I don't know if they went to ETFs or not,
+[32:25] but you can just see that even on ETF world, we had I think the seventh largest inflow for Bitcoin ETFs on the 5th of January,
+[32:32] and the 6th and 7th everything pretty much got wiped away. So this is still a speculative market
+[32:39] uh moving forward.
+[32:41] And uh I think the better the other part would be uh
+[32:46] super cycle talk never dies. You're going to keep hearing that unfortunately, and maybe it maybe it comes to fruition.
+[32:55] And then uh the last thing would be
+[32:57] uh profits. I I know like we talk about what's happening
+[33:04] in in the markets and uh I think what would be better is to
+[33:10] sometimes talk a little bit more about taking profits along the way so people don't get into these
+[33:18] types of positions.
+[33:21] I think that would be like uh the big stuff right there.
+[33:24] Yeah, I mean,
+[33:25] so I do I do think like,
+[33:28] I mean, I think I watched your show quite a bit and I think you were always saying you're taking profits on dude
+[33:38] throughout the, you know, throughout the year. Um,
+[33:41] but yeah, I mean I guess there's no we we should probably say it more just if people are aware. Uh,
+[33:48] guy, what what about you? Any
+[33:53] any big lessons you feel like the crypto industry has learned this cycle?
+[33:59] I think, well, in so certainly in terms of the lesson that I've learned this cycle, is that when
+[34:07] when something is a consensus view, when some when pretty much everyone
+[34:16] expects things to turn out in a certain way,
+[34:25] then that's probably when it pays to be a contrarian. That's probably when it pays to go, do you know what? I don't think
+[34:36] that's going to happen.
+[34:36] Purely because if nothing else, everyone thinks it's going to happen. So, we
+[34:44] you know,
+[34:46] a lot of us thought and, you know, I I do acknowledge that there were there have been dissenting voices and, you know, um uh people have, you know, some people have made right calls and stuff. But I think there was a general sense that we were due
+[34:57] another
+[34:58] uh, you know, a similar sort of um set of circumstances to what we saw in 2017 and 2021, I that we would get, you know, a big run-up in Bitcoin,
+[35:10] which would then be followed by a drop in Bitcoin dominance and and, you know, this fabled alt season,
+[35:19] and we'd have another
+[35:22] huge speculative pump kind of across the industry.
+[35:27] And price number would go up and everyone would be happy and every, you know, most people would round trip their gains, but they would actually, you know, they would make some gains.
+[35:36] That seemed to me to be very much the consensus view because that is how it has panned out in previous cycles. No one has a crystal ball, but we all have,
+[35:46] you know, we all have access to uh to the history books, so to speak.
+[56:51] So, you know, play there were play it wasn't a it wasn't a an idiotic thesis to make,
+[35:58] but it just didn't turn out that way. And that I think was very much the consensus view and it it it didn't turn out to be correct.
+[36:06] And look, you know,
+[36:08] closing the stable door after the horse has bolted in what have you, but
+[36:14] um I think if there's if there's one lesson I'm going to try and take from this
+[36:20] uh and and go forward, it's like when everyone expects something to happen, maybe that's when it pays to be the, you know, not maybe not the lone voice, but one of the people who goes,
+[36:31] actually, I think I think it's going to be different.
+[36:35] Um, so
+[36:37] I'm going to try I think there's something to be said for being more contrarian.
+[36:44] Um,
+[36:45] and something else I've learned. And actually, Rob, what you were saying about um about the the the chap who was a uh um
+[36:56] gas station attendant and a janitor
+[37:02] and managed to sort of build and compound himself a a a a fortune over the years.
+[37:11] That put me in mind of of something that's really kind of hit home to me this cycle.
+[37:18] And that is, and this is kind of related to crypto, but it's it's how badly
+[37:27] um
+[37:28] the generation below
+[37:33] me, as in I'm a millennial just, that how badly um Gen Z has been screwed over and is probably going to keep being screwed over.
+[37:44] Because
+[37:46] I don't think, you know, as much as as much as I get what you're saying, Rob, about you know this the importance of investing and putting something away and being patient and letting the miracle of compounding do its work. I I completely agree with all that.
+[38:00] I also think like sadly and and it's kind of apt that Warren Buffett um finally retired a few days ago because
+[38:11] you know, the greatest investor of all time, a guy who was by, you know, but like we do not live in a Warren Buffett world anymore.
+[38:20] We do not live in that sort of world where people are able to start buying stocks in their early 20s and, you know, come there sort of, you know, come retirement, they're
+[38:32] they're rich as anything and and, you know, can afford to retire and and and have a nice life.
+[38:39] That's that's changed so much and I think this is I think this feeds into crypto because
+[38:46] you're now I think we're now seeing a lot of Gen Z are feeling so
+[38:53] disenfranchised and so
+[38:59] locked out of, you know, this previous system, this previous way of accumulating wealth, you know, they have very little in the in the way of disposable income because most of it goes on rent.
+[39:10] They have
+[39:12] uh, you know, they have very little um, they have very little time because a lot of them are working, you know, all these different jobs to pay. They they're dealing with a completely different world and that it and I think that helps explain
+[39:27] why we saw this, you know, this sort of collective idiotic going on with meme coins and the rise of pump.fun and and what have you.
+[39:36] You know, I just think like the ladder feels like it's been it's been pulled up and we've got a whole generation of people, young people,
+[39:46] who are really
+[39:47] really pissed off and and and and don't have the opportunities that we did. And
+[39:56] like that is going to, you know, that that's terrible for them. But that is going to manifest itself in
+[40:07] really
+[40:10] seismic ways further down the line. I'm not quite sure how,
+[40:14] but um that's something that's, you know, maybe not a lesson that I've learned, but something that has really hit home to me this cycle is how disenfranchised so many people are and how the game is so different now. It's I don't think
+[40:29] I don't think it's possible
+[40:32] to be a Warren Buffett unless you're one of these people who's, you know, who who who who goes straight out of
+[40:40] University and into into a job that pays you half a million a year.
+[40:46] Most people just don't have the sort of opportunities that used to exist, that used to exist for, I think, the majority of people, certainly the middle class.
+[40:59] Yeah, and this way say one thing is I think that's why everybody piggybacked onto the meme coins like he talked about.
+[41:07] It was a get rich crypto type of thing. And now you're seeing it over in prediction markets.
+[41:14] You'll see Koji, you'll see Paul me mark, you'll see everything pop up.
+[41:19] And most people are like, this is where I get rich because I can't get rich doing anything else, because everything is just inflating away. And that's where I I think
+[41:31] it just takes
+[41:33] they're going to get screwed over, it's true,
+[41:37] but you got to start somewhere, and uh
+[41:40] I I think there's no better place to start. If you believe that the government will keep printing money, and it'll keep debasing the the the value of the currency that we have,
+[41:51] you should probably be in Bitcoin.
+[41:55] Yeah.
+[41:57] That's financial advice. I'll say it.
+[42:04] And by financial advice, he means not financial advice.
+[42:13] Yeah, exactly, Vincent. Exactly.
+[42:17] No financial financial advice.
+[42:25] Uh,
+[42:29] next question I have is kind of interesting. I was looking at
+[42:35] you know how we like look at the valuation of altcoins against Bitcoin,
+[42:43] um,
+[42:46] and all that good stuff. What's really interesting, I want to share my screen here, um,
+[42:55] Let me
+[42:57] do that really quick.
+[43:08] I think you got to take mine out.
+[43:11] Uh, hold on.
+[43:15] Okay.
+[43:16] Okay.
+[43:19] So,
+[43:21] let if you see my screen here,
+[43:25] um,
+[43:31] these are altcoins. So,
+[43:38] this is total three
+[43:43] against the USD pair.
+[43:47] Now, if you look at altcoins
+[43:52] against Bitcoin,
+[43:59] they
+[44:00] have done very poorly, right? Like they're they're well below
+[44:07] their 2022 lows, right? And they've been below them for
+[44:13] a while.
+[44:14] What's really interesting
+[44:17] is that
+[44:19] when you look at
+[44:21] alt against say metals
+[44:27] like silver,
+[44:32] they've also recently dropped below their December 2022 lows, right? So,
+[44:40] what's interesting to me is is just how long, I mean,
+[44:45] I mean, it I mean it makes complete sense because we're definitely in the environment where where metals
+[44:56] generally do well and and, you know, with with altcoins bleeding,
+[45:03] this has been ongoing for the entire cycle as we've seen retail interest essentially evaporate.
+[45:11] So, my my question for you guys,
+[45:18] do you think the rotation into metals has been surprising?
+[45:26] And as it relates to altcoins and I mean just their very lackluster performance,
+[45:34] do you think people are just tired of
+[45:41] future speculation as to what altcoins might become? Because I mean at this point a lot of altcoins, I mean the altcoin market in general has been around for more than a decade now. Um,
+[45:51] and
+[45:53] I do I do wonder
+[45:58] you know, at what point do people start to say, all right, it's great that you're making these promises, but we actually need to see something in the real world happen for us to actually care about this up.
+[46:11] Do you feel like we've reached that point?
+[46:15] Or are we just kind of in the zone where
+[46:21] it feels like we've reached that point, but the minute they turn the money printers back on,
+[46:29] you know,
+[46:31] potentially in a year or two, like things will just come back like they always did. I'm
+[46:37] curious what you guys think about that. Guy, I'll start with you.
+[46:42] Um, in terms of the rotation into metals, I don't think that's surprising given the context. Like, you know, I'm not going to I'm not going to claim that I was uh that I was calling for a a rally in precious metals ages ago because I wasn't.
+[47:00] But
+[47:02] if you uh if you look at the if you look at the kind of global context and the macro backdrop, it does make sense. Um,
+[47:11] gold I think, you (oops) know, people have seen uh the likes of um China especially
+[47:20] and India as well.
+[47:25] You know, their central banks hoarding gold. Um, and that's obviously that's obviously feeds into a larger narrative around de-dollarization and
+[47:37] you know, increased kind of regional polarization in the world.
+[47:45] So,
+[47:48] gold's rally makes sense from that from that perspective. And also like, look, you know, it it it's
+[47:56] it it it's
+[47:57] mel- humans have been hoarding gold for millennia. So, it doesn't surprise me in that sense. Silver also doesn't, um,
+[48:09] because uh, you know, not only did we see that the gold silver ratio um was was really starting to point towards a rotation into silver,
+[48:22] um, a few months ago. But again, like silver, I think has a very clear not only is a beta play on gold, but also people understand that
+[48:35] you need silver for to go into your into your smartphone or into your
+[48:42] chip, you know, your AI chip or your EV or whatever.
+[48:50] Um, you know, people understand that there's there's a lot of industrial demand for it and obviously, you know, the case for copper there is is, you know, pretty clear cut as well.
+[49:03] So,
+[49:07] the rotation into metals, I think makes sense. And I think it's probably
+[49:15] uh, you know, again, we're sort of moving towards this kind of tokenizing of uh of assets like that as well. So I think it's becoming easier and easier for kind of regular
+[49:33] investors, through either through tokenisation, you know, things like PaxG or or or Tether Gold or whatever.
+[49:45] Um, but also through, you know, we're now seeing um,
+[49:57] you know, investment apps um and not only investment apps, you know, Charles Schwab or your Robin Hoods or things like that, where not only are we seeing them become more widespread, but, you know, banks are starting to build these things into their apps. You've also got um, you know, you've got kind of
+[50:23] neo banks or startup banks like Revolut and things like that that are starting to offer these all-in-one kind of investment platforms. So it's becoming, you know, investing just in general is becoming a lot more accessible as um, you know, as the as that digital ecosystem expands. So,
+[50:56] um,
+[50:59] I'm not surprised that people have discovered, you know, these these other asset classes. When it comes to crypto
+[51:11] and all coin specifically, yeah, I mean, if you look back to 2017 and even 2021,
+[51:24] I'm trying to think of an analogy here.
+[51:30] I guess back then it felt like we were at a a cool underground punk gig, you know, somewhere in
+[51:41] somewhere in in in a scruffy part of LA or something, listening to some listening to some folks with safety pins through their noses, you know, thrashing away on a guitar in a underground garage somewhere.
+[52:04] And now it feels like we're a Coldplay concert.
+[52:12] You know, it's just become so it's lost that kind of, you know, crypto altcoins have lost that kind of sheen
+[52:28] that uh, you know, that kind of underground vibe and I think a the coming an asset like any other. So there's there's that, but also the fact that they haven't,
+[52:45] you know, so most of them haven't delivered on on the promises, you know, it was always very speculative and it still is very speculative. But
+[52:57] very, very few altcoin projects
+[53:05] are actually delivering
+[53:11] uh anything particular of worth. Not for want of trying, you know, and that's obviously, you know, leaving leaving out all the ones that were out right scams and what have you. There are only a I think a handful of altcoins that are, you know,
+[53:40] kind of working in in a sense, doing what they doing what they set out to do or, you know, moving in that direction. And even they are struggling to catch a bid, most of them. So,
+[53:57] I think what with what with the the sector itself losing that kind of new edgy um
+[54:14] uh vibe
+[54:19] and kind of a lot of unfulfilled promises, yeah, I don't think it's I don't think it's all that surprising that alt have have struggled.
+[54:30] If you think this is like a Coldplay concert, do you think that people are trying to like hide themselves from the camera?
+[54:40] Yeah, exactly.
+[54:43] Just people don't want to be people don't want to be cause of the crypto cam at the Coldplay concert.
+[54:51] Don't look at my alts.
+[54:57] Don't look at my head. Just just the VC's who were dumping on us. That's the one I'm sure like there's the shadow players.
+[55:07] Rob, what do you what do you think? I mean, I know like I know you're you're somewhat diversified into different asset classes. Uh, how do you see this thing with metals having gone and and, you know, are people just tired of
+[55:34] altcoin promises and underdelivering?
+[55:39] Well, I mean there's there's both first there's there's two parts to that.
+[55:46] First of all, it's it comes down to like, why do people I was thinking about this, why do people buy gold and silver?
+[55:57] And like and like Guy touched on, it's because we've had it for, you know, tens of thousands of years. It's been around since Earth has been around.
+[56:06] So, of course they're going to invest in that. But why has it been flat for so long? And all of a sudden it just recently took off. And Guy said it again about, you know, there is uh there's different central banks which are buying it up. But it all comes down to momentum,
+[56:19] momentum
+[56:21] and speculation.
+[56:23] And the reason why I think people are buying it up so much because they're like, well, the other banks are buying it, so I need to buy it. And I need to buy it because I need a basement trade.
+[56:32] And we saw those those videos coming out of the the lines for the spot gold uh stores.
+[56:41] Retail was lining up like crazy to buy the all-time high. That's what pretty much the retail essentially does.
+[56:49] And they're speculating. Of course, because of that, momentum gains momentum. We lost momentum on October 10th when everything crashed around for the centralized exchanges.
+[57:04] Mostly due because of what happened with Binance and their API integration.
+[57:12] And that's a whole another thing, and we lost massive amount out there, but there's also other parts behind it.
+[57:21] It's because, like what you guys were saying is that the alts haven't proven themselves.
+[57:28] I mean, crypto was cool back in 2020, 2021.
+[57:33] And now we're just looked at as
+[57:36] we're pretty much I look at it almost like just traditional finance.
+[57:42] Just in a nice little new wrapper.
+[57:47] And I think we're kind of going down that path and you see some of the cyberpunk type of old
+[57:56] they say, you know what, I don't recognize what this is. We're supposed to take Ober and industry and now we're buddy buddy with it. It was like the uh
+[58:12] the CEO of um of Lyft.
+[58:16] Oh no, Uber.
+[58:18] He was asked, hey, when are you going to uh, you know,
+[58:24] make a deal with with the taxis? He's like, I'm not going to get a deal with those guys. I'm going to wipe them out.
+[58:30] Essentially, he almost did.
+[58:33] So like all these things that are happening, like we're not the cool ones anymore. We're not the ones that I think people look to, especially what will happen with meme coin and stuff like that. They're looking towards AI.
+[58:47] And AI,
+[58:49] I think is the the the next bigger play. And let me let me ask you as this,
+[58:56] who here has ever used and put this in the in the in the chat for people who are watching.
+[59:02] What have you used your altcoin for?
+[59:07] Besides a decentralized exchange,
+[59:12] maybe to get some other type of altcoin.
+[59:16] Have you used it for payments? Have you used it for tokenizing of assets? Have you used it for loans? What have you done with with the altcoin that you talk so much about? Now how great it is.
+[59:29] Now I like alts, and I think that like in the very beginning, I think we talked about stable coins and how well they've run.
+[59:40] Tether, USDC, the big four on those rails are Binance, Ethereum, Solana, and Tron.
+[59:49] I can see those going. But for other alts, I'm having a real hard time
+[59:58] seeing like where the next big thing is. There's going to be some, but I don't really know.
+[01:00:04] But I'm just asking, what have you guys used it for?
+[01:00:08] I'm just curious.
+[01:00:11] And let me know. And then, hey just just real quick, indulge me a little bit, like two minutes.
+[01:00:18] AI is like the greatest thing of all time.
+[01:00:23] I who said it? I think it was Ben who said like, hey, alts been around 10 plus years, 12 plus years and we don't really have that much mass adoption. How long has chat GPT and AI been around? Like two years, right? I mean for the most part,
+[01:00:39] who here uses AI every single day?
+[01:00:43] I use all the time.
+[01:00:45] And it's it's like it's like the great thing. Ben throw up this this uh
+[01:00:53] uh my screen real quick.
+[01:00:56] I made an app
+[01:00:58] a couple weeks ago and it took me like 30 minutes.
+[01:01:02] And I I I sent this to all my my subscribers on YouTube on one of my giveaway days. If you want to find out and this is free, it's 100% free, you just go to this is Gemini. There's chat GPT Gemini perplexity all that stuff, right? Gemini is through Google.
+[01:01:27] But I just I set this up in no time.
+[01:01:31] And if you want to know like what's going on in the markets, you just type well firstly you click on the link
+[01:01:38] and it might ask you to give give your email. Don't worry.
+[01:01:43] Everybody's got your email.
+[01:01:45] And then you type report and it'll spit out like what's going on for that day at that time and what's happening in the market and why things are going. It might take a little bit longer because I have it on deep think,
+[01:01:54] but you can do stuff like that.
+[01:01:55] I created a a website for the local dog charity here in under an hour
+[01:02:00] because their their website was really bad.
+[01:02:08] And I just put prompts in and now it pretty much works. And I just all I have to do is just take that domain and point it to this one.
+[01:02:11] And like I have all the dogs that are in here that are actually up for for adoption.
+[01:02:12] Then I even putting this AI matchmaker.
+[01:02:16] So I'll say like I want a dog,
+[01:02:19] Whoops.
+[01:02:21] I want a I want to be able to spell. I want a dog
+[01:02:26] that is
+[01:02:29] playful
+[01:02:30] and healthy
+[01:02:31] or whatever.
+[01:02:32] And you click on this and it'll spit out the dogs that they have. Then you can make an appointment for an adoption.
+[01:02:37] And then as I was doing this,
+[01:02:39] I was having problems because I'm not a coder and you don't only need coding. But when you go to Google AI Studio live,
+[01:02:43] if you click on share the screen, it'll walk you through all the steps and what you screwed up on.
+[01:02:50] And it'll tell you, hey, you might want to tweak this, you might want to tweak that. And you're talking to it as it's watching your screen.
+[01:02:57] So like,
+[01:02:57] I know like, you know, bit connect was awesome,
+[01:03:00] but when we're talking about AI, I mean I just think like it works pretty well.
+[01:03:04] Rob, you are you're vibecoding.
+[01:03:06] Yeah, that's it. vibecoding.
+[01:03:08] I like the term.
+[01:03:11] I think, you know, you asked about use case for a lot of the altcoins. I honestly think most people
+[01:18:20] have historically, including myself, have the biggest use case I ever got out of an altcoin was just using it to increase the amount of Bitcoin I have.
+[01:19:24] Like that's
+[01:19:25] Well, that's true. That's very true.
+[01:19:29] (You know?)
+[01:19:30] Um,
+[01:19:30] I mean even a lot of the altcoin projects, some of them started creating their own Bitcoin treasuries rather than, you know,
+[01:19:54] I mean that kind of tells you everything you need to know, right? Yeah.
+[01:19:58] Um,
+[01:20:00] so yeah, I mean I I don't know if anyone had any
+[01:20:03] uh, any different use cases in the chat.
+[01:20:10] Um,
+[01:20:10] I mean I don't I don't want to be I'm I'm kind of in a bad mood today as people can tell. I've been kind of running around this morning.
+[01:20:20] I apologize.
+[01:20:22] You you've been you've been I know what it is, Rob. You've been up you haven't slept enough because you've been up vibe coding
+[01:20:29] for the last few nights.
+[01:20:30] You've been you've been parked in front of Gemini. You can't stop. It's like you're a teenager again.
+[01:20:41] You need you need to unplug it, Rob. You need to go out, touch some of that grass behind you. Just have a digital detox day. Stop Stop building apps and websites.
+[01:20:53] Yeah, that's really
+[01:20:58] You know,
+[01:20:58] it's
+[01:20:59] The first thing Rob said was like,
+[01:21:04] you're not going to make it.
+[01:21:06] Yeah.
+[01:21:09] It'll get a bank.
+[01:21:13] Just download Gemini 3, just just use that. Just use that. Just just vibe code. Vibe code your way out of whatever hole you've dug yourself into. It's all good.
+[01:21:29] I am failing at motivating people except to get out. I apologize.
+[01:21:40] Um,
+[01:21:44] well on that cheery note, let's continue.
+[01:21:52] Um,
+[01:21:53] maybe maybe this okay.
+[01:21:58] What narrative, what's a narrative you secretly hope that you secretly hope comes back even though you know it probably shouldn't?
+[01:22:15] Rob?
+[01:22:15] Uh,
+[01:22:17] Oh.
+[01:22:20] Um,
+[01:22:24] You know what would be fun? Like I like volatility. I think people like volatility. I don't know if everybody likes it. Of course, they wanted it to go up.
+[01:22:38] I'd like things to go down,
+[01:22:42] and to do that, I'd like to see, I mean, like the narrative,
+[01:22:52] I hate to say it. I mean, sometimes it was fun watching people get burned on meme coins
+[01:30:26] and like saying like, hey, you shouldn't have done that. That is not that's the dumbest thing you can possibly do. You can do a little bit of gambling, but you can't do your your your life gambling. I used to live in Vegas for a couple years. I I tell you that it never works out. But like that type of narrative, it was fun,
+[01:31:07] but it was so damaging to so many people.
+[01:31:13] So, uh, it's something like a little bit like that. I don't want to What's let's let's hear what Guy's got.
+[01:31:26] Well, yeah, it's it's an interesting question. I was thinking about
+[01:31:37] narratives that have sort of come and gone. I guess
+[01:31:47] I guess one narrative that I feel should have succeeded, but didn't, was GameFi.
+[01:32:04] Because
+[01:32:06] I kind of felt like
+[01:32:10] I kind of felt that that was
+[01:32:14] gaming was sort of ripe for disruption in that sense. I kind of felt that there was a problem there in that, you know, that the
+[01:32:32] you you would gamers were dealing with these sort of walled gardens and stuff and no real ownership of their assets. And I remember like, I remember Vitalik saying like, one of the reasons or a big part supposedly of him developing Ethereum
+[01:33:57] was when um
+[01:41:07] all his World of Warcraft stats. I think it was World of Warcraft or something, all his game stats got deleted.
+[01:42:04] Um,
+[01:42:06] and it broke his heart so badly that he went and basically, you know, but that's what sort of led him to I think to to, you know, to to to the idea of blockchain and digital ownership and stuff.
+[01:43:08] So, um,
+[01:43:10] I really kind of felt like
+[01:43:13] worked. And, you know, when you combine the fact that,
+[01:43:32] you know, it it it looks to be fixing a problem
+[01:43:40] and obviously gamers are generally kind of
+[01:43:53] young and online. I, you know, I know that's a I know that's a bit of a broad generalization, but
+[01:44:03] you know, that is, you know, generally young and online, which is kind of crypto's target audience. I was
+[01:44:21] a lot more hopeful that that would that that would succeed and kind of, you know, combine not only sort of, you know, that the the the
+[01:44:37] the use cases of blockchain and the incentive mechanisms of tokenization and stuff, but, you know, combine those in a fun way
+[01:45:00] to um to to to make a really good demonstration of of of what crypto and, you know, web3, which gosh, you don't hear that term anymore, do you? But what, you know, what they could do.
+[01:45:26] Um,
+[01:45:29] so,
+[01:45:34] but it it didn't seem to it didn't seem to to come off like that. Um,
+[01:45:44] it is interesting because someone was saying actually recently that a lot of these um chips, you know, or or or the
+[01:46:02] all all this all this chip power at the moment is is obviously being thrown at AI.
+[01:46:12] But
+[01:46:13] obviously the chips are, you know, getting better, so so some, you know, the older ones are becoming obsolete or whatever.
+[01:46:25] Um and apparently a lot of this old AI compute could be repurposed
+[01:47:11] for things like gaming.
+[01:47:16] Um,
+[01:47:18] and also the Metaverse.
+[01:47:24] I mean, isn't it time
+[01:47:33] isn't it time
+[01:47:35] the Metaverse came back and Mark Zuckerberg threw another, I don't know, 100 billion or whatever it was um that he threw at that first time around.
+[01:47:43] I think we'd all like to see that, wouldn't we? We we'd all like to see Mark Zuckerberg lose lose a few few more billion
+[01:48:00] on um
+[01:48:07] on something that just
+[01:48:15] on something that gave everyone a good laugh, I think, because like, you know, do you remember when
+[01:48:32] do you remember when his AI avatar
+[01:48:39] was sort of unleashed and it
+[01:48:45] sort of
+[01:48:47] looked more lifelike than the real him, but it still looked really weird.
+[01:48:58] And, you know,
+[01:48:59] everyone was just like, yeah, this Metaverse thing, it's it's really crap, isn't it?
+[01:49:15] I thought that was
+[01:49:18] um I I'd I'd like to see that back because I think that would cheer everyone up at Mark Zuckerberg's expense.
+[01:49:33] Yeah.
+[01:49:34] I I would agree. And you know what I would say like, remember when when Facebook changed their name to meta?
+[01:49:50] Yeah.
+[01:49:53] And all the meta all the Metaverse products went up. They were like, see, I told you it's going to be the best big thing.
+[02:00:27] And then Mark Cuban was in the background laughing at all of us going, that's the dumbest thing I've ever seen in my life. You're going to make virtual land and just keep doing it? And I was like,
+[02:00:46] he might be right. And he was.
+[02:00:53] And he was, yeah.
+[02:00:59] Yeah.
+[02:01:04] Um,
+[02:10:00] it it it's an odd question, Ben, because like, you know, what what narratives do I secretly hope will come back? Was that it, what do I secretly hope will come back? But probably won't?
+[02:13:00] Yeah.
+[02:13:40] I mean,
+[02:14:00] yeah, I I you know, I guess
+[02:16:00] I guess kind of all of them. I mean,
+[02:19:00] you know, there's nothing secret about it. I would like game five to come back. I'd I'd also like like, I mean decentralized compute and storage
+[02:27:00] um,
+[02:30:00] was was kind of hot uh, you know, a couple of years ago. Things like Filecoin and R We even,
+[02:34:00] you know, you've got new projects in that as well. You've got the likes of Walrus
+[02:39:00] um, on on Swee now.
+[02:41:00] So, it's not like it's not necessarily that that's gone away. But again, that seems like a genuinely useful
+[02:49:00] sector. Um, especially when you consider how centralized most of crypto is, you know, they had that AWS outage a few months ago and
+[02:59:00] quite a few
+[03:00:00] quite a few crypto front ends went down.
+[03:03:00] And you're like, ah, okay, decentralization, yeah.
+[03:07:00] Yeah.
+[03:07:44] Decentralized with Google.
+[03:09:00] Yeah.
+[03:13:00] Well, let's bring back Bitcoin dominance. How about that?
+[03:15:00] Have I've heard It's never really leave, Ben? Did Bitcoin dominance, you know, it's still here?
+[03:22:00] Right, it's still 60, though.
+[03:25:00] Um,
+[03:26:00] all right.
+[03:29:00] One more question and then we will get into the
+[03:32:00] audience questions. So if you're the audience and you want to ask a question for either Guy or Rob, now is the time.
+[03:37:00] Um,
+[03:39:00] what
+[03:41:00] is the dumbest thing you did that felt smart at the time
+[03:47:00] and what's the smartest thing you've done, but felt dumb at the time?
+[03:57:00] I feel dumb every day. So,
+[04:06:00] The dumbest thing I did that felt smart at the time
+[04:13:00] was invest in a lot of altcoins.
+[04:18:00] The
+[04:20:00] the the smartest thing I did that felt dumb at the time, was was Bitcoin, was buying Bitcoin.
+[04:26:00] Because I I do remember, I'm sure I've talked about this before, but yeah, I mean you guys will remember as well. Right, you know, buying Bitcoin in the old days was
+[04:40:00] was
+[04:41:00] was a bit of a was was quite a roller coaster experience. You know, you'd be making these bank transfers to this thing called
+[04:48:00] Coinbase or something
+[04:50:00] that no one had ever heard of. I remember I remember having to I remember having to transfer funds to like a a Latvian or Lithuanian bank account
+[05:01:00] you know, in order to in order to get it onto Coinbase. And I remember thinking like, oh my God, there's there's probably a pretty good chance I never see this money again.
+[05:13:00] Um, but you know, and it felt I I'll say I do remember at the time being like, oh, what am I doing? This is
+[05:22:00] this is probably, oh God, I'm glad my I'm glad my parents
+[05:31:00] aren't able to see this.
+[05:32:00] And you're like, oh God, you know, okay, this Estonian bank. All right, let's let's fingers crossed. And you know, and and it worked out and look, you know, I bought Bitcoin.
+[05:46:00] Um,
+[05:47:00] so, but yeah, that's certainly there was certainly a moment where I was sort of like, am I being a massive idiot?
+[05:54:00] And and if only I'd remember that when I was buying some of the altcoins I'd bought in the past, you know.
+[06:03:00] I might be being a massive idiot. Yes.
+[06:07:00] But, you know, as we said, hindsight's a wonderful thing. But I I do remember that I do remember those sort of early days thing of it being like, it's just so dicey. It's like, oh, I I don't know if this is going to work, but, you know,
+[06:21:00] you only live once.
+[06:23:00] Yeah, I feel like
+[06:25:00] I feel like for me, like, you know, buying anytime you buy Bitcoin near the end of the midterm year, it always feels really dumb,
+[06:36:00] you know?
+[06:37:00] Like
+[06:40:00] yeah. Like
+[06:42:00] I remember like in like late 2018,
+[06:47:00] I mean, man, I mean, if you think sentiment today is bad, man, late 2018 was awful.
+[06:51:00] Oh, yeah.
+[06:55:00] I mean Bitcoin was down like 84% or something and
+[07:03:00] I don't think anyone knew, you know, I mean and and then now you look at it, it's completely different. Rob, what about you?
+[07:11:00] Yeah, same thing.
+[07:14:00] Yeah.
+[07:15:00] Yeah, real quick. I mean, I always felt the dumbest thing I did that I felt smart at the time
+[07:22:00] and I we talk about this in the in the show, I did this thing called micro DCAing
+[07:29:00] on 2022, cuz I'm like, I'm going to not dollar cost average of Bitcoin so much because I think it's going to keep going lower, and I'm just going to micro that. So, instead of doing like 100 bucks a day, I'm going to do like 10 bucks a day.
+[07:38:00] And I realized that was the dumbest thing I possibly could have done, because I could have bought Bitcoin at 5,000, 6,000, 7,000.
+[07:44:00] Also, so far,
+[07:46:00] uh, buying digital asset treasuries, as far as like stocks go, that was uh
+[07:54:00] that was the dumbest thing. I felt pretty smart of at that point, cuz things are going to go and just run, but that didn't happen.
+[08:00:00] And the smartest thing
+[08:04:00] that I that I did that felt dumb
+[08:08:00] at the time
+[08:11:00] was taking profits and buying real estate. The last one was an apartment complex.
+[08:18:00] I didn't want to do it, and I was talking over with my business partner,
+[08:24:00] my wife,
+[08:26:00] and she's like, this is a great property. It's right near the beach,
+[08:31:00] it's it's got so many units, it's going to do well. I'm like, but,
+[08:35:00] but,
+[08:37:00] Ethereum is supposed to go to 10,000,
+[08:42:00] Tom Lee told me.
+[08:44:00] This is this can't happen.
+[08:48:00] And of course, we did that.
+[08:52:00] flow. And you know, there's something that's like a mentality, like when you pay off like your mortgage and you have everything bought and paid for, it just feels good.
+[09:07:00] Like I know like in the long run maybe I should have dumped it all in the Bitcoin.
+[09:12:00] Man, there's something about just
+[09:15:00] just a peace of mind.
+[09:17:00] So that type of thing.
+[09:21:00] And then
+[09:23:00] the last thing, I would think of like the dumbest things
+[09:30:00] that were smart.
+[09:32:00] Uh, promoting into the crypto verse on my channel. It seems to
+[09:38:00] seems like get people, a lot of what will happen.
+[09:44:00] I feel like you're freezing up, Rob. Is he freezing for you guys?
+[09:48:00] Yeah, he's frozen for me.
+[09:50:00] Sorry.
+[09:52:00] Did you hear the last thing I said about promoting into the crypto verse?
+[09:56:00] Yeah.
+[09:59:00] You're good.
+[01:00:00] Okay, I'll just run with it.
+[01:00:09] So, now we'll take questions from the audience.
+[01:00:18] Um,
+[01:00:23] if you're the audience and you want to ask a question for either Guy or Rob, now is the time.
+[01:00:36] Um,
+[01:00:46] What is the dumbest thing you did that felt smart at the time,
+[01:00:59] and what's the smartest thing you've done, but felt dumb at the time?
+[01:01:21] I feel dumb every day, so
+[01:02:49] The dumbest thing I did that felt smart at the time
+[01:02:59] was invest in a lot of altcoins.
+[01:03:07] The
+[01:03:07] the the smartest thing I did that felt dumb at the time, was was Bitcoin, was buying Bitcoin.
+[01:03:17] Because I I do remember, I'm sure I've talked about this before, but yeah, I mean you guys will remember as well. Right, you know, buying Bitcoin in the old days was
+[01:03:31] was
+[01:03:32] was a bit of a was was quite a roller coaster experience. You know, you'd be making these bank transfers to this thing called
+[01:03:41] Coinbase or something
+[01:03:47] that no one had ever heard of. I remember I remember having to I remember having to transfer funds to like a a Latvian or Lithuanian bank account
+[01:04:02] you know, in order to in order to get it onto Coinbase. And I remember thinking like, oh my God, there's there's probably a pretty good chance I never see this money again.
+[01:04:15] Um, but you know, and it felt I I'll say I do remember at the time being like, oh, what am I doing? This is
+[01:04:22] this is probably, oh God, I'm glad my I'm glad my parents
+[01:04:31] aren't able to see this.
+[01:04:33] And you're like, oh God, you know, okay, this Estonian bank. All right, let's let's fingers crossed. And you know, and and it worked out and look, you know, I bought Bitcoin.
+[01:04:52] Um,
+[01:04:53] so, but yeah, that's certainly there was certainly a moment where I was sort of like, am I being a massive idiot?
+[01:05:03] And and if only I'd remembered that when I was buying some of the altcoins I'd bought in the past, you know.
+[01:05:12] I might be being a massive idiot. Yes.
+[01:05:16] But, you know, as we said, hindsight's a wonderful thing. But I I do remember that I do remember those sort of early days thing of it being like, it's just so dicey. It's like, oh, I I don't know if this is going to work, but, you know,
+[01:05:32] you only live once.
+[01:05:36] Yeah, I feel like
+[01:05:43] I feel like for me, like, you know, buying anytime you buy Bitcoin near the end of the midterm year, it always feels really dumb,
+[01:05:53] you know?
+[01:05:54] Like
+[01:05:57] yeah. Like
+[01:05:59] I remember like in like late 2018,
+[01:06:06] I mean, man, I mean, if you think sentiment today is bad, man, late 2018 was awful.
+[01:06:14] Oh, yeah.
+[01:06:16] I mean Bitcoin was down like 84% or something and
+[01:06:23] I don't think anyone knew, you know, I mean and and then now you look at it, it's completely different. Rob, what about you?
+[01:06:33] Yeah, same thing.
+[01:06:36] Yeah.
+[01:06:37] Yeah, real quick. I mean, I always felt the dumbest thing I did that I felt smart at the time
+[01:06:45] and I we talk about this in the in the show, I did this thing called micro DCAing
+[01:06:51] on 2022, cuz I'm like, I'm going to not dollar cost average of Bitcoin so much because I think it's going to keep going lower, and I'm just going to micro that. So, instead of doing like 100 bucks a day, I'm going to do like 10 bucks a day.
+[01:07:02] And I realized that was the dumbest thing I possibly could have done, because I could have bought Bitcoin at 5,000, 6,000, 7,000.
+[01:07:11] Also, so far,
+[01:07:13] uh, buying digital asset treasuries, as far as like stocks go, that was uh
+[01:07:22] that was the dumbest thing. I felt pretty smart of at that point, cuz things are going to go and just run, but that didn't happen.
+[01:07:28] And the smartest thing
+[01:07:33] that I that I did that felt dumb
+[01:07:38] at the time
+[01:07:42] was taking profits and buying real estate. The last one was an apartment complex.
+[01:07:50] I didn't want to do it, and I was talking over with my business partner,
+[01:07:57] my wife,
+[01:08:00] and she's like, this is a great property. It's right near the beach,
+[01:08:07] it's it's got so many units, it's going to do well. I'm like, but,
+[01:08:14] but,
+[01:8:17] Ethereum is supposed to go to 10,000,
+[01:8:23] Tom Lee told me.
+[01:8:26] This is this can't happen.
+[01:8:29] And of course, we did that.
+[01:8:32] flow. And you know, there's something that's like a mentality, like when you pay off like your mortgage and you have everything bought and paid for, it just feels good.
+[01:8:47] Like I know like in the long run maybe I should have dumped it all in the Bitcoin.
+[01:8:52] Man, there's something about just
+[01:8:56] just a peace of mind.
+[01:8:58] So that type of thing.
+[01:9:03] And then
+[01:9:05] the last thing, I would think of like the dumbest things
+[01:9:11] that were smart.
+[01:9:15] Uh, promoting into the crypto verse on my channel. It seems to
+[01:9:21] seems like get people, a lot of what will happen.
+[01:9:28] I feel like you're freezing up, Rob. Is he freezing for you guys?
+[01:9:35] Yeah, he's frozen for me.
+[01:9:38] Sorry.
+[01:9:42] Did you hear the last thing I said about promoting into the crypto verse?
+[01:9:48] Yeah.
+[01:9:53] You're good.
+[01:9:54] Okay, I'll just run with it.
+[01:9:57] So, now we'll take questions from the audience.
+[01:10:04] Um,
+[01:10:08] What would you what would be your advice to new creators to encourage creation over extraction in this industry?
+[01:10:24] I mean it's a good question. I I feel like a lot of people come to the industry to extract.
+[01:10:35] Well, how do you encourage people to create?
+[01:10:41] I mean I I've always said if you just
+[01:10:48] if you do the right things, like
+[01:10:59] like it it it should work out like over over the long haul, right? Like, you know, if you if you actually work on building something valuable, then
+[01:11:35] like your audience will recognize that.
+[01:11:43] But if you just launch meme coins every day, like your audience will also recognize that, too.
+[01:11:54] Um,
+[01:12:00] so I I think the best way to to grow the industry is for people not to focus on like launching meme coins and extracting and all the stuff, but to just like kind of
+[01:12:35] put your head down and build something,
+[01:12:40] kind of like what Rob was doing earlier when he was, you know, vibe coding Rob 2026. Like actually like building stuff that makes other people's lives easier.
+[01:13:00] That is is ultimately I think
+[01:13:16] what to focus on and then everything else will come if if you create something that people need.
+[01:13:28] Yeah.
+[01:13:38] I think, yeah, that's a really good question that. I think also as well, like tied into what you're you're saying Ben, but actually to set yourself a fairly long time horizon, to be like, okay, you know, I'm coming into this I'm coming into this industry, I want to uh you know, I want to have a positive impact on it.
+[01:14:00] I think a lot of people
+[01:14:04] get derailed because they take easy money and they take the, you know, the low hanging fruit in terms of incentives
+[01:14:21] and they they burn their reputation very quickly and then they never get it back.
+[01:14:31] Um, and I think like a lot of that comes from sort of short-term thinking. It's like, I'll do one cycle, I'll do two cycles and then I'll get out or whatever like that. It's like, I think you have to think long term, you know, especially if you're young, like,
+[01:15:00] you know, and you're and you're starting out, you want to the idea that the idea that um,
+[01:15:19] you know, you can just make a few million really, really quickly and spend the rest of your life on a yacht somewhere,
+[01:15:32] I think is very, very reductive. Not only will it not turn out to be what you expected, even if you do, even if it does work out like that. But it also won't be
+[01:15:52] fulfilling at all. Like the fulfilling part comes from what you were saying, Ben, like building something useful, building something that improves people's lives, makes makes it easier for them, whatever.
+[01:16:16] That that's the reward, but I think it, you know, if you set yourself a long time horizon, say I want to be doing this for the next 10, 15, 20 years at least,
+[01:16:32] you know, I think that can help you sort of establish like I think that helps you remember things like, you know, not selling out your reputation and not taking the easy money.
+[01:16:53] Yeah. And guys, right. But you know, like what you said, like there has to be a purpose. If you
+[01:17:03] all
+[01:17:09] all three of us and I think there's a bunch of people probably in the comment section that could probably retire today and be like, I'm not going to do anything.
+[01:17:18] But you know how boring it is? I sit on the beach and sip mai ties for the next 20, 30, 40 years.
+[01:17:28] That would be devastating. It'd be awful.
+[01:17:33] So like you got to find something that that helps
+[01:17:41] you constantly improve and you hopefully can constantly improve with those around you and help people.
+[01:17:47] That's that's the biggest thing. And one more thing I know someone said Rob's got the uh bear market chills.
+[01:17:58] Just to clarify, the uh the micro DCAing was in 2022. These days and 2026,
+[01:18:16] I've been using Ben's website and I do this thing called dynamic DCAing.
+[01:18:24] So now I'm at the point where I'm 3xing my normal buys of Bitcoin. So I'm I'm short-term bearish.
+[01:18:34] I think 2026 going to be a pretty bad year. We'll see, but
+[01:18:41] if it is, that means I was going to buy more Bitcoin and learn from my mistakes.
+[01:18:49] Um,
+[01:18:51] yeah, I mean what is the Bitcoin's risk right now is like between 0.4 and 0.5. So
+[01:18:57] It's very low, zero point and the 0.4s I believe.
+[01:19:04] 0.4.
+[01:19:05] Yeah, I mean for me I feel like 3xing is when it's in like 0.2 to 0.3 or something like that. I don't know.
+[01:19:15] We'll see.
+[01:19:16] Um,
+[01:19:21] I here's a good question. Um,
+[01:19:29] there is actually a lot going on tomorrow.
+[01:19:35] There's a tariff. I think they the Supreme Court might have their opinion on tariffs
+[01:19:47] uh, tomorrow at 10:00 a.m., I believe, Eastern.
+[01:19:54] But then also we have the unemployment rate coming out.
+[01:20:00] Um,
+[01:20:02] if you actually look at a chart of Bitcoin and you overlay the unemployment rate,
+[01:20:13] the the main times when Bitcoin started to really fall
+[01:20:23] in 2023, 2024 and 2025. You guys remember those like summer lulls we had each year, or like Bitcoin just kind of like stalled out going into the summer.
+[01:20:41] Every single time that happened, the unemployment rate was also going up. So, and and not going sideways.
+[01:20:53] So, that I mean the unemployment rate tomorrow could also have a big decision. I mean, or have a big impact if it comes in at say like 4.8 or something, or instead, if it comes in at like 4.4, if it drops back down.
+[01:21:20] So,
+[01:21:22] uh what what what do you guys think the impact of the the tariff decision might be tomorrow?
+[01:21:43] I would I would imagine, um, that if they strike down the tariffs,
+[01:21:55] then we can expect uh we can expect probably a bump in in all markets, even crypto, I think, because that would
+[01:22:07] that would point to such a massive liquidity injection
+[01:22:15] coming in.
+[01:22:18] Um,
+[01:22:20] but I think it would run out of steam fairly quickly because I think the realization would come that like Trump would probably challenge that
+[01:22:38] and we'd get lock, you know, and that wouldn't
+[01:22:45] that um that uh refund,
+[01:22:52] you know, wouldn't be forthcoming anytime soon. So, I think it would be a very short-lived euphoria.
+[01:23:08] Um,
+[01:23:13] and if uh if they uphold the tariffs, I think that's I think that's probably priced in. But it'll certainly be it'll certainly be interesting because um
+[01:23:31] I think it, you know, I think it will have a a a short-term bump if they if they get struck down. But I guess as well, you could argue that that's probably just injecting a whole load more uncertainty.
+[01:23:55] Um, but that would be my guess at any rate.
+[01:24:00] Yeah.
+[01:24:02] Go ahead Rob.
+[01:24:05] No, I was just saying I mean like it'd be good for the markets. I think it'll hamstring the administration to actually make any more deals moving forward.
+[01:24:14] They want to play with China and and buying them. That's going to be difficult when you when your big bargaining chip just got taken away.
+[01:24:26] But we'll see.
+[01:24:27] Stephen says 2025 was the first red post halving year. What do you say to people saying that 2026 might be a green year for crypto?
+[01:24:43] I hope they're right.
+[01:24:45] I hope they're all right.
+[01:24:48] I hope it it works out. But again, mid-term year is
+[01:24:59] historically speaking are pretty bad years because of the unknowns. But uh I mean, if liquidity is there and the regulations there,
+[01:25:21] then sure.
+[01:25:22] Are there any indicators of podcasters applying to work at McDonald's?
+[01:25:31] This is a chart you need to on your otherwise excellent website, Ben.
+[01:25:40] McDonald's applications from podcasting and YouTube sectors.
+[01:25:47] Someone wants to know, if we are in a bear market, where do you keep the dry powder?
+[01:25:57] Oh.
+[01:25:59] Uh,
+[01:26:01] mine is mine is in cash,
+[01:26:07] um, and stable coins, mostly in stable coins actually, because uh I've got it I've got it earning yield in a few places.
+[01:26:17] Um,
+[01:26:20] but I think it is as much as it pains me to say it, given current market conditions and what every what a lot of people expect to happen,
+[01:26:38] I think there is a case to be made for holding some cash
+[01:26:48] uh in a bank. And actually like whatever whatever the whatever the wide market circumstances, I think
+[01:27:01] um,
+[01:27:04] you know, having a bit of cash on hand
+[01:27:14] is
+[01:27:16] is probably advisable.
+[01:27:21] Um, but yes, for me it's mostly cash and stables.
+[01:27:32] Mine is Bolivia.
+[01:27:34] Keeping in a Bolivia. It's going to come back.
+[01:27:38] The the Venezuelan currency.
+[01:27:43] Do you think that financial institutions wanting to get into crypto will use existing chains instead of creating their own?
+[01:28:13] They're already creating their own.
+[01:28:16] Yeah.
+[01:28:18] Um, yes. Uh, Stripe is creating its own, Circles creating its own. Tether has
+[01:28:30] well, Tether has this one, plasma, which we've just um, we're just doing a review of that for Coin Bureau club members. That's really interesting because it's not officially
+[01:28:44] tied to tether, but I mean it, you know, it might as well be from from what we're seeing. But yes, um,
+[01:28:55] yeah, I think and, you know, either their own layer ones or layer twos, which are fairly, you know, fairly easy to spin up. So yes, that's that's I think that's definitely something we're going to see more of.
+[01:31:07] Because it it's about control, you know. They don't care,
+[01:31:14] um, you know, they'll they'll have one validator that's run in-house and no one will care.
+[01:31:26] But it it will mean that the chain is nice and quick and that they have complete oversight over it as well. So
+[01:31:37] Yeah.
+[01:31:39] Yeah, I think it's a no brainer for them.
+[01:31:42] Decentralized in name only, it's like every other altcoin.
+[01:31:51] Decentralized, yeah.
+[01:31:54] All right.
+[01:31:58] Why don't we go ahead and wrap it up. Uh, if you guys are not subscribed to Rob or Guy, links in the description below, make sure you guys go subscribe to them.
+[01:32:15] Uh, tomorrow should be an interesting day with the markets, with a lot of a lot of things happening with the labor market release
+[01:32:32] and the tariff opinions that'll be
+[01:32:38] coming out. I believe at 10, so make sure you guys check that out and next week we will be on Rob's channel, uh, Thursday morning. So we will see you guys there. And thank you guys for for being here as well to provide your answers to all these questions.
+[01:34:10] Thank you guys.
+[01:34:12] Thanks everyone.

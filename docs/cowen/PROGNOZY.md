@@ -1,6 +1,6 @@
 # Szanse scenariuszy Benjamina Cowena
 
-Stan na 2027-01-01. Generowane automatycznie (`scripts/cowen/szanse.py`), 21 odcinków od 2026-12-04.
+Stan na 2027-01-02. Generowane automatycznie (`scripts/cowen/szanse.py`), 21 odcinków od 2026-12-04.
 
 ## Scenariusze
 
@@ -21,19 +21,19 @@ Stan na 2027-01-01. Generowane automatycznie (`scripts/cowen/szanse.py`), 21 odc
 
 | Co | Do kiedy | Cowen | Rynek | Razem |
 |---|---|---|---|---|
-| BTC pogłębi dołek w ciągu miesiąca | 2027-01-15 | 42% | 7% | 8% |
-| Słabość Bitcoina może utrzymać się do końca grudnia lub początku stycznia | 2027-01-15 | 42% | 22% | 23% |
-| BTC zejdzie jeszcze poniżej dotychczasowego dołka | 2027-02-15 | 28% | 24% | 24% |
+| BTC pogłębi dołek w ciągu miesiąca | 2027-01-15 | 42% | 10% | 12% |
+| Słabość Bitcoina może utrzymać się do końca grudnia lub początku stycznia | 2027-01-15 | 42% | 39% | 39% |
+| BTC zejdzie jeszcze poniżej dotychczasowego dołka | 2027-02-15 | 28% | 32% | 31% |
 | Dolar (DXY) cofnie się na krótko od poziomu 106–107 | 2027-02-28 | 64% | 51% | 52% |
-| BTC może jeszcze pogłębić spadki i zejść w rejon 30-40 tys. USD przed zakończeniem bessy | 2027-03-31 | 42% | 34% | 34% |
+| BTC może jeszcze pogłębić spadki i zejść w rejon 30-40 tys. USD przed zakończeniem bessy | 2027-03-31 | 42% | 42% | 42% |
 | Dolar nie spadnie szybko poniżej 100 | 2027-03-31 | 64% | 92% | 90% |
-| Giełda akcji odzyska siłę na początku 2027 roku | 2027-03-31 | 64% | 87% | 85% |
-| Stosunek wyceny BTC do złota (BTC/Gold) spadnie do dolnego ograniczenia zakresu w okolice 9 uncji | 2027-06-30 | 64% | 22% | 27% |
-| Do połowy 2027 BTC będzie wyżej niż w grudniu 2026, więc sprzedaż teraz okaże się błędem | 2027-06-30 | 64% | 69% | 68% |
+| Giełda akcji odzyska siłę na początku 2027 roku | 2027-03-31 | 64% | 86% | 84% |
+| Stosunek wyceny BTC do złota (BTC/Gold) spadnie do dolnego ograniczenia zakresu w okolice 9 uncji | 2027-06-30 | 64% | 26% | 30% |
+| Do połowy 2027 BTC będzie wyżej niż w grudniu 2026, więc sprzedaż teraz okaże się błędem | 2027-06-30 | 64% | 66% | 66% |
 | W 2027 dolar spróbuje jeszcze raz i przebije opór 107 | 2027-12-31 | 64% | 78% | 76% |
-| Wszystkie altcoiny w długim terminie tracą wartość w stosunku do Bitcoina | 2027-12-31 | 77% | 72% | 73% |
-| Dominacja Bitcoina ostatecznie powróci w okolice swoich szczytów | 2027-12-31 | 64% | 68% | 67% |
-| BTC nie osiągnie poziomu 300 tys. USD przed latami 30. XXI wieku | 2029-12-31 | 64% | 76% | 74% |
+| Wszystkie altcoiny w długim terminie tracą wartość w stosunku do Bitcoina | 2027-12-31 | 77% | 70% | 71% |
+| Dominacja Bitcoina ostatecznie powróci w okolice swoich szczytów | 2027-12-31 | 64% | 62% | 62% |
+| BTC nie osiągnie poziomu 300 tys. USD przed latami 30. XXI wieku | 2029-12-31 | 64% | 77% | 75% |
 
 ## Rozliczone
 
