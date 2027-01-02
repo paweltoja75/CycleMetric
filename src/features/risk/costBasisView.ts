@@ -18,6 +18,13 @@ export function tmmText(price: number, tmm: number): string {
   return `Cena ${sgn(d * 100, 0, '%')} nad True Market Mean, czyli nad kosztem aktywnych inwestorów.`;
 }
 
+/** Strefa wyjścia na zero (sugestia #333.3): ±5% od średnich kosztów, bo tam najwięcej osób odzyskuje wpłacone pieniądze. */
+export function evenHtml(price: number, lv: Array<[string, number | null]>): string {
+  const near = lv.filter((x): x is [string, number] => x[1] != null && Math.abs(price / x[1] - 1) <= 0.05), above = lv.filter((x): x is [string, number] => x[1] != null && x[1] > price * 1.05).sort((a, b) => a[1] - b[1])[0];
+  const txt = near.length ? `Cena jest teraz przy: ${near.map((x) => x[0]).join(', ')}. Wielu kupujących wychodzi tu na zero i część sprzedaje, więc przebicie w górę bywa trudne, a w hossie ten sam poziom trzyma od dołu.` : above ? `Najbliższa strefa nad ceną: ${above[0]}, ${usd(above[1] * 0.95)}–${usd(above[1] * 1.05)}. Tam może pojawić się podaż od osób, które czekały na odzyskanie pieniędzy.` : 'Cena jest nad wszystkimi średnimi kosztami, więc z góry nie ma strefy wyjścia na zero.';
+  return `<div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>Strefa wyjścia na zero<br><span class="sm">${txt} To przybliżenie ze średnich; dokładny rozkład cen zakupu jest płatny.</span></span><span class="chip ${near.length ? 'wa' : ''}" style="white-space:nowrap">${near.length ? 'w strefie' : 'poza strefą'}</span></div>`;
+}
+
 let mode: 'cost' | 'trend' = 'cost';
 
 export function mountCostBasis(el: HTMLElement): void {
@@ -79,7 +86,7 @@ export function mountCostBasis(el: HTMLElement): void {
     top.innerHTML = `<div class="row" style="margin-top:6px"><b class="big">${st.sthRatio != null ? fx(st.sthRatio, 2) + '×' : '—'}</b><span class="chip ${st.cls}">${st.label}</span></div>
     <div class="sm">cena do kosztu STH</div><p class="sm">${st.text}</p>
     <div class="grid"><div class="m"><span class="l">Koszt STH</span><b>${usd(sth)}</b><span class="sm">${sth && sth30 ? 'trend 30 dni ' + sgn((sth / sth30 - 1) * 100, 1, '%') : ''}</span></div><div class="m"><span class="l">Koszt LTH</span><b>${usd(lth)}</b><span class="sm">${lth ? 'cena ' + sgn((price / lth - 1) * 100, 0, '%') : ''}</span></div><div class="m"><span class="l">Cena realizowana</span><b>${usd(rp)}</b><span class="sm">${rp ? 'cena ' + sgn((price / rp - 1) * 100, 0, '%') : ''}</span></div>${tmm ? `<div class="m"><span class="l">True Market Mean</span><b>${usd(tmm)}</b><span class="sm">cena ${sgn((price / tmm - 1) * 100, 0, '%')}</span></div>` : ''}</div>
-    ${tmm ? `<p class="sm">${tmmText(price, tmm)}</p>` : ''}`;
+    ${tmm ? `<p class="sm">${tmmText(price, tmm)}</p>` : ''}${evenHtml(price, [['koszt STH', sth], ['cena realizowana', rp], ['True Market Mean', tmm]])}`;
     show(lines(), shown === mode);
     shown = mode;
   });

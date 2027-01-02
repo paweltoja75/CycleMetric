@@ -368,6 +368,15 @@ def market_snapshot():
         snap["dni_od_halvingu"] = int((time.time() - 1713571200) // 86400)
     except Exception:
         pass
+    try:  # sugestia #332.5: S&P 500 do średniej z 200 tygodni (ostatnia sesja każdego tygodnia)
+        wk = {}
+        for d, v in _fred("SP500", time.strftime("%Y-%m-%d", time.gmtime(time.time() - 1700 * 86400))):
+            wk[time.strftime("%G-%V", time.strptime(d, "%Y-%m-%d"))] = v
+        sp = list(wk.values())
+        if len(sp) >= 200:
+            snap["sp500_do_sma200w"] = round(sp[-1] / (sum(sp[-200:]) / 200), 2)
+    except Exception as e:
+        print("stan rynku, S&P 500:", e, file=sys.stderr)
     # sugestie 21.12.2026 (#243.3–#243.6): ETH, przepływy ETF, ryzyko płynności, skarbiec Strategy
     try:
         snap.update(eth_snapshot())
@@ -563,7 +572,7 @@ def liquidity_score():
 
 
 def market_text(snap):
-    names = {"btc_usd": "BTC (USD)", "btc_do_sma200w": "cena / średnia 200-tyg.", "sma200w_usd": "średnia 200-tyg.", "sma20w_usd": "średnia 20-tyg.",
+    names = {"btc_usd": "BTC (USD)", "btc_do_sma200w": "cena / średnia 200-tyg.", "sma200w_usd": "średnia 200-tyg.", "sp500_do_sma200w": "S&P 500 / średnia 200-tyg.", "sma20w_usd": "średnia 20-tyg.",
              "spadek_od_szczytu_proc": "od szczytu (%)", "zmiana_4tyg_proc": "zmiana 4 tyg. (%)", "fear_greed": "Fear & Greed",
              "dominacja_btc_proc": "dominacja BTC (%)", "stablecoiny_usdt_usdc_proc": "udział USDT+USDC (%)", "dni_od_halvingu": "dni od halvingu",
              "eth_usd": "ETH (USD)", "eth_zmiennosc_30d_proc": "zmienność ETH 30 dni (%, rocznie)", "btc_zmiennosc_30d_proc": "zmienność BTC 30 dni (%, rocznie)",

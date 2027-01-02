@@ -29,6 +29,8 @@ export const STRESS: StressDef[] = [
   { id: 'ENERGY_YOY', name: 'Inflacja energii r/r (CPI energia)', badHigh: true, note: 'BLS przez FRED, darmowy odpowiednik danych EIA; drożejąca energia wiąże Fedowi ręce', unit: '%', dec: 1 },
   { id: 'RES_GDP', name: 'Rezerwy banków USA do PKB', badHigh: false, note: 'poniżej 10% ostrzeżenie, poniżej 8% strefa zagrożenia: we wrześniu 2019 zabrakło gotówki w repo i Fed wrócił do dodruku', unit: '%', dec: 1, score: reservesStress },
   { id: 'EPUTRADE', name: 'Niepewność handlowa (cła, wojny handlowe)', badHigh: true, note: 'indeks z artykułów o cłach i polityce handlowej; skoki zbiegały się z ucieczką od ryzyka (2018, 2025)', unit: 'pkt', dec: 0 },
+  { id: 'EPUMONETARY', name: 'Niepewność polityki Fed (EPU)', badHigh: true, note: 'indeks z artykułów o stopach i banku centralnym; wysoko = duzi inwestorzy odkładają decyzje', unit: 'pkt', dec: 0 },
+  { id: 'EPUNATSEC', name: 'Napięcie geopolityczne (EPU, bezpieczeństwo)', badHigh: true, note: 'indeks z artykułów o wojnach, terroryzmie i obronie USA; zastępuje ręczną listę wydarzeń', unit: 'pkt', dec: 0 },
 ];
 
 /** Percentyl ostatniej wartości w całej historii serii (0–1). */

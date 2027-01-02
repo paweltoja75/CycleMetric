@@ -20,6 +20,24 @@ export function changesLabel(changes: Change[]): string {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '1.69.24',
+    changes: ['new'],
+    date: '2.01.2027',
+    title: 'Kredyt, dźwignia i wielka paczka sugestii',
+    items: [
+      'Stres i recesja: kredyt prywatny i banki na tle rynku, liczba sektorów, w których banki zaostrzają kredyt, oraz niepewność wokół Fed i geopolityki.',
+      'Dźwignia: „Spot czy dźwignia”, czyli czy ruch napędzają kupujący monety, czy gracze na kontraktach. Do tego zlecenia w arkuszu i finansowanie na Hyperliquid.',
+      'ETF: średnie przepływy według miesięcy, okno Świąt, próg dużego odpływu i „Kto gra na CME”.',
+      'Porównywarka → Od cyklu Fed: BTC przez 90 dni po każdej podwyżce stóp, z filtrami. Zwrot 4-letni: utracona dekada akcji po 1968 r. obok BTC.',
+      'Zegar koniunktury: budowa centrów danych w USA, raty w dochodzie rodzin, realny dochód i wydatki według roku kadencji.',
+      'Płynność: reverse repo, bon 1M wobec stopy Fed i aktywa dealerów. Stopy: realna stopa Fed.',
+      'Surowce: BTC do spółek energetycznych z pasami odchylenia. Kolejność dołków: Caterpillar. Korelacje: VIX i banki na lewej osi.',
+      'Hash Ribbons: trudność wydobycia. Sezon altów: szerokość rynku. Ulica: kapitulacja z apatii i miejsce Coinbase w App Store.',
+      'Gdzie jesteśmy: stracone lata BTC i dni pod ceną realizowaną. Zakupy w roku midterm: podatki w grudniu. Kalendarz: zaliczki podatkowe w USA.',
+      'Mapa cieplna: czy latem jest spokojniej. Koszt holderów: strefa wyjścia na zero. Notatki: przy tezie pole „Kiedy zmienię zdanie”.',
+    ],
+  },
+  {
     version: '1.68.24',
     changes: ['new'],
     date: '1.01.2027',

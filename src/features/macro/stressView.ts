@@ -3,6 +3,8 @@ import { lateCycle, stressRows } from '../../math/macroStress';
 import { stressHeat, viscosity } from '../../math/signals2212';
 import { refiPressure, reservesGdp, reservesZone } from '../../math/signals2412';
 import { icor, sincePeak } from '../../math/signals2612';
+import { creditStrain, loanBreadth } from '../../math/signals0201';
+import { cachedEquity, loadEquity } from '../../core/equityData';
 import type { Point } from '../../math/stats';
 import { dateStr, dateUtc, esc, fredWait, fx, live, sgn, spark } from '../ui';
 import { riskColor } from '../risk/riskChartView';
@@ -12,6 +14,9 @@ let heatOpen = false;
 let viscOpen = false;
 let refiOpen = false;
 let asiaOpen = false;
+let loanOpen = false;
+let privOpen = false;
+let privTried = false;
 
 /** Mapa cieplna: te same oceny na koniec każdego z 12 miesięcy (sugestia #258.2). */
 function heatHtml(get: (id: string) => Point[] | undefined): string {
@@ -50,6 +55,27 @@ function refiHtml(get: (id: string) => Point[] | undefined): string {
     <p class="sm">Ocena 0–1 na tle danych od 1990 r. Pokrycie odsetek pokazuje, ile razy zysk firm USA przewyższa odsetki; dla pojedynczej firmy „zombie” byłoby poniżej 1. Dane o długu prywatnym (KBRA, Moody’s) i osobno o spółkach technologicznych są płatne, więc to średnia z całej gospodarki USA (Fed i BEA przez FRED, raz na kwartał).</p></details>`;
 }
 
+/** Ankieta Fed wśród banków: w ilu sektorach naraz zaostrzają kredyt (sugestia #326.3). */
+function loanHtml(get: (id: string) => Point[] | undefined): string {
+  const b = loanBreadth(get);
+  if (!b) return '';
+  const n = b.rows.length, txt = b.tight === 0 ? 'żaden sektor nie jest wyraźnie zaostrzany' : b.tight === n ? 'zaostrzają wszędzie naraz, to już szeroki problem' : b.tight > n / 2 ? 'zaostrzają w większości sektorów' : 'zaostrzają tylko w części sektorów';
+  return `<details data-st-lo style="border-top:1px solid var(--d);padding:6px 0"${loanOpen ? ' open' : ''}><summary class="row" style="min-height:44px;cursor:pointer"><span>Banki zaostrzają kredyt: w ilu sektorach<br><span class="sm">${txt}</span></span><b class="${b.tight > n / 2 ? 'er' : b.tight ? 'wa' : 'ok'}">${b.tight} z ${n}</b></summary>
+    ${b.rows.map((r) => `<div class="row sm" style="min-height:34px"><span>${esc(r.name)} · ${dateUtc(r.at)}</span><span>${r.prev == null ? '' : `poprzednio ${sgn(r.prev, 0, '%')} · `}<b class="${r.now >= 20 ? 'er' : r.now >= 5 ? 'wa' : ''}">${sgn(r.now, 0, '%')}</b></span></div>`).join('')}
+    <p class="sm">Procent banków, które zaostrzają warunki, minus tych, które je łagodzą (ankieta Fed, raz na kwartał). Liczę sektor, gdy przewaga wynosi co najmniej 5 punktów. Kłopot jednego sektora zwykle mija; zaostrzanie wszędzie naraz poprzedzało recesje.</p></details>`;
+}
+
+/** Kredyt prywatny i banki na giełdzie (sugestie #340, #326.1). Wycena BDC do majątku (NAV) nie ma darmowego źródła, więc patrzymy na kurs. */
+const PRIV = [['FLBL', 'SHV', 'Pożyczki lewarowane do bonów'], ['BIZD', 'SPY', 'Spółki BDC do S&P 500'], ['BKX', 'SPY', 'Banki USA do S&P 500']] as const;
+function privHtml(): string {
+  const c = creditStrain(PRIV.map(([a, b, name]) => ({ id: a, name, a: cachedEquity(a), b: cachedEquity(b) })));
+  if (!c) return '';
+  const w = Math.min(...c.parts.map((p) => p.z)), txt = w <= -3 ? 'skrajna słabość, tak wygląda początek kłopotów' : w <= -2 ? 'wyraźna słabość przynajmniej w jednym miejscu' : w <= -1 ? 'lekko słabiej niż zwykle' : 'bez oznak kłopotów';
+  return `<details data-st-pr style="border-top:1px solid var(--d);padding:6px 0"${privOpen ? ' open' : ''}><summary class="row" style="min-height:44px;cursor:pointer"><span>Kredyt prywatny i banki<br><span class="sm">${txt}</span></span><b style="color:${riskColor(c.score)}">${fx(c.score, 2)}</b></summary>
+    ${c.parts.map((p) => `<div class="row sm" style="min-height:40px"><span>${esc(p.name)}<br>${p.ch3m == null ? '' : `3 mies.: ${sgn(p.ch3m, 1, '%')}`}</span><span style="white-space:nowrap">${spark(p.ratio.slice(-250))}<b style="color:${riskColor(p.score)}">${sgn(p.z, 1, 'σ')}</b></span></div>`).join('')}
+    <p class="sm">σ mówi, jak daleko proporcja odeszła od swojej średniej z 250 sesji: −1σ to lekka słabość, −2σ ostrzeżenie, −3σ zdarza się rzadko. Ocena 0–1: 0 przy średniej, 1 przy −3σ. Kredyt prywatny nie ma dziennych cen, więc zastępują go fundusze giełdowe FLBL (pożyczki firm zadłużonych) i BIZD (spółki, które takich pożyczek udzielają). Kursy bez dywidend, dlatego oba z czasem lekko opadają.</p></details>`;
+}
+
 /** Nieruchomości Chin na tle Japonii po 1991 r. i wydajność inwestycji (sugestie #306.3, #306.4, #306.7). */
 const EM: Array<[string, string, string]> = [['Chiny', 'CSHICPCNA156NRUG', 'RGDPNACNA666NRUG'], ['Indie', 'CSHICPINA156NRUG', 'RGDPNAINA666NRUG'], ['Brazylia', 'CSHICPBRA156NRUG', 'RGDPNABRA666NRUG']];
 function asiaHtml(get: (id: string) => Point[] | undefined): string {
@@ -68,7 +94,7 @@ function asiaHtml(get: (id: string) => Point[] | undefined): string {
     ${em ? `<div class="sm" style="border-top:1px solid var(--d);padding-top:6px"><b>Wydajność inwestycji</b>: ile punktów PKB inwestycji daje punkt wzrostu</div>${em}<p class="sm">Średnia z 5 lat; im wyższa liczba, tym mniej wzrostu z tych samych pieniędzy. To wszystkie inwestycje, publiczne i prywatne razem, bo samych publicznych nie ma w darmowym źródle. Penn World Table przez FRED, dane roczne z kilkuletnim opóźnieniem.</p>` : ''}</details>`;
 }
 
-/** Panel stresu finansowego i ryzyka recesji: 10 serii FRED, każda z oceną 0–1 względem własnej historii. */
+/** Panel stresu finansowego i ryzyka recesji: serie FRED, każda z oceną 0–1 względem własnej historii. */
 export function mountStress(el: HTMLElement): void {
   el.innerHTML = `<div class="card"><div class="row"><h2>Stres finansowy i recesja</h2><span class="chip" data-st-v>…</span></div>
   <div style="margin:6px 0;height:10px;border-radius:5px;background:var(--d);position:relative"><div data-st-bar style="height:10px;border-radius:5px"></div></div>
@@ -89,7 +115,9 @@ export function mountStress(el: HTMLElement): void {
     el.querySelector('[data-st-ld]')?.addEventListener('toggle', (e) => { lateOpen = (e.currentTarget as HTMLDetailsElement).open; });
     const get = (id: string): Point[] | undefined => D.macro?.[id]?.pts;
     const x = el.querySelector<HTMLElement>('[data-st-x]')!;
-    x.innerHTML = reservesHtml(get) + refiHtml(get) + asiaHtml(get) + viscHtml(get) + heatHtml(get);
+    x.innerHTML = reservesHtml(get) + loanHtml(get) + privHtml() + refiHtml(get) + asiaHtml(get) + viscHtml(get) + heatHtml(get);
+    x.querySelector('[data-st-lo]')?.addEventListener('toggle', (e) => { loanOpen = (e.currentTarget as HTMLDetailsElement).open; });
+    x.querySelector('[data-st-pr]')?.addEventListener('toggle', (e) => { privOpen = (e.currentTarget as HTMLDetailsElement).open; });
     x.querySelector('[data-st-re]')?.addEventListener('toggle', (e) => { refiOpen = (e.currentTarget as HTMLDetailsElement).open; });
     x.querySelector('[data-st-as]')?.addEventListener('toggle', (e) => { asiaOpen = (e.currentTarget as HTMLDetailsElement).open; });
     x.querySelector('[data-st-h]')?.addEventListener('toggle', (e) => { heatOpen = (e.currentTarget as HTMLDetailsElement).open; });
@@ -98,5 +126,6 @@ export function mountStress(el: HTMLElement): void {
       <div style="height:6px;background:var(--d);border-radius:3px;margin:4px 0"><div style="height:6px;width:${(r.score ?? 0) * 100}%;background:${riskColor(r.score ?? 0)};border-radius:3px"></div></div>
       <div class="sm">${esc(r.d.note)}${r.at ? ' · ' + dateStr(r.at) : ''}${r.score == null ? ' · brak danych' : ' · ocena ' + fx(r.score, 2)}</div></div>`).join('');
   };
+  if (!privTried) { privTried = true; void Promise.all((['FLBL', 'SHV', 'BIZD', 'BKX', 'SPY'] as const).map((x) => loadEquity(x))).then(() => { if (el.isConnected) draw(); }).catch(() => undefined); }
   live(el, draw);
 }

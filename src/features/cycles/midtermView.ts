@@ -1,4 +1,8 @@
 import { getData } from '../../core/store';
+import { basisXmasHtml } from '../risk/etfExtra';
+import { loadBasis } from '../../core/cmeBasis';
+import { taxPressure } from '../../math/signals0201';
+import { median } from '../../math/signals2612';
 import { midtermAccumulator } from '../../math/riskTools';
 import { decemberReturns } from '../../math/cycleMetrics';
 import { MIDTERM_BOTTOM_WINDOW, isInMidtermBottomWindow } from '../../math/christmasWindow';
@@ -15,7 +19,7 @@ export function mountMidterm(el: HTMLElement): void {
   let xmasFilter: 'all' | 'midterm' = 'midterm';
   el.innerHTML = `<div class="card"><div class="row"><h2>Zakupy pod koniec roku midterm</h2><span class="chip">2014 · 2018 · 2022 · 2026</span></div>
   <div class="sm">Cowen: sprzedaż w grudniu roku midterm historycznie była złym pomysłem na dłuższą metę. Tu widać, co dawało kupowanie w tym czasie oraz macierz zwrotów z grudnia w horyzontach 1–4 lat.</div>
-  <div class="pills" data-mt-p style="padding:6px 0"><button data-mtm="9,10,11" class="on">paź–gru</button><button data-mtm="11">tylko grudzień</button><button data-mt-mat>macierz 1–4 lat</button><button data-mt-xmas>Święta (-60/+180d)</button></div>
+  <div class="pills" data-mt-p style="padding:6px 0"><button data-mtm="9,10,11" class="on">paź–gru</button><button data-mtm="11">tylko grudzień</button><button data-mt-mat>macierz 1–4 lat</button><button data-mt-xmas>Święta (-60/+180d)</button><button data-mt-tax>Podatki w grudniu</button></div>
   <div data-mt-out></div>
   <details style="margin-top:6px"><summary class="sm">Jak czytać</summary><p class="sm">Codziennie ta sama kwota w wybranym oknie roku midterm lub macierz zakupów w grudniu z horyzontem 1–4 lat. Średnia cena w grudniu i zwroty po 1, 2, 3 i 4 latach pokazują, że pełen potencjał zysku ujawnia się po latach.</p></details></div>`;
   const draw = (): void => {
@@ -65,7 +69,7 @@ export function mountMidterm(el: HTMLElement): void {
       ${list.map((s) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 2px"><b>${s.year}</b>${s.isMidterm ? ' <span class="chip" style="font-size:10px;padding:1px 4px">midterm</span>' : ''}</td><td style="text-align:right">${mult(getValAt(s.pts, -60))}</td><td style="text-align:right">${mult(getValAt(s.pts, -30))}</td><td style="text-align:right">1,00×</td><td style="text-align:right">${mult(getValAt(s.pts, 30))}</td><td style="text-align:right">${mult(getValAt(s.pts, 90))}</td><td style="text-align:right">${mult(getValAt(s.pts, 180))}</td></tr>`).join('')}
       <tr style="border-top:2px solid var(--d);font-weight:700"><td style="padding:5px 2px">Mediana</td><td style="text-align:right">${mult(getValAt(medPts, -60))}</td><td style="text-align:right">${mult(getValAt(medPts, -30))}</td><td style="text-align:right">1,00×</td><td style="text-align:right">${mult(getValAt(medPts, 30))}</td><td style="text-align:right">${mult(getValAt(medPts, 90))}</td><td style="text-align:right">${mult(getValAt(medPts, 180))}</td></tr>
       </tbody></table>
-      <p class="sm" style="margin-top:6px">Sezonowość wokół Świąt: znormalizowana ścieżka ceny od -60 do +180 dni względem 25 grudnia (25 XII = 1,00×).</p>${xmasNote()}${bottomHtml(D.closes)}`;
+      <p class="sm" style="margin-top:6px">Sezonowość wokół Świąt: znormalizowana ścieżka ceny od -60 do +180 dni względem 25 grudnia (25 XII = 1,00×).</p>${xmasNote()}${bottomHtml(D.closes)}${basisXmasHtml()}`;
       bindXmasPills(out, redraw);
       const chartEl = out.querySelector<HTMLElement>('[data-xmas-chart]');
       if (chartEl) {
@@ -94,6 +98,17 @@ export function mountMidterm(el: HTMLElement): void {
           draw();
         };
       });
+      return;
+    }
+    if (mode === 'tax') {
+      // sugestia #319.1: wyprzedaż dla odliczenia straty i styczniowe odbicie
+      const rows = taxPressure(D.closes);
+      if (!rows.length) { out.innerHTML = '<p class="sm">Czekam na historię BTC…</p>'; return; }
+      const grp = (hi: boolean): string => { const g = rows.filter((r) => r.share >= 50 === hi && r.dec != null), d = median(g.map((r) => r.dec!)), j = median(g.flatMap((r) => (r.jan == null ? [] : [r.jan]))); return g.length ? `grudzień ${sgn(d, 0, '%')}, styczeń ${j == null ? '—' : sgn(j, 0, '%')} (lat: ${g.length})` : 'brak takich lat'; };
+      out.innerHTML = `<div class="row" style="min-height:44px"><span>Dużo stratnych (ponad połowa dni roku drożej)<br><span class="sm">${grp(true)}</span></span></div><div class="row" style="min-height:44px;border-top:1px solid var(--d)"><span>Mało stratnych<br><span class="sm">${grp(false)}</span></span></div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr class="sm"><th style="text-align:left">Rok</th><th style="text-align:right">1 XII</th><th style="text-align:right">Stratni</th><th style="text-align:right">Grudzień</th><th style="text-align:right">Styczeń</th></tr></thead><tbody>
+      ${[...rows].reverse().map((r) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 2px"><b>${r.year}</b>${r.term === 2 ? ' <span class="sm">midterm</span>' : ''}</td><td style="text-align:right">${usd(r.price)}</td><td style="text-align:right">${fx(r.share, 0)}%</td><td style="text-align:right">${c(r.dec)}</td><td style="text-align:right">${c(r.jan)}</td></tr>`).join('')}</tbody></table>
+      <p class="sm" style="margin-top:6px">Stratni: jaka część dni od stycznia do listopada miała cenę wyższą niż 1 grudnia, czyli ilu tegorocznych kupujących może sprzedać ze stratą i odliczyć ją od podatku. To przybliżenie, bo każdy dzień liczy się tak samo. Grupy są małe i mediana zmienia się po każdym roku, więc traktuj to jako opis, nie regułę.</p>`;
       return;
     }
     if (mode === 'matrix') {
@@ -134,5 +149,8 @@ export function mountMidterm(el: HTMLElement): void {
       draw();
     };
   }
+  const taxBtn = el.querySelector<HTMLButtonElement>('[data-mt-tax]');
+  if (taxBtn) taxBtn.onclick = () => { mode = 'tax'; el.querySelectorAll('[data-mt-p] button').forEach((x) => x.classList.toggle('on', x === taxBtn)); draw(); };
+  void loadBasis().then((b) => { if (b && el.isConnected && mode === 'xmas') draw(); });
   live(el, draw);
 }

@@ -6,7 +6,11 @@ import { getData } from '../../core/store';
 import { altSeasonLabel, bleeds } from '../../math/altseason';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { DAY, dateStr, esc, fx, live, sgn } from '../ui';
+import { changeOver, pctOver } from '../../math/stats';
 import { ethStats, type EthStats } from '../../math/signals2112';
+
+/** Wykres karty: indeks albo szerokość rynku (sugestie #329.4, #331.2, #332.1). */
+let asMode: 'index' | 'adl' = 'index';
 
 const rc = (r: number | null): string => (r == null ? 'var(--t3)' : zoneColor(r));
 const price = (p: number): string => (p >= 100 ? Math.round(p).toLocaleString('pl-PL') : p >= 1 ? fx(p, 2) : p.toPrecision(3).replace('.', ','));
@@ -62,9 +66,11 @@ export function mountAltSeason(el: HTMLElement): void {
     if (box && e) box.innerHTML = ethHtml(e);
   }).catch(() => undefined);
   el.innerHTML = `<div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Sezon altów</h2><span class="chip">Binance · CoinGecko</span></div>
+  <div class="pills" style="padding:0 12px">${([['index', 'Indeks'], ['adl', 'Szerokość rynku']] as const).map(([k, l]) => `<button data-asm="${k}" class="${k === asMode ? 'on' : ''}">${l}</button>`).join('')}</div>
   <div data-as-t style="padding:0 12px"></div><div data-as-ch style="padding:0 4px"></div><div class="sm" data-as-ro style="padding:4px 12px"></div><div data-as-eth style="padding:0 12px"></div><div data-as-eth2 style="padding:0 12px"></div>
   <details style="padding:0 12px"><summary class="sm">Jak czytać</summary><p class="sm">Indeks pokazuje, jaki procent z 50 największych altcoinów (bez stablecoinów, złota i tokenów opakowanych) zarobił w ostatnich 90 dniach więcej niż bitcoin. 75 i więcej to sezon altów, 25 i mniej to sezon bitcoina. W cyklach BTC sezony altów były krótkie i zwykle pod koniec hossy, a przez większość czasu alty traciły względem BTC. Lista monet z CoinGecko według kapitalizacji, ceny z Binance, więc monety spoza Binance są pomijane. Definicja publiczna (jak Blockchaincenter), liczona tutaj samodzielnie.</p></details></div>`;
   const chart = new MultiChart(el.querySelector<HTMLElement>('[data-as-ch]')!, [], { height: 170, xMode: 'time', fixedL: [0, 100], fmtL: (v) => fx(v, 0), hlinesL: [{ y: 75, color: '#ef4444' }, { y: 25, color: '#22c55e' }], readout: el.querySelector<HTMLElement>('[data-as-ro]'), view: [Date.now() - 365 * DAY, Date.now() + 5 * DAY] });
+  el.querySelectorAll<HTMLElement>('[data-asm]').forEach((b) => (b.onclick = () => { asMode = b.dataset.asm as typeof asMode; el.querySelectorAll('[data-asm]').forEach((x) => x.classList.toggle('on', x === b)); draw(); }));
   let d: AltCache | null = cachedAlt();
   let prog = '';
   const draw = (): void => {
@@ -80,6 +86,15 @@ export function mountAltSeason(el: HTMLElement): void {
     const max = s.reduce((a, p) => (p[1] > a[1] ? p : a), s[0]);
     t.innerHTML = `<div class="row" style="min-height:44px"><span>Indeks teraz<br><span class="sm">${d.n} monet · ${dateStr(d.at, true)}</span></span><span style="text-align:right"><b class="big">${Math.round(d.index)}</b><span class="sm">/100</span><br><span class="chip ${l.cls}">${l.label}</span></span></div>
     <p class="sm" style="margin:4px 0">${m30 == null ? '' : `30 dni temu: ${Math.round(m30)}. `}Najwyżej w roku: ${Math.round(max[1])} (${dateStr(max[0])}).</p>`;
+    const adl = d.adl ?? [], la = adl.at(-1), a90 = la ? changeOver(adl, 90) : null, b90 = pctOver(getData().closes, 90);
+    if (la && a90 != null) t.innerHTML += `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Linia zwyżek i zniżek, 90 dni<br><span class="sm">${a90 >= 0 ? 'częściej rosła większość altów' : 'częściej spadała większość altów'}, BTC w tym czasie ${b90 == null ? '—' : sgn(b90, 0, '%')}. ${b90 != null && b90 > 0 && a90 < 0 ? 'Rozjazd: BTC rośnie prawie sam, a taki wzrost bywa kruchy.' : b90 != null && b90 < 0 && a90 > 0 ? 'Rozjazd: alty trzymają się mimo słabszego BTC.' : 'Bez rozjazdu z BTC.'}</span></span><b>${sgn(a90, 0)}</b></div>`;
+    chart.setOptions(asMode === 'adl' ? { fixedL: undefined, hlinesL: [{ y: 0 }] } : { fixedL: [0, 100], hlinesL: [{ y: 75, color: '#ef4444' }, { y: 25, color: '#22c55e' }] });
+    if (asMode === 'adl') {
+      if (!adl.length) t.innerHTML += '<p class="sm">Szerokość rynku policzy się przy najbliższym odświeżeniu notowań.</p>';
+      else t.innerHTML += `<p class="sm">Każdego dnia dodaję liczbę altów, które urosły, i odejmuję te, które spadły. Lista to dzisiejsze największe monety, więc przeszłość wygląda trochę lepiej, niż była.</p>`;
+      chart.setSeries(adl.length ? [{ name: 'Zwyżki minus zniżki', color: '#a78bfa', pts: adl, axis: 'L', width: 2, fmt: (v) => sgn(v, 0) }, { name: 'BTC', color: '#f59e0b', pts: getData().closes.filter((p) => p[0] >= adl[0][0]), axis: 'R', fmt: (v) => Math.round(v).toLocaleString('pl-PL') + ' USD' }] : []);
+      return;
+    }
     chart.setSeries([{ name: 'Indeks altów', color: '#a78bfa', pts: s, axis: 'L', width: 2, fmt: (v) => fx(v, 0) }]);
   };
   void loadAlt(false, (n, all) => { prog = `Pobieram notowania… ${n}/${all}`; if (!d) draw(); }).then((x) => {

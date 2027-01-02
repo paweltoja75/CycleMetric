@@ -3246,3 +3246,399 @@ Wybicie szczytu w bessie okazuje się fałszywe|A breakout above the high in a b
 Odbicie w bessie zatrzymuje średnia #tygodni|The #week average stops bear market rallies
 Bessa kończy się pod ceną realizowaną|The bear market ends below the realized price
 Po kapitulacji BTC jeszcze kilka tygodni osuwa się w dół|After capitulation BTC drifts lower for a few more weeks
+# Paczka sugestii 1.69
+Po każdej podwyżce|After every hike
+Wrzesień|September
+Duża niepewność|High uncertainty
+Decyzja|Decision
+Mediana|Median
+W górę|Up
+Krzywa*|Curve*
+Podatki w grudniu|December taxes
+Stratni|Underwater
+Grudzień|December
+Styczeń|January
+Stracone lata BTC|Lost years of BTC
+Dni pod ceną realizowaną|Days below realized price
+Budowa centrów danych w USA|US data center construction
+Raty kredytów w dochodzie rodzin|Loan payments as a share of family income
+Realny dochód Amerykanów r/r|Real income of Americans y/y
+Caterpillar (barometr budowy)|Caterpillar (construction barometer)
+Zaliczki podatkowe w USA|US estimated tax payments
+BTC / energetyka|BTC / energy
+Aktywa dealerów r/r|Dealer assets y/y
+Dealerzy r/r|Dealers y/y
+Reverse repo|Reverse repo
+Realna stopa Fed|Real Fed rate
+Banki zaostrzają kredyt: w ilu sektorach|Banks tighten credit: in how many sectors
+żaden sektor nie jest wyraźnie zaostrzany|no sector is clearly tightening
+zaostrzają wszędzie naraz, to już szeroki problem|tightening everywhere at once, a broad problem
+zaostrzają w większości sektorów|tightening in most sectors
+zaostrzają tylko w części sektorów|tightening only in some sectors
+Duże i średnie firmy|Large and mid-size firms
+Małe firmy|Small firms
+Karty kredytowe|Credit cards
+Kredyty na auta|Car loans
+Kredyt prywatny i banki|Private credit and banks
+skrajna słabość, tak wygląda początek kłopotów|extreme weakness, this is how trouble starts
+wyraźna słabość przynajmniej w jednym miejscu|clear weakness in at least one place
+lekko słabiej niż zwykle|slightly weaker than usual
+bez oznak kłopotów|no signs of trouble
+Pożyczki lewarowane do bonów|Leveraged loans vs T-bills
+Indeks|Index
+Szerokość rynku|Market breadth
+Zwyżki minus zniżki|Advances minus declines
+Trudność wydobycia|Mining difficulty
+Trudność|Difficulty
+Moc sieci|Hashrate
+Strefa wyjścia na zero|Break-even zone
+w strefie|in the zone
+poza strefą|outside the zone
+Zarządzający aktywami|Asset managers
+Fundusze lewarowane|Leveraged funds
+Kto gra na CME|Who trades on CME
+Baza CME wokół Świąt|CME basis around Christmas
+Czy latem jest spokojniej|Is summer calmer
+Wahania latem|Summer volatility
+Reszta roku|Rest of year
+Obrót latem|Summer turnover
+Przekroczony:|Crossed:
+fundusze oddają BTC tak szybko, jak w najgorszych #% historii.|funds are selling BTC as fast as in the worst #% of history.
+ETF według miesięcy i w Święta|ETF by month and around Christmas
+średnie z pełnych miesięcy|averages of full months
+Cały rok, BTC|Full year, BTC
+Święta|Christmas
+#sesje przed|#sessions before
+#XII–#I|#Dec–#Jan
+Kapitulacja z apatii|Capitulation by apathy
+Ciche dno wymaga wszystkich trzech naraz.|A quiet bottom needs all three at once.
+Ciche dno: nikt nie patrzy i nikt nie panikuje. Tak bywało pod koniec bess, ale może trwać miesiącami.|A quiet bottom: nobody is watching and nobody panics. This happened late in bear markets, but it can last for months.
+Słowa paniki w prasie|Panic words in the press
+Coinbase w App Store (USA)|Coinbase in the App Store (US)
+poza #|outside #
+#miejsce|no. #
+Udział kontraktów w obrocie|Futures share of turnover
+Kto był pilniejszy w #dniach (CVD)|Who was more eager over #days (CVD)
+Finansowanie: giełda a DEX|Funding: exchange vs DEX
+Spot czy dźwignia|Spot or leverage
+skąd bierze się ruch ceny|where the price move comes from
+Kupują monety, a kontrakty sprzedają: zdrowszy rodzaj popytu.|Coins are bought while futures are sold: a healthier kind of demand.
+Kupują tylko kontrakty, monety są sprzedawane: ruch na dźwigni.|Only futures are bought, coins are sold: a move on leverage.
+Przewaga kupujących po obu stronach.|Buyers dominate on both sides.
+Przewaga sprzedających po obu stronach.|Sellers dominate on both sides.
+Niepewność polityki Fed (EPU)|Fed policy uncertainty (EPU)
+Napięcie geopolityczne (EPU, bezpieczeństwo)|Geopolitical tension (EPU, security)
+Kiedy zmienię zdanie:|When I will change my mind:
+Kiedy zmienię zdanie: jaki sygnał obali tezę i co wtedy|When I will change my mind: which signal breaks the thesis and what then
+Czekam na dane FRED (stopa Fed) i ceny BTC.|Waiting for FRED data (Fed rate) and BTC prices.
+Czekam na ceny XLE.|Waiting for XLE prices.
+brak takich lat|no such years
+Od #r. nie było takiej podwyżki.|There has been no such hike since #
+Szerokość rynku policzy się przy najbliższym odświeżeniu notowań.|Market breadth will be computed at the next price refresh.
+Dużo stratnych (ponad połowa dni roku drożej)|Many underwater (most days of the year were pricier)
+Mało stratnych|Few underwater
+Oś lewa: VIX, czyli nerwowość akcji; przy skokach VIX BTC zwykle mocniej trzyma się Nasdaq.|Left axis: VIX, stock market fear; when VIX jumps, BTC usually sticks closer to the Nasdaq.
+Oś lewa: banki USA (BKX) do S&P #= rok temu; spadek = rynek boi się o banki.|Left axis: US banks (BKX) vs S&P #= a year ago; a fall means the market worries about banks.
+Oś lewa: asymetria Down/Up Beta vs Nasdaq (> #= słabość relatywna krypto).|Left axis: Down/Up Beta asymmetry vs Nasdaq (> #= relative crypto weakness).
+Oś prawa: korelacja (−#do +#).|Right axis: correlation (−#to +#).
+Banki do S&P #|Banks vs S&P #
+Spółki BDC do S&P #|BDC companies vs S&P #
+Banki USA do S&P #|US banks vs S&P #
+Średnia #mies.|#mo average
+Średnia #mies.:|#mo average:
+Bon #M − Fed|#M bill − Fed
+Bon #M minus dolna stopa Fed|#M bill minus the lower Fed rate
+Bon #M minus dolna stopa Fed:|#M bill minus the lower Fed rate:
+Próg dużego odpływu (#sesji)|Large outflow threshold (#sessions)
+Utracona dekada: akcje po #r. i BTC|The lost decade: stocks after #and BTC
+S&P #(XI #)|S&P #(Nov #)
+#IV|Apr #
+#XII|Dec #
+Nieprzekroczony. Próg to najgorsze #% wszystkich okien #sesji.|Not crossed. The threshold is the worst #% of all #-session windows.
+Nieprzekroczony. Próg to najgorsze #% wszystkich okien #sesji, ostatnio przebity #|Not crossed. The threshold is the worst #% of all #session windows, last broken on #
+Próg to najgorsze #% wszystkich okien #sesji.|The threshold is the worst #% of all #session windows.
+Próg to najgorsze #% wszystkich okien #sesji, ostatnio przebity #|The threshold is the worst #% of all #session windows, last broken on #
+W nawiasie liczba lat. Liczę tylko pełne miesiące. ETF działają od stycznia #r., więc #albo #lata to jeszcze nie reguła. Stablecoiny: zmiana podaży w tym samym oknie, w dolarach.|Number of years in brackets. Only full months count. The ETFs started in January #so #or #years are not a rule yet. Stablecoins: change in supply in the same window, in dollars.
+Procent banków, które zaostrzają warunki, minus tych, które je łagodzą (ankieta Fed, raz na kwartał). Liczę sektor, gdy przewaga wynosi co najmniej #punktów. Kłopot jednego sektora zwykle mija; zaostrzanie wszędzie naraz poprzedzało recesje.|Percentage of banks tightening terms minus those easing them (Fed survey, quarterly). A sector counts when the lead is at least #points. Trouble in one sector usually passes; tightening everywhere at once came before recessions.
+σ mówi, jak daleko proporcja odeszła od swojej średniej z #sesji: −#σ to lekka słabość, −#σ ostrzeżenie, −#σ zdarza się rzadko. Ocena #–#przy średniej, #przy −#σ. Kredyt prywatny nie ma dziennych cen, więc zastępują go fundusze giełdowe FLBL (pożyczki firm zadłużonych) i BIZD (spółki, które takich pożyczek udzielają). Kursy bez dywidend, dlatego oba z czasem lekko opadają.|σ says how far the ratio has moved from its average of #sessions: −#σ is mild weakness, −#σ a warning, −#σ is rare. Score #–#at the average, #at −#σ. Private credit has no daily prices, so two listed funds stand in for it: FLBL (loans to indebted firms) and BIZD (companies that give such loans). Prices exclude dividends, so both drift down slightly over time.
+Ceny po odjęciu inflacji (CPI), bez dywidend. W latach #akcje długo wyglądały na stabilne w dolarach, a realnie traciły, bo inflacja wracała falami. To przykład, jak długo może trwać stanie w miejscu, a nie prognoza dla BTC.|Prices after inflation (CPI), without dividends. In the 1970s stocks long looked stable in dollars but lost value in real terms, because inflation came back in waves. This is an example of how long standing still can last, not a forecast for BTC.
+Dzień #to zamknięcie BTC w dniu decyzji. Podwyżki idą seriami, więc okna nachodzą na siebie i jedna bessa liczy się wiele razy: liczba podwyżek: #ale różnych lat tylko #Duża niepewność = indeks niepewności polityki Fed wyższy niż jego mediana do tamtej pory. * zmiana #Y−#Y w #dni przed decyzją, w punktach procentowych; plus = krzywa się stromi.|Day #is the BTC close on the decision day. Hikes come in series, so the windows overlap and one bear market counts many times: number of hikes: #but distinct years only #High uncertainty = the Fed policy uncertainty index above its median up to that time. * change in #Y−#Y over the #days before the decision, in percentage points; plus = the curve steepens.
+Sezonowość wokół Świąt: znormalizowana ścieżka ceny od -#do +#dni względem #grudnia (#XII = #×).|Seasonality around Christmas: normalized price path from -#to +#days relative to December #(Dec #= #×).
+Stratni: jaka część dni od stycznia do listopada miała cenę wyższą niż #grudnia, czyli ilu tegorocznych kupujących może sprzedać ze stratą i odliczyć ją od podatku. To przybliżenie, bo każdy dzień liczy się tak samo. Grupy są małe i mediana zmienia się po każdym roku, więc traktuj to jako opis, nie regułę.|Underwater: the share of days from January to November with a price higher than on December #that is, how many of this year's buyers can sell at a loss and deduct it from tax. This is an approximation, because every day counts the same. The groups are small and the median changes every year, so treat it as a description, not a rule.
+Cztery razy w roku firmy i osoby w USA płacą zaliczki (#IV także roczne rozliczenie). Pieniądze trafiają na konto rządu w Fed, więc płynność na chwilę spada, a część osób sprzedaje BTC na podatek. Kilkanaście lat to mała próba, wynik traktuj jako ciekawostkę.|Four times a year US firms and people make estimated tax payments (on April #also the annual return). The money goes to the government's account at the Fed, so liquidity dips briefly and some people sell BTC to pay tax. A dozen or so years is a small sample, so treat the result as a curiosity.
+BTC do spółek energetycznych (XLE). Spada = pieniądze idą z ryzyka do energii, typowe dla późnego cyklu i inflacji.|BTC vs energy companies (XLE). Falling = money moves from risk to energy, typical of a late cycle and inflation.
+Każdego dnia dodaję liczbę altów, które urosły, i odejmuję te, które spadły. Lista to dzisiejsze największe monety, więc przeszłość wygląda trochę lepiej, niż była.|Each day the number of altcoins that rose is added and those that fell are subtracted. The list is today's largest coins, so the past looks a little better than it was.
+Lato to czerwiec, lipiec i sierpień. Wahania: roczna zmienność dziennych zmian ceny. Obrót: średni dzień latem, gdy średni dzień reszty roku to #%. Przy małym obrocie nawet niewielkie zlecenia ruszają ceną, więc letnie wybicia łatwiej okazują się fałszywe.|Summer is June, July and August. Volatility: annualized volatility of daily price changes. Turnover: an average summer day, when an average day of the rest of the year is #%. With low turnover even small orders move the price, so summer breakouts more often turn out false.
+Spadek bazy po Świętach oznacza mniejszy apetyt na dźwignię. Darmowe dane sięgają tylko #lat wstecz.|A lower basis after Christmas means less appetite for leverage. Free data goes back only #years.
+Fioletowa: ryzyko społeczne #–#(lewa oś). Niebieska linia #= apatia, czerwona #= euforia uwagi. Kropki: cena BTC w kolejnych miesiącach, pokolorowana poziomem uwagi (od zielonego, gdy nikt nie patrzy, do czerwonego w euforii; szare = brak danych). Wynik zasila też Obserwację dna i szczytu w Kompasie.|Purple: social risk #–#(left axis). Blue line #= apathy, red #= euphoric attention. Dots: BTC price month by month, colored by the level of attention (from green, when nobody is watching, to red in euphoria; gray = no data). The result also feeds the bottom and top watch in the Compass.
+Cena jest nad wszystkimi średnimi kosztami, więc z góry nie ma strefy wyjścia na zero. To przybliżenie ze średnich; dokładny rozkład cen zakupu jest płatny.|The price is above all average costs, so there is no break-even zone overhead. This is an approximation from averages; the exact distribution of purchase prices is paid data.
+Poniżej stopy Fed: wszyscy chcą bonów, brakuje bezpiecznego zabezpieczenia. Tak bywało przed napięciami.|Below the Fed rate: everyone wants T-bills, safe collateral is scarce. This happened before periods of stress.
+Wyraźnie powyżej: bonów jest dużo albo gotówki mało.|Clearly above: plenty of T-bills or little cash.
+W normie.|Normal.
+· #(trwa)|· #(ongoing)
+#roku|#years
+#z #|#of #
+indeks z artykułów o stopach i banku centralnym; wysoko = duzi inwestorzy odkładają decyzje · #· ocena #|index built from articles on rates and the central bank; high = big investors postpone decisions · #· score #
+indeks z artykułów o wojnach, terroryzmie i obronie USA; zastępuje ręczną listę wydarzeń · #· ocena #|index built from articles on war, terrorism and US defense; replaces a manual list of events · #· score #
+Dzisiejsza cena po odjęciu inflacji była już #Od realnego szczytu (#) jest +#%. Pełny pasek to #lat, czyli utracona dekada.|Today's price after inflation was already seen on #From the real peak (#) it is +#%. A full bar is #years, a lost decade.
+Dzisiejsza cena po odjęciu inflacji była już #Od realnego szczytu (#) jest −#%. Pełny pasek to #lat, czyli utracona dekada.|Today's price after inflation was already seen on #From the real peak (#) it is −#%. A full bar is #years, a lost decade.
+Średnio w bessie #dni (#). Najgłębiej teraz +#% pod średnim kosztem wszystkich monet.|On average #days per bear market (#). Deepest now +#% below the average cost of all coins.
+Średnio w bessie #dni (#). Najgłębiej teraz −#% pod średnim kosztem wszystkich monet.|On average #days per bear market (#). Deepest now −#% below the average cost of all coins.
+Średnio w bessie #dni (#). W tym cyklu cena jeszcze tam nie zeszła; wcześniej zeszła w #z #bess.|On average #days per bear market (#). In this cycle the price has not gone there yet; earlier it did in #of #bear markets.
+w tempie rocznym · r/r +#%, najszybciej +#% (#). Budowa już maleje: wyhamowanie CapEx AI. Same budynki, bez serwerów (Census, #).|annual rate · y/y +#%, fastest +#% (#). Construction is already shrinking: AI CapEx is slowing. Buildings only, without servers (Census, #).
+w tempie rocznym · r/r +#%, najszybciej +#% (#). Wciąż rośnie, ale wolniej niż pół roku temu. Same budynki, bez serwerów (Census, #).|annual rate · y/y +#%, fastest +#% (#). Still growing, but slower than half a year ago. Buildings only, without servers (Census, #).
+w tempie rocznym · r/r +#%, najszybciej +#% (#). Rośnie coraz szybciej. Same budynki, bez serwerów (Census, #).|annual rate · y/y +#%, fastest +#% (#). Growing faster and faster. Buildings only, without servers (Census, #).
+w tempie rocznym · r/r +#%, najszybciej −#% (#). Budowa już maleje: wyhamowanie CapEx AI. Same budynki, bez serwerów (Census, #).|annual rate · y/y +#%, fastest −#% (#). Construction is already shrinking: AI CapEx is slowing. Buildings only, without servers (Census, #).
+w tempie rocznym · r/r +#%, najszybciej −#% (#). Wciąż rośnie, ale wolniej niż pół roku temu. Same budynki, bez serwerów (Census, #).|annual rate · y/y +#%, fastest −#% (#). Still growing, but slower than half a year ago. Buildings only, without servers (Census, #).
+w tempie rocznym · r/r +#%, najszybciej −#% (#). Rośnie coraz szybciej. Same budynki, bez serwerów (Census, #).|annual rate · y/y +#%, fastest −#% (#). Growing faster and faster. Buildings only, without servers (Census, #).
+w tempie rocznym · r/r −#%, najszybciej +#% (#). Budowa już maleje: wyhamowanie CapEx AI. Same budynki, bez serwerów (Census, #).|annual rate · y/y −#%, fastest +#% (#). Construction is already shrinking: AI CapEx is slowing. Buildings only, without servers (Census, #).
+w tempie rocznym · r/r −#%, najszybciej +#% (#). Wciąż rośnie, ale wolniej niż pół roku temu. Same budynki, bez serwerów (Census, #).|annual rate · y/y −#%, fastest +#% (#). Still growing, but slower than half a year ago. Buildings only, without servers (Census, #).
+w tempie rocznym · r/r −#%, najszybciej +#% (#). Rośnie coraz szybciej. Same budynki, bez serwerów (Census, #).|annual rate · y/y −#%, fastest +#% (#). Growing faster and faster. Buildings only, without servers (Census, #).
+w tempie rocznym · r/r −#%, najszybciej −#% (#). Budowa już maleje: wyhamowanie CapEx AI. Same budynki, bez serwerów (Census, #).|annual rate · y/y −#%, fastest −#% (#). Construction is already shrinking: AI CapEx is slowing. Buildings only, without servers (Census, #).
+w tempie rocznym · r/r −#%, najszybciej −#% (#). Wciąż rośnie, ale wolniej niż pół roku temu. Same budynki, bez serwerów (Census, #).|annual rate · y/y −#%, fastest −#% (#). Still growing, but slower than half a year ago. Buildings only, without servers (Census, #).
+w tempie rocznym · r/r −#%, najszybciej −#% (#). Rośnie coraz szybciej. Same budynki, bez serwerów (Census, #).|annual rate · y/y −#%, fastest −#% (#). Growing faster and faster. Buildings only, without servers (Census, #).
+#mld USD|USD #bn
++#pp przez rok. Wyżej niż w #% kwartałów od #r. Ciężar rat szybko rośnie, a to zwykle hamuje zakupy. (#)|+#pp over a year. Higher than in #% of quarters since #The burden of payments is growing fast, which usually slows spending. (#)
++#pp przez rok. Wyżej niż w #% kwartałów od #r. Ciężar rat nie rośnie szybko. (#)|+#pp over a year. Higher than in #% of quarters since #The burden of payments is not growing fast. (#)
+−#pp przez rok. Wyżej niż w #% kwartałów od #r. Ciężar rat szybko rośnie, a to zwykle hamuje zakupy. (#)|−#pp over a year. Higher than in #% of quarters since #The burden of payments is growing fast, which usually slows spending. (#)
+−#pp przez rok. Wyżej niż w #% kwartałów od #r. Ciężar rat nie rośnie szybko. (#)|−#pp over a year. Higher than in #% of quarters since #The burden of payments is not growing fast. (#)
+Wyżej niż w #% kwartałów od #r. Ciężar rat szybko rośnie, a to zwykle hamuje zakupy. (#)|Higher than in #% of quarters since #The burden of payments is growing fast, which usually slows spending. (#)
+Wyżej niż w #% kwartałów od #r. Ciężar rat nie rośnie szybko. (#)|Higher than in #% of quarters since #The burden of payments is not growing fast. (#)
+po podatkach i po inflacji. Spada: konsument ma mniej do wydania. (#)|after tax and inflation. Falling: consumers have less to spend. (#)
+po podatkach i po inflacji. Rośnie słabo. (#)|after tax and inflation. Growing slowly. (#)
+po podatkach i po inflacji. Rośnie i wspiera zakupy. (#)|after tax and inflation. Growing and supporting spending. (#)
+Wydatki Amerykanów: rok powyborczy|Americans' spending: post-election year
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. midterm +#%, przedwyborczy +#%, wyborczy +#%.|median real growth in such years (#since #), a typical year +#%. midterm +#%, pre-election +#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. midterm +#%, przedwyborczy +#%, wyborczy −#%.|median real growth in such years (#since #), a typical year +#%. midterm +#%, pre-election +#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. midterm +#%, przedwyborczy −#%, wyborczy +#%.|median real growth in such years (#since #), a typical year +#%. midterm +#%, pre-election −#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. midterm +#%, przedwyborczy −#%, wyborczy −#%.|median real growth in such years (#since #), a typical year +#%. midterm +#%, pre-election −#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. midterm −#%, przedwyborczy +#%, wyborczy +#%.|median real growth in such years (#since #), a typical year +#%. midterm −#%, pre-election +#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. midterm −#%, przedwyborczy +#%, wyborczy −#%.|median real growth in such years (#since #), a typical year +#%. midterm −#%, pre-election +#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. midterm −#%, przedwyborczy −#%, wyborczy +#%.|median real growth in such years (#since #), a typical year +#%. midterm −#%, pre-election −#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. midterm −#%, przedwyborczy −#%, wyborczy −#%.|median real growth in such years (#since #), a typical year +#%. midterm −#%, pre-election −#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. midterm +#%, przedwyborczy +#%, wyborczy +#%.|median real growth in such years (#since #), a typical year −#%. midterm +#%, pre-election +#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. midterm +#%, przedwyborczy +#%, wyborczy −#%.|median real growth in such years (#since #), a typical year −#%. midterm +#%, pre-election +#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. midterm +#%, przedwyborczy −#%, wyborczy +#%.|median real growth in such years (#since #), a typical year −#%. midterm +#%, pre-election −#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. midterm +#%, przedwyborczy −#%, wyborczy −#%.|median real growth in such years (#since #), a typical year −#%. midterm +#%, pre-election −#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. midterm −#%, przedwyborczy +#%, wyborczy +#%.|median real growth in such years (#since #), a typical year −#%. midterm −#%, pre-election +#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. midterm −#%, przedwyborczy +#%, wyborczy −#%.|median real growth in such years (#since #), a typical year −#%. midterm −#%, pre-election +#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. midterm −#%, przedwyborczy −#%, wyborczy +#%.|median real growth in such years (#since #), a typical year −#%. midterm −#%, pre-election −#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. midterm −#%, przedwyborczy −#%, wyborczy −#%.|median real growth in such years (#since #), a typical year −#%. midterm −#%, pre-election −#%, election −#%.
+Wydatki Amerykanów: rok midterm|Americans' spending: midterm year
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy +#%, przedwyborczy +#%, wyborczy +#%.|median real growth in such years (#since #), a typical year +#%. post-election +#%, pre-election +#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy +#%, przedwyborczy +#%, wyborczy −#%.|median real growth in such years (#since #), a typical year +#%. post-election +#%, pre-election +#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy +#%, przedwyborczy −#%, wyborczy +#%.|median real growth in such years (#since #), a typical year +#%. post-election +#%, pre-election −#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy +#%, przedwyborczy −#%, wyborczy −#%.|median real growth in such years (#since #), a typical year +#%. post-election +#%, pre-election −#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy −#%, przedwyborczy +#%, wyborczy +#%.|median real growth in such years (#since #), a typical year +#%. post-election −#%, pre-election +#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy −#%, przedwyborczy +#%, wyborczy −#%.|median real growth in such years (#since #), a typical year +#%. post-election −#%, pre-election +#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy −#%, przedwyborczy −#%, wyborczy +#%.|median real growth in such years (#since #), a typical year +#%. post-election −#%, pre-election −#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy −#%, przedwyborczy −#%, wyborczy −#%.|median real growth in such years (#since #), a typical year +#%. post-election −#%, pre-election −#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy +#%, przedwyborczy +#%, wyborczy +#%.|median real growth in such years (#since #), a typical year −#%. post-election +#%, pre-election +#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy +#%, przedwyborczy +#%, wyborczy −#%.|median real growth in such years (#since #), a typical year −#%. post-election +#%, pre-election +#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy +#%, przedwyborczy −#%, wyborczy +#%.|median real growth in such years (#since #), a typical year −#%. post-election +#%, pre-election −#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy +#%, przedwyborczy −#%, wyborczy −#%.|median real growth in such years (#since #), a typical year −#%. post-election +#%, pre-election −#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy −#%, przedwyborczy +#%, wyborczy +#%.|median real growth in such years (#since #), a typical year −#%. post-election −#%, pre-election +#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy −#%, przedwyborczy +#%, wyborczy −#%.|median real growth in such years (#since #), a typical year −#%. post-election −#%, pre-election +#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy −#%, przedwyborczy −#%, wyborczy +#%.|median real growth in such years (#since #), a typical year −#%. post-election −#%, pre-election −#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy −#%, przedwyborczy −#%, wyborczy −#%.|median real growth in such years (#since #), a typical year −#%. post-election −#%, pre-election −#%, election −#%.
+Wydatki Amerykanów: rok przedwyborczy|Americans' spending: pre-election year
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy +#%, midterm +#%, wyborczy +#%.|median real growth in such years (#since #), a typical year +#%. post-election +#%, midterm +#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy +#%, midterm +#%, wyborczy −#%.|median real growth in such years (#since #), a typical year +#%. post-election +#%, midterm +#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy +#%, midterm −#%, wyborczy +#%.|median real growth in such years (#since #), a typical year +#%. post-election +#%, midterm −#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy +#%, midterm −#%, wyborczy −#%.|median real growth in such years (#since #), a typical year +#%. post-election +#%, midterm −#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy −#%, midterm +#%, wyborczy +#%.|median real growth in such years (#since #), a typical year +#%. post-election −#%, midterm +#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy −#%, midterm +#%, wyborczy −#%.|median real growth in such years (#since #), a typical year +#%. post-election −#%, midterm +#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy −#%, midterm −#%, wyborczy +#%.|median real growth in such years (#since #), a typical year +#%. post-election −#%, midterm −#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy −#%, midterm −#%, wyborczy −#%.|median real growth in such years (#since #), a typical year +#%. post-election −#%, midterm −#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy +#%, midterm +#%, wyborczy +#%.|median real growth in such years (#since #), a typical year −#%. post-election +#%, midterm +#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy +#%, midterm +#%, wyborczy −#%.|median real growth in such years (#since #), a typical year −#%. post-election +#%, midterm +#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy +#%, midterm −#%, wyborczy +#%.|median real growth in such years (#since #), a typical year −#%. post-election +#%, midterm −#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy +#%, midterm −#%, wyborczy −#%.|median real growth in such years (#since #), a typical year −#%. post-election +#%, midterm −#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy −#%, midterm +#%, wyborczy +#%.|median real growth in such years (#since #), a typical year −#%. post-election −#%, midterm +#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy −#%, midterm +#%, wyborczy −#%.|median real growth in such years (#since #), a typical year −#%. post-election −#%, midterm +#%, election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy −#%, midterm −#%, wyborczy +#%.|median real growth in such years (#since #), a typical year −#%. post-election −#%, midterm −#%, election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy −#%, midterm −#%, wyborczy −#%.|median real growth in such years (#since #), a typical year −#%. post-election −#%, midterm −#%, election −#%.
+Wydatki Amerykanów: rok wyborczy|Americans' spending: election year
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy +#%, midterm +#%, przedwyborczy +#%.|median real growth in such years (#since #), a typical year +#%. post-election +#%, midterm +#%, pre-election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy +#%, midterm +#%, przedwyborczy −#%.|median real growth in such years (#since #), a typical year +#%. post-election +#%, midterm +#%, pre-election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy +#%, midterm −#%, przedwyborczy +#%.|median real growth in such years (#since #), a typical year +#%. post-election +#%, midterm −#%, pre-election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy +#%, midterm −#%, przedwyborczy −#%.|median real growth in such years (#since #), a typical year +#%. post-election +#%, midterm −#%, pre-election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy −#%, midterm +#%, przedwyborczy +#%.|median real growth in such years (#since #), a typical year +#%. post-election −#%, midterm +#%, pre-election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy −#%, midterm +#%, przedwyborczy −#%.|median real growth in such years (#since #), a typical year +#%. post-election −#%, midterm +#%, pre-election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy −#%, midterm −#%, przedwyborczy +#%.|median real growth in such years (#since #), a typical year +#%. post-election −#%, midterm −#%, pre-election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok +#%. powyborczy −#%, midterm −#%, przedwyborczy −#%.|median real growth in such years (#since #), a typical year +#%. post-election −#%, midterm −#%, pre-election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy +#%, midterm +#%, przedwyborczy +#%.|median real growth in such years (#since #), a typical year −#%. post-election +#%, midterm +#%, pre-election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy +#%, midterm +#%, przedwyborczy −#%.|median real growth in such years (#since #), a typical year −#%. post-election +#%, midterm +#%, pre-election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy +#%, midterm −#%, przedwyborczy +#%.|median real growth in such years (#since #), a typical year −#%. post-election +#%, midterm −#%, pre-election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy +#%, midterm −#%, przedwyborczy −#%.|median real growth in such years (#since #), a typical year −#%. post-election +#%, midterm −#%, pre-election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy −#%, midterm +#%, przedwyborczy +#%.|median real growth in such years (#since #), a typical year −#%. post-election −#%, midterm +#%, pre-election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy −#%, midterm +#%, przedwyborczy −#%.|median real growth in such years (#since #), a typical year −#%. post-election −#%, midterm +#%, pre-election −#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy −#%, midterm −#%, przedwyborczy +#%.|median real growth in such years (#since #), a typical year −#%. post-election −#%, midterm −#%, pre-election +#%.
+mediana realnego wzrostu w takich latach (#od #r.), zwykły rok −#%. powyborczy −#%, midterm −#%, przedwyborczy −#%.|median real growth in such years (#since #), a typical year −#%. post-election −#%, midterm −#%, pre-election −#%.
+Obsunięcie od szczytu #tyg.. Względem S&P #w #mies.: +#%. Słabnie na tle rynku: uważaj na spowolnienie w budowie i przemyśle.|Drawdown from the #-week high. Relative to the S&P #over #months: +#%. Weaker than the market: watch for a slowdown in construction and industry.
+Obsunięcie od szczytu #tyg.. Względem S&P #w #mies.: +#%. Trzyma się nie gorzej niż rynek.|Drawdown from the #-week high. Relative to the S&P #over #months: +#%. Holding up no worse than the market.
+Obsunięcie od szczytu #tyg.. Względem S&P #w #mies.: −#%. Słabnie na tle rynku: uważaj na spowolnienie w budowie i przemyśle.|Drawdown from the #-week high. Relative to the S&P #over #months: −#%. Weaker than the market: watch for a slowdown in construction and industry.
+Obsunięcie od szczytu #tyg.. Względem S&P #w #mies.: −#%. Trzyma się nie gorzej niż rynek.|Drawdown from the #-week high. Relative to the S&P #over #months: −#%. Holding up no worse than the market.
+Obsunięcie od szczytu #tyg., krzyż śmierci SMA#/#Względem S&P #w #mies.: +#%. Słabnie na tle rynku: uważaj na spowolnienie w budowie i przemyśle.|Drawdown from the #week high, death cross SMA#/#Relative to the S&P #over #months: +#%. Weaker than the market: watch for a slowdown in construction and industry.
+Obsunięcie od szczytu #tyg., krzyż śmierci SMA#/#Względem S&P #w #mies.: +#%. Trzyma się nie gorzej niż rynek.|Drawdown from the #week high, death cross SMA#/#Relative to the S&P #over #months: +#%. Holding up no worse than the market.
+Obsunięcie od szczytu #tyg., krzyż śmierci SMA#/#Względem S&P #w #mies.: −#%. Słabnie na tle rynku: uważaj na spowolnienie w budowie i przemyśle.|Drawdown from the #week high, death cross SMA#/#Relative to the S&P #over #months: −#%. Weaker than the market: watch for a slowdown in construction and industry.
+Obsunięcie od szczytu #tyg., krzyż śmierci SMA#/#Względem S&P #w #mies.: −#%. Trzyma się nie gorzej niż rynek.|Drawdown from the #week high, death cross SMA#/#Relative to the S&P #over #months: −#%. Holding up no worse than the market.
+BTC zwykle: #dni przed +#%, #dni po +#% (mediana z #lat)|BTC usually: #days before +#%, #days after +#% (median of #years)
+BTC zwykle: #dni przed +#%, #dni po −#% (mediana z #lat)|BTC usually: #days before +#%, #days after −#% (median of #years)
+BTC zwykle: #dni przed −#%, #dni po +#% (mediana z #lat)|BTC usually: #days before −#%, #days after +#% (median of #years)
+BTC zwykle: #dni przed −#%, #dni po −#% (mediana z #lat)|BTC usually: #days before −#%, #days after −#% (median of #years)
+Dziś +#σ od średniej z #miesięcy.|Today +#σ from the #month average.
+Dziś −#σ od średniej z #miesięcy.|Today −#σ from the #month average.
+W zwykłym zakresie. Pasy: ±#σ i ±#σ, liczone w logarytmach.|Within the usual range. Bands: ±#σ and ±#σ, computed in logarithms.
+BTC jest wyjątkowo słaby wobec energetyki; w takich miejscach kończyły się bessy, ale dopiero zwrot w górę to potwierdza. Pasy: ±#σ i ±#σ, liczone w logarytmach.|BTC is exceptionally weak vs energy; bear markets ended in such places, but only a turn upward confirms it. Bands: ±#σ and ±#σ, computed in logarithms.
+BTC jest wyjątkowo mocny wobec energetyki; tak bywało blisko szczytów. Pasy: ±#σ i ±#σ, liczone w logarytmach.|BTC is exceptionally strong vs energy; this happened near tops. Bands: ±#σ and ±#σ, computed in logarithms.
+średnio z #sesji +#pb · #|average of #sessions +#bp · #
+średnio z #sesji −#pb · #|average of #sessions −#bp · #
++#pb|+#bp
+−#pb|−#bp
+środek przedziału minus bazowa PCE r/r · realna neutralna #%, po odjęciu inflacji stopa naprawdę hamuje. BTC po każdej podwyżce: Porównywarka → Od cyklu Fed.|midpoint of the range minus core PCE y/y · real neutral #%, after inflation the rate really slows the economy. BTC after every hike: Cycle comparison → From the Fed cycle.
+środek przedziału minus bazowa PCE r/r · realna neutralna #%, po odjęciu inflacji stopa nadal pobudza, nawet jeśli nominalnie wygląda wysoko. BTC po każdej podwyżce: Porównywarka → Od cyklu Fed.|midpoint of the range minus core PCE y/y · real neutral #%, after inflation the rate still stimulates, even if it looks high in nominal terms. BTC after every hike: Cycle comparison → From the Fed cycle.
+środek przedziału minus bazowa PCE r/r · realna neutralna #%, po odjęciu inflacji stopa jest blisko neutralnej. BTC po każdej podwyżce: Porównywarka → Od cyklu Fed.|midpoint of the range minus core PCE y/y · real neutral #%, after inflation the rate is close to neutral. BTC after every hike: Cycle comparison → From the Fed cycle.
+poprzednio +#% ·|previously +#% ·
+poprzednio −#% ·|previously −#% ·
+Duże i średnie firmy · #|Large and mid-size firms · #
+Małe firmy · #|Small firms · #
+Karty kredytowe · #|Credit cards · #
+Kredyty na auta · #|Car loans · #
+częściej rosła większość altów, BTC w tym czasie +#%. Bez rozjazdu z BTC.|most altcoins rose more often, BTC over that time +#%. No divergence from BTC.
+częściej spadała większość altów, BTC w tym czasie +#%. Bez rozjazdu z BTC.|most altcoins fell more often, BTC over that time +#%. No divergence from BTC.
+częściej rosła większość altów, BTC w tym czasie −#%. Bez rozjazdu z BTC.|most altcoins rose more often, BTC over that time −#%. No divergence from BTC.
+częściej spadała większość altów, BTC w tym czasie −#%. Bez rozjazdu z BTC.|most altcoins fell more often, BTC over that time −#%. No divergence from BTC.
+częściej rosła większość altów, BTC w tym czasie +#%. Rozjazd: BTC rośnie prawie sam, a taki wzrost bywa kruchy.|most altcoins rose more often, BTC over that time +#%. Divergence: BTC rises almost alone, and such a rise can be fragile.
+częściej spadała większość altów, BTC w tym czasie +#%. Rozjazd: BTC rośnie prawie sam, a taki wzrost bywa kruchy.|most altcoins fell more often, BTC over that time +#%. Divergence: BTC rises almost alone, and such a rise can be fragile.
+częściej rosła większość altów, BTC w tym czasie −#%. Rozjazd: alty trzymają się mimo słabszego BTC.|most altcoins rose more often, BTC over that time −#%. Divergence: altcoins hold up despite a weaker BTC.
+częściej spadała większość altów, BTC w tym czasie −#%. Rozjazd: alty trzymają się mimo słabszego BTC.|most altcoins fell more often, BTC over that time −#%. Divergence: altcoins hold up despite a weaker BTC.
+Linia zwyżek i zniżek, #dni|Advance/decline line, #days
+ostatnia korekta +#% (#) · rok +#%. W #latach bez spadku o #% i więcej. Kopacze wyłączają maszyny: presja na sprzedaż, zwykle bliżej dna niż szczytu.|last adjustment +#% (#) · year +#%. In #years no drop of #% or more. Miners switch machines off: selling pressure, usually closer to a bottom than a top.
+ostatnia korekta +#% (#) · rok +#%. W #latach bez spadku o #% i więcej. Niżej niż rok temu, co zdarza się rzadko: kopacze są pod presją.|last adjustment +#% (#) · year +#%. In #years no drop of #% or more. Lower than a year ago, which is rare: miners are under pressure.
+ostatnia korekta +#% (#) · rok +#%. W #latach bez spadku o #% i więcej. Kopacze nie uciekają z sieci.|last adjustment +#% (#) · year +#%. In #years no drop of #% or more. Miners are not leaving the network.
+ostatnia korekta +#% (#) · rok −#%. W #latach bez spadku o #% i więcej. Kopacze wyłączają maszyny: presja na sprzedaż, zwykle bliżej dna niż szczytu.|last adjustment +#% (#) · year −#%. In #years no drop of #% or more. Miners switch machines off: selling pressure, usually closer to a bottom than a top.
+ostatnia korekta +#% (#) · rok −#%. W #latach bez spadku o #% i więcej. Niżej niż rok temu, co zdarza się rzadko: kopacze są pod presją.|last adjustment +#% (#) · year −#%. In #years no drop of #% or more. Lower than a year ago, which is rare: miners are under pressure.
+ostatnia korekta +#% (#) · rok −#%. W #latach bez spadku o #% i więcej. Kopacze nie uciekają z sieci.|last adjustment +#% (#) · year −#%. In #years no drop of #% or more. Miners are not leaving the network.
+ostatnia korekta −#% (#) · rok +#%. W #latach bez spadku o #% i więcej. Kopacze wyłączają maszyny: presja na sprzedaż, zwykle bliżej dna niż szczytu.|last adjustment −#% (#) · year +#%. In #years no drop of #% or more. Miners switch machines off: selling pressure, usually closer to a bottom than a top.
+ostatnia korekta −#% (#) · rok +#%. W #latach bez spadku o #% i więcej. Niżej niż rok temu, co zdarza się rzadko: kopacze są pod presją.|last adjustment −#% (#) · year +#%. In #years no drop of #% or more. Lower than a year ago, which is rare: miners are under pressure.
+ostatnia korekta −#% (#) · rok +#%. W #latach bez spadku o #% i więcej. Kopacze nie uciekają z sieci.|last adjustment −#% (#) · year +#%. In #years no drop of #% or more. Miners are not leaving the network.
+ostatnia korekta −#% (#) · rok −#%. W #latach bez spadku o #% i więcej. Kopacze wyłączają maszyny: presja na sprzedaż, zwykle bliżej dna niż szczytu.|last adjustment −#% (#) · year −#%. In #years no drop of #% or more. Miners switch machines off: selling pressure, usually closer to a bottom than a top.
+ostatnia korekta −#% (#) · rok −#%. W #latach bez spadku o #% i więcej. Niżej niż rok temu, co zdarza się rzadko: kopacze są pod presją.|last adjustment −#% (#) · year −#%. In #years no drop of #% or more. Lower than a year ago, which is rare: miners are under pressure.
+ostatnia korekta −#% (#) · rok −#%. W #latach bez spadku o #% i więcej. Kopacze nie uciekają z sieci.|last adjustment −#% (#) · year −#%. In #years no drop of #% or more. Miners are not leaving the network.
+ostatnia korekta +#% (#) · rok +#%. Spadki o #% i więcej w #latach: #ostatni #(−#%). Kopacze wyłączają maszyny: presja na sprzedaż, zwykle bliżej dna niż szczytu.|last adjustment +#% (#) · year +#%. Drops of #% or more in #years: #last on #(−#%). Miners switch machines off: selling pressure, usually closer to a bottom than a top.
+ostatnia korekta +#% (#) · rok +#%. Spadki o #% i więcej w #latach: #ostatni #(−#%). Niżej niż rok temu, co zdarza się rzadko: kopacze są pod presją.|last adjustment +#% (#) · year +#%. Drops of #% or more in #years: #last on #(−#%). Lower than a year ago, which is rare: miners are under pressure.
+ostatnia korekta +#% (#) · rok +#%. Spadki o #% i więcej w #latach: #ostatni #(−#%). Kopacze nie uciekają z sieci.|last adjustment +#% (#) · year +#%. Drops of #% or more in #years: #last on #(−#%). Miners are not leaving the network.
+ostatnia korekta +#% (#) · rok −#%. Spadki o #% i więcej w #latach: #ostatni #(−#%). Kopacze wyłączają maszyny: presja na sprzedaż, zwykle bliżej dna niż szczytu.|last adjustment +#% (#) · year −#%. Drops of #% or more in #years: #last on #(−#%). Miners switch machines off: selling pressure, usually closer to a bottom than a top.
+ostatnia korekta +#% (#) · rok −#%. Spadki o #% i więcej w #latach: #ostatni #(−#%). Niżej niż rok temu, co zdarza się rzadko: kopacze są pod presją.|last adjustment +#% (#) · year −#%. Drops of #% or more in #years: #last on #(−#%). Lower than a year ago, which is rare: miners are under pressure.
+ostatnia korekta +#% (#) · rok −#%. Spadki o #% i więcej w #latach: #ostatni #(−#%). Kopacze nie uciekają z sieci.|last adjustment +#% (#) · year −#%. Drops of #% or more in #years: #last on #(−#%). Miners are not leaving the network.
+ostatnia korekta −#% (#) · rok +#%. Spadki o #% i więcej w #latach: #ostatni #(−#%). Kopacze wyłączają maszyny: presja na sprzedaż, zwykle bliżej dna niż szczytu.|last adjustment −#% (#) · year +#%. Drops of #% or more in #years: #last on #(−#%). Miners switch machines off: selling pressure, usually closer to a bottom than a top.
+ostatnia korekta −#% (#) · rok +#%. Spadki o #% i więcej w #latach: #ostatni #(−#%). Niżej niż rok temu, co zdarza się rzadko: kopacze są pod presją.|last adjustment −#% (#) · year +#%. Drops of #% or more in #years: #last on #(−#%). Lower than a year ago, which is rare: miners are under pressure.
+ostatnia korekta −#% (#) · rok +#%. Spadki o #% i więcej w #latach: #ostatni #(−#%). Kopacze nie uciekają z sieci.|last adjustment −#% (#) · year +#%. Drops of #% or more in #years: #last on #(−#%). Miners are not leaving the network.
+ostatnia korekta −#% (#) · rok −#%. Spadki o #% i więcej w #latach: #ostatni #(−#%). Kopacze wyłączają maszyny: presja na sprzedaż, zwykle bliżej dna niż szczytu.|last adjustment −#% (#) · year −#%. Drops of #% or more in #years: #last on #(−#%). Miners switch machines off: selling pressure, usually closer to a bottom than a top.
+ostatnia korekta −#% (#) · rok −#%. Spadki o #% i więcej w #latach: #ostatni #(−#%). Niżej niż rok temu, co zdarza się rzadko: kopacze są pod presją.|last adjustment −#% (#) · year −#%. Drops of #% or more in #years: #last on #(−#%). Lower than a year ago, which is rare: miners are under pressure.
+ostatnia korekta −#% (#) · rok −#%. Spadki o #% i więcej w #latach: #ostatni #(−#%). Kopacze nie uciekają z sieci.|last adjustment −#% (#) · year −#%. Drops of #% or more in #years: #last on #(−#%). Miners are not leaving the network.
+Cena jest teraz przy: koszt STH. Wielu kupujących wychodzi tu na zero i część sprzedaje, więc przebicie w górę bywa trudne, a w hossie ten sam poziom trzyma od dołu. To przybliżenie ze średnich; dokładny rozkład cen zakupu jest płatny.|The price is now at: STH cost. Many buyers break even here and some sell, so breaking higher can be hard, while in a bull market the same level holds from below. This is an approximation from averages; the exact distribution of purchase prices is paid data.
+Cena jest teraz przy: cena realizowana. Wielu kupujących wychodzi tu na zero i część sprzedaje, więc przebicie w górę bywa trudne, a w hossie ten sam poziom trzyma od dołu. To przybliżenie ze średnich; dokładny rozkład cen zakupu jest płatny.|The price is now at: realized price. Many buyers break even here and some sell, so breaking higher can be hard, while in a bull market the same level holds from below. This is an approximation from averages; the exact distribution of purchase prices is paid data.
+Cena jest teraz przy: True Market Mean. Wielu kupujących wychodzi tu na zero i część sprzedaje, więc przebicie w górę bywa trudne, a w hossie ten sam poziom trzyma od dołu. To przybliżenie ze średnich; dokładny rozkład cen zakupu jest płatny.|The price is now at: True Market Mean. Many buyers break even here and some sell, so breaking higher can be hard, while in a bull market the same level holds from below. This is an approximation from averages; the exact distribution of purchase prices is paid data.
+Cena jest teraz przy: koszt LTH. Wielu kupujących wychodzi tu na zero i część sprzedaje, więc przebicie w górę bywa trudne, a w hossie ten sam poziom trzyma od dołu. To przybliżenie ze średnich; dokładny rozkład cen zakupu jest płatny.|The price is now at: LTH cost. Many buyers break even here and some sell, so breaking higher can be hard, while in a bull market the same level holds from below. This is an approximation from averages; the exact distribution of purchase prices is paid data.
+Cena jest teraz przy: koszt STH, cena realizowana. Wielu kupujących wychodzi tu na zero i część sprzedaje, więc przebicie w górę bywa trudne, a w hossie ten sam poziom trzyma od dołu. To przybliżenie ze średnich; dokładny rozkład cen zakupu jest płatny.|The price is now at: STH cost, realized price. Many buyers break even here and some sell, so breaking higher can be hard, while in a bull market the same level holds from below. This is an approximation from averages; the exact distribution of purchase prices is paid data.
+Cena jest teraz przy: koszt STH, True Market Mean. Wielu kupujących wychodzi tu na zero i część sprzedaje, więc przebicie w górę bywa trudne, a w hossie ten sam poziom trzyma od dołu. To przybliżenie ze średnich; dokładny rozkład cen zakupu jest płatny.|The price is now at: STH cost, True Market Mean. Many buyers break even here and some sell, so breaking higher can be hard, while in a bull market the same level holds from below. This is an approximation from averages; the exact distribution of purchase prices is paid data.
+Cena jest teraz przy: koszt STH, koszt LTH. Wielu kupujących wychodzi tu na zero i część sprzedaje, więc przebicie w górę bywa trudne, a w hossie ten sam poziom trzyma od dołu. To przybliżenie ze średnich; dokładny rozkład cen zakupu jest płatny.|The price is now at: STH cost, LTH cost. Many buyers break even here and some sell, so breaking higher can be hard, while in a bull market the same level holds from below. This is an approximation from averages; the exact distribution of purchase prices is paid data.
+Cena jest teraz przy: cena realizowana, True Market Mean. Wielu kupujących wychodzi tu na zero i część sprzedaje, więc przebicie w górę bywa trudne, a w hossie ten sam poziom trzyma od dołu. To przybliżenie ze średnich; dokładny rozkład cen zakupu jest płatny.|The price is now at: realized price, True Market Mean. Many buyers break even here and some sell, so breaking higher can be hard, while in a bull market the same level holds from below. This is an approximation from averages; the exact distribution of purchase prices is paid data.
+Cena jest teraz przy: cena realizowana, koszt LTH. Wielu kupujących wychodzi tu na zero i część sprzedaje, więc przebicie w górę bywa trudne, a w hossie ten sam poziom trzyma od dołu. To przybliżenie ze średnich; dokładny rozkład cen zakupu jest płatny.|The price is now at: realized price, LTH cost. Many buyers break even here and some sell, so breaking higher can be hard, while in a bull market the same level holds from below. This is an approximation from averages; the exact distribution of purchase prices is paid data.
+Cena jest teraz przy: True Market Mean, koszt LTH. Wielu kupujących wychodzi tu na zero i część sprzedaje, więc przebicie w górę bywa trudne, a w hossie ten sam poziom trzyma od dołu. To przybliżenie ze średnich; dokładny rozkład cen zakupu jest płatny.|The price is now at: True Market Mean, LTH cost. Many buyers break even here and some sell, so breaking higher can be hard, while in a bull market the same level holds from below. This is an approximation from averages; the exact distribution of purchase prices is paid data.
+Najbliższa strefa nad ceną: koszt STH, #–#USD. Tam może pojawić się podaż od osób, które czekały na odzyskanie pieniędzy. To przybliżenie ze średnich; dokładny rozkład cen zakupu jest płatny.|Nearest zone above the price: STH cost, #–#USD. Supply may appear there from people who waited to get their money back. This is an approximation from averages; the exact distribution of purchase prices is paid data.
+Najbliższa strefa nad ceną: cena realizowana, #–#USD. Tam może pojawić się podaż od osób, które czekały na odzyskanie pieniędzy. To przybliżenie ze średnich; dokładny rozkład cen zakupu jest płatny.|Nearest zone above the price: realized price, #–#USD. Supply may appear there from people who waited to get their money back. This is an approximation from averages; the exact distribution of purchase prices is paid data.
+Najbliższa strefa nad ceną: True Market Mean, #–#USD. Tam może pojawić się podaż od osób, które czekały na odzyskanie pieniędzy. To przybliżenie ze średnich; dokładny rozkład cen zakupu jest płatny.|Nearest zone above the price: True Market Mean, #–#USD. Supply may appear there from people who waited to get their money back. This is an approximation from averages; the exact distribution of purchase prices is paid data.
+Najbliższa strefa nad ceną: koszt LTH, #–#USD. Tam może pojawić się podaż od osób, które czekały na odzyskanie pieniędzy. To przybliżenie ze średnich; dokładny rozkład cen zakupu jest płatny.|Nearest zone above the price: LTH cost, #–#USD. Supply may appear there from people who waited to get their money back. This is an approximation from averages; the exact distribution of purchase prices is paid data.
+zarządzający aktywami +#BTC (#tyg. +#), fundusze lewarowane −#BTC (#tyg. +#). Fundusze lewarowane sprzedają kontrakty głównie jako drugą nogę arbitrażu z ETF, więc ich minus nie znaczy, że grają na spadek. CFTC, #|asset managers +#BTC (#wk +#), leveraged funds −#BTC (#wk +#). Leveraged funds sell futures mainly as the second leg of an arbitrage with ETFs, so their minus does not mean they bet on a fall. CFTC, #
+zarządzający aktywami +#BTC (#tyg. +#), fundusze lewarowane −#BTC (#tyg. −#). Fundusze lewarowane sprzedają kontrakty głównie jako drugą nogę arbitrażu z ETF, więc ich minus nie znaczy, że grają na spadek. CFTC, #|asset managers +#BTC (#wk +#), leveraged funds −#BTC (#wk −#). Leveraged funds sell futures mainly as the second leg of an arbitrage with ETFs, so their minus does not mean they bet on a fall. CFTC, #
+zarządzający aktywami +#BTC (#tyg. −#), fundusze lewarowane −#BTC (#tyg. +#). Fundusze lewarowane sprzedają kontrakty głównie jako drugą nogę arbitrażu z ETF, więc ich minus nie znaczy, że grają na spadek. CFTC, #|asset managers +#BTC (#wk −#), leveraged funds −#BTC (#wk +#). Leveraged funds sell futures mainly as the second leg of an arbitrage with ETFs, so their minus does not mean they bet on a fall. CFTC, #
+zarządzający aktywami +#BTC (#tyg. −#), fundusze lewarowane −#BTC (#tyg. −#). Fundusze lewarowane sprzedają kontrakty głównie jako drugą nogę arbitrażu z ETF, więc ich minus nie znaczy, że grają na spadek. CFTC, #|asset managers +#BTC (#wk −#), leveraged funds −#BTC (#wk −#). Leveraged funds sell futures mainly as the second leg of an arbitrage with ETFs, so their minus does not mean they bet on a fall. CFTC, #
+zarządzający aktywami +#BTC (#tyg. +#), fundusze lewarowane +#BTC (#tyg. +#). Fundusze lewarowane grają na wzrost, co zdarza się rzadko. CFTC, #|asset managers +#BTC (#wk +#), leveraged funds +#BTC (#wk +#). Leveraged funds bet on a rise, which is rare. CFTC, #
+zarządzający aktywami +#BTC (#tyg. +#), fundusze lewarowane +#BTC (#tyg. −#). Fundusze lewarowane grają na wzrost, co zdarza się rzadko. CFTC, #|asset managers +#BTC (#wk +#), leveraged funds +#BTC (#wk −#). Leveraged funds bet on a rise, which is rare. CFTC, #
+zarządzający aktywami +#BTC (#tyg. −#), fundusze lewarowane +#BTC (#tyg. +#). Fundusze lewarowane grają na wzrost, co zdarza się rzadko. CFTC, #|asset managers +#BTC (#wk −#), leveraged funds +#BTC (#wk +#). Leveraged funds bet on a rise, which is rare. CFTC, #
+zarządzający aktywami +#BTC (#tyg. −#), fundusze lewarowane +#BTC (#tyg. −#). Fundusze lewarowane grają na wzrost, co zdarza się rzadko. CFTC, #|asset managers +#BTC (#wk −#), leveraged funds +#BTC (#wk −#). Leveraged funds bet on a rise, which is rare. CFTC, #
+zarządzający aktywami −#BTC (#tyg. +#), fundusze lewarowane +#BTC (#tyg. +#). Fundusze lewarowane grają na wzrost, co zdarza się rzadko. CFTC, #|asset managers −#BTC (#wk +#), leveraged funds +#BTC (#wk +#). Leveraged funds bet on a rise, which is rare. CFTC, #
+zarządzający aktywami −#BTC (#tyg. +#), fundusze lewarowane +#BTC (#tyg. −#). Fundusze lewarowane grają na wzrost, co zdarza się rzadko. CFTC, #|asset managers −#BTC (#wk +#), leveraged funds +#BTC (#wk −#). Leveraged funds bet on a rise, which is rare. CFTC, #
+zarządzający aktywami −#BTC (#tyg. −#), fundusze lewarowane +#BTC (#tyg. +#). Fundusze lewarowane grają na wzrost, co zdarza się rzadko. CFTC, #|asset managers −#BTC (#wk −#), leveraged funds +#BTC (#wk +#). Leveraged funds bet on a rise, which is rare. CFTC, #
+zarządzający aktywami −#BTC (#tyg. −#), fundusze lewarowane +#BTC (#tyg. −#). Fundusze lewarowane grają na wzrost, co zdarza się rzadko. CFTC, #|asset managers −#BTC (#wk −#), leveraged funds +#BTC (#wk −#). Leveraged funds bet on a rise, which is rare. CFTC, #
+zarządzający aktywami −#BTC (#tyg. +#), fundusze lewarowane −#BTC (#tyg. +#). Duzi inwestorzy wycofują się z kontraktów. CFTC, #|asset managers −#BTC (#wk +#), leveraged funds −#BTC (#wk +#). Big investors are leaving the futures. CFTC, #
+zarządzający aktywami −#BTC (#tyg. +#), fundusze lewarowane −#BTC (#tyg. −#). Duzi inwestorzy wycofują się z kontraktów. CFTC, #|asset managers −#BTC (#wk +#), leveraged funds −#BTC (#wk −#). Big investors are leaving the futures. CFTC, #
+zarządzający aktywami −#BTC (#tyg. −#), fundusze lewarowane −#BTC (#tyg. +#). Duzi inwestorzy wycofują się z kontraktów. CFTC, #|asset managers −#BTC (#wk −#), leveraged funds −#BTC (#wk +#). Big investors are leaving the futures. CFTC, #
+zarządzający aktywami −#BTC (#tyg. −#), fundusze lewarowane −#BTC (#tyg. −#). Duzi inwestorzy wycofują się z kontraktów. CFTC, #|asset managers −#BTC (#wk −#), leveraged funds −#BTC (#wk −#). Big investors are leaving the futures. CFTC, #
+(rocznie): #przed +#%, po +#% · #przed +#%, po +#%.|(annualized): #before +#%, after +#% · #before +#%, after +#%.
+(rocznie): #przed +#%, po +#% · #przed +#%, po −#%.|(annualized): #before +#%, after +#% · #before +#%, after −#%.
+(rocznie): #przed +#%, po +#% · #przed −#%, po +#%.|(annualized): #before +#%, after +#% · #before −#%, after +#%.
+(rocznie): #przed +#%, po +#% · #przed −#%, po −#%.|(annualized): #before +#%, after +#% · #before −#%, after −#%.
+(rocznie): #przed +#%, po −#% · #przed +#%, po +#%.|(annualized): #before +#%, after −#% · #before +#%, after +#%.
+(rocznie): #przed +#%, po −#% · #przed +#%, po −#%.|(annualized): #before +#%, after −#% · #before +#%, after −#%.
+(rocznie): #przed +#%, po −#% · #przed −#%, po +#%.|(annualized): #before +#%, after −#% · #before −#%, after +#%.
+(rocznie): #przed +#%, po −#% · #przed −#%, po −#%.|(annualized): #before +#%, after −#% · #before −#%, after −#%.
+(rocznie): #przed −#%, po +#% · #przed +#%, po +#%.|(annualized): #before −#%, after +#% · #before +#%, after +#%.
+(rocznie): #przed −#%, po +#% · #przed +#%, po −#%.|(annualized): #before −#%, after +#% · #before +#%, after −#%.
+(rocznie): #przed −#%, po +#% · #przed −#%, po +#%.|(annualized): #before −#%, after +#% · #before −#%, after +#%.
+(rocznie): #przed −#%, po +#% · #przed −#%, po −#%.|(annualized): #before −#%, after +#% · #before −#%, after −#%.
+(rocznie): #przed −#%, po −#% · #przed +#%, po +#%.|(annualized): #before −#%, after −#% · #before +#%, after +#%.
+(rocznie): #przed −#%, po −#% · #przed +#%, po −#%.|(annualized): #before −#%, after −#% · #before +#%, after −#%.
+(rocznie): #przed −#%, po −#% · #przed −#%, po +#%.|(annualized): #before −#%, after −#% · #before −#%, after +#%.
+(rocznie): #przed −#%, po −#% · #przed −#%, po −#%.|(annualized): #before −#%, after −#% · #before −#%, after −#%.
+(rocznie): #przed +#%, po +#% · #przed +#%, po —.|(annualized): #before +#%, after +#% · #before +#%, after —.
+(rocznie): #przed +#%, po +#% · #przed −#%, po —.|(annualized): #before +#%, after +#% · #before −#%, after —.
+(rocznie): #przed +#%, po −#% · #przed +#%, po —.|(annualized): #before +#%, after −#% · #before +#%, after —.
+(rocznie): #przed +#%, po −#% · #przed −#%, po —.|(annualized): #before +#%, after −#% · #before −#%, after —.
+(rocznie): #przed −#%, po +#% · #przed +#%, po —.|(annualized): #before −#%, after +#% · #before +#%, after —.
+(rocznie): #przed −#%, po +#% · #przed −#%, po —.|(annualized): #before −#%, after +#% · #before −#%, after —.
+(rocznie): #przed −#%, po −#% · #przed +#%, po —.|(annualized): #before −#%, after −#% · #before +#%, after —.
+(rocznie): #przed −#%, po −#% · #przed −#%, po —.|(annualized): #before −#%, after −#% · #before −#%, after —.
+mniejsze wahania w #z #lat, mniejszy obrót w #z #|lower volatility in #of #years, lower turnover in #of #
+grudzień średnio +#BTC (lat: #)|December average +#BTC (years: #)
+grudzień średnio −#BTC (lat: #)|December average −#BTC (years: #)
+grudzień +#%, styczeń +#% (lat: #)|December +#%, January +#% (years: #)
+grudzień +#%, styczeń −#% (lat: #)|December +#%, January −#% (years: #)
+grudzień −#%, styczeń +#% (lat: #)|December −#%, January +#% (years: #)
+grudzień −#%, styczeń −#% (lat: #)|December −#%, January −#% (years: #)
+✓ Ryzyko społeczne poniżej #(#)|✓ Social risk below #(#)
+✓ Obrót w dolnych #% roku (#%)|✓ Turnover in the lowest #% of the year (#%)
+✓ Strach i chciwość #–#bez paniki (#)|✓ Fear and Greed #–#no panic (#)
+✗ Ryzyko społeczne poniżej #(#)|✗ Social risk below #(#)
+✗ Obrót w dolnych #% roku (#%)|✗ Turnover in the lowest #% of the year (#%)
+✗ Strach i chciwość #–#bez paniki (#)|✗ Fear and Greed #–#no panic (#)
+– Ryzyko społeczne poniżej #(#)|– Social risk below #(#)
+– Obrót w dolnych #% roku (#%)|– Turnover in the lowest #% of the year (#%)
+– Strach i chciwość #–#bez paniki (#)|– Fear and Greed #–#no panic (#)
+„bitcoin crash” i podobne, #dni do średniej z roku. Listopad–styczeń: #× tyle co w innych miesiącach. GDELT zamiast Google Trends|"bitcoin crash" and similar, #days vs the year average. November–January: #× the other months. GDELT instead of Google Trends
+„bitcoin crash” i podobne, #dni do średniej z roku. GDELT zamiast Google Trends|"bitcoin crash" and similar, #days vs the year average. GDELT instead of Google Trends
+darmowe aplikacje finansowe, #Wejście na szczyt listy bywało blisko szczytów ceny. Historia zbiera się od pierwszego otwarcia|free finance apps, #Reaching the top of the list often came near price tops. History is collected from the first opening
+darmowe aplikacje finansowe, #· #Wejście na szczyt listy bywało blisko szczytów ceny. Historia zbiera się od pierwszego otwarcia|free finance apps, #· #Reaching the top of the list often came near price tops. History is collected from the first opening
+darmowe aplikacje finansowe, #· #poza #Wejście na szczyt listy bywało blisko szczytów ceny. Historia zbiera się od pierwszego otwarcia|free finance apps, #· #outside #Reaching the top of the list often came near price tops. History is collected from the first opening
+średnia #dni do #Binance BTCUSDT. Wysoko jak na ostatni rok: ruchy napędza dźwignia, więc łatwiej o gwałtowny zwrot.|average of #days to #Binance BTCUSDT. High for the past year: leverage drives the moves, so a sudden turn is easier.
+średnia #dni do #Binance BTCUSDT. Nisko jak na ostatni rok: rządzi zwykły handel monetami, ruchy są trwalsze.|average of #days to #Binance BTCUSDT. Low for the past year: plain coin trading rules, moves last longer.
+średnia #dni do #Binance BTCUSDT. Typowo jak na ostatni rok.|average of #days to #Binance BTCUSDT. Typical for the past year.
+zakupy minus sprzedaż po cenie rynkowej. Monety +#mld, kontrakty −#mld, cena +#%. Kupują monety, a kontrakty sprzedają: zdrowszy rodzaj popytu.|market buys minus market sells. Coins +#bn, futures −#bn, price +#%. Coins are bought while futures are sold: a healthier kind of demand.
+zakupy minus sprzedaż po cenie rynkowej. Monety +#mld, kontrakty −#mld, cena −#%. Kupują monety, a kontrakty sprzedają: zdrowszy rodzaj popytu.|market buys minus market sells. Coins +#bn, futures −#bn, price −#%. Coins are bought while futures are sold: a healthier kind of demand.
+zakupy minus sprzedaż po cenie rynkowej. Monety −#mld, kontrakty +#mld, cena +#%. Kupują tylko kontrakty, monety są sprzedawane: ruch na dźwigni.|market buys minus market sells. Coins −#bn, futures +#bn, price +#%. Only futures are bought, coins are sold: a move on leverage.
+zakupy minus sprzedaż po cenie rynkowej. Monety −#mld, kontrakty +#mld, cena −#%. Kupują tylko kontrakty, monety są sprzedawane: ruch na dźwigni.|market buys minus market sells. Coins −#bn, futures +#bn, price −#%. Only futures are bought, coins are sold: a move on leverage.
+zakupy minus sprzedaż po cenie rynkowej. Monety +#mld, kontrakty +#mld, cena +#%. Przewaga kupujących po obu stronach.|market buys minus market sells. Coins +#bn, futures +#bn, price +#%. Buyers dominate on both sides.
+zakupy minus sprzedaż po cenie rynkowej. Monety +#mld, kontrakty +#mld, cena −#%. Przewaga kupujących po obu stronach.|market buys minus market sells. Coins +#bn, futures +#bn, price −#%. Buyers dominate on both sides.
+zakupy minus sprzedaż po cenie rynkowej. Monety −#mld, kontrakty −#mld, cena +#%. Przewaga sprzedających po obu stronach.|market buys minus market sells. Coins −#bn, futures −#bn, price +#%. Sellers dominate on both sides.
+zakupy minus sprzedaż po cenie rynkowej. Monety −#mld, kontrakty −#mld, cena −#%. Przewaga sprzedających po obu stronach.|market buys minus market sells. Coins −#bn, futures −#bn, price −#%. Sellers dominate on both sides.
+Zlecenia czekające do ±#% od ceny|Orders waiting within ±#% of the price
++#mld USD|+#bn USD
+−#mld USD|−#bn USD
++#pp|+#pp
+−#pp|−#pp
+kupno #sprzedaż #mln USD (Binance, monety). To zdjęcie z jednej chwili, a duże zlecenia często znikają.|buy #sell #mn USD (Binance, coins). This is a snapshot of one moment, and large orders often vanish.
+#dni, rocznie: duża giełda +#%, Hyperliquid +#%. Podobnie po obu stronach.|#days, annualized: large exchange +#%, Hyperliquid +#%. Similar on both sides.
+#dni, rocznie: duża giełda +#%, Hyperliquid +#%. Na giełdzie zdecentralizowanej gracze mocniej stawiają na wzrost.|#days, annualized: large exchange +#%, Hyperliquid +#%. Traders on the decentralized exchange bet harder on a rise.
+#dni, rocznie: duża giełda +#%, Hyperliquid +#%. Na giełdzie zdecentralizowanej gracze są ostrożniejsi.|#days, annualized: large exchange +#%, Hyperliquid +#%. Traders on the decentralized exchange are more cautious.
+#dni, rocznie: duża giełda +#%, Hyperliquid −#%. Podobnie po obu stronach.|#days, annualized: large exchange +#%, Hyperliquid −#%. Similar on both sides.
+#dni, rocznie: duża giełda +#%, Hyperliquid −#%. Na giełdzie zdecentralizowanej gracze mocniej stawiają na wzrost.|#days, annualized: large exchange +#%, Hyperliquid −#%. Traders on the decentralized exchange bet harder on a rise.
+#dni, rocznie: duża giełda +#%, Hyperliquid −#%. Na giełdzie zdecentralizowanej gracze są ostrożniejsi.|#days, annualized: large exchange +#%, Hyperliquid −#%. Traders on the decentralized exchange are more cautious.
+#dni, rocznie: duża giełda −#%, Hyperliquid +#%. Podobnie po obu stronach.|#days, annualized: large exchange −#%, Hyperliquid +#%. Similar on both sides.
+#dni, rocznie: duża giełda −#%, Hyperliquid +#%. Na giełdzie zdecentralizowanej gracze mocniej stawiają na wzrost.|#days, annualized: large exchange −#%, Hyperliquid +#%. Traders on the decentralized exchange bet harder on a rise.
+#dni, rocznie: duża giełda −#%, Hyperliquid +#%. Na giełdzie zdecentralizowanej gracze są ostrożniejsi.|#days, annualized: large exchange −#%, Hyperliquid +#%. Traders on the decentralized exchange are more cautious.
+#dni, rocznie: duża giełda −#%, Hyperliquid −#%. Podobnie po obu stronach.|#days, annualized: large exchange −#%, Hyperliquid −#%. Similar on both sides.
+#dni, rocznie: duża giełda −#%, Hyperliquid −#%. Na giełdzie zdecentralizowanej gracze mocniej stawiają na wzrost.|#days, annualized: large exchange −#%, Hyperliquid −#%. Traders on the decentralized exchange bet harder on a rise.
+#dni, rocznie: duża giełda −#%, Hyperliquid −#%. Na giełdzie zdecentralizowanej gracze są ostrożniejsi.|#days, annualized: large exchange −#%, Hyperliquid −#%. Traders on the decentralized exchange are more cautious.

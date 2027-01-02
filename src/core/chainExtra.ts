@@ -50,7 +50,18 @@ async function load(key: string, url: string, parse: (j: unknown) => Point[]): P
   }
 }
 
-export const loadHashrate = (): Promise<Cached | null> => load('cm_hash_v1', 'https://mempool.space/api/v1/mining/hashrate/3y', parseHashrate);
+/** Trudność wydobycia z tej samej odpowiedzi (sugestie #333.1, #339), w bilionach (T). Jeden punkt = jedna korekta. */
+export function parseDifficulty(j: unknown): Point[] {
+  const d = (j as { difficulty?: Array<{ time?: number; difficulty?: number }> })?.difficulty ?? [];
+  return d.map((x) => [Number(x.time) * 1000, Number(x.difficulty) / 1e12] as Point).filter((p) => p[0] > 0 && p[1] > 0);
+}
+const DIFF_KEY = 'cm_diff_v1';
+export const loadHashrate = (): Promise<Cached | null> => load('cm_hash_v1', 'https://mempool.space/api/v1/mining/hashrate/3y', (j) => {
+  const d = parseDifficulty(j);
+  if (d.length) try { localStorage.setItem(DIFF_KEY, JSON.stringify({ at: Date.now(), pts: d })); } catch { /* brak miejsca */ }
+  return parseHashrate(j);
+});
+export const cachedDifficulty = (): Cached | null => cached(DIFF_KEY);
 export const loadStables = (): Promise<Cached | null> => load('cm_stab_v1', 'https://stablecoins.llama.fi/stablecoincharts/all', parseStables);
 export const cachedHashrate = (): Cached | null => cached('cm_hash_v1');
 export const cachedStables = (): Cached | null => cached('cm_stab_v1');

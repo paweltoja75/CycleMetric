@@ -1,4 +1,7 @@
 import { getData } from '../../core/store';
+import { dataCenters } from '../../core/extraFeeds';
+import { growthByTerm, yoyDiff } from '../../math/signals0201';
+import { median } from '../../math/signals2612';
 import { loadPair } from '../../core/pairData';
 import { assetTurn, claimsSignal, clockTrail, curveState, PHASES, sahmSeries, newHomeSalesSignal, type ClockPoint, type Phase } from '../../math/businessCycle';
 import { ratioSeries, valueAt, yoy, type Point } from '../../math/stats';
@@ -112,6 +115,35 @@ function capexRow(M: Record<string, { pts: Point[] } | undefined>): string {
   return row('Inwestycje w sprzęt IT / PKB (CapEx AI)', fx(l[1], 2) + '%', `rok temu ${fx(y[1], 2)}% · r/r ${g == null ? '—' : sgn(g, 0, '%')} · szczyt ${fx(max[1], 2)}% (${new Date(max[0]).getUTCFullYear()}). ${rec ? 'Blisko rekordu: gospodarka mocno opiera się na budowie AI, a spowolnienie tych wydatków uderzało w Nasdaq i płynność dla ryzyka.' : 'Poniżej szczytu: wydatki na AI nie są dziś głównym motorem PKB.'} Dane BEA kwartalne (${dateUtc(l[0])}).`);
 }
 
+/** Budowa centrów danych (sugestie #325.2, #325.4): pierwszy, widoczny co miesiąc etap CapEx AI. Bez serwerów, sam koszt budynków. */
+let dcTried = false;
+function dataCenterRow(): string {
+  const p = dataCenters.cached() ?? [], l = p[p.length - 1];
+  if (!l || p.length < 13) return '';
+  const g = yoy(p), now = g[g.length - 1], top = g.reduce((a, x) => (x[1] > a[1] ? x : a), g[0]), ago = g[g.length - 7];
+  if (!now) return '';
+  const txt = now[1] < 0 ? 'Budowa już maleje: wyhamowanie CapEx AI.' : ago && now[1] < ago[1] ? 'Wciąż rośnie, ale wolniej niż pół roku temu.' : 'Rośnie coraz szybciej.';
+  return row('Budowa centrów danych w USA', `${fx(l[1] / 1000, 0)} mld USD`, `w tempie rocznym · r/r ${sgn(now[1], 0, '%')}, najszybciej ${sgn(top[1], 0, '%')} (${dateUtc(top[0])}). ${txt} Same budynki, bez serwerów (Census, ${dateUtc(l[0])}).`);
+}
+
+/** Konsument: raty, realny dochód i realne wydatki według roku kadencji (sugestie #326.2, #327.2, #334.6). */
+function consumerRows(M: Record<string, { pts: Point[] } | undefined>): string {
+  const ds = M.TDSP?.pts ?? [], d = ds[ds.length - 1], dy = yoyDiff(ds).pop();
+  const inc = yoy(M.DSPIC96?.pts ?? []).pop();
+  let out = '';
+  if (d) {
+    const below = (ds.filter((p) => p[1] < d[1]).length / Math.max(1, ds.length - 1)) * 100;
+    out += row('Raty kredytów w dochodzie rodzin', `${fx(d[1], 1)}%`, `${dy ? `${sgn(dy[1], 1, ' pp')} przez rok. ` : ''}Wyżej niż w ${fx(below, 0)}% kwartałów od ${new Date(ds[0][0]).getUTCFullYear()} r. ${dy && dy[1] >= 0.3 ? 'Ciężar rat szybko rośnie, a to zwykle hamuje zakupy.' : 'Ciężar rat nie rośnie szybko.'} (${dateUtc(d[0])})`);
+  }
+  if (inc) out += row('Realny dochód Amerykanów r/r', sgn(inc[1], 1, '%'), `po podatkach i po inflacji. ${inc[1] < 0 ? 'Spada: konsument ma mniej do wydania.' : inc[1] < 1.5 ? 'Rośnie słabo.' : 'Rośnie i wspiera zakupy.'} (${dateUtc(inc[0])})`);
+  const t = growthByTerm(M.PCECC96?.pts ?? []);
+  if (t.length > 20) {
+    const md = (n: number): number | null => median(t.filter((x) => x.term === n).map((x) => x.g)), all = median(t.map((x) => x.g)), y = new Date().getUTCFullYear(), term = (((y - 1) % 4) + 4) % 4 + 1, n = t.filter((x) => x.term === term).length, v = md(term), names = ['powyborczy', 'midterm', 'przedwyborczy', 'wyborczy'];
+    if (v != null && all != null) out += row(`Wydatki Amerykanów: rok ${names[term - 1]}`, sgn(v, 1, '%'), `mediana realnego wzrostu w takich latach (${n} od ${t[0].year} r.), zwykły rok ${sgn(all, 1, '%')}. ${[1, 2, 3, 4].filter((k) => k !== term).map((k) => `${names[k - 1]} ${sgn(md(k) ?? 0, 1, '%')}`).join(', ')}.`);
+  }
+  return out;
+}
+
 /** Macierz reżimów: cztery fazy, co w nich zwykle prowadzi, i cztery potwierdzenia z rynku (sugestie #258.1, #258.3). */
 let matrixOpen = false;
 function matrixHtml(M: Record<string, { pts: Point[] } | undefined>, now: Phase): string {
@@ -133,6 +165,7 @@ function matrixHtml(M: Record<string, { pts: Point[] } | undefined>, now: Phase)
 }
 
 export function mountBusinessClock(el: HTMLElement): void {
+  if (!dcTried) { dcTried = true; void dataCenters.load().then((p) => { if (p && el.isConnected) el.dispatchEvent(new Event('cm-redraw')); }); }
   live(el, () => {
     const M = getData().macro ?? {};
     const ur = M.UNRATE?.pts ?? [], ic = M.ICSA?.pts ?? [], cpi = M.CPIAUCSL?.pts ?? [], cv = M.T10Y2Y?.pts ?? [];
@@ -159,6 +192,8 @@ export function mountBusinessClock(el: HTMLElement): void {
     ${row('Krzywa 10Y–2Y', cs ? sgn(cs.now, 2, ' pp') : '—', cs ? (cs.phase === 'inverted' ? 'Odwrócona. Klasyczny sygnał wyprzedzający.' : cs.phase === 'steepening' ? `Wróciła nad zero po odwróceniu (ostatnio pod kreską ${dateUtc(cs.lastInverted!)}). Recesje zwykle zaczynały się w tej fazie.` : 'Normalna, bez niedawnego odwrócenia.') + ` Dni odwrócenia w 2 latach: ${cs.invertedDays}. Cała krzywa i ryzyko recesji: Krzywa rentowności.` : 'brak danych', { page: 'analiza', feat: 'curve' })}
     ${(() => { const p = ppiPressure(M.PPIFIS?.pts ?? [], M.PCEPILFE?.pts ?? []); return p ? row('Presja cen: PPI a bazowa PCE', sgn(p.gap, 1, ' pp'), `PPI r/r ${sgn(p.ppi, 1, '%')}, bazowa PCE r/r ${sgn(p.pce, 1, '%')} (${dateUtc(p.at)}). PPI wyprzedza ceny w sklepach: ${p.gap > 1 ? 'producenci drożeją szybciej, inflacja może wrócić.' : p.gap < -1 ? 'producenci tanieją, inflacja powinna dalej słabnąć (McGlone: ujemne PPI = deflacja).' : 'bez dużej różnicy.'}`) : ''; })()}
     ${capexRow(M)}
+    ${dataCenterRow()}
+    ${consumerRows(M)}
     ${housingRows(M)}
     <details><summary class="sm">Skąd ten zegar</summary><p class="sm">To uproszczony „zegar inwestycyjny”: cztery fazy z kierunku wzrostu i inflacji. Wzrost liczymy z rynku pracy i produkcji przemysłowej, bo publikują się często (co tydzień i co miesiąc), a PKB jest kwartalny i późny. Podpis „najlepiej w tej fazie” pochodzi z „Investment Clock” Merrill Lynch (USA 1973–2004); podobnie reżimy opisuje 42 Macro. Reguła Sahm to metoda ekonomistki Claudii Sahm. To opis stanu, nie prognoza.</p></details></div>`;
     el.querySelector('[data-bc-m]')?.addEventListener('toggle', (e) => { matrixOpen = (e.currentTarget as HTMLDetailsElement).open; });
@@ -215,6 +250,15 @@ function soxxRow(spx: Point[]): string {
   return row('Półprzewodniki (SOXX)', `<span class="chip ${bad ? 'er' : 'ok'}" style="white-space:nowrap">${sgn(s.drawdown, 0, '%')}</span>`, `Obsunięcie od szczytu 52 tyg.${s.deathCross ? ', krzyż śmierci SMA50/200' : ''}.${lead} Cowen: krzyże śmierci na liderach hossy (chipy, tech) i na BTC potwierdzały wyczerpanie trendu; dołek SOXX bywał sygnałem powrotu płynności do technologii.`);
 }
 
+/** Caterpillar (sugestia #325.8): maszyny budowlane i kopalnie, barometr realnej budowy, dziś także centrów danych. */
+let cat: Point[] = cachedEquity('CAT');
+let catTried = false;
+function catRow(spx: Point[]): string {
+  const s = leaderState(cat, spx);
+  if (!s) return '';
+  return row('Caterpillar (barometr budowy)', `<span class="chip ${s.deathCross || s.drawdown <= -20 ? 'er' : 'ok'}" style="white-space:nowrap">${sgn(s.drawdown, 0, '%')}</span>`, `Obsunięcie od szczytu 52 tyg.${s.deathCross ? ', krzyż śmierci SMA50/200' : ''}.${s.relSpx3m == null ? '' : ` Względem S&P 500 w 3 mies.: ${sgn(s.relSpx3m, 1, '%')}.`} ${s.relSpx3m != null && s.relSpx3m < 0 ? 'Słabnie na tle rynku: uważaj na spowolnienie w budowie i przemyśle.' : 'Trzyma się nie gorzej niż rynek.'}`);
+}
+
 /**
  * 150-dniowa SMA (sugestie #239.2, #240.8, odcinek „Don’t Walk Into This Trap”): średnia reżimu, którą śledzą
  * instytucje na Nasdaq. Odbicia BTC, które nie wyciągnęły Nasdaq nad SMA 150, w bessie gasły („sell the rip”).
@@ -229,12 +273,13 @@ function sma150Row(ndx: Point[], btc: Point[]): string {
 
 export function mountBottomOrder(el: HTMLElement): void {
   if (!soxxTried) { soxxTried = true; loadEquity('SOXX').then((p) => { soxx = p; el.dispatchEvent(new Event('cm-redraw')); }).catch(() => undefined); }
+  if (!catTried) { catTried = true; loadEquity('CAT').then((p) => { cat = p; el.dispatchEvent(new Event('cm-redraw')); }).catch(() => undefined); }
   const draw = (): void => {
     const D = getData();
     const spx = D.macro?.SP500?.pts ?? [];
     const btc = D.closes;
     const rows: Array<[string, Point[]]> = [['Złoto (PAXG)', gold], ['S&P 500', spx], ['Bitcoin', btc]];
-    const extra = btcGoldRow(btc, gold) + soxxRow(spx);
+    const extra = btcGoldRow(btc, gold) + soxxRow(spx) + catRow(spx);
     const turns = rows.map(([n, s]) => [n, assetTurn(s)] as const);
     const have = turns.filter((t) => t[1]);
     const order = [...have].sort((a, b) => a[1]!.low[0] - b[1]!.low[0]).map((t) => t[0]);

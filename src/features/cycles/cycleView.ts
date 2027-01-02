@@ -1,4 +1,4 @@
-import { buildFed, type FedKind } from './fedCycleView';
+import { buildFed, hikeFilter, HIKE_FILTERS, setHikeFilter, type FedKind } from './fedCycleView';
 import { getData, subscribe } from '../../core/store';
 import { DAY, anchorOf, cycleSeries, detectCycles, lastCompletedStats, type Anchor, type Cycle } from '../../math/cycleStats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
@@ -6,6 +6,7 @@ import { dateUtc, esc, fx, sgn } from '../ui';
 import { valueAtDay, yearAverage, yearSeries } from '../../math/yearCompare';
 import { valueAt, type Point } from '../../math/stats';
 import { arrSummary, rollingCagr } from '../../math/cycleMetrics';
+import { afterYears, realSeries } from '../../math/signals0201';
 import { loadPair } from '../../core/pairData';
 import { cycleRoi, pathBand } from '../../math/signals2112';
 import { cachedEquity, loadEquity } from '../../core/equityData';
@@ -212,7 +213,20 @@ function buildArr(): { lines: LineSeries[]; html: string } {
   const html = `<table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px"><tr class="sm"><th style="text-align:left">Aktywo</th><th style="text-align:right">teraz</th><th style="text-align:right">najgorsze okno</th><th style="text-align:right">okien &gt; ${fx(HURDLE, 1)}%</th></tr>
     ${rows.map((x) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 2px"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:${x.c};margin-right:6px"></i>${x.n}</td><td style="text-align:right">${pct(x.s.now)}</td><td style="text-align:right">${pct(x.s.min)}${x.s.minAt ? ` <span class="sm">${new Date(x.s.minAt).getUTCFullYear()}</span>` : ''}</td><td style="text-align:right">${x.s.shareAbove == null ? '—' : Math.round(x.s.shareAbove * 100) + '%'}</td></tr>`).join('')}</table>
     <p class="sm">Każdy punkt to średnioroczny zwrot z kupna 4 lata wcześniej. ${btc?.s.min != null ? `Najgorsze 4-letnie okno BTC dało ${pct(btc.s.min)} rocznie: ${btc.s.min > 0 ? 'w historii nikt, kto trzymał 4 lata, nie stracił.' : 'było okno ze stratą.'} ` : ''}Linia ${fx(HURDLE, 1)}% to próg, który aktywo powinno bić (Saylor), niebieska ${fx(HURDLE_HI, 1)}% to próg zysku Strategy. Złoto z PAXG od 2019 r., S&P 500 z FRED od 2016 r., Nasdaq od 1985 r., M2 od 2010 r. Przeszłość nie gwarantuje przyszłości.</p>`;
-  return { lines, html };
+  return { lines, html: html + decadeHtml() };
+}
+
+/** Utracona dekada (sugestie #325.1, #325.6): S&P 500 po szczycie z 1968 r. i BTC po swoim szczycie, oba po odjęciu inflacji. */
+let spxTried = false;
+function decadeHtml(): string {
+  const cpi = getData().macro?.CPIAUCNS?.pts ?? [], btc = realSeries(getData().closes, cpi), spx = realSeries(cachedEquity('SPX'), cpi);
+  if (!btc.length || !spx.length) return '';
+  const pk = btc.reduce((a, p) => (p[1] > a[1] ? p : a), btc[0]), t68 = Date.UTC(1968, 10, 29);
+  if (spx[0][0] > t68) return '';
+  const v = (x: number | null): string => `<td style="text-align:right">${x == null ? '—' : sgn(x, 0, '%')}</td>`;
+  return `<details class="rw" style="margin-top:6px"><summary><span>Utracona dekada: akcje po 1968 r. i BTC</span></summary>
+    <table style="width:100%;border-collapse:collapse;font-size:13px"><tr class="sm"><th style="text-align:left">Po szczycie</th><th style="text-align:right">S&P 500 (XI 1968)</th><th style="text-align:right">BTC (${dateUtc(pk[0])})</th></tr>${[1, 2, 3, 5, 10, 14].map((n) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 2px">${n} ${n === 1 ? 'rok' : n < 5 ? 'lata' : 'lat'}</td>${v(afterYears(spx, t68, n))}${v(afterYears(btc, pk[0], n))}</tr>`).join('')}</table>
+    <p class="sm">Ceny po odjęciu inflacji (CPI), bez dywidend. W latach 70. akcje długo wyglądały na stabilne w dolarach, a realnie traciły, bo inflacja wracała falami. To przykład, jak długo może trwać stanie w miejscu, a nie prognoza dla BTC.</p></details>`;
 }
 
 export function mountCycles(el: HTMLElement): void {
@@ -233,6 +247,7 @@ export function mountCycles(el: HTMLElement): void {
     if (anchor === 'arr') {
       yBox.style.display = 'none';
       if (!goldTried) { goldTried = true; loadPair('XAU/USD', '1d').then((r) => { gold = r.rows.map((k) => [k[0], k[4]] as Point); if (anchor === 'arr') refresh(); }).catch(() => undefined); }
+      if (!spxTried) { spxTried = true; void loadEquity('SPX').then((p) => { if (p.length && anchor === 'arr' && el.isConnected) refresh(); }); }
       const a = buildArr();
       chart.setOptions({ xMode: 'time', logR: false, vlines: [], readoutAt: undefined, hlinesR: [{ y: 0 }, { y: HURDLE, color: 'rgba(34,197,94,.6)' }, { y: HURDLE_HI, color: 'rgba(56,189,248,.5)' }], fmtR: (v) => sgn(v, 0, '%') });
       chart.setSeries(a.lines, keep);
@@ -283,12 +298,14 @@ export function mountCycles(el: HTMLElement): void {
     }
     if (anchor === 'fed') {
       yBox.style.display = 'flex';
-      yBox.innerHTML = `<div class="pills" style="width:100%;padding:2px 0">${(['cut', 'hike'] as const).map((k) => `<button data-fck="${k}" class="${k === fedKind ? 'on' : ''}">${k === 'cut' ? 'Od pierwszej obniżki' : 'Od pierwszej podwyżki'}</button>`).join('')}</div>`;
+      yBox.innerHTML = `<div class="pills" style="width:100%;padding:2px 0">${(['cut', 'hike', 'each'] as const).map((k) => `<button data-fck="${k}" class="${k === fedKind ? 'on' : ''}">${k === 'cut' ? 'Od pierwszej obniżki' : k === 'hike' ? 'Od pierwszej podwyżki' : 'Po każdej podwyżce'}</button>`).join('')}</div>${fedKind === 'each' ? `<div class="pills" style="width:100%;padding:2px 0">${HIKE_FILTERS.map(([k, l]) => `<button data-fchf="${k}" class="${k === hikeFilter ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}`;
+      yBox.querySelectorAll<HTMLButtonElement>('[data-fchf]').forEach((bt) => { bt.onclick = () => { setHikeFilter(bt.dataset.fchf!); refresh(); }; });
+      const span = fedKind === 'each' ? 90 : 720;
       yBox.querySelectorAll<HTMLButtonElement>('[data-fck]').forEach((bt) => { bt.onclick = () => { fedKind = bt.dataset.fck as FedKind; refresh(false); }; });
       const f = buildFed(fedKind, mult);
-      chart.setOptions({ vlines: [{ x: 0, label: 'Fed', color: '#facc15' }, ...(f.today != null && f.today <= 720 ? [{ x: f.today, label: 'dziś: dzień ' + f.today, color: '#94a3b8' }] : [])], readoutAt: f.today != null && f.today <= 720 ? f.today : undefined, xLabel: (x) => String(Math.round(x)), fmtR: mult });
+      chart.setOptions({ vlines: [{ x: 0, label: 'Fed', color: '#facc15' }, ...(f.today != null && f.today <= span ? [{ x: f.today, label: 'dziś: dzień ' + f.today, color: '#94a3b8' }] : [])], readoutAt: f.today != null && f.today <= span ? f.today : undefined, xLabel: (x) => String(Math.round(x)), fmtR: mult });
       chart.setSeries(f.lines, keep);
-      if (!keep) chart.setView(-90, 720);
+      if (!keep) chart.setView(fedKind === 'each' ? 0 : -90, span);
       tab.innerHTML = f.html;
       return;
     }

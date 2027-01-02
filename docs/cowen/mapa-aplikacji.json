@@ -19,7 +19,7 @@
         {
           "id": "memo",
           "nazwa": "Memo dnia",
-          "co_pokazuje": "Krótkie podsumowanie dnia: cena, łódka, przypływ (z największą zmianą w 30 dni), cykl (z najtrafniejszym spełnionym sygnałem dna/szczytu), „przypomina” (najbliższy okres z historii), obligacje (reżim krzywej, recesja NY Fed, faza zegara koniunktury, stablecoiny wobec bonu 3M), nastroje, polityka Fed (licznik jastrząb–gołąb), makro 7 dni."
+          "co_pokazuje": "Krótkie podsumowanie dnia: cena, łódka, przypływ (z największą zmianą w 30 dni), cykl (z najtrafniejszym spełnionym sygnałem dna/szczytu), „przypomina” (najbliższy okres z historii), obligacje (reżim krzywej, recesja NY Fed, faza zegara koniunktury, stablecoiny wobec bonu 3M), nastroje, polityka Fed (licznik jastrząb–gołąb), makro 7 dni. BTC w złocie wobec dołka z 2 lat."
         }
       ]
     },
@@ -132,7 +132,7 @@
         {
           "id": "heatmap",
           "nazwa": "Mapa cieplna",
-          "co_pokazuje": "Mapa cieplna ryzyka i zwrotów miesięcznych."
+          "co_pokazuje": "Mapa cieplna ryzyka i zwrotów miesięcznych. Zwinięte „Czy latem jest spokojniej”: wahania i obrót VI–VIII na tle reszty roku."
         }
       ]
     },
@@ -148,12 +148,12 @@
         {
           "id": "interest",
           "nazwa": "Zainteresowanie publiczne",
-          "co_pokazuje": "Odsłony Wikipedii „Bitcoin” od 2015; przełącznik „Ryzyko społeczne” (0–1, apatia < 0,10) z Wikipedii i obrotu Binance; szczyt apatyczny czy mania: ryzyko społeczne w miesiącu szczytu każdego cyklu. Uwaga: AI do Bitcoina (Wikipedia)."
+          "co_pokazuje": "Odsłony Wikipedii „Bitcoin” od 2015; przełącznik „Ryzyko społeczne” (0–1, apatia < 0,10) z Wikipedii i obrotu Binance; szczyt apatyczny czy mania: ryzyko społeczne w miesiącu szczytu każdego cyklu. Uwaga: AI do Bitcoina (Wikipedia). Cena BTC na wykresie ryzyka społecznego pokolorowana poziomem uwagi."
         },
         {
           "id": "street",
           "nazwa": "Nastrój ulicy",
-          "co_pokazuje": "Wskaźniki zainteresowania detalu (aplikacje, wyszukiwania) zebrane w jedną skalę."
+          "co_pokazuje": "Wskaźniki zainteresowania detalu (aplikacje, wyszukiwania) zebrane w jedną skalę. Kapitulacja z apatii (uwaga, obrót, F&G bez paniki), słowa paniki w prasie (GDELT, zamiast Google Trends), miejsce Coinbase w App Store."
         }
       ]
     },
@@ -164,7 +164,7 @@
         {
           "id": "leverage",
           "nazwa": "Dźwignia i ryzyko likwidacji",
-          "co_pokazuje": "Finansowanie, otwarte pozycje, long/short i napięcie dźwigni (Binance; zapas: Deribit)."
+          "co_pokazuje": "Finansowanie, otwarte pozycje, long/short i napięcie dźwigni (Binance; zapas: Deribit). Zwinięte „Spot czy dźwignia”: udział kontraktów w obrocie, CVD monet i kontraktów, zlecenia w arkuszu do ±2%, finansowanie na Binance a na Hyperliquid. Zapas kont long/short: OKX."
         },
         {
           "id": "dvol",
@@ -200,12 +200,12 @@
         {
           "id": "costbasis",
           "nazwa": "Koszt nabycia holderów",
-          "co_pokazuje": "Koszt STH/LTH, cena realizowana i True Market Mean (James Check) oraz cena względem nich. Przełącznik „Strategia trendu”: BTC nad STH albo SMA 100, gotówka pod, na tle kup i trzymaj (prowizja, podatek)."
+          "co_pokazuje": "Koszt STH/LTH, cena realizowana i True Market Mean (James Check) oraz cena względem nich. Przełącznik „Strategia trendu”: BTC nad STH albo SMA 100, gotówka pod, na tle kup i trzymaj (prowizja, podatek). Strefa wyjścia na zero: ±5% od kosztu STH, ceny realizowanej i TMM."
         },
         {
           "id": "hashribbons",
           "nazwa": "Hash Ribbons",
-          "co_pokazuje": "Kapitulacja i odbicie górników z hashrate; zmienność hashrate 30 dni i jej percentyl. Protokół i ryzyko kwantowe: status soft forków (BIP 54, 110, 119, 347, 348, 360, 361) i ostatnie wydanie Bitcoin Core. Udział podaży BTC z ujawnionym kluczem publicznym (Glassnode). Próg opłacalności koparek w J/TH przy cenie prądu w USA. Indeks i faza ryzyka kwantowego, monety nieruszane ponad 10 lat."
+          "co_pokazuje": "Kapitulacja i odbicie górników z hashrate; zmienność hashrate 30 dni i jej percentyl. Protokół i ryzyko kwantowe: status soft forków (BIP 54, 110, 119, 347, 348, 360, 361) i ostatnie wydanie Bitcoin Core. Udział podaży BTC z ujawnionym kluczem publicznym (Glassnode). Próg opłacalności koparek w J/TH przy cenie prądu w USA. Indeks i faza ryzyka kwantowego, monety nieruszane ponad 10 lat. Przełącznik „Trudność”: korekty trudności wydobycia, zmiana roczna i spadki o 5% i więcej."
         },
         {
           "id": "stables",
@@ -215,7 +215,7 @@
         {
           "id": "etf",
           "nazwa": "Przepływy ETF",
-          "co_pokazuje": "Dzienne i skumulowane przepływy ETF spot BTC; przełącznik dziennie/tygodniowo, ostatnie 4 tygodnie, skarbiec Strategy i wszystkich spółek (CoinGecko) na tle ETF. Tryb miesięczny, rekordowy odpływ i napływ miesiąca w USD, nastrój ETF 14 dni. Przepływ netto 30 dni i baza kontraktów CME (rocznie, na tle bonu 3M). Dług i akcje uprzywilejowane Strategy do wartości jej BTC, na ile miesięcy starczy gotówki. BTC w rękach rządów (CoinGecko)."
+          "co_pokazuje": "Dzienne i skumulowane przepływy ETF spot BTC; przełącznik dziennie/tygodniowo, ostatnie 4 tygodnie, skarbiec Strategy i wszystkich spółek (CoinGecko) na tle ETF. Tryb miesięczny, rekordowy odpływ i napływ miesiąca w USD, nastrój ETF 14 dni. Przepływ netto 30 dni i baza kontraktów CME (rocznie, na tle bonu 3M). Dług i akcje uprzywilejowane Strategy do wartości jej BTC, na ile miesięcy starczy gotówki. BTC w rękach rządów (CoinGecko). Średnie przepływy według miesięcy, sumy lat, okno Świąt ze stablecoinami, próg dużego odpływu (najgorsze 5% historii). Tryb „Kto gra na CME”: zarządzający aktywami i fundusze lewarowane według CFTC."
         }
       ]
     },
@@ -225,7 +225,7 @@
         {
           "id": "altseason",
           "nazwa": "Sezon altów",
-          "co_pokazuje": "Indeks sezonu altcoinów i wieloletnie wsparcia ETH (dołki z 2 i 4 lat, 200W SMA); ETH na tle BTC: faza cyklu ETH, zmienność 30 dni, ETH/BTC względem 200W SMA pary, dołek 4 lat i szczyt pary."
+          "co_pokazuje": "Indeks sezonu altcoinów i wieloletnie wsparcia ETH (dołki z 2 i 4 lat, 200W SMA); ETH na tle BTC: faza cyklu ETH, zmienność 30 dni, ETH/BTC względem 200W SMA pary, dołek 4 lat i szczyt pary. Przełącznik „Szerokość rynku”: linia zwyżek i zniżek ok. 50 altów i jej rozjazd z BTC."
         },
         {
           "id": "altrisk",
@@ -240,7 +240,7 @@
         {
           "id": "liquidity",
           "nazwa": "Płynność netto Fed",
-          "co_pokazuje": "Bilans Fed − TGA − RRP, płynność globalna (Fed + EBC + BoJ, metoda Howella), udział Fed w długu USA (SOMA), składowe (M2, juan i jen, DXY, rentowności) i płynność a cena BTC; M2 a BTC w tempie rocznym (4 i 10 lat), dolar r/r na wykresie i w składowych; przełącznik „Analogia QT”: BTC i płynność netto od startu QT 2017–2019 i 2022–2025. Nakładki: ryzyko płynności 0–1 miesiąc po miesiącu i stablecoiny; rezerwy walutowe Chin jako wiersz."
+          "co_pokazuje": "Bilans Fed − TGA − RRP, płynność globalna (Fed + EBC + BoJ, metoda Howella), udział Fed w długu USA (SOMA), składowe (M2, juan i jen, DXY, rentowności) i płynność a cena BTC; M2 a BTC w tempie rocznym (4 i 10 lat), dolar r/r na wykresie i w składowych; przełącznik „Analogia QT”: BTC i płynność netto od startu QT 2017–2019 i 2022–2025. Nakładki: ryzyko płynności 0–1 miesiąc po miesiącu i stablecoiny; rezerwy walutowe Chin jako wiersz. Nakładki: reverse repo, bon 1M minus dolna stopa Fed (niedobór zabezpieczenia), aktywa brokerów i dealerów r/r."
         }
       ]
     },
@@ -251,7 +251,7 @@
         {
           "id": "rates",
           "nazwa": "Stopy i spready",
-          "co_pokazuje": "Fed, 2Y, 10Y, realna 10Y (TIPS), premia terminowa, inflacja oczekiwana, różnica 2Y−Fed, Fed i EBC względem stopy neutralnej, obligacje a zwrot BTC i złota, czego rynek oczekuje od Fed (bony 3M–2Y), spready HY i CCC; szczyt 2Y → pierwsza obniżka (historia 2000–2024 i okno cięcia), seria 2Y−Fed, percentyl cyklu kredytowego HY i CCC; indeks dolara DXY przy oporze 106–107, koszt alternatywy (BTC 12 mies. i 4 lata a bon 1Y), reżim dezinflacji (podażowa czy popytowa), odnośniki do Liquidity Risk Score i cyklu Fed. Kontrakty SOFR kwartał po kwartale: kształt krzywej, szczyt, dołek, odwrócone kwartały. Bon 3M a oprocentowanie USDC i USDT (Aave) w wierszu i na wykresie. Presja długu AI na 10Y: indeks 0–100, CapEx i nowy dług Big Tech, prognoza podaży obligacji."
+          "co_pokazuje": "Fed, 2Y, 10Y, realna 10Y (TIPS), premia terminowa, inflacja oczekiwana, różnica 2Y−Fed, Fed i EBC względem stopy neutralnej, obligacje a zwrot BTC i złota, czego rynek oczekuje od Fed (bony 3M–2Y), spready HY i CCC; szczyt 2Y → pierwsza obniżka (historia 2000–2024 i okno cięcia), seria 2Y−Fed, percentyl cyklu kredytowego HY i CCC; indeks dolara DXY przy oporze 106–107, koszt alternatywy (BTC 12 mies. i 4 lata a bon 1Y), reżim dezinflacji (podażowa czy popytowa), odnośniki do Liquidity Risk Score i cyklu Fed. Kontrakty SOFR kwartał po kwartale: kształt krzywej, szczyt, dołek, odwrócone kwartały. Bon 3M a oprocentowanie USDC i USDT (Aave) w wierszu i na wykresie. Presja długu AI na 10Y: indeks 0–100, CapEx i nowy dług Big Tech, prognoza podaży obligacji. Realna stopa Fed (po bazowej PCE) wobec realnej neutralnej."
         },
         {
           "id": "curve",
@@ -261,7 +261,7 @@
         {
           "id": "stress",
           "nazwa": "Stres finansowy i recesja",
-          "co_pokazuje": "Indeksy stresu, spready, Sahm, krzywa, kredyt, nastroje, odsetki od długu USA / podatki i / wydatki obronne, wzrost długu, wskaźnik Buffetta, Fed ponad neutralną, niepewność handlowa (cła); kruchość późnego cyklu (CPI, bazowa, energia, zasiłki, bezrobocie; „pułapka Fed”), zasiłki ponad dołkiem roku, inflacja energii. Mapa cieplna 12 miesięcy i lepkość rynku pieniężnego (SOFR, IORB, repo, krótki dług banków). Rezerwy banków USA do PKB (progi 10% i 8%) i presja refinansowania długu firm (dług krótkoterminowy, pokrycie odsetek, kredyty po terminie). Nieruchomości Chin na tle Japonii po 1991 r. (realne ceny, kredyt do PKB) i wydajność inwestycji Chin, Indii i Brazylii."
+          "co_pokazuje": "Indeksy stresu, spready, Sahm, krzywa, kredyt, nastroje, odsetki od długu USA / podatki i / wydatki obronne, wzrost długu, wskaźnik Buffetta, Fed ponad neutralną, niepewność handlowa (cła); kruchość późnego cyklu (CPI, bazowa, energia, zasiłki, bezrobocie; „pułapka Fed”), zasiłki ponad dołkiem roku, inflacja energii. Mapa cieplna 12 miesięcy i lepkość rynku pieniężnego (SOFR, IORB, repo, krótki dług banków). Rezerwy banków USA do PKB (progi 10% i 8%) i presja refinansowania długu firm (dług krótkoterminowy, pokrycie odsetek, kredyty po terminie). Nieruchomości Chin na tle Japonii po 1991 r. (realne ceny, kredyt do PKB) i wydajność inwestycji Chin, Indii i Brazylii. Niepewność polityki Fed i napięcie geopolityczne (EPU). Banki zaostrzają kredyt: w ilu sektorach (firmy, karty, auta). Kredyt prywatny i banki: FLBL do bonów, BIZD i BKX do S&P 500 w odchyleniach σ."
         }
       ]
     },
@@ -271,12 +271,12 @@
         {
           "id": "calendar",
           "nazwa": "Kalendarz makro",
-          "co_pokazuje": "Najbliższe publikacje (FOMC, CPI i bazowa, PCE, PPI, NFP, bezrobocie, płace, zasiłki, JOLTS, ECI, PKB, sprzedaż detaliczna) z prognozą rynku, ostatnie odczyty z oceną jastrzębie/gołębie i znaczenie dla BTC. Skrót i licznik polityki Fed „Jastrząb czy gołąb” (0–100) są na Starcie (src/features/start/policyView.ts). Te same terminy widać jako kółka z liczbą na wykresach Startu i Chart Lab. Przełącznik „Regulacje krypto”: odliczanie do GENIUS Act, AMLR i terminów FCA (w Memo dnia, gdy bliżej niż 30 dni)."
+          "co_pokazuje": "Najbliższe publikacje (FOMC, CPI i bazowa, PCE, PPI, NFP, bezrobocie, płace, zasiłki, JOLTS, ECI, PKB, sprzedaż detaliczna) z prognozą rynku, ostatnie odczyty z oceną jastrzębie/gołębie i znaczenie dla BTC. Skrót i licznik polityki Fed „Jastrząb czy gołąb” (0–100) są na Starcie (src/features/start/policyView.ts). Te same terminy widać jako kółka z liczbą na wykresach Startu i Chart Lab. Przełącznik „Regulacje krypto”: odliczanie do GENIUS Act, AMLR i terminów FCA (w Memo dnia, gdy bliżej niż 30 dni). Terminy zaliczek podatkowych w USA i jak BTC zachowywał się wokół nich."
         },
         {
           "id": "business",
           "nazwa": "Zegar koniunktury USA",
-          "co_pokazuje": "Reguła Sahm, wnioski o zasiłek, produkcja przemysłowa, krzywa 10Y–2Y, presja cen PPI a PCE, rozpoczęte budowy, ceny domów po inflacji, faza 18-letniego cyklu nieruchomości (7 faz), faza koniunktury i co w niej historycznie działało; inwestycje w sprzęt IT / PKB (CapEx AI, BEA). Macierz czterech reżimów z potwierdzeniami (PPI, 10Y, spread HY, bilans Fed)."
+          "co_pokazuje": "Reguła Sahm, wnioski o zasiłek, produkcja przemysłowa, krzywa 10Y–2Y, presja cen PPI a PCE, rozpoczęte budowy, ceny domów po inflacji, faza 18-letniego cyklu nieruchomości (7 faz), faza koniunktury i co w niej historycznie działało; inwestycje w sprzęt IT / PKB (CapEx AI, BEA). Macierz czterech reżimów z potwierdzeniami (PPI, 10Y, spread HY, bilans Fed). Budowa centrów danych w USA (Census), raty w dochodzie rodzin, realny dochód, wydatki Amerykanów według roku kadencji."
         }
       ]
     },
@@ -287,7 +287,7 @@
         {
           "id": "correlation",
           "nazwa": "Powiązania i korelacje",
-          "co_pokazuje": "Sieć powiązań (domyślna): szuka zależności każdy z każdym między BTC, giełdą, złotem, ropą, miedzią, dolarem, płynnością, M2, licznikiem jastrząb–gołąb, rentownościami, VIX, spreadem kredytowym, NFCI, zasiłkami, bezrobociem, ankietami przemysłu (zamiennik ISM), CPI, stablecoinami, ETF, BTC na giełdach i uwagą tłumu, z opóźnieniem do 26 tygodni i oceną pewności; mówi, czy związek trzyma się, słabnie albo zasnął i od kiedy, hierarchia naczyń, możliwa przyczyna, siła w kryzysie i w pompowaniu. Synteza: co dziś pomaga i ciąży BTC. Narracja kontra twarde dane (euforia albo strach z pokryciem lub bez) i co BTC robił potem. Nową serię dodaje się w src/math/linkNodes.ts. Dalsze tryby: korelacja BTC z Nasdaq, S&P, złotem, DXY i jej zmiana w czasie. Przełącznik: najlepsze i najgorsze dni (BTC, S&P 500, złoto) oraz powrót do szczytu (BTC, Nasdaq, Apple, Microsoft, IBM) i overbalance."
+          "co_pokazuje": "Sieć powiązań (domyślna): szuka zależności każdy z każdym między BTC, giełdą, złotem, ropą, miedzią, dolarem, płynnością, M2, licznikiem jastrząb–gołąb, rentownościami, VIX, spreadem kredytowym, NFCI, zasiłkami, bezrobociem, ankietami przemysłu (zamiennik ISM), CPI, stablecoinami, ETF, BTC na giełdach i uwagą tłumu, z opóźnieniem do 26 tygodni i oceną pewności; mówi, czy związek trzyma się, słabnie albo zasnął i od kiedy, hierarchia naczyń, możliwa przyczyna, siła w kryzysie i w pompowaniu. Synteza: co dziś pomaga i ciąży BTC. Narracja kontra twarde dane (euforia albo strach z pokryciem lub bez) i co BTC robił potem. Nową serię dodaje się w src/math/linkNodes.ts. Dalsze tryby: korelacja BTC z Nasdaq, S&P, złotem, DXY i jej zmiana w czasie. Przełącznik: najlepsze i najgorsze dni (BTC, S&P 500, złoto) oraz powrót do szczytu (BTC, Nasdaq, Apple, Microsoft, IBM) i overbalance. Lewa oś wykresu korelacji do wyboru: asymetria NDX, VIX albo banki do S&P 500."
         },
         {
           "id": "gold",
@@ -297,12 +297,12 @@
         {
           "id": "commodities",
           "nazwa": "Surowce i energia",
-          "co_pokazuje": "Ropa, diesel, gaz, metale i złoto z ryzykiem 0–1; destrukcja popytu (miedź + ropa vs inflacja oczekiwana), kaskada BTC → miedź → ropa → akcje; proporcje cyklu; miedź/złoto jako „uczciwa” rentowność 10Y (Gundlach). Napięcie surowcowo-handlowe 0–100 (metale + niepewność handlowa). Złoto: cena a model z dolara i realnych stóp."
+          "co_pokazuje": "Ropa, diesel, gaz, metale i złoto z ryzykiem 0–1; destrukcja popytu (miedź + ropa vs inflacja oczekiwana), kaskada BTC → miedź → ropa → akcje; proporcje cyklu; miedź/złoto jako „uczciwa” rentowność 10Y (Gundlach). Napięcie surowcowo-handlowe 0–100 (metale + niepewność handlowa). Złoto: cena a model z dolara i realnych stóp. Proporcja BTC / energetyka (XLE) z pasami ±1σ i ±2σ."
         },
         {
           "id": "bottomorder",
           "nazwa": "Kolejność dołków",
-          "co_pokazuje": "Kolejność dołków: złoto → akcje → BTC; S&P 500 a 50-dniowa SMA (kapitulacja akcji) i uproszczona teoria Dowa; BTC w uncjach złota (rejon 10 oz dna 2022), półprzewodniki SOXX: obsunięcie, siła do S&P 500, krzyż śmierci; SMA 150 dni: Nasdaq-100 i BTC (reżim risk-on/off)."
+          "co_pokazuje": "Kolejność dołków: złoto → akcje → BTC; S&P 500 a 50-dniowa SMA (kapitulacja akcji) i uproszczona teoria Dowa; BTC w uncjach złota (rejon 10 oz dna 2022), półprzewodniki SOXX: obsunięcie, siła do S&P 500, krzyż śmierci; SMA 150 dni: Nasdaq-100 i BTC (reżim risk-on/off). Caterpillar jako barometr budowy. S&P 500 a 200-tygodniowa SMA."
         }
       ]
     },
@@ -312,7 +312,7 @@
         {
           "id": "where",
           "nazwa": "Gdzie jesteśmy",
-          "co_pokazuje": "Zegary cykli na żywych danych: halving, szczyt, okno dna, Fed, sezonowość, kruchość późnego cyklu. Reżim cyklu z prawdopodobieństwem wzrostu po 90 dniach i roku. Świeży tydzień kapitulacji i faza ryzyka kwantowego."
+          "co_pokazuje": "Zegary cykli na żywych danych: halving, szczyt, okno dna, Fed, sezonowość, kruchość późnego cyklu. Reżim cyklu z prawdopodobieństwem wzrostu po 90 dniach i roku. Świeży tydzień kapitulacji i faza ryzyka kwantowego. Stracone lata BTC (od kiedy cena po inflacji stoi w miejscu) i dni pod ceną realizowaną na tle poprzednich bess."
         },
         {
           "id": "analog",
@@ -333,7 +333,7 @@
         {
           "id": "cycles",
           "nazwa": "Porównywarka cykli BTC",
-          "co_pokazuje": "Nałożone cykle BTC od dołka, szczytu, cyklu Fed albo rok do roku (BTC, S&P 500, Nasdaq) z wyborem lat cyklu prezydenckiego: midterm, przedwyborcze, wyborcze, po wyborach; zwrot 4-letni (kroczący CAGR) BTC, Nasdaq, S&P 500, złota i M2 na tle progu 2,4%; średnia zamkniętych cykli z pasem ±1σ, zwrot szczyt → szczyt i dno → dno (średnia 3 ostatnich), dolar DXY w trybie Rok do roku, próg 10,5% w zwrocie 4-letnim. Rok przedwyborczy: zaznaczone okno lokalnego szczytu czerwiec–lipiec."
+          "co_pokazuje": "Nałożone cykle BTC od dołka, szczytu, cyklu Fed albo rok do roku (BTC, S&P 500, Nasdaq) z wyborem lat cyklu prezydenckiego: midterm, przedwyborcze, wyborcze, po wyborach; zwrot 4-letni (kroczący CAGR) BTC, Nasdaq, S&P 500, złota i M2 na tle progu 2,4%; średnia zamkniętych cykli z pasem ±1σ, zwrot szczyt → szczyt i dno → dno (średnia 3 ostatnich), dolar DXY w trybie Rok do roku, próg 10,5% w zwrocie 4-letnim. Rok przedwyborczy: zaznaczone okno lokalnego szczytu czerwiec–lipiec. Od cyklu Fed: też BTC 90 dni po każdej podwyżce, z filtrami (midterm, wrzesień, duża niepewność) i zmianą krzywej. Zwrot 4-letni: „Utracona dekada”, S&P 500 po 1968 r. i BTC po szczycie, po inflacji."
         },
         {
           "id": "drawdown",
@@ -348,7 +348,7 @@
         {
           "id": "midterm",
           "nazwa": "Zakupy pod koniec roku midterm",
-          "co_pokazuje": "Wyniki zakupów w Q4 lat midterm, macierz zwrotów 1–4 lat. Tryb „Święta”: ścieżka ceny -60/+180 dni wokół 25 grudnia dla BTC, dużych altcoinów i indeksu „Alty razem” (mediana 10 monet), oraz ile razy dno bessy było już przed 25 grudnia."
+          "co_pokazuje": "Wyniki zakupów w Q4 lat midterm, macierz zwrotów 1–4 lat. Tryb „Święta”: ścieżka ceny -60/+180 dni wokół 25 grudnia dla BTC, dużych altcoinów i indeksu „Alty razem” (mediana 10 monet), oraz ile razy dno bessy było już przed 25 grudnia. Tryb „Podatki w grudniu”: ilu tegorocznych kupujących jest na stracie 1 XII a zwrot w grudniu i styczniu. Baza CME wokół Świąt."
         },
         {
           "id": "midtermmonths",
@@ -384,7 +384,7 @@
         {
           "id": "brief",
           "nazwa": "BRIEF",
-          "co_pokazuje": "Tezy ekspertów z filmów i artykułów (temperatura opinii z 30 dni, śledzenie i skuteczność) oraz własny dziennik tez i migawek z oceną po czasie."
+          "co_pokazuje": "Tezy ekspertów z filmów i artykułów (temperatura opinii z 30 dni, śledzenie i skuteczność) oraz własny dziennik tez i migawek z oceną po czasie. Przy tezie pole „Kiedy zmienię zdanie”."
         },
         {
           "id": "monthly",
@@ -504,6 +504,23 @@
   ],
   "ostatnio_dodane": [
     {
+      "wersja": "1.69.24",
+      "data": "2.01.2027",
+      "tytul": "Kredyt, dźwignia i wielka paczka sugestii",
+      "punkty": [
+        "Stres i recesja: kredyt prywatny i banki na tle rynku, liczba sektorów, w których banki zaostrzają kredyt, oraz niepewność wokół Fed i geopolityki.",
+        "Dźwignia: „Spot czy dźwignia”, czyli czy ruch napędzają kupujący monety, czy gracze na kontraktach. Do tego zlecenia w arkuszu i finansowanie na Hyperliquid.",
+        "ETF: średnie przepływy według miesięcy, okno Świąt, próg dużego odpływu i „Kto gra na CME”.",
+        "Porównywarka → Od cyklu Fed: BTC przez 90 dni po każdej podwyżce stóp, z filtrami. Zwrot 4-letni: utracona dekada akcji po 1968 r. obok BTC.",
+        "Zegar koniunktury: budowa centrów danych w USA, raty w dochodzie rodzin, realny dochód i wydatki według roku kadencji.",
+        "Płynność: reverse repo, bon 1M wobec stopy Fed i aktywa dealerów. Stopy: realna stopa Fed.",
+        "Surowce: BTC do spółek energetycznych z pasami odchylenia. Kolejność dołków: Caterpillar. Korelacje: VIX i banki na lewej osi.",
+        "Hash Ribbons: trudność wydobycia. Sezon altów: szerokość rynku. Ulica: kapitulacja z apatii i miejsce Coinbase w App Store.",
+        "Gdzie jesteśmy: stracone lata BTC i dni pod ceną realizowaną. Zakupy w roku midterm: podatki w grudniu. Kalendarz: zaliczki podatkowe w USA.",
+        "Mapa cieplna: czy latem jest spokojniej. Koszt holderów: strefa wyjścia na zero. Notatki: przy tezie pole „Kiedy zmienię zdanie”."
+      ]
+    },
+    {
       "wersja": "1.68.24",
       "data": "1.01.2027",
       "tytul": "Szanse scenariuszy według Cowena",
@@ -581,18 +598,6 @@
         "Stres finansowy: nieruchomości Chin na tle Japonii po 1991 r. i wydajność inwestycji Chin, Indii i Brazylii.",
         "Zainteresowanie publiczne: uwaga dla AI w porównaniu z Bitcoinem. Memo dnia: stablecoiny wobec bonu 3M.",
         "Dźwignia bierze dane z Deribit, gdy Binance nie odpowiada, a Nastrój ulicy pokazuje ostatni odczyt z datą."
-      ]
-    },
-    {
-      "wersja": "1.61.22",
-      "data": "26.12.2026",
-      "tytul": "Badania: skąd biorą się zależności",
-      "punkty": [
-        "Wiadomości mają zakładkę „Badania”. Gdy ktoś w filmie albo artykule zauważy zależność, automat szuka jej przyczyn, kontrtezy i prac naukowych.",
-        "Przy każdej przyczynie widać, czy badania ją wspierają, podważają, czy to na razie przypuszczenie. Jest też napisane, czy badanie dotyczyło Bitcoina, akcji czy zachowania ludzi.",
-        "Na początek: dlaczego dno w roku midterm wypada koło Świąt.",
-        "Raz w tygodniu dochodzą nowe badania o Bitcoinie, powiązane z ostatnimi filmami i artykułami.",
-        "Automat nie wybiera już sugestii, które tylko zapisują czyjąś tezę bez danych o jej przyczynie."
       ]
     }
   ]

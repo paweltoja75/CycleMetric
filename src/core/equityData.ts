@@ -14,11 +14,13 @@ export const EQUITIES = {
   DXY: 'Indeks dolara (DXY)', MSTR: 'Strategy (MSTR)', SPY: 'S&P 500 (SPY)', GLD: 'Złoto (GLD)',
   // sugestie 22.12.2026: S&P 500 z dywidendami (#253.4), wieloletnie historie spółek i powrót do szczytu (#251.6)
   SPXTR: 'S&P 500 z dywidendami', AAPL: 'Apple', MSFT: 'Microsoft', IBM: 'IBM',
+  // sugestie 2.01.2027: energetyka (#329.2), Caterpillar (#325.8), kredyt prywatny i banki (#340), S&P 500 od 1927 r. (#325.6)
+  XLE: 'Spółki energetyczne (XLE)', CAT: 'Caterpillar (CAT)', FLBL: 'Pożyczki lewarowane (FLBL)', SHV: 'Bony skarbowe (SHV)', BIZD: 'Spółki BDC (BIZD)', BKX: 'Banki USA (KBW)', SPX: 'S&P 500 od 1927',
 } as const;
 export type EquityId = keyof typeof EQUITIES;
 
 /** Symbol w Yahoo i w Stooq oraz zakres historii (DXY od 1971 r. do cyklu prezydenckiego). */
-const SYM: Partial<Record<EquityId, { y: string; s: string; range: string; raw?: boolean }>> = {
+const SYM: Partial<Record<EquityId, { y: string; s: string; range: string; raw?: boolean; /** początek w sekundach, gdy potrzebna historia sprzed 1970 r. */ from?: number }>> = {
   DXY: { y: 'DX-Y.NYB', s: 'dx.f', range: 'max' },
   // bez zapasu w Stooq: gdy Yahoo milczy, karta bierze SPY (też z dywidendami)
   SPXTR: { y: '^SP500TR', s: '', range: 'max' },
@@ -26,12 +28,18 @@ const SYM: Partial<Record<EquityId, { y: string; s: string; range: string; raw?:
   AAPL: { y: 'AAPL', s: 'aapl.us', range: 'max', raw: true },
   MSFT: { y: 'MSFT', s: 'msft.us', range: 'max', raw: true },
   IBM: { y: 'IBM', s: 'ibm.us', range: 'max', raw: true },
+  // bez dywidend, bo liczy się kurs: pożyczki i BDC wypłacają wysokie dywidendy, które zakryłyby spadek wyceny
+  FLBL: { y: 'FLBL', s: 'flbl.us', range: '10y', raw: true },
+  SHV: { y: 'SHV', s: 'shv.us', range: '10y', raw: true },
+  BIZD: { y: 'BIZD', s: 'bizd.us', range: '10y', raw: true },
+  BKX: { y: '^BKX', s: '', range: '10y', raw: true },
+  SPX: { y: '^GSPC', s: '^spx', range: 'max', raw: true, from: -1_325_583_000 },
 };
 const yahooSym = (id: EquityId): string => SYM[id]?.y ?? id;
 const stooqSym = (id: EquityId): string => SYM[id]?.s ?? id.toLowerCase() + '.us';
 
 /** Przy `range=max` Yahoo samo przechodzi na świece miesięczne, więc całą historię dzienną bierzemy przez daty. */
-export const yahooSpan = (id: EquityId, now = Date.now()): string => (SYM[id]?.range === 'max' ? `period1=0&period2=${Math.floor(now / 1000)}` : 'range=10y');
+export const yahooSpan = (id: EquityId, now = Date.now()): string => (SYM[id]?.range === 'max' ? `period1=${SYM[id]?.from ?? 0}&period2=${Math.floor(now / 1000)}` : 'range=10y');
 
 const KEY = 'cm_eq_';
 const TTL = 12 * 3600_000;

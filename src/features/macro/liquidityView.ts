@@ -21,6 +21,9 @@ export const OVERLAYS: Array<[string, string]> = [
   ['y10', 'Rentowność 10Y'],
   ['hy', 'Spread HY'],
   ['tic', 'Depozyt zagranicy'],
+  ['rrp', 'Reverse repo'],
+  ['tb1', 'Bon 1M − Fed'],
+  ['dealers', 'Dealerzy r/r'],
   ['qt', 'Analogia QT'],
 ];
 let overlay = 'net';
@@ -70,6 +73,10 @@ function overlaySeries(): LineSeries | null {
     case 'y10': return pts('DGS10').length ? { name: '10Y', color: '#38bdf8', axis: 'L', pts: pts('DGS10'), fmt: (v) => fx(v, 2) + '%' } : null;
     case 'hy': return pts('BAMLH0A0HYM2').length ? { name: 'Spread HY', color: '#38bdf8', axis: 'L', pts: pts('BAMLH0A0HYM2'), fmt: (v) => fx(v, 2) + ' pp' } : null;
     case 'tic': { const s = pts('WMTSECL1'); return s.length ? { name: 'Obligacje USA zagranicy', color: '#38bdf8', axis: 'L', pts: s, fmt: (v) => fx(v / 1e6, 2) + ' bln' } : null; }
+    // #326.6: aktywa brokerów i dealerów rosną, gdy rynek bierze dźwignię, a kurczą się przed kłopotami (Adrian i Shin)
+    case 'dealers': { const s = yoy(pts('BOGZ1FL664090005Q')); return s.length ? { name: 'Aktywa dealerów r/r', color: '#38bdf8', axis: 'L', pts: s, fmt: (v) => sgn(v, 1, '%') } : null; }
+    case 'rrp': return pts('RRPONTSYD').length ? { name: 'Reverse repo', color: '#38bdf8', axis: 'L', pts: pts('RRPONTSYD'), fmt: (v) => fx(v, 0) + ' mld' } : null;
+    case 'tb1': { const s = billGap(pts('DGS1MO'), pts('DFEDTARL')); return s.length ? { name: 'Bon 1M minus dolna stopa Fed', color: '#38bdf8', axis: 'L', pts: s, fmt: (v) => sgn(v * 100, 0, ' pb') } : null; }
   }
   void D;
   return null;
@@ -155,6 +162,18 @@ function chinaRow(): string {
   return rowHtml('Chiny: rezerwy walutowe', bnUsd(l[1] / 1000), `r/r ${c == null ? '—' : sgn(c, 1, '%')} · ${dateUtc(l[0])}<br>Zastępczo za bilans banku centralnego Chin, którego nie ma za darmo; nie wchodzą do płynności globalnej.`, s);
 }
 
+/** Bon skarbowy 1M minus dolna granica stopy Fed (sugestia #334.5), w punktach procentowych. */
+export function billGap(bill: Point[], low: Point[]): Point[] {
+  return bill.flatMap(([t, v]) => { const f = low.length && t >= low[0][0] ? valueAt(low, t) : null; return f == null ? [] : [[t, v - f] as Point]; });
+}
+function billRow(): string {
+  const s = billGap(pts('DGS1MO'), pts('DFEDTARL')), l = last(s);
+  if (!l) return '';
+  const w = s.slice(-20), avg = w.reduce((a, p) => a + p[1], 0) / w.length;
+  const txt = l[1] < -0.05 ? 'Poniżej stopy Fed: wszyscy chcą bonów, brakuje bezpiecznego zabezpieczenia. Tak bywało przed napięciami.' : l[1] > 0.25 ? 'Wyraźnie powyżej: bonów jest dużo albo gotówki mało.' : 'W normie.';
+  return rowHtml('Bon 1M minus dolna stopa Fed', sgn(l[1] * 100, 0, ' pb'), `średnio z 20 sesji ${sgn(avg * 100, 0, ' pb')} · ${dateUtc(l[0])}<br>${txt}`, s.slice(-250));
+}
+
 /** Obligacje USA, które zagraniczne banki centralne trzymają w depozycie Fed (WMTSECL1, mln USD, co tydzień). Danych TIC FRED nie ma. */
 function ticRow(): string {
   const s = pts('WMTSECL1'), l = last(s);
@@ -214,6 +233,7 @@ function summaryHtml(): string {
   ${globalRow(net)}
   ${chinaRow()}
   ${ticRow()}
+  ${billRow()}
   ${stableRow()}
   ${somaRow()}
   <p class="sm">Płynność netto = bilans Fed − TGA − reverse repo. To przybliżenie płynności w systemie USA. Związek z BTC jest luźny i z opóźnieniem, nie działa liniowo.</p></div>

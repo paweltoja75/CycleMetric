@@ -2,6 +2,9 @@ import { getData } from '../../core/store';
 import { zoneColor, zoneName } from '../../math/riskZones';
 import { DAY, bennerPosition, detectCycles, lastCompletedStats, monthStats, nextHalvingEta, presidentialPosition, HALVINGS } from '../../math/cycleStats';
 import { netLiquidity } from '../../math/liquidity';
+import { flatYears, realSeries } from '../../math/signals0201';
+import { belowByBear } from '../../math/signals2212';
+import { realizedHistory } from '../../core/realized';
 import { changeOver } from '../../math/stats';
 import { lateCycle } from '../../math/macroStress';
 import { riskColor } from '../risk/riskChartView';
@@ -44,6 +47,23 @@ export function clocks(now = Date.now()): Clock[] {
       title: 'Zegar od szczytu cyklu', tag: 'obliczone', value: `${since} dni`, frac: Number.isFinite(hi) ? since / hi : undefined, color: 'var(--wa)',
       sub: `Szczyt ${dateUtc(cur.top.t)} przy ${Math.round(cur.top.p).toLocaleString('pl-PL')} USD (zamknięcie dnia), cena teraz ${sgn((price / cur.top.p - 1) * 100, 1, '%')}. ${win}${state} To okno, nie data.`,
       nav: { page: 'analiza', an: 'macro', mc: 4 },
+    });
+  }
+  // sugestia #325.1: od ilu lat BTC po odjęciu inflacji stoi w miejscu
+  const fl = flatYears(realSeries(closes, D.macro?.CPIAUCNS?.pts ?? []));
+  if (fl) out.push({
+    title: 'Stracone lata BTC', tag: 'obliczone', value: `${fx(fl.years, 1)} roku`, frac: Math.min(1, fl.years / 10), color: fl.years >= 4 ? 'var(--er)' : fl.years >= 2 ? 'var(--wa)' : 'var(--ok)',
+    sub: `Dzisiejsza cena po odjęciu inflacji była już ${dateUtc(fl.since)}. Od realnego szczytu (${dateUtc(fl.peakT)}) jest ${sgn(fl.offPeak, 0, '%')}. Pełny pasek to 10 lat, czyli utracona dekada.`,
+    nav: { page: 'analiza', feat: 'cycles' },
+  });
+  // sugestia #331.8: ile dni ta bessa spędziła pod ceną realizowaną na tle poprzednich
+  const bears = belowByBear(closes, realizedHistory(), cycles.filter((c) => c.top).map((c) => c.top!.t)), nowB = bears.find((b) => b.current), past = bears.filter((b) => !b.current && b.days > 0);
+  if (nowB && past.length) {
+    const avg = past.reduce((a, b) => a + b.days, 0) / past.length;
+    out.push({
+      title: 'Dni pod ceną realizowaną', tag: 'obliczone', value: `${nowB.days} dni`, frac: Math.min(1, nowB.days / avg), color: 'var(--ok)',
+      sub: `Średnio w bessie ${Math.round(avg)} dni (${past.map((b) => `${b.year}: ${b.days}`).join(', ')}). ${nowB.days ? `Najgłębiej teraz ${sgn(nowB.deepest, 0, '%')} pod średnim kosztem wszystkich monet.` : `W tym cyklu cena jeszcze tam nie zeszła; wcześniej zeszła w ${past.length} z ${bears.length - 1} bess.`}`,
+      nav: { page: 'analiza', feat: 'onchain' },
     });
   }
   const pr = presidentialPosition(now);

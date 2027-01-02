@@ -146,6 +146,16 @@ export const MACRO_SERIES: SeriesMeta[] = [
   { id: 'GACDFSA066MSFRBPHI', name: 'Przemysł: ankieta Philadelphia Fed', unit: 'pkt', freq: 'M', since: '2010-01-01' },
   { id: 'GACDISA066MSFRBNY', name: 'Przemysł: ankieta New York Fed (Empire)', unit: 'pkt', freq: 'M', since: '2010-01-01' },
   { id: 'WMTSECL1', name: 'Obligacje USA w depozycie Fed (zagranica)', unit: 'mln USD', freq: 'W', since: '2015-01-01' },
+  // sugestie #319–#340 (2.01.2027): niepewność polityki, kredyt w kilku sektorach, gospodarstwa domowe, bilans dealerów
+  { id: 'EPUMONETARY', name: 'Niepewność polityki monetarnej', unit: 'pkt', freq: 'M', since: '1985-01-01' },
+  { id: 'EPUNATSEC', name: 'Niepewność bezpieczeństwa narodowego USA', unit: 'pkt', freq: 'M', since: '1985-01-01' },
+  { id: 'DRTSCIS', name: 'Banki zaostrzające kredyt: małe firmy', unit: '%', freq: 'Q', since: '1990-01-01' },
+  { id: 'DRTSCLCC', name: 'Banki zaostrzające kredyt: karty', unit: '%', freq: 'Q', since: '1996-01-01' },
+  { id: 'STDSAUTO', name: 'Banki zaostrzające kredyt: auta', unit: '%', freq: 'Q', since: '2011-01-01' },
+  { id: 'TDSP', name: 'Raty gospodarstw domowych', unit: '% dochodu', freq: 'Q', since: '1980-01-01' },
+  { id: 'DSPIC96', name: 'Realny dochód do dyspozycji', unit: 'mld USD', freq: 'M', since: '1990-01-01' },
+  { id: 'PCECC96', name: 'Realne wydatki konsumentów', unit: 'mld USD rocznie', freq: 'Q', since: '1959-01-01' },
+  { id: 'BOGZ1FL664090005Q', name: 'Aktywa brokerów i dealerów', unit: 'mln USD', freq: 'Q', since: '1990-01-01' },
 ];
 
 export interface SeriesData {

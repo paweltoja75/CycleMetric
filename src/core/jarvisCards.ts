@@ -37,7 +37,7 @@ const corr = (id: string): string[] => [30, 90, 180].map((w) => `corr_${id}_${w}
 const AVERAGES = ['ma_20w', 'ma_21w', 'ma_50w', 'ma_200w', 'ma_50d', 'ma_100d', 'ma_200d'];
 const QUANTILES = [1, 10, 25, 50, 75, 95, 99].map((q) => `quantile_${q}`);
 const COMMODITY = ['dcoilwtico', 'dcoilbrenteu', 'dhoilnyh', 'dhhngsp', 'puranusdm', 'pcoppusdm', 'pnickusdm', 'ptinusdm', 'palumusdm'];
-const STRESS = ['nfci', 'stlfsi4', 'bamlh0a0hym2', 'bamlh0a3hyc', 'sahmrealtime', 't10y3m', 'drtscilm', 'umcsent', 'usepuindxd', 't10yie', 'int_tax', 'debt_yoy', 'int_def', 'buffett', 'fed_neutral', 'claims_rise', 'energy_yoy', 'res_gdp', 'eputrade'].map((x) => `stress_${x}`);
+const STRESS = ['nfci', 'stlfsi4', 'bamlh0a0hym2', 'bamlh0a3hyc', 'sahmrealtime', 't10y3m', 'drtscilm', 'umcsent', 'usepuindxd', 't10yie', 'int_tax', 'debt_yoy', 'int_def', 'buffett', 'fed_neutral', 'claims_rise', 'energy_yoy', 'res_gdp', 'eputrade', 'epumonetary', 'epunatsec'].map((x) => `stress_${x}`);
 const WAVES = { btc: ['wave_btc4'], polityczne: ['wave_pres', 'wave_pl'], koniunkturalne: ['wave_kitchin', 'wave_juglar', 'wave_howell', 'wave_kuznets'], dlugie: ['wave_kondratiew', 'wave_saeculum', 'wave_modelski'], benner: ['wave_benner'] };
 
 /** Karty Startu (data-w w shell.js). */
@@ -100,7 +100,7 @@ export const CARDS: Record<string, CardDef> = {
   },
   street: { items: ['street'], charts: [multi('st-ch', 'Ton prasy i oglądalność', ['street_tone', 'street_volume', 'street_views', 'btc_price'])] },
   capit: { items: ['capitulation'], charts: [multi('cp-ch', 'Cena po kapitulacji', ['capit_day_last', 'capit_day_median', 'capit_week_last', 'capit_week_median', 'volume_all'], { time: false, modes: { D: ['capit_day_last', 'capit_day_median'], W: ['capit_week_last', 'capit_week_median'] } })] },
-  leverage: { items: ['leverage'], charts: [multi('lv-ch', 'Finansowanie i otwarte pozycje', ['funding', 'open_interest', 'long_short'])] },
+  leverage: { items: ['leverage'], series: ['perp_share', 'cvd_spot', 'cvd_perp', 'dex_funding'], charts: [multi('lv-ch', 'Finansowanie i otwarte pozycje', ['funding', 'open_interest', 'long_short'])] },
   dvol: { items: ['dvol'], charts: [multi('dv-ch', 'Zmienność opcji i ceny', ['dvol', 'realized_vol'])] },
   expiries: { items: ['options_expiry'], series: ['options_calls', 'options_puts', 'options_maxpain'] },
   onchainrisk: { items: ['risk_onchain'], charts: [multi('or-ch', 'Ryzyko on-chain i cena', ['risk_onchain_history', 'btc_price', 'chain_risk_mvrv_zscore', 'chain_risk_mvrv', 'chain_risk_nupl', 'chain_risk_puell_multiple', 'chain_risk_sth_mvrv'])] },
@@ -112,18 +112,18 @@ export const CARDS: Record<string, CardDef> = {
     } })],
   },
   costbasis: { items: ['holder_costs', 'trend_filter'], charts: [multi('cb-ch', 'Koszt posiadaczy i cena', ['sth_cost', 'lth_cost', 'true_market_mean', 'realized_price', 'btc_price'], { modes: { cost: ['sth_cost', 'lth_cost', 'true_market_mean'], trend: ['trend_hold', 'trend_sth', 'trend_sma'] } })] },
-  hashribbons: { items: ['hash_ribbons'], series: ['hash_vol', 'miner_breakeven'], charts: [multi('hr-ch', 'Moc sieci', ['hashrate', 'hash_30d', 'hash_60d'])] },
+  hashribbons: { items: ['hash_ribbons'], series: ['hash_vol', 'miner_breakeven'], charts: [multi('hr-ch', 'Moc sieci', ['hashrate', 'hash_30d', 'hash_60d'], { modes: { hash: ['hash_30d', 'hash_60d'], diff: ['difficulty', 'btc_price'] } })] },
   stables: { items: ['stablecoins', 'exchange_balance'], series: ['exchange_balance'], charts: [multi('st-ch', 'Podaż stablecoinów i cena BTC', ['stablecoins', 'stable_dominance', 'btc_price'])] },
   etf: {
     items: ['etf_flow', 'etf_total', 'cme_basis', 'treasuries'],
-    charts: [multi('etf-ch', 'Przepływy ETF', ['etf_flow_day', 'etf_total', 'strategy_btc', 'btc_price'], { modes: { d: ['etf_flow_day'], w: ['etf_flow_week'], m: ['etf_flow_month'], 5: ['etf_flow_5'], 30: ['etf_flow_30'], basis: ['cme_basis'], holiday: ['etf_flow_holiday'] } })],
+    charts: [multi('etf-ch', 'Przepływy ETF', ['etf_flow_day', 'etf_total', 'strategy_btc', 'btc_price'], { modes: { d: ['etf_flow_day'], w: ['etf_flow_week'], m: ['etf_flow_month'], 5: ['etf_flow_5'], 30: ['etf_flow_30'], basis: ['cme_basis'], holiday: ['etf_flow_holiday'], cot: ['cme_managers', 'cme_leveraged', 'btc_price'] } })],
   },
-  altseason: { items: ['alt_season', 'eth'], charts: [multi('as-ch', 'Indeks altcoinów', ['alt_index', 'eth_price', 'eth_btc'])] },
+  altseason: { items: ['alt_season', 'eth'], charts: [multi('as-ch', 'Indeks altcoinów', ['alt_index', 'eth_price', 'eth_btc'], { modes: { index: ['alt_index'], adl: ['alt_breadth', 'btc_price'] } })] },
   altrisk: { items: ['alt_risk'] },
   // Makro
   liquidity: {
     items: ['net_liquidity', 'global_liquidity', 'money_supply', 'dollar', 'risk_liquidity'],
-    charts: [multi('liq-ch', 'Płynność i cena BTC', ['net_liquidity', 'btc_price'], { modes: { net: ['net_liquidity'], global: ['global_liquidity'], risk: ['liquidity_risk'], stab: ['stablecoins'], m2: ['m2_yoy'], dxy: ['dollar', 'dxy'], dxyy: ['dollar_yoy'], y10: ['us10y'], hy: ['hy_spread'], tic: ['foreign_treasuries'], qt: ['qt_btc_1', 'qt_liquidity_1', 'qt_btc_2', 'qt_liquidity_2'] } })],
+    charts: [multi('liq-ch', 'Płynność i cena BTC', ['net_liquidity', 'btc_price'], { modes: { net: ['net_liquidity'], global: ['global_liquidity'], risk: ['liquidity_risk'], stab: ['stablecoins'], m2: ['m2_yoy'], dxy: ['dollar', 'dxy'], dxyy: ['dollar_yoy'], y10: ['us10y'], hy: ['hy_spread'], tic: ['foreign_treasuries'], rrp: ['reverse_repo'], tb1: ['bill_gap'], dealers: ['dealers_yoy'], qt: ['qt_btc_1', 'qt_liquidity_1', 'qt_btc_2', 'qt_liquidity_2'] } })],
   },
   rates: {
     items: ['rates', 'credit_spreads', 'stable_yield'], series: ['sofr_futures', 'opportunity', 'usdt_yield', 'ai_capex', 'ai_debt'],
@@ -145,14 +145,14 @@ export const CARDS: Record<string, CardDef> = {
   correlation: {
     items: ['correlations', 'links', 'stocks'],
     charts: [
-      multi('co-ch', 'Korelacja BTC z rynkami', [...corr('nasdaq'), ...corr('sp500'), ...corr('dollar'), ...corr('us10y')], { modes: { net: ['corr_nasdaq_90'], corr: ['corr_nasdaq_90', 'corr_sp500_90', 'corr_dollar_90', 'corr_us10y_90', 'beta_asymmetry'], days: ['btc_price', 'sp500'], ath: ['btc_price', 'sp500', 'sp500_200w', 'nasdaq'] } }),
+      multi('co-ch', 'Korelacja BTC z rynkami', [...corr('nasdaq'), ...corr('sp500'), ...corr('dollar'), ...corr('us10y')], { modes: { net: ['corr_nasdaq_90'], corr: ['corr_nasdaq_90', 'corr_sp500_90', 'corr_dollar_90', 'corr_us10y_90', 'beta_asymmetry', 'vix', 'banks_sp500'], days: ['btc_price', 'sp500'], ath: ['btc_price', 'sp500', 'sp500_200w', 'nasdaq'] } }),
       { n: '2', engine: 'svg', name: 'Sieć powiązań rynków', time: false, series: ['corr_nasdaq_90', 'corr_sp500_90', 'corr_dollar_90', 'corr_us10y_90'] },
     ],
   },
   gold: { items: ['gold'], charts: [multi('g-ch', 'Siła względem złota i akcji', ['btc_gold', 'nasdaq_gold', 'sp500_gold', 'gold'], { modes: { gold: ['btc_gold', 'nasdaq_gold', 'sp500_gold'], stocks: ['btc_sp500', 'btc_nasdaq', 'btc_dow', 'gold_sp500'], real: ['btc_real', 'nasdaq_real', 'sp500_real', 'gold_real', 'dollar_power'] } })] },
   commodities: {
     items: ['commodities'], series: [...COMMODITY.flatMap((c) => [`commodity_${c}`, `commodity_risk_${c}`]), 'commodity_risk_gold'],
-    charts: [multi('cm-ch', 'Proporcje surowców', ['copper_gold', 'oil_gold', 'us10y_fair', 'gold_fair'], { modes: { 'cu-au': ['copper_gold', 'us10y_fair'], 'oil-au': ['oil_gold'], 'au-fair': ['gold', 'gold_fair'], 'btc-au': ['btc_gold_monthly'] } })],
+    charts: [multi('cm-ch', 'Proporcje surowców', ['copper_gold', 'oil_gold', 'us10y_fair', 'gold_fair'], { modes: { 'cu-au': ['copper_gold', 'us10y_fair'], 'oil-au': ['oil_gold'], 'au-fair': ['gold', 'gold_fair'], 'btc-au': ['btc_gold_monthly'], 'btc-xle': ['btc_energy'] } })],
   },
   bottomorder: { items: ['bottom_order'], series: ['soxx', 'sp500', 'btc_gold'] },
   // Cykle
@@ -163,7 +163,7 @@ export const CARDS: Record<string, CardDef> = {
     items: ['cycle_dates', 'cycle_return'],
     charts: [multi('cy-ch', 'Porównanie cykli BTC', band('cycle_halving'), { time: false, modes: {
       halving: band('cycle_halving'), bottom: band('cycle_bottom'), top: band('cycle_top'), 'year-btc': years('btc'), 'year-spx': years('spx'), 'year-ndx': years('ndx'), 'year-dxy': years('dxy'),
-      fed: each('fed_cycle', 4), arr: ['cagr4_btc', 'cagr4_nasdaq', 'cagr4_sp500', 'cagr4_gold', 'cagr4_m2'],
+      fed: [...each('fed_cycle', 4), 'fed_hike_median'], arr: ['cagr4_btc', 'cagr4_nasdaq', 'cagr4_sp500', 'cagr4_gold', 'cagr4_m2'],
     } })],
   },
   drawdown: { items: ['cycle_drawdown'], charts: [multi('dd-ch', 'Obsunięcie od szczytu cyklu', each('drawdown', 4), { time: false })] },

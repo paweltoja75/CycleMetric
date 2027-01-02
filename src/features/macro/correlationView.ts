@@ -1,8 +1,8 @@
 import { getData, subscribe } from '../../core/store';
-import { rollingCorrelation, rollingBetaAsymmetry, latestBetaAsymmetry, type BetaAsymmetryResult, type Point } from '../../math/stats';
+import { ratioSeries, rollingCorrelation, rollingBetaAsymmetry, latestBetaAsymmetry, type BetaAsymmetryResult, type Point } from '../../math/stats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
-import { loadEquity } from '../../core/equityData';
-import { esc, sgn } from '../ui';
+import { cachedEquity, loadEquity } from '../../core/equityData';
+import { esc, fx, sgn } from '../ui';
 import { extremeHtml, recoveryHtml } from './historyHtml';
 import { drawLinks, mountLinks } from './linksView';
 
@@ -14,12 +14,16 @@ export const PAIRS: Array<{ id: string; name: string; mode: 'log' | 'diff'; colo
   { id: 'DGS10', name: 'Rentowność 10Y', mode: 'diff', color: '#facc15', note: 'zmiany rentowności w pp' },
 ];
 let win = 90;
-let showAsym = true;
+/** Oś lewa: jedna seria naraz, bo każda ma inną jednostkę (sugestie #326.5, #340.4). */
+type LeftAxis = 'asym' | 'vix' | 'bkx' | '';
+export const LEFT: Array<[LeftAxis, string, string]> = [['asym', 'Asymetria NDX (120s)', 'asymetria Down/Up Beta vs Nasdaq (> 1 = słabość relatywna krypto)'], ['vix', 'VIX', 'VIX, czyli nerwowość akcji; przy skokach VIX BTC zwykle mocniej trzyma się Nasdaq'], ['bkx', 'Banki do S&P 500', 'banki USA (BKX) do S&P 500, 100 = rok temu; spadek = rynek boi się o banki']];
+let left: LeftAxis = 'asym';
 let asymPts: Point[] = [];
 let asymLatest: BetaAsymmetryResult | null = null;
 type CoMode = 'net' | 'corr' | 'days' | 'ath';
 let coMode: CoMode = 'net';
 let eqTried = false;
+let bkTried = false;
 export const CO_MODES: Array<[CoMode, string]> = [['net', 'Sieć powiązań'], ['corr', 'Korelacja BTC'], ['days', 'Najlepsze i najgorsze dni'], ['ath', 'Powrót do szczytu']];
 
 function describe(r: number | null): string {
@@ -78,23 +82,31 @@ export function mountCorrelation(el: HTMLElement): void {
   <p class="sm" data-co-only>Korelacja Pearsona dziennych zmian w oknie 30 i 90 sesji. +1 = ruch razem, −1 = odwrotnie, 0 = brak związku. Liczona tylko na wspólnych dniach sesji.</p></div>
   <div data-co-net></div>
   <div class="card cc" data-co-only style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Korelacja w czasie</h2><span class="chip">pinch-zoom</span></div>
-  <div class="pills" style="padding:0 12px">${[30, 90, 180].map((w) => `<button data-cow="${w}" class="${w === win ? 'on' : ''}">${w} sesji</button>`).join('')}<button data-coasym class="${showAsym ? 'on' : ''}">Asymetria NDX (120s)</button></div>
+  <div class="pills" style="padding:0 12px">${[30, 90, 180].map((w) => `<button data-cow="${w}" class="${w === win ? 'on' : ''}">${w} sesji</button>`).join('')}${LEFT.map(([k, l]) => `<button data-coasym="${k}" class="${left === k ? 'on' : ''}">${l}</button>`).join('')}</div>
   <div data-co-ch style="padding:0 4px"></div><div class="sm" data-co-ro style="padding:4px 12px"></div>
-  <p class="sm" data-co-only style="padding:4px 12px 0;margin:0;color:var(--t2)">Oś prawa: korelacja (−1 do +1). Oś lewa: asymetria Down/Up Beta vs Nasdaq (> 1 = słabość relatywna krypto).</p></div>`;
+  <p class="sm" data-co-only style="padding:4px 12px 0;margin:0;color:var(--t2)">Oś prawa: korelacja (−1 do +1). <span data-co-left></span></p></div>`;
   const list = el.querySelector<HTMLElement>('[data-co-list]')!;
   let data = compute();
   const lines = (): LineSeries[] => {
     const listSeries: LineSeries[] = data.filter((d) => d.series.length).map((d) => ({ name: d.p.name, color: d.p.color, axis: 'R', pts: d.series, fmt: (v: number) => sgn(v, 2) }));
-    if (showAsym && asymPts.length) {
+    if (left === 'vix') {
+      const v = getData().macro?.['VIXCLS']?.pts ?? [];
+      if (v.length) listSeries.push({ name: 'VIX', color: '#f59e0b', axis: 'L', pts: v, fmt: (x: number) => fx(x, 1) });
+    } else if (left === 'bkx') {
+      const r = ratioSeries(cachedEquity('BKX'), cachedEquity('SPY')), base = r.length > 250 ? r[r.length - 250][1] : r[0]?.[1];
+      if (base) listSeries.push({ name: 'Banki do S&P 500', color: '#f59e0b', axis: 'L', pts: r.map(([t, v]) => [t, (v / base) * 100] as Point), fmt: (x: number) => fx(x, 0) });
+    } else if (left === 'asym' && asymPts.length) {
       listSeries.push({ name: 'Asymetria NDX (Down/Up 120s)', color: '#f59e0b', axis: 'L', pts: asymPts, fmt: (v: number) => `${v.toFixed(2)}x` });
     }
     return listSeries;
   };
   const chart = new MultiChart(el.querySelector<HTMLElement>('[data-co-ch]')!, lines(), {
     height: 240, xMode: 'time', fixedR: [-1, 1], fmtR: (v) => sgn(v, 1), hlinesR: [{ y: 0 }, { y: 0.5, color: 'rgba(34,197,94,.4)' }, { y: -0.5, color: 'rgba(239,68,68,.4)' }],
-    fmtL: (v) => `${v.toFixed(1)}x`,
+    fmtL: (v) => (left === 'asym' ? `${v.toFixed(1)}x` : v.toFixed(0)),
     readout: el.querySelector<HTMLElement>('[data-co-ro]'), view: [Date.now() - 3 * 365 * DAY, Date.now() + 20 * DAY],
   });
+  const leftTxt = (): void => { const l = LEFT.find(([k]) => k === left); el.querySelector('[data-co-left]')!.textContent = l ? `Oś lewa: ${l[2]}.` : ''; };
+  leftTxt();
   let netReady = false;
   const draw = () => {
     el.querySelectorAll<HTMLElement>('[data-co-only]').forEach((x) => { x.style.display = coMode === 'corr' ? '' : 'none'; });
@@ -130,9 +142,12 @@ export function mountCorrelation(el: HTMLElement): void {
     chart.setSeries(lines());
   }));
   el.querySelectorAll<HTMLElement>('[data-coasym]').forEach((b) => (b.onclick = () => {
-    showAsym = !showAsym;
-    b.classList.toggle('on', showAsym);
+    const k = b.dataset.coasym as LeftAxis;
+    left = left === k ? '' : k;
+    el.querySelectorAll<HTMLElement>('[data-coasym]').forEach((x) => x.classList.toggle('on', x.dataset.coasym === left));
+    leftTxt();
     chart.setSeries(lines());
+    if (left === 'bkx' && !bkTried) { bkTried = true; void Promise.all([loadEquity('BKX'), loadEquity('SPY')]).then(() => { if (el.isConnected) chart.setSeries(lines()); }); }
   }));
   const unsub = subscribe(() => {
     if (!el.isConnected) return unsub();

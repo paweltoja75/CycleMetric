@@ -3,6 +3,9 @@ import { changeOver, type Point } from '../../math/stats';
 import { MultiChart, compactNum, type LineSeries } from '../../ui/chart/multiChart';
 import { dateUtc, esc, freshChip, fx, sgn, usd } from '../ui';
 import { capitulationIndex, closesVsLevel } from '../../math/cycleMetrics';
+import { holidayRows, monthAverages, outflowAlarm, yearSums } from '../../math/signals0201';
+import { cachedStables, loadStables } from '../../core/chainExtra';
+import { cot } from '../../core/extraFeeds';
 import { weeklySums } from '../../math/signals2112';
 import { belowByBear, etfSentiment, flowsUsd, monthlyDaysBelow, monthlySums } from '../../math/signals2212';
 import { detectCycles } from '../../math/cycleStats';
@@ -10,7 +13,7 @@ import { ensureRealized, realizedHistory } from '../../core/realized';
 import { extraSeries, loadExtra, type ExtraId } from '../../core/onchainExtra';
 import { balancedPrice, rankLast, smooth } from '../../math/signals2412';
 import { cachedGovernments, cachedTreasury, loadGovernments, loadTreasury, treasuryHistory } from '../../core/treasuryData';
-import { basisHtml, basisLines, flow30Line, strategyDebtHtml } from './etfExtra';
+import { basisHtml, basisLines, cotHtml, cotLines, flow30Line, strategyDebtHtml } from './etfExtra';
 import { loadBasis } from '../../core/cmeBasis';
 import { loadBalance } from '../../core/strategyBalance';
 import { cachedMetcalfe, loadMetcalfe } from '../../core/metcalfeData';
@@ -210,7 +213,7 @@ function govHtml(price: number): string {
   return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>BTC w rękach rządów<br><span class="sm">${g.list.slice(0, 3).map((x) => `${esc(x.name)} ${pln(x.btc)}`).join(' · ')}<br>W USA to głównie monety zajęte przez Departament Sprawiedliwości: sprzedaż dokłada podaży, zamrożenie ją zdejmuje.${ch ? '<br>' + ch.trim() : ''}</span></span><b style="text-align:right">${pln(g.total)} BTC${price ? `<br><span class="sm">${fx((g.total * price) / 1e9, 1)} mld USD</span>` : ''}</b></div>`;
 }
 
-type EtfMode = 'd' | 'w' | 'm' | '5' | '30' | 'basis' | 'holiday';
+type EtfMode = 'd' | 'w' | 'm' | '5' | '30' | 'basis' | 'holiday' | 'cot';
 let etfMode: EtfMode = 'd';
 
 /** Sesje od 1 grudnia do 10 stycznia. Na wykresie to kropki, bo linia łączyłaby styczeń z następnym grudniem. */
@@ -237,9 +240,30 @@ function monthsHtml(f: Point[]): string {
     (now == null ? '' : `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Nastrój ETF (14 dni)<br><span class="sm">jaka część ruchu to napływy; 50% = równowaga. ${prev == null ? '' : `10 sesji temu ${fx(prev, 0)}%.`} Linia jest też przy Strachu i chciwości.</span></span><b class="${now >= 50 ? 'up' : 'er'}">${fx(now, 0)}%</b></div>`);
 }
 
+/** Próg dużego odpływu z własnej historii (sugestia #335.3). Stała liczba BTC starzeje się razem z rynkiem. */
+function alarmHtml(f: Point[]): string {
+  const a = outflowAlarm(f);
+  if (!a) return '';
+  return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Próg dużego odpływu (5 sesji)<br><span class="sm">${a.hit ? '<b>Przekroczony:</b> fundusze oddają BTC tak szybko, jak w najgorszych 5% historii.' : 'Nieprzekroczony.'} Próg to najgorsze 5% wszystkich okien 5 sesji${a.last == null ? '' : `, ostatnio przebity ${dateUtc(a.last)}`}.</span></span><b class="${a.hit ? 'er' : ''}">${sgn(a.limit, 0, ' BTC')}</b></div>`;
+}
+
+/** Które miesiące dawały napływy, święta i cały rok (sugestie #319.3, #325.7, #333.2, #339). */
+let seasonOpen = false;
+function seasonHtml(f: Point[]): string {
+  const m = monthAverages(f), y = yearSums(f), h = holidayRows(f, cachedStables()?.pts ?? []);
+  if (m.length < 6) return '';
+  const nm = (i: number): string => new Date(Date.UTC(2023, i, 1)).toLocaleDateString('pl-PL', { month: 'short', timeZone: 'UTC' }), max = Math.max(...m.map((x) => Math.abs(x.avg))), dec = m.find((x) => x.m === 11);
+  const b = (v: number | null): string => (v == null ? '—' : `<span class="${v >= 0 ? 'up' : 'er'}">${sgn(v, 0)}</span>`), cur = new Date().getUTCFullYear();
+  return `<details data-etf-s style="border-top:1px solid var(--d);padding:6px 0"${seasonOpen ? ' open' : ''}><summary class="row" style="min-height:44px;cursor:pointer"><span>ETF według miesięcy i w Święta<br><span class="sm">${dec ? `grudzień średnio ${sgn(dec.avg, 0, ' BTC')} (lat: ${dec.n})` : 'średnie z pełnych miesięcy'}</span></span></summary>
+    ${m.map((x) => `<div class="row sm" style="min-height:28px"><span style="flex:0 0 74px${x.m === 11 ? ';font-weight:700' : ''}">${nm(x.m)} (${x.n})</span><span style="flex:1;height:8px;border-radius:4px;background:var(--d)"><span style="display:block;height:8px;border-radius:4px;width:${(Math.abs(x.avg) / max) * 100}%;background:${x.avg >= 0 ? 'var(--ok)' : 'var(--er)'}"></span></span><span style="flex:0 0 74px;text-align:right">${b(x.avg)}</span></div>`).join('')}
+    <div class="row sm" style="min-height:34px;border-top:1px solid var(--d)"><span>Cały rok, BTC</span><span>${y.map((x) => `${x.y}${x.y === cur ? ' (trwa)' : ''} ${b(x.sum)}`).join(' · ')}</span></div>
+    ${h.length ? `<table style="width:100%;border-collapse:collapse;font-size:13px"><tr class="sm"><th style="text-align:left">Święta</th><th style="text-align:right">2 sesje przed</th><th style="text-align:right">27 XII–5 I</th><th style="text-align:right">Stablecoiny</th></tr>${h.map((x) => `<tr style="border-top:1px solid var(--d)"><td style="padding:5px 0">${x.year}${x.done ? '' : ' <span class="sm">trwa</span>'}</td><td style="text-align:right">${b(x.pre2)}</td><td style="text-align:right">${b(x.gap)}</td><td style="text-align:right">${x.stable == null ? '—' : sgn(x.stable, 1, ' mld')}</td></tr>`).join('')}</table>` : ''}
+    <p class="sm">W nawiasie liczba lat. Liczę tylko pełne miesiące. ETF działają od stycznia 2024 r., więc 2 albo 3 lata to jeszcze nie reguła. Stablecoiny: zmiana podaży w tym samym oknie, w dolarach.</p></details>`;
+}
+
 export function mountEtf(el: HTMLElement): void {
   el.innerHTML = `<div data-etf-c></div><div class="card cc" style="padding:12px 0"><div class="row" style="padding:0 12px"><h2>Przepływy ETF w czasie</h2><span class="chip">pinch-zoom</span></div>
-  <div class="pills" style="padding:0 12px">${([['d', 'Dziennie'], ['w', 'Tygodniowo'], ['m', 'Miesięcznie'], ['5', '5 sesji'], ['30', '30 dni'], ['basis', 'Baza CME'], ['holiday', 'Święta (XII–10 I)']] as const).map(([k, l]) => `<button data-etfw="${k}" class="${k === etfMode ? 'on' : ''}">${l}</button>`).join('')}</div>
+  <div class="pills" style="padding:0 12px">${([['d', 'Dziennie'], ['w', 'Tygodniowo'], ['m', 'Miesięcznie'], ['5', '5 sesji'], ['30', '30 dni'], ['basis', 'Baza CME'], ['holiday', 'Święta (XII–10 I)'], ['cot', 'Kto gra na CME']] as const).map(([k, l]) => `<button data-etfw="${k}" class="${k === etfMode ? 'on' : ''}">${l}</button>`).join('')}</div>
   <div data-etf-ch style="padding:0 4px"></div><div class="sm" data-etf-ro style="padding:4px 12px"></div></div>`;
   const c = el.querySelector<HTMLElement>('[data-etf-c]')!;
   const cum = (): Point[] => { let s = 0; return S('etf-flow-btc').map(([t, v]) => [t, (s += v)] as Point); };
@@ -247,8 +271,11 @@ export function mountEtf(el: HTMLElement): void {
   void loadGovernments().then((g) => { if (g) draw(); });
   void loadBalance().then((b) => { if (b && el.isConnected) draw(); });
   void loadBasis().then((b) => { if (b && el.isConnected) { draw(); if (etfMode === 'basis') chart.setSeries(lines()); } });
+  void cot.load().then((x) => { if (x && el.isConnected) { draw(); if (etfMode === 'cot') chart.setSeries(lines()); } });
+  void loadStables().then((x) => { if (x && el.isConnected) draw(); });
   const lines = (): LineSeries[] => {
     const out: LineSeries[] = [];
+    if (etfMode === 'cot') return cotLines(getData().closes);
     if (etfMode === 'basis') return basisLines(S('etf-flow-btc'));
     // tygodniowe sumy (sugestie #225, #242.1): mniej szumu, widać, czy fundusze kupują czy oddają w trendzie
     if (S('etf-flow-btc').length) out.push(etfMode === 'm'
@@ -286,8 +313,9 @@ export function mountEtf(el: HTMLElement): void {
     ${f.length >= 5 ? (sum(5) >= 0
       ? `<p class="sm">5 sesji ETF = <b>${fx((sum(5) / issuance5) * 100, 0)}%</b> nowej podaży z wydobycia w tym czasie (ok. 450 BTC dziennie). Powyżej 100% fundusze wchłaniają więcej, niż kopacze wydobywają.</p>`
       : `<p class="sm">5 sesji: fundusze <b>oddały na rynek ${fx(-sum(5) / issuance5, 1)}×</b> tyle BTC, ile w tym czasie wydobyto (ok. 450 BTC dziennie). Do podaży z kopalni dochodzi więc podaż z ETF.</p>`) : ''}
-    ${basisHtml(f)}${weeksHtml(f)}${monthsHtml(f)}${treasuryHtml(tot ? tot[1] : null, price)}${strategyDebtHtml(cachedTreasury()?.strategy ?? 0, price)}${govHtml(price)}
+    ${alarmHtml(f)}${basisHtml(f)}${cotHtml()}${weeksHtml(f)}${monthsHtml(f)}${seasonHtml(f)}${treasuryHtml(tot ? tot[1] : null, price)}${strategyDebtHtml(cachedTreasury()?.strategy ?? 0, price)}${govHtml(price)}
     <p class="sm">Źródło: BGeometrics (bitcoin-data.com). Dane z dnia poprzedniego, sesje giełdowe USA.</p></div>`;
+    c.querySelector('[data-etf-s]')?.addEventListener('toggle', (e) => { seasonOpen = (e.currentTarget as HTMLDetailsElement).open; });
   }
   draw();
   const unsub = subscribe(() => { if (!el.isConnected) return unsub(); draw(); chart.setSeries(lines()); });
