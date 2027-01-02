@@ -1,0 +1,97 @@
+{
+ "_video": {
+  "id": "MNuNpDbFXjI",
+  "title": "Ethereum: Dubious Speculation",
+  "published": "2026-11-28"
+ },
+ "_model": "gemini-3.7-flash",
+ "mowi_cowen": true,
+ "typ": "aktualizacja",
+ "typ_dlaczego": "Aktualizacja kondycji Ethereum w ujęciu do dolara i Bitcoina pod kątem okna słabości w Q4.",
+ "pewnosc": 65.0,
+ "nastroj": {
+  "tygodnie": -35.0,
+  "cykl": 20.0
+ },
+ "prognozy": [
+  {
+   "co": "Para ETH/BTC zanotuje odbicie na przełomie grudnia 2026 i początku 2027 r.",
+   "scenariusz": "alty_slabsze",
+   "strona": "nie",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "My expectation would be that ETH Bitcoin probably gets a bounce sometime like late mid to late December going into early 2027",
+   "cytat_ok": true,
+   "czas": "08:12",
+   "od": "2026-12-15",
+   "do": "2027-01-31",
+   "okno_z": "podal",
+   "warunek": "",
+   "sprawdz": {
+    "a": "eth_btc",
+    "typ": "dotknie_wyzej",
+    "prog": 0.02775
+   }
+  },
+  {
+   "co": "Okno słabości dla Ethereum potrwa jeszcze przez najbliższe 4 do 6 tygodni",
+   "scenariusz": "inne",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "the window of weakness for Ethereum will likely remain open for the next 4 to 6 weeks. Beyond that, I think it would be hard to stay bearish on it.",
+   "cytat_ok": true,
+   "czas": "39:19",
+   "od": "2026-11-28",
+   "do": "2027-01-09",
+   "okno_z": "podal",
+   "warunek": "",
+   "sprawdz": null
+  },
+  {
+   "co": "Dominacja Bitcoina będzie kontynuować wzrosty",
+   "scenariusz": "alty_slabsze",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "raczej_tak",
+   "p_podane": null,
+   "cytat": "when you look at things like Bitcoin dominance, for example, right? I think it makes sense to remain bullish on Bitcoin dominance.",
+   "cytat_ok": true,
+   "czas": "06:14",
+   "od": "2026-11-28",
+   "do": "2027-02-26",
+   "okno_z": "domysl",
+   "warunek": "",
+   "sprawdz": {
+    "a": "btc_dominacja",
+    "typ": "koniec_wyzej",
+    "prog": 58.75
+   }
+  }
+ ],
+ "wzorce": [
+  {
+   "klucz": "midterm_q4_slabosc",
+   "lata_tak": [
+    2018,
+    2022
+   ],
+   "lata_nie": [],
+   "cytat": "Now, if you look at what Ethereum did after a rate hike in September of a midterm year, in September 2018 and then September 2022..."
+  }
+ ],
+ "analogie": [
+  {
+   "rok": 2018,
+   "waga": 65.0
+  },
+  {
+   "rok": 2022,
+   "waga": 60.0
+  }
+ ],
+ "zmieni_zdanie": [],
+ "rozliczenia": []
+}

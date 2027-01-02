@@ -1,0 +1,85 @@
+{
+ "_video": {
+  "id": "Kx7sy1Evczk",
+  "title": "How I Navigate the Markets",
+  "published": "2026-11-30"
+ },
+ "_model": "gemini-3.7-flash",
+ "mowi_cowen": true,
+ "typ": "edukacja",
+ "typ_dlaczego": "Tytuł i film to przewodnik po platformie analitycznej i narzędziach, których autor używa do nawigacji po rynku.",
+ "pewnosc": 80.0,
+ "nastroj": {
+  "tygodnie": -40.0,
+  "cykl": -20.0
+ },
+ "prognozy": [
+  {
+   "co": "Wskaźnik on-chain risk spadnie poniżej 0,1 przed osiągnięciem trwałego dołka cyklu",
+   "scenariusz": "inne",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "The on-chain risk is currently 0.15. Now, I've said before, right, like historically, this thing resets below 0.1, it hasn't gone there yet. So for all of Q all of 2026, it's been hard to be like, you know, to say the low is in",
+   "cytat_ok": true,
+   "czas": "23:04",
+   "od": "2026-11-30",
+   "do": "2027-01-31",
+   "okno_z": "wynika",
+   "warunek": "",
+   "sprawdz": null
+  },
+  {
+   "co": "Bitcoin w IV kwartale roku midterm dokończy ruch kapitulacyjny na nowy dołek",
+   "scenariusz": "btc_nizszy_dolek",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "Bitcoin had a low in February, a low in the summer, and now we're sort of into our capitulation Q4.",
+   "cytat_ok": true,
+   "czas": "00:49",
+   "od": "2026-11-30",
+   "do": "2026-12-31",
+   "okno_z": "podal",
+   "warunek": "",
+   "sprawdz": {
+    "a": "btc",
+    "typ": "dotknie_nizej",
+    "prog": 55150.0
+   }
+  }
+ ],
+ "wzorce": [
+  {
+   "klucz": "midterm_q4_slabosc",
+   "lata_tak": [
+    2014,
+    2018,
+    2022
+   ],
+   "lata_nie": [],
+   "cytat": "Midterm years, Q4 isn't usually that great of a time for the industry. And then as you get out later into the cycle, things can can often change"
+  }
+ ],
+ "analogie": [
+  {
+   "rok": 2018,
+   "waga": 75.0
+  },
+  {
+   "rok": 2022,
+   "waga": 50.0
+  }
+ ],
+ "zmieni_zdanie": [],
+ "rozliczenia": [
+  {
+   "co": "Prognoza trajektorii BTC na rok midterm (dołek w lutym, w lecie i kapitulacja w IV kwartale) oraz korekty na akcjach",
+   "wynik": "trafione",
+   "lekcja": "",
+   "cytat": "This year, things have mostly materialized, right? Bitcoin had a low in February, a low in the summer, and now we're sort of into our capitulation Q4. The stock market, we talked about a low a correction at the beginning of the year, and then a correction at the end of the year."
+  }
+ ]
+}

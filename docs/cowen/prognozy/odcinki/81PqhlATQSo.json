@@ -1,0 +1,73 @@
+{
+ "_video": {
+  "id": "81PqhlATQSo",
+  "title": "Gold: Dubious Speculation",
+  "published": "2026-11-29"
+ },
+ "_model": "gemini-3.7-flash",
+ "mowi_cowen": true,
+ "typ": "glowna_teza",
+ "typ_dlaczego": "Analizuje perspektywy złota w kontekście inflacji, stóp procentowych i dolara, stawiając tezę o powrocie na ATH w tym cyklu.",
+ "pewnosc": 70.0,
+ "nastroj": {
+  "tygodnie": null,
+  "cykl": null
+ },
+ "prognozy": [
+  {
+   "co": "Fed dokona jeszcze co najmniej jednej podwyżki stóp procentowych",
+   "scenariusz": "fed_podwyzki",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "I don't know how many we're going to get, but I would say I'm planning for at least one more.",
+   "cytat_ok": true,
+   "czas": "02:39",
+   "od": "2026-11-29",
+   "do": "2027-04-30",
+   "okno_z": "wynika",
+   "warunek": "",
+   "sprawdz": null
+  },
+  {
+   "co": "Rynki akcji (S&P 500 / Nasdaq) będą kontynuować spadki w najbliższych tygodniach",
+   "scenariusz": "akcje_korekta",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "If they continue to come down, which is what I think will likely happen, then look for a policy response.",
+   "cytat_ok": true,
+   "czas": "33:37",
+   "od": "2026-11-29",
+   "do": "2027-01-31",
+   "okno_z": "wynika",
+   "warunek": "",
+   "sprawdz": {
+    "a": "sp500",
+    "typ": "koniec_nizej",
+    "prog": 7297.0
+   }
+  }
+ ],
+ "wzorce": [],
+ "analogie": [
+  {
+   "rok": 1970,
+   "waga": 70.0
+  },
+  {
+   "rok": 2008,
+   "waga": 50.0
+  },
+  {
+   "rok": 2018,
+   "waga": 60.0
+  }
+ ],
+ "zmieni_zdanie": [
+  "Gdyby złoto po ewentualnym odbiciu wróciło ponad bandę hossy i nie utrzymało jej jako wsparcia jak w latach 80."
+ ],
+ "rozliczenia": []
+}

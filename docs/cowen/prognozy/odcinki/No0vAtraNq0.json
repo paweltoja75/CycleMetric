@@ -1,0 +1,85 @@
+{
+ "_video": {
+  "id": "No0vAtraNq0",
+  "title": "Bitcoin Drops Below the Realized Price",
+  "published": "2026-12-04"
+ },
+ "_model": "gemini-3.7-flash",
+ "mowi_cowen": true,
+ "typ": "aktualizacja",
+ "typ_dlaczego": "Tytuł i miniatura informują o fakcie spadku BTC poniżej ceny realizowanej, co omawia w kontekście cyklu.",
+ "pewnosc": 85.0,
+ "nastroj": {
+  "tygodnie": -40.0,
+  "cykl": -20.0
+ },
+ "prognozy": [
+  {
+   "co": "Czteroletni cykl Bitcoina nadal obowiązuje i rynek powtarza historyczne wzorce bessy",
+   "scenariusz": "btc_cykl4",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "bardzo_prawdopodobne",
+   "p_podane": null,
+   "cytat": "Why would you then come to the conclusion that the four-year cycle is dead? It it it makes no sense. It's like the cycle is playing out just like it always has",
+   "cytat_ok": true,
+   "czas": "06:11",
+   "od": "2026-12-04",
+   "do": "2027-03-04",
+   "okno_z": "domysl",
+   "warunek": "",
+   "sprawdz": null
+  },
+  {
+   "co": "Wskaźnik ryzyka on-chain osiągnie poziom poniżej 0,1 przed ostatecznym dołkiem cyklu",
+   "scenariusz": "inne",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "historic lows have occurred when the on-chain risk goes below 0.1. We're almost there. Bored out there yet.",
+   "cytat_ok": true,
+   "czas": "14:48",
+   "od": "2026-12-04",
+   "do": "2027-01-31",
+   "okno_z": "wynika",
+   "warunek": "",
+   "sprawdz": null
+  }
+ ],
+ "wzorce": [
+  {
+   "klucz": "pod_cena_realizowana",
+   "lata_tak": [
+    2014,
+    2018,
+    2022
+   ],
+   "lata_nie": [],
+   "cytat": "we went to the below the realized price at the end of 2014, we went below the realized price at the end of 2018, we went below the realized price at the end of 2022, and now we're going below the realized price at the end of 2026."
+  }
+ ],
+ "analogie": [
+  {
+   "rok": 2018,
+   "waga": 70.0
+  },
+  {
+   "rok": 2022,
+   "waga": 60.0
+  },
+  {
+   "rok": 2014,
+   "waga": 50.0
+  }
+ ],
+ "zmieni_zdanie": [],
+ "rozliczenia": [
+  {
+   "co": "Zejście Bitcoina poniżej ceny realizowanej (ok. 53 tys. USD) pod koniec 2026 roku",
+   "wynik": "trafione",
+   "lekcja": "Nawet jeśli hossa nie była euforyczna, bessa i tak sprowadza aktywo poniżej ceny realizowanej.",
+   "cytat": "the realized price is a is a price that we talked about all year. Yes, people faded it. Yes, people were confident that it would not happen because of all sorts of reasons, but it happened anyways."
+  }
+ ]
+}
