@@ -1,5 +1,5 @@
 {
-"updated": "2027-01-01T23:54:33Z",
+"updated": "2027-01-02T06:50:48Z",
 "articles": [
 {
 "id": "a-news-2027-01-01",
@@ -165,6 +165,52 @@
 "istnieje": ""
 }
 ],
+"pomysly": []
+},
+{
+"id": "a-0a5d7475629a",
+"kind": "art",
+"title": "Bitcoin's Christmas history: was the low in by then?",
+"date": "2026-12-31",
+"pub": "2026-12-31T00:00:00Z",
+"ch": "Benjamin Cowen: artykuły",
+"url": "https://benjamincowen.com/bitcoin/christmas",
+"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-12-31_benjamin-cowen-artyku-y_0a5d74.md",
+"teza": "W latach średnioterminowych najważniejszy spadek Bitcoina zazwyczaj już następuje przed Bożym Narodzeniem, a po świętach rynek wykazuje dużą zmienność bez wyraźnego jednorazowego trendu.",
+"nastawienie": "neutralny",
+"horyzont": "miesiące",
+"streszczenie": "Autor analizuje historyczne zachowanie Bitcoina w okresie Bożego Narodzenia w latach średnioterminowych, wykazując że w dwóch z trzech ostatnich cykli najniższy poziom został już osiągnięty przed świętami, a w 2014 roku spadek trwał jeszcze 20 dni po 25 grudnia. Pokazuje, że średnie zmiany cen po Świętach są bardzo zróżnicowane – od 22 % spadku do 34 % wzrostu – i że nie ma stałego wzorca. Autor prognozuje, że w 2027 roku spodziewane będą duże wahania, z lokalnym szczytem w czerwcu‑lipcu i możliwym dołkiem w sierpniu‑wrześniu. Wnioskiem jest, że w latach średnioterminowych nie warto panikować po świętach, lecz obserwować szerszy kontekst cyklu i przygotować się na dalszą zmienność.",
+"punkty": [
+"W dwóch z trzech ostatnich lat średnioterminowych najniższy poziom został już osiągnięty przed 25 grudnia, a w 2014 roku spadek trwał jeszcze 20 dni po świętach.",
+"Średnie zmiany cen po Bożym Narodzeniu w ostatnich trzech latach to -22 %, -5 % i +34,2 % – brak stałego kierunku.",
+"Autor prognozuje spadek od 66 % do 74 % od szczytu, co oznacza potencjalny dołek w przedziale 32‑43 tys. USD.",
+"W latach 2010‑2025 tydzień po Świętach przynosił wzrost w 8 z 16 lat i spadek w pozostałych 8, a 30‑dniowy wynik był wyższy w 9 z 16 lat.",
+"Historia czterech zakończonych spadków pokazuje utratę od 76,7 % do 93,1 % od szczytu, a ostatni cykl (2025) miał podobny charakter.",
+"Na 2027 rok autor spodziewa się wysokiej zmienności, z lokalnym szczytem w czerwcu‑lipcu i możliwym dołkiem w sierpniu‑wrześniu."
+],
+"liczby": [
+"cena BTC 24‑12‑2026: < 50 000 USD (24‑12‑2026)",
+"spadek od szczytu do 24‑12‑2026: 67 % (24‑12‑2026)",
+"dolny przedział przy 66 % spadku: ≈ 43 000 USD (przy 66 % spadku)",
+"dolny przedział przy 74 % spadku: ≈ 32‑33 000 USD (przy 74 % spadku)",
+"spadek w 2014 od 25‑12‑2014 do 14‑01‑2015: 44,6 % (319,20 USD → 176,70 USD, 20 dni)",
+"średnie zmiany po Świętach w ostatnich trzech latach: -22,0 % , -5,0 % , +34,2 % (względem ceny 25‑12)",
+"liczba lat, w których 30 dni po Świętach cena była wyższa (2010‑2025): 9 z 16 lat",
+"liczba lat, w których tydzień po Świętach cena rosła (2010‑2025): 8 z 16 lat"
+],
+"najwazniejsze": [],
+"wskazniki": [
+{
+"n": "share_fall_to_christmas",
+"o": "brak danych w aplikacji",
+"i": "wysoki współczynnik wskazuje, że duża część spadku już nastąpiła przed Świętami, co zmniejsza ryzyko dalszych dużych strat po 25‑12",
+"nowy": false
+}
+],
+"scenariusze": [],
+"scen": [],
+"zgodnosc": "",
+"sekcje": [],
 "pomysly": []
 },
 {
@@ -3229,110 +3275,6 @@
 "to": "Wskazuje na możliwą zmianę trendu z bessy na odwrót",
 "kierunek": "",
 "mierniki": []
-}
-],
-"zgodnosc": "",
-"sekcje": [],
-"pomysly": []
-},
-{
-"id": "a-6420c2b4c74f",
-"kind": "art",
-"title": "Asymmetric Tail Curvature in Bitcoin Price Quantiles",
-"date": "2026-05-29",
-"pub": "2026-05-29T12:00:00Z",
-"ch": "Benjamin Cowen: raporty",
-"url": "https://benjamincowen.com/reports/asymmetric-tail-curvature-in-bitcoin-price-quantiles",
-"note": "https://github.com/paweltoja75/CycleMetric/blob/main/docs/artykuly/wpisy/2026-05-29_benjamin-cowen-raporty_6420c2.md",
-"teza": "Asymetryczna krzywizna ogonów rozkładu cen Bitcoina lepiej opisuje historyczne zachowanie cen niż tradycyjne modele jednorodnej elastyczności.",
-"nastawienie": "niedzwiedzi",
-"horyzont": "cały okres 2010‑2026 (cztery cykle halvingu)",
-"streszczenie": "Artykuł wprowadza asymetryczną kwadratową regresję kwantylową, pozwalającą na odrębne krzywizny ogonów rozkładu cen Bitcoina. Autor znajduje istotną asymetrię Δb = -0.302, przy czym krzywizna górnego ogona (bᴴᴵ = -0.326) jest statystycznie istotna, a dolnego (bᴸᴼ = -0.024) nieodróżnialna od zera. Tradycyjne modele (OLS power‑law, S2F, S2FX) wykazują systematyczne, optymistyczne błędy prognoz, nawet do +1 699 %. Asymetryczna specyfikacja redukuje błąd check‑loss w górnym ogonie o 26‑29 % w porównaniu do liniowego modelu. Wyniki sugerują, że spekulacyjny górny ogon jest coraz bardziej „ściśliwy”, co może tłumaczyć spadek cen względem długoterminowych średnich. Autor podkreśla, że parametry krzywizny są identyfikowane na całej próbce czterech cykli halvingu, a nie na podokresach.",
-"punkty": [
-"Δb = bᴴᴵ − bᴸᴼ = -0.302, przy czym bᴴᴵ = -0.326 jest istotne statystycznie, a bᴸᴼ = -0.024 nieodróżnialne od zera.",
-"Trzy popularne modele (OLS power‑law, S2F, S2FX) mają systematyczny optymistyczny błąd prognozy: +32.1 %, +294.5 % i +1 699 % odpowiednio.",
-"Asymetryczna specyfikacja zmniejsza check‑loss w górnym ogonie o 26.7‑29.1 % przy kwantylach Q75‑Q99.",
-"Testy bootstrap wykazują istotność asymetrii (p‑wartość pełnego bootstrapu = 0.012, skoncentrowane ≤0.006).",
-"Model jest oparty na 5 788 dziennych obserwacjach od 2010 do 2026 i obejmuje cztery cykle halvingu.",
-"Dolny ogon zachowuje się prawie liniowo, co wspiera wcześniejsze modele power‑law dla niskich kwantyli.",
-"Metodologia jest przenośna na inne długoterminowe procesy cenowe, gdzie strukturalne i spekulacyjne reżimy różnią się w ogonach."
-],
-"liczby": [
-"Δb (różnica krzywizny): -0.302 (2026‑05‑29)",
-"bᴴᴵ (krzywizna górnego ogona): -0.326 (2026‑05‑29)",
-"bᴸᴼ (krzywizna dolnego ogona): -0.024 (2026‑05‑29)",
-"Pełny bootstrap p‑value: 0.012",
-"Skoncentrowany bootstrap p‑value (14‑90 dni): ≤0.006",
-"Check‑loss improvement (Q75‑Q99): +26.7 % do +29.1 %",
-"Geometric mean error OLS power‑law (2019‑2026): +32.1 %",
-"Geometric mean error S2F (2019‑2026): +294.5 %",
-"Geometric mean error S2FX (2019‑2026): +1 699 %",
-"Liczba obserwacji dziennych: 5 788 (2010‑2026)"
-],
-"najwazniejsze": [],
-"wskazniki": [
-{
-"n": "Δb (asymetryczna krzywizna)",
-"o": "-0.302",
-"i": "Ujemna wartość wskazuje silniejszą krzywiznę górnego ogona, co sugeruje malejącą zdolność spekulacyjnego kapitału do wywoływania dużych ruchów cenowych",
-"nowy": false
-},
-{
-"n": "bᴴᴵ (krzywizna górnego ogona)",
-"o": "-0.326",
-"i": "Statystycznie istotna, wskazuje na coraz mniejsze przyrosty cen przy rosnącym kapitale spekulacyjnym",
-"nowy": false
-},
-{
-"n": "bᴸᴼ (krzywizna dolnego ogona)",
-"o": "-0.024",
-"i": "Nieodróżnialny od zera, co oznacza prawie liniowy zachowanie przy spadkach cen",
-"nowy": false
-}
-],
-"scenariusze": [
-"Jeśli Δb < -0.25 → Spadkowy scenariusz – dalsze osłabienie ceny BTC",
-"Jeśli Δb > -0.05 → Neutralny scenariusz – brak wyraźnej asymetrii, ceny mogą oscylować wokół średniej 200‑tygodniowej"
-],
-"scen": [
-{
-"jesli": "Δb < -0.25",
-"to": "Spadkowy scenariusz – dalsze osłabienie ceny BTC",
-"kierunek": "niedzwiedzi",
-"mierniki": [
-{
-"m": "btc_cena",
-"op": "<",
-"prog": 50000.0
-},
-{
-"m": "fng",
-"op": "<",
-"prog": 20.0
-},
-{
-"m": "btc_ryzyko",
-"op": ">",
-"prog": 0.6
-}
-]
-},
-{
-"jesli": "Δb > -0.05",
-"to": "Neutralny scenariusz – brak wyraźnej asymetrii, ceny mogą oscylować wokół średniej 200‑tygodniowej",
-"kierunek": "neutralny",
-"mierniki": [
-{
-"m": "btc_cena",
-"op": ">",
-"prog": 60000.0
-},
-{
-"m": "btc_ryzyko",
-"op": "<",
-"prog": 0.4
-}
-]
 }
 ],
 "zgodnosc": "",
