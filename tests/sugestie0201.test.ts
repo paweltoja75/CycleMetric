@@ -146,7 +146,7 @@ describe('spot i dźwignia', () => {
   it('parsery: OKX, Hyperliquid, App Store, centra danych', () => {
     expect(parseOkxLs({ data: [['2000', '1.5'], ['1000', '2']] })).toEqual([[1000, 2], [2000, 1.5]]);
     expect(parseHyper([{ time: 1, fundingRate: '0.0000125' }])[0][1]).toBeCloseTo(10.95);
-    const e = Array.from({ length: 60 }, (_, i) => ({ id: { attributes: { 'im:bundleId': i === 4 ? 'com.coinbase.Coinbase' : 'x' + i } } }));
+    const e = Array.from({ length: 60 }, (_, i) => ({ id: { attributes: { 'im:id': i === 4 ? '886427730' : 'x' + i } } }));
     expect(parseAppRank({ feed: { entry: e } })).toBe(5); expect(parseAppRank({ feed: { entry: e.slice(10) } })).toBe(101); expect(parseAppRank({})).toBeNull();
     expect(parseDataCenters('month,total,data_centers\n2013-12,5,\n2014-01,6,1500')).toEqual([[U(2014, 1), 1500]]);
   });

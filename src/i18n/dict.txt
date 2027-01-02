@@ -3624,6 +3624,10 @@ zakupy minus sprzedaż po cenie rynkowej. Monety +#mld, kontrakty +#mld, cena +#
 zakupy minus sprzedaż po cenie rynkowej. Monety +#mld, kontrakty +#mld, cena −#%. Przewaga kupujących po obu stronach.|market buys minus market sells. Coins +#bn, futures +#bn, price −#%. Buyers dominate on both sides.
 zakupy minus sprzedaż po cenie rynkowej. Monety −#mld, kontrakty −#mld, cena +#%. Przewaga sprzedających po obu stronach.|market buys minus market sells. Coins −#bn, futures −#bn, price +#%. Sellers dominate on both sides.
 zakupy minus sprzedaż po cenie rynkowej. Monety −#mld, kontrakty −#mld, cena −#%. Przewaga sprzedających po obu stronach.|market buys minus market sells. Coins −#bn, futures −#bn, price −#%. Sellers dominate on both sides.
+zakupy minus sprzedaż po cenie rynkowej. Monety +#mld, cena +#%.|market buys minus market sells. Coins +#bn, price +#%.
+zakupy minus sprzedaż po cenie rynkowej. Monety +#mld, cena −#%.|market buys minus market sells. Coins +#bn, price −#%.
+zakupy minus sprzedaż po cenie rynkowej. Monety −#mld, cena +#%.|market buys minus market sells. Coins −#bn, price +#%.
+zakupy minus sprzedaż po cenie rynkowej. Monety −#mld, cena −#%.|market buys minus market sells. Coins −#bn, price −#%.
 Zlecenia czekające do ±#% od ceny|Orders waiting within ±#% of the price
 +#mld USD|+#bn USD
 −#mld USD|−#bn USD

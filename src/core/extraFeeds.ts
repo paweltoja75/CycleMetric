@@ -95,10 +95,10 @@ export const panic = feed<Point[]>('cm_panic_v1', 3 * DAY, async () => {
 
 // ---------------------------------------------------------------- Coinbase w App Store (USA, finanse)
 /** Miejsce aplikacji na liście darmowych z kategorii Finanse. 101 = poza setką. */
-export function parseAppRank(j: unknown, id = 'com.coinbase.Coinbase'): number | null {
+export function parseAppRank(j: unknown, id = '886427730'): number | null {
   const e = (j as { feed?: { entry?: Array<{ id?: { attributes?: Record<string, string> } }> } })?.feed?.entry;
   if (!Array.isArray(e) || e.length < 50) return null;
-  const i = e.findIndex((x) => x.id?.attributes?.['im:bundleId'] === id);
+  const i = e.findIndex((x) => x.id?.attributes?.['im:id'] === id);
   return i < 0 ? 101 : i + 1;
 }
 /** Apple pokazuje tylko dzisiejszą listę, więc historia rośnie od pierwszego otwarcia karty. */

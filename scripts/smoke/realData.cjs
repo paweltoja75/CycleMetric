@@ -13,6 +13,9 @@ const [, , url = 'http://localhost:4173/', out = 'smoke-out'] = process.argv;
   const p = await b.newPage({ viewport: { width: 400, height: 860 } });
   const errs = [];
   p.on('pageerror', (e) => errs.push('JS: ' + e.message));
+  const fred = {};
+  p.on('requestfinished', async (r) => { const m = r.url().match(/fredgraph\.csv\?id=(\w+)/); if (m) { const a = await r.response().catch(() => null); (fred[m[1]] ??= []).push(a ? a.status() : 0); } });
+  p.on('requestfailed', (r) => { const m = r.url().match(/fredgraph\.csv\?id=(\w+)/); if (m) (fred[m[1]] ??= []).push(r.failure()?.errorText ?? 'błąd'); });
   await p.goto(url);
   await p.evaluate(() => localStorage.setItem('cm_onb_skip', '1'));
   await p.reload();
@@ -59,6 +62,8 @@ const [, , url = 'http://localhost:4173/', out = 'smoke-out'] = process.argv;
   report.push('STABLECOINY I BIG TECH: ' + await p.evaluate(() => `${(localStorage.cm_sty_v1 ?? 'brak').slice(0, 120)} | ${localStorage.cm_btcx_v1 ?? 'brak'}`));
   report.push('BAZA CME I STRATEGY: ' + await p.evaluate(() => `${(localStorage.cm_cmebasis_v1 ?? 'brak').slice(-200)} | ${localStorage.cm_mstrbal_v1 ?? 'brak'}`));
   report.push('NOWE ŹRÓDŁA 1.69: ' + await p.evaluate(() => ['cm_dcenters_v1', 'cm_cot_v1', 'cm_flow_v1', 'cm_book_v1', 'cm_dexfund_v1', 'cm_panic_v1', 'cm_apprank_v1', 'cm_diff_v1'].map((k) => `${k} ${localStorage[k] ? localStorage[k].length + ' zn. …' + localStorage[k].slice(-90) : 'brak'}`).join(' | ')));
+  const saved = await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('cm_fred_')).map((k) => k.slice(8)));
+  report.push('FRED, serie z błędem: ' + (Object.entries(fred).filter(([, v]) => v.some((x) => x !== 200)).map(([k, v]) => `${k} ${v.join('/')}`).join(', ') || 'brak') + '; bez zapisu w pamięci: ' + Object.keys(fred).filter((k) => !saved.includes(k)).join(', '));
   // Pamięć przeglądarki: limit to ok. 5,2 mln znaków, po przekroczeniu nowe dane się nie zapisują
   report.push('PAMIĘĆ: ' + await p.evaluate(() => { const a = Object.entries(localStorage).map(([k, v]) => [v.length, k]).sort((x, y) => y[0] - x[0]); return `${a.reduce((s, x) => s + x[0], 0)} znaków; najwięcej: ${a.slice(0, 15).map((x) => `${x[1]} ${x[0]}`).join(', ')}`; }));
   await p.evaluate(() => window.__CM_NAV__({ page: 'start' }));

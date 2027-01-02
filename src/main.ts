@@ -20,7 +20,7 @@ import { initKula } from './features/portfolio/kulaGate';
 import { APP_LABEL, showWhatsNewOnce } from './features/settings/changelogView';
 import { showOnboardingOnce } from './features/settings/onboardingView';
 import { mergeDaily, mergeWeekly } from './core/history';
-import { cachedMacro, loadMacro } from './core/macroData';
+import { cachedMacro, failedSeries, loadMacro } from './core/macroData';
 import { cachedOnchain, loadOnchain } from './core/onchainData';
 import { setData } from './core/store';
 import { initFeatures } from './features';
@@ -65,9 +65,14 @@ function publishSeries(snap: MarketSnapshot | null | undefined, model?: ShellMod
   setData({ daily, weekly, price: snap.prices?.BTC, live: model?.live ?? false, ...(model?.risk != null ? { risk: model.risk } : {}) });
 }
 
-async function loadMacroData(force = false): Promise<void> {
+let macroRetry: ReturnType<typeof setTimeout> | undefined;
+async function loadMacroData(force = false, tries = 3): Promise<void> {
   const key = readLocal('cm_fred_key');
-  setData({ macro: await loadMacro(key, force) });
+  const macro = await loadMacro(key, force);
+  setData({ macro });
+  // brakujące serie dociągamy po przerwie; udane są już w pamięci i nie są pobierane drugi raz
+  clearTimeout(macroRetry);
+  if (tries > 0 && failedSeries(macro).length) macroRetry = setTimeout(() => void loadMacroData(false, tries - 1), 75_000);
   void loadReleaseDates(key).then(() => setData({}));
 }
 const EXTRA_KEY = 'cm_extra_cache_v1';

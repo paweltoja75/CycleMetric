@@ -58,7 +58,7 @@ function refiHtml(get: (id: string) => Point[] | undefined): string {
 /** Ankieta Fed wśród banków: w ilu sektorach naraz zaostrzają kredyt (sugestia #326.3). */
 function loanHtml(get: (id: string) => Point[] | undefined): string {
   const b = loanBreadth(get);
-  if (!b) return '';
+  if (!b || b.rows.length < 3) return '';
   const n = b.rows.length, txt = b.tight === 0 ? 'żaden sektor nie jest wyraźnie zaostrzany' : b.tight === n ? 'zaostrzają wszędzie naraz, to już szeroki problem' : b.tight > n / 2 ? 'zaostrzają w większości sektorów' : 'zaostrzają tylko w części sektorów';
   return `<details data-st-lo style="border-top:1px solid var(--d);padding:6px 0"${loanOpen ? ' open' : ''}><summary class="row" style="min-height:44px;cursor:pointer"><span>Banki zaostrzają kredyt: w ilu sektorach<br><span class="sm">${txt}</span></span><b class="${b.tight > n / 2 ? 'er' : b.tight ? 'wa' : 'ok'}">${b.tight} z ${n}</b></summary>
     ${b.rows.map((r) => `<div class="row sm" style="min-height:34px"><span>${esc(r.name)} · ${dateUtc(r.at)}</span><span>${r.prev == null ? '' : `poprzednio ${sgn(r.prev, 0, '%')} · `}<b class="${r.now >= 20 ? 'er' : r.now >= 5 ? 'wa' : ''}">${sgn(r.now, 0, '%')}</b></span></div>`).join('')}
