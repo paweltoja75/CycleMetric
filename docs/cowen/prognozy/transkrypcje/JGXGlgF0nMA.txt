@@ -1,0 +1,122 @@
+[00:00] when you're playing chess and your opponent creates one weakness, you can defend it. No problem. You have the resources. You can go defend that weakness. When they create a second weakness, you can't defend both, and that is what leads to checkmate.
+[00:25] One of the things we've talked about for the business cycle is that the Fed can defend one weakness. If inflation is running hot, then they raise rates. If the unemployment rate is running high, they lower rates. What do you do when they both go up?
+[00:50] That is what leads to checkmate. Now, in this case, we have some data which is exactly what we've been discussing as this potential outcome, and it's what inevitably leads into the end of the business cycle. Right? Like, it's the beginning of the end. It can still take place over a long period of time, right?
+[01:14] Like it could still take place over a year or two. It doesn't have to all play out today. There's some scenarios where you could see new highs in some select stocks, right? Like it's not impossible, but the point is is the Fed can not defend both weaknesses.
+[01:31] And that's what usually leads to the end of the business cycle. So, the first thing to note today is that we got non-farm payrolls in and they came in -92,000. Now, do you see all the gray shaded regions on the chart?
+[01:53] Those gray shaded regions are, in fact, recessions. Now, we have not had one yet. Right. I mean, we really haven't had one since the pandemic, and that was barely a recession.
+[02:06] Unemployment rate was going up, and it just fell off a cliff one day. Black swan event, right? Like you can't really predict that. It's not a it's not a very predictable outcome.
+[02:17] In this case, the unemployment rate has been slowly plateauing for a very long period of time. But the way to look at this chart is not to look at it through this lens, it's to look at it through the year over year change.
+[02:34] And when you look at it through the year over year change change, you can see that the gray shaded regions are when the year over year change in the unemployment rate goes below zero, meaning when you go a full year without with with net losses in jobs,
+[02:56] that's when your recession occurs. And you can see right now a year ago, we're on we've only added about 156,000 jobs.
+[03:10] 156,000. Now, in pre-pandemic times, we were adding one to two million jobs over the last year.
+[03:18] Like, as the years went on, that went to two million. But you can see that this is dangerously close to going below zero.
+[03:30] Now, if this were the only problem, then the Fed could just simply go aggressively cut rates, right? That's all they would have to do.
+[03:41] And there there likely will be some more rate cuts, right? There likely will be.
+[03:46] If you look at the CME group expectation for rate cuts, despite the fact that the unemployment rate came in so came in higher and despite the fact that the the price of um or despite the fact that uh the non-farm payroll came in below zero, the Fed isn't looking like they they're going to cut necessarily.
+[04:10] But why? Why not? Unemployment rate's at 44 and we haven't really created barely any jobs over the last year. Wouldn't it be appropriate to cut rates? You would think so.
+[04:26] But the problem for the Fed is that this is not their only weakness that they're trying to defend. They're also trying to defend price stability.
+[04:36] And the issue that we have is that on the same day we had this negative payroll print, oil's up 12 to 13%.
+[04:51] So that's the why that's the reason why the Fed can't aggressively cut rates because energy prices, not just oil, but energy prices collectively, I think make up about 7% of CPI.
+[05:13] That might not sound like a lot, but when energy prices can swing, say, 30 to 50% in a year, they can have an effect on inflation.
+[05:23] And so oil prices are not responsible for how the business cycle has played out so far, but what oil prices can do is they usually rally before the recession occurs.
+[05:35] Look at 1990. Look at 2000. Look at 2008.
+[05:38] And then look at 1980. So that's why I've been saying for so long that it was premature to call for a recession when the prices of oil was going down.
+[05:54] Because usually it's the price of oil rallying in a late business cycle environment that then leads to the beginning of the end of the business cycle.
+[06:12] Now, what is this business cycle that we're talking about? And are business cycles the same thing as four-year cycles in Bitcoin?
+[06:21] And the answers, no. They are actually two very different things. You can have multiple business or you can have multiple Bitcoin market cycles within the confines of a much larger business cycle.
+[06:37] So they are two very, very different things. You might have people out there that will say that not all business cycles end in recessions and perhaps they will reference several years throughout history where you did not have a recession like 2022 like 2014.
+[06:57] The problem is that they're not looking at business cycles, they're looking at smaller market cycles within the confines of a larger business cycle.
+[07:10] And one of the ways that you can visualize that is we have a chart here on the ITC website and it's called the ITC Business Cycles chart.
+[07:23] And this chart was created by taking the S&P 500, we don't have to put the S&P 500 in there, but I put it in there because a lot of the times I think it makes sense for people to like to understand things through the lens of something they're probably invested in.
+[07:39] So we have the S&P 500 divided by the unemployment rate squared times interest rates in the United States and times the inflation rate year over year.
+[07:53] We then divide all of that by the money supply. And when you do that, you get a chart that looks like this.
+[08:00] So can we say that there was, you know, that not all business cycles end in recessions because there wasn't a recession in 2014 or 2015?
+[08:10] No, look at the chart. Like the things were not elevated back then.
+[08:15] Markets were going up, but we were not in a bubble at all, right? I mean, this this was at zero, basically.
+[08:24] So you can't say that, right? Can you say that we, you know, that we didn't have a recession in 2022?
+[08:33] Therefore, not all business cycles end in recessions? No, because we were in the bubble then.
+[08:35] Like we've been in that bubble. It takes a long time to play out. And what you'll notice on this chart is that every single business cycle of the past, every single one, it was the recession
+[09:02] was the recession that then led to this metric going back to basically to zero and to starting a new business cycle.
+[09:16] It was a recession at the end. And so some people have asked, well, like what is this representative of?
+[09:30] How has this been going down? And the market's been going up?
+[09:32] That happens sometimes, right? Like we've seen plenty of times where it'll go down and the markets go up.
+[09:35] It's not as frequent, but it does happen. Like look at 1989. It was going down, and then we got the recession and then the market had a 20% drop.
+[09:47] Now, not all recessions are 50% drops. Some are 20% drops, some are 30% drops, they're not all the same.
+[09:55] So, one of the things that you have to consider here is that up until this point, the Federal Reserve has been able to achieve a soft landing.
+[10:14] This so far was what a soft landing was looking like where they were basically just slowly bringing this thing down.
+[10:25] They were raising rates, they were bringing inflation down, they were trying to unwind things.
+[10:35] But the plane still hasn't landed. The plane was at 35,000 ft.
+[10:49] Now you could argue the plane's at 5 or 10,000 ft. Like we're still not at on the ground yet.
+[11:03] The problem is that there's a lot of uncertainty right now in markets, and markets hate uncertainty.
+[11:15] They hate it. And when you think about geopolitical conflicts, when you think about um you know the the rise in the unemployment rate, you think about the price of oil going higher, and etc.
+[11:39] There's reason to talk about this stuff. Now, I know there's a group of individuals that, you know, sort of say that anyone who talks about this stuff is is just too pessimistic.
+[11:58] But the thing is is like they they were also telling you that Bitcoin was cheap at 120k.
+[12:06] You know, so bears sound smart. Bulls make money over the long period of time.
+[12:15] That is true. That is 100% true. I do not disagree with that.
+[12:20] I buy index funds every single month, regardless of my opinion on the markets.
+[12:28] I always buy them. Sometimes I'll buy different ones, like if I if I'm more bullish on another sector or another, you know, a specific region, I might buy those index funds rather than other ones.
+[12:44] But I'm always buying something every single month.
+[12:56] But that doesn't mean you don't eventually have bad times. Right? It doesn't mean that you can avoid those things forever.
+[13:16] Now, with the S&P, I mean, you know, I've I've mentioned for a while, and we're going to talk about Bitcoin, too.
+[13:30] I've mentioned for a while with the with the S&P 500 and with Bitcoin that with the S&P, like it was it was starting to show this weakness that Bitcoin showed, where it looked like it was sort of stalling out up here and like it was likely going to get a correction.
+[13:58] Now, I don't yet know if this is the larger correction or not. It could be, but there there's not a guarantee.
+[14:14] I mean, one of the things if you look at if you look at like the S&P 500 divided by M2, and you look at the business cycle that we've been in for a while and you compare it to what happened, you know, back in the '90s.
+[14:32] And you look at sort of this move from '96, what you'll notice is that it it lines up almost perfectly.
+[14:48] You see these like corrections in here. You have this correction that lines up. You have this 20% correction that lines up.
+[14:57] It's possible that we're here, right, where we're like in this direction, but then we like bounce out of it into April and and and even into 2027 and then it could start to get on.
+[15:15] I don't know if this is how it's going to play out, but this is something to consider.
+[15:23] And and the reason why I say this is because look, topping is a process for the S&P 500, right?
+[15:37] Like it takes a long time. And so there's a chance the S&P drops, you know, from the current levels or from the highs 10 15% and it's still not lead to the negative feedback loop that we've talked about.
+[16:03] We're not necessarily in that negative feedback loop yet. And that negative feedback loop is characterized by layoffs increasing, which then lead to less demand in the overall economy, which then lead to more layoffs.
+[16:21] But right now, layoffs are still relatively low. They're still really low.
+[16:32] I mean, they're basically at the pre-pandemic levels. So, the reason why the unemployment rate has not yet entered its non-linear phase, right?
+[16:53] Like the reason it hasn't yet entered its non-linear phase is because layoffs are low.
+[17:09] We know that all the other metrics don't look great, right? I mean, if you look at at hires, we got that data a while back.
+[17:28] You can see that hires are really low. If you look at quits, you can see that quits are really low.
+[17:46] If you look at job openings, they're really low, too. Right? They're like falling off a cliff.
+[18:03] So, when you go we have this workbench where you can sort of bring in different indicators and and and and and create your own um let's do that.
+[18:27] Let's take in job openings. We're going to add that.
+[18:36] This is a metric that Powell frequently references. And we want to look at the unemployment level.
+[18:49] So, we're going to add that. Now, if you take the non- the number of job openings per unemployed worker, M1 divided by M2, you get this.
+[19:15] Now, what do you notice about this? It's below one, right?
+[19:25] So there's there's now less there's fewer job openings per available worker than there was while this was getting unwound.
+[19:43] So, the excess that was there that has given people so much so much confidence that it can go on forever, that excess is no longer there.
+[20:00] So, basically, it's led to them being really bullish on risk assets because this getting rid of this excess gave them a false sense of security.
+[20:25] Now that we don't have that excess anymore, as the labor market weakens further, the market really starts to care.
+[20:39] And and, you know, it's always possible the S&P goes higher. The problem is that this is starting to really look like a topping process over a long period of time, right?
+[21:05] Look at and it think about Bitcoin, right? I mean, think about how long that one's been at the highs before going back down.
+[21:18] It had a high here and it only went marginally higher later, and then it fell off a cliff.
+[21:33] You see that? So, I think that and and one of the things that I've mentioned with Bitcoin was to expect a sort of a rally into early March and that it would likely get sold off.
+[22:04] What's interesting is that this high here was on March 4th.
+[22:15] So, if you create the table 2014 um 2018 2022 and 2026, when you start with 2026, you have March 4th.
+[22:42] We don't know for sure if that is going to hold as the top.
+[22:52] In 2022, it was a little different than the other years in the sense that we had the local high on March 2nd, but then we swept the high on March 28th at the end of the month.
+[23:18] So, if we add that on here, we say March 2nd swept high on March 28th, but basically the highs were mostly in by the second of March.
+[23:44] Um and then if you go to 2018, the local high was March 5th.
+[24:05] And in 2014, if you go all the way back to 2014, the local high was March 3rd.
+[24:30] So, you guys notice pattern there? So, in 2014, March 3rd 2018 March 5th.
+[24:50] So, you have March 3rd, 5th, second, and maybe fourth.
+[25:05] This rally by Bitcoin was the one that I was talking about the last few weeks because we usually have a rally in March, in early March.
+[25:31] And when you look at the year-to-date ROI of Bitcoin in midterm years, right?
+[25:56] When you look at it in midterm years, look at it. It had the rally at the exact same time that it always does, and it got sold off at the exact same time that it always does.
+[26:30] And despite all of this, every troll and on demand was coming after me on Twitter on March 4th.
+[26:41] What do you do? You know, like what do you do with that? So, I think that in in the context of the business cycle, the Fed has two issues.
+[27:07] They have a rising energy prices, and they have a weakening labor market.
+[27:17] And I don't think they will be able to address both issues in a timely fashion.
+[27:31] And that's what leads to the uncertainty which then leads to these drops in market.
+[27:46] And we've been talking about the S&P for a while, how this looks like a distribution phase, even if we bounce back up to a slightly higher high, like it's still a distribution phase, I think.
+[28:13] So, if you think about Bitcoin, Bitcoin sort of shows you the way in terms of like where markets might eventually go.
+[28:34] And you know, Bitcoin already sort of broached these levels.
+[28:44] You could argue that Bitcoin is further up the risk curve than the stock market. Look at the stock market, right?
+[28:57] Like it's probably going to eventually go back down there at some point and and if it gets really bad, it could come all the way back down here.
+[29:20] So, we'll see how this plays out. Um, but those are my thoughts.
+[29:43] And I've said before, the Fed can defend one weakness, but they cannot defend two.
+[30:05] And if they have both to deal with, that's what leads to checkmate.
+[30:22] Right now, I think the Fed's in check. So, they're not going to they're going to do some stuff, right?
+[30:37] They're going to try to talk their way out. I mean, I'm sure there's going to be some volatility here in the coming months, but that doesn't mean the Fed is not under check.
+[31:01] So, those are my thoughts. I hope I've been able to communicate these business cycles with these with you guys as as clear as as I can.
+[31:18] Uh it's difficult with all the noise out there. Um, but I just want people to understand like how these things work and how they take place over very, very, very long periods of time.
+[32:00] So, so the Fed check.
+[32:05] It's your move. Thank you guys for tuning in. Subscribe, give the video a thumbs up.
+[32:20] We also have ITC premium at into the cryptoverse.com or Benjamin cowen.com as well.
+[32:32] Thank you guys for tuning in, and I'll see you next time. Bye.

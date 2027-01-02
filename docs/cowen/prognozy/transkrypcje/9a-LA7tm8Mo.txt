@@ -1,0 +1,169 @@
+[00:00] Hey everyone, and thanks for jumping back into the political verse.
+[00:05] Today, we're going to talk about market returns under both Republican and Democratic presidents,
+[00:12] and we're going to even look at it closer by looking at who controls Congress during those presidencies
+[00:20] to see how the returns differed.
+[00:22] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up,
+[00:27] and also check out the sale on benjamincowen.com.
+[00:30] Link is in the description below.
+[00:32] Let's go ahead and jump in.
+[00:34] So, as I said previously, we just had our fifth child.
+[00:40] So, pretty exciting times over here.
+[00:43] And I was just holding her for a couple of hours and I thought, you know what, let's just launch this page.
+[00:47] I'm not looking to make enemies here, right?
+[00:51] I'm really not.
+[00:52] What I want to know is, what does the data say?
+[00:56] And honestly, I'm surprised by some of the data.
+[00:59] So, what if we went in in an unbiased way and objectively looked at the data?
+[01:07] What would it tell us about market returns under various political party makeups?
+[01:14] Like whether it's president, whether it's like a Republican sweep or a Democratic sweep,
+[01:18] or a Republican president with a split Congress, or a Republican president with a Democratic Congress,
+[01:23] and so on and so forth.
+[01:25] And so, what we want to look at is how did the stock market return
+[01:35] over the last say 70 some odd years or so under various political parties?
+[01:45] This chart here just shows the S&P 500, and it's color coded by the different political parties in power.
+[01:54] So, dark red is a Republican sweep, dark blue is a Democratic sweep,
+[02:03] and then the various shades of red and blue correspond to, you know, a president,
+[02:17] say like a different shade of blue might be a Democratic president, but, you know, maybe the Republicans control
+[02:28] the house and or the Senate.
+[02:32] So, it's kind of interesting, but this chart is probably the least interesting chart on the page.
+[02:40] And so, I don't want to spend a ton of time talking about it, but in general,
+[02:44] you can see that the market for the most part just goes up and to the right, no matter who's in power,
+[02:56] right?
+[02:57] No matter who's in power, you can see the market generally just trends higher as time goes on.
+[03:04] And especially that's true, you know, since 2009, we've had all sorts of different, you know,
+[03:13] makeups of the of the house, Senate and presidency.
+[03:19] And yet the market has just gone higher regardless.
+[03:26] So, let's look at averages, all right?
+[03:31] Now, this is a surprising chart to me.
+[03:36] So, this chart here on the left is showing you the average and median annual return by political regime.
+[03:47] And the reason why I thought this might be a timely page to have here on the platform
+[03:57] is because we have midterms coming up in not so long.
+[04:02] And I was curious, how does the market do when those things change?
+[04:12] Look at this.
+[04:13] This is really interesting.
+[04:16] The average return when the Democrats have swept the presidency, the Senate, and the house.
+[04:32] The average return has been 8%.
+[04:38] The median return 10.5%.
+[04:47] So, pretty good, right?
+[04:50] Pretty good.
+[04:52] The Republican sweep, the average return 13.3%, the median return 13.1%.
+[05:13] So, what's interesting is that the Republican sweep historically has actually given better returns
+[05:32] than the Democratic sweep.
+[05:37] Now, this was somewhat surprising to me.
+[05:41] So, I was curious, how, you know, how is that possible?
+[05:47] How is that possible when one of the most famously cited data points is that 10 of the last 11
+[06:08] recessions have occurred under Republican presidents, which I I is true.
+[06:17] So, how could it be that a Republican sweep on average has given better returns than Democratic sweep?
+[06:30] Well, it's because a lot of those recessions that occurred under Republican presidencies
+[06:48] occurred when it wasn't a Republican sweep.
+[06:55] That's the reason why.
+[06:57] The recessions, a lot of them actually occur when you have a Republican president
+[07:14] and a democratic Congress or a split Congress.
+[07:20] So, look at this.
+[07:23] When you have a Republican president and a split Congress, meaning, you know, one party controls
+[07:37] the house and the other party controls the Senate, the average return is only 7 and 1/2%.
+[07:47] The median return is 14.7.
+[07:54] So, that's still mostly okay, right?
+[07:59] Like it still seems mostly fine a Republican president and a split Congress.
+[08:12] But where things take a down fall is when you have a Republican president
+[08:33] and a full Democratic Congress.
+[08:41] Because when that happens, the average return drops to 4.9% and the median return is 4%.
+[09:05] That is the lowest out of all of these, you know, out of all the different options.
+[09:20] Now, the most bullish the S&P has been on average is when you have a Democratic president
+[09:44] and a split Congress, the average return is 17% based on six years of data.
+[10:11] The median return is 18.3.
+[10:16] And then when you have a Democratic president and a Republican Congress,
+[10:29] the average return is 16.2% and the median return is 19.7, almost 20%.
+[10:50] So, the most bullish years we have seen over the last say seven decades have actually occurred
+[11:10] under Democratic presidents where they don't control the they don't have a full sweep,
+[11:25] where they where they have a Democrat as the president, but they have a split Congress or Republican Congress.
+[11:39] If you're going to have a sweep, history shows that a Republican sweep is actually more bullish
+[12:00] than a Democratic sweep.
+[12:05] And if you're going to have a Republican president, the worst outcome for the markets is when
+[12:20] you have a Democratic Congress.
+[12:26] And now think about, you know, where we are right now, right?
+[12:35] We have the Republican sweep, markets been doing fine, you know?
+[12:44] And later this year, we're going to have the midterms.
+[12:51] And historically, when you have midterms, the party in power tends to lose some seats.
+[13:02] And so the question is, are we headed towards a Republican president with a split Congress
+[13:21] or Republican president with a democratic Congress?
+[13:27] Because if it's a split Congress, that might not be as bad.
+[13:34] If it's a Democratic Congress, might be a little bit worse.
+[13:41] Now, this chart over here shows the annual return distribution by regime, because, you know,
+[13:58] you could have you know, this is one of those things where there's really not a ton of data.
+[14:05] It's not like we're looking at at hundreds of years of data.
+[14:10] You might say, well, why not?
+[14:13] Well, it's hard because the political parties somewhat change, right?
+[14:18] Like they don't just because they are the way they are today, there have been some major changes
+[14:26] in the past.
+[14:28] So, it's hard to just lump everything into into one basket when the political parties have have fundamentally
+[14:41] changed throughout the throughout the centuries.
+[14:46] Um, so let's look at the annual return distribution, all right?
+[14:58] So, when you have a democratic sweep, you still have some negative years, right?
+[15:10] Look at this.
+[15:11] There's been plenty of negative years under a democratic sweep.
+[15:16] 1994, 1962, 1977, 1966, and 2022.
+[15:32] Democratic sweep, market still went down.
+[15:39] It's just that on average the market tends to go up, okay?
+[15:47] So, a democratic sweep, still a positive return.
+[15:53] What's fascinating to me is that when you have a democratic president and a split Congress,
+[16:14] over the last say seven decades, there's not a single negative not a single negative year
+[16:34] under that makeup of the of sort of the the powers.
+[16:47] 0.4% was the worst year, and that was 2011.
+[16:58] 2013 was almost 30%.
+[17:09] That's still not even the highest returns.
+[17:21] We've had higher returns with a Democratic president and a Republican Congress where in 1995
+[17:41] the market went up 34.5%, a little more than that.
+[17:53] And that again, that was back in 1995 under Bill Clinton.
+[18:03] We had some negative years, 2000 under Bill Clinton, um, and then 2015 where we dropped
+[18:24] about 0.7% under Obama.
+[18:32] What's really interesting is the best year that we've seen was actually 1954 and the S&P
+[18:56] returned 45%, and this was a Republican sweep.
+[19:07] So, if you're curious why the average return on the Republican sweep is so high,
+[19:22] it's because there's this single data point in 1954 where the market went up 45%.
+[19:39] If you were to remove that, the average would drop a lot.
+[19:54] But I'm not here to cherry pick data, I'm here to just show you what the data says.
+[20:06] And we decided that going back to about 1953 made the most amount of sense in terms of identifying,
+[20:20] you know, the political parties and how they are today, right?
+[20:27] Some some consistency in in you know, what the political parties are.
+[20:41] Now, what's really interesting is when you go down over here, when you have a Republican
+[21:00] president and a democratic Congress, those are some of the worst years, 2008 under George
+[21:18] Bush, the market dropped over 38%.
+[21:26] 1974 under Nixon, the market dropped 30%.
+[21:38] 1973 under Nixon, the market dropped almost 18%.
+[21:52] 1957, 14%.
+[21:57] 1969, 11%.
+[22:03] 1990, 7.4.
+[22:11] 1960, -3.2.
+[22:20] Right?
+[22:21] So, there has been a lot of years where we've had negative returns when we have a Republican
+[22:36] president and a democratic Congress.
+[22:41] So, when we talk about the business cycle chart, right?
+[22:50] You guys remember the business cycle chart that we've talked about a lot?
+[22:56] If you're not familiar with what I'm talking about, it's here on the website, ITC Business Cycle
+[23:09] chart.
+[23:10] I've been curious, you know, how does it end?
+[23:17] How does this all how does the business cycle finally come to an end?
+[23:25] Because we've been in a business cycle for a long time now and we still have not yet seen
+[23:35] it reset and we know that it historically resets in recessions, but we're not in recession right
+[23:46] now.
+[23:51] Perhaps that reset occurs when you have a Republican president and a democratic Congress,
+[24:14] which is kind of where it seems like we may be headed.
+[24:20] There is a chance that the Republicans maintain control of the Senate,
+[24:34] but there's also a chance they don't, and obviously that's changing, you know, the odds of that
+[24:49] are are in in, you know, constantly fluctuating.
+[24:55] But I thought this was really interesting, you know, and I know some of you guys, you know,
+[25:04] I'm sure that some of you watching are Republicans, some of you are are probably Democrats,
+[25:12] some of you are probably over in Europe, um, and and are have political parties that are
+[25:27] so far different than what the United States is in that you wonder, you're a little confused
+[25:35] by some of the stuff, but this is what the data suggests, okay?
+[25:47] Now, if you scroll down and you look at presidential cycle returns,
+[26:02] the best year on average is year three.
+[26:10] So, the pre-election year, the worst year on average is the midterm year.
+[26:22] But right now, the stock market's doing pretty fine, you know?
+[26:33] And later this year, we're going to have the midterms.
+[26:39] And historically, when you have midterms, the party in power tends to lose some seats.
+[26:50] And so, the question is, are we headed towards a Republican president with a split Congress
+[27:06] or a Republican president with a Democratic Congress?
+[27:11] Because if it's a split Congress, that might not be as bad.
+[27:18] If it's a Democratic Congress, might be a little bit worse.

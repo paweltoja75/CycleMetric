@@ -1,0 +1,222 @@
+[00:00] Hey everyone and thanks for jumping back into the cryptoverse. Today we're going to be discussing asymmetric tail curvature in Bitcoin price quantiles.
+[00:16] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and also check out the sale on into the cryptoverse premium at intothecryptoverse.com. The sale is ending in a few days.
+[00:25] Let's go ahead and jump in. So there's been a lot of model development in Bitcoin over the last decade and we're going to provide a brief review of that and then we're going to talk a little bit about this model.
+[00:50] What it does better, what it doesn't do better, and and also give credit where credit is due, frankly. So let's talk about how we got here to this model that I'll probably start using some on the channel.
+[01:19] The first thing I will say is this is that all models are wrong and some are useful and every model eventually starts to wain from the original you know from the original fit, right? It doesn't always hold up over a long period of time.
+[01:53] But while all models are wrong, some are useful and some are a lot more useful than others. Now, it all started arguably with a Bitcoin talk post I think his name was Trillo, something like that and he posted this rainbow chart.
+[02:44] Now this was posted a long time ago um and it was one of I think it was the first if I'm not mistaken. I could be wrong, but I think this was one of the first ones posted and it's essentially a rainbow chart.
+[03:19] And one of the things that you'll notice is that the price of Bitcoin at the peaks tends to fall down. Like you see how every cycle it doesn't go up as high into the regression bands.
+[03:41] Like every single cycle, it doesn't go up quite as high. And that was one of the things that, you know, I've talked about before with the regression rainbow that that we have on uh on trading view.
+[04:20] But it was something that wasn't really fully captured, okay? So, there's this model and then I think I and again, I could be wrong, but I I did the best I could in in looking at the different models.
+[05:01] Giovanni, I think a lot of people are pretty familiar with the power law. Um and I'm going to link you know, I will link this stuff in the description of the video.
+[05:37] So, if you want to go check out any of these models, you can do that. Giovanni has a YouTube channel and I will also link that as well.
+[06:05] And he has a video called The Bitcoin Power Law Theory. I would encourage you to go watch it um because he'll you know, he really starts to talk about where this stuff comes from, okay?
+[06:58] And I think this one was next in about 2018, if I'm not mistaken. I think he maybe talked about it before 2018, but the earliest like threads I could find on Reddit were 2018, but that doesn't mean that there weren't some threads before then.
+[07:48] And so then there's the power law theory. The power law model which structurally at the lower tail does a pretty good job. Does a pretty good job at the lower tail.
+[08:24] And then that was in 2018 and ongoing, you know, ongoing work since then. And then in 2019, 2020, I put together this model.
+[09:37] And basically what this model was was the idea of it was essentially fitting the different quantiles essentially.
+[10:14] This was back in I think this indicator was published back in 2020, I believe. I believe it was 2020.
+[11:00] And the idea was if we fit the data to the lower quantile versus the upper one, like basically fitting it to data in that like that 1% quantile versus the 99%, what do you get?
+[11:47] And we got this chart, but I didn't actually fill in all the ones in between, but you can see how the curvature is different, right?
+[12:12] You can see how the curvature is different between the two curves. And I was essentially trying to capture the fact that the rainbow chart was using the same curve, right?
+[12:59] It was using the same curve to predict both the lower tail and the upper tail. But you can clearly see that they have different curvature.
+[13:30] The lower tail, the structural support is a much does a much better job of actually finding the lows. And even that sometimes breaks down, right?
+[14:00] Like originally, you know, you can see that it was he'll holding up in the blue one and then as the cycles went on, then it went down into the purple one and even went below the purple one last cycle.
+[14:48] So even that one is a little optimistic and you can see how every cycle it kind of drifts. The highs aren't as high into the regression band, and then the lows are are starting to go a little bit lower into the regression band.
+[15:19] But again, when these were fitted all those years ago, I mean, it did a pretty good job. Right?
+[15:52] Because I think this was fitted well before the 2017 peak. So this model was not a failure.
+[16:21] In fact, it's one of the, you know, the the the the best models that we've had on Bitcoin for a long time and a lot of work was inspired by this one.
+[16:53] It's just that when you fit the data and you only have like one cycle of data to fit, it's not going to be able to predict what happens 20 years later because markets change and you just don't have enough data.
+[17:46] So, Giovanni came along, right? With the power law and I think that does a better job than the rainbow chart, right?
+[18:31] I think it it does a better job. Structurally it does a pretty good job of of finding the lows, but the last couple of cycles it had like the price of Bitcoin hasn't really gone to the highs.
+[19:12] Now, I don't think the power law it doesn't state that it has to go to the highs, right?
+[19:35] It doesn't say that it has to go there. It just says that these would be the bounds at a point in time if it were to go there.
+[20:13] But it again, I don't think it has it hasn't hit those higher bands uh for at least two cycles, I believe.
+[20:54] And so, after that, I put out this model to try to capture some of the curvature.
+[21:40] And I I don't know if you guys remember, maybe the only only the people that remember are the are the OGs, but back then I referred to the lower quantile as quote unquote non bubble data.
+[22:20] So, when I selected it, it was not a mathematically rigorous way to do it, right?
+[23:07] It was more dubious speculation. It was not mathematically rigorous, but the idea was there, okay?
+[23:44] And then after that, I put out the regression rainbow, right?
+[24:19] And the idea was to kind of show how every cycle we kind of drop a few regression bands.
+[25:05] Right? Now that gets you through 2020. Now, there was other models developed as well, right?
+[25:52] Like stock to flow was put out I believe in 2019, but that's been pretty optimistic of a of a model and and we haven't really hit those extremes um of of the stock to flow model.
+[26:50] And then not too long ago, there is a person named The Real Plan C and he is he's on Twitter.
+[27:32] I don't know if he's on YouTube, but I I think he I know he's on Twitter. And so I would recommend following both Helm and Giovanni because you know there's a lot of there's a lot of hype in the space.
+[28:22] And I feel like there's a lot of stuff that's not really based on data or rigorous mathematical proofs or anything like that.
+[29:05] And so, you know, it's easy to put out a model that is just going to call for Bitcoin to go to like $10 million and you know you can go to a Bitcoin conference and hear everyone giving these like $30 million price predictions as their bearish target.
+[30:03] And I mean like that's great and all, but do we want that or do we want something that's like realistic?
+[30:57] And I I think that the power law has been struck it has it has worked for a while in terms of the lower tail, like showing you kind of where those lows form.
+[31:52] It's not, I mean, I'm not saying it it it it always perfectly gets everything right, but I mean I think it is a a fairly mathematically sound model to to kind of understand what Bitcoin is doing.
+[32:51] And so, the Real Plan C, he put out a a quantile model which basically was it just kind of showed all the different quantiles of, you know, of the price.
+[34:11] Um, sort of like a like a like a rainbow chart. But he then also introduced, I think this like exponential decay function in the upper tail, uh, as well.
+[35:28] And again, you can go to his Twitter page and you can read all about that and I will link that all in the description below.
+[36:09] So, a lot of the work, you know, sort of like builds off each other. You have you have the the regression rainbow, you have the power law, you have sort of the regression fits to the the the lower quantile and the higher quantile.
+[37:34] You have the full quantile framework. Um, and I think they all do a pretty good job of of trying to kind of explain what's going on.
+[38:29] And what I wanted to do was basically come back to this idea of asymmetric tail curvature.
+[39:35] And I wanted to do it in a mathematically rigorous way. Okay?
+[40:15] I wanted to do it in a mathematically rigorous way. So, what I did was I let me just pull the model up.
+[41:07] So, this is what it looks like, okay? And what we're going to do is we're going to first hide the golden bands down at the bottom, okay?
+[42:07] And and we'll get to those in a little bit. This is what the model looks like, okay?
+[42:55] This is what the model looks like right now. This, at the lows, at the lows, is no better than the original power law model.
+[43:57] No better. Okay? Um, in fact, the power law model works just fine at the lower structural support, and it has for a while, okay?
+[44:54] So, no better there. Where I think this model provides a little bit of intrigue is the upper tail, because the upper tail is what has been so hard to capture for a lot of different models.
+[47:06] A lot of models, including the power law model, like they'll show you how high the price of Bitcoin could go, and I think for the power law, it was in like, you know, 200,000 or something like that.
+[47:49] It wasn't as bullish as some of the crazy price predictions. And it again, the power law doesn't say that this is where it has to go, but it did sort of call for, you know, some of those higher higher levels.
+[48:38] And and so the arguments is as well, is there a way to fit the upper tail in a mathematically rigorous way separate from the lower tail?
+[49:43] And that's what it does. So, it groups it. You have one group in the lower tail and that has one curvature.
+[50:49] And then the upper tail has a different curvature. And what it captures is the fact that you're converging.
+[52:02] That's essentially what's happening. You're having these massive moves, but as time goes on, you're converging.
+[52:43] Do you see what I'm saying? It's actually quite beautiful when you think about it.
+[53:32] So, what's happening is the power law structural support has remained sound.
+[54:53] Remain it's remained sound out, you know, so far. That doesn't mean it always will, but it has so far.
+[55:42] And the upper tail the peaks are diminishing.
+[56:32] The the euphoria excess is getting a little bit less each time.
+[57:24] So, what's happening is they're converging to each other, right?
+[58:20] You see this like once upon a time, they were pretty wide apart, but as time goes on, they're converging towards each other.
+[59:44] So, you're not you're not getting the same type of explosive moves.
+[60:32] You still get them, but they're not like what they used to be. But the support level continues to rise.
+[61:32] So, I think it's an interesting thing. Um, and it and again, it sort of builds off this model of the regression bands, right?
+[63:05] Like it's not if you look at it compared to the regression bands, this one was published like six or seven years ago, it's not that different in terms of the idea.
+[64:04] The fit is different, but we have more data. Like the fit is different, we just have more data.
+[64:44] But you can see that it's not that different in terms of the idea, okay?
+[65:42] So, um, from here, if we go into each one, right now, you can see that we are at the 9.4 percentile.
+[68:01] Meaning, throughout all of history, Bitcoin has only spent about 9% of its time below the current quantile.
+[69:46] Only about 9% of the time. I'm just trying to make sure I get I I'm just trying to make sure I get all these things exactly right because it's a lot.
+[70:38] I mean, if you guys want to read the paper that I wrote for it, this is what it looks like, okay?
+[71:22] And it it's a long paper. I you know, if you if you want to go take a look, you can.
+[72:20] Uh it's on the website, Benjamin Cowen.com and you can go to the reports and look at asymmetric tail curvature in Bitcoin price quantiles and it goes through all the mathematical rigor, we talk about some of the other models, some of the ways in which those models are better, some of the ways in which this one is it might be might be useful.
+[74:44] Um, so I would say go check it out if you want a little bit of light reading before bedtime.
+[75:32] Um, so the bands of this model can bend, right? They can bend, they can converge towards each other.
+[77:33] And this basically uses a post estimation rearrangement, um, and it's an unconstrained fit.
+[79:06] So, there there's no, you know, the fit itself is not constrained in any, you know, in any way in that sense.
+[80:12] So, what I want to do now is talk a little bit about where we are.
+[81:18] So, if you zoom in here, the lower quantile, the 1% quantile is at around 62k.
+[83:41] And I will double click this and I will add in price labels so you can see what I'm talking about.
+[84:37] So, the current quantile Q1 is at 62k.
+[86:06] That doesn't mean Bitcoin can't go below it. What it means is that historically, Bitcoin has only spent 1% of its time below that quantile.
+[87:41] 1% of the time. It doesn't mean it can't go below it. It just means it doesn't go below it when it does go below it, it hasn't historically gone below it for that long.
+[89:12] So they have to be careful about how we like define things, all right?
+[90:13] If you say that Q1 is always support, well, look at what happened in 2022, right?
+[91:13] It went slightly below it in 2020, you can see it like went slightly below it.
+[92:02] And again, there's there's different models you can use to sort of look at this stuff.
+[93:08] Um, but what I wanted to do was capture some of the dislocation events that have happened.
+[95:11] And those dislocation events in this case, I'm just referring to anytime Bitcoin has gone below Q1.
+[96:40] The first the the one percentile. And there's four main times in history.
+[97:54] Really there's like maybe you could argue more in some of these wicks, but four main times in history, okay?
+[99:19] And if you go into the fit, you can see the different dislocations that occurred.
+[100:36] And we're going to add those back on. So the the most recent dislocation was in 2022, where the price went a little below that first quantile.
+[102:22] In terms of a price or in terms of like a a distance below it, you know, we have it exactly in the paper, but you can or sorry, that was not that's not from the one, that's from like the five or whatever the 10.
+[103:22] About, you know, five or 6% below it. So what we wanted to set, what we wanted to show is if Bitcoin were to go to the quantile it went to in 2022, what would the price be today?
+[106:55] What would it be today? If Bitcoin were to go to the same quantile that it was in in late 2022, it would put the price at around 57 to 58,000 today.
+[109:03] Okay? So, if Bitcoin were to drop to 58k, then that would essentially correspond to where it dropped in terms of its quantiles back in 2022.
+[111:03] Now, there's other models you can use, right? This is not like a a perfect model that that supersedes all prior ones.
+[112:12] This is just a different model. It's just different.
+[112:56] It doesn't It's not necessarily better at the lower bounds.
+[113:21] In fact, at the lower bounds again, the simple power law does just fine.
+[114:15] But I'm just running we're just running with this model right now for the lower bound, someone talk about the upper bound.
+[115:35] That's the 2022 one. If you go back to the pandemic, it went lower.
+[117:35] Right? It went lower. And you if you zoom in, you can see it went all the way down to this quantile down here.
+[119:07] In March of 2020.
+[119:55] And now that quantile today, let's just say what would where would the price of Bitcoin be if it went to the quantile it went to during the pandemic?
+[120:53] What would that be? It'd be about 51k, 51 to 52k.
+[122:15] All right? Okay, now keep going back because there's another one.
+[123:31] This is the most egregious one. This was the one we got in 2015, where in 2015 on some exchanges, Bitcoin actually went below where it was in January of 2015.
+[125:48] So you had the bear market year. You went sideways and you basically had a double bottom.
+[127:36] That double bottom what quantile where did it go?
+[128:44] Where did it go? It went right here. It was about 35% below below Q1.
+[129:43] It was a pretty big drop. And you know what 2015 had?
+[130:45] It was a recession scare. A lot of people probably don't remember, we didn't get a recession, but there was a pretty big scare we were going to have one.
+[132:18] What price would that correspond to today?
+[133:14] Today that would correspond roughly to around 48k.
+[135:05] 48 to 49k. All right? And actually, that one's only that one's not 35, it's 22% below.
+[137:12] The only other one and this one I'm not convinced we should use.
+[139:41] But if you go all the way back to August of 2010, I'm not even I'm not even going to dare include this one because it's like 50% down.
+[141:20] But August 2010 there was a pretty big wick down. It was probably an illiquid wick that doesn't really mean anything.
+[143:30] If we're being honest, right? But I wasn't trading Bitcoin back then.
+[144:48] I don't know for sure exactly what that was. So just for completeness, we've added it.
+[146:12] And you can see that that one would currently correspond to about 40k.
+[147:04] So, you have the regression bands, that they're the quantiles, but it's an asymmetric quantile fit.
+[152:03] The upper tail is fit differently than the lower tail.
+[153:07] Which is kind of what we did six years ago with this model.
+[156:22] But the main difference between six years ago and now is that this one was not mathematically rigorous or mathematically sound.
+[162:37] It was more so me just eyeballing it and fitting it. This one is more rigorous and sound, the one we have now.
+[164:41] Now, again, that doesn't mean it can't break, right? I mean, yeah, if we were to go into some massive global recession, then this model could easily break.
+[165:30] I mean, it's not like Bitcoin has ever experienced a prolonged major crash in the stock market.
+[167:08] So, again, there's no guarantee that this model will stand the test of time and in fact it probably won't, right?
+[168:08] In fact, it probably won't, given a a long enough period of time.
+[169:10] Now let's talk about the upper quantile. And this is where I think there are some advantages over some of the other models.
+[171:11] Because in this case, you can see the euphoric parts.
+[172:36] Now, you might say, well, hold on a second. It wasn't euphoric in the last bull market, but we know that it wasn't.
+[174:10] We know that Bitcoin topped on apathy, and we know the only time in history it topped on apathy was 2019, two months before quantitative tightening ended.
+[176:55] So, if you were to overlay interest rates onto the chart, you'll see how in 2019 when QT ended and an interest rate started to drop, that is where Bitcoin topped out at.
+[180:12] See right here where interest rates started to drop, didn't drop the first time, but now what we're going to do is we're going to overlay QT, the balance sheet of the Fed.
+[183:13] We're not going to overlay we're just going to overlay the balance sheet of the Fed. What you'll see is that Bitcoin topped out two months before the the Fed's balance sheet started going back up, just like it did in 2025.
+[184:57] So, in 2019, Bitcoin topped in June.
+[185:56] Quantitative tightening ended in August. And there was no rotation from Bitcoin to altcoins.
+[187:14] 2025, the same thing. Bitcoin topped in October.
+[188:05] QT ended in December, two months later, no rotation from Bitcoin to altcoins.
+[189:24] Okay? And guess what?
+[191:02] They both topped out. They both topped out at the 75th percentile give or take.
+[193:02] A little above both times. But you can see neither time did they go to the 95th to 99th percentile.
+[196:07] So, if you have sat around wondering why there was no rotation into all coins, why there was no quote-unquote alt season, the reason was because of monetary policy in my opinion.
+[202:51] And and how and also because a lot of them are a lot of them altcoins are just simply scams and and people are tired of losing their money in the space, frankly.
+[205:07] But from a non-judgment perspective, just from like a a mathematical macro perspective, the reason why it didn't happen was because of monetary policy.
+[207:22] And the reason without including monetary policy that there was no alt season was because Bitcoin never became euphoric because it topped out before getting to the 95th percentile.
+[212:59] You see that? The rotation into alt happens, durably, more durably after Bitcoin goes past that 95th percentile, which did not happen in this past cycle or in the mid-cycle peak of the cycle before that.
+[223:01] So, that doesn't mean that Bitcoin can't go back up there.
+[226:01] There is an argument to be had that this top here corresponds to this top right there in 2019, right?
+[231:27] So, if that's true, then where we are right now, where we are right now, is in this phase.
+[235:10] And you can see that once that phase ended, we did go back up to the higher quantile, right?
+[242:25] We did. But not before resetting, right?
+[243:30] Not before resetting. Now, I'm not here to suggest that we have to go all the way back down in terms of the quantiles exactly to where we were in the pandemic.
+[246:44] But what I am saying is that mid-term years are normally when the market's reset.
+[248:38] And every cycle, every cycle so far, at some point Bitcoin did go below the first percentile.
+[250:57] In the 2018 cycle, it didn't happen until 2020 when we went below it.
+[252:10] Last cycle, it happened in the mid-term year where we went below it.
+[253:07] Cycle before that, it happened in the pre-having year.
+[254:04] So you can see that it's happened every cycle. It's just hard to know when in every cycle it's going to happen.
+[257:04] So, I I want people to sort of keep this model in mind, not as, you know, a a perfect way to capture the Bitcoin price.
+[270:52] I think there's a lot of models that do a good job. I think the power law model does a good job.
+[271:53] Um, you know, I think Planck C, what he's working on and the real Planck C on Twitter, I think what he's working on with his quantile work does a pretty good job.
+[273:29] This is just another mathematical framework that tries to capture in a mathematically rigorous way without any bias or anything like that, the fact that the upper tail is different than the lower tail.
+[279:50] And that you don't have to eyeball it, you can just run the calculations and it'll spit this out for you.
+[280:48] Okay? So, I I guess what I would maybe refer to this area down here, this golden band, I'd probably say that's like the golden pocket of Bitcoin.
+[283:15] Whenever it goes there, it's been a incredible time to buy. Whenever it goes there, but it doesn't go there very frequently, right?
+[285:38] It doesn't go there very frequently. If you look at the time between when it's gone there, between say 2015 and the next one, it was about 238 weeks.
+[291:21] And then the next one after that was about 139. We're currently at around 185.
+[293:29] So, you know, we're kind of in between the last two in terms of how long it took to get back down there.
+[295:25] So, I just want to put this on your radar. I want you to imagine a future for the rest of the midterm year where we know Bitcoin could stay weak through the midterm year like it normally does.
+[300:23] If later this year you're looking at Bitcoin and it's below say Q1 and it's late midterm year, just consider that maybe this time's not different.
+[306:48] Maybe Bitcoin's just bottoming at the end of the midterm year like it normally does.
+[308:44] And perhaps that'll be a good accumulation target accumulation window as we go hopefully into the next Bitcoin bull market.
+[313:00] So, in this indicator, I also want to just quickly show these are the having lines, right?
+[318:00] So you can see kind of like where the havings are. And then also um I know people are going to ask this.
+[319:14] So I'll I'll go ahead and add it. We have a sort of this end of year price table.
+[323:25] And and this basically just shows every price for every quantile at the end of each year.
+[326:07] This is all it shows. Okay? Going to 2050.
+[327:44] And so, for Q1 into 2025, it was like 54k.
+[332:00] So obviously, people want to know how long does it take to reach a million?
+[334:25] I put out a video back in 2020, I believe it was, saying when will Bitcoin reach a million?
+[337:00] And back then, I suggested around 2040. If you want to go watch that video, I will link it down in the description below.
+[339:00] If you look here, Q1, when does Q1 the first percentile reach a million?
+[343:24] 2041. But maybe we hit it sooner.
+[347:00] Because that's just the first percentile. You can see that the 50th percentile says 2036.
+[353:48] The point is is, you know, whenever it happens, it's probably going to take longer than people think.
+[357:25] It's probably not going to happen next cycle. Probably won't happen the cycle after that either.
+[361:02] Because next cycle gets you to 2029, cycle after that gets you to 2033.
+[368:20] And in order for it to hit a million by 2033, you'd basically be looking at which percentile here?
+[374:30] Yeah, there's no none of the percentiles show it by 2033.
+[379:24] The earliest one, the 99th percentile, the earliest would be 2035.
+[385:12] Okay? So, this was just an idea.
+[390:05] You know, I I during this recent rally that Bitcoin has had over the last few months, um one of the ways that I spent my time um other than, you know, being with the newborn in the wee hours of the night, trying to work on on on this and just, you know, saying look, I'm not claiming this model is better than other models.
+[420:00] I'm not at the lower tail. It's not.
+[420:30] It it it doesn't do a better job than just the base power law model.
+[422:45] But at the upper tail, I think it might be somewhat helpful in terms of identifying the highs, right?
+[431:54] In a euphoric rally, in a non-euphoric rally, like what we just got and in what we got in 2019, you can see that when that happens, you then end up topping out at around that 75th percentile.
+[438:43] Maybe a little bit higher in both cases. Not 95 or 99.
+[443:03] So, again, if you want to read about this, I'll link it in the description below.
+[445:11] You can go read about it. I will also link um you know the other models as well, the the the rainbow chart, the work by Giovanni, the work by Plan C, all do a great job.
+[456:17] And all are are not hyped. Just presenting the work as the math leads them to present.
+[467:13] Which that's the way we should do it. And in a world of hype and over promising, we could all use a little bit more of that.
+[474:24] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and I'll see you guys next time.
+[482:43] Bye.

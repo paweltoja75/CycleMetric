@@ -1,0 +1,88 @@
+[00:00] Hey everyone and thanks for jumping back into The Crypto Verse.
+[00:04] Today we're going to talk about Bitcoin and we're going to be discussing the on-chain risk metric and how it can be useful for accumulating Bitcoin and also recognizing where we're near euphoric tops.
+[00:20] If you guys like the content make sure you subscribe to the channel, give the video a thumbs up and also check out the sale on Into the Cryptoverse Premium at intothecryptoverse.com.
+[00:31] Let's go ahead and jump in.
+[00:33] So I put out a chart yesterday, a video yesterday.
+[00:37] We've talked about it a number of times over the years and the video was called Bitcoin: A Beautiful Chart.
+[00:41] And the video discusses this chart, the Bitcoin Percentage of Supply in Profit and Loss.
+[00:50] And the beautiful thing about this chart is I don't need to know the news.
+[00:57] I don't need to know any of that stuff.
+[00:59] All I want to know is this cadence that Bitcoin has and how historically when the Bitcoin percentage of supply in profit and loss when it crosses historically the market bottoms within about one to four months historically.
+[01:19] Within about one to four months.
+[01:21] If you look back at every, every bear market you can go look, I went through it yesterday.
+[01:27] I don't want to, I don't want to waste your time, but it, it occurs about every one to, or about one to four months after they cross within, within about that time frame.
+[01:34] And you can see that they have crossed now.
+[01:38] And in 2018 when they crossed, or yeah, in 2018 or maybe it was actually 2022, they actually crossed, um, in, in June, and then they uncrossed, and then they crossed again later in the year.
+[01:54] So, but historically within about one to four months of crossing, Bitcoin finds the low for the market cycle, the market cycle bottom if you will, from which point we would measure the next cycles returns from that point.
+[02:10] Now this is a great chart, but one of the cool things about this, these sorts of charts is that you can, you can normalize them, right, between zero and one and look at prior performance and get a risk metric.
+[02:27] So it's essentially just kind of taking this and normalizing it between zero and one.
+[02:30] And when you do that, you get a chart that looks like this.
+[02:36] So this is the risk metric for the percentage of Bitcoin in supply and loss.
+[02:43] Now, in this case, it's no different qualitatively than this chart.
+[02:52] No different qualitatively.
+[02:53] What's different, what's really different, because you can see how similar these charts are, what's really different is other on-chain risk metrics.
+[03:15] Now again, it's not a perfect match to this chart, right?
+[03:22] It's not a perfect match, but it is relatively close when you normalize prior data between zero and one.
+[03:23] So what I wanted to do is talk about other on-chain indicators because this is a beautiful chart.
+[03:35] Make no mistake about it.
+[03:42] And I had some people say, well, the thumbnail was a different color than the website.
+[03:43] Well, you can actually change this to light mode.
+[03:49] Unfortunately, my, might be doing that, I probably blinded a few people.
+[03:52] Uh, but we'll switch it back.
+[03:55] What's really cool for Bitcoin is there's a lot of on-chain indicators.
+[04:00] The percentage of supply in profit and loss is just one on-chain indicator that we can use.
+[04:06] And to go through some of the other ones, we would be talking about the MVRV Z score, which looks like this, the risk metric, the puell multiple, the MVRV score, the minor cap to thermal cap ratio, transaction fees, the market cap to thermal cap ratio, the terminal price, the R-HODL ratio, and of course supply and profit and loss.
+[04:29] Now, you might look at some of these and say, well, we didn't actually go all the way to the top.
+[04:36] That's a great observation.
+[04:38] This metric does not promise that you will go all the way to the top in every bull market.
+[04:44] Just like in 2019, this metric did not go all the way to the top.
+[04:49] And as I've said previously, the current bull market, or sorry, the current the the last bull market we had for Bitcoin and the subsequent bear market, in terms of the business cycle, most closely aligns with what happened in 2019 and 2021 where we had a Bitcoin rally and during that Bitcoin rally Bitcoin Bitcoin dominance went up and then Bitcoin topped two months before quantitative tightening ended both in 2019 and 2025.
+[05:22] And there was also no rotation to altcoins.
+[05:24] And oh, by the way, we also had three rate cuts in 2020 or in 2019, just like we had three rate cuts in 2025.
+[05:28] So, there's a ton of similarities between them.
+[05:31] And I know some people say, well, it's different.
+[05:34] But everything's been different, right?
+[05:37] I mean, there's been a lot of differences this cycle.
+[05:40] And so we have to look, when was the last time the MVRV Z score topped out, you know, around .5 to .6 risk, and it was in the 2019 bull market.
+[05:50] And as I said previously, you know, if you look at Bitcoin USD, the only time, right, the only time that it had this like apathetic top was in 2019, and furthermore, in that 2019 top, it was, it was there was no rotation into altcoins, right?
+[06:05] No rotation in altcoins, and that's an important distinction, right?
+[06:09] That's an important distinction.
+[06:10] Let me load this back up to see if I can, I can get, uh, total assets by the Federal Reserve added onto this chart so you guys can see what I'm talking about.
+[06:14] And I think a lot of you guys know, uh, this at this point, but for the people that are new, you can see how Bitcoin in 2019 topped right before QT ended, just like in 2025, Bitcoin topped, um, right before, right around the time, right before QT ended, by about two months, or so, right?
+[06:33] Bitcoin topped, and then two months later, quantitative tightening came to an end.
+[06:40] There was no rotation to altcoins, and so I think what Bitcoin is doing right now is similar to the post-apathetic digestion, digestion phase in 2019.
+[06:49] So, what's really interesting though is when you take all of these on-chain risk metrics, right?
+[06:55] If you turn them all on, what I like about it is when you look at the total on-chain risk, it shows you where we are, right?
+[07:05] And when you include it, when you include everything on here, the current on-chain risk is .198.
+[07:13] .198.
+[07:17] You can see that historically, Bitcoin doesn't spend very much of its time where the on-chain risk is below .2.
+[07:22] It does happen, and historically it happens in mid-term years, which is exactly where we are right now.
+[07:33] Sometimes it'll happen in early, like sort of late mid-term years going into the early part of the pre-election year, the pre-halving year.
+[07:36] But that is the most common time it occurs is in mid-term years, and you can see that this time has not been different.
+[07:50] And so, what I would be looking at with this indicator is to have it carve out a low.
+[08:00] You see how every bear market this thing carves out a low that lasts for a few months.
+[08:05] Look for it to carve out a low before the end of the year, and then ideally that then sets us up for the next bull market.
+[08:14] Now, I think the on-chain risk is a great provides great insight into what's going on because I can look at this chart and I just simply don't need to know what the news is.
+[08:24] I don't need to know about what geopolitical conflicts were happening.
+[08:27] I don't need to know, you know, what the inflation rate is or or where initial claims are, or what the president said about Bitcoin last Tuesday.
+[08:35] All I want to know as more of like a macro investor is the time historically to accumulate Bitcoin is as the on-chain risk carves out these lows, and you can see it looks like that's what Bitcoin is headed to do.
+[08:52] Like it looks like that is what we're kind of in the process of beginning right now.
+[09:00] And so in sort of confluence with my other video that I published about a week ago, where I said that Bitcoin is now in the third and final stage of the bear market, I think that this chart supports that.
+[09:12] I think this clearly shows that we are likely in the third and final stage of the bear market and that we should expect Bitcoin probably to bottom out, this year, right?
+[09:22] I think it'll happen this year.
+[09:24] Obviously, I've mentioned October a number of times and I think that's the most likely month, but of course it could happen at any moment.
+[09:30] And right now, I'm operating under what I called time-based capitulation, but I would be willing to pivot to price-based capitulation if something like that were to happen.
+[09:44] So, I will continue to use the on-chain risk metric.
+[09:50] We've had this published for several years now and it's done a pretty good job of, of identifying the lows and and the highs, especially when you have euphoric highs.
+[10:04] And hopefully it'll be useful in, in the next bull market, right?
+[10:14] And, and maybe in the next bull market we'll have a more euphoric top.
+[10:16] Because the argument is if this whole move that we just had was sort of the 2019 and we're kind of in that post 2019 top going into early 2020 digestion phase, then what comes after this bear market could in fact be a more euphoric one.
+[10:28] So we'll see if that happens.
+[10:31] If you guys want access to this risk metric, again, you can check that out at intothecryptoverse.com.
+[10:36] The sale is still going on.
+[10:41] Make sure you guys check that out.
+[10:45] Lock in the lower rate.
+[10:47] Thank you guys for tuning in.
+[10:50] Subscribe, get the video a thumbs up.
+[10:54] Again, appreciate everyone for subscribing and getting me to a million subscribers and I'll see you guys next time.
+[10:57] Bye.

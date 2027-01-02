@@ -1,0 +1,162 @@
+[00:00] Hey everyone and thanks for jumping back into the MacroVerse.
+[00:05] Today we're going to talk about the mechanism that typically ends business cycles.
+[00:11] If you guys like the content make sure you subscribe to the channel, give the video a thumbs up and check out ITC premium at intothecryptoverse.com.
+[00:20] Use the coupon code ITC50 to get 50% off your first month.
+[00:25] Let's go ahead and jump in.
+[00:26] So, we've been putting out videos for a while talking about how business cycles end.
+[00:32] We've also been discussing the idea that we are in fact in a late business cycle environment.
+[00:41] Late business cycle environments are characterized where higher risk assets bleed to lower risk assets.
+[00:49] I've called it sort of rolling down the risk curve.
+[00:52] Altcoins bleed to Bitcoin, Bitcoin bleeds to stocks, stocks bleed to gold.
+[00:56] And we've been watching that play out for for quite some time.
+[01:00] Now, in this video I want to talk about the mechanism that typically ends the business cycle.
+[01:08] Now remember there's two primary aspects of the macro side of things that we discuss and how they're how the intersection of these two things affects the overall business cycle.
+[01:29] And it's the intersection of the unemployment rate and inflation rate.
+[01:36] Remember the dual mandate of the Federal Reserve is maximum employment and price stability.
+[01:46] Those are the two primary things that we talk about, but there's one more thing that I occasionally reference, and that is where this video comes in.
+[01:51] And in this case, it's geopolitical conflict.
+[01:52] Now, geopolitical conflict is by no means my area of expertise, although I imagine a lot of people will become experts on geopo- geopolitics on Twitter over the next few days.
+[02:08] But the point here is to say geopolitical conflict is the third thing that can truly affect a business cycle.
+[02:20] And I want to talk about that in this video.
+[02:21] So, what we're going to look at, this is the S&P 500.
+[02:22] The green shaded regions are where business cycles end, okay?
+[02:28] These are where business cycles typically end, and that's what sort of gets the final phase of the business cycle to play out.
+[02:35] That's when you have a contraction in the United States.
+[02:40] Now, what we're going to do is we're going to bring up that business cycle indicator that we created.
+[02:46] It is, again, the S&P 500 divided by the unemployment rate squared, multiplied by interest rates, multiplied by the inflation rate in the United States.
+[02:54] Then we're going to normalize all of that with respect to the money supply.
+[02:58] When you do that, you get a chart that looks like this.
+[03:02] And what you'll notice is that the business cycle will end.
+[03:09] And what ends it is a recession in the United States.
+[03:13] Now, some people are under the illusion that we have business cycles every few years, right?
+[03:19] They'll say, "Oh, well, we didn't have a recession in, you know, '96, or in 2014, or whatever, right?"
+[03:27] But those are not representative of business cycles.
+[03:31] This chart, I think, does a pretty good job of showing you where the business cycles actually are.
+[03:37] When you look at it in this way, and you see that each business cycle returns back down to these low levels, this metric does, anyways, you can see that saying that, "Hey, there wasn't a recession in 2014."
+[03:49] Well, so what?
+[03:50] Like this metric was not elevated in 2014.
+[03:52] This metric shows us where the business cycles actually are located.
+[03:58] And it reminds us that business cycles take place over many, many, many years.
+[04:06] You could argue that the current business cycle has been going on since the pandemic.
+[04:12] If you want to ignore the pandemic and say that we can't that was just sort of a black swan, you could argue that this business cycle has been going on since 2009.
+[04:18] So the idea, you know, the the the quick rebuttal that that many will make to say that this is not true, they don't end in in recessions is not true.
+[04:26] You can see that that's actually how they end, right?
+[04:31] They that's exactly how how business cycles end are in recessions.
+[04:36] They just take place over much longer periods of time than I think a lot of people give it credit for.
+[04:41] And so the thing that I want to draw your attention to and and one of the things I want to do is I want to index this to to a hundred because that gives us some idea of where these things tend to bottom out.
+[04:54] They tend to bottom out this one was like seven, this one here was at like seven as well, this one up here was at four, so was like closer to zero, closer to zero.
+[05:01] And right now the the index of this metric is at around 50 58, 59.
+[05:03] What is the mechanism?
+[05:07] What is the mechanism that tends to occur that leads to these things going back down?
+[05:13] Well, remember, the equation, the equation that we are that we've created is the S&P 500, right?
+[05:21] So S P X divided by the unemployment rate squared, and then we multiply that by the inflation rate, and that's multiplied by the Fed Funds rate, okay?
+[05:46] That's the equation, and you can stop there if you want to.
+[05:51] If you want to normalize it, which is what I like to do, you can divide all of it by the money supply, M2.
+[05:57] That is the equation, this is the metric you see on the chart.
+[06:02] Now there's one thing that tends to spike just before the business cycle ends.
+[06:09] Does anyone know what it is?
+[06:11] Give you a minute, I'll give you a hint: it tends to occur when geopolitical conflicts arise.
+[06:20] So oil.
+[06:21] That's the last piece.
+[06:26] That's the the last piece to talk about here.
+[06:28] The price of oil.
+[06:30] If you look at the price of oil, what you'll notice is that these business cycles tend to occur, they tend to end.
+[06:36] They start ending, they don't end immediately, but the beginning of the end of the business cycle occurs when oil spikes.
+[06:44] You can see that it spiked in 1990 and then that led into the 1990 recession.
+[06:51] The price of oil spiked into 2000, and that led to the recession in 2001.
+[07:01] The price of oil spiked here into 2008, that was just before the financial crisis in 2009.
+[07:09] Even even back over here in 2016 the the price of oil was spiking.
+[07:16] Again, this is not as good of an example because we did in fact have more of a black swan event, not really something that you can necessarily predict on a chart.
+[07:23] But regardless, the price of oil was going up, and you could argue that it it was that the economy wasn't necessarily the strongest back then either.
+[07:30] We also had an inverted yield curve, so you could argue it played out all the same regardless.
+[07:38] And so this cycle, one of the reasons it's been premature to call for a recession, there's two reasons.
+[07:44] Reason number one: when stock market at all-time highs, you usually don't call for recessions.
+[07:54] It normally takes the stock market dropping to then lead us into the negative feedback loop in which recessions occur.
+[08:04] So the stock market has to drop, and then you get layoffs by companies, those layoffs then lead to less demand in the overall economy, which then leads to more layoffs, you have that negative feedback loop.
+[08:14] We are not in that negative feedback loop right now.
+[08:18] That is a negative feedback loop to be aware of over the next couple of years because if it plays out, it'll be imperative to be aware of of why it's happening.
+[08:26] Now again, we're not in that negative feedback loop right now.
+[08:29] Initial claims remain low, layoffs remain ro layoffs remain low relative to historical standards.
+[08:34] Layoffs are common even in even in normal times, okay?
+[08:39] In order to have a negative feedback loop, you have to see companies laying off a lot more people than they have been.
+[08:48] So, when you look at this chart, you can see that oil has not been spiking.
+[08:52] In fact, if you just look here at the price of oil, you can see that it's it's it's it tries to break out every few months, but it's not able to.
+[09:00] I wonder, is the geopolitical conflict arising now in the Middle East, could it lead to the price of oil spiking up here, which also could correspond to it bouncing off of this double bottom, right?
+[09:04] So, you had a low in the price of oil in in April, and then you had another low, sort of a double bottom in December.
+[09:13] I wonder if this double bottom right here is sort of setting oil up to then rally, which then leads us into the final phase of the business cycle, and that's the ending process of it.
+[09:27] Now, I want to say a couple of things.
+[09:30] First of all, this stuff does not play out overnight, right?
+[09:34] I've said before, the end of this business cycle, it likely will take a couple of years to play out.
+[09:38] You know, and if you're over here panic selling Bitcoin, one of the things that Bitcoin normally does is it rallies in early March.
+[09:47] And you could argue that in a lot of ways the reason it rallies is because people get they they panic and they sell it when there's news of geopolitical conflict, and then usually a week later it then rallies, conflict is is sort of more obvious to everyone.
+[10:00] And and that's actually what happened in 2022 as well, right?
+[10:07] Bitcoin sort of sold off into February with the geopolitical conflicts that were going back in February of 2022, and and then it actually started to rise, and then led to a lower high, and then Bitcoin then went lower into April, May, and June.
+[10:14] So, think about that, right?
+[10:20] Like this is not that these these ideas, they don't mean they have to play out tomorrow.
+[10:30] But if the price of oil starts to spike, right, if it starts going up, remember, that's what typically leads into the end of the business cycle.
+[10:41] That's where it typically ends, the start of it is when the the price of oil starts to rise.
+[10:48] So, I just want people to be aware of that because, you know, we've talked about this for a while and I I think it's only going to become more relevant as the months go on.
+[10:52] The other thing to remember is that markets absolutely hate uncertainty, and when you are in an environment with a lot of uncertainty, they tend to stall out.
+[11:03] And you'll actually notice that pretty clearly if you look at the S&P 500.
+[11:08] I mean, like it really hasn't gone anywhere in several months.
+[11:15] Right?
+[11:17] Like if you zoom in over here, it hasn't gone anywhere since like October.
+[11:21] And I think one of the reasons for that is just all the uncertainty.
+[11:24] Now again, when you look at the year-to-date ROI of the S&P, and you look at 2026, and then you look at the average of prior midterm years, normally the weakness really starts to present itself like by the end of March, early April.
+[11:32] Sometimes it'll start before then, but that is where you would really start to see that weakness come into play in the stock market is as we go further into the year.
+[11:39] Um, so just be aware, right?
+[11:45] Just be aware.
+[11:46] And I I want people to remember that this is a process that has played out for decades and decades and decades.
+[11:51] The unemployment, the the labor market weakens, hires drop, job openings drop, quits drop.
+[12:02] That's what's been happening for years now.
+[12:09] Again, you can see it pretty clearly.
+[12:12] Look at job If you look at job openings, right?
+[12:15] So, the the first thing that happens as things start to weaken, job openings drop.
+[12:21] Hiring drops.
+[12:27] And then quits also drop.
+[12:30] Right?
+[12:35] So, all this stuff starts dropping.
+[12:38] The unemployment rate is the last thing to move, right?
+[12:44] The unemployment rate, when it goes into its non-linear phase, where it starts to go up quickly, that's where you have your contraction in the United States.
+[12:49] That's where you have your recession, when the unemployment rate goes up quickly.
+[12:54] The reason it hasn't gone up quickly yet is because we don't have a lot of layoffs.
+[13:00] Now, I think a lot of people are going to blame AI, but I think that's a cover for other things.
+[13:06] I think there's actually a lot of over-hiring during the pandemic.
+[13:14] Uh, I'm not saying nothing will be AI-related, but I do think a lot of companies will use that as a cover, um, to try to sort of save the image of of the company because I mean, whenever you have layoffs, it it typically leads to pretty bad morale in the company.
+[13:21] And so a lot of times companies will will do it, especially if they have the cover to do it under some narrative that other companies are also using.
+[13:30] So, again, even in the '90s the unemployment rate was training higher.
+[13:36] It wasn't until it really started to go up, where it became non-linear, that the market really started to care.
+[13:43] So, the unemployment rate has been fine so far, slowly going up.
+[13:51] Layoffs are still low.
+[13:55] Inflation has been coming back down.
+[14:00] Even though tariffs take took place, hasn't really affected inflation.
+[14:06] But one of the bigger com one of the big components of CPI is the price of oil.
+[14:14] And so, if oil starts to spike, it can lead into a process, and I've talked about this before, where the Federal Reserve gets checkmated.
+[14:34] If any of you guys play chess, we play chess on the stream all the time, if any of you guys play chess, and you are if your opponent has a weakness, you want to exploit that weakness, right?
+[14:55] So what do you do?
+[15:02] You attack it.
+[15:06] They can defend one weakness.
+[15:10] They can defend it.
+[15:14] But if you've then make another weakness on the other side of the board, they can defend that, and that's what leads to checkmate.
+[15:22] Same thing happens in the macro.
+[15:26] If the unemployment rate goes up, well the Fed can defend that, they just cut rates.
+[15:34] If inflation goes up, well they can defend that, they raise rates.
+[15:38] They have the tools to fight it.
+[15:43] What do they do if the unemployment rate goes up and the inflation rate goes up due to geopolitical conflict leading to the price of oil going up.
+[15:49] When that happens, there's then two weaknesses, the unemployment rate and the inflation rate.
+[15:57] And that is when the Federal Reserve gets checkmated.
+[16:03] We are not there yet, but I do think we will arrive at that moment here within the next year or two.
+[16:11] So, thank you guys for tuning in.
+[16:15] If you guys want to check out ITC Premium, you can use the coupon code ITC50 at checkout, and that'll get you 50% off your first month.
+[16:21] Um, this is going to be a long process.
+[16:26] Don't expect this to play out overnight.
+[16:32] Business cycles take years to play out, and and that's the hard thing, right?
+[16:38] That's the hard thing communicating with people is this is not a five-minute chart.
+[16:44] This is a chart that takes place over a very long period of time.
+[16:50] And if you're curious why higher risk assets have been doing so poorly for so long, it's because we have been in a late business cycle environment for many years.
+[16:56] And in order for things to change, the business cycle needs to reset.
+[17:02] And that's what we are in the process of doing.
+[17:06] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up.
+[17:11] And again, check out ITC Premium.
+[17:17] I'll see you guys, oh by the way, if you also want to check out the new website, BenjaminCowen.com, you can go check out the report we put out over there talking about a lot of these things, uh, over the last couple of months.
+[17:21] I'll see you guys next time, bye.

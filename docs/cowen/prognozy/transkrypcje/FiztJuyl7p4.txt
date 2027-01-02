@@ -1,0 +1,290 @@
+[00:00] Hey everyone, and thanks for jumping back in to the Macroverse.
+[00:04] Today we're going to talk about how business cycles end with recessions.
+[00:11] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and check out BenjaminCowen.com if you have any inquiries or if you want to reach out about any of the services that we offer.
+[00:24] Let's go ahead and jump in.
+[00:25] So, a couple of days ago, I released a video called Visualizing the Business Cycle.
+[00:33] And in that video, we showed some interesting charts like this one, which helps us to visualize where we are within the business cycle.
+[00:46] Now, we're going to actually make an improvement to that chart in this video.
+[00:53] If you did not watch the Visualizing the Business Cycle video, make sure you check it out.
+[00:59] It's over 30 minutes long, and I go into a lot of the details about how you can better visualize where we are in the business cycle.
+[01:06] It is my assessment that we are in a late business cycle environment.
+[01:17] Now, some of the evidence for that is looking at the S&P 500 when evaluated against a lot of the macro metrics that influence the Federal Reserve and also interest rates, which the Federal Reserve sets themselves.
+[01:33] And so what are the things we can do is we can take the S&P 500 and divide it by the unemployment rate squared, multiply it by inflation, the inflation US inflation rate year over year, and multiply that by interest rates.
+[01:51] Now, when you do that, you get a chart that looks like this.
+[01:56] The green shaded regions are recessions.
+[02:00] And I actually have one that that includes the one here in 2020.
+[02:05] If I just go to my own scripts, I believe I have an There it is ITC recession indicator.
+[02:11] And you can see that every time this metric basically goes off of this level down here, we eventually return to it.
+[02:22] And one of the ways the the way in which we eventually get down there, historically, is a recession, eventually.
+[02:32] Now, ever since 2022, things have been cooling off.
+[02:41] But even in the 20 even in the 2006, 2007 business cycle, it topped in May of 2006, dropped, and then went back up, but the recession did not occur until 2008.
+[02:51] So just because you have a top in this metric does not mean that that corresponds to when the stock market ultimately tops out.
+[03:02] For instance, if you were to overlay the S&P 500 onto this chart, you'll see what I'm talking about.
+[03:06] How the S&P continued to go up, even after the metric topped in 2006, but it did not stop the eventual collapse.
+[03:17] In 2000, they more or less coincided with each other, both topping around March.
+[03:25] There's other times, though, where you'll see this metric top, the S&P will continue to go up, and in 1990, we had a 20% drop.
+[03:31] So, there is a difference between a soft landing and a hard landing.
+[03:38] I would argue that a 20% drop is more similar to a soft landing, and we already had one of those back in 25 in February, March, and April.
+[03:49] We even said back then that that was the window of weakness, was February to early to mid-April, if you guys remember, and that's essentially where that drawdown occurred at.
+[04:01] Now, I was thinking about this chart a lot and thinking that it might be missing something to help us visualize the business cycle and to help us better articulate where we are.
+[04:15] There's another thing you could argue that really influences the business cycle and and liquidity, and that is the money supply.
+[04:27] So, if you were to look at M2, the argument is that, hey, this can also affect the business cycle, the money supply.
+[04:36] So, what if we were to normalize this chart by the money supply?
+[04:44] Would this peak right here look as crazy compared to the other ones, especially considering just how much the money supply went up since the pandemic started in 2020?
+[04:58] So let's do that.
+[05:00] Let's take the same chart.
+[05:01] Notice on here, this goes back to the 1970s.
+[05:05] Unfortunately, the money supply chart on TradingView only goes back to 1980.
+[05:13] So because of that, when we look at the updated chart, it's not going to include the business cycles that were in the 70s because we don't have data for the money supply on TradingView right before that.
+[05:24] So what we're going to do is we're going to take this chart and we're simply going to take everything that we have and normalize it by the money supply, or M2.
+[05:35] Now, when you do this, you get a chart that looks like this.
+[05:41] Is this Is this chart an interesting one?
+[05:47] I pulled this up, and I feel like I just stared at it, you know, for like 20 minutes, trying to develop my thoughts about how do I want to talk about this.
+[05:59] But it is charts like this that help us better understand that we are in a late business cycle environment, right?
+[06:07] This is not the start of a new business cycle.
+[06:12] We are in the We are at the end of a business cycle, and sometime at the end of the business cycle, we get a recession in the United States.
+[06:21] Now, if you were to look at a lot of the data right now, if you were to look at layoffs and initial claims, they're still really, really low.
+[06:29] So it doesn't make sense necessarily to say that we're in a recession right now, but it could make sense to start thinking about that the stock market might start pricing one in sometimes soon.
+[06:44] One other things I want people to remember is that if we get a recession, which likely will happen by the end of this business cycle, which I do think max has two to three years left.
+[06:56] And it could be shorter, right?
+[06:57] Maybe we're actually approaching it now in 2026, but I would say max two to three more years.
+[07:05] When you look at a chart like this, like I mean it makes sense to assume that it'll eventually go back down to the lows, but it has been doing that for years, but it still hasn't gotten to the lows yet.
+[07:19] What you'll notice is that it's ultimately the recession that sends it to the lows.
+[07:27] You see that?
+[07:28] Once the recession arrives, the metric goes down to the lows.
+[07:33] Because we haven't had a recession yet, that's that explains why it's not at the lows right now.
+[07:41] If you look at real GDP, it is still positive.
+[07:46] If you look at layoffs, they still remain low.
+[07:51] We have not entered into the negative feedback loop that starts the recession.
+[07:59] Now, the negative feedback loop is characterized by companies laying people off to save costs.
+[08:08] But the people that get laid off are then unable to find a new job.
+[08:16] And the reason they're unable to find a new job is because job openings are low, job quits are low, hiring is low.
+[08:24] And and you can you can sort of confirm that by going over to um the sort of the macro page on the ITC website and looking at hires.
+[08:33] You can see that hiring is pretty abysmal right now.
+[08:37] Um, you know, we were at similar hires back in say 2017.
+[08:44] If you were to look at job openings, you'll see that those continued to collapse.
+[08:50] So, the problem is that by the time companies as they start to lay people off, those people that get laid off have a harder time finding a job.
+[09:07] And eventually that will lead to the negative feedback loop that we talked about.
+[09:12] And the negative feedback loop is characterized by companies laying workers off.
+[09:19] Those workers then have a harder time finding a new job because all the excess in the labor market has now been wiped out.
+[09:27] Now there's not as many job openings as there were back in 2022.
+[09:32] There's not as many people hiring as there was back in 2022.
+[09:38] And so if the stock market were to start to drop at all, then it could lead to layoffs pretty quickly, which would then develop into a negative feedback loop because layoffs would cause people to struggle to find a new job.
+[09:59] Those people would then spend less money.
+[10:04] The companies would then make less money because there's not as much demand, and therefore the companies would lay more people off, which then leads to that negative feedback loop.
+[10:14] We're not in that negative feedback loop at this point.
+[10:20] If we were in that negative feedback loop, this metric would be already collapsing to the lows.
+[10:29] Now, here's the thing and I want people to think about this.
+[10:35] A lot of people want to be the hero and call the recession when it happens.
+[10:43] But the reality is that by the time a recession is obvious to everyone, like by the time real GDP does go negative, by the time layoffs really do begin in mass, the low for the markets is a lot closer than you think.
+[11:08] And historically, on average, it is a mistake to wait for a recession to be announced to then decide you're going to become bearish on risk assets.
+[11:23] And so, for instance, over here on this channel, we have communicated for the last several months that the higher risk assets sell off first, right?
+[11:39] And that includes crypto, right?
+[11:42] Bitcoin, Ethereum, and and the altcoins.
+[11:48] The altcoins have already been bleeding for years, right?
+[11:53] They've been bleeding since the end of 2021, right?
+[11:58] I mean, they've been bleeding even though this as this metric has been dropping.
+[12:03] They've been bleeding for a long time against Bitcoin, and a lot of them have been bleeding non-stop against the US dollar as well.
+[12:12] So, the riskiest stuff, the altcoins, they bleed first.
+[12:21] Then once they have bled out, then Bitcoin bleeds, which is what's been going on for the last few months.
+[12:31] After Bitcoin has gone through this process for a while, then we work our way down the risk curve, and then the stock market starts to bleed out.
+[12:44] And then the last thing will be elements of the stock market, such as the energy sector, and also something like precious metals.
+[12:56] They could be some of the last things to really get deeper corrections.
+[13:01] And that is how the business cycle works.
+[13:05] But look at this chart.
+[13:08] When you normalize the chart by the money supply, what's interesting is that the level in 2000 that this topped out is not is not that dissimilar from where it topped out in 2022.
+[13:39] The main difference is that back then, we immediately had a hard landing.
+[13:48] In this case, the Federal Reserve has at least so far been able to manufacture what appears to be a soft landing.
+[14:00] The reason we cannot definitively say that this is fully a soft landing is because we are still off the historical lows.
+[14:16] So to say that we've achieved a soft landing at this point would be ignoring the fact that historically, when we are around these levels, that's oftentimes when the recession worries, the recession fears are actually a little bit more sound to think about.
+[14:41] Because the excess is gone.
+[14:45] Now, that doesn't mean that this chart can't remain elevated off the lows for a while longer.
+[14:55] It's just that once the recession is obvious to everyone, the market may have already bottomed.
+[15:06] And I want to show you a chart, actually a table that helps communicate that.
+[15:15] On the website, we have this table called Past Recession Statistics.
+[15:23] And in it, you can see all these prior recessions going back to the 1850s.
+[15:29] Now, some of them we don't really have data for, but we at least do know when they start and how long they lasted.
+[15:37] In this case, you can see out of the recessions going back just the last few decades, the number of days on average where the S&P 500 bottoms with respect to when the recession is declared, is -15 days.
+[16:03] Meaning, on average, the stock market bottoms a little more than two weeks before a recession is announced.
+[16:15] So, if you wait to see it, if you wait for it to actually occur, to then try to figure out how you want to adjust your portfolio accordingly, well, that's already behind us.
+[16:32] Right?
+[16:32] The market prices things in ahead of time.
+[16:39] So, for instance, for crypto, you could argue that if we are in fact in a late business cycle environment, you could argue that Bitcoin is already really been pricing this in for months now.
+[17:00] And could continue to price it in for several more months.
+[17:08] And so if later on this business cycle, you see the recession headline for whatever reason, and you assume at that point that Bitcoin has to be bearish, what if that's what's being priced in right now?
+[17:28] That's the argument we're trying to make, right?
+[17:31] Like the this weakness in Bitcoin is already pricing in the weakness that people are going to expect to happen after the business cycle is over.
+[17:47] But what I'm saying is it's getting priced in right now.
+[17:53] Now, this also happens to correspond to the four-year cycle for Bitcoin, right?
+[18:02] I mean, this is what it corresponds to.
+[18:05] And so we don't really need a narrative.
+[18:13] Um, but I I do want people to think about this because the narratives, the headlines that you'll see later on this cycle should be ignored, in my opinion, because markets have a way of pricing things in ahead of time.
+[18:38] Bitcoin is already pricing some of this stuff in.
+[18:43] I think it's going to work its way over to the stock market soon.
+[18:49] I don't know exactly when, and as I said before, I think max, the business cycle has two to three years left.
+[18:59] And there's a chance it could be over even sooner.
+[19:05] It's not impossible for it to happen earlier.
+[19:10] We already know that the window of weakness for stocks occurs in mid-term years starting around March.
+[19:19] That's really when that window of weakness starts to present itself.
+[19:27] And you can verify that by just simply looking at the year-to-date ROI of index funds, let's say the S&P 500, we're going to look at all prior mid-term years going back to the 1920s.
+[19:48] Overlay the current mid-term year, see that we are still generally tracking prior mid-term years, and noting that the window of weakness tends to be going into April, May, June, July, August, September, October, right?
+[20:10] That is one of the main areas, the main windows of weakness that we are going to have to deal with.
+[20:17] Now, if the stock market gets that typical drawdown, which it which it frequently, but not always, but frequently gets in the mid-term year, the risk is that it leads to the negative feedback loop.
+[20:39] Because again, companies won't really begin mass layoffs that are seen in initial claims until stocks really start to drop.
+[20:53] So, it it's the stock market dropping that then causes the layoffs, and then that is the window for when it could lead to a recession.
+[21:10] So, here's the way to think about it in terms of does the cycle end in 2026 or does it end in 2027 or does it end in 2028?
+[21:26] If the stock market does show weakness later on this year, then we'll have to look around and say, all right, are layoffs picking up or do initial claims remain relatively low, right?
+[21:44] So this is a chart I've talked about for a long time.
+[21:47] Initial claims and I've said as long as they're below 300,000, it's not recession territory.
+[21:58] And they are currently at around 206,000.
+[22:08] For it to be the end of the business cycle this year, we would need to see initial claims a lot higher, later on this year, if the stock market gets a correction.
+[22:21] If that does not happen, then there's a really high probability that Bitcoin will just bottom out when it always does and then enter into the next four-year cycle just as it always does.
+[22:42] Even if the business cycle ends this year, there's still a good chance that Bitcoin could also bottom out when it always does and then start its bull market like it always does.
+[22:58] The only difference is it might affect how far Bitcoin drops before the lows ultimately end.
+[23:08] At this point for Bitcoin, I operate under the assumption of if it's not broke, let's not try and fix it.
+[23:20] And so, because of that, when you look at the same chart, the year-to-date ROI of Bitcoin in mid-term years, right?
+[23:44] So, we're going to look at 2026 and compare that to the average of prior mid-term years, we are tracking the average of prior mid-term years relatively closely.
+[24:02] And historically, there is a bounce going into early March, and then we see it sell off after that.
+[24:14] Again, into April, May, and June, which is oftentimes when the stock market finds weakness as well.
+[24:26] So, I want to I want people to think about this because if later this year people are talking about recessions, or if it happens in 2027, 2028, whenever it happens, there's a good chance the markets will have already priced it in by that point.
+[24:52] And to confirm, in my view, that we are in a late business cycle environment, I just feel like you can look at this chart.
+[25:05] Now, again, this chart is the S&P 500, right?
+[25:12] So, we're going to say SPX divided by the unemployment rate.
+[25:21] So, we're going to say UR for unemployment rate squared, or really punishing the unemployment rate, where we're really punishing the metric anytime the unemployment rate goes up.
+[25:47] That is then multiplied by US interest rates.
+[25:56] Let's just call it the Fed Funds rate, right?
+[26:02] So, FFR.
+[26:09] That is then multiplied by the inflation rate, which is what we showed in the last video.
+[26:17] Now, in this video, this chart is developed by taking all of this and dividing it by M2, the money supply.
+[26:35] And when you do that, you get a chart that looks like this, that shows you how anytime there is this excess that's created, anytime this happens, the way you go back to the lows is via a recession.
+[27:08] And so right now, when I look at this chart, it helps me to identify that we are in a late business cycle environment.
+[27:26] That doesn't mean you can't make money in certain sectors.
+[27:32] We've talked about a lot of those sectors, but in mid-term years are typically not the crypto sector, although again, we could have counter-trend rallies or tactical rallies, not rallies leading to durable bull markets.
+[27:57] And eventually, the way you go down to the lows is via that recession.
+[28:13] No one knows exactly when that's going to occur.
+[28:18] My guess is sometime between 2026 for the next two to three years.
+[28:28] And and and the reason why it's important to identify this is that there's a window of weakness this year.
+[28:38] This is a window of weakness.
+[28:40] Mid-term years are already weak, and so that's why I'm saying it could be this year.
+[28:46] We could even have two recessions, right?
+[28:50] Like it's not impossible to have a a a shallow recession, and then the the Fed tries to save us for a few more years, and then we have a deeper one later on, right?
+[29:02] That's also a possibility.
+[29:05] But the reason why I point this out is because it makes sense if you are especially if you're a millennial to look at this and realize that excluding the pandemic, which we had a V-shaped recovery out of because of all the money printing, excluding the pandemic, this is potentially the first real true business cycle that you've experienced as an adult.
+[29:56] Because it's my first one.
+[29:58] Again, excluding the pandemic, I was 17 years old in 2007.
+[30:17] Right?
+[30:17] I even in early 2008, I was still um, you know, I mean I was basically becoming an adult at that phase, you know, at that in that time.
+[30:35] And so I don't really think I had a good grasp of what was going on back then.
+[30:45] Like, I mean, I knew the housing crisis, I knew that I knew the financial crisis was happening, but it didn't really affect me that much because I was in college, right?
+[30:57] It didn't really affect me that much, at least not that I could immediately tell.
+[31:05] So, this one is arguably the first true business cycle I've experienced.
+[31:18] And you could argue that this one right here we had in 2019 was kind of like this one right here, right?
+[31:37] Where you have you're off the lows, but you're not really that off.
+[31:43] You're not really that far off, right?
+[31:46] You get off the lows, you drop, and then you go back up, and then you have the recession back down, and then you have another business cycle and then another business cycle.
+[32:00] The issue is that we still need to get this metric down here, okay?
+[32:10] That's the issue.
+[32:11] Is we we still need to get the metric down there in order to then start the next business cycle.
+[32:23] So, how does it go down there?
+[32:27] Well, one way that it drops, if you look at the formula, the S&P 500 divided by the unemployment rate squared times the Fed funds rate times the inflation rate, we also have that over M2.
+[32:55] One way that you um get that to come back down is if the unemployment rate continues to go up.
+[33:14] Because if the unemployment rate were to continue to increase, then you're the the denominator is growing, and so then you're basically dividing, you're taking the S&P times the stuff, you're dividing it by a larger number, and therefore, as the unemployment rate increases, this metric ultimately comes down.
+[33:55] The question is, is can the unemployment rate go up without eventually leading into the non-linear phase of the unemployment rate going up?
+[34:16] What I mean by that is if you go to the unemployment rate here on the website, a lot of the cycles begin with a slowly rising unemployment rate.
+[34:59] You can see that even in even in the 2007-2008, unemployment rate slowly rises.
+[35:10] The bigger issue is if the unemployment rate starts starts to go up in a non-linear fashion.
+[35:28] What you notice though is that the stock market in 2009 bottomed many, many months before the unemployment rate topped.
+[35:48] Now, right now, we're not even in the non-linear phase.
+[35:56] There's no guarantee we go into the non-linear phase of the unemployment rate increasing, but we are best characterized right now as being in a late business cycle environment.
+[36:20] And so the excess that was there a few years ago is no longer really there, right?
+[36:31] That excess has kind of dried up, it's no longer there.
+[36:38] And and so if there is another issue that comes up and and we see weakness anywhere, it could rapidly lead to the unemployment rate becoming going into this non-linear phase where then it starts to spook people.
+[37:05] Now, if the unemployment rate goes up quickly, it could then bring this metric down quickly.
+[37:16] But a lot of times, when the unemployment rate starts to go up quickly, it leads to also corrections in the S&P 500.
+[37:31] And so, if the unemployment rate goes up while the S&P 500 goes down, you're taking a smaller number and dividing it by an increasing number, and that's what makes this metric collapse to the lows very quickly once a recession arrives.
+[37:59] If that makes sense, right?
+[38:00] That's what makes it collapse so quickly is because you you're taking a smaller number in the numerator and you're getting a larger number in the denominator.
+[38:22] And you're multiplying by the Fed Funds rate, which when you're in a recession tends to drop.
+[38:37] So, you're you're multiplying by that by a smaller number, and when you're in recessions, inflation tends to go down.
+[38:52] So, you're multiplying that by a smaller number.
+[38:56] So, it absolutely makes sense that when you get into the negative feedback loop, it doesn't take long for this metric to go back down to the lows.
+[39:10] Right?
+[39:11] It usually just takes a, you know, um a few months, right?
+[39:18] Maybe this one took like six or seven months.
+[39:21] These are two-month candles by the way, uh, but you can see how quickly it happens to get us back down there, and then that resets the business cycle.
+[39:37] We are currently in in a late business cycle environment, in my opinion.
+[39:50] And when you're in a late business cycle environment, doesn't mean you can't make money.
+[39:57] It just means you have to be a lot more selective with where you put your money in order to make money.
+[40:07] And that has never has not been altcoins for years.
+[40:14] It has not been altcoins for years, and and this is what I've told people for for many, many years that altcoins are not a good investment in a late business cycle environment, which is what we've been in.
+[40:32] And so these guys are now, you know, capitulating and and and sort of giving up.
+[40:48] And then as those guys give up, it eventually works its way into Bitcoin, which is now what's been happening for the last few months.
+[40:59] That tends to lead and then eventually the stock market will follow suit, and then eventually some of the sectors within the stock market will also follow suit.
+[41:19] One of the last sectors in the stock market to hold up is the energy market.
+[41:31] So, if you look at XLE, you can see uh historically, it tops, it often doesn't really show that weakness until the recession arrives.
+[41:51] And in fact, if you were to overlay the S&P 500 onto the chart, you can see that the S&P 500 in 2007 topped, you know, I guess in October, but XLE was still going up even half a year later.
+[42:25] In 2000, um the market, the stock market topped in March, well, XLE was still putting in new all-time highs many, many months later.
+[42:38] And it makes sense if you think about it because fundamentally, our energy demands over the long haul are going to continue to increase.
+[42:50] So, it makes sense that energy would go up unless there's a reason for it not to, and a reason for it not to would be if there's if there is a recession and a negative feedback loop, which could then temporarily lower energy demands.
+[43:24] And that's why energy is one of the last sectors to hold up and and and you can see how it's been moving higher for several months now.
+[43:40] And this is one of the ones, one of the main sectors in ITC premium that we've been talking about uh a lot the last few months as how to make, you know, sort of how to make that money in a late business cycle environment.
+[44:15] And also, I mean, obviously, you know, going into cash in Q4 out of crypto has made a lot of sense, as we've talked about.
+[44:28] And you know, you have you essentially have two different groups of people, right?
+[44:37] You have the permabulls that sort of laugh at at anyone who has been bearish on on Bitcoin, and they just say, well, there's no reason to because the fundamentals are great and every low has to be the low and there's no discussion as to whether it could go lower.
+[45:11] Um, and then you have the people that were more bearish up here that seem to be a little bit more open-minded as to what ultimately is going to happen.
+[45:26] Again, my guess is that you still see weakness, you know, I always said weakness in February, usually you get a brief bounce and then sometime in early March, and then we go lower into the summer, right?
+[45:49] April, May, June, that's tend to win, that tends to be where you get into the depths of of crypto winter.
+[46:08] Um, but I just want people to think about like this business cycle chart and to remember that there's going to be people out there, they're going to say all sorts of things, but you have to ask yourself what were they saying back in Q4 and if they were bullish at 120k, you got to be bullish at 60k, right?
+[49:25] But if you're bearish up here, it makes it makes it a lot easier to slowly enter the market throughout the mid-term year.
+[49:33] Not to say that we know where the bottom is going to be, no one really does.
+[49:38] It's just that normally the bottom is not in February.
+[49:46] Right, it usually comes later in the year.
+[49:52] There's plenty of times where a local low is in February, like you can see in February 2018, like you'll find one here in in 2022 and and like there was a local low here in February 2014.
+[50:11] And they all had little rallies in a March that made people get off sides again and then we dropped into, you know, into going into the summer.
+[50:35] And so I just want people to be aware of of how this plays out because once everyone, you know, agrees with something, usually the market rips higher for a little bit and then we go lower as as people truly give up.
+[51:15] And so remember, bear markets make fools of both bulls and bears.
+[51:27] It does.
+[51:31] Because the bears are directionally correct over the long term, but there's plenty of times in bull markets where the markets go higher.
+[51:48] Right, and I mean the markets have been going down for several weeks in a row.
+[52:00] Um, so whenever there is a, you know, whenever there is a, you know, a surge back up, I'm sure it will be seen as like a, oh, I told you so, the super cycle and and all that stuff.
+[53:13] But remember guys, all that never plays out, probably it never has.
+[53:27] And and and it's just it typically has been a safe thing uh to bet against.
+[53:36] So, Bitcoin has already showed the weakness, you'll likely see that weakness over into the stock market at some point, uh relatively soon and and then we'll go into sort of the the final phase of the business cycle, which is the recession, which will likely happen, you know, within the next couple of years or so.
+[54:13] And and by that point, as long as you have some cash going into it, you should be able to buy up some cheap assets that'll allow you to enter into the next business cycle from a position of strength, right?
+[55:00] If you you know, if if if you listen to these guys that just keep bull posting about Bitcoin the entire way down, you don't enter into the next market cycle from a position of strength.
+[55:27] You you enter into it from a position of weakness, which is exactly where they are.
+[55:36] And the reason they lash out at others is because I think it's some form of a coping mechanism, right?
+[55:46] I mean, the reality is is Bitcoin is at the same price it was in 2021.
+[56:07] Right?
+[56:07] You're talking about the same price it was 5 years ago.
+[56:14] And I I've listened to people talk about it and and and and try to put out all the all the narratives that there there can be.
+[56:32] But that's the reality is, right?
+[56:37] It's the same price it was in 2021.
+[56:41] So, what has what have people missed over the last few years?
+[56:49] It's the fact that we are in a late business cycle environment and it's causing Bitcoin to stall out.
+[57:08] Uh, you know, much lower than it would have if we had not been in a late business cycle environment.
+[57:25] And that's one of the reasons why Bitcoin didn't go as high as a lot of people were hoping it would this market cycle, is because they were looking at indicators that were created during times of euphoria rather indicator rather than indicators that were created in in less euphoric times.
+[58:24] And the reason it was hard to do that is because Bitcoin has not had many less euphoric peaks.
+[58:38] The only one that we have caught out over and over again was 2019 where Bitcoin also topped on apathy rather than euphoria.
+[59:02] And in that case, you can see Bitcoin just slowly bled out for a while.
+[59:16] We eventually got a recession.
+[59:19] Now, I'm not saying Bitcoin's going to have a pandemic induced recession.
+[59:28] What I am saying is that there's no way to know, you know, whether we would have had a recession back then or not, had the had the pandemic not occurred.
+[59:58] We did have an inverted yield curve back then.
+[01:00:10] There's always something, right?
+[01:00:13] Like no one ever knows what it is.
+[01:00:16] No one ever knows what the trigger is.
+[01:00:23] But there's always something that then leads into that final phase of the business cycle, which is the recession.
+[01:00:33] It allows It allows for a reset of the markets and and then we then start the next business cycle.
+[01:01:06] And the people that are set up the best for that are the people that were hedge properly going into it, right?
+[01:01:26] I mean, I still own risk assets.
+[01:01:31] It's not like I don't own anything, but I've been able to hedge out of some of the normal ones and into some of the ones that seem a little bit safer, especially in a late business cycle environment.
+[01:02:10] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and you can check out BenjaminCowen.com if you want to reach out.
+[01:02:30] We have a lot of different offerings over there.
+[01:02:34] And recently we published a macro risk memo on February 15th.
+[01:02:44] We also have a crypto macro risk memo memo on January 15th.
+[01:02:51] Those are absolutely free.
+[01:02:55] Uh if you want to read those, just go to the website and check that out.
+[01:03:00] And and you can also check out we have some other options available as well if you want to go to uh the consulting tab or or anything else.
+[01:03:19] So thank you guys for tuning in, make sure you subscribe, and I'll see you next time.
+[01:03:26] Bye.

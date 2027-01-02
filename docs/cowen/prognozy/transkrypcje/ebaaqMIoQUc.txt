@@ -1,0 +1,42 @@
+[00:00] Hey everyone and thanks for jumping back into the cryptoverse.
+[00:05] Today we're going to talk about Bitcoin, the beauty of mathematics, part 67.
+[00:13] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and also check out Into the Cryptoverse Premium at intothecryptoverse.com.
+[00:23] As I mentioned in the live stream yesterday, if you want 50% off your first month of ITC Premium, you can use the coupon code ITC50 at checkout.
+[00:35] Links in the description below.
+[00:37] Now, after all these years, we do this video on the first of every month, and we have made it two thirds of the way to part 100, so we'll be there in a few years, but now we find ourselves on part 67.
+[00:57] I think my first grader would like that.
+[00:58] Um, now, as of the beginning of February 2026, the total cryptocurrency market capitalization is coming in at a modest 2.638 trillion, whereas the fair value fit to all prior data says 4.788 trillion.
+[01:15] You could argue the reason we didn't have more of a durable overvaluation this cycle is because altcoins did not really participate in the same way that they have in prior cycles.
+[01:28] In fact, you could argue that altcoins haven't really participated as much since 2017.
+[01:38] Now, that might seem a little weird, but when you consider that everyone's favorite metric, Bitcoin dominance, bottomed in early 2018, late 2017, early 2018 at 35% or so, it's never gone below that again.
+[01:54] So there is an argument that the reason the asset class didn't go more overvalued the last couple of cycles could simply be due to the fact that people got tired of buying altcoins, and that is reflected in the fact that Bitcoin dominance has actually been putting in higher lows for a long time.
+[02:15] If you look at dominance, not including stablecoins, you can see what I'm talking about, right?
+[02:20] Dominance bottomed here in early 2018, and it's only been going higher, right?
+[02:28] These are all high- this is a higher low here.
+[02:30] And so when you go back and look at this chart, Bitcoin has been responsible for most of the more durable gains in the cryptoverse that we've seen over the last few years and and every cycle we spend a lot of time undervalued, and we've also spent time overvalued.
+[02:49] But this cycle, we barely spent time overvalued, which was essentially our thesis that you would not see altcoins join in because of tighter and tighter monetary policy, and that you would need much looser monetary policy to ever see that happen.
+[03:03] And now we are, I think, in this phase, the 2019 phase, after this top, where it just kind of slowly bleeds back down for a while.
+[03:12] So you can see that's- that's currently where we are.
+[03:15] We're at the sort of that top and then it's just slowly bleeding back down for a while.
+[03:17] Now, the lower bound on this chart is around 1. 1 and 1/2 trillion is essentially the lower bound of this chart, which I guess would correspond to roughly the lows in late 2024.
+[03:36] So the late 2024 lows would be, I guess, considered the lower bound on this by let's call it the summer of 2026.
+[03:47] So this whole past cycle is a great example of how, you know, not every cycle everything will rally, right?
+[03:54] Like some cycles, it's just mainly going to be Bitcoin.
+[03:57] Other cycles, it might be other things, but it is a good reflection of that.
+[04:00] Now, if you take the percent difference between the total cryptocurrency market cap and the fair value logarithm regression trend line, you get a chart that looks like this, and you can see we are now back down to being about 50% or so below that quote unquote fair value, not even quite down to the lows that we saw back in say like 2015.
+[04:22] Um, but we are lower than where it was in- in 2013 and one of the reasons why is just simply because Bitcoin hasn't really performed as well as a lot of people thought it was going to this past cycle.
+[04:35] The lowest it's been was all the way back over here early on when it was, you know, just created, and you can kind of see that how it was like below the regression band right there early on.
+[04:44] So, I mean, it's not like a perfect fit, uh, but I think it does a relatively good job of capturing the overall trends.
+[04:52] The only thing if I had to change something would maybe be making this one a little bit less steep as it goes on, uh, to kind of capture what we've seen happen the last couple of cycles.
+[05:05] But again, over a longer period of time, you can see that the asset class has generally just been following this red line.
+[05:12] We go overvalued, we go undervalued, and we just kind of continue that pattern.
+[05:20] And we've been- continuing that for a very, very long time.
+[05:23] Now, eventually, I do expect the asset class to reach 10 trillion.
+[05:30] Might take a while, right?
+[05:31] I think we will get there, uh, hopefully within the next couple of cycles or so.
+[05:37] Who knows exactly how long, especially when this past cycle we didn't really go that much higher than the last one.
+[05:43] But ultimately, I think that is the target that we're looking for here.
+[05:48] Um, in fact, you could argue that 10 trillion would be basically the fair value of the asset class, uh, later on this decade, right?
+[05:53] Like by 2028 or something.
+[05:54] Um, but we got a long way to go to get there and- and although I do think we will eventually get there.
+[06:00] So I do think we will eventually hit plus 10 trillion plus minus a few trillion, um, and as we go to sleep at night, we cannot help but wonder what's a few trillion dollars among friends.

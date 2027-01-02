@@ -1,0 +1,65 @@
+[00:00] Hey everyone, and thanks for jumping back into the Cryptoverse.
+[00:04] Today, we're going to talk about Bitcoin, and we're going to be looking at an indicator that gives us an aesthetically pleasing way to view the market cycles.
+[00:17] If you guys like the content, make sure you subscribe to the channel, get the video a thumbs up, and also check into the Cryptoverse premium at intothecryptoverse.com.
+[00:29] Let's go ahead and jump in.
+[00:30] So, the price chart for Bitcoin obviously looks like this, and you can see the different market cycles that Bitcoin has had.
+[00:41] But one of the things that can be difficult for a lot of people is identifying the lows.
+[00:51] Now, we know, if you've been here for a while, right, we know that a lot of the major lows for Bitcoin have occurred near the end of midterm years, or in the case of 2014, 2015, at the very beginning of the pre-having year or the beginning of the pre-election year.
+[01:14] But generally speaking, about every four years or so, one of the interesting charts that we can look at, which I think is a great and simple chart for navigating the Bitcoin market cycles, is simply the Bitcoin percentage of supply in profit and loss.
+[01:54] So, basically, it just shows you what percentage of supply is being held in profit, what percentage is being held in loss.
+[02:08] Now, one of the interesting things is just how cyclical the chart is.
+[02:18] We go through periods where the amount in loss trends towards zero, because every time we start hitting all-time highs, basically everyone who has bought before then is in profit.
+[02:35] And then once we've been up at the extremes for a while, we then tend to come back down.
+[02:44] What you'll notice is that this is a great chart for identifying bottoms.
+[02:54] It's not necessarily a great chart for identifying tops.
+[03:00] One of the reasons for that is because when we are in bull markets and we start setting new highs, we can continue to set new highs for months, if not years.
+[03:19] And you can see that this cycle has been no difference.
+[03:22] But one of the things about Bitcoin is that it does tend to reset in the midterm year.
+[03:34] And so, of course, right now, there's all this talk about super cycles and and whatnot.
+[03:41] And a lot of the reason for that is because a lot of people bought altcoins this cycle instead of Bitcoin, and they feel like the market owes them something, right?
+[03:57] They they feel that something like that has to eventually happen.
+[04:05] Now, ultimately, that is a different topic.
+[04:12] But when I just look at the Bitcoin chart, and I'm not cherry-picking individual alts, because any year, any individual alt can go to a new all-time high.
+[04:29] We've already seen that this year with a few altcoins.
+[04:34] It always happens.
+[04:36] But when you look at Bitcoin through the market cycles, you will notice that the supply in profit and loss, when it converges, tends to occur around the time of the bottom.
+[04:59] Now, I'm not suggesting that you need to sit here to try to time it perfectly.
+[05:07] But this is a chart we followed throughout 2022.
+[05:16] And I think it makes sense to follow it again in 2026.
+[05:27] You'll notice that in 2022, once these charts converged, that's ultimately where the bottom was.
+[05:37] In 2018, when these charts converged, that is where the bottom was.
+[05:46] And the same thing in 2014, 2015.
+[05:54] So, and again, also back over here, in 2011.
+[06:01] So what's interesting is when the chart converges, it tends to be a low.
+[06:11] Even in 2020, March of 2020, you can see that when they converged, that was in fact the bottom.
+[06:18] Right now, the percentage of Bitcoin supply in profit is about 74.3%, making the supply in loss approximately 25.7%.
+[06:33] So, essentially, 25% of the amount of Bitcoin that people have been buying is currently sitting at a loss from where their entry was.
+[06:48] Of course, 74% is sitting in profit.
+[06:55] Now, usually where this bottoms, right, where does it normally bottom?
+[07:02] If you look at the percentage of supply in profit, historically, it has bottomed somewhere between around let's call it 36% up to about 45%.
+[07:22] So, let's just call it somewhere between say 35 to 45% has historically been where the Bitcoin percentage of supply in profit bottoms.
+[07:37] Where more than half the holders are underwater from where they entered Bitcoin.
+[07:51] Right now, again, it is 74%.
+[07:59] Bitcoin just went down to about 62%.
+[08:08] So, it's already getting closer to that milestone.
+[08:14] But what you'll notice is that when the highs are in, there does tend to be a deeper drop by the percentage of of Bitcoin in loss and profit, right?
+[08:35] There's a different a larger drop and then there's sort of this counter-trend rally back up, and then it tends to continue down.
+[08:49] You'll notice that oftentimes, with the exception of last cycle in 2021, oftentimes when it gets this low, it does mean the cycle is over.
+[09:08] Now, in this case, in 2021, you can see it was a little bit different.
+[09:14] Technically, we did go to a new all-time high, but it was somewhat fleeting.
+[09:23] And so, I think when you look at a chart like this, going into the midterm year, it makes sense to assume that in my opinion, that this will yield a lower high that will then go into a lower low.
+[09:54] And really, when you look at say a moving average of these, like a 30-day moving average of the percentage of Bitcoin and supply and loss, you can start to see that that behavior that we're talking about, right?
+[10:25] You can see how they kind of convert converge back to one another near cycle lows and near cycle highs, they obviously are further and further apart as Bitcoin goes to all-time highs.
+[10:48] It then stays up here.
+[10:50] This is not an indicator we talk about a lot in a bull market.
+[10:56] And the reason we don't talk about it is because it can stay at the highs for years, right?
+[11:06] Like what what point is it to say, oh, the supply in profit is 100%?
+[11:15] Well, you know that when it's had a new all-time high and we know that it can stay like that for a long period of time.
+[11:27] But once it starts dropping into the midterm year, I think it makes sense to start looking at at these two charts starting to converge back on one another.
+[11:47] And just remember, if you're sitting around here and if later this year these charts have converged, the supply of profit and loss have converged back towards each other, just like they did at the end of 2022, just like they did at the end of 2018, just like they did at the end of 2014.
+[12:24] If you see that happen at the end of 2026, just remember that historically that will have been a good indicator for getting us close to wherever the market cycle low for Bitcoin is for that particular market cycle.
+[12:56] At the end of the day, all models are wrong, some are useful, but I think this is an aesthetically pleasing way to look at Bitcoin through the lens of its market cycles.
+[13:16] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and again, check out into the Cryptoverse premium at intothecryptoverse.com if you want to reach out for inquiries.
+[13:40] We also have benchmancowin.com as well if you're looking to get in touch with me.
+[13:48] Thank you guys for tuning in, make sure you subscribe, and I'll see you next time.
+[13:56] Bye.

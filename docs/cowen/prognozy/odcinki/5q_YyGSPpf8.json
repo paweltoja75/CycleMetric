@@ -1,0 +1,78 @@
+{
+ "_video": {
+  "id": "5q_YyGSPpf8",
+  "title": "Bitcoin On-Chain Indicators are Resetting",
+  "published": "2026-12-05"
+ },
+ "_model": "gemini-3.7-flash",
+ "mowi_cowen": true,
+ "typ": "glowna_teza",
+ "typ_dlaczego": "Tytuł i film w całości skupiają się na dowodzeniu, że wskaźniki on-chain resetują się i wyznaczają dołek cyklu.",
+ "pewnosc": 80.0,
+ "nastroj": {
+  "tygodnie": -35.0,
+  "cykl": 20.0
+ },
+ "prognozy": [
+  {
+   "co": "Dołek 4-letniego cyklu BTC wypadnie w grudniu 2026 roku",
+   "scenariusz": "btc_dno_okno",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "My guess is that the low will occur in December of 2026. I have speculated before that it might extend into 2027, but given the capitulation that we're seeing right now, I think my base case would just have to be December of 2026.",
+   "cytat_ok": true,
+   "czas": "04:17",
+   "od": "2026-12-05",
+   "do": "2026-12-31",
+   "okno_z": "podal",
+   "warunek": "",
+   "sprawdz": null
+  },
+  {
+   "co": "Wskaźnik ryzyka on-chain BTC spędzi trochę czasu poniżej poziomu 0,1",
+   "scenariusz": "inne",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "So we're likely going to spend some time at or below 0.1 risk. I I don't I think it's unlikely that we, you know, that we spend no time here.",
+   "cytat_ok": true,
+   "czas": "06:25",
+   "od": "2026-12-05",
+   "do": "2027-02-28",
+   "okno_z": "wynika",
+   "warunek": "",
+   "sprawdz": null
+  }
+ ],
+ "wzorce": [
+  {
+   "klucz": "pod_cena_realizowana",
+   "lata_tak": [
+    2015,
+    2018,
+    2022
+   ],
+   "lata_nie": [],
+   "cytat": "Bitcoin is below the realized price just like it always does."
+  }
+ ],
+ "analogie": [
+  {
+   "rok": 2018,
+   "waga": 70.0
+  },
+  {
+   "rok": 2022,
+   "waga": 60.0
+  },
+  {
+   "rok": 2015,
+   "waga": 40.0
+  }
+ ],
+ "zmieni_zdanie": [],
+ "rozliczenia": []
+}

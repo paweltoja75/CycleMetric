@@ -1,0 +1,66 @@
+[00:00] Hey everyone and thanks for jumping back into the cryptoverse.
+[00:06] Today, we're going to talk about Bitcoin, the beauty of mathematics, part 71.
+[00:11] If you guys like the content, make sure you subscribe to the channel, get the video a thumbs up, and also check out the sale on Into the Cryptoverse premium at intothecryptoverse.com.
+[00:22] Before we jump in, I just wanted to say, I appreciate everyone subscribing to the channel over the last seven years.
+[00:30] I actually started this channel in June of 2019.
+[00:38] And now, seven years later, thanks to all of you guys, I have reached 1 million subscribers.
+[00:44] So, you know, I remember back in 2019 when I hit my first 100 subscribers, sort of bragging to my wife about it and being like, look, there's like 100 people that care what I have to say.
+[00:56] And kind of being shocked that that even people cared what I have to say.
+[01:03] And I was just starting the channel to try to help some people avoid some of the mistakes that I had made.
+[01:13] And I had no idea it was going to turn into this.
+[01:16] In fact, I actually started this channel, I was doing my post-doc and I went to Portland, Oregon in 2019 to present my research at this high energy density physics conference, and after I presented it, like I was really nervous for the presentation because I was like presenting in front of like all these like physicists and stuff, and I was really nervous.
+[02:00] And then I got through it, and then it felt like this like weight was lifted off of me.
+[02:06] This was like one year after my postdoc began.
+[02:11] And that night, I just like went up to the hotel room, instead of going out and partying like maybe most people maybe would have, I just went to share and started a YouTube channel.
+[02:22] And the rest is history, right?
+[02:25] I mean, the rest is history and, you know, it's it's been a crazy journey and, you know, I've made a lot of mistakes along the way, like, I mean, obviously, I someone just unsubscribed.
+[02:37] I've made a lot of mistakes along the way.
+[02:46] And, you know, I hope I can I can learn from those mistakes, hopefully you guys have learned from those mistakes as well.
+[02:54] And I will I will just simply try and do the best that I can.
+[03:00] So to kind of go back, some of the first videos on my channel was this one, back when Ethereum was like bottoming out against Bitcoin back in 2019.
+[03:19] And, I mean, that was just so long ago.
+[03:22] It just feels so long ago now.
+[03:27] Let me just play the beginning.
+[03:29] I don't even think I started the intro the same way back then.
+[03:34] All right, welcome everyone back to the cryptoverse.
+[03:38] Today we're going to be talking about Yeah, so kind of different.
+[03:45] But anyways, again, I I do appreciate everyone subscribing over the last seven years, it means a lot.
+[03:57] And just just as a reminder, I couldn't have done this without without you guys.
+[04:06] So, the beauty of mathematics, you know, this this chart here, I've I've had it for I want to say like five or six years now.
+[04:30] And I wonder if it's due for an update, you know, I've been thinking about that recently because for some of the Bitcoin stuff, we've, you know, I've updated it in a working paper and I'm going to update it one final time after this year is over.
+[04:53] I think by including the mid term year data in its completeness, it'll help predict the next cycle top.
+[05:07] If you only fit it through May, which is what I've done so far for the Bitcoin data for the Bitcoin models, it's not going to be quite as as accurate, I think, for predicting future tops.
+[05:22] So I'll probably refit that at the end of the year just to have the most up-to-date model that I can, going into sort of 2027-2028.
+[05:37] And then it got me thinking, maybe I should do the same for this.
+[05:42] So I haven't done that yet, but I I will soon, maybe on the next video that covers this stuff.
+[05:54] But I mean, you can see that sort of the assessment that this whole cycle was kind of like that 2019 move and then we just kind of went above it and then we sort of faded back down.
+[06:17] That's basically what we've done, right?
+[06:21] And my guess is that Bitcoin will probably spend the rest of the year below sort of the quote unquote fair value price.
+[06:44] That would just be my speculation simply because, you know, mid term years aren't necessarily the best for crypto.
+[06:58] And, you know, obviously no one exactly knows where the bottom is.
+[07:07] June is certainly a candidate month for at least a local low, and and we'll have to just take it one step at a time.
+[07:22] But I do think that will likely still spend the rest of this year below that sort of that fair value logarithmic regression trend line, which, as always, is a monotonically increasing function.
+[07:46] And then hopefully next year, maybe the year after, hopefully we're back in in business.
+[08:01] But, you know, we've we've actually been mostly below that sort of fair value line for a number of years now.
+[08:18] And I think a lot of it has to do with how the macro evolved.
+[08:26] Monetary policy got a lot tighter.
+[08:31] You know, inflation was a concern in 2021.
+[08:39] And and it it it does sort of temper expectations.
+[08:49] And so in the next video that I do on this, I would probably expect an update to the model, probably within the next one or two videos on this.
+[09:12] But right now, the total market cap of the asset class is about 2.179 trillion.
+[09:27] So we still have come a long way.
+[09:33] You know, since I first started making videos on on on Bitcoin, the beauty of mathematics.
+[09:47] Um, I believe this is the first one.
+[09:56] And and while this is the first one, it's not really the first one because the first one that I did that showed this chart wasn't even called Bitcoin, the beauty of mathematics.
+[10:14] I think I did like three or four videos on the chart, and it just was called something else.
+[10:22] But this was probably part one of the entire series.
+[10:33] And back then, you can see that the total market cap of the asset class was actually only 261 billion.
+[10:48] And today we are at 2.179 trillion.
+[10:57] So, you know, you're talking nearly an order of magnitude increase.
+[11:06] And what's interesting is that when this video was recorded, was back sort of in that 2019-2020 era, which arguably is where we are now, right?
+[11:32] In terms of like business cycle comparisons, we're in that like 2019-2020 era.
+[11:43] So who knows, maybe when we look back on this in say another seven years or 10 years, we'll look back and see that a $2 trillion market cap was was quite small for the industry.
+[12:08] Uh, but at the time, you know, right now, obviously it it feels pretty bad.
+[12:15] Ultimately, I I do think and I I've said this for, you know, basically since back then, since, you know, 2019-2020, I think the industry is heading to a a $10 trillion market capitalization.
+[12:47] Plus or minus a few trillion.
+[12:51] And as we go to sleep at night, we cannot help but wonder what's a few trillion dollars among friends.

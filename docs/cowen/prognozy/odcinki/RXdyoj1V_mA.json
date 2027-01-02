@@ -1,0 +1,43 @@
+{
+ "_video": {
+  "id": "RXdyoj1V_mA",
+  "title": "Bitcoin: Guess Who Just Woke Up",
+  "published": "2026-12-04"
+ },
+ "_model": "gemini-3.7-flash",
+ "mowi_cowen": true,
+ "typ": "aktualizacja",
+ "typ_dlaczego": "Aktualizacja dotycząca zachowania wskaźnika Whale Activity Score i przebiegu rynkowej kapitulacji.",
+ "pewnosc": 75.0,
+ "nastroj": {
+  "tygodnie": -35.0,
+  "cykl": 10.0
+ },
+ "prognozy": [
+  {
+   "co": "BTC zmierza do dołka kapitulacyjnego na podwyższonym wolumenie",
+   "scenariusz": "btc_dno_okno",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "All that matters is that we're coming up on a capitulation, potentially on high volume. That's all that matters.",
+   "cytat_ok": true,
+   "czas": "15:47",
+   "od": "2026-12-04",
+   "do": "2027-01-31",
+   "okno_z": "wynika",
+   "warunek": "",
+   "sprawdz": null
+  }
+ ],
+ "wzorce": [],
+ "analogie": [
+  {
+   "rok": 2018,
+   "waga": 60.0
+  }
+ ],
+ "zmieni_zdanie": [],
+ "rozliczenia": []
+}

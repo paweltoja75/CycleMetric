@@ -1,0 +1,121 @@
+[00:00] Hey everyone, and thanks for jumping back into The Cryptoverse.
+[00:03] Today, we're going to talk about why alt season never happened this cycle, and we're going to look at it through the lens of liquidity.
+[00:13] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up, and also check out Into The Cryptoverse Premium at intothecryptoverse.com.
+[00:22] You can use the coupon code ITC50 to get 50% off your first month, that will end at the end of the month.
+[00:29] Let's go ahead and jump in.
+[00:30] So, with crypto, we've talked a lot about this cycle being dominated by Bitcoin and Bitcoin leading the bull market, and when you top on apathy rather than euphoria, you do not get a rotation into higher risk assets like altcoins.
+[00:52] And you can go look at that and look at the social interest of crypto and color code Bitcoin's price by social interest and see how we topped on apathy rather than euphoria.
+[01:03] But there's actually another way that we can measure what's going on in the crypto space, and to help us better understand why this is how it played out.
+[01:14] So, why did we top on apathy rather than euphoria?
+[01:21] It looks a lot more like 2019.
+[01:25] But for the first time, we can look at it on this website, the Into The Cryptoverse website, through the lens of liquidity.
+[01:28] So, we have published a liquidity risk model, which is essentially derived from various key US macro liquidity inputs.
+[01:43] We're looking at policy rates, you can see it right here, we're looking at policy rates, yields, dollar strength, central bank liquidity, and funding stress proxies.
+[01:52] So, that's what we're looking at to then determine what is the liquidity risk.
+[01:58] Now, it's important to understand that when liquidity is very tight up in this range up here, so this orange line, the blue line is the S&P, right?
+[02:08] So, when liquidity is really tight, it doesn't mean markets can't go up.
+[02:13] They can.
+[02:15] It's just that they're characterized by a flight to quality within the asset class.
+[02:22] That's the reason why you saw altcoins bleed to Bitcoin.
+[02:26] It's the same reason why you've seen, you know, a lot of micro cap stocks bleed to the mag seven, the magnificent seven.
+[02:35] If you think about it, the entire cycle has played out like this.
+[02:39] When liquidity first started to get tight, altcoins bled to Bitcoin, okay?
+[02:47] So, it starts the furthest out on the risk curve, altcoins bleed to Bitcoin.
+[02:51] Then as we progress, and then Bitcoin's bull market comes to an end, then Bitcoin starts to bleed against the S&P 500.
+[03:00] It starts to become obvious that the that the price of Bitcoin is bleeding to the S&P 500.
+[03:09] Then it becomes obvious that the stock market is bleeding to gold.
+[03:15] Now, the stock market had been bleeding to gold, but it becomes a lot more obvious as gold then goes parabolic.
+[03:22] So, you have altcoins that are bleeding to Bitcoin, Bitcoin that's bleeding to stocks, stocks that are bleeding to metals.
+[03:32] So, you can see we're working our way down the risk curve.
+[03:38] So, at first, when there's all this excess liquidity in frothier assets like altcoins, that first has this flight to safety trade where Bitcoin dominance goes up for a while, right?
+[03:51] And you can look at that if you look at, uh, Bitcoin dominance excluding stablecoins.
+[03:58] So, the first chart that's going to come up here is going to be including stablecoins, and you can see this kind of level off.
+[04:06] But if you if you exclude stablecoins, it's continuing to go up.
+[04:12] So, the reason why dominance is continuing to climb excluding stables is because despite the fact that quantitative tightening ended, you can look at this risk model for liquidity and say, yeah, like, but it's still relatively tight.
+[04:26] One of the reasons it's still relatively tight is if you look at say the difference between the Fed funds rate and the two-year yield.
+[04:35] In this case, I'm approximating the two-year yield as the neutral rate and the Fed funds rate is so above the two-year yield.
+[04:47] So, you could argue that things are still relatively restrictive.
+[04:55] Okay?
+[04:57] And in that environment, you typically see higher risk assets bleed to lower risk assets.
+[05:07] The problem is that eventually we reach a point where there's not enough liquidity in the higher risk assets that have been converted to the lower risk assets to sustain the bull market in the lower risk assets.
+[05:22] So, for years, Bitcoin dominance went up and people converted their altcoins to Bitcoin.
+[05:32] This allowed for Bitcoin USD to continue to march higher, right?
+[05:40] If you look at the Bitcoin market cap, it bottomed out around the time the Bitcoin dominance bottomed out, and then it continued to go higher.
+[05:50] Eventually, you reach a point like you did in 2019 at essentially nearly the same dominance levels where dominance starts to fade a little bit as Bitcoin goes into a bear market.
+[06:05] And the reason is because all that liquidity, that excess liquidity from the altcoin market had been extracted already.
+[06:17] And so by the time that Bitcoin rolled over, you got a very crazy event like what happened on October 10th of 2025 where you had this like massive liquidation.
+[06:33] The reason that kind of stuff can happen is because underneath the surface altcoin altcoin liquidity was very, very low already.
+[06:51] So, it was already a very fragile environment, and then once October 10th happened, once that happened, it when Bitcoin rolled over and the bull market was over, it then exposed how weak the altcoin market in fact was.
+[07:19] That's essentially what happened.
+[07:22] And and it's very clear that that that that's how things have been playing out because if you simply look at the advance decline index of the top 100 cryptocurrencies, it's been trending down since 2021.
+[07:44] Also, it trended down in 2018 all the way into 2020.
+[07:54] And 2020, it was still trending down even months after quantitative tightening ended.
+[08:04] So, this entire cycle, people were hoping for a rotation into altcoins like they saw in 2020 and 2021, but we've been in a very different macro regime.
+[08:18] If you look at 2020 and 2021 and when altcoins were going up and they were durably outperforming Bitcoin for a lot of that time, if you go look at the the liquidity risk score, it was really low.
+[08:37] So, we were in very loose monetary policy, just like we were in very loose monetary policy after the financial crisis all the way up into 2019 and that's just before the pandemic happened.
+[09:03] But during this period when liquidity was tight, altcoins were bleeding to Bitcoin in 2018 and 2019.
+[09:16] This cycle is just a much larger version of what happened in 2018, 2019.
+[09:27] You could argue it's kind of similar to what liquidity conditions were doing back in 04, 05, 06.
+[09:40] And then eventually what happens?
+[09:46] The business cycle ends, we get a recession, typically is how it plays out.
+[09:54] The business cycle ends, liquidity conditions change, they become a lot looser, and then once they're back down here in the very loose conditions regime, that's when the higher risk the higher risk stuff starts to outperform.
+[10:19] But what's happened is a lot of people this cycle tried to manufacture an alt season by talking about liquidity and talking about things like M2 and other things, and those things are not a good indicator for what's going on with the underlying liquidity.
+[10:53] There's a really great chart that really, really does a good job of explaining, um, liquidity apart from M2, and I I want you to take a look at this.
+[11:09] It's called net liquidity.
+[11:15] So, we're going to look at at global net liquidity.
+[11:19] Look at this chart.
+[11:23] We're going to hide we don't care I mean, we have um, uh, the S&P overlaid onto the chart right here.
+[11:34] We could overlay something else, but let's just remove it for a second.
+[11:40] Is this what we've seen over the last few years since 2022?
+[11:48] Is it not just a larger version of 2018, 2019?
+[11:58] It's just a larger version of it.
+[12:03] And as you can see, as liquidity started to go back up, we actually ended up getting a recession.
+[12:17] Now, it was in fact induced by the pandemic, but that doesn't mean we wouldn't have had one for some other reason.
+[12:35] We had an inverted yield curve back then as well.
+[12:41] So, the argument is that at some point, what'll likely happen, there's going to be some event that'll lead to a scare, a crisis, more likely, and that will lead to the justification for liquidity becoming a lot looser.
+[13:10] One of the risks that liquidity has right now of not necessarily dropping as quickly is the dollar.
+[13:25] The dollar, if it were to start going up like it did in 2018, that would be very bad for liquidity coming back down.
+[13:42] Like that would likely send liquidity conditions into a, you know, that would keep them tighter.
+[13:56] So, when you think about if you want reason, if you want a narrative to figure out like why there was no rotation from alt coin or from Bitcoin to alt coins and you want to avoid making the same mistakes in future cycles, I think this is a great chart to look at.
+[14:32] Look at the liquidity risk and it will tell you if we are in tight to very tight monetary policy conditions, it usually means alt coins are going to start bleeding to Bitcoin.
+[15:02] But when you go to very loose monetary policy conditions, which will likely happen at some point in the next few years, then things can start to change.
+[15:23] I think this is a really great model for better understanding liquidity in the markets.
+[15:35] It's easy to talk about M2 and scream alt season and all that stuff, but it does not it it's not really show a fundamental understanding in my opinion of what's actually going on under the surface of why we're seeing these rotations from one sector to another, why we're seeing the rotation out of alts into Bitcoin, out of Bitcoin into stocks, out of stocks into gold.
+[16:21] That is how the business cycle plays out.
+[16:27] That is how it plays out.
+[16:30] So, the reason you haven't had that rotation is because in prior cycles, when we had that rotation, monetary policy was really loose.
+[16:53] This cycle, monetary policy has been very tight.
+[17:03] So, perhaps next cycle, the 2027, 2028, 2029 cycle, perhaps we'll have an under looser monetary policy conditions than what we've had today.
+[17:30] But I think this is a really interesting chart and I will be using this chart going forward to try to talk about the markets.
+[17:41] We've already been referencing this chart.
+[17:45] We've already referenced global net liquidity.
+[17:50] We've had that indicator on the website for a while, and we've talked about the dollar.
+[18:03] We've talked about, you know, the Fed funds rate relative to the two-year yield and and and we've talked about, you know, the yield curve and and and other funding stress proxies.
+[18:18] We've talked about all that stuff.
+[18:23] Now we've integrated it into a single liquidity risk model to help understand the flows from higher risk assets to lower risk assets.
+[18:43] And when you find yourself in the future entering into a very tight liquidity risk regime, does not mean the bull market's over.
+[19:07] It just means the bull market will be characterized by more narrow leadership.
+[19:24] Whereas when liquidity is down here, the bull market is characterized by expanded leadership, where the bull market is going up, where the bull market is going, you know, in and and and and trending.
+[19:54] The bull market is is generally established because a lot of things in the industry are doing well, not just because one or two of the blue chips are lifting everything else up and hiding the underlying weakness.
+[20:25] So, this is what I'm going to be looking at here.
+[20:34] And if there is some type of a crisis and you see this liquidity risk model come back down to the lows, I think that'll be instrumental in helping time the the start of the next business cycle, right?
+[21:05] The start of the next business cycle.
+[21:08] So, let me know what you guys think about this chart.
+[21:13] Um, I think it does a really good job of of kind of explaining what we've been talking about the last few years.
+[21:26] If you want to get access to it, you can get access to it, just go to intothecryptoverse.com, you can use code ITC50 to get 50% off your first month.
+[21:40] And if you want to read about, you know, some of the other macro things we talk about and how they're affecting the markets, head on over to, uh, Benjamin Cowen.com, go to reports, and you can get the latest macro risk memo that we published on February 15th of 2026.
+[22:20] We also have one on January 15th, 2026.
+[22:26] And if you want to have a laugh, uh, you can go look at the ones we did before that in 2020.
+[22:38] So, this is kind of how I started ITC was publishing reports, uh, in 2020, and then the market just took off and things were just changing so fast that I ended up more so deferring to YouTube rather than these written reports.
+[23:07] But I'm trying to get back into, you know, riding these reports because I think it's it's it's better to put your thoughts on paper and then see if they stand the test of time, rather than just putting out, you know, videos and having to I mean, I still will put out videos, don't get me wrong, but I want to have something that we can look back at and and say, all right, does this make sense?
+[24:00] Does it not?
+[24:01] I'm sure I'll get some things wrong, um, but this is kind of how I want to, you know, structure things is have the YouTube videos there, but also provide my thoughts in a in a monthly memo.
+[24:29] And and, you know, January it was primarily crypto focused, last, uh, February, it was primarily macro focused.
+[24:42] Next month, it'll it'll probably be something else, maybe we'll talk more about metals and then probably in April, we'll go back to talking more about about crypto, and we'll kind of just cycle through, uh, but make sure you check that out.
+[25:05] You can get on the mailing list if you want to receive those reports, and they're absolutely free, uh, if you want to get them.
+[25:15] I do put a lot of time into them, and actually a lot more work goes into these than in the YouTube videos, believe it or not.
+[25:31] I mean, in YouTube, I just start the stream and and figure out what I'm going to talk about, uh, but in these, I I spend a lot of time, uh, figuring out what I want to say and and being very careful about how I word things because I know, you know, it's going to it's going to be there forever.
+[26:07] So, if you guys like the content, make sure you subscribe, give the video a thumbs up.
+[26:16] Hopefully, this discussion about liquidity has been useful, uh, in understanding, you know, how things have have played out over the last few years, and then hopefully getting a better understanding of how they're going to play out going forward.
+[27:03] Thank you guys for tuning in, subscribe, give the video a thumbs up, and I'll see you guys next time.
+[27:08] Bye.

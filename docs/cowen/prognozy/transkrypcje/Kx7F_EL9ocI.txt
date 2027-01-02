@@ -1,0 +1,182 @@
+[00:00] Hey everyone and thanks for jumping back in to the cryptoverse.
+[00:05] Today, we're going to talk about Bitcoin post FOMC.
+[00:11] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up and check into the cryptoverse premium at intothecryptoverse.com.
+[00:30] The first order of business is to fill out your bracket if you want to participate in the annual ITC March Madness bracket challenge, winner gets a one year subscription to ITC Premium.
+[00:50] It's fun, and if you want to go sign up links in the description below or in the pinned comment.
+[00:57] You have to sign up before tip off of the first game, which is only going to be like less than 12 hours probably by the time I post this video.
+[01:06] Around 12 hours from the time I post this video, so make sure you get your bracket in if you want to join the challenge.
+[01:13] So, let's go ahead and jump in.
+[01:16] We had FOMC today, and the Fed is in a difficult spot.
+[01:23] Powell even said this, basically.
+[01:26] You know, the problem that the Fed has is that we've seen energy spike, energy prices really start to spike.
+[01:42] Now, remember, we know that business cycles, the beginning of the end of the business cycle, historically, is when energy spikes in a late business cycle environment.
+[02:11] So, I want to be clear.
+[02:14] Oil spiking by itself isn't necessarily bearish.
+[02:22] In an early business cycle environment, oil going up could just mean the demand for oil is going up, which is a bullish thing.
+[02:37] But in a late business cycle environment, oil spiking is a very, very, very bad thing.
+[02:46] And it's not just that.
+[02:51] There's other things, too.
+[02:57] We'll talk a little bit more about oil.
+[03:00] If you look at the recent producer price index release year over year, it came in kind of high.
+[03:13] And what you'll notice is that the consensus was like 2.93%, 2.9, it came in at 3.4.
+[03:31] Now, the Fed's hands are kind of tied.
+[03:42] Maybe they want to cut, right?
+[03:45] Powell even kind of let a slip today.
+[03:49] I think he accidentally said like the weak labor market or something like that and he kind of corrected himself.
+[03:57] But there's no denying that there is some weakness in the labor market, right?
+[04:12] There's no denying it.
+[04:15] You can look at at all sorts of metrics and see that it's there.
+[04:22] It doesn't mean that you have layoffs immediately because in order to have layoffs, you have to have lower asset prices first.
+[04:35] But you can see, if you look at things like hires, it's been trending down.
+[04:47] If you look at job openings, right, it's generally been trending down, even though this month it went up.
+[04:59] It's still has generally been trending down.
+[05:04] So, you can see there's weakness in the labor market.
+[05:11] We even had I believe, what was it?
+[05:18] employment level came in at negative 92,000.
+[05:27] Year-over-year, it's almost going negative, right?
+[05:32] It's It's very close to being negative.
+[05:36] It's only 156,000 over the last year.
+[05:43] And you can see that recessions occur when this metric goes negative, and it's very close to going negative.
+[05:54] So, why do I say we're in a late business cycle environment?
+[06:04] Is it because I just want to throw it out there and see if it sticks?
+[06:09] The reason I say it is for several reasons, right?
+[06:17] One is we have the ITC business cycle chart.
+[06:26] You can recreate this on TradingView if you want, or you can view it under the into the cryptoverse platform.
+[06:42] S&P 500 divided by the unemployment rate squared, times US interest rates, times US inflation rate year over year normalized by the money supply.
+[07:05] You do that, you get this, it clearly shows you each and every business cycle.
+[07:15] And furthermore, you can see that we have been trending down.
+[07:23] Historically, the way we get back down to the lows is through a contraction.
+[07:33] And note that if instead of overlaying the S&P 500, we overlay oil, what do you notice?
+[08:04] It's oil starting to spike in these late business cycle environments that then leads to the end of the business cycle.
+[08:21] And you can see exactly why, right?
+[08:31] The labor market is already weak, and by most standards, the Fed should be cutting.
+[08:44] But they can't cut because energy is going up.
+[08:58] And energy is going up not because of demand, but because of a supply issue caused by the third major thing we talk about that influences business cycles, and that's geopolitical.
+[09:27] We don't really talk about geopolitical risk that much because it's very hard to predict.
+[09:35] But what we could predict was that the end of the business cycle would likely start with a spike in oil.
+[09:48] And it just takes a while to play out.
+[10:00] So, the Fed's hands are tied.
+[10:08] You know, and there's a lot of pressure on them to cut.
+[10:14] But the problem is yes, there's a lot of pressure on them to cut, but actions that are being taken that have led to the increase in the price of oil and energy prices are directly making it so it's pretty hard for the Fed to want to cut.
+[10:48] In fact, despite the fact that Jerome Powell will likely be replaced soon, potentially as early as May, despite that, guess what?
+[11:27] Look at the expectations for the next rate cut.
+[11:34] The market is now look at this.
+[11:39] The market let me is this right?
+[11:42] Let me reload this.
+[11:51] Right now, the market's not pricing in a rate cut for a while.
+[12:08] Right?
+[12:10] I mean, you'd have to look at the combined the combined probabilities here, but not until 2027 at this point.
+[12:27] And who can blame them?
+[12:31] You know, who knows?
+[12:34] And and they ask Powell this, too, like, you know, how long do you think this conflict is going to last?
+[12:43] Nobody knows.
+[12:47] And when he was when they were talking about the SEP, the summary of economic projections, um, one of the things that that they said, here we go, the summary of economic projections.
+[13:21] One of the things that Powell said, and let me see if I can quote this.
+[13:46] If there was ever going to be a time to skip producing an SEP, this would be it.
+[14:14] Why?
+[14:17] Because they're making a decision based on things they have no idea how long it's going to take to play out.
+[14:31] If the if the war in Iran were to end immediately, then perhaps oil prices could come down and it wouldn't be as detrimental.
+[14:52] But if this just keeps going and keeps going and keeps going, it's just a matter of time before the stock market continue, you know, sort of realize that this is a big risk in a late business cycle environment, because it influences consumption.
+[15:47] If people are paying more at the gas to get to get more to to pay for gas, that means they're not going out and buying other things as much.
+[16:11] They're not going out and buying, unfortunately, your altcoin.
+[16:21] How could they buy your altcoin if they're spending all their money at the gas station?
+[16:33] And look, there's a lot of bulls out there saying that anyone who talks about any of this stuff is a doomer, okay?
+[17:08] But business cycles are a normal thing.
+[17:15] Like they are they are perfectly normal, and they've been going on for centuries, and they will continue to go on.
+[17:34] So, we're just looking at the data.
+[17:39] That's what, I mean, we're just looking at the data.
+[17:42] I mean, maybe my interpretation of how it affects Bitcoin's price is wrong, but it hasn't been wrong so far.
+[18:03] Bitcoin's still generally trending down.
+[18:07] I mean, look, the problem with Bitcoin is that this is a pattern we see in all bear markets, right?
+[18:31] Where we you just generally trend up for a little while, and then it eventually breaks down.
+[18:41] And we saw the same thing in the last bear market, too, right?
+[18:51] All these little bear flags that that kind of pop up along the way.
+[18:59] And what have I told you guys?
+[19:02] I've told you guys a couple of things related to these these these flags.
+[19:24] What happens in bear markets?
+[19:35] We spend more time going up than we go than we spend going down, right?
+[19:47] That doesn't mean I'm not saying like red days and green days.
+[19:54] I'm just saying in general, Bitcoin spends more time trending up than trending down, just like in the bull market it was reversed, right?
+[20:13] In the bull market, what do you notice?
+[20:25] We trended down.
+[20:30] You see that?
+[20:32] You see how in the bull market we generally would trend down?
+[20:47] In the bear, we generally trend up.
+[20:53] It's just that when the break occurs to the next low, it occurs so quickly that people don't have time to respond, right?
+[21:19] Before they know it, we're at lower price.
+[21:26] Think back to November when Bitcoin went to 80k and then it trended back up to 98k.
+[21:49] I released the first macro memo on the website benchamcount.com on that day, January 15th, and I said this is a countertrend rally, and it's likely about to top out, and we should go to new low.
+[22:30] I think the same thing's happening, right?
+[22:33] I mean, I I think this is just a countertrend rally for a little bit, and you don't need a narrative.
+[22:45] There's all sorts of narratives, there's Jane Street, there's the ISM, there's the money supply, there's whatever, whatever going on with micro strategy, whatever narrative you need, ETFs, doesn't really matter.
+[23:38] Point is, is Bitcoin normally turns up in March of midterm years.
+[23:59] And guess what?
+[24:03] After trending up into March, it then tends to break down as we get further into the year.
+[24:26] It happened in 2022, it happened in 2018, and it happened in 2014.
+[24:59] Every single low that was set in February of the midterm years was not the market cycle bottom.
+[25:17] What I have a hard time wrapping my head around is why the perma bulls give the people that are just saying, hey, look, it's a four year cycle, why do they give them such a hard time?
+[26:01] I mean, why is it so crazy to just say like, Bitcoin tops when it always tops and and it just goes into a bear market when it always goes into a bear market.
+[26:31] I don't understand why it's seen like such a bad thing to call out.
+[26:45] Especially when you look, you know, at the year-to-date ROI of Bitcoin in midterm years and see 2026, that it is still generally tracking the average of prior midterm years to within one standard deviation.
+[27:49] Right?
+[27:50] Like it's still generally tracking it.
+[27:55] So, that is what I think.
+[28:02] I don't know how high Bitcoin's going to go before it drops.
+[28:13] Maybe the high is already in.
+[28:17] I mean, in 2022, we basically just swept the prior high right there.
+[28:34] You can see that, maybe that's what happens.
+[28:40] You know, and and here's the thing, you can draw any sorts of trend lines that you want to.
+[29:05] You could argue that maybe it it goes all ways back up to 80k, hits the bull market support band, or what if what if we already had a fake out and instead we're connecting these dots?
+[30:26] And it's already put in its local high.
+[30:30] Another pattern that might get pointed out in a few weeks by the uh by the guys that never turn bearish is 2021.
+[32:21] If if Bitcoin follows this pattern, look what it did, it it rallied up, it even had a long wick up and then it had a green candle body close higher, and then it wicked up into the following week, came short of the bull market support and then came down and swept the low.
+[33:04] Imagine if Bitcoin does that, if it comes down and sweeps the low in April and goes right back up to the bull market support band in like May, gets rejected and then goes down into the summer.
+[33:26] Could totally happen, right?
+[33:30] I mean, it it could absolutely happen.
+[33:37] Um, so, you know, with the SCP, if if you look at at what they're projecting, they're basically not really projecting many more rate cuts this year.
+[34:11] One, one rate cut, I think on median expectation is one rate cut for the rest of the year.
+[34:25] Guess what?
+[34:31] Markets don't even think that's true.
+[34:34] The markets right now think we aren't getting rate cuts this year.
+[34:52] And there's some traders saying, hey, you know what?
+[35:05] Why don't we think about a rate hike instead?
+[35:10] And I know Powell has said many times they're not going to hike he doesn't think their next move is a rate hike.
+[35:28] And hopefully it's not.
+[35:36] But the problem is that the if oil stays high and it and things don't come down immediately, if the price of oil stays high, it will have adverse effects on inflation.
+[35:08] It absolutely will.
+[36:11] It's only a matter of time before it starts showing up.
+[36:19] And that is how the Federal Reserve gets checkmated.
+[36:31] They have two weaknesses.
+[36:35] They have the unemployment rate going higher, they have inflation going higher.
+[36:44] You can't solve both.
+[36:50] Checkmate into the business cycle, and then we start a new one.
+[37:12] It's a long process.
+[37:20] I'm not saying it has to all play out this month, next month, it might even take place over the next couple of years.
+[37:37] But that is the business cycle, and you can see it, right?
+[37:46] Like you can clearly see the business cycle when you look at the business cycle chart.
+[37:57] You could look at another chart built on completely different things.
+[38:29] Completely different things.
+[38:39] Maybe a couple of them are similar, but there's a lot of other things involved in it, and that's liquidity.
+[38:52] And you can see here that we are in a late business cycle environment.
+[39:27] So, those are my views.
+[40:11] And, you know, post FOMC, Bitcoin had has had a little bit of a sell off here.
+[40:27] Um, I don't know what to say.
+[40:34] I mean, I I I think this will end up being a lower high and we're going to be looking at this later this year, being like, why did we, you know, why didn't anyone expect?
+[41:20] Who is like, guys, those are my views.
+[41:26] Remember to get your brackets in if you want to spice up March a little bit here.
+[41:35] Let's look at the bracket challenge.
+[41:39] I'm going to be watching March Madness.
+[41:42] That's usually how how I get through these uh the mid-term years is is to to watch college basketball and and uh know there'll be better times in the future.
+[42:15] But for now, why fade the four-year cycle?
+[42:38] Are you fading it because someone told you, I mean, the reality is most of the guys telling you to fade it and calling for new highs were also the same ones that told you there was never a bear market in the first place.
+[43:10] So, you know, if you don't call for a bear market, you're obviously going to want it to be over sooner.
+[43:24] But I would say this.
+[43:30] The four-year cycle will eventually end, and something else will happen.
+[43:53] The problem is is we can the four-year cycle as it stands could still play out for a long time before it actually breaks.
+[44:11] And I don't know when it's going to break.
+[44:17] I think it's better to defer to the four-year cycle until proven otherwise rather than trying to constantly predict when it's going to end and getting wrecked every single time.
+[45:05] Just defer to it in my opinion.
+[45:15] That's at least what I do.
+[45:19] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up and again check out Into the Cryptoverse Premium at intothecryptoverse.com.
+[46:10] I'll see you guys next time.
+[46:18] Bye.

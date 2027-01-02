@@ -1,0 +1,279 @@
+[00:00] Hey everyone, and thanks for jumping back into the Cryptoverse.
+[00:04] Today we're going to talk about Ethereum, dubious speculation.
+[00:09] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up and check out Into The Cryptoverse premium at into the cryptoverse.com.
+[00:22] We did launch that direct access option recently if anyone is interested, but also if you want to reach out with any inquiries, anything like that, you can reach out through BenjaminCowen.com.
+[00:29] Let's go ahead and jump in.
+[00:30] Ethereum is now at 2800.
+[00:33] And I'll tell you, I mean, navigating Ethereum over the last few years has not been an easy task.
+[00:43] I don't know if there's anyone out there that that nailed it perfectly.
+[00:50] One of the things that I think about with this chart is kind of like what we talked about before, and I'll tell you where I think we are, right?
+[01:00] I'll tell you what I think is currently happening and maybe some examples that we can take and where I think things are like diverging and whatnot.
+[01:13] And so that's kind of the plan here.
+[01:17] That's the plan of this video, and there might be some rambling, right?
+[01:23] I'm not going into this with any specific agenda, but I do want to talk about where I think Ethereum currently is.
+[01:29] Right now, what we know is that Ethereum went to an all-time high last this past cycle because I I am a believer that the bear market is here, right?
+[01:51] The bear market is here, and one of the reasons I think the bear market is here is and and it's been here since October for Bitcoin, when you look at the cycle length, it just looks like the cycle is spent, right?
+[02:10] Like this cycle lasted 1062 days, the cycle before that was 1059, the cycle before that was 1068.
+[02:22] It seems like the cycle for Bitcoin is over, right?
+[02:28] So the market risk here for Ethereum is that it's living right now within a Bitcoin bear market, okay?
+[02:44] So there's the idiosyncratic risk, there's the market risk.
+[02:51] The market risk of every single cryptocurrency right now is that Bitcoin is in a bear market, and I believe that Bitcoin is in a bear market, and that's not a bad thing, right?
+[03:07] Like if you're an investor, there will be bear markets in crypto.
+[03:13] They happen approximately every four years, get used to it.
+[03:19] It's going to happen.
+[03:22] So, Ethereum right now, arguably, is living within the context of a current Bitcoin bear market that is a bear market that's a little bit different than some of the prior bear markets that we've seen.
+[03:52] And the reason for that is because Bitcoin, as you guys know, go ahead and put it in the comments below, I'm sure some of you will.
+[04:02] Bitcoin topped on apathy rather than euphoria, right?
+[04:12] It topped on apathy rather than euphoria.
+[04:19] And you can see that the 2017 top, 2021 top was a euphoric top.
+[04:29] The only apathetic top was in fact in 2019.
+[04:37] And so when you look at Bitcoin, the ROI from the peak, and you go say, I don't know you go peak to peak, if you just go peak to the low, you can see Ethereum's actually or I'm sorry, Bitcoin's actually holding up a little bit better than it normally is at this point in the cycle, right?
+[05:07] Normally, Bitcoin's further down than where it is right now.
+[05:14] We could chalk that up to diminishing losses.
+[05:18] If we have diminishing returns, why not have diminishing losses?
+[05:23] We could also say, well, if we topped on, you said it, apathy rather than euphoria, why not compare this Bitcoin bear market, hypothetical bear market to the one in 2019, and that's the one that I think were following where Bitcoin's just putting in slightly lower lows and slightly lower highs for a while.
+[06:00] Now, because that's where I think we are, the main issue that Ethereum has is dealing with the market risk of Bitcoin, where it continues to go down.
+[06:17] Bitcoin just got rejected off of its 21 week EMA, just like Ethereum got rejected off of its own 21 week EMA.
+[06:33] If Bitcoin had been able to break through the 21 week EMA, then perhaps Ethereum would as well, given the fact that it looks like ETH Bitcoin found this low last cycle in April 2025.
+[07:05] It would have been something that Ethereum could build off of, but if we're if the cycle is over, which is what I think, we have to start thinking in a different way.
+[07:18] Now with Ethereum, Ethereum swept the high, right?
+[07:44] Ethereum swept the high from the last cycle, but it only did so after Ethereum went home.
+[08:05] We know that, right?
+[08:14] Like Ethereum went home in April 2025, and I made this video called Welcome Home Ethereum, and that was where I publicly said, I'm buying Ethereum for the first time this cycle.
+[08:35] I did not buy Ethereum in 2022.
+[08:44] You might say, all you that was stupid.
+[08:52] Why didn't you buy Ethereum in 2022?
+[08:56] You got a better price in 2022 than you could have gotten in 2025.
+[09:03] On its USD on the USD pair, you'd be absolutely right.
+[09:12] But on the only pair that matters, the Bitcoin pair, you were absolutely wrong because in the summer of 2022, the ETH Bitcoin valuation was at like .08, right?
+[09:47] .08.
+[09:54] So what I look at, instead of buying here, when ETH Bitcoin was .08, I bought right there in April 2025 when the ETH Bitcoin pair was .02 or so.
+[10:29] You know, between .017, .03, kind of that range made a lot more sense to buy.
+[10:39] So if you denominate your portfolio in terms of something that is going asymptotically to zero like like the US dollar, then yes, it would have made sense to to buy Ethereum back in 2022.
+[11:06] But if you think about opportunity cost, for every dollar you put in Ethereum back in 2022 was a dollar you didn't put into Bitcoin.
+[11:15] And then by the way, if you bought Ethereum back then, well, guess what?
+[11:21] By, you know, by 2025, ETH was 75% down against Bitcoin.
+[11:32] So you can pat yourself on the back for having bought ETH, but it still bled profusely against Bitcoin for years.
+[11:47] So I got interested in Ethereum obviously when it went home, and and then it was able to go to new all-time highs.
+[12:06] Now, if you look at last cycle, I want to show you where I think we are.
+[12:15] So last cycle, ETH USD went up for a while.
+[12:28] This cycle, this past cycle, the same thing happened.
+[12:35] It went up for a while, right?
+[12:44] When it was going up, it was going up during quantitative tightening.
+[12:56] It was only going up because Bitcoin was going up, right?
+[13:06] Bitcoin is going up, it was taking Ethereum with it.
+[13:13] But because Ethereum hadn't broken down and gone home, Ethereum was unable to put in a new all-time high.
+[13:30] After Ethereum went home in April 2025, it went on to put in a new all-time high.
+[13:51] You can see that pretty clearly, right?
+[13:56] Now, I think I did a pretty good job of navigating that, of saying, look, Ethereum will go to an all-time high after it goes home, meaning fade all these prior tops.
+[14:26] They're irrelevant.
+[14:28] You can just stick with Bitcoin, wait for Ethereum to go home, then you buy, then new all-time high.
+[14:38] Where it became trickier is that Ethereum topped in August, which is pretty far, it's before it normally tops.
+[14:59] I thought there was still a chance that Ethereum could have another boost back up.
+[15:10] But once October came and went and it looked like Bitcoin was in fact in a bear market, I think it made sense to start to pivot on that.
+[15:28] Not to deterministically say that it can't happen.
+[15:35] As we know, Monero just went to an all-time high, right?
+[15:46] So I can't sit here and say that it's impossible for Ethereum to do the same, but Ethereum is facing the market risk here and that's Bitcoin is is stuck in a bear market, and and it doesn't really seem to have that same type of momentum that some of these other altcoins have.
+[16:21] Every single year we've seen different coins do well, right?
+[16:27] In 2023, it was Solana, in 2024, it was XRP, in 2025, it was Ethereum.
+[16:38] Now you're seeing some of the privacy coins like Monero do well.
+[16:47] Zcash did pretty well late last year going into early this year.
+[16:54] But the thing is is like every year there's something that does well that distracts people that makes people think it's alt season while Bitcoin dominance keeps going up, right?
+[17:28] And even in the case of Monero, if you look at Monero on its Bitcoin valuation, it is still, frankly, not that attractive of a chart, right?
+[17:47] Like it it it's still pretty low in terms of where it was back in 2017.
+[18:04] And in fact, in 2017, when the ETH Bit or sorry, when the Monero Bitcoin valuation topped, Monero right now is still down 85% against Bitcoin, right?
+[18:31] So in this case, in this case, you can kind of see where I'm coming from.
+[18:41] You know, just because Monero went up does not mean it's outperforming Bitcoin.
+[18:48] In fact, it's 85% down against Bitcoin over the last decade, essentially, despite the current rally.
+[19:04] So what I think has happened is Ethereum had the chance to put in another all-time high when Bitcoin did in October.
+[19:35] But Ethereum did not.
+[19:39] Ethereum did not, it was unable to follow.
+[19:48] And now it seems basically stuck between a rock and a hard place, right?
+[20:00] Like it it's trying not to go into the regression band, but it also can't really get back above the bull market support band either.
+[20:18] Where do I think we are?
+[20:21] I think the most similar case is that we're somewhere in here where it's right after quantitative tightening ended.
+[20:39] If you overlay the balance sheet of the Federal Reserve, which you'll see is that Ethereum topped back in um in June of 2019, a couple of months before quantitative tightening ended.
+[21:04] Very similar thing here, right?
+[21:08] It topped a few months before quantitative tightening ended.
+[21:13] It then gets stuck down here, um trying to stay above the bull market sport or trying to get above the bull market sport band and stay out of the regression band, but it's unable to do so and it just kind of slowly slips into it.
+[21:42] That's what I think is going on right now with Ethereum.
+[21:48] There's just there's apathy, right?
+[21:55] There's too many people that just simply believe we're in a Bitcoin bear market, and this is not one of those things where you have to like second guess yourself.
+[22:09] Oh, if everyone thinks it's a bear market then it can't be.
+[22:15] No, it's possible that we are in fact in a bear market because these are always bear market years.
+[22:25] And just because we did not top on euphoria does not mean it's not a bear market.
+[22:36] So, in this case, what I think is happening is that we, you know, all the people that were going to buy Ethereum, that were waiting for it to go home, they bought, we had new all-time highs.
+[23:01] As I said back then, it made sense to skim some profits in case that's all we get, as you can see, uh with Monero.
+[23:17] That's actually all we got a few years ago when it had an all-time high.
+[23:25] And you might even be able to use this chart to to predict maybe what will happen for Ethereum.
+[23:36] If you look at Monero, what it did, it put in a high, and then the following cycle, it just swept the high, and then it just came back down, and then eventually it it came back up again.
+[23:59] The next cycle, right?
+[24:02] You have your 2017, 2021, and then now it went back up there in in late 2025, now going into 2026.
+[24:19] What if this is the blueprint for Ethereum?
+[24:26] I will say this, if Ethereum had gone to a slightly a slightly higher high, or if it were to do so in the next couple of months, that would be a very bearish view in my opinion, because then I think you have the butterfly harmonic, which then usually leads to lower lows.
+[24:59] Okay?
+[25:01] And that's not I don't think anything people want.
+[25:07] So right now, what I think makes the most amount of sense, subject to change at any given moment, but what I think makes the most amount of sense is for Ethereum just kind of slowly bleed down here into the fair value, into the summer months.
+[25:38] And that'll essentially put Ethereum around that fair value, which is approximately $2,000.
+[25:49] Right?
+[25:51] And also, too, if you look at this pattern here by Ethereum, the low that Ethereum set back in in June right here was around that same level.
+[26:15] And so perhaps it'll it'll sort of sweep that low later this year, and that would correspond to that fair value.
+[26:30] Now what's really interesting is if you look at this Monero pattern, and you take a bar pattern from that one, and you just say, all right, like what if, like what if Ethereum does something similar, then you could be looking at at something like this where you can kind of see the similarities, right?
+[27:17] Like you can kind of see what I'm talking about.
+[27:23] Again, I don't really think Monero is the best way to view this, but you can see how, um, you know, how Ethereum like only swept the high, right?
+[28:03] Like how it only swept the high, and then like what if it just kind of has to cool down for a little while in the regression band, before then coming back out of it next cycle.
+[28:34] And so that's kind of what I think is going on, right?
+[28:40] I I think Ethereum, the time to put in all-time highs, you know, sort of came and went.
+[28:57] Now Bitcoin is getting sort of deeper into a bear market and, um, because of that, I I think it likely means that Ethereum is is going to be trending towards its fair value.
+[29:32] Now, frankly, I would certainly be a lot more interested in buying more Ethereum if it were to go down to that fair value, just like it did back in April of 2025.
+[30:02] I always thought so many years ago, like it's crazy back in 2021 looking at this fair value log of the regression trend line for two quote unquote non-bubble data, that it would take 5, 6 years just for the fair value to reach $2,000.
+[30:44] And yet here we are.
+[30:52] And I think you can understand now in 2026, why the fair value is only $2,000.
+[31:07] I mean, the price of Ethereum is only 2,800.
+[31:14] It's not like it's that far removed.
+[31:18] And I don't think anyone is here sitting here thinking like it's impossible for Ethereum to go to 2K, right?
+[31:31] Even the permabulls would probably say at this point, yeah, like it could happen, despite the fact that they probably would not have said that um back in in 2024 when we were up at 4K and the ETF was getting launched.
+[32:00] So I think at this point that the most likely outcome, as far as I'm concerned, is just sort of like a slow bleed back down.
+[32:19] I'm not expecting an outright capitulation, um, immediately.
+[32:32] And the reason I say that again is because Bitcoin topped on, as you say it, apathy, not euphoria.
+[32:44] And when that happens, Bitcoin just puts in slightly lower lows and slightly lower highs for at least a little while.
+[33:02] Um now, if you were to go look at the ROI from the peak for Ethereum, and you go say sort of the peaks from the last two I guess I don't have it on here for the current one, but you can see that it it dropped off fairly quickly, right?
+[33:53] Like it dropped off fairly quickly, and this cycle Ethereum hasn't dropped off nearly quickly.
+[34:02] I mean, at this point, if it were far on the last two cycles, Ethereum would, you know, be like 50% down from the all-time high.
+[34:16] It's not it's not down that much from the all-time high, right?
+[34:23] It's only about 40% down.
+[34:27] Now that doesn't sound like a lot, big difference, but it it is a big difference, right?
+[34:39] The 40% down um is is where we currently are.
+[34:52] 50% down puts you closer to like 2,400 or so, which I do think Ethereum will likely get to again, um, but it's just going to take more time.
+[35:12] And again, a lot of this when you get into these bear markets is more so uh time-based capitulation than anything else.
+[35:28] One of the most difficult things right now is this ETH Bitcoin pair because, you know, I I if if all Bitcoin pairs had bottomed already, then I would be more inclined to to think that ETH Bitcoin could find support sooner rather than later.
+[36:09] But I am still a believer in the idea that total 3 minus USDT divided by Bitcoin will likely continue to fade.
+[36:34] Now you could say, well, hold on a second Ben, quantitative tightening is over.
+[36:44] Therefore, why do alt need to continue to bleed against Bitcoin?
+[36:50] Number one, alt bleed against Bitcoin, that's just what they do.
+[36:56] Number two, well, it is true that QT ended, the the Fed funds rate is arguably still above the neutral rate.
+[37:11] Back then in 2019 when all Bitcoin pairs bottomed, when QT ended, it also corresponded to rates going, I think, below the two-year yield.
+[37:25] In fact, if you're to overlay interest rates by the Federal Reserve, you subtract out the two-year yield, and you just simply put this onto the chart, and we'll move this over to a a new scale.
+[37:51] One of the things you'll notice right now is that the Fed funds rate is still above the two-year yield.
+[38:15] We're going to draw a line here at zero.
+[38:21] So right now, the Fed funds rate is still, you know, above the two-year yield, right there.
+[38:43] If you go back to 2019, um there were already periods throughout 2019 where the Fed funds rate was below the two-year yield.
+[39:20] Now, when it was when all Bitcoin pairs bottomed, it was slightly above it, but you can see how this cycle here, we've been we've had higher for longer interest rates.
+[40:15] Last cycle, it wasn't higher for longer.
+[40:24] It was lower.
+[40:27] And so that's one of the that's one of sort of the arguments for why alts could continue to bleed, is that we're still in restrictive territory.
+[40:47] And and and stocks are still basically at all-time highs.
+[40:55] So until stock until stocks start to drop, there really isn't a great reason for the Fed to go to much lower loose monetary policy.
+[41:14] Remember, when Ethereum was bleeding in 2019, you could say, well, you could say today, well, why wouldn't Ethereum go up if the Fed's been cutting rates?
+[41:28] But guys, the same thing happened in 2019.
+[41:35] It's the fact that the issue that Ethereum faces in 2019 is the same issue that it faces today.
+[41:47] It's not that the Fed was cutting rates or wasn't cutting rates.
+[41:53] They were cutting rates back then, just like they have been here.
+[41:59] It's just they're not cutting rates aggressively enough for Ethereum to care, right?
+[42:37] In order in order for this rotation into these riskier assets like crypto, in order for that to happen, you really need much looser monetary policy arguably at this phase, where rates go a lot lower and or QE starts to really take place.
+[43:40] But that's not happened.
+[43:44] I mean, has QE started a little bit?
+[43:49] I mean, has QT ended?
+[43:53] Yeah, like if you look at at the balance sheet of the Federal Reserve, but it's mostly for um stabilization purposes, right?
+[44:20] You're not really seeing the balance sheet just spike up like this.
+[44:31] And so the the issue that Ethereum finds itself in is this, right?
+[44:48] In order for it to really start moving higher and durably go up and be more confident that it's going to go up, you arguably need looser monetary policy, much looser monetary policy.
+[45:17] The issue is how can you get looser monetary policy when stocks continue to go higher?
+[45:32] Even if the Fed were to cut, that's not necessarily sufficient.
+[45:41] There needs to be a lot of cuts getting factored into the into the curve and until there's weakness somewhere, how can that happen?
+[46:01] So what happened in 2019 is Ethereum essentially just stalled out for six to nine months waiting for the stock market to drop.
+[46:27] And then after the stock market dropped, the Fed came to the rescue.
+[46:50] We went into a recession and then it led the next bull market.
+[47:04] So the issue right now for Ethereum is that there's not been really that much weakness in the stocks.
+[47:20] It's almost like if you want Ethereum to go up, stocks have to fall.
+[47:31] But if stocks fall, then Ethereum's also probably falling further.
+[47:39] If you look at the valuation of Ethereum against the stock market, you can also see that it's been it actually hasn't even put in an all-time high this cycle, right?
+[48:15] It's just been putting in lower highs.
+[48:21] Um, maybe maybe this high right here.
+[48:32] Yeah, I think still it was certainly a lower high.
+[48:37] It's just been going lower, kind of like last cycle, right?
+[48:47] It was just lower and then eventually it broke out, but it wasn't until we had interest rates much lower, and it wasn't until, you know, the money printers truly came back on that Ethereum was actually able to break out against the S&P 500.
+[49:15] If you look at Ethereum divided by silver, it's a a really ugly chart.
+[49:33] You can see that Ethereum has actually gone to new lows against silver on on its um Ethereum on the on the silver paired.
+[50:11] So, I mean, had Ethereum on its USD pair done something like this, if it had done something like this, then I might be more in the camp that it's headed to new lows.
+[50:52] And it's it could still be, but I do think it it kind of leaves something to be desired, the fact that it didn't actually do that.
+[51:17] It's the same thing that like what what happened with Tesla, where if you guys remember, we made that comparison once upon a time where Tesla basically had this high, essentially the same area that Ethereum did at 490, or sorry, this one was at 420, but it when it swept it, it went all the way up, uh, to 490 or so, 489, 490.
+[52:16] And then it sold off, and guess where it dropped to?
+[52:26] It dropped to 214.
+[53:00] If you equate that to Ethereum, it would be dropping to the same level right here, right?
+[53:14] Dropping to that, you know, 214.
+[53:23] See this 2140, just add a zero to it, right?
+[53:32] It'd be dropping down to like that 2140 level.
+[53:38] That's what Tesla basically did.
+[53:42] It dropped from the highs, it dropped about 55% after it swept the prior all-time high.
+[54:19] If Ethereum were to drop 55% from the prior high, that essentially puts it around $2,22300, which a little bit later this year would be approximately equal to the quote unquote fair value.
+[54:57] So with Tesla, Tesla was able to go back up and put in a new all-time high.
+[55:18] I think Ethereum might be eventually able to do that.
+[55:27] The problem that Ethereum is sort of potentially diverging away from that Tesla move is Tesla did not have the market risk of Bitcoin being in a bear market, because Tesla's not really correlated to Bitcoin in that way, whereas Ethereum is a cryptocurrency, and Ethereum is fighting the market risk that Bitcoin is is giving us, and that's the fact that we are in fact in a bear market.
+[56:15] So maybe the right answer is that Ethereum continues to bleed until it at least sweeps the low back from June of 2025, and then maybe from there it can start to rebuild a fresh and and and potentially follow that Tesla move back up to the highs, or do something like what Monero did, where on the first pass it just swept the high and then it and then it had to consolidate.
+[58:08] But notice that the lows by Monero in the next cycle were higher lows than the cycle before.
+[58:49] So that's kind of the argument.
+[58:54] The most bearish outcome obviously is that Ethereum just kind of crashes into a recession and goes to new lows.
+[60:00] But we also see that the labor market, while it does seem like there's areas of weakness, but initial claims are still relatively low.
+[60:11] I think the scariest thing right now in the stock market is the fact that the stock market, the S&P 500, is actually breaking down against gold.
+[61:25] And normally, that's not in fact a good thing, but what it could mean for Ethereum is if this is to be believed, you can see that the last couple of times the stock market broke down against gold, we had recessions, uh, sometime within the next year or so.
+[62:00] And and if that happens, then it would likely lead to loose monetary policy that Ethereum might actually end up enjoying, um, once we in fact get there.
+[62:35] The problem for Ethereum right now is that that's not where we are in the cycle, right?
+[63:07] In the cycle right now, we are in the phase where Ethereum's just kind of bleeding against the US dollar.
+[63:28] And if you zoom in to that 2019 top after QT ended, you can see that Ethereum dropped, it then rallied up to this 21 week EMA and then dropped and then rallied again and then dropped, and it just kept on slowly dropping, waiting for loose monetary policy.
+[64:33] Same thing's happening right now, right?
+[65:21] Like it slowly rallied up to 21 week EMA, dropped, rallied up again, dropped, right?
+[66:13] It's it's struggling to break through, and I think the reason it's struggling to break through is because there's just not like loose monetary policy is not immediately on the horizon.
+[66:57] In fact, the Bank of Japan might have to raise rates again soon, which historically has not been a good thing for crypto.
+[67:36] So what I think is the most likely outcome, I think Ethereum, at this point, like while I'm not it's not impossible for Ethereum to put in a new all-time high in 2026, right?
+[68:01] Like if Monero can do it, then so can ETH.
+[68:36] But I feel like my base case right now is that it it just spends more time kind of in this regression band down here and then we try to work our way out of it next cycle.
+[69:07] That's what I think is the most likely outcome.
+[69:34] Now listen, if Ethereum can get above the 21 week EMA on a couple of weekly closes, then I'll pivot and I'll say, look, okay, let's go, let's go, uh, to all-time highs and then maybe the butterfly harmonic plays out.
+[69:58] But for now, I think the most likely outcome is that it just kind of continues to slowly bleed into the regression band.
+[70:38] The reason why I don't think it's going to be a faster drop is because retail didn't fumble in at the top like normal.
+[71:22] Again, you said it, we topped on apathy, not euphoria.
+[71:43] When you do that, you don't get these, you know, catastrophic drops.
+[72:20] You more so get these slower bleeds into the regression band, which is exactly where I think we are right now.
+[72:51] And so perhaps we'll look back at this in many, many years and realize why Ethereum didn't go anywhere for so long.
+[73:16] It was because we simply had to wait for this logarithmic regression trend line to eventually catch up.
+[73:40] At least that's hopefully what what plays out.
+[73:55] So those are generally my views on Ethereum.
+[74:10] If you look at the year-to-date ROI of Ethereum, um, if you look here at at the year-to-date ROI of ETH in 2026 and you compare to 2022, it doesn't look that different, right?
+[75:51] It it just kind of is is bleeding bleeding out a little bit.
+[76:18] There it is in 2018.
+[76:21] In fact, right now, in 2026, you could argue that perhaps it's tracking the average of uh 2022 and 2018, right?
+[78:32] You can actually see it's it almost looks like it's tracking down somewhat.
+[78:44] That's 28 that's the average of the last two bear markets and then the green line is where Ethereum currently is.
+[80:12] Now arguably you could make the same comparison for the the QT chart.
+[80:54] I don't have that chart on the website.
+[81:04] Maybe it would be worth adding it for Ethereum because we just have it for Bitcoin right now.
+[81:22] Perhaps we can add it for Ethereum to kind of see that same type of decline.
+[82:04] That's where I think we are right now, right?
+[82:06] Like I think Ethereum is going to is going to, you know, it's going to try to get above the bull market sport, but I don't think it's going to have a lot of success, at least for the first half of this year.
+[82:40] Maybe by the second half, it could it could start to show a little bit more strength, but for now, I think it's going to be facing a losing battle as it slowly bleeds back into the regression band.
+[83:19] Perhaps down here it can find more buyers and then we can go higher into the next cycle and potentially follow that Monero chart and potentially follow the Tesla chart just delayed.
+[84:10] The reason it's delayed is because Ethereum is is exposed to the market risk that Bitcoin provides whereas Tesla is not.
+[84:57] So that's the difference between the idiosyncratic risk and then the market risk.
+[85:06] I'm treating Bitcoin as the market.
+[85:12] Obviously, Bitcoin is the market.
+[85:14] It's more than just Bitcoin, but Bitcoin obviously does have a big plays a big role in the overall risk in crypto.
+[85:23] If Bitcoin's going down, a lot of cryptos are going down, and if Bitcoin's going up, a lot of cryptos are going up.
+[85:36] Um this cycle, what happened is when Bitcoin would go up, cryptos would go up, but they would only, but then they would drop back down.
+[85:53] So what happened with Bitcoin this cycle is Bitcoin would go up like this, and alts would do something like this, right?
+[86:00] Where they didn't really go anywhere.
+[87:31] Like it always felt like alt season to people because alts were always going up when Bitcoin was going up, but it's just they were they were just doing the same thing they'd already done.
+[88:00] And so what happened is Bitcoin went up, alts went nowhere, and now Bitcoin dominance is so much higher.
+[89:22] Right?
+[89:25] So that's where I am on this market.
+[90:05] I I I think that, you know, while it's not impossible for for new all-time highs to come sooner, I think the base case has sort of shifted away from that idea and more towards the idea of, look, the time for Ethereum to put in all-time highs has come and gone.
+[90:47] We did get one all-time high.
+[91:07] Now we're stuck in the regression band for a while and then hopefully we can bet out of that next cycle.
+[91:15] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up and check out Into The Cryptoverse Premium at into the cryptoverse.com.
+[92:07] Uh if you're curious about, uh, different types of access, you can also check out my new website, BenjaminCowen.com.
+[92:13] We offer a lot of different things.
+[92:16] You can actually get a link to the Into The Cryptoverse platform from here, but also we have, uh, if you want to reach out to collaborate, uh, or have me speak somewhere or anything like that, make sure you guys check that out.
+[92:50] Links in the description below.
+[92:52] Thank you guys for tuning in.
+[92:54] Subscribe, and I'll see you guys next time.
+[92:58] Bye.

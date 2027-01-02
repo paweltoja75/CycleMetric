@@ -1,0 +1,105 @@
+{
+ "_video": {
+  "id": "T5fPX-aqkjc",
+  "title": "Stock Weakness Through End of Year",
+  "published": "2026-12-12"
+ },
+ "_model": "gemini-3.7-flash",
+ "mowi_cowen": true,
+ "typ": "spekulacja",
+ "typ_dlaczego": "Tytuł i miniatura zapowiadają słabość akcji do końca roku, a sam Cowen w podsumowaniu nazywa to swoją wątpliwą spekulacją (dubious speculation).",
+ "pewnosc": 75.0,
+ "nastroj": {
+  "tygodnie": null,
+  "cykl": null
+ },
+ "prognozy": [
+  {
+   "co": "S&P 500 pozostanie słabe do końca roku i możliwe, że zaliczy jeszcze jeden spadek",
+   "scenariusz": "inne",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "what I think is the most likely outcome for the stock market, is to continue to show weakness into the end of the year",
+   "cytat_ok": true,
+   "czas": "07:40",
+   "od": "2026-12-12",
+   "do": "2026-12-31",
+   "okno_z": "podal",
+   "warunek": "",
+   "sprawdz": {
+    "a": "sp500",
+    "typ": "koniec_nizej",
+    "prog": 7066.0
+   }
+  },
+  {
+   "co": "Dolar DXY wzrośnie do poziomu 106-107 pkt",
+   "scenariusz": "dolar_wyzej",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "mozliwe",
+   "p_podane": null,
+   "cytat": "there could still very well be a a further correction in stocks before the end of the year as the DXY, the dollar continues to potentially rally up to that 106 level.",
+   "cytat_ok": true,
+   "czas": "06:40",
+   "od": "2026-12-12",
+   "do": "2026-12-31",
+   "okno_z": "podal",
+   "warunek": "",
+   "sprawdz": {
+    "a": "dxy",
+    "typ": "dotknie_wyzej",
+    "prog": 106.0
+   }
+  },
+  {
+   "co": "Giełda akcji odzyska siłę na początku 2027 roku",
+   "scenariusz": "akcje_wyzej",
+   "strona": "tak",
+   "stosunek": "wierzy",
+   "slowo": "prawdopodobne",
+   "p_podane": null,
+   "cytat": "we might see continued weakness uh for the next two or three weeks and then probably renewed interest in the stock market perhaps early in 2027.",
+   "cytat_ok": true,
+   "czas": "10:14",
+   "od": "2027-01-01",
+   "do": "2027-03-31",
+   "okno_z": "wynika",
+   "warunek": "",
+   "sprawdz": {
+    "a": "sp500",
+    "typ": "koniec_wyzej",
+    "prog": 7066.0
+   }
+  }
+ ],
+ "wzorce": [
+  {
+   "klucz": "midterm_akcje_korekta",
+   "lata_tak": [
+    2014,
+    2018,
+    2022
+   ],
+   "lata_nie": [],
+   "cytat": "This was in line with the last three mid-term years, and you'll see again that the stock market had a correction at the beginning of the year... And what we said was expect a 10 to 20% drop at the end of the year."
+  }
+ ],
+ "analogie": [
+  {
+   "rok": 2018,
+   "waga": 90.0
+  }
+ ],
+ "zmieni_zdanie": [],
+ "rozliczenia": [
+  {
+   "co": "Korekta na akcjach 10-20% pod koniec roku midterm",
+   "wynik": "trafione",
+   "lekcja": "",
+   "cytat": "And what we said was expect a 10 to 20% drop at the end of the year. Now, it's already dropped 12%, so I think we can at least check that off"
+  }
+ ]
+}

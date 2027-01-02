@@ -1,0 +1,317 @@
+[00:00] Hey everyone and thanks for dropping back into the Macroverse.
+[00:05] Today we are going to visualize the business cycle.
+[00:10] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up and check out BenjaminCowen.com if you have any inquiries, if you want to reach out, or if you want to read the recent report that we published about a week ago now, the Macro Risk Memo, which I think does a pretty good job of outlining my thoughts on where we are in the business cycle.
+[00:36] Okay?
+[00:37] But in this video, I want to go through through a thoughtful exercise on how we can better visualize them.
+[00:46] The reality is that a lot of Millennials, like myself, haven't really experienced a full business cycle.
+[01:00] If you were born in the 90s, which I was, if you were born in the 90s, then you haven't really been an adult when the business cycle, when the last major business cycle played out.
+[01:23] Now, just because we haven't really seen one, yes, there was the pandemic, but that's not really the same thing.
+[01:34] Just because we haven't seen it, doesn't mean it won't ever happen.
+[01:41] So what I want to do is try to better visualize them.
+[01:48] Now, one of the really interesting things is just when you look at the S&P 500 and we're looking at monthly candles going all the way back to the 1870s, what do you notice?
+[02:08] One of the things we could argue is that a lot of business cycles end with a recession.
+[02:21] The hard part, the tricky part, the part that so many people get wrong is predicting when that will actually end, because the reality is no one really knows.
+[02:44] It used to be more common for recessions to occur.
+[02:51] The green shaded regions on this chart are representative of recessions in the United States.
+[03:00] You can see back in the 1880s and 1890s, basically just the 1800s, recessions were really common.
+[03:22] You know, to to to pretend like they could never happen would have seen would have been so far-fetched that I imagine the idea of pretending like they never happened would just been completely dismissed because you can see they happened very, very frequently.
+[03:58] When you look at this chart, it kind of makes you realize how, if you always assume that patterns repeat themselves, how so many people before us would have gotten wrecked looking at some of these charts.
+[04:22] I want to give you an example.
+[04:24] Look at this period over here in the, you know, in the 1900s when the market was just going sideways, and then we had a big move up, and then there was this drop.
+[04:54] Now, imagine in the 60s where we saw something similar, right?
+[05:07] Where we were just going sideways for a long time, into the 70s, going into the late 70s and then 80s, and then we got a big move up, and then we got a drop.
+[05:25] Now, you could argue that a lot of people after this drop in 1987 might have said, "Oh, what if that's the same thing as this drop before we just go lower?"
+[05:37] After all, there's a lot of similarities, right?
+[05:43] You go sideways for a long time, you go up, and then you crash.
+[05:54] Sideways for a long time, you go up, and then you crash, but wait, the market continue to go up.
+[06:06] So, you can't really look at prior patterns and then assume they have to play out.
+[06:14] Now, with Bitcoin, for whatever reason, it tends to respect four-year cycle, as we've talked about many times, but the S&P has respected it as well, many, many times.
+[06:36] But when you look at the way this has gone, recession, recessions used to be a lot more frequent back over in the 1800s and going into the early 1900s.
+[07:07] But then, you can see they started to become less and less common, right?
+[07:14] They're just not nearly as common through the 40s and the 50s.
+[07:23] They became something that still occurred, but not nearly as frequently.
+[07:33] Back over here, they were occurring basically every two to three years, it seems.
+[07:44] Once we got into the 40s, it it, you know, it spread out to maybe like 3 to 5 years on average.
+[08:04] And then, once we got to the 60s, you can see it took almost a decade, and we had we had several in a row back over here in the 70s and early 80s.
+[08:31] But then, after that, a lot of things changed, because then we went from 82 to 90 to 90, eight years, and then we went from 91 all the way into 2001, so 10 years, and then from 2001 to 2008, so seven.
+[09:13] Now, from 2009 to 2020, 11 years, but look how short-lived that was.
+[09:34] Now, the argument for why it was so short-lived was because we just simply turned the money printers on.
+[09:50] Now, this is not the best visualization.
+[09:59] So what I want to do is show a formula that I think does a pretty good job of helping us better visualize the business cycle.
+[10:20] Now, I have done a video on this before.
+[10:26] We've had at least one or two dedicated videos on it, but simply if you look at the S&P 500 divided by the unemployment rate, squared.
+[10:56] So, the reason why we're squaring the reason why we're squaring the unemployment rate in the in the denominator is because we want to really punish the metric for creating, make really make it start to drop if the unemployment rate goes up.
+[11:39] Because, historically, when the unemployment rate starts to go up, that's when you lead into the final phases of the business cycle.
+[11:54] They can still play out over years, but it is still, in fact, playing out.
+[12:01] So, we're going to punish unemployment even more.
+[12:12] When it goes up, it matters a lot.
+[12:16] So, divided by the unemployment rate squared.
+[12:28] Now, the labor market is only one part of the equation.
+[12:41] If you guys remember, the Federal Reserve has two mandates.
+[12:51] The first, the one the first, the first one we just mentioned is the labor market.
+[13:00] The second one is inflation.
+[13:09] So, now we're going to multiply this by the inflation rate in the United States.
+[13:28] So, now we have the S&P 500 divided by the unemployment rate squared, now we're multiplying by inflation.
+[13:58] We're multiplying by inflation.
+[14:02] And then that leaves one final thing, the tool that the Federal Reserve uses to control both the unemployment rate and inflation, and that is, you guessed it, interest rates.
+[14:38] We're multiplying by that, too.
+[14:41] Now, when we look at the metric this creates, what you'll notice is that it creates a fairly common pattern.
+[15:10] Now, unfortunately, we don't have the data, you know, for some of this stuff going back to the 1800s, but it does look like TradingView has all the data going back to the 1970s.
+[15:37] What's interesting is when you look at this, you can see that you can really clearly visualize the business cycle, right?
+[16:08] Where things start to get elevated, right?
+[16:15] Where things start to get out of hand, we go into some bubble-like behavior, but then a recession brings this curve back down to that horizontal level.
+[16:47] So, that was the sort of the business cycle in the early 70s.
+[16:55] And then we had another business cycle here going into the 80s, and then ultimately we had one recession, it wasn't enough, two recessions to bring us back down, okay?
+[17:34] Things kept going on, no recession throughout here because there was not really any bubble-like behavior.
+[17:54] Then we went up, and guess what?
+[18:05] A recession brought us back down, and then that was the business cycle in the late 1980s that ended with a 1990 recession.
+[18:29] Then in the 90s, we had this business cycle that really started to pick up.
+[18:41] And at this point, by 1998, it was already pretty similar to what we had already experienced in prior business cycles in terms of how elevated it was.
+[19:12] But then what happened?
+[19:16] Then we had the dot-com bubble, where things really picked up, and then we had a major crash, okay?
+[19:35] And then we started into the next business cycle.
+[19:42] And guess what?
+[19:45] How do we go back down?
+[19:48] Via a recession.
+[19:54] So you can see that all of these business cycles ended with a recession, and that is what brought valuations back down to more reasonable levels.
+[20:25] The main difficulty that investors have faced for the last several years is that in a lot of ways, like we know that valuations have been pretty high.
+[20:53] That's never been the argument, the argument is not our valuations high, the argument is, is well, they go higher.
+[21:07] You know, because the last thing people want to do is just sit on the sidelines for several years.
+[21:18] Now, if we continue, you can see that there is this business cycle here that really started to turn into bubble-like behavior in 2016, 2017, 2018.
+[21:51] And guess what?
+[21:55] The pandemic-induced recession brought it back down, which brings us to where we are today.
+[22:25] We had a massive amount of money printing.
+[22:40] Interest rates went to zero, right?
+[22:58] And then you can see what happened.
+[23:03] It led to this.
+[23:09] Now, this might seem out of the ordinary, but to some degree, you can see that the extent from which business cycles are getting off of this lower line down here, generally has been going up.
+[23:44] Okay?
+[23:46] So, I mean, again, I know the y-axis doesn't necessarily mean anything because of all the metrics that go into it.
+[24:00] But if you just bear with me for a moment and we put a price label on all of these, and we just look at this not in terms of like what the number means, but just relative to other numbers.
+[24:26] That was 473 or so, that was 821, then 619, then all the way up in the dot-com era, 2,400.
+[24:51] That one was 1,370, 1304.
+[25:01] So, the levels that things are getting extended have already increased in the past from 470, 820, to 2,400, the last two haven't been as big.
+[25:31] This one has gone all the way up to 10,000, right?
+[25:48] So, what's interesting is when you look at the the difference between 1974 and 2000, that's about a 5 to 6x difference from that peak to that one right there.
+[26:14] And then from this one, 2000, to the current one we just hit at 10,000, that's also about a 5x, 4 to 5x move, right?
+[26:35] I mean, really, it's about a 4x move, but I don't I mean, I didn't get the numbers exactly.
+[26:45] I don't know if I if I, you know, got it perfectly.
+[26:54] But let's just call it somewhere between a 4 to 5x move.
+[27:01] So, it's not like this is completely new.
+[27:07] It just feels this bubble feels crazy because compared to these other ones, it looks crazy.
+[27:21] But in the dot-com era, I mean, I have to imagine that that this bubble felt gigantic compared to the other ones.
+[27:44] Now, here's the thing, and this is where some people might get tripped up a little bit.
+[28:01] Not every period where the market goes back down to the lows is characterized by a catastrophic recession.
+[28:34] It's not.
+[28:38] Even though it might seem like it is, it's not.
+[28:46] And I want to show you what I mean.
+[28:50] Okay, I want to show you what I mean.
+[28:55] If you were to overlay the S&P 500 onto this chart, what you'll see is that there are times when the stock market corrects 50% in order to get back down to the lows.
+[29:43] That happens, right?
+[29:46] But in the 90s, in order to get back down here, the market just had a a 20% correction.
+[30:22] Not all that bad, right?
+[30:26] And and, you know, it's not like as well, it's not like the market has to bottom when we get down here, because remember, the market is forward looking.
+[31:02] The market often bottoms before the end of a recession, right?
+[31:26] So, if you look at where the market bottomed, it's not always that clear.
+[31:47] Does it sometimes bottom when it gets to the horizontal line?
+[32:13] Yes.
+[32:16] Sometimes it bottoms a little bit later.
+[32:27] Sometimes you can see here, if you'd waited for it, the bottom would already come and gone.
+[32:48] And that brings us to the idea of soft landings versus hard landings.
+[33:14] Okay?
+[33:18] In 2000, it was a hard landing.
+[33:34] In 2008, it was a hard landing.
+[33:48] Arguably, 2020 was a hard landing, too, even though it was relatively short-lived.
+[34:04] 1990 to me, I mean, I'm sure at the time it felt bad, but really that looks more like a soft landing, you know, where, yeah, the market dropped 20%, but so what?
+[34:49] I mean, it'd been going up a lot.
+[34:53] Um, and it continued to to to do well.
+[35:01] So, the point is, is how do how do we go from where we are right now back down here to then get into the next phase, into the next business cycle, right?
+[35:48] Because you could argue that this business cycle in terms of the extension, the the it was here back in late 2022, early 2023, in terms of just how crazy things got with inflation and the unemployment rate being so low, again, this is not the stock market.
+[36:26] What's going on in the economy is a little bit different than what's going on in the stock market.
+[36:39] Now, ever since then, the Federal Reserve has tried to engineer a soft landing.
+[37:05] So, they're slowly unwinding things, very, very slowly.
+[37:16] And for a long time, the higher risk assets within each asset class lead to the lower risk assets within each asset class, because we've been under tighter and tighter monetary policy.
+[38:00] And liquidity isn't flowing as much as it once did.
+[38:10] And so when that happens, a lot of zombie a lot of zombie companies die out.
+[38:28] A lot of things that have no value die out, and they bleed to things that do have value.
+[38:50] And that's why if you go further up the risk curve, a lot of altcoins have been bleeding to Bitcoin for years.
+[39:20] And since July, Bitcoin has been bleeding to the stock market, and for a while, the stock market has been bleeding to gold.
+[39:41] So, we're basically rolling down the risk curve as the business cycle goes on.
+[40:10] The problem is that we run the risk of a hard landing in every case.
+[40:53] We never know until after if it's going to be a hard landing or a soft landing.
+[41:14] There are examples in history where we did have soft landings.
+[41:31] However, just because that's the case, doesn't mean we can't be on the lookout for a potential hard landing.
+[41:59] One other thing to consider is that a lot of times when the market tops out, it tops out over a long period of time, okay?
+[42:31] Think about six to 12 months where the market just doesn't really go anywhere.
+[42:47] And then from there, the market then starts to drop because the buyers get exhausted and the business cycle has turned.
+[43:27] Bitcoin has already gone through that, right?
+[43:40] If you look at Bitcoin, you can see that Bitcoin has basically went nowhere for a year, and now that weakness is really starting to show up.
+[44:11] The argument is what if Bitcoin is further up the risk curve than the stock market, which it is, um, in my opinion, then it means that what's happening with Bitcoin could eventually make its way over into the stock market.
+[45:07] Now, the things to look for in the stock market would be the same things you saw with Bitcoin where the market just doesn't go anywhere for a while.
+[45:32] Now, it is starting to look like that.
+[45:41] It doesn't mean we can't inch higher, but really, I mean, the S&P was at the same price as back in October.
+[46:01] So, it's already been about, I mean, we're getting close to half a year within just a month or two.
+[46:17] And so I just want to put this on everyone's radar because the business cycle can take a really long time to play out.
+[46:42] In fact, if you were to overlay, if you were to look at the at the S&P 500 in terms of the money supply, I want you to think about this and I don't I don't expect this fractal to play out.
+[47:20] I want to be clear.
+[47:23] It's not going to play out exactly the same way that it did back then.
+[47:33] But when you look at at some of these charts, you can see just how similar the business cycle sometimes is.
+[47:53] And even the 20% drop that we got back in 1998 from the 1996 low lines up with the the 20% drop we got in February to April of 2025, when you take that 2022 low.
+[48:38] And then ultimately, what happened back then is that the market got a correction around now, went back up again, and then ultimately everything fell apart.
+[49:27] Now, to be completely honest, I don't think that this is the best comparison.
+[49:43] I don't, and I don't think it's going to play out like it did in the .com era.
+[49:57] I think it's going to do something slightly different.
+[50:02] I think a better way to look at this chart is to look at the S&P divided by gold, because in that case, it makes it look more like 2008 or 1973, when the stock market broke down against gold, and you can see that the stock market's doing the same thing against gold right now.
+[50:57] Now, every time, I not every time.
+[51:06] Both times that this has happened, it was a warning sign for stocks, both times, in 2008 and 1973.
+[51:30] It was a warning sign for stocks, and they eventually did fall.
+[51:41] That's what's happening right now.
+[51:46] So, we already know that midterm years are some of the weakest times in the stock market.
+[52:05] The year-to-date ROI, if you look at the year-to-date ROI of stocks, if we look at say the S&P 500, if we look at what's going on here so far in 2026 and add the average of prior midterm years, the weakest point is late Q3, early Q4, which by the way happens to be when Bitcoin bottomed last cycle.
+[53:14] In Q4, and it also happens to be when the S&P bottomed in October of 2022.
+[53:40] October is actually a really common month for the S&P to find a low.
+[53:50] If you go back and look in the 1970s, you'll see that there was an October low in um 1974 and in 1966.
+[54:33] In 1970, it was a May low.
+[54:43] So, you can see that those are the times where it, you know, some of that some of that seasonality can really start to play out and the midterm years often are the weakest points, um where the stock market tends to go down.
+[55:40] So, I just want people to think about the business cycle in general, and when you look at the S&P 500 divided by the unemployment rate squared, times the inflation rate year over year and times interest rates, what you'll notice is that we have a pretty good way to visualize the business cycle.
+[56:56] And up until this point, everything's being unwound in a process that has kept the economy afloat.
+[57:51] Things haven't turned bad.
+[58:04] How do we go from where we are now on this metric to back down here without inducing a recession?
+[58:34] That's the hard part.
+[58:37] The other hard part is remembering that these business cycles can take place over really, really, really long periods of time.
+[59:16] And in the 1990s, if you were to overlay interest rates onto this chart, they were lowering rates, and then they ended up having to raise rates, and then that is ultimately what ended the business cycle.
+[60:39] So, you have to sometimes wonder, you know, is it is it just going to go straight down, or is there a chance it could go down and then pop up for a while as they lower rates, but then they figure out they have to maybe raise rates because they lowered rates too quickly, and then it could drop?
+[61:01] There's been plenty of times in history where it doesn't just go straight down and it takes a while to get there and even in the 2000s, it started to go down and then held on for a few more years before it eventually collapsed.
+[62:03] So, I think the way to think about it is like this.
+[62:10] This is how I think about it and I just want to be clear um because I have you know, this is truly my first real business cycle, right?
+[62:38] This is really the first one.
+[62:42] I don't really consider the pandemic to be a full business cycle.
+[62:53] Um, technically it was, because it ended with a recession.
+[63:07] So, technically this is my second one as an an adult.
+[63:23] I mean, technically speaking, I was an adult in 2008, but barely, right?
+[63:44] Barely.
+[63:48] So, this is my second business cycle, but I feel like the first real business cycle, you could argue that the one that we had here in 2019 could have played out in a in a very negative way and a very long and drawn out way, but we actually got a crisis that ended it.
+[64:49] In 2007, 2008, we got a crisis that ended it instead of just being the slow drawn out thing.
+[65:10] If you look at the 80s, sometimes it just is more of a slower drawn out thing where you don't have to have a 50% drop in the market.
+[66:23] We've done a pretty good job so far watching this thing slowly come down.
+[67:00] And as long as they can slowly come down, then it's always possible we get that soft landing.
+[68:04] But I have to be honest, right?
+[68:10] There's a lot of uncertainty right now in in the markets worldwide.
+[68:53] And frankly, to just put it as clear as I can, markets hate uncertainty.
+[69:46] We recently added to the website the global the World Uncertainty Index.
+[70:27] And when you look at the World Uncertainty Index, it's basically higher than it's ever been, with this thing going back to 1990.
+[71:22] So, that's one of the reasons I'm not I'm not that sure that we're going to be able to go through the next couple of years completely unscathed from all this uncertainty that we're getting.
+[71:59] Um, and I I I do feel like there's a part of me that that could see this whole business cycle playing out within the next couple of years, right?
+[73:29] Like my my base case at this point is that the current business cycle ends within the next two to three years and then that starts a new one.
+[74:10] That is my base case for now.
+[74:44] Could it could it be over in 2026?
+[75:18] Yeah, it's possible.
+[75:32] There's a chance that it it starts to be over and then we get a new chair of the Federal Reserve in a few months, they lower rates and they kind of kick the can down the road for a little bit.
+[76:18] To be completely honest, I I think the Federal Reserve could lower interest rates by 50 basis points and not really have any severe consequences for doing so.
+[77:15] In fact, it might be a an okay idea to do that, uh because we are starting to see weakness in the unemployment rate.
+[77:24] We're starting to see that weakness show uh in the labor market.
+[78:15] The times when you get the largest drops are when the unemployment rate really starts to go up in a non-linear fashion.
+[78:51] So, if we were to just simply look at the unemployment rate, what we want to avoid is a scary moment where it just becomes non-linear and goes up far quicker than a lot of people are thinking it's going to.
+[79:47] Now, for years, the unemployment rate has been trending higher, and for years, hiring has trended down.
+[80:55] Hires have trended down.
+[81:04] You can see that's been trending down for a long time.
+[81:22] Uh quits have been trending down.
+[81:27] People don't want to quit their jobs because they're having a hard time finding a new one.
+[81:40] Job openings have been trending down as well, and they've really started to drop recently.
+[82:13] So, the weakness is already there in the labor market.
+[83:27] But the reason why the unemployment rate hasn't entered into that non-linear trajectory is because the stock market hasn't really started to durably sell off.
+[83:58] If the stock market were to drop 10%, 15%, 20%, then that would likely begin the negative feedback loop that would start with layoffs, but then those layoffs lead to less demand, which then mean those companies that laid people off make less money, which then leads to more layoffs.
+[86:06] And when people aren't hiring, hiring is already low, job openings are already low, if that part of the process begins, then it could quickly lead into that negative feedback loop.
+[88:05] So, how do you plan for something like that?
+[88:14] Because, you know, to some degree, it could happen this year, or it could happen in three years.
+[89:01] I don't know.
+[89:12] My guess is that it'll happen before 2028 is over.
+[89:33] That's my guess.
+[89:45] The way I'm doing it, the way I'm planning for it, and I know it's easy to kind of like look at this stuff and and make fun of it and and to say this stuff is never going to actually happen, but history has a way repeating itself.
+[90:42] You know, it it really does.
+[90:54] And so the way I do it is I I think making sure you have some investments in other things besides high risk assets makes a lot of sense, being hedged with another asset classes, we've talked about that a lot.
+[92:07] We've talked about being head hedged with metals for the last several years, having a cash position that's just earning you a small rate going into the especially in 2026 isn't always the worst idea.
+[92:59] The other sectors, by the way, one of the last sectors to stop being bullish is energy.
+[93:26] If you look at the XLE, if you look at energy and you overlay it with the S&P 500, what you'll notice is that energy tends to top out after the S&P does.
+[95:11] In fact, if you look at the um the 1990 business cycle, what you'll notice is the S&P topped out, or sorry, this is 2000.
+[96:02] The S&P topped out in 2000, uh March, and then a slightly lower high in August, but the XLE continued to go up until the recession hit, until there was no denying the recession.
+[97:17] In the 2008 financial crisis, the stock market topped in October of 2007, XLE continued to go up into May of 2008 until it was clear we were in a recession.
+[99:11] What's going on now?
+[100:03] The XLE is going up, the S&P is stalling out.
+[10:11] It's all happening again.
+[10:20] It's just over a very long time period.
+[10:32] Now, fundamentally, why does energy stay bullish longer than the whole market?
+[11:00] Well, I think you could argue that our energy demands are only going to grow.
+[11:15] So, the only way that energy really starts to sell off is if there's a massive recession.
+[11:51] If there's a big recession, then that could temporarily drop demand for energy.
+[12:12] Um, if if a lot of businesses are closing and people aren't spending as much money, and and people aren't traveling as much, right?
+[12:35] That could lead to lower energy costs.
+[12:59] But when now we're in this AI boom, there's clearly a demand for energy.
+[13:46] So, what would take it?
+[13:51] What would take what what would what would it take to actually slow that demand?
+[14:13] It would take a recession.
+[14:16] And that's often why the energy market stays bullish far longer than the index as a whole.
+[15:19] That's one of the reasons.
+[15:35] Is because our energy demands are only ever going to grow.
+[15:53] And so, the market, market participants have to be pretty sure there's no there's only one outcome and it is a recession for energy to start to drop in to that recession.
+[17:08] Now, that doesn't mean energy never drops.
+[17:28] It can.
+[17:30] It just it's the last thing to drop.
+[17:39] One of the last things to drop going into a recession.
+[17:53] And oftentimes it tops in the recession.
+[18:24] I mean, in 2008, the S&P had already topped out half a year before, and energy was still going up.
+[19:12] So, we're in a year where with respect to a lot of markets, cash is a good alternative.
+[20:10] That doesn't mean there are not other good investments.
+[20:30] You just have to know where to look.
+[20:37] Now, again, if you want to read it out this stuff further, I would recommend going to the website, BenjaminCowen.com.
+[21:13] You can go to reports and you can download the macro risk memo for February.
+[21:56] We talk more about where we are in the business cycle and positioning and that sort of stuff.
+[22:45] And if you want to reach out for any inquiries or anything like that, you can do so, um, on the on the main home page.
+[23:25] Um, so make sure you guys check that out.
+[23:36] And thank you guys for tuning in.
+[23:44] If you do want to join the, uh, ITC premium, you can do that.
+[24:19] Links in the description below and you can use the coupon code ITC50 at checkout to get 50% off your first month.
+[24:49] That's more of an ongoing thing.
+[25:01] Uh, but the, this website is more of a, of a macro thing and, and more macro thinking and where we are within the business cycle.
+[25:52] And here's the thing.
+[26:16] If you're a millennial and you've never experienced one, if you've never gone through one, I, I, I think it makes some sense to, to at least somewhat prepare.
+[27:18] I'm not saying go all in on the idea.
+[27:32] I'm just saying, make sure you have something set aside so that if the hard landing ever does happen, you can come in and buy up the market and then be set for the next business cycle.
+[29:08] That's the ideal outcome if a hard landing happens.
+[29:26] If you're a 100% into the market and a hard landing happens, you're kind of stuck, right?
+[30:11] You're kind of stuck, and then you you just kind of have to wait for a while.
+[30:33] That's why I think being somewhat hedged for this outcome makes a lot of sense.
+[31:07] And right now, the S&P 500 is still basically at all-time highs.
+[31:54] You know, I mean, it's just within a few percent of the all-time high.
+[32:10] In fact, if the S&P were to rally 2%, less than 2%, a little over 1%, we'd be at another all-time high.
+[32:55] So, but this is a fair time, I think, to give a warning about, about this potential idea.
+[33:40] It's not like I'm waiting for the S&P to drop 30% and then be like, "Oh, hey, this might be an issue."
+[33:57] No, it's at an all-time high.
+[34:11] The time to make the consideration, I think, is now, to just make the consideration.
+[34:39] So, those are my thoughts.
+[34:52] I hope this has been a good way to visualize the business cycle.
+[35:48] If you're a millennial like I am, and we truly are going into the final stages of the business cycle over the next one to two years, then make sure you're prepared.
+[37:05] To how to how how you can handle that, because if you can handle it well, right, the business cycles, we're going to go through many of them, right?
+[37:37] If you're, if, if you are a millennial, we're going to see several of them.
+[37:58] If you're an investor, you're going to go through several bear markets and you're going to see some recessions in your lifetime.
+[38:29] Okay, it's going to happen.
+[38:43] It's just a matter of when.
+[39:03] No one knows when, but they'll happen.
+[39:27] And so what I think it make, I'm not saying go all in on the idea.
+[39:51] I'm just saying, be hedged for the outcome because if it happens, it can then really set up your future self.
+[42:10] Because then you can come in, you know, during a potential hard landing, it allows you to scoop up a lot of cheap things, and then you just don't have to worry about things for a while.
+[42:47] You know, I mean, think about how nice it would have been, um, in 2008, if you weren't all in on the market, and you had a little bit.
+[43:40] And maybe there's some parallels between this over here and and what we're maybe seeing now.
+[44:19] I mean, you have a a low in 2002 and then another low in 2008.
+[44:48] Okay?
+[44:50] This was a low in 2022, maybe the next major low is 2028, 2029, I don't know.
+[45:32] The the really the low was in 2009.
+[46:00] So, that's why I'm wondering, I mean, like I I I think it's there's some runway, right?
+[46:40] I I'm not saying it's all going to stop.
+[47:20] It all has to stop immediately.
+[47:28] But when you get to the tail end of business cycles, the market starts to stall out and it just doesn't really go anywhere for several months.
+[49:03] And I'm arguing that we're getting pretty close to that point up here.
+[50:11] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up and again, check out the website at BenjaminCowen.com.
+[51:19] Thank you guys for tuning in.
+[52:10] I'll see you next time.
+[52:16] Bye.

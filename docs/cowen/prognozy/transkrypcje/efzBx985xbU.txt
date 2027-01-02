@@ -1,0 +1,121 @@
+[00:00] Hey everyone and thanks for jumping back into the macroverse. Today, we're going to continue visualizing the business cycle to try to put all the pieces together so that we can better understand what the markets are doing right now and why it is happening.
+[00:19] If you guys like the content, make sure you subscribe to the channel, give the video a thumbs up and also check out Into the Cryptoverse Premium at intothecryptoverse.com.
+[00:35] If you want to read more about the business cycle analysis that I put out, I would encourage you to go to benjamincowen.com, go to the research report tab, the report tab and you'll see three macro risk memos that you can read.
+[01:08] The first one over here in January is mostly based on crypto. The second one was based on sort of macro, and then the last one was more so based on how we see risk cascading through the market.
+[01:34] Now to give you a brief synopsis, we have to sort of realize that while this cycle for Bitcoin was the same as other cycles, while it was basically the same in the sense of like when it topped, the fourth quarter of the post-having year, and you can see that just by looking at the Bitcoin chart, how every Q4, every post-having year, Bitcoin finds a top.
+[02:12] Q4 of 2013, Q4 of 2017, Q4 of 2021, and of course Q4 of 2025.
+[02:29] So in a lot of ways this cycle was the same as it always ever was, but in other ways it was completely different. And in some of those ways that it was completely different, you can only understand it by looking at other metrics, not just the price.
+[02:59] One of those metrics that you can look at is the social interest, right? So you can see that the social interest of crypto has been trending down since May of 2021.
+[03:22] You can also see that the advanced decline index of the top 100 cryptocurrencies has been trending down since 2021.
+[03:45] Um here it is, the advance decline index of the top 100 cryptocurrencies has been trending down since about November of 2021.
+[04:06] So in a late business cycle environment, the stuff that goes down first is the is the excess, it's the frothiest stuff and crypto is the furthest up the risk curve in a lot of ways, right?
+[04:36] It's the furthest up the risk curve that you can get. And if you don't believe me, just look at how many of the platforms um that allow you to buy and sell cryptocurrencies have pivoted over to other markets since crypto's interest has been fading for the last, let's call it five years now.
+[05:13] That doesn't mean it'll never come back, it just means that we are in fact a late business cycle environment.
+[05:27] So when you think about when Bitcoin topped, it looks like it always tops in Q4 and it does, but when you look at social interest, you can see, and if we color code Bitcoin by social interest, you'll see that we topped on apathy rather than euphoria.
+[06:05] The only other glimpse in history where this happened where we had a top on apathy was in fact in 2019.
+[06:21] Now the reason why this is interesting is because the 2019 top did not correspond to a four year cycle top, but sort of a mid cycle top.
+[06:44] This one corresponds to a four year cycle top. So there's there's a difference, right? We've entered into the post-apathetic top top downturn just like we did in 2019.
+[07:11] What are things that this business cycle and the 2019 cycle have in common?
+[07:23] When you look at this chart, this is the ITC business cycle chart. This chart is created by taking the S&P 500 divided by the unemployment rate squared multiplied by US inflation rate year over year multiplied by US interest rates and normalized by the money supply or M2.
+[08:04] You get a chart that looks like this. Now, throughout all of Bitcoin's history, it existed basically within a secular bull market.
+[08:29] And you can see that this metric was basically at zero after the crash we had in 2008 and early 2009.
+[08:48] So Bitcoin's entire history up until 2019 was basically in a non bubble era, right? Like we were not in a late business cycle environment at all.
+[09:18] But then in 2019, 2017 sorry, 2018, 2019, we started to get some element of a late business cycle environment and then the pandemic caused a crisis which then immediately ended the business cycle.
+[09:59] Okay?
+[10:04] So you got a glimpse of what happened with Bitcoin in a late business cycle environment in 2019.
+[10:24] We already saw what happened and we can see from the business cycle chart why it happened that way.
+[10:35] And if you remember after the 2019 top, there was not a rotation out of Bitcoin into altcoins, just like there wasn't a rotation out of Bitcoin in 2025 into altcoins.
+[10:56] And it's why Bitcoin is why altcoins bled to Bitcoin, it's why Bitcoin has been bleeding to stocks recently, it's why stocks are bleeding to gold.
+[11:15] It's because in a late business cycle environment, risk rolls down the curve rather than up the curve.
+[11:34] In an early business cycle environment, what people typically do is they start buying the things that they have long-term conviction in, and then as the markets remain bullish, they have the confidence to then go buy riskier things.
+[11:59] But the reverse is true in a late business cycle environment.
+[12:12] Now unfortunately, it ultimately takes a recession to bring the business cycle to an end, at least as what history dictates.
+[12:35] Now, there will be a lot of people out there that will go about the what about mantra, what about 2014, what about 2018?
+[12:57] The thing is is in 2014 we were not in a late business cycle environment.
+[13:09] So you didn't have to have a recession to to end the cycle.
+[13:20] We were not in a late business cycle environment.
+[13:27] You could have multiple four-year cycles within a single business cycle.
+[13:34] It doesn't have to be you have a new business cycle every four years.
+[13:40] You could argue that we've been in a business in the same business cycle since 2009 if you exclude the pandemic.
+[13:58] Right?
+[14:02] And all the major business cycles of the past, they of course ended with a recession in the United States.
+[14:15] Now the last one of course ended with a pandemic induced recession.
+[14:24] Am I suggesting that we're going to have something like that?
+[14:29] No, I'm not.
+[14:35] But the problem is that if you were to look at the labor market, if you were to look at employment statistics and the employment level, what you'll notice is that the year-over-year change in the establishment survey is almost negative, right?
+[15:10] Like it's almost negative, and we've only added 156,000 jobs over the last 12 months.
+[15:23] Now all the excess that existed in 2022 and 2023 and 2024 is no longer there, right?
+[15:42] In 2022 we were still increasing by about six or seven thousand jobs a year.
+[15:52] In 2023 you can see it was about two to three or sorry, five to six million.
+[16:04] Um in 2023 it was two to three million or so.
+[16:11] In 2024 it was like one million.
+[16:18] In 2025, you know, six hundred seven hundred thousand, but now it's all the way down to 156,000.
+[16:32] So the the fact that the labor market has not already unwound gives people this false sense of security that it never will.
+[16:53] But the contractions of the past, the major contractions of the past occurred after this metric went negative.
+[17:15] And it's very close to going negative.
+[17:21] You can see a year-over-year change in all the prior business cycles, the recession is what brought that business cycle to an end.
+[17:47] And so what I'm saying is that by looking at the business cycle chart, you can see historically the only way we go down to the lows is via a recession.
+[18:09] That doesn't mean we have to immediately have it, but it doesn't mean that it won't start soon either.
+[18:18] I think it will start within the next couple of years and it could be as it could take as long as until 2028.
+[18:36] The problem with this type of analysis is that a lot of people think that it's going to take place like tomorrow, but business cycles take place over many, many, many years, right?
+[19:04] They take place over a long period of time.
+[19:12] And so the the late business cycle environment, you could argue has already been going on for a while.
+[19:26] And you might say, well, but the markets went up.
+[19:31] Well, so what?
+[19:33] They they went up in the late business cycle environment in 1999 and 2000 as well, but then eventually you had a recession that brought things back down.
+[19:54] It's just that in a late business cycle environment, it is the lower risk assets that tend to do best within each asset class.
+[20:12] That's why Bitcoin outperformed most altcoins, that's why gold outperformed a lot of the metals, at least until somewhat recently.
+[20:29] So you can see, and it's also why the stock market, if you look at the stock market, it's been bleeding to gold.
+[20:57] And in fact, the stock market is now breaking down, it's broken down against gold just like it did in 1973 and in 2008.
+[21:20] And in 2008 we had a recession immediately, and in 1973 the recession didn't occur until the end of the year.
+[21:38] So the point here is to say, look, guys, we are in a late business cycle environment, and if you accept that, everything makes sense.
+[22:04] It makes sense why people didn't trade Bitcoin for altcoins.
+[22:15] It makes sense why Bitcoin has been bleeding to stocks and why stocks are bleeding to gold.
+[22:27] It's because people are are worried are uncertain about what's going on in the economy.
+[22:47] And when you look at something like the world uncertainty index, it's been elevated since 2024, right?
+[23:09] Right?
+[23:10] Or really early going late 2024, it's it was elevated.
+[23:25] And if you look at the economic policy uncertainty index, it's also been elevated.
+[23:36] And if you go back to the last major business cycle, other than the pandemic where it was also elevated, you can see that in the 0809 era, it was also trending higher for a while, and that's why the markets struggled for so many years.
+[24:14] So the argument here is that everything starts to make sense when you view this as a late business cycle environment.
+[24:35] And that's why it makes sense, in my opinion, to continue to fade people that are calling for things like, you know, rotations into altcoins and whatnot.
+[25:01] That is not what we typically see in a late business cycle environment.
+[25:12] That does not mean you cannot have tactical rallies, it just means that they're most likely to result in lower highs.
+[25:27] Further confirmation that it's a late business cycle environment is the liquidity risk metric that we have over at ITC.
+[25:52] And you can see this is based on policy rates, yields, the dollar strength, central bank liquidity, and funding stress proxies.
+[26:15] You can see pretty clearly that liquidity remains very tight and how this is a larger version of what we had in 2019, and it's also more similar to what we saw at the end of the business cycle in 2006 and 2007.
+[26:54] So I think this is a late business cycle environment.
+[27:07] I think that the the the excess in the labor market that existed in 2022, 2023, and 2024 is giving people confidence that it's it's it will not ever break, but we're not that far away in my opinion of the unemployment rate starting its non-linear uptrend.
+[27:54] Every prior business cycle starts off with an unemployment rate that slowly goes up and then at some point it breaks higher.
+[28:13] And the reason it breaks higher is because hiring drops first, hires are already they've been dropping for years now, right?
+[28:36] So it's hard for people to get hired and job openings have been dropping for years now.
+[28:54] So we can already see there's weakness in the labor market.
+[29:05] We already see it.
+[29:08] The the one thing that hasn't started yet are are layoffs, right?
+[29:17] Initial claims haven't started going up.
+[29:21] I don't really think it's recession territory until you see this at 300k, and it's currently at 210.
+[29:32] And if you look at layoffs and discharges, they also remain relatively low.
+[29:43] They also drop some in 2000 late 2007 before they then spike going into 2008.
+[29:56] Remember the markets are forward-looking.
+[30:03] So that's the last thing to to sort of happen.
+[30:17] And the way in which it happens is the stock market has to go down.
+[30:26] The stock market going down then leads to to layoffs if they durably go down.
+[30:44] If they just bump back up right back to the all-time highs, that's not enough.
+[30:54] But it's the stock market going down that leads to the recession and it's what leads to the end of the business cycle.
+[31:14] So this is either going to be a slow drawn out process that takes a little while longer or we might have a crisis that accelerates things.
+[31:35] It makes sense to be open-minded to how quickly this can play out or how long it could take.
+[31:49] Sometimes it can take a couple years, other times it could be over in just a few months.
+[31:59] In 1990 we had a crisis in the price of oil, and guess what?
+[32:07] The business cycle ended relatively quickly.
+[32:13] If you look at the price of oil in 1990, what you'll see is that the price of oil spiked.
+[32:56] Right, it spiked, we had a recession, and the business cycle ended.
+[33:07] But in 1990 the stock market only dropped 20 percent, right?
+[33:14] So you don't always have to have a 50 percent drop for for the for the business cycle to end.
+[33:30] You just need things to reset, right?
+[33:36] You need a crisis or it has to be a long drawn out process, which is what unfortunately happened during the dot-com era.
+[33:55] So those are my thoughts.
+[33:59] I hope that helps people understand the type of the the part of the cycle that we're in, the late business cycle environment.
+[34:16] And once you start viewing this cycle where we are right now as a late business cycle environment, everything else starts to make a lot more sense.
+[34:36] If you guys like the content, make sure you subscribe to the channel, get the video a thumbs up, but again, check out Into the Cryptoverse Premium at intothecryptoverse.com.
+[34:55] I'll see you guys next time.
+[34:59] Bye.
