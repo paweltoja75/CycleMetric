@@ -42,8 +42,11 @@ import { altDaily, HOLIDAY_ALTS } from './altHoliday';
 import { cachedAggVolume } from './aggVolume';
 import { cachedBigTech } from './bigTechCapex';
 import { BOT_TYPES, cachedBot, dayT } from './botData';
-import { cachedCbbi, cachedExBal, cachedHashrate, cachedStables, cachedWooCvdd } from './chainExtra';
+import { cachedCbbi, cachedExBal, cachedDifficulty, cachedHashrate, cachedStables, cachedWooCvdd } from './chainExtra';
 import { cachedBasis } from './cmeBasis';
+import { cot, dexFunding, flow } from './extraFeeds';
+import { cvd, medianPath, perpShare } from '../math/signals0201';
+import { allHikes } from '../features/cycles/fedCycleView';
 import { moodSeries } from './cowenOdds';
 import { cachedDvol, cachedOptions } from './deribit';
 import { cachedEquity } from './equityData';
@@ -64,7 +67,7 @@ import { analogsNow } from '../features/cycles/analogView';
 import { pubDates } from '../features/macro/events';
 import { diff } from '../features/macro/curveView';
 import { deflate, dollarPower } from '../features/macro/goldView';
-import { liqRiskHistory, yoyDaily } from '../features/macro/liquidityView';
+import { billGap, liqRiskHistory, yoyDaily } from '../features/macro/liquidityView';
 import { extraPts } from '../features/macro/ratesView';
 import { mriNow } from '../features/risk/mriNow';
 import { gapSeries, holidayFlows, rolling5 } from '../features/risk/onchainView';
@@ -219,6 +222,10 @@ export const SERIES: SeriesDef[] = [
   d('capit_week_median', 'Typowa droga po kapitulacji, tygodnie', '%', 'Mediana z historii, nałożona na daty ostatniej kapitulacji.', capit('W', 'median')),
   d('volume_all', 'Wolumen BTC ze wszystkich giełd', 'USD', 'Dzienny obrót BTC.', cachedAggVolume),
   d('funding', 'Finansowanie kontraktów', '% rocznie', 'Wysokie = tłum gra na wzrost na kredyt.', () => cachedLev()?.funding ?? []),
+  d('perp_share', 'Udział kontraktów w obrocie', '%', 'Wysoko = ruchy napędza dźwignia.', () => perpShare(flow.cached()?.spot ?? [], flow.cached()?.perp ?? [])),
+  d('cvd_spot', 'Zakupy minus sprzedaż monet', 'mld USD', 'CVD: suma od roku, Binance.', () => cvd(flow.cached()?.spot ?? [])),
+  d('cvd_perp', 'Zakupy minus sprzedaż kontraktów', 'mld USD', 'CVD: suma od roku, Binance.', () => cvd(flow.cached()?.perp ?? [])),
+  d('dex_funding', 'Finansowanie na Hyperliquid', '% rocznie', 'Giełda zdecentralizowana, ostatni tydzień.', () => dexFunding.cached() ?? []),
   d('open_interest', 'Otwarte pozycje', 'mld USD', 'Ile pieniędzy stoi w kontraktach na BTC.', () => cachedLev()?.oi ?? []),
   d('long_short', 'Stosunek long do short', '', 'Powyżej 1 więcej kont gra na wzrost.', () => cachedLev()?.ls ?? []),
   d('dvol', 'Zmienność DVOL', '%', 'Jakiej zmienności spodziewa się rynek opcji.', () => cachedDvol()?.pts ?? []),
@@ -249,6 +256,7 @@ export const SERIES: SeriesDef[] = [
   d('hashrate', 'Moc sieci', 'EH/s', 'Hashrate Bitcoina.', () => cachedHashrate()?.pts ?? []),
   d('hash_30d', 'Moc sieci, średnia 30 dni', 'EH/s', 'Pod średnią 60 dni = kapitulacja górników.', () => hashRibbons(cachedHashrate()?.pts ?? [])?.fast ?? []),
   d('hash_60d', 'Moc sieci, średnia 60 dni', 'EH/s', 'Druga linia Hash Ribbons.', () => hashRibbons(cachedHashrate()?.pts ?? [])?.slow ?? []),
+  d('difficulty', 'Trudność wydobycia', 'T', 'Jeden punkt to jedna korekta, co ok. 2 tygodnie.', () => cachedDifficulty()?.pts ?? []),
   d('hash_vol', 'Zmienność mocy sieci', '%', 'Jak nerwowo zmienia się hashrate.', () => hashVolSeries(cachedHashrate()?.pts ?? [])),
   d('miner_breakeven', 'Próg opłacalności koparek', 'J/TH', 'Im niżej, tym nowszy sprzęt trzeba mieć, żeby zarabiać.', () => breakEvenSeries(C(), cachedHashrate()?.pts ?? [], M('APU000072610'), HALVINGS.map((h) => h.t))),
   d('stablecoins', 'Podaż stablecoinów', 'mld USD', 'Dolary czekające w krypto. Wzrost to paliwo.', () => cachedStables()?.pts ?? []),
@@ -263,11 +271,14 @@ export const SERIES: SeriesDef[] = [
   d('etf_flow_month', 'Przepływ ETF miesięcznie', 'BTC', 'Suma miesiąca.', () => monthlySums(S('etf-flow-btc'))),
   d('etf_flow_30', 'Przepływ ETF z 30 dni', 'BTC', 'Suma ostatnich 30 dni.', () => rollingDays(S('etf-flow-btc'), 30)),
   d('etf_flow_holiday', 'Przepływ ETF w święta', 'BTC', 'Tylko sesje od 1 grudnia do 10 stycznia.', () => holidayFlows(S('etf-flow-btc'))),
+  d('cme_managers', 'Zarządzający aktywami na CME', 'BTC', 'Kontrakty netto według CFTC, raz na tydzień.', () => (cot.cached() ?? []).map((r) => [r.t, r.am] as Point)),
+  d('cme_leveraged', 'Fundusze lewarowane na CME', 'BTC', 'Minus to zwykle arbitraż z ETF, a nie gra na spadek.', () => (cot.cached() ?? []).map((r) => [r.t, r.lev] as Point)),
   d('etf_total', 'BTC w funduszach ETF', 'BTC', 'Ile BTC trzymają wszystkie fundusze.', () => S('etf-btc-total')),
   d('cme_basis', 'Baza CME', '% rocznie', 'O ile kontrakt jest droższy od BTC.', () => cachedBasis()?.pts ?? []),
   d('strategy_btc', 'BTC w skarbcu Strategy', 'BTC', 'Stan zapisany przy kolejnych pobraniach.', () => treasuryHistory()),
   // --- altcoiny ---
   d('alt_index', 'Indeks altcoinów', '0-100', 'Od 75 sezon altcoinów, do 25 sezon Bitcoina.', () => cachedAlt()?.series ?? []),
+  d('alt_breadth', 'Linia zwyżek i zniżek altów', 'monety', 'Suma dziennych różnic między altami w górę i w dół.', () => cachedAlt()?.adl ?? []),
   // --- makro ---
   d('net_liquidity', 'Płynność netto Fed', 'mld USD', 'Bilans Fed minus konto rządu i reverse repo. Rośnie = łatwiej o pieniądz.', net),
   d('global_liquidity', 'Płynność Fed, EBC i BoJ', 'mld USD', 'Trzy banki centralne razem, w dolarach.', () => globalLiquidity(net(), M('ECBASSETSW'), M('DEXUSEU'), M('JPNASSETS'), M('DEXJPUS'))),
@@ -277,6 +288,9 @@ export const SERIES: SeriesDef[] = [
   d('dollar_yoy', 'Dolar rok do roku', '%', 'Zwroty tej linii wyprzedzały dołki BTC.', () => yoyDaily(M('DTWEXBGS'))),
   d('dxy', 'Indeks dolara DXY', '', 'Siła dolara wobec głównych walut.', () => (dxyState(cachedEquity('DXY')) ? cachedEquity('DXY') : [])),
   d('foreign_treasuries', 'Obligacje USA w rękach zagranicy', 'bln USD', 'Spadek = zagranica oddaje obligacje.', () => scale(M('WMTSECL1'), 1e-6)),
+  d('reverse_repo', 'Reverse repo', 'mld USD', 'Nadwyżka gotówki odłożona w Fed.', () => M('RRPONTSYD')),
+  d('bill_gap', 'Bon 1M minus dolna stopa Fed', 'pp', 'Poniżej zera brakuje bezpiecznych bonów.', () => billGap(M('DGS1MO'), M('DFEDTARL'))),
+  d('dealers_yoy', 'Aktywa dealerów, zmiana roczna', '%', 'Rosną, gdy rynek bierze dźwignię.', () => yoy(M('BOGZ1FL664090005Q'))),
   ...QT_PERIODS.flatMap((q, i) => [
     d(`qt_btc_${i + 1}`, `BTC w okresie QT: ${q.label}`, '×', 'Ile razy zmieniła się cena od startu zacieśniania.', () => pathFrom(C(), q.start, q.end).map(([x, v]) => [q.start + x * DAY, v] as Point)),
     d(`qt_liquidity_${i + 1}`, `Płynność w okresie QT: ${q.label}`, '×', 'Ta sama skala co BTC w tym okresie.', () => pathFrom(net(), q.start, q.end).map(([x, v]) => [q.start + x * DAY, v] as Point)),
@@ -316,6 +330,8 @@ export const SERIES: SeriesDef[] = [
   ...([['NASDAQCOM', 'nasdaq', 'Nasdaq', 'log'], ['SP500', 'sp500', 'S&P 500', 'log'], ['DTWEXBGS', 'dollar', 'dolarem', 'log'], ['DGS10', 'us10y', 'rentownością 10 lat', 'diff']] as const)
     .flatMap(([m, id, n, mode]) => [30, 90, 180].map((w) => d(`corr_${id}_${w}`, `Korelacja BTC z: ${n}, ${w} sesji`, '-1 do 1', '1 = ruszają się razem, -1 = odwrotnie, 0 = bez związku.', () => rollingCorrelation(C(), M(m), w, mode)))),
   d('beta_asymmetry', 'Asymetria BTC względem Nasdaq', '×', 'Powyżej 1 BTC mocniej spada z Nasdaq, niż z nim rośnie.', () => rollingBetaAsymmetry(C(), M('NASDAQCOM'), 120)),
+  d('vix', 'VIX', 'pkt', 'Nerwowość rynku akcji USA.', () => M('VIXCLS')),
+  d('banks_sp500', 'Banki USA do S&P 500', '×', 'Spadek = rynek boi się o banki.', () => ratioSeries(cachedEquity('BKX'), cachedEquity('SPY'))),
   d('nasdaq', 'Nasdaq', 'pkt', 'Akcje technologiczne.', () => M('NASDAQCOM')),
   d('sp500', 'S&P 500', 'pkt', 'Szeroki rynek akcji w USA.', () => M('SP500')),
   d('gold', 'Złoto', 'USD', 'Cena uncji (PAXG).', goldD),
@@ -338,6 +354,7 @@ export const SERIES: SeriesDef[] = [
   d('copper_gold', 'Miedź do złota', '', 'Rośnie, gdy rynek wierzy we wzrost gospodarczy.', () => ratioMonthly(commodity('PCOPPUSDM'), monthly(goldW()))),
   d('oil_gold', 'Ropa do złota', '', 'Wysoko = presja inflacyjna z energii.', () => ratioMonthly(commodity('DCOILWTICO'), monthly(goldW()))),
   d('btc_gold_monthly', 'BTC do złota, miesięcznie', 'uncje', 'BTC kontra stary bezpieczny pieniądz.', () => ratioMonthly(monthly(C()), monthly(goldW()))),
+  d('btc_energy', 'BTC do spółek energetycznych', '×', 'Spadek = pieniądze idą z ryzyka do energii.', () => ratioMonthly(monthly(C()), monthly(cachedEquity('XLE')))),
   d('us10y_fair', 'Rentowność 10 lat z modelu miedź do złota', '%', 'Porównaj z prawdziwą rentownością 10 lat.', () => fairYieldFromRatio(ratioMonthly(commodity('PCOPPUSDM'), monthly(goldW())), monthly(M('DGS10'))).fair),
   d('gold_fair', 'Złoto z modelu', 'USD', 'Ile złoto powinno kosztować przy tym dolarze i tej realnej stopie.', () => goldFair(monthly(goldW()), monthly(M('DTWEXBGS')), monthly(M('DFII10')))?.fair ?? []),
   // --- cykle ---
@@ -352,6 +369,7 @@ export const SERIES: SeriesDef[] = [
     d(`year_${a}_mean`, `${n}: średnia 4 zamkniętych lat`, '%', 'Nałożona na daty bieżącego roku.', yearMean(a)),
   ]),
   ...[0, 1, 2, 3].map((i) => d(`fed_cycle_${i}`, `BTC po zwrocie Fed: ${BACK[i]}`, '×', 'Od 90 dni przed pierwszym ruchem stóp do 720 dni po nim.', () => { const t = fedTurns(M('DFEDTARU')), x = t[t.length - 1 - i]; return x ? trajectory(C(), x.t, 90, 720).map(([k, v]) => [x.t + k * DAY, v] as Point) : []; })),
+  d('fed_hike_median', 'BTC po podwyżkach stóp: mediana', '×', 'Mediana 90 dni po każdej podwyżce; daty liczone od ostatniej podwyżki.', () => { const h = allHikes(), l = h[h.length - 1]; return l ? medianPath(h.map((x) => x.pts)).map(([k, v]) => [l.t + k * DAY, v] as Point) : []; }),
   ...([['btc', 'BTC', C], ['nasdaq', 'Nasdaq', () => M('NASDAQCOM')], ['sp500', 'S&P 500', () => M('SP500')], ['gold', 'Złoto', goldW], ['m2', 'Podaż pieniądza M2', () => M('M2SL')]] as Array<[string, string, () => Point[]]>)
     .map(([id, n, f]) => d(`cagr4_${id}`, `Zwrot 4-letni: ${n}`, '% rocznie', 'Średni roczny zysk z kupna cztery lata wcześniej.', () => rollingCagr(f(), 4, id === 'm2' ? 30 : 7))),
   ...BACK.map((b, i) => d(`drawdown_${i}`, `Obsunięcie od szczytu cyklu: ${b}`, '%', 'Ile cena straciła od szczytu, przez 600 dni.', () => { const c = detectCycles(C()).filter((x) => x.top), x = c[c.length - 1 - i]; return x ? drawdownPath(C(), x.top!.t, x.top!.p, 600).map(([k, v]) => [x.top!.t + k * DAY, v] as Point) : []; })),

@@ -77,6 +77,7 @@ function noteCard(n: NoteRow): string {
     <h3 style="margin-top:6px">${n[4] ? '📌 ' : ''}${esc(n[0])}</h3><p>${esc(n[2])}</p>
     ${m.tags.length ? `<div class="pills" style="padding:0">${m.tags.map((t) => `<button data-tag="${esc(t)}" style="min-height:32px">#${esc(t)}</button>`).join('')}</div>` : ''}
     ${s ? `<details class="rw"><summary><span class="sm">Migawka stanu${since == null ? '' : ` · od tego czasu ${sgn(since, 1, '%')}`}</span></summary><div class="evg"><span>Cena<b>${esc(s.p)}</b></span><span>Ryzyko<b>${esc(s.r)}</b></span><span>DCA<b>${esc(s.d)}</b></span></div>${s.g ? `<p class="sm">BTC w złocie: ${fx(s.g, 1)} oz</p>` : ''}</details>` : ''}
+    ${m.alt ? `<p class="sm"><b>Kiedy zmienię zdanie:</b> ${esc(m.alt)}</p>` : ''}
     ${thesis ? (m.verdict
       ? `<p class="sm">Ocena ${m.vt ? new Date(m.vt).toLocaleDateString('pl-PL') : ''}: <b class="${m.verdict === 'hit' ? 'ok' : m.verdict === 'miss' ? 'er' : 'wa'}">${VERDICTS[m.verdict]}</b>${m.vnote ? ' · ' + esc(m.vnote) : ''}</p>`
       : due
@@ -104,7 +105,7 @@ function formHtml(): string {
       </div>
     </details>
     <input class="fld" id="b-g" placeholder="Tagi, np. fed, cpi, dno">
-    <div data-rev style="display:none"><div class="sm">Oceń tezę za:</div><div class="pills">${[3, 6, 12].map((x, i) => `<button data-rv="${x}" class="${i === 2 ? 'on' : ''}">${x} mies.</button>`).join('')}</div></div>
+    <div data-rev style="display:none"><div class="sm">Oceń tezę za:</div><div class="pills">${[3, 6, 12].map((x, i) => `<button data-rv="${x}" class="${i === 2 ? 'on' : ''}">${x} mies.</button>`).join('')}</div><textarea class="fld" id="b-alt" rows="2" style="padding:10px;margin-top:8px" placeholder="Kiedy zmienię zdanie: jaki sygnał obali tezę i co wtedy"></textarea></div>
     <label class="row" style="min-height:48px"><span>Dołącz migawkę stanu (cena, ryzyko, DCA, BTC w złocie)</span><input type="checkbox" id="b-s" checked style="width:22px;height:22px;accent-color:var(--p)"></label>
     <div class="row" style="gap:8px"><button class="sbtn" data-bcancel style="background:transparent">Anuluj</button><button class="sbtn" data-bsave>Zapisz</button></div></div>`;
 }
@@ -260,7 +261,7 @@ export function mountBrief(el: HTMLElement): void {
       b.textContent = 'Zapisuję…';
       const snap = (el.querySelector('#b-s') as HTMLInputElement).checked ? await makeSnap() : null;
       const now = Date.now();
-      const meta: NoteMeta = { id: 'n' + now.toString(36), t: now, tags: parseTags(v('b-g')), pair: v('b-p') || 'BTC/USD', kind, review: kind === 'thesis' ? now + rv * 30.4 * DAY : undefined };
+      const meta: NoteMeta = { id: 'n' + now.toString(36), t: now, tags: parseTags(v('b-g')), pair: v('b-p') || 'BTC/USD', kind, review: kind === 'thesis' ? now + rv * 30.4 * DAY : undefined, alt: (kind === 'thesis' && v('b-alt')) || undefined };
       rows().unshift([v('b-t') || (kind === 'thesis' ? 'Teza' : 'Notatka'), new Date(now).toLocaleString('pl-PL', { dateStyle: 'short', timeStyle: 'short' }), v('b-b'), v('b-c'), 0, snap, meta]);
       persist();
       editing = false;

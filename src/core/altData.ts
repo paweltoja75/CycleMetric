@@ -4,6 +4,7 @@
  * ryzyko monet, siła względem BTC) i zapisujemy tylko je, żeby nie zapychać pamięci telefonu. Cache 12 h.
  */
 import { altIndexSeries, coinRisk, pickAlts, vsBtc, type MarketRow } from '../math/altseason';
+import { advanceDecline } from '../math/signals0201';
 import type { Point } from '../math/stats';
 import { fetchWithTimeout } from './dataClient';
 
@@ -23,7 +24,8 @@ export interface AltCoin {
   weeks: number;
 }
 
-export interface AltCache { at: number; index: number; series: Point[]; coins: AltCoin[]; n: number }
+export interface AltCache { at: number; index: number; series: Point[]; coins: AltCoin[]; n: number;
+  /** Linia zwyżek i zniżek tych samych monet (starsze zapisy jej nie mają). */ adl?: Point[] }
 
 /** Zapasowa lista, gdy CoinGecko nie odpowiada (duże alty notowane na Binance). */
 const FALLBACK = 'ETH XRP BNB SOL DOGE ADA TRX LINK AVAX SUI XLM TON HBAR BCH LTC DOT UNI NEAR APT ICP ETC AAVE PEPE SHIB POL RENDER FET ATOM ARB OP FIL INJ TIA STX IMX ALGO VET GRT SEI TAO ENA WLD ONDO JUP BONK QNT CRV LDO SAND MANA'.split(' ');
@@ -58,7 +60,7 @@ let running: Promise<AltCache | null> | null = null;
 
 export function loadAlt(force = false, onProgress?: (done: number, all: number) => void): Promise<AltCache | null> {
   const c = cachedAlt();
-  if (!force && c && Date.now() - c.at < 12 * 3600_000) return Promise.resolve(c);
+  if (!force && c?.adl && Date.now() - c.at < 12 * 3600_000) return Promise.resolve(c);
   if (running) return running;
   running = (async () => {
     try {
@@ -100,7 +102,7 @@ export function loadAlt(force = false, onProgress?: (done: number, all: number) 
         };
       });
       if (!series.length) return c;
-      const d: AltCache = { at: Date.now(), index: series[series.length - 1][1], series, coins, n: got.length };
+      const d: AltCache = { at: Date.now(), index: series[series.length - 1][1], series, coins, n: got.length, adl: advanceDecline(got.map((g) => g.d.filter((p) => p[0] + 86_400_000 <= Date.now()))) };
       try {
         localStorage.setItem(KEY, JSON.stringify(d));
       } catch {

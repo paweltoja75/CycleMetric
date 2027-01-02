@@ -2,6 +2,10 @@ import { getData } from '../../core/store';
 import { cachedInterest, interestScore, loadInterest } from '../../core/interestData';
 import { cachedStreet, CHANNELS, loadStreet, pushHistory, streetHistory, type StreetRaw } from '../../core/streetData';
 import { freshViews, percentile, recentVsBase, streetMood, titleTone, type StreetMood } from '../../math/street';
+import { appRank, panic } from '../../core/extraFeeds';
+import { apathyGauge, volumeRank } from '../../math/signals0201';
+import type { Point } from '../../math/stats';
+import { crowdInputs } from './crowdSignals';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { DAY, dateUtc, esc, fx, live, sgn, usd } from '../ui';
 
@@ -14,6 +18,21 @@ const MOOD: Record<StreetMood, [string, string, string]> = {
 };
 
 const fmtK = (v: number): string => (v >= 1e6 ? fx(v / 1e6, 2) + ' mln' : v >= 1e3 ? fx(v / 1e3, 0) + ' tys.' : fx(v, 0));
+
+/** Ciche dno: kapitulacja z apatii (sugestia #329.3). Ryzyko społeczne to to samo co w „Uwaga i apatia”. */
+function apathyHtml(): string {
+  const D = getData(), a = apathyGauge({ social: crowdInputs().social, fng: D.ext?.fng?.value ?? null, volPct: volumeRank(D.daily.map((k) => [k[0], k[5] * k[4]] as Point)) });
+  if (a.known < 2) return '';
+  return `<div class="row" style="min-height:52px;border-top:1px solid var(--d)"><span>Kapitulacja z apatii<br><span class="sm">${a.items.map((i) => `${i.ok == null ? '–' : i.ok ? '✓' : '✗'} ${i.label} (${i.value})`).join('<br>')}<br>${a.met === 3 ? 'Ciche dno: nikt nie patrzy i nikt nie panikuje. Tak bywało pod koniec bess, ale może trwać miesiącami.' : 'Ciche dno wymaga wszystkich trzech naraz.'}</span></span><b class="${a.met === 3 ? 'ok' : ''}">${a.met} z ${a.known}</b></div>`;
+}
+
+/** Słowa paniki w prasie na przełomie roku (sugestia #319.2), zamiast Google Trends, które nie mają darmowego API. */
+export function panicSeason(p: Point[]): { now: number; base: number; winter: number | null; rest: number | null } | null {
+  if (p.length < 120) return null;
+  const avg = (x: Point[]): number => x.reduce((a, b) => a + b[1], 0) / x.length, w = p.filter(([t]) => [10, 11, 0].includes(new Date(t).getUTCMonth())), r = p.filter(([t]) => ![10, 11, 0].includes(new Date(t).getUTCMonth()));
+  const base = avg(p.slice(-365));
+  return base > 0 ? { now: avg(p.slice(-7)), base, winter: w.length > 60 ? avg(w) : null, rest: r.length > 180 ? avg(r) : null } : null;
+}
 
 /**
  * „Ulica”: uwaga zwykłych ludzi (Wikipedia, YouTube) i ton (tytuły filmów, prasa światowa z GDELT).
@@ -58,7 +77,10 @@ export function mountStreet(el: HTMLElement): void {
       + row('YouTube: oglądalność nowych odcinków', fv ? fmtK(fv.total) : '—', fv ? (fvP != null ? `percentyl ${fvP}/100 z ${hist.length} dni${old(raw?.ytAt)}` : `suma median z ${fv.channels} kanałów · porównanie po 7 dniach zapisu (${hist.length}/7)${old(raw?.ytAt)}`) : hist.length ? `YouTube chwilowo nie odpowiada. Ostatni odczyt ${dateUtc(hist[hist.length - 1][0])}: ${fmtK(hist[hist.length - 1][1])}` : 'YouTube chwilowo nie odpowiada, spróbuję później')
       + row('Tytuły filmów (7 dni)', tt ? (tt.fear + tt.greed ? `${tt.fear} strach · ${tt.greed} chciwość` : 'neutralne') : '—', tt ? `${tt.n} filmów${old(raw?.ytAt)}` : 'brak filmów z ostatnich 7 dni')
       + row('Prasa światowa: ton', tone ? `${sgn(tone.diff, 2)}` : '—', tone ? `7 dni ${fx(tone.recent, 2)} vs 3 mies. ${fx(tone.base, 2)} (GDELT, ujemny = negatywnie)${old(raw?.gdeltAt)}` : 'GDELT chwilowo nie odpowiada, spróbuję później')
-      + row('Prasa światowa: ilość tekstów', vol ? `${sgn((vol.recent / vol.base - 1) * 100, 0, '%')}` : '—', vol ? 'udział artykułów o Bitcoinie, 7 dni vs 3 mies.' : '');
+      + row('Prasa światowa: ilość tekstów', vol ? `${sgn((vol.recent / vol.base - 1) * 100, 0, '%')}` : '—', vol ? 'udział artykułów o Bitcoinie, 7 dni vs 3 mies.' : '')
+      + (() => { const x = panicSeason(panic.cached() ?? []); return x ? row('Słowa paniki w prasie', `${fx(x.now / x.base, 1)}×`, `„bitcoin crash” i podobne, 7 dni do średniej z roku${x.winter && x.rest ? `. Listopad–styczeń: ${fx(x.winter / x.rest, 1)}× tyle co w innych miesiącach` : ''}. GDELT zamiast Google Trends`) : ''; })()
+      + (() => { const r = appRank.cached() ?? [], l = r.at(-1), a = r.length > 7 ? r[Math.max(0, r.length - 31)] : null; return l ? row('Coinbase w App Store (USA)', l[1] > 100 ? 'poza 100' : `${l[1]}. miejsce`, `darmowe aplikacje finansowe, ${dateUtc(l[0])}${a ? ` · ${dateUtc(a[0])}: ${a[1] > 100 ? 'poza 100' : a[1] + '.'}` : ''}. Wejście na szczyt listy bywało blisko szczytów ceny. Historia zbiera się od pierwszego otwarcia`) : ''; })()
+      + apathyHtml();
     const top = raw ? raw.videos.filter((v) => !v.short && Date.now() - v.t <= 7 * DAY).sort((a, b) => b.views - a.views).filter((v, i, a) => a.findIndex((x) => x.ch === v.ch && x.title === v.title) === i).slice(0, 5) : [];
     el.querySelector<HTMLElement>('[data-st-top]')!.innerHTML = top.length
       ? `<div class="eb" style="margin-top:10px">Czym karmi się ulica (najpopularniejsze z 7 dni)</div>${top.map((v) => `<div class="row sm" style="min-height:36px;gap:8px"><span data-noi18n>${esc(v.title)}<br><span class="mut">${esc(v.ch)}</span></span><b>${fmtK(v.views)}</b></div>`).join('')}`
@@ -77,9 +99,12 @@ export function mountStreet(el: HTMLElement): void {
     } else chart.setSeries([]);
   };
   void loadInterest().then(draw);
+  void appRank.load().then((x) => { if (x && el.isConnected) draw(); });
   void loadStreet().then((d) => {
     if (!d) return;
     raw = d;
+    // GDELT przyjmuje jedno pytanie na 5 s, więc to idzie po tonie i ilości tekstów
+    setTimeout(() => { void panic.load().then((x) => { if (x && el.isConnected) draw(); }); }, 7000);
     const fv = freshViews(d.videos);
     if (fv && d.okCh >= CHANNELS.length / 2) {
       const day = Math.floor(Date.now() / DAY) * DAY;

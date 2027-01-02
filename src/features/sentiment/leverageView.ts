@@ -2,6 +2,8 @@ import { onLevUpdate } from '../notify/notifyView';
 import { fetchWithTimeout } from '../../core/dataClient';
 import { fundingToAnnualPct, leverageTension } from '../../math/leverage';
 import type { Point } from '../../math/stats';
+import { book, dexFunding, flow } from '../../core/extraFeeds';
+import { flowHtml } from './flowHtml';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { esc, fx, sgn } from '../ui';
 
@@ -37,6 +39,13 @@ async function fetchLev(): Promise<LevData> {
   };
 }
 
+/** Zapas dla kont long/short (sugestia #328.1): OKX, najnowsze na początku listy. */
+export function parseOkxLs(j: unknown): Point[] {
+  const d = (j as { data?: unknown[][] })?.data;
+  return (Array.isArray(d) ? d : []).map((x) => [Number(x[0]), Number(x[1])] as Point).filter((p) => p[0] > 0 && p[1] > 0).sort((a, b) => a[0] - b[0]).slice(-30);
+}
+const fetchOkxLs = (): Promise<Point[]> => fetchWithTimeout('https://www.okx.com/api/v5/rubik/stat/contracts/long-short-account-ratio?ccy=BTC&period=1D').then((r) => r.json()).then(parseOkxLs).catch(() => []);
+
 const DR = 'https://www.deribit.com/api/v2/public';
 /** Deribit podaje stawkę 8-godzinną co godzinę; bierzemy co ósmą, żeby odpowiadała rytmowi Binance. */
 export function parseDeribitFunding(j: unknown): Point[] {
@@ -47,6 +56,7 @@ export function parseDeribitFunding(j: unknown): Point[] {
 }
 async function fetchDeribit(): Promise<LevData> {
   const now = Date.now(), W = 30 * 86_400_000;
+  const lsP = fetchOkxLs();
   const [f1, f2, b] = await Promise.all([
     ...[2, 1].map((k) => fetchWithTimeout(`${DR}/get_funding_rate_history?instrument_name=BTC-PERPETUAL&start_timestamp=${now - k * W}&end_timestamp=${now - (k - 1) * W}`).then((r) => r.json() as Promise<unknown>)),
     fetchWithTimeout(`${DR}/get_book_summary_by_instrument?instrument_name=BTC-PERPETUAL`).then((r) => r.json() as Promise<unknown>).catch(() => null),
@@ -54,7 +64,7 @@ async function fetchDeribit(): Promise<LevData> {
   const funding = [...parseDeribitFunding(f1), ...parseDeribitFunding(f2)];
   if (funding.length < 21) throw new Error('Deribit: za mało danych');
   const oi = Number((b as { result?: Array<{ open_interest?: number }> } | null)?.result?.[0]?.open_interest); // w USD
-  return { at: now, src: 'Deribit', funding, oi: oi > 0 ? [[now, oi / 1e9]] : [], ls: [] };
+  return { at: now, src: 'Deribit', funding, oi: oi > 0 ? [[now, oi / 1e9]] : [], ls: await lsP };
 }
 
 export function cached(): LevData | null {
@@ -108,7 +118,7 @@ export async function loadLev(): Promise<{ d: LevData; stale: boolean }> {
   }
 }
 
-
+let flowOpen = false;
 export function mountLeverage(el: HTMLElement): void {
   el.innerHTML = `<div class="card" style="border-color:var(--wa)"><div class="row"><h2>Dźwignia i ryzyko likwidacji</h2><span class="chip" data-lv-st>…</span></div><div data-lv-b><p class="sm">Pobieram dane z rynku terminowego…</p></div></div>`;
   loadLev()
@@ -127,8 +137,16 @@ export function mountLeverage(el: HTMLElement): void {
       <div class="row" style="min-height:48px;border-top:1px solid var(--d);margin-top:8px"><span>Finansowanie (śr. 7 dni)<br><span class="sm">dodatnie = longi płacą shortom</span></span><b>${f7 == null ? '—' : sgn(f7, 1, '% r/r')}</b></div>
       <div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Otwarte pozycje<br><span class="sm">zmiana w 30 dni</span></span><span style="text-align:right"><b>${oiNow == null ? '—' : fx(oiNow, 1) + ' mld USD'}</b><br><span class="sm">${oiCh == null ? '—' : sgn(oiCh, 1, '%')}</span></span></div>
       <div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Konta long / short<br><span class="sm">ile kont gra na wzrost na 1 na spadek</span></span><b>${lsNow == null ? '—' : fx(lsNow, 2)}</b></div>
+      <div data-lv-fl></div>
       <div data-lv-ch style="margin:8px -12px 0"></div>
-      <details><summary class="sm">Jak czytać</summary><p class="sm">Wysokie finansowanie, szybko rosnące otwarte pozycje i przewaga longów oznaczają tłok po jednej stronie. Wtedy spadek łatwo wywołuje kaskadę likwidacji. Ujemne finansowanie przy spadkach często pojawiało się blisko lokalnych dołków. Źródło: ${d.src ? 'Deribit (BTC-PERPETUAL), bo Binance nie odpowiada; napięcie liczę wtedy z samego finansowania, a zmiany pozycji i kont long/short nie ma' : 'Binance Futures (kontrakt BTCUSDT), dane publiczne'}. To miara pozycjonowania, nie sygnał kupna ani sprzedaży.</p></details>`;
+      <details><summary class="sm">Jak czytać</summary><p class="sm">Wysokie finansowanie, szybko rosnące otwarte pozycje i przewaga longów oznaczają tłok po jednej stronie. Wtedy spadek łatwo wywołuje kaskadę likwidacji. Ujemne finansowanie przy spadkach często pojawiało się blisko lokalnych dołków. Źródło: ${d.src ? 'Deribit (BTC-PERPETUAL), bo Binance nie odpowiada; konta long/short są wtedy z OKX, a zmiany otwartych pozycji nie ma, więc napięcie liczę bez niej' : 'Binance Futures (kontrakt BTCUSDT), dane publiczne'}. To miara pozycjonowania, nie sygnał kupna ani sprzedaży.</p></details>`;
+      const fl = el.querySelector<HTMLElement>('[data-lv-fl]')!;
+      const drawFlow = (): void => {
+        fl.innerHTML = flowHtml(d.funding, flowOpen);
+        fl.querySelector('[data-lv-flow]')?.addEventListener('toggle', (e) => { flowOpen = (e.currentTarget as HTMLDetailsElement).open; });
+      };
+      drawFlow();
+      void Promise.all([flow.load(), book.load(), dexFunding.load()]).then(() => { if (el.isConnected) drawFlow(); });
       new MultiChart(el.querySelector<HTMLElement>('[data-lv-ch]')!, [
         { name: 'Finansowanie % r/r', color: '#f59e0b', pts: d.funding, axis: 'L', fmt: (v) => sgn(v, 1, '%') },
         { name: 'OI mld USD', color: '#38bdf8', pts: d.src ? [] : d.oi, axis: 'R', fmt: (v) => fx(v, 1) },

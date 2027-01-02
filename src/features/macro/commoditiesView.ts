@@ -4,6 +4,8 @@ import { assetRisk, COMMODITIES, demandDestruction, dominoChain, fairYieldFromRa
 import type { Point } from '../../math/stats';
 import { MultiChart } from '../../ui/chart/multiChart';
 import { goldFair } from '../../math/signals2412';
+import { logBands } from '../../math/signals0201';
+import { cachedEquity, loadEquity } from '../../core/equityData';
 import { mineralTension } from '../../math/signals2212';
 import { dateUtc, esc, fx, live, navAttr, sgn } from '../ui';
 import { riskColor } from '../risk/riskChartView';
@@ -14,9 +16,11 @@ import { riskColor } from '../risk/riskChartView';
  */
 let gold: Point[] = [];
 let goldLoading = false;
+let xleTried = false;
 
 function seriesOf(id: string): Point[] {
   if (id === 'GOLD') return monthly(gold);
+  if (id === 'BTC') return monthly(getData().closes);
   const pts = getData().macro?.[id]?.pts ?? [];
   return id.startsWith('P') ? pts : monthly(pts);
 }
@@ -33,6 +37,7 @@ export function mountCommodities(el: HTMLElement): void {
     ['oil-au', 'Ropa / złoto', 'DCOILWTICO', 'wysoko = presja inflacyjna z energii; skoki poprzedzały recesje.'],
     ['au-fair', 'Złoto: cena a model', 'GOLD', 'model liczy, ile złoto powinno się zmienić w 6 miesięcy przy danej zmianie dolara i realnej rentowności 10Y (TIPS).'],
     ['btc-au', 'BTC / złoto', 'BTC', 'ile uncji kosztuje 1 BTC: BTC kontra „stary” bezpieczny pieniądz.'],
+    ['btc-xle', 'BTC / energetyka', 'BTC', 'BTC do spółek energetycznych (XLE). Spada = pieniądze idą z ryzyka do energii, typowe dla późnego cyklu i inflacji.'],
   ];
   let ratio = 'cu-au';
   const chart = new MultiChart(el.querySelector<HTMLElement>('[data-cm-ch]')!, [], { height: 220, xMode: 'time', logR: true, fmtR: (v) => fx(v, v < 10 ? 3 : 0), readout: el.querySelector<HTMLElement>('[data-cm-ro]') });
@@ -83,6 +88,22 @@ export function mountCommodities(el: HTMLElement): void {
           { name: 'Wartość z modelu', color: '#38bdf8', pts: f.fair, axis: 'R', dash: [4, 3], fmt: (v) => fx(v, 0) },
         ]);
         chart.setView(f.fair[0][0], f.fair[f.fair.length - 1][0] + 40 * 86_400_000);
+      }
+      return;
+    }
+    if (ratio === 'btc-xle') {
+      // sugestie #329.2, #330.8, #331.4: proporcja z pasami odchylenia, żeby było widać, kiedy jest skrajnie
+      if (!xleTried) { xleTried = true; void loadEquity('XLE').then((p) => { if (p.length) el.dispatchEvent(new Event('cm-redraw')); }); }
+      const r = ratioMonthly(seriesOf('BTC'), monthly(cachedEquity('XLE'))), b = logBands(r, 24), k = `btc-xle|${r.length}`;
+      el.querySelector<HTMLElement>('[data-cm-rn]')!.innerHTML = esc(def[3]) + (!b ? '<br>Czekam na ceny XLE.' : `<br><b>Dziś ${sgn(b.z, 1, 'σ')} od średniej z 24 miesięcy.</b> ${b.z <= -1.5 ? 'BTC jest wyjątkowo słaby wobec energetyki; w takich miejscach kończyły się bessy, ale dopiero zwrot w górę to potwierdza.' : b.z >= 1.5 ? 'BTC jest wyjątkowo mocny wobec energetyki; tak bywało blisko szczytów.' : 'W zwykłym zakresie.'} Pasy: ±1σ i ±2σ, liczone w logarytmach.`);
+      if (b && k !== key) {
+        key = k;
+        const band = (name: string, pts: Point[], color: string) => ({ name, color, pts, axis: 'R' as const, width: 1, dash: [4, 3], fmt: (v: number) => fx(v, 0) });
+        chart.setSeries([
+          { name: def[1], color: '#f59e0b', pts: r, axis: 'R', width: 1.8, fmt: (v) => fx(v, 0) }, band('Średnia 24 mies.', b.mid, '#94a3b8'),
+          band('+1σ', b.hi1, 'rgba(56,189,248,.6)'), band('−1σ', b.lo1, 'rgba(56,189,248,.6)'), band('+2σ', b.hi2, 'rgba(248,113,113,.6)'), band('−2σ', b.lo2, 'rgba(34,197,94,.6)'),
+        ]);
+        chart.setView(r[0][0], r[r.length - 1][0] + 40 * 86_400_000);
       }
       return;
     }

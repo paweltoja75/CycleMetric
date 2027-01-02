@@ -49,6 +49,11 @@ lekcji (`lekcje.py`). Gdy lekcja z tej listy okaże się stałą zasadą, człow
 - Stały tekst z warunku to nie „AI”. Nie podpisuj tak czegoś, co nie używa modelu.
 - Tekst w interfejsie po polsku, bez angielskich nazw przełączników.
 
+- Średnia z miesięcy liczy tylko pełne miesiące: bieżący i pierwszy, niepełny, zaniżają wynik.
+- Z kilku lat nie wyciągaj reguły. Podaj liczbę prób (np. „2 z 3”), a okna, które na siebie nachodzą, nazwij wprost.
+- Gdy dane są zamiennikiem (np. GDELT zamiast Google Trends), napisz to w karcie. Nazwa serii mówi, co naprawdę mierzysz.
+- Próg w BTC lub dolarach starzeje się razem z rynkiem. Użyj percentyla z własnej historii wskaźnika.
+
 ## Zmiana widoku
 
 - Najmniejsza zmiana, która pokazuje nową informację. Nie usuwaj ani nie przepisuj reszty karty.

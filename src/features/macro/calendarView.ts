@@ -3,7 +3,8 @@ import { getData } from '../../core/store';
 import { allEvents, fmtReading, forecastOf, forecasts, reading, readingNum, FC_KEY, type MacroEvent } from './events';
 import { pushLabel, releasePush } from '../../math/policyStance';
 import { CRYPTO_REGS, regDays } from '../../data/cryptoRegs';
-import { countdown, dateStr, esc, live } from '../ui';
+import { aroundDates, usTaxDates } from '../../math/signals0201';
+import { countdown, dateStr, esc, live, sgn } from '../ui';
 
 const FILTERS: Array<[string, EventKind[] | null]> = [
   ['Wszystkie', null],
@@ -32,6 +33,18 @@ function row(e: MacroEvent, now: number): string {
   ${r.extra ? `<div class="sm">${esc(r.extra)}</div>` : ''}${lab ? `<div class="sm">Dla polityki Fed: <b class="${lab.cls}">${lab.text}</b></div>` : ''}</div>`;
 }
 
+/** Zaliczki podatkowe w USA (sugestia #335.5) i jak BTC zachowywał się wokół tych samych terminów wcześniej. */
+function taxHtml(now: number): string {
+  const c = getData().closes, next = usTaxDates(now, 4);
+  const stat = (t: number): string => {
+    const m = new Date(t).getUTCMonth(), y = new Date(t).getUTCFullYear(), past = c.length ? usTaxDates(c[0][0], (y - new Date(c[0][0]).getUTCFullYear() + 1) * 4).filter((d) => d < now && new Date(d).getUTCMonth() === m) : [], a = aroundDates(c, past);
+    return a.n >= 5 ? `BTC zwykle: 14 dni przed ${sgn(a.before, 0, '%')}, 14 dni po ${sgn(a.after, 0, '%')} (mediana z ${a.n} lat)` : '';
+  };
+  return `<details class="rw"><summary><span>Zaliczki podatkowe w USA</span><span class="sm">${dateStr(next[0])} · ${countdown(next[0], now)}</span></summary>
+    ${next.map((t) => `<div class="row sm" style="min-height:34px"><span>${dateStr(t)}</span><span style="text-align:right">${stat(t)}</span></div>`).join('')}
+    <p class="sm">Cztery razy w roku firmy i osoby w USA płacą zaliczki (15 IV także roczne rozliczenie). Pieniądze trafiają na konto rządu w Fed, więc płynność na chwilę spada, a część osób sprzedaje BTC na podatek. Kilkanaście lat to mała próba, wynik traktuj jako ciekawostkę.</p></details>`;
+}
+
 function regsHtml(now: number): string {
   const r = CRYPTO_REGS.map((x) => ({ x, d: regDays(x, now) })), next = r.find((e) => e.d >= 0);
   return `<div class="card"><div class="row"><h2>Harmonogram regulacji krypto</h2><span class="chip">${next ? `za ${next.d} dni` : 'wszystkie w mocy'}</span></div>
@@ -55,6 +68,7 @@ export function mountCalendar(el: HTMLElement): void {
       el.innerHTML = `<div class="pills">${[...FILTERS.map((f) => f[0]), 'Regulacje krypto'].map((f, i) => `<button data-calf="${i}" class="${i === filter ? 'on' : ''}">${f}</button>`).join('')}</div>
       ${filter === REGS ? regsHtml(now) : `<div class="card"><div class="row"><h2>Najbliższe publikacje</h2><span class="chip ${fresh ? 'ok' : 'wa'}">${fresh ? 'odczyty FRED' : 'odczyty z cache'}</span></div>
       ${next.map((e) => row(e, now)).join('') || '<p class="sm">Brak zaplanowanych publikacji w harmonogramie. Dodaj klucz FRED w Centrum danych, żeby dociągnąć kolejne terminy.</p>'}
+      ${kinds ? '' : taxHtml(now)}
       <p class="sm">Godziny w Twojej strefie czasowej. Prognoza to konsensus rynku (dla pierwszego odczytu PKB model GDPNow), możesz wpisać własną. Odczyt to dane z FRED. Terminy: Fed, BLS, BEA, Census (stan 23.12.2026).</p></div>
       <div class="card"><button class="row" data-calp style="width:100%;background:none;border:0;color:inherit;padding:0;min-height:44px"><h2>Ostatnie odczyty</h2><span class="mut">${showPast ? '▴' : '▾'}</span></button>
       ${showPast ? past.map((e) => row(e, now)).join('') : ''}</div>

@@ -1,5 +1,5 @@
 import { getData } from '../../core/store';
-import { changeOver, pctOver, type Point } from '../../math/stats';
+import { changeOver, pctOver, yoy, type Point } from '../../math/stats';
 import { MultiChart, type LineSeries } from '../../ui/chart/multiChart';
 import { rateExpectations } from '../../math/fedCycles';
 import { disinflationRegime, fedVsNeutral, percentileLast } from '../../math/macroStress';
@@ -11,6 +11,7 @@ import { DXY_RESIST, dxyState, opportunitySeries } from '../../math/signals2112'
 import { cachedEquity, loadEquity } from '../../core/equityData';
 import { cagr } from '../../math/cycleMetrics';
 import { TWO_Y_PEAKS, peakToCutMonths, twoYearPeak } from '../../math/cycleMetrics';
+import { realRateGap } from '../../math/signals0201';
 import { loadPair } from '../../core/pairData';
 import { DAY, dateUtc, esc, fredWait, fx, live, navAttr, sgn, spark } from '../ui';
 
@@ -102,7 +103,16 @@ function neutralHtml(M: Record<string, { pts: Point[] } | undefined>): string {
   const word = (x: number): string => (x > 0.5 ? 'hamuje gospodarkę' : x < -0.5 ? 'luzuje, pobudza' : 'blisko neutralnej');
   const ecbGap = ecb == null ? null : ecb > ECB_NEUTRAL[1] ? ecb - ECB_NEUTRAL[1] : ecb < ECB_NEUTRAL[0] ? ecb - ECB_NEUTRAL[0] : 0;
   return `<div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>Fed względem neutralnej<br><span class="sm">${n == null ? 'brak projekcji FOMC' : `neutralna wg FOMC ${fx(n, 2)}% · ${g == null ? '' : word(g)}`}</span></span><b>${g == null ? '—' : sgn(g, 2, ' pp')}</b></div>
-  <div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>EBC względem neutralnej<br><span class="sm">depozytowa ${ecb == null ? '—' : fx(ecb, 2) + '%'} · neutralna wg EBC ${fx(ECB_NEUTRAL[0], 2)}–${fx(ECB_NEUTRAL[1], 2)}%${ecbGap == null ? '' : ' · ' + word(ecbGap)}</span></span><b>${ecbGap == null ? '—' : sgn(ecbGap, 2, ' pp')}</b></div>`;
+  <div class="row" style="min-height:48px;border-top:1px solid var(--d)"><span>EBC względem neutralnej<br><span class="sm">depozytowa ${ecb == null ? '—' : fx(ecb, 2) + '%'} · neutralna wg EBC ${fx(ECB_NEUTRAL[0], 2)}–${fx(ECB_NEUTRAL[1], 2)}%${ecbGap == null ? '' : ' · ' + word(ecbGap)}</span></span><b>${ecbGap == null ? '—' : sgn(ecbGap, 2, ' pp')}</b></div>${realHtml(M)}`;
+}
+
+/** Realna stopa Fed (sugestia #334.2): stopa minus inflacja bazowa PCE, obok realnej neutralnej. */
+function realHtml(M: Record<string, { pts: Point[] } | undefined>): string {
+  const u = last(M.DFEDTARU?.pts), l = last(M.DFEDTARL?.pts), pce = yoy(M.PCEPILFE?.pts ?? []);
+  const r = realRateGap(u == null || l == null ? null : (u + l) / 2, last(pce), last(M.FEDTARMDLR?.pts));
+  if (!r) return '';
+  const txt = r.gap > 0.5 ? 'po odjęciu inflacji stopa naprawdę hamuje' : r.gap < -0.5 ? 'po odjęciu inflacji stopa nadal pobudza, nawet jeśli nominalnie wygląda wysoko' : 'po odjęciu inflacji stopa jest blisko neutralnej';
+  return `<button class="row" ${navAttr({ page: 'analiza', feat: 'cycles' })} style="width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--d);color:inherit;min-height:48px;padding:0"><span>Realna stopa Fed<br><span class="sm">środek przedziału minus bazowa PCE r/r · realna neutralna ${fx(r.neutral, 2)}%, ${txt}. BTC po każdej podwyżce: Porównywarka → Od cyklu Fed.</span></span><b>${sgn(r.real, 2, '%')}</b></button>`;
 }
 
 /** Sugestia #92 (McGlone): czy obligacje płacą więcej niż dały BTC i złoto w ostatnim roku. */

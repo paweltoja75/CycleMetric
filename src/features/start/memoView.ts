@@ -17,6 +17,8 @@ import { cachedStableYield, loadStableYield } from '../../core/stableYield';
 import { bondSentence } from '../../math/yieldCurve';
 import { clockTrail, PHASES } from '../../math/businessCycle';
 import { esc, fx, live, navAttr, sgn } from '../ui';
+import { cachedPair } from '../../core/pairData';
+import { ratioSeries, type Point } from '../../math/stats';
 import { bestNowLine } from '../compass/signalRank';
 import { analogLine } from '../cycles/analogView';
 import { aggregate30dAgo, aggregateNowValue } from './aggregateView';
@@ -99,6 +101,18 @@ export function stableSentence(bill?: number, usdc?: number): string {
   return ` Stablecoiny: USDC ${fx(usdc, 1)}% wobec ${fx(bill, 1)}% z bonu 3M (${p < 0 ? 'bon płaci więcej' : p < 1 ? 'mała premia za ryzyko' : 'wyraźna premia za ryzyko'}).`;
 }
 
+/** BTC liczony w złocie wobec swojego dołka (sugestia #328.4). PAXG z karty złota, więc bez własnego pobierania. */
+export function goldSentence(): string {
+  const g = cachedPair('XAU/USD', '1w') ?? cachedPair('XAU/USD', '1d');
+  // stary zapis złota liczyłby się do dzisiejszej ceny BTC, więc zdanie znika, gdy jest starszy niż 10 dni
+  if (!g || Date.now() - g.at > 10 * DAY) return '';
+  const r = ratioSeries(getData().closes, g.rows.map((k) => [k[0], k[4]] as Point)), l = r[r.length - 1];
+  const w = l ? r.filter(([t]) => t >= l[0] - 2 * 365 * DAY) : [];
+  if (!l || w.length < 30 || r[0][0] > l[0] - 2 * 365 * DAY) return '';
+  const lo = w.reduce((a, p) => (p[1] < a[1] ? p : a), w[0]), off = (l[1] / lo[1] - 1) * 100;
+  return ` BTC w złocie: ${fx(l[1], 1)} uncji, ${off < 1 ? 'najniżej od 2 lat' : `${sgn(off, 0, '%')} od dołka z 2 lat`}.`;
+}
+
 export function memoLines(): { head: string; cls: string; rows: Array<[string, string, Record<string, unknown>]>; diff: string[]; text: string } | null {
   const D = getData();
   const cur = current();
@@ -135,7 +149,7 @@ export function memoLines(): { head: string; cls: string; rows: Array<[string, s
     ['Agregat', (() => { const a = aggregateNowValue(); if (a.total == null) return 'Czekam na co najmniej 3 filary.'; const tr = pulseTrend(a.total, aggregate30dAgo()); return `${pulseZone(a.total).name} (${fx(a.total, 2)} rynek światowy: kryzys 0 – dodruk i pompowanie 1)${tr === 'up' ? ', od 30 dni dalej od kryzysu' : tr === 'down' ? ', od 30 dni bliżej kryzysu' : ''}.`; })(), { page: 'start', sheet: 'agg' }],
     ['Cena', `${Math.round(cur.price).toLocaleString('pl-PL')} USD${p7 ? `, 7 dni ${sgn((cur.price / p7 - 1) * 100, 1, '%')}` : ''}${ath ? `, ${sgn((cur.price / ath - 1) * 100, 0, '%')} od ATH` : ''}${band}.`, { page: 'analiza', an: 'chart' }],
     ['Łódka', cur.risk == null ? 'Brak ryzyka ceny.' : `Ryzyko ceny ${fx(cur.risk, 2)} (${zone(cur.risk)})${cur.sum == null ? '' : `, łączne ${fx(cur.sum, 2)}`}${cur.z == null ? '' : `, MVRV Z ${fx(cur.z, 2)}`}${(() => { const m = mriNow(); return m ? `, Mean Reversion decyl ${m.decile}/10` : ''; })()}${w.cbbi == null ? '' : `, CBBI ${Math.round(w.cbbi)}/100`}${w.cvdd == null ? '' : `, ${sgn((cur.price / w.cvdd - 1) * 100, 0, '%')} nad CVDD`}.`, { page: 'analiza', an: 'kompas' }],
-    ['Przypływ', cur.liq == null ? 'Czekam na dane FRED.' : `Ryzyko płynności ${fx(cur.liq, 2)}${w.liquidity3mAgo != null ? `, 3 mies. temu ${fx(w.liquidity3mAgo, 2)}` : ''}: ${cur.liq < 0.45 ? 'warunki sprzyjają' : cur.liq > 0.6 ? 'warunki ciasne' : 'warunki mieszane'}.${(() => { const m = liqMover(); return m ? ' ' + m : ''; })()}`, { page: 'analiza', an: 'kompas' }],
+    ['Przypływ', cur.liq == null ? 'Czekam na dane FRED.' : `Ryzyko płynności ${fx(cur.liq, 2)}${w.liquidity3mAgo != null ? `, 3 mies. temu ${fx(w.liquidity3mAgo, 2)}` : ''}: ${cur.liq < 0.45 ? 'warunki sprzyjają' : cur.liq > 0.6 ? 'warunki ciasne' : 'warunki mieszane'}.${(() => { const m = liqMover(); return m ? ' ' + m : ''; })()}${goldSentence()}`, { page: 'analiza', an: 'kompas' }],
     ['Cykl', w.daysFromTop == null ? '—' : `Dzień ${w.daysFromTop} od szczytu cyklu${w.bottomWindow ? `, dna poprzednich cykli w dniach ${w.bottomWindow[0]}–${w.bottomWindow[1]}` : ''}. Lista dna: ${b.met}/${b.known}, szczytu: ${t.met}/${t.known}.${bestNowLine([...b.items, b.confirm, ...t.items, t.confirm])}`, { page: 'analiza', feat: 'watch' }],
     ...((): Array<[string, string, Record<string, unknown>]> => { const l = analogLine(); return l ? [['Przypomina', l, { page: 'analiza', feat: 'analog' }]] : []; })(),
     ['Obligacje', (bondSentence((id) => D.macro?.[id]?.pts) ?? 'Czekam na dane FRED.') + (() => {

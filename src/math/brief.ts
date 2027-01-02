@@ -17,6 +17,8 @@ export interface NoteMeta {
   /** teza eksperta śledzona w BRIEF-ie: id filmu/artykułu i autor */
   src?: string;
   who?: string;
+  /** co musiałoby się stać, żeby teza przestała obowiązywać (sugestia #333.6) */
+  alt?: string;
 }
 export type NoteRow = [string, string, string, string, number, Snap | null | undefined, NoteMeta?];
 
